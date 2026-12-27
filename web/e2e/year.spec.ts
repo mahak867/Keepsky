@@ -45,5 +45,7 @@ test("a flight says which side gets the sun, and what that means for your seat",
   const sun = page.locator(".sun");
   await expect(sun.getByText("Sun mostly on the right side")).toBeVisible();
   await expect(sun.getByText("Seat 14A is a window on the left, the shady side.")).toBeVisible();
+  // The page is pale while it opens; its colours count once it is there.
+  await expect(page.locator("html[data-opening]")).toHaveCount(0);
   expect((await new AxeBuilder({ page }).include(".sun").analyze()).violations).toEqual([]);
 });
