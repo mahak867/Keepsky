@@ -1,6 +1,7 @@
 // The launch page (early-access.html): what works with or without motion. The moving story is in story.ts and is only
 // loaded where it will run.
 import "./launch.css";
+import { film } from "./film";
 import "./join";
 
 const $ = <T extends HTMLElement = HTMLElement>(q: string, el: ParentNode = document) => el.querySelector<T>(q)!;
@@ -91,6 +92,9 @@ for (const b of $$("[data-motion]")) {
   b.textContent = wanted() ? "Turn motion off" : "Turn motion on";
   b.addEventListener("click", () => { try { localStorage.setItem(KEY, wanted() ? "off" : "on"); } catch { return; } history.replaceState(null, "", location.pathname); scrollTo(0, 0); location.reload(); });
 }
+
+// ---- The film ----
+film($("#film-box"), still() || quiet.matches || !wanted());
 
 // The header follows the ground it stands on.
 const head = $("#head"), light = $("#light"), ground = () => { const b = light.getBoundingClientRect(); head.classList.toggle("day", b.top < 44 && b.bottom > 44); };
