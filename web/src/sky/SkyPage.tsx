@@ -14,7 +14,7 @@ import { settings } from "../store/settings";
 import { readJSON, useStore, writeJSON } from "../store/store";
 import { Button, Chip, cx, Dialog, Empty, Field, Icon, IconButton, Notice, SampleTag, Skeleton, useNow, useOnline, useWide } from "../ui";
 import { findMe, mayHaveCompass, SPOT_PROBLEM, useCompass, usePlanes, type SpotProblem } from "./live";
-import { BAND_LABEL, kindChips, KIND_LABEL, LIGHT_LABEL, lightAt, overhead, passingSoon, RANGE_KM, relative, SAMPLE_AIRLINES, sampleSky, SIZE_LABEL, type Band, type Kind, type Sighting, type Size } from "./logic";
+import { BAND_LABEL, kindChips, KIND_LABEL, LIGHT_LABEL, lightAt, overhead, passingSoon, RANGE_KM, relative, SAMPLE_AIRLINES, sampleSky, SIZE_LABEL, sortOf, type Band, type Kind, type Sighting, type Size } from "./logic";
 import { feet, near, PlaneDetails, speed } from "./PlaneDetails";
 import { BandMark, PlaneShape, SkyChart } from "./SkyChart";
 import { landNear, trialWeather } from "./scene/packs";
@@ -161,7 +161,7 @@ export default function SkyPage(): ReactElement {
   );
 }
 /** What the rail, the list and the panels cover, so the sky sits in the open part. */
-const KEEP_WIDE = { left: 232, right: 424, bottom: 0 }, KEEP_PHONE = { left: 0, right: 0, bottom: 250 };
+const KEEP_WIDE = { left: 232, right: 424, top: 164, bottom: 0 }, KEEP_PHONE = { left: 0, right: 0, top: 178, bottom: 250 };
 
 /** A plane's own picture, drawn by the 3D sky as you would see it from here. */
 function Picture({ id }: { id: string }): ReactElement {
@@ -177,8 +177,8 @@ function Row({ s, heading, miles, on, pictured, onPick }: { s: Sighting; heading
       <span className="sky-shape">{pictured ? <Picture id={s.id} /> : <PlaneShape size={s.size} px={{ light: 34, regional: 46, narrow: 54, wide: 66 }[s.size]} turn={p.track === null ? 0 : relative(p.track, heading)} />}</span>
       <span className="sky-who">
         <span><b className="truncate">{s.name}</b><b className="num">{near(s.km, miles)}</b></span>
-        <span><span className="truncate">{s.own ? `Your flight ${s.own.number}` : (s.airline ?? SIZE_LABEL[s.size])}</span><span>{compassWords(s.bearing)}</span></span>
-        <span className="quiet num">{[s.own ? `${code(s.own.departure.airport)} to ${code(s.own.arrival.airport)}` : (typeName(p.type) ?? (s.airline ? SIZE_LABEL[s.size] : "Type not reported")), `${Math.round(s.up)}° up`, s.estimated && "estimated"].filter(Boolean).join(", ")}</span>
+        <span><span className="truncate">{s.own ? `Your flight ${s.own.number}` : (s.airline ?? sortOf(s))}</span><span>{compassWords(s.bearing)}</span></span>
+        <span className="quiet num">{[s.own ? `${code(s.own.departure.airport)} to ${code(s.own.arrival.airport)}` : (typeName(p.type) ?? (s.airline ? sortOf(s) : "Type not reported")), `${Math.round(s.up)}° up`, s.estimated && "estimated"].filter(Boolean).join(", ")}</span>
         <span className="quiet num">{feet(p.altitudeFt)}{Math.abs(fpm) > 200 && <> <Icon name={fpm > 0 ? "up" : "fall"} size={12} stroke={2.6} /><span className="vh">{fpm > 0 ? "climbing" : "descending"}</span></>}, {speed(p.speedKt, miles)}</span>
       </span>
     </button></li>

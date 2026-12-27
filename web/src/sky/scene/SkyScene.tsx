@@ -11,7 +11,7 @@ import { World, type Craft, type Pack } from "./world";
 
 export interface SkyWeather { rain: number; cloud: number; wind: { from: number; kmh: number } }
 interface Props { at: Coord; pack: Pack; list: Sighting[]; t: Secs; heading: number; facing: boolean; weather: SkyWeather; selected?: string; onPick: (id: string) => void; onTrouble: () => void; label: string; /** Room taken by the panels, in pixels: the sky keeps to what is left. */ keep: Keep; children?: ReactElement }
-export interface Keep { left: number; right: number; bottom: number }
+export interface Keep { left: number; right: number; top: number; bottom: number }
 const rad = Math.PI / 180;
 const placeOf = (at: Coord, p: Coord): [number, number] => { const km = distanceKm(at, p), b = bearing(at, p) * rad; return [km * Math.sin(b), km * Math.cos(b)]; };
 const AIRLINE = [0x12408f, 0xb3261e, 0x0f7a6c, 0x5b2a86, 0xc9731a, 0x1b1f2a];
@@ -32,7 +32,7 @@ export default function SkyScene({ at, pack, list, t, heading, facing, weather, 
     try { w = new World(canvas.current!, pack, calm, () => { el.dataset["ready"] = ""; }); } catch { cur.current.onTrouble(); return; }
     world.current = w;
     w.onDraw = (seen) => {
-      const size = { w: el.clientWidth, h: el.clientHeight }, by = new Map(seen.map((s) => [s.id, s])), k = cur.current.keep, fixed: { x: number; y: number; w: number; h: number }[] = [{ x: size.w / 2, y: 60, w: size.w, h: 120 }, { x: size.w - k.right / 2, y: size.h / 2, w: k.right, h: size.h }, { x: k.left / 2, y: size.h / 2, w: k.left, h: size.h }, { x: size.w / 2, y: size.h - k.bottom / 2, w: size.w, h: k.bottom }];
+      const size = { w: el.clientWidth, h: el.clientHeight }, by = new Map(seen.map((s) => [s.id, s])), k = cur.current.keep, fixed: { x: number; y: number; w: number; h: number }[] = [{ x: size.w / 2, y: k.top / 2, w: size.w, h: k.top }, { x: size.w - k.right / 2, y: size.h / 2, w: k.right, h: size.h }, { x: k.left / 2, y: size.h / 2, w: k.left, h: size.h }, { x: size.w / 2, y: size.h - k.bottom / 2, w: size.w, h: k.bottom }];
       for (const c of lines.querySelectorAll<HTMLElement>("[data-way]")) { const b = Number(c.dataset["way"]) * rad, s = w.spot(Math.sin(b) * 46.3, Math.cos(b) * 46.3); c.hidden = !s; if (s) { c.style.translate = `${s.x}px ${s.y}px`; fixed.push({ x: s.x, y: s.y, w: 20, h: 20 }); } }
       const you = lines.querySelector<HTMLElement>("[data-you]"), here = w.spot(0, 0); if (you && here) { you.style.translate = `${here.x}px ${here.y}px`; fixed.push({ x: here.x, y: here.y, w: 26, h: 26 }); }
       const tags = [...lines.querySelectorAll<HTMLElement>("[data-id]")], first = (id: string) => (id === cur.current.selected ? 0 : cur.current.list.find((s) => s.id === id)?.own ? 1 : 2);

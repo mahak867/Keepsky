@@ -41,11 +41,16 @@ struct SkyPlaneDetailView: View {
                                                          track: match.flatMap { trackStore.track($0.id) }, now: now)
         let heights: [SkyHeightPoint] = route?.heights ?? SkyRouteMath.trailHeights(history, plane: s.plane)
         let weatherOn: Bool = sample || model.settings.useWeather
-        NavigationStack {
+        GeometryReader { box in
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 16) {
-                        SkyDetailHeader(sighting: s, flight: match, identity: identity, identifying: identifying)
+                        VStack(spacing: 0) {
+                            SkyHeroName(sighting: s, flight: match, identity: identity, identifying: identifying)
+                                .padding(.top, box.size.height * 0.43).padding(.bottom, 18)
+                            SkyLookPanel(sighting: s, miles: miles).zIndex(1)
+                            SkyNowPanel(sighting: s, miles: miles).padding(.horizontal, 10).padding(.top, -26)
+                        }
                         SkyDetailMap(plane: s.plane, isYours: s.route?.isYours ?? false, observer: observer,
                                      route: route, trail: SkyRouteMath.recentTrail(history), heights: heights,
                                      miles: miles, groundKm: s.groundKm)
@@ -76,20 +81,24 @@ struct SkyPlaneDetailView: View {
                     proxy.scrollTo(SkyDetailSample.historyAnchor, anchor: .top)
                 }
             }
-            .background(Theme.ground.ignoresSafeArea())
-            .navigationTitle(String(localized: "Plane details"))
-            .navigationBarTitleDisplayMode(.inline)
-            // A solid bar: scrolled cards don't show through the title half legible.
-            .toolbarBackground(Theme.ground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Done")) { dismiss() }
+            .scrollIndicators(.hidden)
+            .overlay(alignment: .topLeading) {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(.system(size: 16, weight: .bold)).foregroundStyle(.white).frame(width: 44, height: 44).skyGlass(radius: 22)
+                }
+                .accessibilityLabel(String(localized: "Close")).keyboardShortcut(.cancelAction)
+                .padding(.leading, 16).padding(.top, 8)
+            }
+            .overlay(alignment: .topTrailing) {
+                if sample {
+                    Text("Sample").font(.footnote.weight(.semibold)).foregroundStyle(.white).shadow(color: .black.opacity(0.5), radius: 4, y: 1).padding(.trailing, 20).padding(.top, 22)
                 }
             }
+            .background { SkyHeroBackdrop(sighting: s, observer: observer, now: sample ? (SkyShot.day ?? now) : now) }
         }
+        .environment(\.colorScheme, .dark)
+        .preferredColorScheme(.dark)
         .task(id: lookupKey) { await runLookups() }
-        .presentationDragIndicator(.visible)
     }
 
     // MARK: Lookups
@@ -208,155 +217,37 @@ struct SkyDetailRoute {
 
 // MARK: - Header
 
-private struct SkyDetailHeader: View {
+/// The plane's name over its picture: the flight number people know, else its callsign, with who flies it and what it is.
+private struct SkyHeroName: View {
     var sighting: SkySighting
     var flight: Flight?
-    /// The aircraft as a public database knows it, when looked up.
     var identity: SkyAircraftIdentity?
-    /// True while the aircraft is being looked up.
     var identifying: Bool
 
     var body: some View {
-        let p = sighting.plane
-        let airline = SkyRouteMath.airline(callsign: p.callsign, flight: flight)
-        let isYours: Bool = sighting.route?.isYours ?? false
-        let accent: Color = SkyDetailHeader.accent(code: airline?.code, isYours: isYours)
-        let number: String? = flight?.number ?? sighting.route?.flightNumber
-        let airlineName: String? = airline?.name
-        VStack(alignment: .leading, spacing: 14) {
-            SkyHeaderTitle(plane: p, airlineCode: airline?.code, airlineName: airlineName, flightNumber: number)
-            SkyHeaderAircraft(plane: p, tint: SkyPalette.tint(for: sighting), identity: identity, identifying: identifying,
-                              shownAirline: airlineName)
-            if let r = sighting.route {
-                SkyHeaderRouteLine(route: r)
-            }
-            SkyHeaderChips(plane: p)
+        let p = sighting.plane, number = flight?.number ?? sighting.route?.flightNumber
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: number ?? p.callsign ?? p.id.uppercased())
+                .font(.system(size: 84, weight: .bold)).kerning(-4).minimumScaleFactor(0.45).lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+            Text(verbatim: line(p, number: number)).font(.callout.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+            if let r = sighting.route { SkyHeaderRouteLine(route: r) }
+            // An emergency code is called out, whatever else is known.
+            if let sq = SkyRouteMath.squawk(p.squawk) { SkyChip(text: SkyDetailText.squawk(sq), symbol: "exclamationmark.triangle.fill", tint: Theme.bad).skyGlass(radius: 16) }
+            if identifying && identity == nil { SkyIdentifyingLine() }
         }
-        .padding(16)
-        .padding(.top, 4)
+        .foregroundStyle(.white)
+        .shadow(color: Color(red: 0.04, green: 0.09, blue: 0.19).opacity(0.5), radius: 12, y: 1)
+        .padding(.horizontal, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background { SkyHeaderBackground(accent: accent) }
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(isYours ? Theme.route.opacity(0.6) : Theme.line, lineWidth: 1)
-        }
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
     }
 
-    /// The airline's colour when the airline is known, magenta for your own flight, else the live-data cyan.
-    static func accent(code: String?, isYours: Bool) -> Color {
-        if let code, !code.isEmpty { return AirlineBadge.color(for: code) }
-        return isYours ? Theme.route : Theme.sky
-    }
-}
-
-/// The card behind the header: a band of the airline's colour along the top, fading into the card.
-private struct SkyHeaderBackground: View {
-    var accent: Color
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
-        ZStack(alignment: .top) {
-            shape.fill(Theme.card)
-            shape.fill(LinearGradient(colors: [accent.opacity(0.18), accent.opacity(0)],
-                                      startPoint: .top, endPoint: .center))
-            Rectangle()
-                .fill(accent)
-                .frame(height: 4)
-        }
-        .clipShape(shape)
-    }
-}
-
-/// The flight number people know ("DL 481") as the headline, with the airline's code tile, and the airline and the
-/// radio callsign ("DAL481") small underneath. A plane with no known flight number leads with its callsign. The type
-/// is not repeated here as a code: the line below names the model in words.
-private struct SkyHeaderTitle: View {
-    var plane: SkyPlane
-    var airlineCode: String?
-    var airlineName: String?
-    var flightNumber: String?
-
-    var body: some View {
-        let t = SkyDetailText.headerTitles(callsign: plane.callsign, id: plane.id, airlineName: airlineName, flightNumber: flightNumber)
-        HStack(alignment: .center, spacing: 12) {
-            if let code = airlineCode {
-                AirlineBadge(iata: code, name: airlineName ?? code, size: 44)
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: t.headline)
-                    .scaledRoundedFont(32, weight: .heavy, relativeTo: .largeTitle)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                if let line = t.subtitle {
-                    Text(verbatim: line)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-    }
-}
-
-/// The aircraft's outline (sized by its type, in its height colour) beside the type in words, its size and
-/// registration. When the aircraft has been looked up, the type line is its maker, model and the airline flying it
-/// ("Boeing 737-8 MAX · Southwest Airlines"); while it is being looked up a quiet line says so.
-private struct SkyHeaderAircraft: View {
-    var plane: SkyPlane
-    var tint: Color
-    var identity: SkyAircraftIdentity?
-    var identifying: Bool
-    /// The airline the title above already names, so the type line doesn't say it again.
-    var shownAirline: String? = nil
-
-    @ScaledMetric(relativeTo: .title) private var side: CGFloat = 52
-
-    var body: some View {
-        let category = SkyAircraftCategory.of(typeCode: plane.typeCode)
-        let glyph: CGFloat = side * 0.66
-        HStack(spacing: 12) {
-            SkyAircraftGlyph(category: category, tint: tint)
-                .frame(width: glyph, height: glyph)
-                // The outline points north; turn it to fly across the card.
-                .rotationEffect(.degrees(90))
-                .frame(width: side, height: side)
-                .background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(typeLine)
-                    .font(.headline)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .contentTransition(.opacity)
-                if let line = detailLine(category) {
-                    Text(verbatim: line)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                if identifying && identity == nil {
-                    SkyIdentifyingLine()
-                }
-            }
-            Spacer(minLength: 0)
-        }
-    }
-
-    /// The looked-up maker, model and airline when known, else the type designator in words.
-    private var typeLine: String {
-        identity?.summary(omittingAirline: shownAirline) ?? SkyDetailText.typeName(plane.typeCode)
-    }
-
-    /// "Twin-aisle · N812VL": the size when the type is sent, and the registration (the looked-up one when the plane
-    /// doesn't send it).
-    private func detailLine(_ category: SkyAircraftCategory) -> String? {
-        var parts: [String] = []
-        if let t = plane.typeCode, !t.isEmpty { parts.append(SkyText.category(category)) }
-        let registration: String? = plane.registration ?? identity?.registration
-        if let r = registration, !r.isEmpty { parts.append(r) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    private func line(_ p: SkyPlane, number: String?) -> String {
+        let airline = SkyRouteMath.airline(callsign: p.callsign, flight: flight)?.name ?? sighting.airlineName
+        let type = AircraftTypeNames.name(for: p.typeCode) ?? identity?.summary(omittingAirline: airline) ?? SkyText.category(SkyAircraftCategory.of(typeCode: p.typeCode))
+        let military = SkyPlaneGroup.of(p) == .military ? String(localized: "military") : nil
+        return [number == nil ? nil : p.callsign, airline, type, military].compactMap { $0 }.joined(separator: ", ")
     }
 }
 
@@ -380,39 +271,9 @@ private struct SkyHeaderRouteLine: View {
     var body: some View {
         HStack(spacing: 8) {
             Text(verbatim: "\(route.from) → \(route.to)")
-                .font(.system(.title2, design: .rounded).weight(.heavy))
-                .foregroundStyle(route.isYours ? Theme.route : Theme.sky)
-            Text(SkyText.routeOwner(route)).font(.footnote).foregroundStyle(Theme.muted)
-        }
-    }
-}
-
-/// Climbing, descending or level, and an emergency squawk called out in red.
-private struct SkyHeaderChips: View {
-    var plane: SkyPlane
-
-    var body: some View {
-        // On one line when they fit, else stacked (large text sizes, or an emergency squawk beside the others).
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                chips
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                chips
-            }
-        }
-    }
-
-    @ViewBuilder private var chips: some View {
-        if let sq = SkyRouteMath.squawk(plane.squawk) {
-            SkyChip(text: SkyDetailText.squawk(sq), symbol: "exclamationmark.triangle.fill", tint: Theme.bad)
-        }
-        if let t = SkyPlaneInfo.trend(verticalRateFpm: plane.verticalRateFpm) {
-            SkyChip(text: SkyDetailText.trend(t), symbol: SkyDetailText.trendSymbol(t),
-                    tint: SkyDetailText.trendColor(t))
-        }
-        if let band = SkyRouteMath.band(plane.altitudeFt) {
-            SkyChip(text: SkyText.band(band), symbol: "arrow.up.and.down", tint: SkyPalette.color(band))
+                .font(.system(.title2).weight(.bold)).kerning(-0.5)
+                .foregroundStyle(.white)
+            Text(SkyText.routeOwner(route)).font(.footnote).foregroundStyle(.white.opacity(0.84))
         }
     }
 }

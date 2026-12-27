@@ -72,6 +72,8 @@ export function seenFrom(at: Coord, p: Coord & { altitudeFt: number | null }): {
 export const band = (ft: number | null): Band => (ft === null ? "unknown" : ft < 10_000 ? "low" : ft <= 25_000 ? "mid" : "high");
 export const BAND_LABEL: Record<Band, string> = { low: "Under 10,000 ft", mid: "10,000 to 25,000 ft", high: "Over 25,000 ft", unknown: "Height unknown" };
 export const SIZE_LABEL: Record<Size, string> = { light: "Light aircraft", regional: "Regional or business", narrow: "Single-aisle", wide: "Twin-aisle" };
+/** What sort of plane it is, in a word or two. */
+export const sortOf = (s: { kind: Kind; size: Size }): string => (s.kind === "helicopter" ? "Helicopter" : s.kind === "business" ? "Business jet" : s.kind === "military" ? "Military" : SIZE_LABEL[s.size]);
 export const KIND_LABEL: Record<Kind, string> = { airliner: "Airliners", business: "Business", private: "Private", helicopter: "Helicopters", military: "Military", other: "Other" };
 export const MARK_SIZE: Record<Size, number> = { light: 18, regional: 23, narrow: 27, wide: 33 };
 

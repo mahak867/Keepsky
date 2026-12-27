@@ -7,7 +7,7 @@ import { code, type Secs } from "../core/models";
 import { Link } from "../app/router";
 import { RouteMap } from "../map/RouteMap";
 import { cx, Icon, SampleTag } from "../ui";
-import { fists, relative, roundFeet, SIZE_LABEL, upWords, type Sighting } from "./logic";
+import { fists, relative, roundFeet, sortOf, upWords, type Sighting } from "./logic";
 import { typeName } from "./types";
 import { PLANE_PATH } from "../ui/icons";
 
@@ -56,7 +56,7 @@ export function PlaneDetails({ s, from, t, miles, sample, onClose }: { s: Sighti
     <div className={cx("sky-one", f && "own")}>
       <header className="sky-name">
         <h2>{s.name}</h2>
-        <p>{[s.airline, type ?? SIZE_LABEL[s.size], p.military && "military", f && "your flight"].filter(Boolean).join(", ")}{made && <> <SampleTag /></>}</p>
+        <p>{[s.airline, type ?? sortOf(s), p.military && "military", f && "your flight"].filter(Boolean).join(", ")}{made && <> <SampleTag /></>}</p>
       </header>
       <div className="sky-panes">
         <section className="glass sky-look" aria-label="Where to look">
@@ -66,7 +66,7 @@ export function PlaneDetails({ s, from, t, miles, sample, onClose }: { s: Sighti
         </section>
         <section className="glass sky-now" aria-label="What it is doing">
           <Doing s={s} miles={miles} />
-          <p className="num">{[p.track !== null && `${Math.round(p.track)}°`, `${Math.round(s.up)}° up`, type && SIZE_LABEL[s.size].toLowerCase(), p.registration ? `registration ${p.registration}` : "registration not reported"].filter(Boolean).join(", ")}</p>
+          <p className="num">{[p.track !== null && `${Math.round(p.track)}°`, `${Math.round(s.up)}° up`, type && sortOf(s).toLowerCase(), p.registration ? `registration ${p.registration}` : "registration not reported"].filter(Boolean).join(", ")}</p>
           {f && <Link className="sky-route" to={`/flights/${f.id}`}><span className="code">{code(f.departure.airport)}<Icon name="next" size={16} />{code(f.arrival.airport)}</span><span>Open {f.number}</span></Link>}
           {f && (
             <RouteMap className="sky-map" label={`Map of ${f.number}`} controls={false} routes={[{

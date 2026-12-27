@@ -158,6 +158,9 @@ enum SkySample {
     static func sightings(now: Date) -> [SkySighting] {
         var s = SkyGeometry.overhead(planes(now: now), from: observer, now: now)
         if let i = s.firstIndex(where: { $0.plane.callsign == "VLA12" }) { s[i].route = route }
+        // The made-up airlines, as their codes would be looked up.
+        let names = ["VLA": "Vela Airlines", "HLN": "Halcyon", "CBX": "Cobalt Air"]
+        for i in s.indices where s[i].airlineName == nil { s[i].airlineName = s[i].plane.callsign.flatMap { names[String($0.prefix(3))] } }
         return s
     }
 }

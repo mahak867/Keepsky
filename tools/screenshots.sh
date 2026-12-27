@@ -100,6 +100,9 @@ shot sky-01-whats-that-plane dark -keepsky.shot.tab flights -keepsky.shot.sky YE
 shot sky-02-whats-that-plane-light light -keepsky.shot.tab flights -keepsky.shot.sky YES
 shot sky-08-day light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES
 shot sky-08-near light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyfar 45000
+shot sky-10-glass light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail VLA12
+shot sky-10-glass-heli light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail CTLIF
+shot sky-11-list light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skylist YES
 shot sky-09-rain light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyrain 0.8
 # A plane's details from the sky view (the camera view needs a real camera and motion sensors, so it isn't shot here).
 shot sky-03-plane-details dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail VLA12

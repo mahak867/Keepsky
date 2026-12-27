@@ -91,7 +91,7 @@ struct SkyWorldView: View {
                 .mapControlVisibility(.hidden)
                 .onMapCameraChange(frequency: .continuous) { c in
                     // The same camera comes round again while it rests: only a real move redraws the layers over it.
-                    let next = measured(c.camera, proxy, box.size)
+                    let next = SkyMapCamera.measured(c.camera, proxy, box.size, origin: observer)
                     if next != camera { camera = next }
                 }
             }
@@ -101,7 +101,7 @@ struct SkyWorldView: View {
                     Color(red: 0.01, green: 0.03, blue: 0.1).opacity(0.62 * max(0, min(1, (4 - sun.elevationDeg) / 14))).allowsHitTesting(false)
                     SkyTrailLines(sightings: sightings, trails: trails, camera: camera, now: now, focusID: focusID, place: place).allowsHitTesting(false)
                     SkyAirScene(camera: camera, planes: sightings.map { s in
-                        SkyAirScene.Craft(id: s.id, at: place(s), track: s.plane.trackDeg ?? 0, climb: climb(s.plane), model: SkyPlaneModel.name(s.plane.typeCode),
+                        SkyAirScene.Craft(id: s.id, at: place(s), track: s.plane.trackDeg ?? 0, climb: Self.climb(s.plane), model: SkyPlaneModel.name(s.plane.typeCode),
                                           chosen: s.id == focusID, yours: s.route?.isYours == true)
                     }, sun: sun, weather: weather)
                     .allowsHitTesting(false)
@@ -114,13 +114,15 @@ struct SkyWorldView: View {
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
-    private func climb(_ p: SkyPlane) -> Double {
+    static func climb(_ p: SkyPlane) -> Double {
         let kms = max(60, p.groundSpeedKt ?? 300) * 1.852 / 3_600
         return max(-12, min(16, atan2((p.verticalRateFpm ?? 0) * 0.000_005_08, kms) * 180 / .pi * 1.6 + 1.5))
     }
+}
 
+extension SkyMapCamera {
     /// The map's own camera, with its lens measured from where the map puts a known point.
-    private func measured(_ c: MapCamera, _ proxy: MapProxy, _ size: CGSize) -> SkyMapCamera {
+    static func measured(_ c: MapCamera, _ proxy: MapProxy, _ size: CGSize, origin: Coord) -> SkyMapCamera {
         let center = Coord(lat: c.centerCoordinate.latitude, lon: c.centerCoordinate.longitude), km = c.distance / 1_000, across = km * 0.12
         let side = GeoMath.destination(from: center, bearingDeg: c.heading + 90, distanceKm: across)
         var focal = Double(size.height) / 2 / tan(15 * .pi / 180)
@@ -128,7 +130,7 @@ struct SkyWorldView: View {
             let f = Double(hypot(b.x - a.x, b.y - a.y)) * km / across
             if f > focal * 0.4, f < focal * 2.5 { focal = f }
         }
-        return SkyMapCamera(origin: observer, center: center, distance: km, heading: c.heading, pitch: c.pitch, focal: focal.rounded(), size: size)
+        return SkyMapCamera(origin: origin, center: center, distance: km, heading: c.heading, pitch: c.pitch, focal: focal.rounded(), size: size)
     }
 }
 
@@ -245,6 +247,8 @@ struct SkyAirScene: UIViewRepresentable {
     var planes: [Craft]
     var sun: (azimuthDeg: Double, elevationDeg: Double)
     var weather: SkyWeather
+    /// One plane on the whole screen: how wide it is, in points.
+    var wide: Double?
 
     func makeCoordinator() -> Stage { Stage() }
 
@@ -260,6 +264,27 @@ struct SkyAirScene: UIViewRepresentable {
     }
 
     func updateUIView(_ v: SCNView, context: Context) { context.coordinator.show(self) }
+
+    static func accent(id: String, yours: Bool) -> UIColor {
+        if yours { return UIColor(red: 0.07, green: 0.25, blue: 0.56, alpha: 1) }
+        let list: [UIColor] = [UIColor(red: 0.07, green: 0.25, blue: 0.56, alpha: 1), UIColor(red: 0.6, green: 0.11, blue: 0.1, alpha: 1), UIColor(red: 0.05, green: 0.42, blue: 0.38, alpha: 1), UIColor(red: 0.34, green: 0.15, blue: 0.5, alpha: 1), UIColor(red: 0.1, green: 0.12, blue: 0.17, alpha: 1)]
+        return list[Int(id.utf8.reduce(0) { ($0 &* 31 &+ Int($1)) & 0xffff }) % list.count]
+    }
+
+    /// What the paint and windows give back: the sky above, the ground below, and a soft sun.
+    static func air(up: Double, towards to: SIMD3<Double>, rain: Double) -> UIImage {
+        let w = 128, h = 64, day = max(0.22, min(1, (up + 6) / 16)), warm = max(0, 1 - abs(up - 2) / 14) * (1 - rain)
+        var px = [UInt8](repeating: 255, count: w * h * 4)
+        for y in 0..<h { for x in 0..<w {
+            let el = (0.5 - (Double(y) + 0.5) / Double(h)) * .pi, az = ((Double(x) + 0.5) / Double(w) - 0.5) * 2 * .pi
+            let d = SIMD3(sin(az) * cos(el), sin(el), -cos(az) * cos(el)), k = d.y > 0 ? pow(1 - d.y, 3.5) : 1.0
+            let grey = SIMD3(0.55, 0.6, 0.65), blue = SIMD3(0.2, 0.42, 0.75) * (1 - k) + SIMD3(0.78 + 0.18 * warm, 0.87 - 0.06 * warm, 0.95 - 0.3 * warm) * k
+            var c = d.y > 0 ? blue * (1 - rain) + grey * rain : SIMD3(0.24, 0.26, 0.27) * (0.5 + 0.5 * pow(1 + d.y, 5))
+            c *= day; c += SIMD3(1, 0.93, 0.8) * pow(max(0, (d * to).sum()), 50) * day * (1 - rain)
+            for i in 0..<3 { px[(y * w + x) * 4 + i] = UInt8(max(0, min(255, c[i] * 255))) }
+        } }
+        return Stage.picture(&px, w, h)
+    }
 
     @MainActor final class Stage {
         let scene = SCNScene(), eye = SCNNode()
@@ -301,7 +326,7 @@ struct SkyAirScene: UIViewRepresentable {
                     for n in [new.body, new.shade] { scene.rootNode.addChildNode(n) }
                     return new
                 }()
-                if c.model != p.model, let name = p.model, let made = SkyPlaneModel.node(name, accent: Self.accent(p)) {
+                if c.model != p.model, let name = p.model, let made = SkyPlaneModel.node(name, accent: SkyAirScene.accent(id: p.id, yours: p.yours)) {
                     c.body.childNodes.forEach { $0.removeFromParentNode() }
                     c.body.addChildNode(made.node); c.model = name; c.length = made.length
                     let g = SCNPlane(width: 88, height: 88), mat = SCNMaterial()
@@ -312,7 +337,7 @@ struct SkyAirScene: UIViewRepresentable {
                 crafts[p.id] = c
                 let depth = s.camera.project(p.at)?.depth ?? 100
                 // Each keeps its size on the screen, and big types stay bigger than small ones.
-                let points = (30 + c.length * 0.8) * (p.chosen ? 1.35 : 1) * max(0.7, min(1.3, 85 / depth)), k = points * depth / s.camera.focal / c.length
+                let points = s.wide.map { $0 * min(1, 0.62 + c.length / 120) } ?? (30 + c.length * 0.8) * (p.chosen ? 1.35 : 1) * max(0.7, min(1.3, 85 / depth)), k = points * depth / s.camera.focal / c.length
                 let t = p.track * .pi / 180, turn = atan2(-cos(t), -sin(t))
                 c.body.position = v(p.at); c.body.scale = SCNVector3(k, k, k)
                 c.body.simdOrientation = simd_quatf(angle: Float(turn), axis: [0, 1, 0]) * simd_quatf(angle: Float(-p.climb * .pi / 180), axis: [0, 0, 1])
@@ -320,12 +345,6 @@ struct SkyAirScene: UIViewRepresentable {
                 c.shade.position = SCNVector3(p.at.east - to.x * lift, 0.05, -p.at.north - to.z * lift); c.shade.scale = SCNVector3(k, 1, k)
                 c.shade.eulerAngles.y = Float(turn); c.shade.opacity = CGFloat(0.5 * day); c.shade.isHidden = c.model == nil || day < 0.04
             }
-        }
-
-        private static func accent(_ p: Craft) -> UIColor {
-            if p.yours { return UIColor(red: 0.07, green: 0.25, blue: 0.56, alpha: 1) }
-            let list: [UIColor] = [UIColor(red: 0.07, green: 0.25, blue: 0.56, alpha: 1), UIColor(red: 0.6, green: 0.11, blue: 0.1, alpha: 1), UIColor(red: 0.05, green: 0.42, blue: 0.38, alpha: 1), UIColor(red: 0.34, green: 0.15, blue: 0.5, alpha: 1), UIColor(red: 0.1, green: 0.12, blue: 0.17, alpha: 1)]
-            return list[Int(p.id.utf8.reduce(0) { ($0 &* 31 &+ Int($1)) & 0xffff }) % list.count]
         }
 
         private func light(up: Double, towards to: SIMD3<Double>, rain: Double) {
@@ -336,26 +355,12 @@ struct SkyAirScene: UIViewRepresentable {
             sun.simdLook(at: -SIMD3<Float>(to), up: [0, 1, 0], localFront: [0, 0, -1])
             sun.light?.color = UIColor(red: 1, green: 0.78 + 0.18 * low, blue: 0.55 + 0.36 * low, alpha: 1)
             sun.light?.intensity = CGFloat(1_500 * bright * clear + 130 + 520 * (1 - bright))
-            scene.lightingEnvironment.contents = Self.air(up: up, towards: to, rain: rain)
+            scene.lightingEnvironment.contents = SkyAirScene.air(up: up, towards: to, rain: rain)
             scene.lightingEnvironment.intensity = CGFloat(2.6 - 0.6 * bright)
         }
 
-        /// What the paint and windows give back: the sky above, the ground below, and a soft sun.
-        private static func air(up: Double, towards to: SIMD3<Double>, rain: Double) -> UIImage {
-            let w = 128, h = 64, day = max(0.22, min(1, (up + 6) / 16)), warm = max(0, 1 - abs(up - 2) / 14) * (1 - rain)
-            var px = [UInt8](repeating: 255, count: w * h * 4)
-            for y in 0..<h { for x in 0..<w {
-                let el = (0.5 - (Double(y) + 0.5) / Double(h)) * .pi, az = ((Double(x) + 0.5) / Double(w) - 0.5) * 2 * .pi
-                let d = SIMD3(sin(az) * cos(el), sin(el), -cos(az) * cos(el)), k = d.y > 0 ? pow(1 - d.y, 3.5) : 1.0
-                let grey = SIMD3(0.55, 0.6, 0.65), blue = SIMD3(0.2, 0.42, 0.75) * (1 - k) + SIMD3(0.78 + 0.18 * warm, 0.87 - 0.06 * warm, 0.95 - 0.3 * warm) * k
-                var c = d.y > 0 ? blue * (1 - rain) + grey * rain : SIMD3(0.24, 0.26, 0.27) * (0.5 + 0.5 * pow(1 + d.y, 5))
-                c *= day; c += SIMD3(1, 0.93, 0.8) * pow(max(0, (d * to).sum()), 50) * day * (1 - rain)
-                for i in 0..<3 { px[(y * w + x) * 4 + i] = UInt8(max(0, min(255, c[i] * 255))) }
-            } }
-            return Self.picture(&px, w, h)
-        }
 
-        private static func picture(_ px: inout [UInt8], _ w: Int, _ h: Int) -> UIImage {
+        nonisolated static func picture(_ px: inout [UInt8], _ w: Int, _ h: Int) -> UIImage {
             let info = CGImageAlphaInfo.premultipliedLast.rawValue
             guard let c = px.withUnsafeMutableBytes({ CGContext(data: $0.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: info)?.makeImage() }) else { return UIImage() }
             return UIImage(cgImage: c)
