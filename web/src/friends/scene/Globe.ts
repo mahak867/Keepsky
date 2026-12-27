@@ -1,5 +1,5 @@
 // The comparison in 3D: the real Earth, and two planes that chase each other round it with their distance behind them.
-import { DirectionalLight, Group, HemisphereLight, Matrix4, NeutralToneMapping, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type WebGLRenderTarget } from "three";
+import { Color, DirectionalLight, Group, HemisphereLight, Matrix4, Mesh, type MeshPhysicalMaterial, NeutralToneMapping, type Object3D, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type WebGLRenderTarget } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { loadModel, paintedCopy } from "../../sky/scene/planes";
 import { Ground } from "./earth";
@@ -9,12 +9,23 @@ import { lengths, placeAt, sinkFor } from "./path";
 const PINK = 0xff3fae, BLUE = 0x35c8ff;
 /** The longitude that faces the viewer first, and how many degrees a second the Earth turns under the planes. */
 const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Where in their course they start: at the left edge, about to pass in front. */ FROM = 71.6;
-const UP = new Vector3(0, 1, 0);
+const WHITE = new Color(0xffffff), UP = new Vector3(0, 1, 0);
+/** The whole plane in its person's colour, as lacquered metal: at this size a coloured tail alone can't be told apart. */
+function painted(o: Object3D, tint: number): Object3D {
+  const how: Record<string, [white: number, metal: number, rough: number]> = { paint: [0.42, 0.55, 0.3], belly: [0.25, 0.6, 0.34], wing: [0.62, 0.7, 0.32], stab: [0.3, 0.6, 0.3], livery: [0, 0.5, 0.26] };
+  o.traverse((x) => {
+    if (!(x instanceof Mesh)) return;
+    const mat = x.material as MeshPhysicalMaterial, h = how[mat.name];
+    if (!h) return;
+    const own = mat.clone(); own.map = null; own.color.setHex(tint).lerp(WHITE, h[0]); own.metalness = h[1]; own.roughness = h[2]; if (own.isMeshPhysicalMaterial) { own.clearcoat = 0.8; own.clearcoatRoughness = 0.12; } x.material = own;
+  });
+  return o;
+}
 
 export class Globe {
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(22, 2, 1, 60);
   private ground: Ground; private planes: [Group, Group] = [new Group(), new Group()]; private trails: ReturnType<typeof contrail>[];
-  private sun = new DirectionalLight(0xfff3df, 3.4); private env: WebGLRenderTarget; private at: [Vector3, Vector3] = [new Vector3(), new Vector3()];
+  private sun = new DirectionalLight(0xfff0d8, 2.3); private env: WebGLRenderTarget; private at: [Vector3, Vector3] = [new Vector3(), new Vector3()];
   private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false;
   private a = new Vector3(); private b = new Vector3(); private f = new Vector3(); private u = new Vector3(); private r = new Vector3(); private m = new Matrix4();
 
@@ -22,20 +33,20 @@ export class Globe {
   constructor(canvas: HTMLCanvasElement, laps: [number, number], secs: number, lost: () => void) {
     this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
     canvas.addEventListener("webglcontextlost", (e) => { if (this.ended) return; e.preventDefault(); this.pause(); lost(); }, { once: true });
-    this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.12; this.gl.setClearColor(0, 0);
+    this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.gl.setClearColor(0, 0);
     const small = Math.min(innerWidth, innerHeight) < 600, long = lengths(laps), sink = sinkFor(Math.max(...long));
     this.big = small ? 0.4 : 0.34;
     this.ground = new Ground(secs, this.big);
-    // Enough to look like a cloud, few enough for a phone: at most 16,000 on a phone and 44,000 on a computer.
-    const each = small ? 3_400 : 7_500, most = small ? 8_000 : 22_000;
-    this.trails = long.map((l, who) => contrail(who as 0 | 1, who ? BLUE : PINK, l, sink, Math.round(Math.min(most, Math.max(260, (l / (Math.PI * 2)) * each)))));
+    // Enough to look like a cloud, few enough for a phone: at most 40,000 on a phone and 90,000 on a computer.
+    const each = small ? 9_000 : 15_000, most = small ? 20_000 : 45_000;
+    this.trails = long.map((l, who) => contrail(who as 0 | 1, who ? BLUE : PINK, l, sink, Math.round(Math.min(most, Math.max(700, (l / (Math.PI * 2)) * each))), this.ground.sun));
     const pm = new PMREMGenerator(this.gl), room = new RoomEnvironment(); this.env = pm.fromScene(room, 0.03); room.dispose(); pm.dispose();
-    this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.75;
-    this.scene.add(this.ground.air, this.ground.body, ...this.trails, ...this.planes, this.sun, new HemisphereLight(0xcfe2ff, 0x1c3a63, 1.1));
+    this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.55;
+    this.scene.add(this.ground.air, this.ground.body, ...this.trails, ...this.planes, this.sun, new HemisphereLight(0xbcd6ff, 0x17335c, 0.4));
   }
   async load(): Promise<void> {
     const [m] = await Promise.all([loadModel("B789"), this.ground.load()]);
-    this.planes.forEach((g, who) => { const o = paintedCopy(m, who ? BLUE : PINK); o.scale.setScalar(this.big / m.length); g.add(o); });
+    this.planes.forEach((g, who) => { const o = painted(paintedCopy(m, who ? BLUE : PINK), who ? BLUE : PINK); o.scale.setScalar(this.big / m.length); g.add(o); });
   }
   size(w: number, h: number): void {
     this.gl.setPixelRatio(Math.min(2, devicePixelRatio || 1)); this.gl.setSize(w, h, false);
@@ -73,7 +84,7 @@ export class Globe {
     if (this.ended) return;
     this.pose(0); this.pose(1);
     this.ground.face(LON - this.t * DRIFT - this.spin, this.at);
-    this.sun.position.copy(this.ground.sun).multiplyScalar(10);
+    this.sun.position.copy(this.ground.sun).multiplyScalar(10).add(this.a.set(0, 4, 5));
     const grown = 1 - (1 - this.opened) ** 3;
     for (const p of this.trails) { p.material.uniforms["t"]!.value = this.t + FROM; p.material.uniforms["grow"]!.value = grown; }
     this.gl.render(this.scene, this.cam);
