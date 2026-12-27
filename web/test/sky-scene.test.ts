@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { placeNames } from "../src/sky/scene/labels";
 import { lightFor } from "../src/sky/scene/light";
 import { landNear } from "../src/sky/scene/packs";
-import { modelFor } from "../src/sky/scene/planes";
+import { modelFor } from "../src/sky/scene/models";
 import { Wet } from "../src/sky/scene/wet";
 
 describe("light", () => {
@@ -39,6 +39,6 @@ describe("rain on the glass", () => {
   });
 });
 it("shows a model only for its own type, and land only where there is some", () => {
-  expect(modelFor("B789")).toBe("B789"); expect(modelFor("C172")).toBeNull(); expect(modelFor(null)).toBeNull();
+  expect(modelFor("B789")).toBe("B789"); expect(modelFor("C172")).toBe("C172"); expect(modelFor("A20N")).toBeNull(); expect(modelFor(null)).toBeNull();
   expect(landNear({ lat: 12.9941, lon: 80.1709 })).not.toBeNull(); expect(landNear({ lat: 51.47, lon: -0.46 })).toBeNull();
 });

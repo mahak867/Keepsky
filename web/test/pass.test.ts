@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { passFacts } from "../src/flights/pass/facts";
 import { hasModel } from "../src/flights/plane/models";
-import { modelFor } from "../src/sky/scene/planes";
+import { modelFor } from "../src/sky/scene/models";
 import { flight, T } from "./helpers";
 
 const f = { ...flight({ dep: T }), seat: "32A", bookingCode: "QX7ABC", notes: "aisle" };

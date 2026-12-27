@@ -52,7 +52,9 @@ describe("sky", () => {
     await open("sky/SkyPage");
     fireEvent.click(within(screen.getByRole("region", { name: "Planes, nearest first" })).getAllByRole("button")[0]!);
     expect(await screen.findByText(/This plane is made up/)).toBeTruthy();
-    expect(screen.getByText("Above horizon")).toBeTruthy(); expect(screen.getByText(/^Look (north|south|east|west)/)).toBeTruthy();
+    const doing = screen.getByRole("region", { name: "What it is doing" }).textContent ?? "";
+    for (const fact of [/(Climbing|Descending|Level)/, /ft/, /km\/h/, /flying (north|south|east|west)/, /° up/, /registration CT-/]) expect(doing).toMatch(fact);
+    expect(screen.getByText(/^Look (north|south|east|west)/)).toBeTruthy();
   });
   it("filters by kind and goes back to all", async () => {
     await open("sky/SkyPage");

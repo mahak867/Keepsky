@@ -97,33 +97,33 @@ enum SkySample {
             GeoMath.destination(from: observer, bearingDeg: bearing, distanceKm: km)
         }
         return [
-            SkyPlane(id: "a1c0d1", callsign: "VLA12", registration: "N812VL", typeCode: "B789", coordinate: at(296, 9),
+            SkyPlane(id: "a1c0d1", callsign: "VLA12", registration: "CT-VLA", typeCode: "B789", coordinate: at(296, 9),
                      altitudeFt: 11_500, trackDeg: 275, groundSpeedKt: 310, onGround: false, reportedAt: now,
                      verticalRateFpm: 2_200, squawk: "2614"),
-            SkyPlane(id: "a2b3c4", callsign: "UAL1544", registration: "N37502", typeCode: "B38M", coordinate: at(40, 14),
+            SkyPlane(id: "a2b3c4", callsign: "HLN154", registration: "CT-HLC", typeCode: "B38M", coordinate: at(40, 14),
                      altitudeFt: 6_200, trackDeg: 120, groundSpeedKt: 240, onGround: false, reportedAt: now,
                      verticalRateFpm: 1_800),
-            SkyPlane(id: "ab12ef", callsign: "ASA331", registration: "N928AK", typeCode: "B739", coordinate: at(155, 22),
+            SkyPlane(id: "ab12ef", callsign: "VLA331", registration: "CT-VLD", typeCode: "B739", coordinate: at(155, 22),
                      altitudeFt: 23_000, trackDeg: 330, groundSpeedKt: 420, onGround: false, reportedAt: now,
                      verticalRateFpm: -1_500, squawk: "4521"),
-            SkyPlane(id: "a7f001", callsign: "SWA2210", registration: "N8710M", typeCode: "B38M", coordinate: at(215, 31),
+            SkyPlane(id: "a7f001", callsign: "CBX221", registration: "CT-CBZ", typeCode: "B38M", coordinate: at(215, 31),
                      altitudeFt: 35_000, trackDeg: 140, groundSpeedKt: 455, onGround: false, reportedAt: now,
                      verticalRateFpm: 0),
-            SkyPlane(id: "a0c9e2", callsign: "N172SF", registration: "N172SF", typeCode: "C172", coordinate: at(340, 5),
+            SkyPlane(id: "a0c9e2", callsign: "CTPIP", registration: "CT-PIP", typeCode: "C172", coordinate: at(340, 5),
                      altitudeFt: 2_400, trackDeg: 20, groundSpeedKt: 105, onGround: false, reportedAt: now),
-            SkyPlane(id: "a4d5e6", callsign: "DAL481", registration: "N381DN", typeCode: "A321", coordinate: at(95, 40),
+            SkyPlane(id: "a4d5e6", callsign: "HLN481", registration: "CT-HLB", typeCode: "A321", coordinate: at(95, 40),
                      altitudeFt: 29_000, trackDeg: 260, groundSpeedKt: 440, onGround: false, reportedAt: now,
                      verticalRateFpm: -64),
             // Coming straight at you, low and descending: it passes nearly overhead in about 20 s, for the heads-up.
-            SkyPlane(id: "a5e7f2", callsign: "SKW5521", registration: "N621SK", typeCode: "E75L", coordinate: at(250, 2.3),
+            SkyPlane(id: "a5e7f2", callsign: "CBX552", registration: "CT-CBX", typeCode: "E75L", coordinate: at(250, 2.3),
                      altitudeFt: 7_000, trackDeg: 70, groundSpeedKt: 220, onGround: false, reportedAt: now,
                      verticalRateFpm: -900),
             // A helicopter low over the bay (emitter category A7) and a military transport (adsb.fi's military
             // flag), so every filter chip has planes in the sample sky.
-            SkyPlane(id: "a3b7c8", callsign: "N135LF", registration: "N135LF", typeCode: "EC35", coordinate: at(128, 11),
+            SkyPlane(id: "a3b7c8", callsign: "CTLIF", registration: "CT-LIF", typeCode: "EC35", coordinate: at(128, 11),
                      altitudeFt: 1_500, trackDeg: 40, groundSpeedKt: 100, onGround: false, reportedAt: now,
                      verticalRateFpm: 0, emitterCategory: "A7"),
-            SkyPlane(id: "ae5c21", callsign: "RCH871", registration: nil, typeCode: "C17", coordinate: at(262, 33),
+            SkyPlane(id: "ae5c21", callsign: "CTGRD", registration: nil, typeCode: "C17", coordinate: at(262, 33),
                      altitudeFt: 18_000, trackDeg: 200, groundSpeedKt: 400, onGround: false, reportedAt: now,
                      verticalRateFpm: 0, emitterCategory: "A5", dbFlags: 1),
         ]

@@ -4,7 +4,8 @@ import { Color, DirectionalLight, Group, HemisphereLight, LinearMipmapLinearFilt
 import { bearing, sunAltitude, subsolarPoint, type Coord } from "../core/geo";
 import { shadow } from "../sky/scene/glsl";
 import { lightFor } from "../sky/scene/light";
-import { loadModel, modelFor, paintedCopy } from "../sky/scene/planes";
+import { modelFor } from "../sky/scene/models";
+import { loadModel, paintedCopy } from "../sky/scene/planes";
 
 export const hasModel = (type?: string | null): boolean => modelFor(type) !== null;
 const DEG = Math.PI / 180, BOX = 260, /** How far the camera leans back from straight above. */ LEAN = 40;

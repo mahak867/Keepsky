@@ -111,8 +111,8 @@ shot sky-07-list dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.s
 # The details on a known route (the whole route framed, its progress and times) scrolled to height and speed seen this
 # session, then a plane on an unknown route (its path while you watched and a heading arrow) at the top and scrolled.
 shot sky-detail-map-01-known-route-history dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail VLA12 -keepsky.shot.skydetailpart history
-shot sky-detail-map-02-unknown-route dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail DAL481
-shot sky-detail-map-03-unknown-route-history light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail DAL481 -keepsky.shot.skydetailpart history
+shot sky-detail-map-02-unknown-route dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail HLN481
+shot sky-detail-map-03-unknown-route-history light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail HLN481 -keepsky.shot.skydetailpart history
 # Live page, year recap and Siri: the Live page sheet for the flight in the air with a made-up page (nothing is sent),
 # the Year in review story on its last card (the year on one card), and what Siri says and shows for the demo trip.
 shot share-01-live-page-sheet dark -keepsky.shot.tab flights -keepsky.shot.livepage YES

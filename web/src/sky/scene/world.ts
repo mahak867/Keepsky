@@ -6,6 +6,7 @@ import {
 } from "three";
 import { cloud, curtain, dome, glass, land, ribbon, shadow } from "./glsl";
 import { lightFor } from "./light";
+import { pictures, pose } from "./pictures";
 import { loadModel, paintedCopy } from "./planes";
 import { Wet } from "./wet";
 
@@ -36,13 +37,17 @@ function noisePicture(n = 256): DataTexture {
   return t;
 }
 interface Line { mesh: Mesh; mat: ShaderMaterial }
-interface Flying { spec: Craft; body: Group; shade: Mesh; shadeMat: ShaderMaterial; trail: Line; drop: Line; model: string | null; length: number; loaded: boolean }
+interface Flying { spec: Craft; body: Group; shade: Mesh; shadeMat: ShaderMaterial; trail: Line; drop: Line; model: string | null; length: number; reach: number; loaded: boolean }
 
 export class World {
   readonly camera = new PerspectiveCamera(38, 1, 0.5, 900);
   /** Where the camera stands: which way it faces, how steeply it looks down, and how far off. */
   view = { heading: 0, down: 27, far: 86 };
-  /** Followed from close by, when someone picks a plane. */ follow: string | null = null;
+  /** Seen from close by, when someone picks a plane. */ follow: string | null = null;
+  /** Where the middle of the view and a picked plane sit on the screen, and how wide the plane is, as shares of it. */
+  frame_ = { x: 0.5, y: 0.5, plane: { x: 0.5, y: 0.5, wide: 0.6 } };
+  /** How far a picked plane has been turned by hand. */ orbit = { by: 0, down: 0 };
+  private small = new Scene(); private smallCam = new PerspectiveCamera(14, 300 / 176, 1, 9000); private smallSun = new DirectionalLight(0xfff1e0, 2.6); private smallSky = new HemisphereLight(0xffffff, 0x8a93a6, 1.5);
   private aim = new Vector3(0, 3, 0); private near = 0;
   onDraw: ((seen: Seen[]) => void) | null = null;
   private gl: WebGLRenderer; private scene = new Scene(); private size = new Vector2(1, 1); private crafts = new Map<string, Flying>(); private shapes = new Map<string, Texture>();
@@ -52,14 +57,14 @@ export class World {
   private whole: WebGLRenderTarget | null = null; private dropMap: WebGLRenderTarget | null = null; private wet: Wet | null = null; private mist: DataTexture | null = null; private pane = new Scene(); private paneMat: ShaderMaterial; private beads = new Scene(); private bead: Mesh; private flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   /** Which way is down on the glass. */ lean = { x: 0.05, y: 1 };
   constructor(canvas: HTMLCanvasElement, pack: Pack, private calm: boolean, private ready: () => void) {
-    this.gl = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
       noise: { value: noise as Texture }, zenith: { value: new Color() }, horizon: { value: new Color() }, sunColour: { value: new Color() }, sunAt: { value: new Vector3(0, 1, 0) }, power: { value: 1 }, rain: { value: 0 }, fill: { value: 1 }, ground: { value: 1 }, cover: { value: 0.3 }, time: { value: 0 }, wind: { value: new Vector2() },
       far_: { value: blank as Texture }, near_: { value: blank as Texture }, high: { value: flat0 as Texture }, half_: { value: HALF }, inner: { value: INNER }, top: { value: pack.top }, dpr: { value: 1 },
     };
-    const u = this.u;
+    const u = this.u; this.smallSun.position.set(-0.7, 0.9, 0.8); this.small.add(this.smallSun, this.smallSky);
     this.dome = new Mesh(new SphereGeometry(1, 40, 24), new ShaderMaterial({ vertexShader: dome.vertex, fragmentShader: dome.fragment, uniforms: u, side: DoubleSide, depthWrite: false })); this.dome.frustumCulled = false; this.dome.renderOrder = -9;
     const floor = new PlaneGeometry(HALF * 2, HALF * 2, 200, 200).rotateX(-Math.PI / 2), ground = new Mesh(floor, new ShaderMaterial({ vertexShader: land.vertex, fragmentShader: land.fragment, uniforms: u })); ground.frustumCulled = false;
     this.clouds = new Mesh(this.sheets(), new ShaderMaterial({ vertexShader: cloud.vertex, fragmentShader: cloud.fragment, uniforms: { ...u, half_: { value: CLOUDS }, base: { value: 1.5 }, thick: { value: 1.9 } }, transparent: true, depthWrite: false, side: DoubleSide })); this.clouds.frustumCulled = false; this.clouds.renderOrder = 4;
@@ -108,6 +113,8 @@ export class World {
     const t = this.paneMat.uniforms; (t["tint"]!.value as Color).setRGB(...l.horizon).multiplyScalar(0.75).convertLinearToSRGB(); (t["lean"]!.value as Vector2).set(Math.max(-0.5, Math.min(0.5, 0.08 + s.wind.kmh / 220)), 1);
     this.hang(); const key = `${Math.round(s.sun.up)}|${Math.round(s.sun.bearing / 4)}|${s.rain.toFixed(1)}`;
     if (key !== this.envFor) { this.envFor = key; const air = new Scene(), d = new Mesh(this.dome.geometry, this.dome.material); d.frustumCulled = false; air.add(d); this.env?.dispose(); this.env = this.pm.fromScene(air, 0.01, 0.1, 900); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill; }
+    // By night a plane still catches a little moonlight, or nobody could see it.
+    const dark = 1 - Math.min(1, l.power / 0.7); this.sun.intensity += dark * 0.9; if (dark > 0) this.sun.color.lerp(new Color(0xbfd2ff), dark); this.sky.intensity += dark * 0.55; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill + dark * 0.9;
     this.ask();
   }
   /** Hangs the rain under the thickest cloud. */
@@ -125,13 +132,13 @@ export class World {
       if (!f) {
         const shadeMat = new ShaderMaterial({ vertexShader: shadow.vertex, fragmentShader: shadow.fragment, uniforms: { shape: { value: null }, soft: { value: 0 }, strength: { value: 0 } }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 });
         const shade = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), shadeMat); shade.visible = false; shade.renderOrder = 1;
-        f = { spec: c, body: new Group(), shade, shadeMat, trail: this.line(0xffffff, 1.5, 6), drop: this.line(0xffffff, 0.8, 5), model: null, length: 60, loaded: false };
+        f = { spec: c, body: new Group(), shade, shadeMat, trail: this.line(0xffffff, 1.5, 6), drop: this.line(0xffffff, 0.8, 5), model: null, length: 60, reach: 60, loaded: false };
         this.crafts.set(c.id, f); this.scene.add(f.body, shade);
       }
       f.spec = c;
       if (c.model && f.model !== c.model) {
         const mine = f; mine.model = c.model;
-        void loadModel(c.model).then((m) => { if (mine.model !== c.model || this.ended) return; const o = paintedCopy(m, c.accent); mine.body.clear(); mine.body.add(o); mine.length = m.length; mine.loaded = true; mine.shadeMat.uniforms["shape"]!.value = this.shapeOf(c.model!, m.root); this.ask(); }, () => undefined);
+        void loadModel(c.model).then((m) => { if (mine.model !== c.model || this.ended) return; const o = paintedCopy(m, c.accent); mine.body.clear(); mine.body.add(o); mine.length = m.length; mine.reach = m.reach; mine.loaded = true; mine.shadeMat.uniforms["shape"]!.value = this.shapeOf(c.model!, m.root); this.ask(); }, () => undefined);
       }
       f.body.rotation.set(0, 0, 0); f.body.rotation.order = "YXZ"; const a = (c.track ?? 0) * DEG; f.body.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); f.body.rotation.z = -c.pitch * DEG;
       this.draw(f.trail, [...c.trail.map(([x, y, z]): [number, number, number] => [x, y, -z]), [c.x, c.y, -c.z]], (t) => t * t * 0.9);
@@ -155,24 +162,45 @@ export class World {
     this.frame = 0; if (this.ended) return;
     const t = performance.now(), dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
     if (!this.calm) this.u.time.value += dt;
-    this.look(dt); const seen = this.place(), rain = this.shot.rain > 0.02;
+    this.portrait(); this.look(dt); const seen = this.place(), rain = this.shot.rain > 0.02;
     if (rain) this.throughGlass(this.calm ? 0 : dt); else this.gl.render(this.scene, this.camera);
     this.onDraw?.(seen);
     if (!this.calm && !document.hidden) this.ask();
   };
-  private look(dt: number): void {
-    const portrait = this.size.x < this.size.y, f = this.follow ? this.crafts.get(this.follow)?.spec : undefined, to = f ? new Vector3(f.x, f.y - 0.6, -f.z) : new Vector3(0, portrait ? 3 : 5, 0), by = this.calm ? 1 : 1 - Math.exp(-dt * 2.6);
-    // It glides to a picked plane and back.
-    this.aim.lerp(to, by); this.near += ((f ? 1 : 0) - this.near) * by;
-    const { heading, down } = this.view, far = this.view.far * (1 - 0.68 * this.near), a = heading * DEG, d = (down - 6 * this.near) * DEG, c = this.camera;
-    c.position.set(this.aim.x - Math.sin(a) * Math.cos(d) * far, this.aim.y + Math.sin(d) * far, this.aim.z + Math.cos(a) * Math.cos(d) * far); c.up.set(0, 1, 0); c.lookAt(this.aim); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  /** One picture for the list, drawn in a corner of the canvas and copied out before the sky is drawn over it. */
+  private portrait(): void {
+    for (const [id, p] of pictures) {
+      const f = this.crafts.get(id); if (!f?.loaded || !p.el.isConnected) continue;
+      const c = f.spec, { key, turn, over } = pose(f.model!, c.accent, c.x, c.y, c.z, c.track); if (key === p.done) continue;
+      const w = 150, h = 88, dpr = this.gl.getPixelRatio(); if (this.size.x < w || this.size.y < h) return;
+      const o = f.body.children[0]!; f.body.remove(o); this.small.add(o);
+      // The nose is at -x: turned so that 0 flies away from you and 90 to the right.
+      const a = turn * DEG, e = Math.max(-2, Math.min(38, over)) * DEG, far = f.reach * 2.72; o.rotation.set(0, -Math.PI / 2 - a, 0);
+      this.smallCam.position.set(0, -Math.sin(e) * far, Math.cos(e) * far); this.smallCam.lookAt(0, 0, 0); this.small.environment = this.scene.environment; this.small.environmentIntensity = 0.55;
+      this.gl.setClearColor(0, 0); this.gl.setViewport(0, this.size.y - h, w, h); this.gl.setScissor(0, this.size.y - h, w, h); this.gl.setScissorTest(true); this.gl.clear(); this.gl.render(this.small, this.smallCam); this.gl.setScissorTest(false); this.gl.setViewport(0, 0, this.size.x, this.size.y);
+      o.rotation.set(0, 0, 0); this.small.remove(o); f.body.add(o);
+      p.el.width = w * dpr; p.el.height = h * dpr; p.el.getContext("2d")?.drawImage(this.gl.domElement, 0, 0, w * dpr, h * dpr, 0, 0, w * dpr, h * dpr); p.done = key; p.el.dataset["ready"] = "";
+      if (this.calm) this.ask();
+      return;
+    }
   }
+  private look(dt: number): void {
+    const portrait = this.size.x < this.size.y, f = this.follow ? this.crafts.get(this.follow)?.spec : undefined, to = f ? new Vector3(f.x, f.y, -f.z) : new Vector3(0, portrait ? 3 : 5, 0), by = this.calm ? 1 : 1 - Math.exp(-dt * 2.4);
+    // It glides to a picked plane and back.
+    this.aim.lerp(to, by); this.near += ((f ? 1 : 0) - this.near) * by; if (this.near < 0.002) this.near = 0;
+    if (f) this.side = Math.atan2(f.x, f.z) / DEG;
+    const { heading, down } = this.view, n = this.near, far = Math.exp(Math.log(this.view.far) * (1 - n) + Math.log(7.5) * n), way = ((this.side + this.orbit.by - heading + 540) % 360) - 180;
+    const a = (heading + way * n) * DEG, d = (down * (1 - n) + Math.max(3, Math.min(60, 13 + this.orbit.down)) * n) * DEG, c = this.camera, { x: w, y: h } = this.size, p = this.frame_;
+    c.position.set(this.aim.x - Math.sin(a) * Math.cos(d) * far, Math.max(0.5, this.aim.y + Math.sin(d) * far), this.aim.z + Math.cos(a) * Math.cos(d) * far); c.up.set(0, 1, 0); c.lookAt(this.aim);
+    c.setViewOffset(w, h, (0.5 - (p.x + (p.plane.x - p.x) * n)) * w, (0.5 - (p.y + (p.plane.y - p.y) * n)) * h, w, h); c.updateMatrixWorld();
+  }
+  /** Which way a picked plane is from you. */ private side = 0;
   /** Puts each plane and its shadow in place. A plane keeps its size on the screen, and big types stay bigger than small ones. */
   private place(): Seen[] {
     const out: Seen[] = [], v = new Vector3(), s = this.u.sunAt.value, perPixel = (2 * Math.tan((this.camera.fov * DEG) / 2)) / this.size.y, big = Math.min(this.size.x, 620) / 390;
     for (const [id, f] of this.crafts) {
       const c = f.spec; f.body.position.set(c.x, c.y, -c.z);
-      const away = f.body.position.distanceTo(this.camera.position), px = (28 + f.length * 0.78) * (0.8 + 0.2 * big) * (c.chosen ? 1 + 1.1 * this.near : 1) * Math.max(0.72, Math.min(1.25, 80 / away)), k = (px * perPixel * away) / f.length;
+      const away = f.body.position.distanceTo(this.camera.position), usual = (28 + f.length * 0.78) * (0.8 + 0.2 * big) * Math.max(0.72, Math.min(1.25, 80 / away)), hero = this.size.x * this.frame_.plane.wide * Math.min(1, 0.62 + f.length / 120), px = c.chosen ? usual + (hero - usual) * this.near : usual * (1 - 0.6 * this.near), k = (px * perPixel * away) / f.length;
       f.body.scale.setScalar(k);
       const lift = c.y / Math.max(s.y, 0.34), day = Math.min(1, this.u.power.value / 2); f.shade.visible = f.loaded && day > 0.05;
       f.shade.position.set(c.x - s.x * lift, 0.05, -c.z - s.z * lift); f.shade.scale.setScalar(k * 88); f.shade.rotation.y = f.body.rotation.y; f.shade.renderOrder = 1;

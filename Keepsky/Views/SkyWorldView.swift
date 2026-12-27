@@ -22,7 +22,8 @@ struct SkyWeather: Equatable {
 /// Which model stands for a type. Only true matches: a type with no model of its own isn't shown as another.
 enum SkyPlaneModel {
     private static let same: [String: String] = ["B789": "B789", "A21N": "A21N", "A321": "A321", "A359": "A359", "B77W": "B77W",
-                                                 "B38M": "B38M", "B739": "B739", "E75L": "E75L", "E75S": "E75L"]
+                                                 "B38M": "B38M", "B739": "B739", "E75L": "E75L", "E75S": "E75L",
+                                                 "AT76": "AT76", "C172": "C172", "EC35": "EC35"]
     static func name(_ type: String?) -> String? { type.flatMap { same[$0.uppercased()] } }
 
     @MainActor private static var loaded: [String: SCNNode] = [:]
@@ -208,12 +209,22 @@ private struct SkyNames: View {
         return SkyText.altitude(p.altitudeFt) + (r > 200 ? " ↑" : r < -200 ? " ↓" : "")
     }
 
+    /// The room a plane's own picture takes, so no name lies over a wing or a tail.
+    private struct Reach {
+        var w: CGFloat, h: CGFloat, big: CGFloat
+        func insetBy(_ p: CGPoint) -> CGRect { CGRect(x: p.x - w / 2, y: p.y - h / 2, width: w, height: h) }
+    }
+    private func reach(_ s: SkySighting) -> Reach {
+        guard SkyPlaneModel.name(s.plane.typeCode) != nil else { return Reach(w: 20, h: 20, big: -8) }
+        return s.id == focusID ? Reach(w: 104, h: 66, big: 20) : Reach(w: 76, h: 46, big: 8)
+    }
+
     private func layout(_ list: [(s: SkySighting, at: CGPoint)]) -> [String: CGPoint] {
-        var used: [CGRect] = list.map { CGRect(x: $0.at.x - 24, y: $0.at.y - 14, width: 48, height: 28) }, out: [String: CGPoint] = [:]
+        var used: [CGRect] = list.map { reach($0.s).insetBy($0.at) }, out: [String: CGPoint] = [:]
         if let you = camera.project(.init(east: 0, up: 0, north: 0)) { used.append(CGRect(x: you.at.x - 13, y: you.at.y - 13, width: 26, height: 26)) }
         let area = CGRect(origin: .zero, size: camera.size).insetBy(dx: 6, dy: 6)
         for item in list {
-            let w = max(CGFloat(SkyChartLabel.text(item.s).count) * 9 + 4, 66), h: CGFloat = 31, big: CGFloat = item.s.id == focusID ? 12 : 0
+            let w = max(CGFloat(SkyChartLabel.text(item.s).count) * 9 + 4, 66), h: CGFloat = 31, big = reach(item.s).big
             for c in [CGPoint(x: item.at.x, y: item.at.y + 34 + big), CGPoint(x: item.at.x, y: item.at.y - 34 - big), CGPoint(x: item.at.x + 34 + big + w / 2, y: item.at.y), CGPoint(x: item.at.x - 34 - big - w / 2, y: item.at.y)] {
                 let r = CGRect(x: c.x - w / 2, y: c.y - h / 2, width: w, height: h)
                 if area.contains(r), !used.contains(where: { $0.intersects(r) }) { used.append(r); out[item.s.id] = c; break }
@@ -324,9 +335,9 @@ struct SkyAirScene: UIViewRepresentable {
             let low = max(0, min(1, up / 18)), bright = max(0, min(1, (up + 4) / 12)), clear = 1 - rain * 0.86
             sun.simdLook(at: -SIMD3<Float>(to), up: [0, 1, 0], localFront: [0, 0, -1])
             sun.light?.color = UIColor(red: 1, green: 0.78 + 0.18 * low, blue: 0.55 + 0.36 * low, alpha: 1)
-            sun.light?.intensity = CGFloat(1_500 * bright * clear + 130)
+            sun.light?.intensity = CGFloat(1_500 * bright * clear + 130 + 520 * (1 - bright))
             scene.lightingEnvironment.contents = Self.air(up: up, towards: to, rain: rain)
-            scene.lightingEnvironment.intensity = CGFloat(1.1 + 0.9 * bright)
+            scene.lightingEnvironment.intensity = CGFloat(2.6 - 0.6 * bright)
         }
 
         /// What the paint and windows give back: the sky above, the ground below, and a soft sun.

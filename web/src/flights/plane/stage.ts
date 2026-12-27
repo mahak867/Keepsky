@@ -1,7 +1,8 @@
 // A small studio for one plane: soft boxes for long reflections along the body, a polished floor that mirrors it, and
 // a soft shadow. Draws only while something moves.
 import { Color, DirectionalLight, Fog, Group, Mesh, MeshBasicMaterial, BoxGeometry, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, ACESFilmicToneMapping, Box3, WebGLRenderer, type Object3D } from "three";
-import { loadModel, modelFor, paintedCopy } from "../../sky/scene/planes";
+import { modelFor } from "../../sky/scene/models";
+import { loadModel, paintedCopy } from "../../sky/scene/planes";
 
 const LOOKS = {
   dark: { ground: 0x0d1626, studio: 0x070b14, key: 11, fill: 3.2, floor: 0.8, shadow: 0.55, sun: 1.5 },

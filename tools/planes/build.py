@@ -49,6 +49,30 @@ SPECS = {
         engine=dict(y=4.1, x=10.6, z=-1.5, r=.79, length=2.6, core=1.2, chevrons=0), doors=[4.4, 23.4], windows=(5.6, 22.6, .4), window=(.25, .38)),
 }
 
+# High wings and propellers. "body" gives the fuselage as (x, top, bottom, half width) where a tube with two ends won't do.
+SPECS["AT76"] = dict(
+    length=27.17, half_w=1.4325, half_h=1.38, nose_len=4.3, nose_z=-.42, tail_from=17.6, tail_top=1.15, tail_low=.75, high=True,
+    wing=[(0, 11.35, 2.75, 1.42, .17), (4.9, 11.35, 2.75, 1.44, .17), (12.9, 11.95, 1.6, 1.72, .13), (13.4, 12.1, 1.35, 1.74, .11), (13.53, 12.35, .8, 1.74, .1)],
+    stab=[(0, 24.6, 1.95, 5.32, .11), (3.3, 25.1, 1.2, 5.36, .11), (3.65, 25.3, .8, 5.37, .1)],
+    fin=[(1.0, 18.9, 6.2, .04), (1.7, 20.9, 4.6, .11), (5.2, 24.2, 2.35, .11), (5.5, 24.35, 2.1, .08)],
+    prop=dict(y=4.05, x=9.0, z=1.02, r=1.965, blades=6, cowl=[(.0, .30, .30), (.5, .42, .52), (1.6, .5, .66), (3.4, .5, .66), (5.4, .36, .42), (6.6, .06, .06)]),
+    doors=[4.6, 19.0], windows=(5.8, 18.2, .4), window=(.27, .38), pods=dict(x0=10.4, x1=16.6, y=1.35, z=-1.02, r=.62))
+SPECS["C172"] = dict(
+    length=8.28, half_w=.54, half_h=.63, nose_len=1.5, nose_z=-.1, tail_from=4.2, tail_top=.14, tail_low=.0, high=True, boxy=.72,
+    body=[(.24, .1, -.34, .28), (.34, .16, -.42, .37), (.8, .24, -.5, .45), (1.55, .3, -.55, .53), (1.75, .36, -.56, .54), (2.35, .7, -.56, .55), (2.7, .74, -.56, .55), (3.6, .7, -.54, .52), (4.5, .4, -.42, .41), (6.0, .26, -.18, .23), (7.5, .18, .0, .1), (8.05, .15, .06, .05)],
+    wing=[(0, 2.1, 1.63, .72, .13), (2.7, 2.1, 1.63, .78, .13), (5.25, 2.3, 1.16, .84, .11), (5.5, 2.45, .8, .85, .09)],
+    stab=[(0, 6.75, 1.35, .1, .09), (1.55, 7.05, .88, .1, .09), (1.7, 7.2, .6, .1, .08)],
+    fin=[(.1, 5.7, 2.1, .04), (.4, 6.55, 1.4, .09), (1.6, 7.4, .82, .09), (1.72, 7.5, .68, .08)],
+    prop=dict(y=0, x=.16, z=-.1, r=.95, blades=2, cowl=None), doors=[], windows=(0, 0, 0), window=(0, 0),
+    legs=True)
+
+SPECS["EC35"] = dict(
+    length=10.2, half_w=.8, half_h=1.0, nose_len=1.5, nose_z=-.4, tail_from=5.0, tail_top=.5, tail_low=.24, high=True, boxy=.82,
+    body=[(0, -.36, -.52, .12), (.12, -.12, -.7, .34), (.4, .16, -.84, .54), (.9, .55, -.94, .7), (1.5, .86, -.99, .78), (2.4, 1.02, -1.0, .8), (3.6, 1.0, -.98, .78), (4.4, .92, -.74, .62), (5.2, .74, -.14, .36), (6.1, .62, .12, .22), (8.0, .55, .22, .17), (8.95, .5, .24, .13)],
+    wing=[(0, 6.95, .62, .4, .1), (1.2, 6.95, .56, .4, .1), (1.3, 7.0, .4, .4, .08)], stab=[(0, 7.1, .3, .4, .1), (.2, 7.1, .3, .4, .1)],
+    fin=[(-.62, 9.05, .7, .1), (-.2, 8.75, 1.3, .16), (.9, 8.8, 1.25, .16), (1.3, 9.15, .8, .1), (2.0, 9.6, .52, .09)],
+    doors=[], windows=(0, 0, 0), window=(0, 0), rotor=dict(x=3.15, z=1.95, r=5.1, blades=4))
+
 # The same wings and tail on an older or longer sister.
 def shift(st, at, by): return [tuple(v + by if i == at else v for i, v in enumerate(q)) for q in st]
 SPECS["A321"] = {**SPECS["A21N"], "engine": dict(y=5.75, x=15.0, z=-1.85, r=1.03, length=3.6, core=1.4, chevrons=0)}
@@ -59,6 +83,10 @@ SPECS["B739"] = {**_m, "length": 42.1, "tail_from": 28.98, "wing": shift([w for 
 def outline(s, x):
     """Top, bottom and half width of the fuselage at x."""
     L, H, W = s["length"], s["half_h"], s["half_w"]
+    if "body" in s:
+        b = s["body"]; x = min(max(x, b[0][0]), b[-1][0])
+        for p, q in zip(b, b[1:]):
+            if p[0] <= x <= q[0]: t = (x - p[0]) / (q[0] - p[0]); return tuple(p[i] + (q[i] - p[i]) * t for i in (1, 2, 3))
     top, low, w = H, -H, W
     if x < s["nose_len"]:
         a = max(0.0, x / s["nose_len"])
@@ -92,12 +120,14 @@ def fuselage(s, mats):
     xs = [s["nose_len"] * (i / 22) ** 2.1 for i in range(23)]
     xs += [s["nose_len"] + (s["tail_from"] - s["nose_len"]) * i / 10 for i in range(1, 11)]
     xs += [s["tail_from"] + (L - s["tail_from"]) * i / 18 for i in range(1, 19)]
+    if "body" in s: xs = sorted({p[0] for p in s["body"]} | {s["body"][0][0] + (s["body"][-1][0] - s["body"][0][0]) * i / 40 for i in range(41)})
+    bx = s.get("boxy", 1); rnd = lambda q: math.copysign(abs(q) ** bx, q)
     v, f, u = [], [], []
     for x in xs:
         t, l, w = outline(s, x); zc, h = (t + l) / 2, max((t - l) / 2, .002); w = max(w, .002)
         for k in range(n):
             a = 2 * math.pi * k / n   # 0 at the top, round by the right side
-            v.append((x, w * math.sin(a), zc + h * math.cos(a)))
+            v.append((x, w * rnd(math.sin(a)), zc + h * rnd(math.cos(a))))
     for i in range(len(xs) - 1):
         for k in range(n):
             j = (k + 1) % n
@@ -105,6 +135,7 @@ def fuselage(s, mats):
             a, b = k / n, (k + 1) / n
             u.append([(xs[i] / L, a), (xs[i] / L, b), (xs[i + 1] / L, b), (xs[i + 1] / L, a)])
     e = len(xs) - 1; f.append(tuple(e * n + k for k in range(n))); u.append([(1, .5)] * n)
+    if "body" in s: f.append(tuple(range(n))[::-1]); u.append([(xs[0] / L, .5)] * n)
     return mesh("fuselage", v, f, u, mats)
 
 def airfoil(n=13):
@@ -185,6 +216,91 @@ def engine(s, side, M):
     f = [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)]
     mesh("pylon", v, f, None, [M["grey"]], sharp=30)
 
+def rod(name, a, b, r, M, flat=1.0, seg=10):
+    """A strut or a leg between two points, thinner across than along when flat is under 1."""
+    v, f = [], []
+    for x, y, z in (a, b): v += [(x + r * math.cos(2 * math.pi * k / seg), y, z + r * flat * math.sin(2 * math.pi * k / seg)) for k in range(seg)]
+    f = [(k, (k + 1) % seg, seg + (k + 1) % seg, seg + k) for k in range(seg)]
+    return mesh(name, v, f, None, [M])
+
+def prop(s, side, M):
+    p = s["prop"]; x, y, z, r = p["x"], p["y"] * side, p["z"], p["r"]
+    if p["cowl"]:
+        v, f, n = [], [], 28
+        for dx, w, h in p["cowl"]: v += [(x + .35 + dx, y + w * math.copysign(abs(math.sin(a)) ** .85, math.sin(a)), z - (h - .3) * .45 + h * math.cos(a)) for a in (2 * math.pi * k / n for k in range(n))]
+        for i in range(len(p["cowl"]) - 1): f += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
+        mesh("cowl", v, f, None, [M["livery"]])
+        ring("intake", x + .36, y, z - .32, [(.02, .02), (.0, .17), (.2, .2)], [M["dark"]], 18)
+        ring("exhaust", x + 5.2, y + .36 * side, z + .05, [(0, .17), (.7, .15), (.66, .02)], [M["hot"]], 14)
+    k = r / 1.965
+    ring("spinner", x, y, z, [(-.42 * k, .01), (-.3 * k, .13 * k), (0, .26 * k), (.34 * k, .31 * k), (.36 * k, .02)], [M["metal"]], 20)
+    v, f = [], []
+    for b in range(p["blades"]):
+        a = 2 * math.pi * (b + .22) / p["blades"]
+        for i, (q, c, tw) in enumerate([(.12, .07, 1.1), (.3, .115, .9), (.6, .13, .6), (.88, .11, .42), (1.0, .05, .36)]):
+            for sx, sg in ((-1, -1), (1, 1)):
+                o = sx * c * r * .5; dx, dt = o * math.sin(tw), o * math.cos(tw)
+                v.append((x + .1 * k + dx, y + r * q * math.sin(a) + dt * math.cos(a), z + r * q * math.cos(a) - dt * math.sin(a)))
+        o = len(v) - 10; f += [(o + 2 * i, o + 2 * i + 1, o + 2 * i + 3, o + 2 * i + 2) for i in range(4)]
+    mesh("blades", v, f, None, [M["dark"]])
+
+def pods(s, M):
+    """The ATR's wheel fairings on the lower sides."""
+    p = s["pods"]
+    for side in (1, -1):
+        ln = p["x1"] - p["x0"]; ring("pod", p["x0"], p["y"] * side * .84, p["z"], [(ln * t, max(.01, p["r"] * math.sin(math.pi * t) ** .5)) for t in (i / 14 for i in range(15))], [M["belly"]], 20)
+
+def legs(M):
+    for side in (1, -1):
+        rod("strut", (2.62, .5 * side, -.42), (2.72, 2.62 * side, .7), .09, M["grey"], .35)
+        rod("leg", (3.0, .42 * side, -.5), (3.18, 1.2 * side, -1.12), .08, M["grey"], .4)
+        tyre(3.2, 1.27 * side, -1.16, .23, M)
+    rod("fork", (1.12, 0, -.45), (1.0, 0.001, -1.1), .05, M["metal"]); tyre(1.0, 0, -1.2, .19, M)
+
+def helicopter(s, M):
+    """Engine cover, mast and blades, the fan in the tail, end plates and skids."""
+    R = s["rotor"]; ln = 3.5
+    ring("cover", 1.75, 0, .98, [(ln * t, max(.01, .5 * math.sin(math.pi * min(1, t * 1.02)) ** .5)) for t in (i / 14 for i in range(15))], [M["livery"]], 24)
+    for side in (1, -1): ring("exhaust", 4.55, .24 * side, 1.12, [(0, .16), (.62, .15), (.6, .02)], [M["hot"]], 14)
+    v = [(R["x"] + .11 * math.cos(2 * math.pi * k / 12), .11 * math.sin(2 * math.pi * k / 12), z) for z in (1.2, R["z"] + .06) for k in range(12)]
+    mesh("mast", v, [(k, (k + 1) % 12, 12 + (k + 1) % 12, 12 + k) for k in range(12)] + [tuple(range(12, 24))], None, [M["dark"]])
+    v, f = [], []
+    for b in range(R["blades"]):
+        a = 2 * math.pi * (b + .32) / R["blades"]; c, d = math.cos(a), math.sin(a)
+        for q, w in ((.03, .06), (.14, .07), (.18, .15), (.94, .15), (1, .09)):
+            for off, up in ((-w, 0), (w * .2, .035), (w, .004), (w * .2, -.02)): v.append((R["x"] + R["r"] * q * c - off * d, R["r"] * q * d + off * c, R["z"] + up + .32 * q ** 1.6))
+        o = len(v) - 20; f += [(o + 4 * i + k, o + 4 * i + (k + 1) % 4, o + 4 * i + 4 + (k + 1) % 4, o + 4 * i + 4 + k) for i in range(4) for k in range(4)]
+    mesh("blades", v, f, None, [M["dark"]], sharp=35)
+    for side in (1, -1):   # the fan in the tail: a dark disc in a pale ring on each face, with its blades
+        cx, cz, y, n = 9.42, .34, .125 * side, 28
+        def disc(name, r0, r1, dy, m): mesh(name, [(cx + r * math.cos(2 * math.pi * k / n), y + dy * side, cz + r * math.sin(2 * math.pi * k / n)) for r in (r0, r1) for k in range(n)], [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)], None, [m])
+        disc("duct", .5, .59, .012, M["metal"]); disc("hole", .001, .5, .0, M["dark"]); disc("hub", .001, .15, .02, M["grey"])
+        v = []
+        for b in range(10):
+            a = 2 * math.pi * b / 10
+            v += [(cx + r * math.cos(a) - w * math.sin(a), y + .008 * side, cz + r * math.sin(a) + w * math.cos(a)) for r, w in ((.14, -.03), (.14, .03), (.49, .04), (.49, -.04))]
+        mesh("fanblades", v, [tuple(range(4 * b, 4 * b + 4)) for b in range(10)], None, [M["fan"]])
+        plate = [(6.75, 1.22, -.05), (7.3, 1.22, -.1), (7.75, 1.22, .95), (7.35, 1.22, 1.0)]; m = 4
+        mesh("plate", [(x, (yy + d) * side, z) for d in (-.02, .02) for x, yy, z in plate], [(3, 2, 1, 0), (4, 5, 6, 7)] + [(k, (k + 1) % m, m + (k + 1) % m, m + k) for k in range(m)], None, [M["livery"]], sharp=30)
+        sx = [(.75, -1.42), (.95, -1.56), (1.3, -1.6), (4.6, -1.6)]
+        for p, q in zip(sx, sx[1:]): tube((p[0], 1.02 * side, p[1]), (q[0], 1.02 * side, q[1]), .045, M["dark"])
+        for x in (1.75, 3.75): tube((x, .4 * side, -.92), (x, .82 * side, -1.12), .04, M["dark"]); tube((x, .82 * side, -1.12), (x, 1.02 * side, -1.58), .04, M["dark"])
+
+def tube(a, b, r, m, seg=8):
+    """A round pipe between two points."""
+    d = [q - p for p, q in zip(a, b)]; ln = math.sqrt(sum(q * q for q in d)); d = [q / ln for q in d]
+    h = (0, 0, 1) if abs(d[2]) < .9 else (1, 0, 0); cr = lambda p, q: (p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0])
+    u = cr(d, h); l = math.sqrt(sum(q * q for q in u)); u = [q / l for q in u]; w = cr(d, u); v = []
+    for p in (a, b): v += [tuple(p[i] + r * (math.cos(t) * u[i] + math.sin(t) * w[i]) for i in range(3)) for t in (2 * math.pi * k / seg for k in range(seg))]
+    mesh("tube", v, [(k, (k + 1) % seg, seg + (k + 1) % seg, seg + k) for k in range(seg)], None, [m])
+
+def tyre(x, y, z, r, M):
+    n, v, f = 20, [], []
+    prof = [(-.07, .55), (-.075, .85), (-.045, 1), (.045, 1), (.075, .85), (.07, .55)]
+    for dy, q in prof: v += [(x + r * q * math.cos(2 * math.pi * k / n), y + dy, z + r * q * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    for i in range(5): f += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
+    f += [tuple(range(n)), tuple(range(5 * n, 6 * n))]; mesh("tyre", v, f, None, [M["dark"]], sharp=40)
+
 def fairing(s, M):
     """The belly bulge where the wing meets the fuselage, and the canoe-shaped covers under the flaps."""
     x0, x1 = s["wing"][0][1] - 2.4, s["wing"][0][1] + s["wing"][0][2] + 4.2
@@ -219,6 +335,26 @@ def paint_fuselage(s, path, W=2048, H=1024):
     def box(x, z, w, h, **kw):
         for sd in (1, -1):
             y0, y1 = sorted((V(x, z + h / 2, sd), V(x, z - h / 2, sd))); d.rounded_rectangle((X(x - w / 2), y0, X(x + w / 2), y1), radius=w * .42 / L * W * k, **kw)
+    if "legs" in s:   # a light plane: big cabin windows and one stripe down the side
+        d.line([(X(x / 10), V(x / 10, .08 - .0 * x, 1)) for x in range(3, 80)], fill=(27, 74, 150), width=26); d.line([(X(x / 10), V(x / 10, .08, -1)) for x in range(3, 80)], fill=(27, 74, 150), width=26)
+        glass = (22, 29, 40)
+        d.polygon([(X(1.78), 0), (X(2.3), 0), (X(2.3), V(2.3, .46, 1)), (X(1.86), V(1.86, .33, 1))], fill=glass); d.polygon([(X(1.78), H * k), (X(2.3), H * k), (X(2.3), V(2.3, .46, -1)), (X(1.86), V(1.86, .33, -1))], fill=glass)
+        d.polygon([(X(3.72), 0), (X(4.3), 0), (X(4.3), V(4.3, .4, 1)), (X(3.8), V(3.8, .5, 1))], fill=glass); d.polygon([(X(3.72), H * k), (X(4.3), H * k), (X(4.3), V(4.3, .4, -1)), (X(3.8), V(3.8, .5, -1))], fill=glass)
+        for sd in (1, -1):
+            for q in ([(1.98, .26), (2.42, .56), (2.92, .56), (2.92, .24)], [(3.02, .24), (3.02, .56), (3.5, .54), (3.66, .28)]): d.polygon([(X(x), V(x, z, sd)) for x, z in q], fill=glass)
+            d.line([(X(x), V(x, z, sd)) for x, z in [(1.95, .2), (1.98, -.42), (2.95, -.42), (2.97, .6)]], fill=(150, 157, 165), width=5)
+        im.resize((W, H), Image.LANCZOS).save(path); return
+    if "rotor" in s:
+        blue, glass = (20, 58, 128), (20, 27, 38)
+        for sd in (1, -1):
+            poly = lambda q, c: d.polygon([(X(x), V(x, z, sd)) for x, z in q], fill=c)
+            line = lambda q, c=(150, 157, 165), w=5: d.line([(X(x), V(x, z, sd)) for x, z in q], fill=c, width=w)
+            poly([(x / 10, -.42 + max(0, x - 38) * .032) for x in range(0, 90)] + [(x / 10, max(-.99, outline(s, x / 10)[1])) for x in range(89, -1, -1)], blue)
+            y0 = 0 if sd > 0 else H * k
+            d.polygon([(X(.16), V(.16, -.34, sd)), (X(.16), y0), (X(1.42), y0), (X(1.36), V(1.36, .62, sd)), (X(1.12), V(1.12, -.3, sd))], fill=glass)
+            poly([(1.28, -.3), (1.52, .6), (2.32, .68), (2.32, -.3)], glass); poly([(2.5, -.12), (2.5, .66), (3.35, .66), (3.35, -.12)], glass)
+            line([(1.2, -.36), (1.2, -.85), (2.4, -.9), (2.4, .74)]); line([(2.4, .74), (3.45, .74), (3.45, -.9), (2.4, -.9)])
+        im.resize((W, H), Image.LANCZOS).save(path); return
     # Light grey underneath, with a soft edge.
     for sd in (1, -1):
         pts = [(X(x), V(x, -.59 * s["half_h"] if x < s["tail_from"] else -.59 * s["half_h"] + (x - s["tail_from"]) * .16, sd)) for x in [i * L / 60 for i in range(61)]]
@@ -301,9 +437,15 @@ def build(code, out):
     M = dict(body=material("paint", rough=.28, image=a, coat=.6), wing=material("wing", rough=.42, metal=.15, image=b), stab=material("stab", rough=.38, image=c),
              livery=material("livery", (.012, .06, .32), .25, coat=.6), metal=material("metal", (.86, .87, .89), .16, 1), dark=material("dark", (.012, .013, .016), .55),
              fan=material("fan", (.09, .095, .105), .3, .8), hot=material("hot", (.23, .21, .19), .34, .9), grey=material("grey", (.52, .55, .59), .4), belly=material("belly", (.61, .64, .67), .34, coat=.4))
-    fuselage(s, [M["body"]]); fairing(s, M)
+    fuselage(s, [M["body"]])
+    if "high" not in s: fairing(s, M)
+    if "pods" in s: pods(s, M)
+    if "rotor" in s: helicopter(s, M)
+    if "legs" in s: legs(M); prop(s, 0, M)
     for side, n in ((1, "right"), (-1, "left")):
-        surface(f"wing-{n}", s["wing"], [M["wing"]], side, twist=.035); surface(f"stab-{n}", s["stab"], [M["stab"]], side); engine(s, side, M)
+        surface(f"wing-{n}", s["wing"], [M["wing"]], side, twist=.035); surface(f"stab-{n}", s["stab"], [M["stab"]], side)
+        if "engine" in s: engine(s, side, M)
+        elif "prop" in s and s["prop"]["y"]: prop(s, side, M)
     surface("fin", s["fin"], [M["livery"]], upright=True)
     # Same middle and the way glTF expects it: the app turns the plane about its centre.
     root = bpy.data.objects.new(code, None); bpy.context.collection.objects.link(root)

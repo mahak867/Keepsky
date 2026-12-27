@@ -451,6 +451,12 @@ struct SkyView: View {
                         }
                         detail = list.first { $0.id == id }
                     }
+                    .overlay(alignment: .topLeading) {
+                        if sample {
+                            Text("Sample").font(.footnote.weight(.semibold)).foregroundStyle(.white)
+                                .shadow(color: .black.opacity(0.7), radius: 2, y: 1).padding(.horizontal, 16).padding(.vertical, 12)
+                        }
+                    }
                 } else {
                 SkyDome(sightings: shown, trails: shownTrails, observer: observer,
                         observerAltitudeM: observerAltitudeM, now: t,

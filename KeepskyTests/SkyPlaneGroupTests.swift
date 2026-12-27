@@ -150,7 +150,7 @@ final class SkyPlaneGroupTests: XCTestCase {
         XCTAssertTrue(chips.contains(.privateLight))
         XCTAssertTrue(chips.contains(.helicopter))
         XCTAssertTrue(chips.contains(.military))
-        XCTAssertEqual(planes.first { SkyPlaneGroup.of($0) == .military }?.callsign, "RCH871")
+        XCTAssertEqual(planes.first { SkyPlaneGroup.of($0) == .military }?.callsign, "CTGRD")
     }
 
     func testChipWordsAreSet() {

@@ -1482,7 +1482,7 @@ enum SkyDetailText {
 // MARK: - Screenshot runs
 
 /// `-keepsky.shot.sky YES -keepsky.shot.skydetail VLA12` opens the sky view with that sample plane's details;
-/// `-keepsky.shot.skydetailpart history` scrolls them to the height and speed seen this session. DAL481 shows the
+/// `-keepsky.shot.skydetailpart history` scrolls them to the height and speed seen this session. HLN481 shows the
 /// unknown-route note with its aircraft looked up.
 enum SkyDetailSample {
     /// The part of the sheet the history card starts, for scrolling to it.
@@ -1524,22 +1524,22 @@ enum SkyDetailSample {
     static func identity(hex: String) -> SkyAircraftIdentity? {
         switch hex {
         case "a4d5e6":
-            return SkyAircraftIdentity(manufacturer: "Airbus", model: "A321-211", icaoType: "A321", registration: "N381DN",
-                                       owner: "Delta Air Lines", operatorCode: "DAL")
+            return SkyAircraftIdentity(manufacturer: "Airbus", model: "A321-211", icaoType: "A321", registration: "CT-HLB",
+                                       owner: "Halcyon", operatorCode: "HLN")
         case "a7f001":
-            return SkyAircraftIdentity(manufacturer: "Boeing", model: "737-8 MAX", icaoType: "B38M", registration: "N8710M",
-                                       owner: "Southwest Airlines", operatorCode: "SWA")
+            return SkyAircraftIdentity(manufacturer: "Boeing", model: "737-8 MAX", icaoType: "B38M", registration: "CT-CBZ",
+                                       owner: "Cobalt Air", operatorCode: "CBX")
         case "a2b3c4":
-            return SkyAircraftIdentity(manufacturer: "Boeing", model: "737-8 MAX", icaoType: "B38M", registration: "N37502",
-                                       owner: "United Airlines", operatorCode: "UAL")
+            return SkyAircraftIdentity(manufacturer: "Boeing", model: "737-8 MAX", icaoType: "B38M", registration: "CT-HLC",
+                                       owner: "Halcyon", operatorCode: "HLN")
         case "ab12ef":
-            return SkyAircraftIdentity(manufacturer: "Boeing", model: "737-990ER", icaoType: "B739", registration: "N928AK",
-                                       owner: "Alaska Airlines", operatorCode: "ASA")
+            return SkyAircraftIdentity(manufacturer: "Boeing", model: "737-990ER", icaoType: "B739", registration: "CT-VLD",
+                                       owner: "Vela Airlines", operatorCode: "VLA")
         case "a5e7f2":
             return SkyAircraftIdentity(manufacturer: "Embraer", model: "ERJ 170-200 LR", icaoType: "E75L",
-                                       registration: "N621SK", owner: "SkyWest Airlines", operatorCode: "SKW")
+                                       registration: "CT-CBX", owner: "Cobalt Air", operatorCode: "CBX")
         case "a0c9e2":
-            return SkyAircraftIdentity(manufacturer: "Cessna", model: "172S Skyhawk", icaoType: "C172", registration: "N172SF",
+            return SkyAircraftIdentity(manufacturer: "Cessna", model: "172S Skyhawk", icaoType: "C172", registration: "CT-PIP",
                                        owner: nil, operatorCode: nil)
         default:
             return nil
