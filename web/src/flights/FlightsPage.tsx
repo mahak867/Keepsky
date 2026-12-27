@@ -88,7 +88,7 @@ export function FlightsPage({ id }: { id?: string }) {
   return (
     <div className="fl-wide">
       <div className="fl-side fl-list">{body}</div>
-      <div className="fl-stage">{map}{open && <section className="fl-panel" data-flight={open.id} style={EDGE ? dayLight(open, t) : undefined} aria-label={`${open.number}, ${code(open.departure.airport)} to ${code(open.arrival.airport)}`}><div className="fl-panel-window">{EDGE && <OpenSky flight={open} t={t} />}<CabinWindow key={open.id} flight={open} t={t} count={3} /></div><Detail key={open.id} flight={open} all={all} t={t} /></section>}</div>
+      <div className="fl-stage">{map}{open && <section key={open.id} className="fl-panel" data-flight={open.id} style={EDGE ? dayLight(open, t) : undefined} aria-label={`${open.number}, ${code(open.departure.airport)} to ${code(open.arrival.airport)}`}><div className="fl-panel-window">{EDGE && <OpenSky flight={open} t={t} />}<CabinWindow key={open.id} flight={open} t={t} count={3} /></div><Detail key={open.id} flight={open} all={all} t={t} /></section>}</div>
     </div>
   );
 }
