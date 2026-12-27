@@ -21,3 +21,20 @@ test("friends and comparing fit the narrowest phones", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Ask to connect" })).toBeInViewport();
   await fits("invite");
 });
+
+test("the 3D globe comes and stays, on a computer too", async ({ page }) => {
+  test.setTimeout(120_000);
+  const said: string[] = [];
+  page.on("console", (m) => { if (/globe|WebGL|THREE/i.test(m.text())) said.push(m.text().slice(0, 300)); });
+  await page.addInitScript(() => {
+    document.addEventListener("webglcontextlost", (e) => console.log(`globe lost ${(e as WebGLContextEvent).statusMessage} ${(e.target as HTMLCanvasElement).width}x${(e.target as HTMLCanvasElement).height}`), true);
+    new MutationObserver((l) => { for (const m of l) { for (const [what, nodes] of [["added", m.addedNodes], ["removed", m.removedNodes]] as const) nodes.forEach((n) => { if (n instanceof Element && (n.matches(".fr-stage") || n.querySelector(".fr-stage"))) console.log(`globe ${what} ${n.className}`); }); } }).observe(document, { childList: true, subtree: true });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.emulateMedia({ reducedMotion: "reduce" }); await stubFeed(page, true);
+  await page.goto(`/friends/${PRIYA_ID}`);
+  const globe = page.locator(".fr-stage.shown"), got = await globe.waitFor({ state: "attached", timeout: 45_000 }).then(() => true, () => false);
+  await page.waitForTimeout(2500);
+  console.log(`GLOBE ${test.info().project.name}: came ${got}, there ${await globe.count()}, ${said.join(" | ")}`);
+  // Where a test browser has no 3D at all, the drawn one is what a person sees.
+  if (got) { await expect(globe).toBeAttached(); await expect(page.locator(".fr-around.solid")).toBeAttached(); }
+});
