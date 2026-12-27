@@ -119,13 +119,19 @@ export const shadow = {
 /** The last step in rain: the picture is seen through wet glass, with rain falling in front of it. */
 export const glass = {
   vertex: /* glsl */ `varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-  fragment: /* glsl */ `varying vec2 v; uniform sampler2D scene, drops, mist; uniform vec2 screen, lean; uniform float time, rain, still; uniform vec3 tint;
+  fragment: /* glsl */ `varying vec2 v; uniform sampler2D scene, drops, mist; uniform vec2 screen, lean; uniform float time, rain, still, flakes; uniform vec3 tint;
 float hash(float n) { return fract(sin(n) * 43758.5453); }
 /** One depth of falling rain: thin streaks, each column on its own beat. */
 float fall(vec2 p, float cells, float pace, float len) {
   p.x += p.y * lean.x; p.x *= cells; float id = floor(p.x), f = fract(p.x) - .5, r = hash(id + cells);
   float y = fract(p.y * (.55 + r * .35) + time * pace * (.8 + r * .5) + r * 7.), t = smoothstep(1. - len, 1., y) * step(.42, hash(id * 1.7 + floor(p.y * (.55 + r * .35) + time * pace * (.8 + r * .5) + r * 7.)));
   return t * smoothstep(.5, .0, abs(f - (r - .5) * .4) * (screen.x / cells) / 1.1);
+}
+/** One depth of snow: flecks that drift from side to side on the way down. */
+float snow(vec2 p, float cells, float pace) {
+  p.y += time * pace; vec2 g = floor(p * cells), f = fract(p * cells) - .5; float r = hash(g.x * 17.3 + g.y * 91.7);
+  f.x += sin(time * (.5 + r) + r * 30.) * .2; f += (vec2(hash(r * 91.), hash(r * 47.)) - .5) * .5;
+  return step(.45, r) * smoothstep(.13 * (.5 + r), .02, length(f));
 }
 void main() {
   vec4 d = texture2D(drops, v); vec2 n = d.a > .01 ? (d.rg / max(d.a, .01) - .5) * 2. : vec2(0.);
@@ -135,11 +141,20 @@ void main() {
   vec3 c = texture2D(scene, at).rgb;
   if (fog > .02) { vec2 r = fog * 5. / screen; c = mix(c, (texture2D(scene, v + r).rgb + texture2D(scene, v - r).rgb + texture2D(scene, v + vec2(r.x, -r.y)).rgb + texture2D(scene, v + vec2(-r.x, r.y)).rgb) * .25, min(1., fog * 2.)); c = mix(c, tint, fog * .45); }
   float s = 0.; vec2 p = vec2(v.x * screen.x / 420., v.y * screen.y / 420.);
-  if (still < .5) s = fall(p, 26., 1.5, .16) * .34 + fall(p + 3.1, 52., 1.15, .12) * .2 + fall(p + 7.7, 96., .85, .09) * .12;
-  c = mix(c, tint * 1.2 + .16, s * rain * 1.25);
+  if (still < .5 && flakes < .5) s = (fall(p, 26., 1.5, .16) * .34 + fall(p + 3.1, 52., 1.15, .12) * .2 + fall(p + 7.7, 96., .85, .09) * .12) * rain * 1.25;
+  if (flakes > .5) s = min(1., snow(p, 11., .05) + snow(p + 3.7, 19., .034) * .8 + snow(p + 9.1, 34., .02) * .6) * (.35 + rain * .6);
+  vec3 air = flakes > .5 ? vec3(.96, .98, 1.) : tint * 1.2 + .16;
   // A bright spot up and to the left and a dark lower edge make a drop round.
-  c += wet * (pow(max(dot(normalize(vec3(n, .75)), normalize(vec3(-.45, .6, .65))), 0.), 34.) * .75);
-  c *= 1. - wet * smoothstep(.45, 1.1, length(n)) * .38;
+  float shine = pow(max(dot(normalize(vec3(n, .75)), normalize(vec3(-.45, .6, .65))), 0.), 34.) * .75, edge = 1. - smoothstep(.45, 1.1, length(n)) * .38;
+#ifdef OVER
+  // Only what is wet: the picture itself is already there, sharper than this copy of it.
+  float a = max(wet, min(1., fog * 2.2)); vec3 all = (c * mix(1., edge, wet) + wet * shine) * a;
+  all = all * (1. - s) + air * s; a = a + s * (1. - a);
+  gl_FragColor = vec4(all, a);
+#else
+  c = mix(c, air, s);
+  c += wet * shine; c *= mix(1., edge, wet);
   gl_FragColor = vec4(c, 1.);
+#endif
 }`,
 };

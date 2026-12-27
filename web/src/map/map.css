@@ -54,4 +54,9 @@
 .rmap-phone .rmap-views { top: calc(12px + env(safe-area-inset-top)); right: 14px; }
 .rmap-phone .rmap-views .segmented button { padding: 0 11px; min-height: 40px; }
 .rmap-phone .rmap-corner { top: calc(66px + env(safe-area-inset-top)); }
+/* Weather over the map: a pane of wet glass, and what it is. */
+.rmap .rmap-rain { pointer-events: none; opacity: 0; } .rmap .rmap-rain[data-on] { opacity: 1; }
+.rmap-weather { position: absolute; z-index: 1; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 28px); padding: 4px 4px 4px 14px; border-radius: 18px; background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid var(--hairline); color: var(--ink); }
+.rmap-weather p { margin: 0; display: grid; font: 500 var(--t-caption)/1.35 var(--font); } .rmap-weather b { font: 650 var(--t-foot)/1.3 var(--font); } .rmap-weather span { color: var(--muted); }
+.rmap-weather .icon-btn { width: 40px; height: 40px; }
 .rmap .rmap-solid { inset: auto; left: 0; top: 0; width: 260px; height: 260px; pointer-events: none; }

@@ -1,14 +1,14 @@
 // The sky over a place as you would see it from high up: real satellite land, and each plane at its true height above it,
 // lit by the real sun. Drawn only when something changes.
 import {
-  NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, DynamicDrawUsage, FrontSide, Group, HemisphereLight, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
-  LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, RedFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
+  NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
+  LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
 } from "three";
-import { cloud, curtain, dome, glass, land, ribbon, shadow } from "./glsl";
+import { cloud, curtain, dome, land, ribbon, shadow } from "./glsl";
 import { lightFor } from "./light";
+import { Pane } from "./pane";
 import { pictures, pose } from "./pictures";
 import { loadModel, paintedCopy } from "./planes";
-import { Wet } from "./wet";
 
 export interface Craft { id: string; model: string | null; accent: number; /** Kilometres east, up and north of you. */ x: number; y: number; z: number; track: number | null; /** Degrees nose up. */ pitch: number; trail: [number, number, number][]; chosen: boolean }
 export interface Pack { far: string; near: string; high: string; /** Highest ground, km. */ top: number }
@@ -54,8 +54,8 @@ export class World {
   private u; private sun = new DirectionalLight(0xffffff, 3); private sky = new HemisphereLight(0xffffff, 0x334433, 1); private clouds: Mesh; private curtains: InstancedMesh; private dome: Mesh; private pm: PMREMGenerator; private env: WebGLRenderTarget | null = null; private envFor = "";
   private shot: Shot = { sun: { bearing: 180, up: 45 }, rain: 0, cloud: 0.3, wind: { from: 240, kmh: 18 } }; private frame = 0; private last = 0; private ended = false;
   // Rain only: the picture goes to `whole` first, then through the glass.
-  private whole: WebGLRenderTarget | null = null; private dropMap: WebGLRenderTarget | null = null; private wet: Wet | null = null; private mist: DataTexture | null = null; private pane = new Scene(); private paneMat: ShaderMaterial; private beads = new Scene(); private bead: Mesh; private flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  /** Which way is down on the glass. */ lean = { x: 0.05, y: 1 };
+  private whole: WebGLRenderTarget | null = null; private pane: Pane;
+  /** Which way is down on the glass. */ get lean() { return this.pane.lean; } set lean(to) { this.pane.lean = to; }
   constructor(canvas: HTMLCanvasElement, pack: Pack, private calm: boolean, private ready: () => void) {
     this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
@@ -71,14 +71,7 @@ export class World {
     const n = 90, c = new PlaneGeometry(1, 1), cm = new ShaderMaterial({ vertexShader: curtain.vertex, fragmentShader: curtain.fragment, uniforms: { ...u, half_: { value: CLOUDS } }, transparent: true, depthWrite: false, side: DoubleSide });
     this.curtains = new InstancedMesh(c, cm, n); this.curtains.frustumCulled = false; this.curtains.renderOrder = 3; this.curtains.visible = false;
     this.scene.add(this.dome, ground, this.clouds, this.curtains, this.sun, this.sky, new AmbientLight(0xffffff, 0.05));
-    this.paneMat = new ShaderMaterial({ vertexShader: glass.vertex, fragmentShader: glass.fragment, uniforms: { scene: { value: null }, drops: { value: null }, mist: { value: null }, screen: { value: this.size }, lean: { value: new Vector2() }, time: u.time, rain: u.rain, still: { value: calm ? 1 : 0 }, tint: { value: new Color() } }, depthTest: false, depthWrite: false, toneMapped: false });
-    const quad = new Mesh(new PlaneGeometry(2, 2), this.paneMat); quad.frustumCulled = false; this.pane.add(quad);
-    const g = new InstancedBufferGeometry(), q = new PlaneGeometry(2, 2); g.index = q.index; g.setAttribute("position", q.getAttribute("position")); g.setAttribute("drop", new InstancedBufferAttribute(new Float32Array(260 * 4), 4).setUsage(DynamicDrawUsage)); g.instanceCount = 0;
-    this.bead = new Mesh(g, new ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, toneMapped: false, uniforms: { screen: { value: this.size } },
-      vertexShader: `attribute vec4 drop; uniform vec2 screen; varying vec2 v; varying float k; void main() { v = position.xy; k = drop.w; vec2 p = drop.xy + position.xy * drop.z * vec2(1., 1.12) * vec2(1., -1.) ; gl_Position = vec4(p.x / screen.x * 2. - 1., 1. - p.y / screen.y * 2., 0., 1.); }`,
-      // Not quite round, and flatter in the middle than at the edge.
-      fragmentShader: `varying vec2 v; varying float k; void main() { float a = atan(v.y, v.x), r = length(v) * (1. + .1 * sin(a * 2. + k * 20.) + .06 * sin(a * 3. + k * 50.)); if (r > 1.) discard; vec2 n = v * (.35 + .65 * r * r); gl_FragColor = vec4(n * .5 + .5, 0., smoothstep(1., .7, r)); }` }));
-    this.bead.frustumCulled = false; this.beads.add(this.bead);
+    this.pane = new Pane(this.gl, false); this.pane.u.time = u.time; this.pane.u.rain = u.rain; this.pane.u.still.value = calm ? 1 : 0;
     const load = new TextureLoader(), get = (url: string, put: (t: Texture) => void) => load.loadAsync(url).then((t) => { put(t); this.ask(); });
     void Promise.all([get(pack.far, (t) => { u.far_.value = pixel(t, true); }), get(pack.near, (t) => { u.near_.value = pixel(t, true); }), get(pack.high, (t) => { u.high.value = pixel(t, false); })]).then(() => this.ready(), () => this.ready());
     canvas.addEventListener("webglcontextrestored", () => this.ask());
@@ -101,7 +94,7 @@ export class World {
   resize(w: number, h: number): void {
     if (!w || !h) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1); this.gl.setPixelRatio(dpr); this.gl.setSize(w, h, false); this.size.set(w, h); this.u.dpr.value = dpr;
-    this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.dropMap?.dispose(); this.whole = this.dropMap = null; this.wet = null; this.now();
+    this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.whole = null; this.pane.resize(w, h); this.now();
   }
   set(shot: Shot): void {
     const s = this.shot = shot, a = s.sun.bearing * DEG, e = Math.max(s.sun.up, 1.5) * DEG, l = lightFor(s.sun.up, s.rain), u = this.u;
@@ -110,7 +103,7 @@ export class World {
     u.cover.value = Math.max(s.cloud * 0.52, s.rain * 0.66); this.clouds.visible = u.cover.value > 0.08; this.curtains.visible = s.rain > 0.05;
     const to = (s.wind.from + 180) * DEG, k = s.wind.kmh / 3600; u.wind.value.set(-Math.sin(to) * k, -Math.cos(to) * k);
     this.sun.position.copy(u.sunAt.value).multiplyScalar(100); this.sun.color.setRGB(...l.sun); this.sun.intensity = l.power; this.sky.color.setRGB(...l.zenith).lerp(new Color().setRGB(...l.horizon), 0.6); this.sky.groundColor.set(0x3b3a30); this.sky.intensity = l.fill * 0.9;
-    const t = this.paneMat.uniforms; (t["tint"]!.value as Color).setRGB(...l.horizon).multiplyScalar(0.75).convertLinearToSRGB(); (t["lean"]!.value as Vector2).set(Math.max(-0.5, Math.min(0.5, 0.08 + s.wind.kmh / 220)), 1);
+    const t = this.pane.u; t.tint.value.setRGB(...l.horizon).multiplyScalar(0.75).convertLinearToSRGB(); t.lean.value.set(Math.max(-0.5, Math.min(0.5, 0.08 + s.wind.kmh / 220)), 1);
     this.hang(); const key = `${Math.round(s.sun.up)}|${Math.round(s.sun.bearing / 4)}|${s.rain.toFixed(1)}`;
     if (key !== this.envFor) { this.envFor = key; const air = new Scene(), d = new Mesh(this.dome.geometry, this.dome.material); d.frustumCulled = false; air.add(d); this.env?.dispose(); this.env = this.pm.fromScene(air, 0.01, 0.1, 900); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill; }
     // By night a plane still catches a little moonlight, or nobody could see it.
@@ -157,7 +150,7 @@ export class World {
     this.shapes.set(id, t.texture); return t.texture;
   }
   ask(): void { if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }
-  wipe(x: number, y: number): void { this.wet?.wipe(x, y); this.ask(); }
+  wipe(x: number, y: number): void { this.pane.wet?.wipe(x, y); this.ask(); }
   private now = (): void => {
     this.frame = 0; if (this.ended) return;
     const t = performance.now(), dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
@@ -213,17 +206,10 @@ export class World {
   spot(x: number, north: number, up = 0): { x: number; y: number } | null { const v = new Vector3(x, up, -north).project(this.camera); return v.z > 1 ? null : { x: (v.x * 0.5 + 0.5) * this.size.x, y: (0.5 - v.y * 0.5) * this.size.y }; }
   private throughGlass(dt: number): void {
     const { x: w, y: h } = this.size, dpr = this.gl.getPixelRatio();
-    if (!this.whole || !this.dropMap || !this.wet) {
-      this.whole = new WebGLRenderTarget(w * dpr, h * dpr, { samples: 4 }); this.whole.texture.colorSpace = SRGBColorSpace; this.dropMap = new WebGLRenderTarget(w, h);
-      this.wet = new Wet(w, h); this.wet.soak(this.shot.rain); this.mist?.dispose(); const t = new Uint8Array(this.wet.cols * this.wet.rows); this.mist = new DataTexture(t, this.wet.cols, this.wet.rows, RedFormat, UnsignedByteType); this.mist.minFilter = this.mist.magFilter = LinearFilter; this.mist.unpackAlignment = 1;
-    }
-    const wet = this.wet, u = this.paneMat.uniforms; if (dt) wet.step(dt, this.shot.rain, this.lean);
-    const g = this.bead.geometry as InstancedBufferGeometry, at = g.getAttribute("drop") as InstancedBufferAttribute; wet.drops.slice(0, 260).forEach((d, i) => at.setXYZW(i, d.x, d.y, d.r, d.seed)); at.needsUpdate = true; g.instanceCount = Math.min(260, wet.drops.length);
-    const m = this.mist!.image.data as Uint8Array; for (let j = 0; j < wet.rows; j++) for (let i = 0; i < wet.cols; i++) m[(wet.rows - 1 - j) * wet.cols + i] = wet.mist[j * wet.cols + i]! * 255; this.mist!.needsUpdate = true;
+    if (!this.whole) { this.whole = new WebGLRenderTarget(w * dpr, h * dpr, { samples: 4 }); this.whole.texture.colorSpace = SRGBColorSpace; }
     this.gl.setRenderTarget(this.whole); this.gl.render(this.scene, this.camera);
-    this.gl.setRenderTarget(this.dropMap); this.gl.setClearColor(0, 0); this.gl.clear(); this.gl.render(this.beads, this.flat); this.gl.setRenderTarget(null);
-    u["scene"]!.value = this.whole.texture; u["drops"]!.value = this.dropMap.texture; u["mist"]!.value = this.mist; this.gl.render(this.pane, this.flat);
+    this.pane.draw(this.whole.texture, dt, this.shot.rain);
   }
-  end(): void { this.ended = true; cancelAnimationFrame(this.frame); this.whole?.dispose(); this.dropMap?.dispose(); this.env?.dispose(); this.pm.dispose(); this.scene.traverse((o) => { if (o instanceof Mesh) { o.geometry.dispose(); } }); this.gl.dispose(); }
+  end(): void { this.ended = true; cancelAnimationFrame(this.frame); this.whole?.dispose(); this.pane.end(); this.env?.dispose(); this.pm.dispose(); this.scene.traverse((o) => { if (o instanceof Mesh) { o.geometry.dispose(); } }); this.gl.dispose(); }
 }
 void FrontSide;

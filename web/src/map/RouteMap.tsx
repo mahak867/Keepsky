@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { greatCircle, type Coord } from "../core/geo";
 import { code, now, type AirportRef } from "../core/models";
-import { Button, cx, IconButton, Segmented, toast, useCalm, useNow, useScheme } from "../ui";
+import { Button, cx, Icon, IconButton, Segmented, toast, useCalm, useNow, useScheme } from "../ui";
 import { airports } from "../core/airports";
 import { changeSettings, settings, type MapStyle } from "../store/settings";
 import { useStore } from "../store/store";
@@ -13,6 +13,7 @@ import * as flat from "./flat";
 import { land, loadLand } from "./land";
 import * as round from "./logic";
 import type { Plane3D } from "./plane3d";
+import type { Falling, MapRain } from "./rain";
 import { distanceToLine, ease, frame, moveTime, routeWords, type Camera, type Insets, type Size } from "./logic";
 import "./map.css";
 import { measureAgain } from "./names";
@@ -29,6 +30,8 @@ export interface MapRoute {
   label?: string;
 }
 export type MapInsets = Insets;
+/** Weather to show over the map, and what to say about it. */
+export interface MapWeather { falling: Falling; /** "Light rain in New York". */ words: string; /** When it was reported. */ note: string; sample: boolean }
 interface Props {
   routes: MapRoute[];
   /** Framed; all routes when absent. */
@@ -46,6 +49,7 @@ interface Props {
   /** The map behind the list of flights: in satellite it shows the whole Earth, turns slowly while nothing is picked,
    *  and offers to show where the person is. */
   home?: boolean;
+  weather?: MapWeather;
 }
 const VIEWS = [{ id: "globe", label: "Globe" }, { id: "detailed", label: "Map" }, { id: "satellite", label: "Satellite" }] as const;
 /** Degrees a second: a full turn takes four minutes. */
@@ -71,7 +75,7 @@ interface Live {
   /** Turning by itself: when it last moved, and how long the last frames took. */
   spin: boolean; spunAt: number; slow: number; /** It has faced its first side, so it stays where it has turned to. */ faced: boolean;
   /** Draw now, however soon after the last frame. */ now: boolean; wait: ReturnType<typeof setTimeout> | undefined; /** How often the person has taken hold of the map. */ holds: number;
-  /** The flight's own plane as a small solid model, for the route in focus. */ solid: Plane3D | null; solidFor: string | undefined;
+  /** The flight's own plane as a small solid model, for the route in focus. */ solid: Plane3D | null; solidFor: string | undefined; rain: MapRain | null; rainAt: number;
   pointers: Map<number, { x: number; y: number }>; travelled: number; lastTap: { t: number; x: number; y: number };
 }
 
@@ -88,7 +92,7 @@ export function RouteMap(p: Props): ReactElement {
   cur.current = { p, insets, scheme, calm, detailed, satellite, alone };
   const live = useRef<Live>({
     cam: null, size: { w: 0, h: 0 }, look: null, painted: { lines: [], planes: [] }, frame: 0, globeStale: true, moving: false, settle: undefined, flight: null,
-    touched: false, framedFor: "", focus: undefined, flat: detailed, earth: null, me: where.get().me, tried: false, spin: false, spunAt: 0, slow: 0, faced: false, now: false, wait: undefined, holds: 0, solid: null, solidFor: undefined, pointers: new Map(), travelled: 0, lastTap: { t: 0, x: 0, y: 0 },
+    touched: false, framedFor: "", focus: undefined, flat: detailed, earth: null, me: where.get().me, tried: false, spin: false, spunAt: 0, slow: 0, faced: false, now: false, wait: undefined, holds: 0, solid: null, solidFor: undefined, rain: null, rainAt: 0, pointers: new Map(), travelled: 0, lastTap: { t: 0, x: 0, y: 0 },
   });
 
   const middle = useCallback(() => { const f = frame(live.current.size, cur.current.insets); return { x: f.x + f.w / 2, y: f.y + f.h / 2 }; }, []);
@@ -124,6 +128,7 @@ export function RouteMap(p: Props): ReactElement {
     s.now = false;
     s.look ??= readColours(el);
     const m = middle(), v: View = { size: s.size, cx: m.x, cy: m.y, cam: s.cam, colours: s.look.colours, font: s.look.font, dark: cur.current.scheme === "dark" || cur.current.satellite, flat: s.flat, me: cur.current.satellite && cur.current.p.home ? s.me : null };
+    const redrawn = s.globeStale;
     if (s.globeStale) {
       s.globeStale = false;
       if (s.flat) paintFlat(under, v, cur.current.p.routes, now(), () => { s.globeStale = true; s.frame ||= requestAnimationFrame(paint); });
@@ -141,6 +146,8 @@ export function RouteMap(p: Props): ReactElement {
       const small = Math.min(s.size.w, s.size.h) < 500;
       s.solid.show({ x: spot?.x ?? -999, y: spot?.y ?? -999, turn: spot?.turn ?? 0, track: own.plane.track, at: own.plane.at, type: own.plane.type, accent: own.plane.accent ?? 0x12408f, px: small ? 76 : 98, secs: now() });
     }
+    // The drops bend a copy of the map, taken now because a picture from the graphics card can't be read later.
+    if (s.rain && redrawn && (!(s.moving || s.spin || s.flight) || performance.now() - s.rainAt > 120)) { s.rainAt = performance.now(); s.rain.look([photo.current, globe.current, top.current]); }
     for (const ring of pulses.current?.children ?? []) {
       const at = s.painted.planes.find((x) => x.id === (ring as HTMLElement).dataset.id);
       (ring as HTMLElement).hidden = !at;
@@ -217,7 +224,7 @@ export function RouteMap(p: Props): ReactElement {
         if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
         if (c !== photo.current) c.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      s.size = { w, h };
+      s.size = { w, h }; s.rain?.resize(w, h);
       if (!s.cam || !s.touched) { s.cam = framing(); s.flight = null; s.moving = false; } else s.cam = clamp(s.cam);
       // Painted now, not next frame, because sizing a canvas clears it.
       s.globeStale = true; s.now = true; cancelAnimationFrame(s.frame); paint();
@@ -316,6 +323,24 @@ export function RouteMap(p: Props): ReactElement {
     return () => { on = false; s.solid?.end(); s.solid = null; s.solidFor = undefined; };
   }, [solid, ask]);
 
+  // Rain, snow or mist over the map, for the airport the flight is at or on its way to.
+  const glass = useRef<HTMLCanvasElement>(null), [dry, setDry] = useState(false), falls = !dry && p.weather ? p.weather.falling : undefined, falling = falls && `${falls.kind} ${falls.amount}`, wet = Boolean(falls);
+  useEffect(() => {
+    if (!wet || !glass.current) return;
+    let on = true; const s = live.current, c = glass.current;
+    void import("./rain").then(({ MapRain }) => {
+      if (!on) return;
+      try { s.rain = new MapRain(c, calm); if (s.size.w) s.rain.resize(s.size.w, s.size.h); c.dataset["on"] = ""; setPouring((n) => n + 1); } catch { /* the words stay */ }
+    }, () => undefined);
+    return () => { on = false; s.rain?.end(); s.rain = null; };
+  }, [wet, calm]);
+  const [pouring, setPouring] = useState(0);
+  useEffect(() => {
+    if (!falling) return;
+    const [kind, amount] = falling.split(" ") as [Falling["kind"], string];
+    live.current.rain?.set({ kind, amount: Number(amount) }, scheme === "dark" || satellite); ask(true);
+  }, [falling, pouring, scheme, satellite, ask]);
+
   const local = (e: { clientX: number; clientY: number }) => { const b = root.current!.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const routeAt = (at: { x: number; y: number }, reach: number): string | undefined => {
     let best: string | undefined, near = reach;
@@ -336,7 +361,7 @@ export function RouteMap(p: Props): ReactElement {
     if (!s.cam) return;
     s.travelled += Math.hypot(at.x - was.x, at.y - was.y);
     const other = [...s.pointers].find(([id]) => id !== e.pointerId)?.[1];
-    s.pointers.set(e.pointerId, at);
+    s.pointers.set(e.pointerId, at); s.rain?.wipe(at.x, at.y);
     if (s.travelled < 5) return;
     if (!other) { nudge(by().drag(s.cam, at.x - was.x, at.y - was.y)); return; }
     const m = middle(), before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(at.x - other.x, at.y - other.y);
@@ -379,6 +404,7 @@ export function RouteMap(p: Props): ReactElement {
       <canvas ref={top} className="rmap-top" role="application" aria-label={`${detailed ? "Detailed map. Arrow keys move it" : satellite ? "Satellite globe. Arrow keys turn it" : "Globe. Arrow keys turn it"}, plus and minus zoom, zero shows the whole route.`} tabIndex={0}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={keys} />
       {solid && <canvas key={solid} ref={model} className="rmap-solid" width={1} height={1} aria-hidden="true" />}
+      {wet && <canvas key={`${calm}`} ref={glass} className="rmap-rain" aria-hidden="true" />}
       <ul className="vh">{p.routes.map((r) => <li key={r.id}>{routeWords(r)}</li>)}</ul>
       {buttons && (
         <div className={cx("rmap-buttons", p.controls === false && "rmap-corner")} style={p.controls === false ? undefined : { top: insets.top + 12, right: insets.right + 12 }}>
@@ -389,6 +415,13 @@ export function RouteMap(p: Props): ReactElement {
         </div>
       )}
       {offered && <div className={cx("rmap-views", p.controls !== false && "rmap-under")} style={p.controls === false ? undefined : middled(insets, 0)}><Segmented label="Kind of map" options={VIEWS} value={view} onChange={(map) => changeSettings({ map, mapPicked: true })} /></div>}
+      {p.weather && (
+        <div className="rmap-weather" style={{ left: insets.left + 12, bottom: insets.bottom + 10 }}>
+          <Icon name="rain" size={18} />
+          <p><b>{p.weather.words}</b><span>{p.weather.sample ? "Sample" : p.weather.note}</span></p>
+          <IconButton icon={dry ? "play" : "pause"} label={dry ? "Show the weather on the map" : "Take the weather off the map"} size={18} onClick={() => setDry(!dry)} />
+        </div>
+      )}
       {satellite && p.home && (
         <div ref={box} className="rmap-here rmap-under" style={middled(insets, p.controls === false ? 0 : 60)}>
           <div className={here.me ? "rmap-found" : undefined}>
