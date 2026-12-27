@@ -1,0 +1,34 @@
+// A contrail as thousands of ice crystals, moved by the graphics chip alone. Each one is let go behind the engines, stays
+// where it was, spreads and swirls as it ages, sinks a little, and is let go again once it is older than the contrail.
+import { BufferAttribute, BufferGeometry, Color, CustomBlending, OneFactor, OneMinusSrcAlphaFactor, Points, ShaderMaterial } from "three";
+import { PATH_GLSL, SPEED } from "./path";
+
+const VERT = `attribute vec4 seed; uniform float who, t, long, sink, grow, px, wide; uniform vec3 tint; varying vec4 colour; varying float soft;
+${PATH_GLSL}
+void main() {
+  float life = long / SPEED, age = fract(seed.x + t / life) * life, back = age * SPEED, share = back / long;
+  vec3 p = placeAt(who, t - age, sink * back / 6.2831853), aside = normalize(vec3(p.x, 0., p.z));
+  // Two engines at first, one cloud further back.
+  float engine = (seed.y < .5 ? -1. : 1.) * .02 * exp(-back * 5.), spread = min(.007 + .021 * sqrt(back), wide);
+  vec3 r = vec3(fract(seed.y * 7.13), fract(seed.z * 5.71), fract(seed.w * 9.37)) * 2. - 1.;
+  // Slow swirls: neighbours move alike, so the cloud curls instead of buzzing.
+  vec3 q = p * 11. + vec3(0., age * .5, 0.), swirl = vec3(sin(q.y + 1.7 * sin(q.z)), sin(q.z + 1.7 * sin(q.x)), sin(q.x + 1.7 * sin(q.y)));
+  p += (aside * r.x + vec3(0., r.y, 0.)) * abs(r.z) * spread * 1.5 + aside * engine + swirl * spread * .55;
+  vec4 v = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * v;
+  // Mostly fine dust, with a few large soft puffs that give the cloud its body.
+  float puff = pow(seed.w, 9.); soft = puff;
+  gl_PointSize = clamp(px / -v.z * mix(.011, .062, puff) * (.75 + .5 * min(back, 2.)), 1., 90.);
+  float fresh = 1. - smoothstep(0., .5, back), a = smoothstep(.02, .05, back) * (1. - smoothstep(.94, 1., share)) * step(share, grow) * mix(mix(.95, .5, share), .16, puff);
+  colour = vec4(mix(tint, vec3(1.), min(1., .12 + .7 * fresh + .25 * seed.z * seed.z)), a);
+}`;
+const FRAG = `varying vec4 colour; varying float soft; void main() { float d = length(gl_PointCoord - .5) * 2.; float a = colour.a * mix(1. - smoothstep(.35, 1., d), exp(-d * d * 3.2) * (1. - smoothstep(.8, 1., d)), soft); if (a < .004) discard; gl_FragColor = vec4(colour.rgb * a, a * .55); }`;
+
+export function contrail(who: 0 | 1, tint: number, long: number, sink: number, count: number): Points<BufferGeometry, ShaderMaterial> {
+  const g = new BufferGeometry(), seed = new Float32Array(count * 4);
+  // Evenly along the contrail with a little disorder, so it has no holes; the rest is chance, the same at every visit.
+  let s = 7 + who; const chance = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < count; i++) seed.set([(i + chance()) / count, chance(), chance(), chance()], i * 4);
+  g.setAttribute("position", new BufferAttribute(new Float32Array(count * 3), 3)); g.setAttribute("seed", new BufferAttribute(seed, 4));
+  const m = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { who: { value: who }, t: { value: 0 }, long: { value: long }, sink: { value: sink }, wide: { value: Math.max(0.012, sink * 0.24) }, grow: { value: 1 }, px: { value: 1 }, tint: { value: new Color(tint).convertLinearToSRGB() } }, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor });
+  const p = new Points(g, m); p.frustumCulled = false; return p;
+}

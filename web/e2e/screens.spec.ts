@@ -80,6 +80,22 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   });
 }
 
+// The comparison's globe in motion, picture by picture, to be joined into a clip: SHOTS=36-globe-90 takes 90 of them.
+const CLIP = Number(/36-globe-(\d+)/.exec(process.env.SHOTS ?? "")?.[1] ?? 0);
+if (CLIP) test("36-globe-clip", async ({ browser }) => {
+  test.setTimeout(900_000);
+  const c = await browser.newContext({ baseURL: "http://localhost:8787", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, colorScheme: "dark", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" });
+  const p = await c.newPage(); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("PAGE", m.text().slice(0, 600)); });
+  await stubFeed(p, true); await p.goto(`/friends/${PRIYA_ID}`);
+  const globe = p.locator(".fr-stage.shown"); await expect(globe).toBeAttached({ timeout: 60_000 }); await p.waitForTimeout(1500);
+  const card = p.locator(".fr-hero");
+  for (let i = 0; i < CLIP; i++) {
+    await globe.evaluate((e, t) => { e.dispatchEvent(new CustomEvent("moment", { detail: t })); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, 6 + i / 15);
+    await card.screenshot({ path: `screens/36-globe-${String(i).padStart(3, "0")}.jpg`, type: "jpeg", quality: 80 });
+  }
+  await c.close();
+});
+
 // The launch page from top to bottom, at the sizes people have. "share" is the picture that shows beside a shared link:
 // saved as web/public/early/share.jpg.
 const SCENES: [string, number | string][] = [["load", -1], ["open", 0], ["one", 0.2], ["two-a", 0.45], ["two-b", 0.54], ["three", 0.7], ["front", 0.9], ["band", 1], ["claims", ".claims"], ["inside", ".cards"], ["figures", ".figures"], ["views", ".views"], ["everything", "#everything"], ["soon", "#not-yet"], ["faq", ".faq"], ["mail", "#your-email"], ["end", ".closing"], ["foot", "bottom"], ["join", "join"], ["error", "error"], ["joined", "joined"]];
