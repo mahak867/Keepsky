@@ -8,7 +8,7 @@ export type Sky = "sunrise" | "day" | "night";
 type RGB = [number, number, number];
 /** What each sky throws on the phone: the dark behind, light from the left, above, the right edge, the front and below, then the sun or moon and its strength. */
 const LIGHT: Record<Sky, { room: RGB[]; sun: RGB; from: RGB; power: number }> = {
-  sunrise: { room: [[0.02, 0.025, 0.05], [15, 7.2, 2.6], [1.6, 2.8, 6], [2.2, 3.6, 7], [0.9, 0.8, 1], [1.4, 0.7, 0.7]], sun: [1, 0.52, 0.24], from: [-6, 0.8, -1.2], power: 5 },
+  sunrise: { room: [[0.02, 0.025, 0.05], [38, 17, 5], [1.8, 3, 6.5], [4, 6, 11], [0.9, 0.8, 1], [1.4, 0.7, 0.7]], sun: [1, 0.52, 0.24], from: [-6, 0.8, 0.4], power: 9 },
   day: { room: [[0.1, 0.18, 0.3], [8, 9, 10], [11, 13, 16], [7, 9, 12], [1.4, 1.5, 1.7], [2.2, 3.6, 5]], sun: [1, 0.96, 0.9], from: [-4, 5, 2], power: 2.6 },
   night: { room: [[0.004, 0.007, 0.016], [2.6, 3.6, 6], [1.6, 2.4, 4.6], [3.4, 4.6, 7.5], [0.25, 0.3, 0.45], [0.2, 0.3, 0.6]], sun: [0.62, 0.74, 1], from: [-5, 3, -1], power: 0.9 },
 };

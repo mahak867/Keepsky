@@ -95,7 +95,7 @@ function run(phone: Phone): void {
     .to(".glare", { opacity: 0, duration: 0.5 }, 0.75).to("#window", { opacity: 0, duration: 0.35 }, 1)
     .to("#load-tag", top ? { x: to.left - from.left, y: to.top - from.top, yPercent: 0, duration: 1.1, ease: "expo.inOut" } : { opacity: 0, duration: 0.4 }, 0.15)
     .set("#tag", { opacity: 1 }).add(() => { root.classList.remove("loading", "opening", "slow"); });
-  if (top) gsap.from(".hero .sub, .hero .ticker, .name .pill", { opacity: 0, y: 14, duration: 0.8, delay: 1.15, stagger: 0.08, clearProps: "transform" });
+  if (top) gsap.from(".hero .sub, .name .pill", { opacity: 0, y: 14, duration: 0.8, delay: 1.15, stagger: 0.08, clearProps: "transform" });
   gsap.from(".head", { opacity: 0, duration: 0.8, delay: 1.1 });
 
   // The dark story, in ten beats. Each pose has a wide and a phone version.
