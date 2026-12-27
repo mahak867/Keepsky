@@ -7,6 +7,10 @@ const PLAN = { enabled: true, plan: "free", features: [], state: "none", source:
 type Shot = [name: string, path: string, act?: (p: Page) => Promise<unknown>];
 /** On a phone an open flight shows its window; the map is behind this button. */
 const toMap = async (p: Page) => { const b = p.getByRole("button", { name: "Show the map" }); if (await b.isVisible()) await b.click(); };
+const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(4000); };
+const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
+/** The time the page thinks it is, where a picture depends on it. */
+const TIMES: Record<string, string> = { "30-sun-day": "06:30", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30" };
 const SHOTS: Shot[] = [
   ["01-flights", "/"],
   ["01-globe", "/", async (p) => { await p.getByRole("radio", { name: "Globe" }).click(); await p.waitForTimeout(1200); }],
@@ -14,7 +18,7 @@ const SHOTS: Shot[] = [
   ["02-flight-map", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await toMap(p); await p.waitForTimeout(1600); }],
   ["02-flight-shade", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.getByRole("button", { name: /^Window shade/ }).click(); await p.waitForTimeout(900); }],
   ["02-flight-ahead", "/", async (p) => { await p.getByRole("link", { name: /HY 88/ }).first().click(); await p.waitForTimeout(900); }],
-  ["03-pass", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.getByRole("button", { name: /^Keepsake pass/ }).click(); for (let i = 0; i < 6; i++) { console.log(`SHOT pass open: ${await p.locator("dialog[open]").count()}, ${await p.evaluate(() => scrollY)}`); await p.waitForTimeout(250); } }],
+  ["03-pass", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.getByRole("button", { name: /^Keepsake pass/ }).click(); await p.waitForTimeout(1500); }],
   ["03-pass-stamped", "/", async (p) => { await p.getByRole("link", { name: /CB 907/ }).first().click(); await p.getByRole("button", { name: /^Keepsake pass/ }).click(); await p.waitForTimeout(1500); }],
   ["03-plane", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); const v = p.getByRole("slider", { name: /in 3D/ }); await v.scrollIntoViewIfNeeded(); await p.locator(".plane-stage.ready").waitFor({ timeout: 40_000 }); await v.evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(2500); }],
   ["03-boarding", "/", async (p) => { await p.getByRole("link", { name: /HY 431/ }).first().click(); await p.waitForTimeout(1600); }],
@@ -39,6 +43,10 @@ const SHOTS: Shot[] = [
   ["27-turning-a", "/", async (p) => { await p.emulateMedia({ reducedMotion: "no-preference" }); await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(1500); }],
   ["28-turning-b", "/", async (p) => { await p.emulateMedia({ reducedMotion: "no-preference" }); await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(16_000); }],
   ["26-satellite-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(5000); }],
+  // Real sunlight at set moments: noon, night and sunset over India, and the sun coming out from behind the Earth.
+  ["30-sun-day", "/", me], ["31-sun-night", "/", me], ["32-sun-edge", "/", satellite], ["33-sun-rise", "/", satellite], ["34-sun-noon-globe", "/", satellite],
+  ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await satellite(p); }],
+  ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
 const SIZES = { phone: { width: 390, height: 844, scale: 2, touch: true }, computer: { width: 1440, height: 900, scale: 1, touch: false } } as const;
@@ -49,7 +57,8 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   test(file, async ({ browser }) => {
     const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
-    p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); }); p.on("framenavigated", (f) => console.log(`SHOT ${file}: at ${f.url()}`));
+    p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
+    if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
     await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
     await expect(p.locator("main h1").first()).toBeAttached();
