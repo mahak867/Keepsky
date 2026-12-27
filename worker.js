@@ -4137,6 +4137,7 @@ var EARLY_LIMITS = {
 };
 var EARLY_TTL = 365 * 86400;
 var EARLY_LIST_MAX = 5e3;
+var PLANS = ["free", "premium"];
 var PRICES = ["free", "low", "mid", "high"];
 var CURRENCIES = ["INR", "USD"];
 var HOUR2 = 3600;
@@ -4167,6 +4168,8 @@ async function join(req, env, now) {
   const price = body.price ?? null, currency = body.currency ?? null;
   if (price !== null && !PRICES.includes(price)) throw new HttpError(400, "bad_price");
   if (price !== null && price !== "free" && !CURRENCIES.includes(currency)) throw new HttpError(400, "bad_price");
+  const plan = body.plan ?? null;
+  if (plan !== null && !PLANS.includes(plan)) throw new HttpError(400, "bad_plan");
   const lim = configured(env, EARLY_LIMITS), network = linkNetwork(clientIP(req));
   await enforce(env.DB, now, [
     [`early:ip:${network}`, lim.earlyJoinsPerHourPerIp, HOUR2],
@@ -4174,10 +4177,12 @@ async function join(req, env, now) {
     ["early:all", lim.earlyJoinsPerHour, HOUR2]
   ]);
   await env.DB.prepare(
-    `INSERT INTO early_access (email, price, currency, created_at) VALUES (?1, ?2, ?3, ?4)
-     ON CONFLICT (email) DO UPDATE SET price = excluded.price, currency = excluded.currency
-     WHERE early_access.price IS NULL AND excluded.price IS NOT NULL`
-  ).bind(email, price, price === null || price === "free" ? null : currency, now).run();
+    `INSERT INTO early_access (email, price, currency, created_at, plan) VALUES (?1, ?2, ?3, ?4, ?5)
+     ON CONFLICT (email) DO UPDATE SET price = COALESCE(early_access.price, excluded.price),
+       currency = CASE WHEN early_access.price IS NULL THEN excluded.currency ELSE early_access.currency END,
+       plan = CASE WHEN excluded.plan = 'premium' THEN 'premium' ELSE early_access.plan END
+     WHERE (early_access.price IS NULL AND excluded.price IS NOT NULL) OR (early_access.plan = 'free' AND excluded.plan = 'premium')`
+  ).bind(email, price, price === null || price === "free" ? null : currency, now, plan ?? "free").run();
   return json({ ok: true });
 }
 async function remove(req, env, now) {
@@ -4190,12 +4195,14 @@ async function remove(req, env, now) {
 async function list(req, env) {
   if (!env.EARLY_LIST_KEY) throw new HttpError(404, "not_found");
   if (!await bearerMatches(req, env.EARLY_LIST_KEY)) throw new HttpError(401, "unauthorized");
-  const [groups, people2] = await env.DB.batch([
+  const [groups, people2, plans] = await env.DB.batch([
     env.DB.prepare("SELECT price, currency, COUNT(*) AS people FROM early_access GROUP BY price, currency"),
-    env.DB.prepare("SELECT email, price, currency, created_at AS joinedAt FROM early_access ORDER BY created_at DESC, email LIMIT ?1").bind(EARLY_LIST_MAX)
+    env.DB.prepare("SELECT email, plan, price, currency, created_at AS joinedAt FROM early_access ORDER BY created_at DESC, email LIMIT ?1").bind(EARLY_LIST_MAX),
+    env.DB.prepare("SELECT plan, COUNT(*) AS people FROM early_access GROUP BY plan")
   ]);
   const answers = groups.results;
-  return json({ count: answers.reduce((n, a) => n + a.people, 0), answers, people: people2.results });
+  const on = (plan) => plans.results.find((p) => p.plan === plan)?.people ?? 0;
+  return json({ count: answers.reduce((n, a) => n + a.people, 0), plans: { free: on("free"), premium: on("premium") }, answers, people: people2.results });
 }
 async function cleanupEarly(env, now) {
   try {
@@ -4952,7 +4959,7 @@ var JS = String.raw`
       $("pos").hidden = true;
     }
 
-    document.title = s.number + " " + s.dep.code + " to " + s.arr.code + " · Contrail";
+    document.title = s.number + " " + s.dep.code + " to " + s.arr.code + " · Keepsky";
     $("flight").hidden = false;
     drawMap();
 
@@ -5006,7 +5013,7 @@ var JS = String.raw`
   }
 
   async function start() {
-    if (!id) return finish("This isn't a Contrail live page link.", true);
+    if (!id) return finish("This isn't a Keepsky live page link.", true);
     var raw = location.hash.slice(1), kb = null;
     try { kb = raw ? bytes(raw) : null; } catch (e) { kb = null; }
     if (!kb || kb.length !== 32) return finish("This link is missing its key. Ask for the full link: it ends with # and a long code.", true);
@@ -5050,13 +5057,13 @@ var pageHTML = `<!doctype html>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EEF1F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070B12" media="(prefers-color-scheme: dark)">
-<title>Live flight \xB7 Contrail</title>
+<title>Live flight \xB7 Keepsky</title>
 <link rel="icon" href="data:,">
 <style>${CSS}</style>
 </head>
 <body>
 <main>
-<header class="top"><span class="mark">contrail</span><span class="live">Live flight</span></header>
+<header class="top"><span class="mark">keepsky</span><span class="live">Live flight</span></header>
 <section class="card msg" id="msg"><p id="msgText">Loading the flight\u2026</p></section>
 <section class="card" id="flight" hidden>
 <div class="head"><span class="badge" id="code" aria-hidden="true"></span><div class="title"><h1 id="number"></h1><p class="muted" id="airline"></p></div><span class="pill" id="status"></span></div>
@@ -5374,7 +5381,7 @@ async function ackInbox(env, id, body) {
   return json({ deleted: ids.length });
 }
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/decode-strings.js
+// node_modules/postal-mime/dist/esm/decode-strings.js
 var textEncoder = new TextEncoder();
 var isWsp = (c) => c === 32 || c === 9;
 var base64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -5900,7 +5907,7 @@ function decodeParameterValueContinuations(header) {
   });
 }
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/pass-through-decoder.js
+// node_modules/postal-mime/dist/esm/pass-through-decoder.js
 var PassThroughDecoder = class {
   constructor() {
     this.chunks = [];
@@ -5951,7 +5958,7 @@ var PassThroughDecoder = class {
   }
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/chunk-writer.js
+// node_modules/postal-mime/dist/esm/chunk-writer.js
 var ChunkWriter = class {
   constructor(maxChunkSize = 100 * 1024) {
     this.maxChunkSize = maxChunkSize;
@@ -6003,7 +6010,7 @@ var ChunkWriter = class {
   }
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/base64-decoder.js
+// node_modules/postal-mime/dist/esm/base64-decoder.js
 var Base64Decoder = class {
   constructor(opts) {
     opts = opts || {};
@@ -6043,7 +6050,7 @@ var Base64Decoder = class {
   }
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/qp-decoder.js
+// node_modules/postal-mime/dist/esm/qp-decoder.js
 var CHR_EQUALS = 61;
 var QPDecoder = class {
   constructor() {
@@ -6100,7 +6107,7 @@ var QPDecoder = class {
   }
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/errors.js
+// node_modules/postal-mime/dist/esm/errors.js
 var ERROR_TYPES = {
   EINVALIDOPTION: TypeError,
   EINVALIDINPUT: TypeError,
@@ -6116,7 +6123,7 @@ function createError(code, message) {
   return error;
 }
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/mime-node.js
+// node_modules/postal-mime/dist/esm/mime-node.js
 var headerDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
 var FLOWED_JOIN_INTERVAL = 4096;
 var HEADER_LINE_MIN_COST = 64;
@@ -6569,7 +6576,7 @@ var MimeNode = class {
   }
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/boundary-stack.js
+// node_modules/postal-mime/dist/esm/boundary-stack.js
 var keyDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
 var BoundaryStack = class {
   constructor() {
@@ -6648,7 +6655,7 @@ var BoundaryStack = class {
   }
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/html-entities.js
+// node_modules/postal-mime/dist/esm/html-entities.js
 var htmlEntities = {
   "&AElig": "\xC6",
   "&AElig;": "\xC6",
@@ -8883,7 +8890,7 @@ var htmlEntities = {
   "&zwnj;": "\u200C"
 };
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/text-format.js
+// node_modules/postal-mime/dist/esm/text-format.js
 var C1_ENTITY_REPLACEMENTS = /* @__PURE__ */ new Map([
   [128, 8364],
   [130, 8218],
@@ -9237,7 +9244,7 @@ function formatHtmlHeader(message) {
   return template;
 }
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/address-parser.js
+// node_modules/postal-mime/dist/esm/address-parser.js
 var TOKEN_OPERATOR = 1;
 var TOKEN_NO_BREAK = 2;
 var TOKEN_DIRTY = 4;
@@ -10161,7 +10168,7 @@ function addressParser(str, options) {
 }
 var address_parser_default = addressParser;
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/base64-encoder.js
+// node_modules/postal-mime/dist/esm/base64-encoder.js
 function base64ArrayBuffer(arrayBuffer) {
   let base64 = "";
   const encodings = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -10194,7 +10201,7 @@ function base64ArrayBuffer(arrayBuffer) {
   return base64;
 }
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/otp-token.js
+// node_modules/postal-mime/dist/esm/otp-token.js
 var MAX_FIELD_LENGTH = 8192;
 var NUMBER = /-?(?:\d{1,12}\.\d{1,3}|\d{1,15})/y;
 var STRING = /"((?:[\x20\x21\x23-\x5b\x5d-\x7e]|\\["\\])*)"/y;
@@ -10307,7 +10314,7 @@ function getOtp(headers) {
   return { code: parsed.value, origin };
 }
 
-// ../../../home/claude/wt-scale/backend/node_modules/postal-mime/dist/esm/postal-mime.js
+// node_modules/postal-mime/dist/esm/postal-mime.js
 function isReadableStream(value) {
   return !!value && typeof value.getReader === "function";
 }
