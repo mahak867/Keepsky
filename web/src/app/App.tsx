@@ -74,7 +74,7 @@ export function App() {
         </div>
       </nav>
       {PREVIEW && <aside className="preview-strip" aria-label="About this site"><Link to="/settings"><b>Preview</b><span>Live flights aren't on yet</span><Icon name="next" size={14} /></Link></aside>}
-      <main id="main" tabIndex={-1} style={{ outline: "none", minWidth: 0 }}><Guard key={path}><Suspense fallback={<Loading />}>{screen(path)}</Suspense></Guard></main>
+      <main id="main" tabIndex={-1} style={{ outline: "none", minWidth: 0 }}>{/* An open flight is the same page as the list, so on a computer the Earth stays instead of starting again. */}<Guard key={path.startsWith("/flights/") ? "/" : path}><Suspense fallback={<Loading />}>{screen(path)}</Suspense></Guard></main>
       <div className="tabbar">
         <nav className="tabs" aria-label="Main">
           {TABS.map((x) => <Link key={x.to} to={x.to} className={cx("tab")} aria-current={here === x.to ? "page" : undefined}><Icon name={x.icon} size={24} />{x.label}{x.to === "/feed" && badge}</Link>)}

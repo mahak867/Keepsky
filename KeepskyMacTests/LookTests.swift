@@ -3,8 +3,8 @@ import SceneKit
 import SwiftUI
 @testable import KeepskyMac
 
-/// The window seat look on the Mac: its pictures and models came along, and a page draws. Each picture is also printed
-/// into the log ("MACPIC name base64"), so that it can be looked at without a Mac.
+/// The window seat look on the Mac: its pictures and models came along, and a page draws. Each picture is also kept
+/// as mac-*.jpg in the temporary folder, for .github/workflows/ios-tests.yml to print.
 @MainActor final class LookTests: XCTestCase {
     private func flight(from now: Date) -> Flight {
         var f = WidgetSample.today(now: now)[1]
@@ -16,7 +16,7 @@ import SwiftUI
     private func show(_ name: String, _ image: CGImage?) throws {
         let rep = NSBitmapImageRep(cgImage: try XCTUnwrap(image, name))
         let data = try XCTUnwrap(rep.representation(using: .jpeg, properties: [.compressionFactor: 0.8]))
-        print("MACPIC \(name) \(data.base64EncodedString())")
+        try data.write(to: FileManager.default.temporaryDirectory.appendingPathComponent("\(name).jpg"))
         XCTAssertGreaterThan(data.count, 8_000, "\(name) looks empty")
     }
 

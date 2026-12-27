@@ -166,7 +166,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO > mac.log 2>&1 || status=$?
           grep -E 'error:|Test Case .* failed|Executed [0-9]+ test|TEST (SUCCEEDED|FAILED)|BUILD (SUCCEEDED|FAILED)' mac.log || tail -n 50 mac.log
           # The pictures the tests drew (KeepskyMacTests/LookTests.swift), for tools that can read logs only.
-          grep -a '^MACPIC ' mac.log | while read -r _ name data; do echo "=====BEGIN $name.jpg====="; echo "$data" | fold -w 20000; echo "=====END $name.jpg====="; done || true
+          find "$HOME/Library/Containers" "${TMPDIR:-/tmp}" -name 'mac-*.jpg' 2>/dev/null | while read -r f; do echo "=====BEGIN $(basename "$f")====="; base64 -i "$f" | fold -w 20000; echo "=====END $(basename "$f")====="; done || true
           echo "Mac test cases passed: $(grep -cE "Test [Cc]ase .*(passed|succeeded)" mac.log || true)"
           if [ $status -ne 0 ]; then
             echo "---- failing tests ----"
