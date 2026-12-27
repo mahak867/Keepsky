@@ -19,9 +19,10 @@ test("the year card is made from your own flights and saves as a picture", async
   const save = card.getByRole("button", { name: "Save picture" });
   const saved = async () => { await expect(save).toBeEnabled({ timeout: 40_000 }); const [f] = await Promise.all([page.waitForEvent("download"), save.click()]); return f; };
   const dark = readFileSync(await (await saved()).path());
-  // The same Earth as the app's satellite globe, with its lights.
-  expect([...earth]).toEqual(expect.arrayContaining(["base", "lights"]));
-  await expect(card.locator("canvas")).toHaveAttribute("data-earth", "satellite");
+  // The same Earth as the app's satellite globe, with its lights. Firefox has no WebGL 2 on the test machine.
+  const can = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
+  await expect(card.locator("canvas")).toHaveAttribute("data-earth", can ? "satellite" : "drawn");
+  if (can) expect([...earth]).toEqual(expect.arrayContaining(["base", "lights"]));
   await card.getByRole("radio", { name: "Light" }).click();
   const file = await saved();
   expect(file.suggestedFilename()).toBe("keepsky-2026.png");
