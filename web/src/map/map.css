@@ -49,6 +49,10 @@
 .rmap-found p { white-space: nowrap; padding: 0; background: none; backdrop-filter: none; font: inherit; }
 .rmap-found .icon-btn { width: 40px; height: 40px; }
 .rmap-phone .rmap-here { max-width: min(340px, calc(100% - 90px)); }
+/* On a phone it sits in the corner, off the Earth. */
+.rmap-phone .rmap-here.rmap-under { left: 12px; right: auto; transform: none; translate: none; justify-items: start; gap: 2px; }
+.rmap-phone .rmap-here .btn { min-height: 36px; padding-inline: 12px; font-size: var(--t-caption); }
+.rmap-phone .rmap-here > p { padding: 0 0 0 13px; background: none; backdrop-filter: none; font-size: 0.6875rem; opacity: 0.9; }
 .rmap-under { left: var(--mid, 50%); transform: translateX(-50%); }
 /* On a phone the choice of map sits at the top, beside Back, and the buttons under it. */
 .rmap-phone .rmap-views { top: calc(12px + env(safe-area-inset-top)); right: 14px; }

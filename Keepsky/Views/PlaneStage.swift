@@ -89,7 +89,8 @@ enum PlaneModel {
         lens.fieldOfView = 26
         lens.zNear = 0.5
         lens.zFar = 90
-        lens.wantsHDR = true
+        // Without tone mapping, so that the floor is the same colour as the ground behind it.
+        lens.wantsHDR = false
         camera.camera = lens
         scene.rootNode.addChildNode(camera)
         aim(tip: 13, aspect: 1.6, floor: CGFloat(lo.y) * size)
