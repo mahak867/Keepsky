@@ -5,7 +5,7 @@ import { ADDRESS, NAME } from "../early/brand";
 import * as fmt from "../core/format";
 import type { Flight } from "../core/models";
 import { land, loadLand } from "../map/land";
-import { globeStill } from "../map/still";
+import { globeStill, type StillGlobe } from "../map/still";
 import { isSample } from "../store/flights";
 import { Button, Dialog, Segmented, toast, useScheme } from "../ui";
 import { flownRoutes, yearOf, yearRecap, type FlownRoute, type YearRecap } from "./stats";
@@ -15,27 +15,31 @@ const LOOKS = [{ id: "dark", label: "Dark" }, { id: "light", label: "Light" }] a
 let icon: HTMLImageElement | null = null;
 /** The same object for as long as it says the same, so the clock's tick on the page behind doesn't draw it all again. */
 function useSame<T>(v: T): T { const key = JSON.stringify(v), kept = useRef({ key, v }); if (kept.current.key !== key) kept.current = { key, v }; return kept.current.v; }
-const globes = new Map<string, Promise<HTMLCanvasElement | null>>();
-/** The satellite globe for these routes, or null where it can't be had. Kept for the other look of the same card. */
-function globeFor(routes: FlownRoute[], scale: number): Promise<HTMLCanvasElement | null> {
+const globes = new Map<string, Promise<StillGlobe | null>>();
+const pause = (ms: number) => new Promise<void>((ok) => { setTimeout(ok, ms); });
+/** The satellite globe for these routes, or null where it can't be had. Kept for the other look of the same card; one
+ *  that failed, or lacks a part, is tried again after half a minute. */
+function globeFor(routes: FlownRoute[], scale: number): Promise<StillGlobe | null> {
   const v = cardView(routes), key = JSON.stringify([v, scale]), had = globes.get(key);
   if (had) return had;
-  const p = globeStill({ size: SCENE, scale, ...v }).catch(() => { globes.delete(key); return null; });
+  const p = globeStill({ size: SCENE, scale, ...v }).catch(() => null);
+  void p.then((x) => { if (!x?.whole) setTimeout(() => { if (globes.get(key) === p) globes.delete(key); }, 30_000); });
   // A full one takes about 5 MB, so only the last few stay.
   globes.set(key, p); if (globes.size > 3) globes.delete(globes.keys().next().value!);
   return p;
 }
-/** Draws the card, and again as its type, the Earth and the icon arrive. `settled` gets it once they have, or null when
- *  it can't be drawn. Nothing is fetched for it before it is near the screen. */
-function useCard(r: YearRecap, routes: FlownRoute[], look: Look, sample: boolean, scale: number, settled?: (c: HTMLCanvasElement | null) => void) {
+/** Draws the card, and again as its type, the Earth and the icon arrive. `settled` gets it once they have, null when it
+ *  can't be drawn, and nothing when it is being made anew. Nothing is fetched for it before it is near the screen. */
+function useCard(r: YearRecap, routes: FlownRoute[], look: Look, sample: boolean, scale: number, settled?: (c: HTMLCanvasElement | null | undefined) => void) {
   const ref = useRef<HTMLCanvasElement>(null), after = useRef(settled);
   after.current = settled;
   useEffect(() => {
     const canvas = ref.current; if (!canvas) return;
-    let on = true, done = false, earth: HTMLCanvasElement | null = null;
+    let on = true, done = false, earth: StillGlobe | null = null;
+    after.current?.(undefined);
     const draw = () => {
       if (!on) return;
-      try { drawYear(canvas, r, routes, { look, scale, sample, earth, land: scale < 1 ? land.low : land.high ?? land.low, icon: icon?.complete && icon.naturalWidth ? icon : null, brand: NAME, site: new URL(ADDRESS).host }); if (done) after.current?.(canvas); } catch { after.current?.(null); }
+      try { drawYear(canvas, r, routes, { look, scale, sample, earth: earth?.picture ?? null, land: scale < 1 ? land.low : land.high ?? land.low, icon: icon?.complete && icon.naturalWidth ? icon : null, brand: NAME, site: new URL(ADDRESS).host }); if (done) after.current?.(canvas); } catch { after.current?.(null); }
     };
     if (!icon) { icon = new Image(); icon.src = "/icons/icon-192.png"; }
     if (!icon.complete) icon.addEventListener("load", draw, { once: true });
@@ -44,8 +48,10 @@ function useCard(r: YearRecap, routes: FlownRoute[], look: Look, sample: boolean
       const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
       earth = scale < 1 && saver ? null : await globeFor(routes, scale);
       // Without it, the drawn Earth.
-      if (on && !earth) await loadLand(draw);
-      done = true; draw();
+      // Without it, the drawn Earth. Neither that nor the icon may keep the picture waiting for long.
+      if (on && !earth) await Promise.race([loadLand(draw), pause(5_000)]);
+      await Promise.race([icon!.decode().catch(() => undefined), pause(1_500)]);
+      canvas.dataset.earth = earth ? "satellite" : "drawn"; done = true; draw();
     };
     const near = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) { near.disconnect(); void start(); } }, { rootMargin: "300px" });
     near.observe(canvas);
@@ -77,6 +83,7 @@ function Full({ r, routes, sample, onClose }: { r: YearRecap; routes: FlownRoute
   const ref = useCard(r, routes, look, sample, 1, (c) => {
     // Ready before the tap, because a share sheet only opens straight from one.
     const mine = ++turn.current;
+    if (c === undefined) { setFile(null); setFailed(false); return; }
     if (!c) { setFailed(true); return; }
     if (!sample) c.toBlob((b) => { if (mine !== turn.current) return; setFailed(!b); setFile(b && new File([b], `${NAME.toLowerCase()}-${r.year}.png`, { type: "image/png" })); }, "image/png");
   });

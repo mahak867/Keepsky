@@ -34,4 +34,13 @@ describe("the card's view", () => {
     const v = cardView([route(MAA, CMB)]);
     expect(v).toEqual(cardView([route(MAA, CMB)])); expect(v.cam.k).toBe(1000); expect(v.cam.lat).toBeLessThan(10);
   });
+  it("keeps every airport it can show in front of the Earth and above the words", () => {
+    const SFO = { lat: 37.62, lon: -122.38 }, SIN = { lat: 1.36, lon: 103.99 }, SYD = { lat: -33.95, lon: 151.18 }, MEL = { lat: -37.67, lon: 144.84 }, DEL = { lat: 28.56, lon: 77.1 };
+    for (const list of [[route(LHR, SFO), route(LHR, MAA)], [route(LHR, SYD)], [route(LHR, MEL)], [route(DEL, LHR), route(DEL, SYD)], [route(LHR, MAA), route(MAA, SIN), route(SIN, SYD)]]) {
+      const v = cardView(list), turn = seenFrom(v.cam);
+      for (const a of list.flatMap((x) => [x.from, x.to])) { const p = turn(trailPoints(a, a, 1)[0]!); if (p[2] > 0.02) expect(v.cy - p[1] * v.cam.k).toBeLessThan(870); }
+    }
+    const v = cardView([route(LHR, MAA), route(MAA, SIN), route(SIN, SYD)]);
+    expect(seenFrom(v.cam)(trailPoints(LHR, LHR, 1)[0]!)[2]).toBeGreaterThan(0.02);
+  });
 });

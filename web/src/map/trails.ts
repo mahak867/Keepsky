@@ -22,7 +22,7 @@ export const liftOf = (a: Coord, b: Coord): number => Math.min(0.24, 0.022 + 0.1
 /** A flight's line over the Earth, from the ground up and back to it. */
 export function trailPoints(a: Coord, b: Coord, steps = 72): Point[] {
   const top = liftOf(a, b);
-  return greatCircle(a, b, steps).map((p, i) => { const up = 1 + top * Math.sin((Math.PI * i) / steps) ** 0.8, n = ball(p); return [n[0] * up, n[1] * up, n[2] * up]; });
+  return greatCircle(a, b, steps).map((p, i) => { const up = 1 + top * Math.max(0, Math.sin((Math.PI * i) / steps)) ** 0.8, n = ball(p); return [n[0] * up, n[1] * up, n[2] * up]; });
 }
 /** Turns a point over the Earth to how the globe shows it: x right, y up, z towards the viewer. */
 export function seenFrom(cam: Camera): (p: Point) => Point {

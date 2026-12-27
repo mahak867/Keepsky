@@ -21,6 +21,7 @@ test("the year card is made from your own flights and saves as a picture", async
   const dark = readFileSync(await (await saved()).path());
   // The same Earth as the app's satellite globe, with its lights.
   expect([...earth]).toEqual(expect.arrayContaining(["base", "lights"]));
+  await expect(card.locator("canvas")).toHaveAttribute("data-earth", "satellite");
   await card.getByRole("radio", { name: "Light" }).click();
   const file = await saved();
   expect(file.suggestedFilename()).toBe("keepsky-2026.png");
@@ -41,6 +42,7 @@ test("the card is still made where the satellite globe can't be drawn", async ({
   await page.getByRole("button", { name: "Open your 2026 card" }).click();
   const save = page.getByRole("dialog").getByRole("button", { name: "Save picture" });
   await expect(save).toBeEnabled({ timeout: 20_000 });
+  await expect(page.getByRole("dialog").locator("canvas")).toHaveAttribute("data-earth", "drawn");
   const [f] = await Promise.all([page.waitForEvent("download"), save.click()]);
   expect(readFileSync(await f.path()).length).toBeGreaterThan(60_000);
 });

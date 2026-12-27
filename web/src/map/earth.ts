@@ -119,7 +119,7 @@ export class Earth {
     const program = gl.createProgram();
     for (const [kind, text] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) { const s = gl.createShader(kind)!; gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s); }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(`shader ${gl.getProgramInfoLog(program) ?? ""}`);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { const why = gl.getProgramInfoLog(program) ?? ""; this.gone = true; gl.getExtension("WEBGL_lose_context")?.loseContext(); throw new Error(`shader ${why}`); }
     gl.useProgram(program);
     for (const u of ["middle", "radius", "tall", "near", "turn", "sun", "star", "whole", "sharp", "lamps", "lit", "have"]) this.spots[u] = gl.getUniformLocation(program, u);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -133,6 +133,8 @@ export class Earth {
   }
   /** Everything the last drawing asked for has arrived, or has failed once. */
   get settled(): boolean { return Boolean(this.whole) && this.lampsTried && !this.coming; }
+  /** Nothing the last drawing asked for is missing. */
+  get complete(): boolean { return this.settled && Boolean(this.lamps) && [...this.asked].every((i) => this.have[i]); }
   /** The small picture of the whole Earth. Rejects when it can't be had. */
   async start(): Promise<void> {
     const image = await picture("base"), gl = this.gl;
