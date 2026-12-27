@@ -17,7 +17,7 @@ function painted(o: Object3D, tint: number): Object3D {
     if (!(x instanceof Mesh)) return;
     const mat = x.material as MeshPhysicalMaterial, h = how[mat.name];
     if (!h) return;
-    const own = mat.clone(); own.map = null; own.color.setHex(tint).lerp(WHITE, h[0]); own.metalness = h[1]; own.roughness = h[2]; if (own.isMeshPhysicalMaterial) { own.clearcoat = 0.8; own.clearcoatRoughness = 0.12; } x.material = own;
+    const own = mat.clone(); own.color.setHex(tint).lerp(WHITE, h[0]); own.metalness = h[1]; own.roughness = h[2]; if (own.isMeshPhysicalMaterial) { own.clearcoat = 0.8; own.clearcoatRoughness = 0.12; } x.material = own;
   });
   return o;
 }
