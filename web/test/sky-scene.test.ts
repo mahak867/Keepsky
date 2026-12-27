@@ -39,6 +39,6 @@ describe("rain on the glass", () => {
   });
 });
 it("shows a model only for its own type, and land only where there is some", () => {
-  expect(modelFor("B789")).toBe("B789"); expect(modelFor("C172")).toBe("C172"); expect(modelFor("A20N")).toBeNull(); expect(modelFor(null)).toBeNull();
+  expect(modelFor("B789")).toBe("B789"); expect(modelFor("C172")).toBe("C172"); expect(modelFor("A388")).toBeNull(); expect(modelFor("AT75")).toBe("AT76"); expect(modelFor(null)).toBeNull();
   expect(landNear({ lat: 12.9941, lon: 80.1709 })).not.toBeNull(); expect(landNear({ lat: 51.47, lon: -0.46 })).toBeNull();
 });

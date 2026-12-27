@@ -21,10 +21,10 @@ struct SkyWeather: Equatable {
 
 /// Which model stands for a type. Only true matches: a type with no model of its own isn't shown as another.
 enum SkyPlaneModel {
-    private static let same: [String: String] = ["B789": "B789", "A21N": "A21N", "A321": "A321", "A359": "A359", "B77W": "B77W",
-                                                 "B38M": "B38M", "B739": "B739", "E75L": "E75L", "E75S": "E75L",
-                                                 "AT76": "AT76", "C172": "C172", "EC35": "EC35"]
-    static func name(_ type: String?) -> String? { type.flatMap { same[$0.uppercased()] } }
+    private static let own: Set<String> = ["A20N", "A21N", "A319", "A320", "A321", "A359", "A35K", "AT76", "B38M", "B738", "B739", "B77L",
+                                           "B77W", "B788", "B789", "B78X", "C17", "C172", "C30J", "E75L", "EC35", "GLF6"]
+    private static let same = ["E75S": "E75L", "AT75": "AT76"]
+    static func name(_ type: String?) -> String? { type.map { $0.uppercased() }.flatMap { own.contains($0) ? $0 : same[$0] } }
 
     @MainActor private static var loaded: [String: SCNNode] = [:]
     /// A copy to place in the scene, a metre to the unit, nose along -x.
