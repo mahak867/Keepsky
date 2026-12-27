@@ -218,7 +218,7 @@ private struct SkyNames: View {
     }
     private func reach(_ s: SkySighting) -> Reach {
         guard SkyPlaneModel.name(s.plane.typeCode) != nil else { return Reach(w: 20, h: 20, big: -8) }
-        return s.id == focusID ? Reach(w: 104, h: 66, big: 20) : Reach(w: 76, h: 46, big: 8)
+        return s.id == focusID ? Reach(w: 112, h: 104, big: 34) : Reach(w: 80, h: 66, big: 16)
     }
 
     private func layout(_ list: [(s: SkySighting, at: CGPoint)]) -> [String: CGPoint] {
@@ -278,7 +278,7 @@ struct SkyAirScene: UIViewRepresentable {
         for y in 0..<h { for x in 0..<w {
             let el = (0.5 - (Double(y) + 0.5) / Double(h)) * .pi, az = ((Double(x) + 0.5) / Double(w) - 0.5) * 2 * .pi
             let d = SIMD3(sin(az) * cos(el), sin(el), -cos(az) * cos(el)), k = d.y > 0 ? pow(1 - d.y, 3.5) : 1.0
-            let grey = SIMD3(0.55, 0.6, 0.65), blue = SIMD3(0.2, 0.42, 0.75) * (1 - k) + SIMD3(0.78 + 0.18 * warm, 0.87 - 0.06 * warm, 0.95 - 0.3 * warm) * k
+            let grey = SIMD3(0.55, 0.6, 0.65), blue = SIMD3(0.36, 0.52, 0.72) * (1 - k) + SIMD3(0.78 + 0.18 * warm, 0.87 - 0.06 * warm, 0.95 - 0.3 * warm) * k
             var c = d.y > 0 ? blue * (1 - rain) + grey * rain : SIMD3(0.24, 0.26, 0.27) * (0.5 + 0.5 * pow(1 + d.y, 5))
             c *= day; c += SIMD3(1, 0.93, 0.8) * pow(max(0, (d * to).sum()), 50) * day * (1 - rain)
             for i in 0..<3 { px[(y * w + x) * 4 + i] = UInt8(max(0, min(255, c[i] * 255))) }
@@ -354,9 +354,9 @@ struct SkyAirScene: UIViewRepresentable {
             let low = max(0, min(1, up / 18)), bright = max(0, min(1, (up + 4) / 12)), clear = 1 - rain * 0.86
             sun.simdLook(at: -SIMD3<Float>(to), up: [0, 1, 0], localFront: [0, 0, -1])
             sun.light?.color = UIColor(red: 1, green: 0.78 + 0.18 * low, blue: 0.55 + 0.36 * low, alpha: 1)
-            sun.light?.intensity = CGFloat(1_500 * bright * clear + 130 + 520 * (1 - bright))
+            sun.light?.intensity = CGFloat(1_320 * bright * clear + 130 + 520 * (1 - bright))
             scene.lightingEnvironment.contents = SkyAirScene.air(up: up, towards: to, rain: rain)
-            scene.lightingEnvironment.intensity = CGFloat(2.6 - 0.6 * bright)
+            scene.lightingEnvironment.intensity = CGFloat(2.4 - 0.9 * bright)
         }
 
 
@@ -417,7 +417,12 @@ struct SkyAirScene: UIViewRepresentable {
 struct SkyRainGlass: View {
     var rain: Double
     var still: Bool
-    @State private var pane = SkyRainPane()
+    @State private var pane: SkyRainPane
+
+    init(rain: Double, still: Bool, pane: SkyRainPane? = nil) {
+        self.rain = rain; self.still = still
+        _pane = State(initialValue: pane ?? SkyRainPane())
+    }
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 40, paused: still)) { t in
@@ -463,6 +468,12 @@ final class SkyRainPane {
             let n = max(0.35, hypot(g.x, g.y)); self?.down = (g.x / n, -g.y / n)
         }
         motion = m
+    }
+    /// A finger along the glass takes the drops with it, and leaves the water at its lower edge.
+    func wipe(_ p: CGPoint, reach: Double = 24) {
+        let before = drops.count
+        drops.removeAll { hypot($0.x - p.x, $0.y - p.y) < reach + $0.r * 0.4 }
+        if before - drops.count > 2 { drops.append(Drop(x: p.x + rnd(-0.5, 0.5) * reach, y: p.y + reach * 1.05, r: min(6.5, 3 + Double(before - drops.count) * 0.4))) }
     }
     func stop() { motion?.stopDeviceMotionUpdates(); motion = nil }
 

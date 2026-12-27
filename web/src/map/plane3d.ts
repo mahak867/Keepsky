@@ -30,7 +30,9 @@ export class Plane3D {
     const up = sunAltitude(o.at, o.secs), key = [Math.round(o.turn * 200), Math.round(o.px), Math.round(up), o.rain ?? 0].join(); if (key === this.last) return; this.last = key;
     // Where the sun is on the screen: its bearing, turned as the map has turned the plane's.
     const l = lightFor(up, o.rain), a = bearing(o.at, subsolarPoint(o.secs)) * DEG - o.track * DEG + o.turn, e = Math.max(up, 12) * DEG, s = new Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
-    this.sun.position.copy(s).multiplyScalar(200); this.sun.color.setRGB(...l.sun); this.sun.intensity = l.power * 1.05; this.sky.color.setRGB(...l.zenith).lerp(new Color(1, 1, 1), 0.35); this.sky.intensity = 0.35 + l.fill * 0.8;
+    this.sun.position.copy(s).multiplyScalar(200); this.sun.color.setRGB(...l.sun); this.sun.intensity = l.power * 1.05;
+    // By night a little moonlight stays on it, or it would be a black shape on the map.
+    const dark = 1 - Math.min(1, l.power / 0.7); this.sun.intensity += dark * 2.1; if (dark > 0) this.sun.color.lerp(new Color(0xc8d8ff), dark); this.sky.color.setRGB(...l.zenith).lerp(new Color(1, 1, 1), 0.35); this.sky.intensity = 0.35 + l.fill * 0.8 + dark * 1.5;
     const u = this.airMat.uniforms; (u["zenith"]!.value as Color).setRGB(...l.zenith); (u["horizon"]!.value as Color).setRGB(...l.horizon); (u["sunAt"]!.value as Vector3).copy(s); u["power"]!.value = l.power / 3;
     const air = new Scene(); air.add(this.air); this.env?.dispose(); this.env = this.pm.fromScene(air, 0, 0.1, 100); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 1.25;
     const half = (this.length / o.px) * (BOX / 2); Object.assign(this.cam, { left: -half, right: half, top: half, bottom: -half }); this.cam.updateProjectionMatrix();

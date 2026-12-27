@@ -147,7 +147,7 @@ export function RouteMap(p: Props): ReactElement {
       s.solid.show({ x: spot?.x ?? -999, y: spot?.y ?? -999, turn: spot?.turn ?? 0, track: own.plane.track, at: own.plane.at, type: own.plane.type, accent: own.plane.accent ?? 0x12408f, px: small ? 76 : 98, secs: now() });
     }
     // The drops bend a copy of the map, taken now because a picture from the graphics card can't be read later.
-    if (s.rain && redrawn && (!(s.moving || s.spin || s.flight) || performance.now() - s.rainAt > 120)) { s.rainAt = performance.now(); s.rain.look([photo.current, globe.current, top.current]); }
+    if (s.rain && redrawn && (!(s.moving || s.spin || s.flight) || performance.now() - s.rainAt > 120)) { s.rainAt = performance.now(); s.rain.look([photo.current, globe.current, top.current], s.look.colours["rmap-space"]); }
     for (const ring of pulses.current?.children ?? []) {
       const at = s.painted.planes.find((x) => x.id === (ring as HTMLElement).dataset.id);
       (ring as HTMLElement).hidden = !at;
@@ -416,7 +416,7 @@ export function RouteMap(p: Props): ReactElement {
       )}
       {offered && <div className={cx("rmap-views", p.controls !== false && "rmap-under")} style={p.controls === false ? undefined : middled(insets, 0)}><Segmented label="Kind of map" options={VIEWS} value={view} onChange={(map) => changeSettings({ map, mapPicked: true })} /></div>}
       {p.weather && (
-        <div className="rmap-weather" style={{ left: insets.left + 12, bottom: insets.bottom + 10 }}>
+        <div className="rmap-weather" style={p.controls === false ? { left: insets.left + 12, bottom: insets.bottom + 10 } : { left: insets.left + 12, top: insets.top + 12 }}>
           <Icon name="rain" size={18} />
           <p><b>{p.weather.words}</b><span>{p.weather.sample ? "Sample" : p.weather.note}</span></p>
           <IconButton icon={dry ? "play" : "pause"} label={dry ? "Show the weather on the map" : "Take the weather off the map"} size={18} onClick={() => setDry(!dry)} />

@@ -148,7 +148,9 @@ void main() {
   float shine = pow(max(dot(normalize(vec3(n, .75)), normalize(vec3(-.45, .6, .65))), 0.), 34.) * .75, edge = 1. - smoothstep(.45, 1.1, length(n)) * .38;
 #ifdef OVER
   // Only what is wet: the picture itself is already there, sharper than this copy of it.
-  float a = max(wet, min(1., fog * 2.2)); vec3 all = (c * mix(1., edge, wet) + wet * shine) * a;
+  // Under a rain cloud the light goes too, so the map is a shade darker and the water stands out on a pale one.
+  float shade = flakes > .5 ? .06 : rain * .2; edge = 1. - smoothstep(.3, 1.05, length(n)) * .6;
+  float a = max(wet, min(1., fog * 2.2)); vec3 all = (c * (1. - shade) * mix(1., edge, wet) + wet * shine) * a + tint * .55 * shade * (1. - a); a += shade * (1. - a);
   all = all * (1. - s) + air * s; a = a + s * (1. - a);
   gl_FragColor = vec4(all, a);
 #else

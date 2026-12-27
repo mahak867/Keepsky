@@ -98,7 +98,7 @@ enum SkyWords {
             }
         }
         if let kt = p.groundSpeedKt { t = t + Text(trend == nil ? ", " : " at ") + big(SkyDetailText.speed(knots: kt, miles: miles)) }
-        if let track = p.trackDeg { t = t + Text(", flying ") + big(SkyText.direction(track)) }
+        if let track = p.trackDeg { t = t + Text(", flying ") + big(SkyText.compass(track)) }
         return t + Text(verbatim: ".")
     }
 }
@@ -171,7 +171,7 @@ struct SkyLookPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Look \(SkyText.direction(sighting.bearingDeg))", comment: "Where to look for a plane, e.g. Look north-east")
+                Text("Look \(SkyText.compass(sighting.bearingDeg))", comment: "Where to look for a plane, e.g. Look north-east")
                     .font(.system(size: 26, weight: .bold)).kerning(-0.8).minimumScaleFactor(0.7).lineLimit(1)
                 Spacer(minLength: 8)
                 Text(Fmt.walkDistance(meters: sighting.groundKm * 1_000, miles: miles)).font(.system(size: 20, weight: .bold)).kerning(-0.5).monospacedDigit()
@@ -206,7 +206,7 @@ struct SkyNowPanel: View {
     private func facts(_ p: SkyPlane) -> String {
         var a: [String] = []
         if let t = p.trackDeg { a.append("\(Int(t.rounded()))°") }
-        a.append(String(localized: "\(SkyText.elevation(sighting.elevationDeg)) up"))
+        a.append(SkyText.elevation(sighting.elevationDeg))
         a.append(SkyText.category(SkyAircraftCategory.of(typeCode: p.typeCode)).lowercased())
         a.append(p.registration.map { String(localized: "registration \($0)") } ?? String(localized: "registration not reported"))
         return a.joined(separator: ", ")
@@ -308,6 +308,46 @@ struct SkyPlanePicture: View {
 }
 
 @MainActor enum SkyPlanePictures {
+    /// How much of the model's longer side a picture from above shows.
+    private static let room = 1.12
+    private static var shadows: [String: (picture: UIImage, scale: CGFloat)] = [:]
+
+    /// The model's shadow, and how big it is drawn beside a picture from above. The shadow files are 88 metres across.
+    static func shadow(_ model: String) -> (picture: UIImage, scale: CGFloat)? {
+        if let old = shadows[model] { return old }
+        guard let p = UIImage(named: "\(model)-shadow.png"), let plane = SkyPlaneModel.node(model, accent: .white) else { return nil }
+        let out = (picture: p, scale: CGFloat(88 / (plane.length * room)))
+        shadows[model] = out
+        return out
+    }
+
+    /// For a map: from above and a little behind the bottom of the screen, `turn` clockwise from its top.
+    /// `light`: 0 by night, 1 with the sun low, 2 by day.
+    static func above(_ model: String, accent: UIColor, turn: Int, light: Int) -> UIImage? {
+        let key = "map|\(model)|\(accent.hashValue)|\(turn)|\(light)"
+        if let old = made[key] { return old }
+        guard let device = MTLCreateSystemDefaultDevice(), let plane = SkyPlaneModel.node(model, accent: accent) else { return nil }
+        let r = renderer ?? SCNRenderer(device: device, options: nil); renderer = r
+        let scene = SCNScene(), body = SCNNode(), eye = SCNNode(), sun = SCNNode(), sky = SCNNode()
+        body.addChildNode(plane.node)
+        body.simdOrientation = simd_quatf(angle: Float(-.pi / 2 - Double(turn) * .pi / 180), axis: [0, 1, 0])
+        let e = 64 * Double.pi / 180, far = plane.length * 6
+        eye.camera = SCNCamera(); eye.camera?.usesOrthographicProjection = true; eye.camera?.orthographicScale = plane.length * room / 2; eye.camera?.zNear = 1; eye.camera?.zFar = 5_000
+        eye.simdPosition = [0, Float(sin(e) * far), Float(cos(e) * far)]; eye.simdLook(at: .zero, up: [0, 1, 0], localFront: [0, 0, -1])
+        sun.light = SCNLight(); sun.light?.type = .directional; sun.light?.intensity = [560, 1_050, 1_250][light]
+        sun.light?.color = [UIColor(red: 0.78, green: 0.86, blue: 1, alpha: 1), UIColor(red: 1, green: 0.78, blue: 0.55, alpha: 1), UIColor(red: 1, green: 0.96, blue: 0.9, alpha: 1)][light]
+        sun.simdPosition = light == 1 ? [-10, 5, -3] : [-6, 10, -5]; sun.simdLook(at: .zero, up: [0, 1, 0], localFront: [0, 0, -1])
+        sky.light = SCNLight(); sky.light?.type = .ambient; sky.light?.intensity = [300, 420, 520][light]; sky.light?.color = UIColor(red: 0.82, green: 0.89, blue: 1, alpha: 1)
+        scene.lightingEnvironment.contents = SkyAirScene.air(up: [-8, 4, 45][light], towards: SIMD3(-0.5, 0.7, -0.5), rain: 0); scene.lightingEnvironment.intensity = 1.1
+        scene.background.contents = UIColor.clear
+        for n in [body, eye, sun, sky] { scene.rootNode.addChildNode(n) }
+        r.scene = scene; r.pointOfView = eye
+        let out = r.snapshot(atTime: 0, with: CGSize(width: 312, height: 312), antialiasingMode: .multisampling4X)
+        if made.count > 240 { made.removeAll() }
+        made[key] = out
+        return out
+    }
+
     private static var made: [String: UIImage] = [:]
     private static var renderer: SCNRenderer?
 

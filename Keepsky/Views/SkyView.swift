@@ -889,10 +889,10 @@ private struct SkyRow: View {
                 HStack(spacing: 6) {
                     Text(verbatim: who).lineLimit(1)
                     Spacer(minLength: 4)
-                    Text(SkyText.direction(sighting.bearingDeg)).fixedSize()
+                    Text(SkyText.compass(sighting.bearingDeg)).fixedSize()
                 }
                 .font(.subheadline)
-                Text(verbatim: "\(kind), " + String(localized: "\(SkyText.elevation(sighting.elevationDeg)) up")).lineLimit(1).minimumScaleFactor(0.8)
+                Text(verbatim: "\(kind), " + SkyText.elevation(sighting.elevationDeg)).lineLimit(1).minimumScaleFactor(0.8)
                     .font(.footnote).foregroundStyle(.white.opacity(0.8))
                 HStack(spacing: 3) {
                     Text(SkyText.altitude(p.altitudeFt))
@@ -948,6 +948,20 @@ enum SkyText {
     static func elevation(_ deg: Double) -> String {
         if deg < 0 { return String(localized: "Below the horizon") }
         return String(localized: "\(Fmt.number(deg.rounded()))° up", comment: "Angle above the horizon, e.g. 25° up")
+    }
+
+    /// The bare direction, for the middle of a sentence: "Look northwest", "flying west".
+    static func compass(_ bearing: Double) -> String {
+        switch SkyGeometry.compassPoint(bearing) {
+        case 0: return String(localized: "north")
+        case 1: return String(localized: "northeast")
+        case 2: return String(localized: "east")
+        case 3: return String(localized: "southeast")
+        case 4: return String(localized: "south")
+        case 5: return String(localized: "southwest")
+        case 6: return String(localized: "west")
+        default: return String(localized: "northwest")
+        }
     }
 
     static func direction(_ bearing: Double) -> String {

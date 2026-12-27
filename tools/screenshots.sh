@@ -46,6 +46,7 @@ shot look-03-pass light -keepsky.shot.tab flights -keepsky.shot.flight "CB 907" 
 shot look-04-pass-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.pass YES
 shot look-05-plane light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
 shot look-06-plane-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
+WAIT=25 shot map-rain-01 dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent collapsed -keepsky.shot.look map
 shot look-07-map light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent half -keepsky.shot.look map
 shot 03-long-delay-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 702" -keepsky.shot.detent full
 shot 04-cancelled-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "CB 515" -keepsky.shot.detent full -keepsky.shot.card rights
@@ -100,7 +101,7 @@ shot sky-01-whats-that-plane dark -keepsky.shot.tab flights -keepsky.shot.sky YE
 shot sky-02-whats-that-plane-light light -keepsky.shot.tab flights -keepsky.shot.sky YES
 shot sky-08-day light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES
 shot sky-08-near light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyfar 45000
-shot sky-10-glass light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail VLA12
+WAIT=40 shot sky-10-glass light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail VLA12
 shot sky-10-glass-heli light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail CTLIF
 shot sky-11-list light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skylist YES
 shot sky-09-rain light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyrain 0.8
