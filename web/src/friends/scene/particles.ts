@@ -1,7 +1,7 @@
 // A contrail as thousands of ice crystals, moved by the graphics chip alone. Each one is let go behind the engines, stays
 // where it was, spreads and swirls as it ages, sinks a little, and is let go again once it is older than the contrail.
 import { BufferAttribute, BufferGeometry, Color, CustomBlending, OneFactor, OneMinusSrcAlphaFactor, Points, ShaderMaterial } from "three";
-import { PATH_GLSL, SPEED } from "./path";
+import { PATH_GLSL } from "./path";
 
 const VERT = `attribute vec4 seed; uniform float who, t, long, sink, grow, px, wide; uniform vec3 tint; varying vec4 colour; varying float soft;
 ${PATH_GLSL}
