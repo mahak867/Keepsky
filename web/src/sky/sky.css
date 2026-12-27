@@ -107,6 +107,8 @@
   .sky-facts { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 1000px) and (max-width: 1340px) { .sky-facts { grid-template-columns: 1fr 1fr; } }
+/* The chart and its list keep their own colours: magenta for your plane, cyan for the rest. */
+.sky-grid, .sky-panel, .dialog .sky-panel { --route: light-dark(#b5166f, #ff4fb8); --sky: light-dark(#096a8b, #4fd2ff); --sky-soft: light-dark(#0b7da31a, #4fd2ff24); }
 
 /* The 3D sky. Names look like the satellite map's: white with a dark edge, no boxes. */
 .sky3 { position: relative; height: min(74vh, 118vw); margin-inline: calc(var(--s4) * -1); overflow: hidden; background: #9fb4c6; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
