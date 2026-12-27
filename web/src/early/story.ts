@@ -17,7 +17,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const seen = () => { try { const s = sessionStorage.getItem("early.seen"); sessionStorage.setItem("early.seen", "1"); return Boolean(s); } catch { return false; } };
 
 export async function start(): Promise<void> {
-  let done = 0, shown = 0; const need = SCREENS.length + 1, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
+  let done = 0, shown = 0; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
   let tick = began;
   const count = setInterval(() => { const t = performance.now(), full = (done / need) * 100; shown += (full - shown) * (1 - 0.86 ** ((t - tick) / 16)); tick = t; // by the clock: a tab in the background ticks rarely
     shade.style.transform = `translateY(${-shown * 0.94}%)`; pct.textContent = `${Math.round(shown)}%`; }, 16);
@@ -29,6 +29,7 @@ export async function start(): Promise<void> {
       const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
     }));
     if (!root.classList.contains("loading")) return; // it took too long, and the page has opened without it
+    await Promise.race([$<HTMLImageElement>(`.air [data-sky="${root.dataset.sky}"] img`).decode().catch(() => undefined), wait(3000)]); done++; // the view, before the shade is all the way up
     phone = createPhone($<HTMLCanvasElement>("#phone"), Object.fromEntries(maps) as Record<ScreenName, ImageBitmap>);
     await document.fonts.ready; done++;
     await wait(Math.max(0, least - (performance.now() - began))); while (shown < 99.4) await wait(16);

@@ -23,6 +23,20 @@ test("the story runs through its steps with the 3D phone", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("the sky is the one at your hour, comes alone, and turns as you scroll", async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  const asked: string[] = []; page.on("request", (r) => { const m = /sky-(\w+?)(?:-(?:small|tall))?\.webp/.exec(r.url()); if (m) asked.push(m[1]!); });
+  await page.goto("/early-access#night"); await expect(page.locator("html")).toHaveAttribute("data-now", "night");
+  await expect.poll(() => asked.length).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set(["night"]));
+  await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });
+  if (!(await isStill(page))) { await expect.poll(() => new Set(asked).size, { timeout: 15_000 }).toBe(3); await to(page, 0.7); await expect(page.locator("html")).toHaveAttribute("data-now", "sunrise", { timeout: 15_000 }); await to(page, 0); await expect(page.locator("html")).toHaveAttribute("data-now", "night", { timeout: 15_000 }); }
+  // By the visitor's own clock, and without motion only that one sky is ever fetched.
+  for (const [hour, sky] of [["07", "sunrise"], ["12", "day"], ["17", "sunrise"], ["23", "night"]] as const) {
+    const c = await browser.newContext({ baseURL: "http://localhost:8787", reducedMotion: "reduce", timezoneId: "Asia/Kolkata" }), p = await c.newPage(); await p.clock.setFixedTime(new Date(`2026-12-27T${hour}:30:00+05:30`));
+    await p.goto("/early-access"); await expect(p.locator("html")).toHaveAttribute("data-sky", sky); await expect(p.locator(".air picture:visible")).toHaveCount(1); await c.close();
+  }
+});
+
 test("the first screen also leads to the preview", async ({ page }) => {
   await open(page);
   const link = page.locator("#hero").getByRole("link", { name: "Try it" });
