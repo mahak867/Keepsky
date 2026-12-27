@@ -8,11 +8,11 @@ import { lengths, placeAt, sinkFor } from "./path";
 
 const PINK = 0xff3fae, BLUE = 0x35c8ff;
 /** The longitude that faces the viewer first, and how many degrees a second the Earth turns under the planes. */
-const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Where in their course they start: at the left edge, about to pass in front. */ FROM = 71.6;
+const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Where in their course they start: at the left edge, about to pass in front. */ FROM = 57.3;
 const WHITE = new Color(0xffffff), UP = new Vector3(0, 1, 0);
 /** The whole plane in its person's colour, as lacquered metal: at this size a coloured tail alone can't be told apart. */
 function painted(o: Object3D, tint: number): Object3D {
-  const how: Record<string, [white: number, metal: number, rough: number]> = { paint: [0.42, 0.55, 0.3], belly: [0.25, 0.6, 0.34], wing: [0.62, 0.7, 0.32], stab: [0.3, 0.6, 0.3], livery: [0, 0.5, 0.26] };
+  const how: Record<string, [white: number, metal: number, rough: number]> = { paint: [0.1, 0.5, 0.3], belly: [0.03, 0.6, 0.34], wing: [0.3, 0.65, 0.32], stab: [0.06, 0.55, 0.3], livery: [0, 0.5, 0.26] };
   o.traverse((x) => {
     if (!(x instanceof Mesh)) return;
     const mat = x.material as MeshPhysicalMaterial, h = how[mat.name];
@@ -26,7 +26,7 @@ export class Globe {
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(22, 2, 1, 60);
   private ground: Ground; private planes: [Group, Group] = [new Group(), new Group()]; private trails: ReturnType<typeof contrail>[];
   private sun = new DirectionalLight(0xfff0d8, 2.3); private env: WebGLRenderTarget; private at: [Vector3, Vector3] = [new Vector3(), new Vector3()];
-  private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false;
+  private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false; private slow = 0; private tall = 1; private seen = 0;
   private a = new Vector3(); private b = new Vector3(); private f = new Vector3(); private u = new Vector3(); private r = new Vector3(); private m = new Matrix4();
 
   /** Throws where there is no WebGL 2; `lost` is called when the graphics chip takes it away. */
@@ -37,8 +37,8 @@ export class Globe {
     const small = Math.min(innerWidth, innerHeight) < 600, long = lengths(laps), sink = sinkFor(Math.max(...long));
     this.big = small ? 0.4 : 0.34;
     this.ground = new Ground(secs, this.big);
-    // Enough to look like a cloud, few enough for a phone: at most 40,000 on a phone and 90,000 on a computer.
-    const each = small ? 9_000 : 15_000, most = small ? 20_000 : 45_000;
+    // Enough to look like a cloud, few enough for a phone: at most 36,000 on a phone and 90,000 on a computer.
+    const each = small ? 8_000 : 15_000, most = small ? 18_000 : 45_000;
     this.trails = long.map((l, who) => contrail(who as 0 | 1, who ? BLUE : PINK, l, sink, Math.round(Math.min(most, Math.max(700, (l / (Math.PI * 2)) * each))), this.ground.sun));
     const pm = new PMREMGenerator(this.gl), room = new RoomEnvironment(); this.env = pm.fromScene(room, 0.03); room.dispose(); pm.dispose();
     this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.55;
@@ -49,6 +49,7 @@ export class Globe {
     this.planes.forEach((g, who) => { const o = painted(paintedCopy(m, who ? BLUE : PINK), who ? BLUE : PINK); o.scale.setScalar(this.big / m.length); g.add(o); });
   }
   size(w: number, h: number): void {
+    this.tall = h;
     this.gl.setPixelRatio(Math.min(2, devicePixelRatio || 1)); this.gl.setSize(w, h, false);
     // The planes' whole course fits: at the sides on a narrow card, above and below on a wide one.
     const tall = Math.tan((this.cam.fov * Math.PI) / 360), wide = tall * (w / h), far = Math.max(2.05 / wide, 1.32 / tall);
@@ -64,10 +65,17 @@ export class Globe {
     this.running = true; this.was = performance.now();
     const go = (now: number) => {
       if (!this.running) return;
-      const passed = Math.min(0.05, Math.max(0, now - this.was) / 1000); this.was = now; this.t += passed; this.opened = Math.min(1, this.opened + passed / 2.4);
+      const gap = Math.max(0, now - this.was), passed = Math.min(0.05, gap / 1000); this.was = now; this.ease(gap); this.t += passed; this.opened = Math.min(1, this.opened + passed / 2.4);
       this.draw(); this.frame = requestAnimationFrame(go);
     };
     this.frame = requestAnimationFrame(go);
+  }
+  /** Too much for this phone: half the particles and a coarser picture, once, then half again. */
+  private ease(gap: number): void {
+    this.seen++; if (gap > 26) this.slow++;
+    if (this.seen < 90) return;
+    if (this.slow > 60) { for (const p of this.trails) { const g = p.geometry, all = g.getAttribute("seed").count, now = Math.min(all, g.drawRange.count); if (now > all * 0.3) g.setDrawRange(0, Math.round(now / 2)); } if (this.gl.getPixelRatio() > 1.25) { this.gl.setPixelRatio(1.25); for (const p of this.trails) p.material.uniforms["px"]!.value = (this.tall * 1.25) / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); } }
+    this.seen = this.slow = 0;
   }
   pause(): void { this.running = false; cancelAnimationFrame(this.frame); }
   private pose(who: 0 | 1): void {

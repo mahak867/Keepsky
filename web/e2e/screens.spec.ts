@@ -90,7 +90,7 @@ if (CLIP) test("36-globe-clip", async ({ browser }) => {
   const globe = p.locator(".fr-stage.shown"); await expect(globe).toBeAttached({ timeout: 60_000 }); await p.waitForTimeout(1500);
   const card = p.locator(".fr-hero");
   for (let i = 0; i < CLIP; i++) {
-    await globe.evaluate((e, t) => { e.dispatchEvent(new CustomEvent("moment", { detail: t })); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, i / 15);
+    await globe.evaluate((e, t) => { e.dispatchEvent(new CustomEvent("moment", { detail: t })); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, i / 20);
     await card.screenshot({ path: `screens/36-globe-${String(i).padStart(3, "0")}.jpg`, type: "jpeg", quality: 80 });
   }
   await c.close();

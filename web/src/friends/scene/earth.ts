@@ -33,7 +33,7 @@ void main() {
   float lamp = min(1.1, textureGrad(lamps, uv, dx * .7, dy * .7).r * 1.5) * (1. - smoothstep(-.12, -.01, up)) * smoothstep(.05, .3, z) * lit;
   o += lamp * vec3(1., .72, .4) + lamp * lamp * lamp * vec3(0., .18, .32);
   float shine = max(dot(n, normalize(sun + v)), 0.);
-  o += vec3(1., .93, .8) * water * smoothstep(-.02, .25, up) * (.5 * pow(shine, 120.) + .07 * pow(shine, 14.));
+  o += vec3(1., .93, .8) * water * smoothstep(-.02, .25, up) * (.4 * pow(shine, 160.) + .035 * pow(shine, 14.));
   o = mix(o, airAt(up), pow(rim, 3.2) * .62 * smoothstep(-.22, .22, up)) + vec3(.04, .072, .136) * pow(rim, 4.);
   gl_FragColor = vec4(min(o, 1.), 1.);
 }`;
