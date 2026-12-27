@@ -8,7 +8,7 @@ import { lengths, placeAt, sinkFor } from "./path";
 
 const PINK = 0xff3fae, BLUE = 0x35c8ff;
 /** The longitude that faces the viewer first, and how many degrees a second the Earth turns under the planes. */
-const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Clear of the course's first seconds. */ FROM = 60;
+const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Where in their course they start: at the left edge, about to pass in front. */ FROM = 71.6;
 const UP = new Vector3(0, 1, 0);
 
 export class Globe {

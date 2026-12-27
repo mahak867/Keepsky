@@ -4,7 +4,7 @@ import { cx } from "../../ui";
 import { Globe } from "./Globe";
 
 /** The moment shown when nothing may move: both planes in front of the Earth. */
-const STILL = 11.2;
+const STILL = 2.3;
 export default function Stage({ laps, onShown, onLost }: { laps: [number, number]; onShown: () => void; onLost: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null), [shown, setShown] = useState(false), [a, b] = laps;
   useEffect(() => {

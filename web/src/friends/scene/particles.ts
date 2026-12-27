@@ -3,10 +3,10 @@
 import { BufferAttribute, BufferGeometry, Color, CustomBlending, OneFactor, OneMinusSrcAlphaFactor, Points, ShaderMaterial } from "three";
 import { PATH_GLSL } from "./path";
 
-const VERT = `attribute vec4 seed; uniform float who, t, long, sink, grow, px, wide; uniform vec3 tint; varying vec4 colour; varying float soft;
+const VERT = `attribute vec4 seed; uniform float who, t, reach, sink, grow, px, wide; uniform vec3 tint; varying vec4 colour; varying float soft;
 ${PATH_GLSL}
 void main() {
-  float life = long / SPEED, age = fract(seed.x + t / life) * life, back = age * SPEED, share = back / long;
+  float life = reach / SPEED, age = fract(seed.x + t / life) * life, back = age * SPEED, share = back / reach;
   vec3 p = placeAt(who, t - age, sink * back / 6.2831853), aside = normalize(vec3(p.x, 0., p.z));
   // Two engines at first, one cloud further back.
   float engine = (seed.y < .5 ? -1. : 1.) * .02 * exp(-back * 5.), spread = min(.007 + .021 * sqrt(back), wide);
@@ -29,6 +29,6 @@ export function contrail(who: 0 | 1, tint: number, long: number, sink: number, c
   let s = 7 + who; const chance = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < count; i++) seed.set([(i + chance()) / count, chance(), chance(), chance()], i * 4);
   g.setAttribute("position", new BufferAttribute(new Float32Array(count * 3), 3)); g.setAttribute("seed", new BufferAttribute(seed, 4));
-  const m = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { who: { value: who }, t: { value: 0 }, long: { value: long }, sink: { value: sink }, wide: { value: Math.max(0.012, sink * 0.24) }, grow: { value: 1 }, px: { value: 1 }, tint: { value: new Color(tint).convertLinearToSRGB() } }, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor });
+  const m = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { who: { value: who }, t: { value: 0 }, reach: { value: long }, sink: { value: sink }, wide: { value: Math.max(0.012, sink * 0.24) }, grow: { value: 1 }, px: { value: 1 }, tint: { value: new Color(tint).convertLinearToSRGB() } }, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor });
   const p = new Points(g, m); p.frustumCulled = false; return p;
 }
