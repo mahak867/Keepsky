@@ -42,3 +42,11 @@ it("shows a model only for its own type, and land only where there is some", () 
   expect(modelFor("B789")).toBe("B789"); expect(modelFor("C172")).toBe("C172"); expect(modelFor("A388")).toBeNull(); expect(modelFor("AT75")).toBe("AT76"); expect(modelFor(null)).toBeNull();
   expect(landNear({ lat: 12.9941, lon: 80.1709 })).not.toBeNull(); expect(landNear({ lat: 52.31, lon: 4.76 })).toBeNull();
 });
+it("has ground under every place: its own land close by, moved to where you are, and the world picture's colours elsewhere", async () => {
+  const { groundAt } = await import("../src/sky/scene/packs"), { windowOn } = await import("../src/sky/scene/anywhere");
+  expect(groundAt({ lat: 13.05, lon: 80.27 }).shift!.map(Math.round)).toEqual([11, 6]);
+  expect(groundAt({ lat: 48.85, lon: 2.35 }).world).toEqual({ lat: 48.85, lon: 2.35 });
+  const w = windowOn({ lat: 0, lon: 0 }, 110); expect(w.x + w.w / 2).toBeCloseTo(2700); expect(w.y + w.h / 2).toBeCloseTo(1350); expect(w.w).toBeCloseTo(w.h);
+  // Round the poles it stays inside the picture's width.
+  expect(windowOn({ lat: 89.9, lon: 0 }, 110).w).toBeLessThanOrEqual(5400);
+});

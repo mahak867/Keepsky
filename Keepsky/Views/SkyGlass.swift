@@ -78,7 +78,7 @@ enum SkyWords {
     static func where_(_ up: Double) -> String {
         let n = fists(up)
         guard n > 0 else { return height(up) }
-        return height(up) + ", " + (n == 1 ? String(localized: "about 1 fist above the horizon") : String(localized: "about \(n) fists above the horizon"))
+        return height(up) + ", " + (n == 1 ? String(localized: "about 1 fist up") : String(localized: "about \(n) fists up"))
     }
 
     /// "Climbing through 11,500 ft at 574 km/h, flying west."

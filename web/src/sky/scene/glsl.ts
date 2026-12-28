@@ -25,17 +25,19 @@ void main() {
 }`,
 };
 export const land = {
-  vertex: /* glsl */ `uniform sampler2D high; uniform float top, half_; varying vec3 at;
-void main() { vec2 uv = position.xz / (2. * half_) + .5; vec3 p = position; p.y = texture2D(high, vec2(uv.x, 1. - uv.y)).r * top; at = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
+  vertex: /* glsl */ `uniform sampler2D high; uniform float top, half_; uniform vec2 shift; varying vec3 at;
+void main() { vec2 uv = (position.xz + vec2(shift.x, -shift.y)) / (2. * half_) + .5; vec3 p = position; p.y = texture2D(high, vec2(uv.x, 1. - uv.y)).r * top; at = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
   fragment: /* glsl */ `varying vec3 at; ${NOISE} ${AIR}
-uniform sampler2D far_, near_, high; uniform float half_, inner, top, ground, fill, cover, time, dpr; uniform vec2 wind;
+uniform sampler2D far_, near_, high; uniform float half_, inner, top, ground, fill, cover, time, dpr; uniform vec2 wind, shift; uniform float soft;
 void main() {
-  vec2 q = vec2(at.x, -at.z);
-  vec3 c = texture2D(far_, q / (2. * half_) + .5).rgb;
-  float edge = max(abs(q.x), abs(q.y)), close = 1. - smoothstep(inner * .72, inner * .98, edge);
-  if (close > 0.) c = mix(c, texture2D(near_, q / (2. * inner) + .5).rgb, close);
+  vec2 q = vec2(at.x, -at.z), g = q + shift;
+  vec3 c = texture2D(far_, g / (2. * half_) + .5).rgb;
+  // The world picture has no fields or streets at this height, so the land gets a grain of its own.
+  if (soft > .5) { float land_ = 1. - smoothstep(.0, .03, c.b - c.r), grain = lumps(g * .031) * .6 + lumps(g * .17 + 3.) * .4; c *= mix(1., .55 + .9 * grain, land_); }
+  float edge = max(abs(g.x), abs(g.y)), close = 1. - smoothstep(inner * .72, inner * .98, edge);
+  if (close > 0.) c = mix(c, texture2D(near_, g / (2. * inner) + .5).rgb, close);
   // The pictures are already lit, so hills get only a little more shape.
-  vec2 uv = q / (2. * half_) + .5; float e = 1. / 256.;
+  vec2 uv = g / (2. * half_) + .5; float e = 1. / 256.;
   float hx = texture2D(high, uv + vec2(e, 0.)).r - texture2D(high, uv - vec2(e, 0.)).r, hy = texture2D(high, uv + vec2(0., e)).r - texture2D(high, uv - vec2(0., e)).r;
   vec3 n = normalize(vec3(-hx * top * 2.4, 2. * e * 2. * half_, hy * top * 2.4));
   float hill = clamp(dot(n, sunAt) / max(sunAt.y, .2), .55, 1.35);

@@ -203,7 +203,7 @@ export function upWords(up: number): string {
 /** A fist held out at arm's length covers about 10 degrees of sky. */
 export function fists(up: number): string | null {
   const n = Math.round(up / 10);
-  return n < 1 || n > 6 ? null : `about ${n} ${n === 1 ? "fist" : "fists"} above the horizon`;
+  return n < 1 || n > 6 ? null : `about ${n} ${n === 1 ? "fist" : "fists"} up`;
 }
 export const climbWords = (fpm: number | null): string => (fpm === null ? "Unknown" : fpm > 200 ? "Climbing" : fpm < -200 ? "Descending" : "Level");
 /** To the nearest hundred feet, as a plane reports it. */

@@ -1,17 +1,18 @@
 // The sky over a place as you would see it from high up: real satellite land, and each plane at its true height above it,
 // lit by the real sun. Drawn only when something changes.
 import {
-  NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
+  CanvasTexture, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
   LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
 } from "three";
 import { cloud, curtain, dome, land, ribbon, shadow } from "./glsl";
 import { lightFor } from "./light";
+import { cutOut } from "./anywhere";
 import { Pane } from "./pane";
 import { pictures, pose } from "./pictures";
 import { loadModel, paintedCopy } from "./planes";
 
 export interface Craft { id: string; model: string | null; accent: number; /** Kilometres east, up and north of you. */ x: number; y: number; z: number; track: number | null; /** Degrees nose up. */ pitch: number; trail: [number, number, number][]; chosen: boolean }
-export interface Pack { far: string; near: string; high: string; /** Highest ground, km. */ top: number }
+export interface Pack { far?: string; near?: string; high?: string; /** Highest ground, km. */ top: number; /** Kilometres east and north from the land's middle to where you are. */ shift?: [number, number]; /** No land of its own: a cut from the world picture round here. */ world?: { lat: number; lon: number } }
 export interface Shot { sun: { bearing: number; up: number }; kind?: "clear" | "rain" | "snow" | "fog"; /** 0 to 1. */ rain: number; cloud: number; wind: { from: number; kmh: number } }
 export interface Seen { id: string; x: number; y: number; /** Half its size on the screen. */ r: number; behind: boolean }
 /** Kilometres from the middle to the edge of the wide land, of the sharp land, and of the clouds. */
@@ -62,7 +63,7 @@ export class World {
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
       noise: { value: noise as Texture }, zenith: { value: new Color() }, horizon: { value: new Color() }, sunColour: { value: new Color() }, sunAt: { value: new Vector3(0, 1, 0) }, power: { value: 1 }, rain: { value: 0 }, fog: { value: 0 }, fill: { value: 1 }, ground: { value: 1 }, cover: { value: 0.3 }, time: { value: 0 }, wind: { value: new Vector2() },
-      far_: { value: blank as Texture }, near_: { value: blank as Texture }, high: { value: flat0 as Texture }, half_: { value: HALF }, inner: { value: INNER }, top: { value: pack.top }, dpr: { value: 1 },
+      far_: { value: blank as Texture }, near_: { value: blank as Texture }, high: { value: flat0 as Texture }, half_: { value: HALF }, inner: { value: INNER }, top: { value: pack.top }, shift: { value: new Vector2(...(pack.shift ?? [0, 0])) }, soft: { value: pack.world ? 1 : 0 }, dpr: { value: 1 },
     };
     const u = this.u; this.smallSun.position.set(-0.7, 0.9, 0.8); this.small.add(this.smallSun, this.smallSky);
     this.dome = new Mesh(new SphereGeometry(1, 40, 24), new ShaderMaterial({ vertexShader: dome.vertex, fragmentShader: dome.fragment, uniforms: u, side: DoubleSide, depthWrite: false })); this.dome.frustumCulled = false; this.dome.renderOrder = -9;
@@ -73,7 +74,9 @@ export class World {
     this.scene.add(this.dome, ground, this.clouds, this.curtains, this.sun, this.sky, new AmbientLight(0xffffff, 0.05));
     this.pane = new Pane(this.gl, false); this.pane.u.time = u.time; this.pane.u.rain = u.rain; this.pane.u.still.value = calm ? 1 : 0;
     const load = new TextureLoader(), get = (url: string, put: (t: Texture) => void) => load.loadAsync(url).then((t) => { put(t); this.ask(); });
-    void Promise.all([get(pack.far, (t) => { u.far_.value = pixel(t, true); }), get(pack.near, (t) => { u.near_.value = pixel(t, true); }), get(pack.high, (t) => { u.high.value = pixel(t, false); })]).then(() => this.ready(), () => this.ready());
+    const { far, near, high, world } = pack;
+    void Promise.all(world ? [cutOut(world, HALF).then((c) => { if (this.ended) return; u.far_.value = u.near_.value = pixel(new CanvasTexture(c), true); u.inner.value = 0.001; this.ask(); })]
+      : far && near && high ? [get(far, (t) => { u.far_.value = pixel(t, true); }), get(near, (t) => { u.near_.value = pixel(t, true); }), get(high, (t) => { u.high.value = pixel(t, false); })] : []).then(() => this.ready(), () => this.ready());
     canvas.addEventListener("webglcontextrestored", () => this.ask());
   }
   private sheets(count = 11): BufferGeometry {

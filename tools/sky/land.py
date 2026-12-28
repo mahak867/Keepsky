@@ -46,11 +46,18 @@ best=min(S[home],key=score); print(CODE,len(ts),"tiles; home",best[:3],flush=Tru
 def order(t):
     # the same day as the middle where it is clear, so the light and the fields match; then the clearest others
     l=sorted(S[t],key=lambda s:score(s)-(12 if s[2]==best[2] else 0)); return [s for s in l if s[0]<35][:4]
+BRIGHT=False
 def grab(u,half,px):
+    if BRIGHT:
+        # The archive's ready-made pictures turn bright sand white. Its red, green and blue bands still hold the dunes.
+        with ThreadPoolExecutor(3) as ex: b=list(ex.map(lambda n: band(u.replace("TCI",n),half,px),("B04","B03","B02")))
+        v=np.stack(b,-1).astype(np.float32); lit=np.clip(v/6200,0,1)**.86*255; return np.where((v.min(-1)>0)[...,None],np.maximum(lit,1),0).astype(np.uint8)
+    return np.moveaxis(band(u,half,px,3),0,-1)
+def band(u,half,px,n=1):
     T=from_origin(-half,half,2*half/px,2*half/px)
     try:
-        with rasterio.open("/vsicurl/"+u) as s, WarpedVRT(s,crs=CRS,transform=T,width=px,height=px,resampling=Resampling.bilinear) as v: return np.moveaxis(v.read(),0,-1)
-    except Exception as e: print("miss",u[-40:],str(e)[:60]); return np.zeros((px,px,3),np.uint8)
+        with rasterio.open("/vsicurl/"+u) as s, WarpedVRT(s,crs=CRS,transform=T,width=px,height=px,resampling=Resampling.bilinear) as v: return v.read() if n==3 else v.read(1)
+    except Exception as e: print("miss",u[-40:],str(e)[:60]); return np.zeros((3,px,px),np.uint8) if n==3 else np.zeros((px,px),np.uint16)
 def make(half,px,lst):
     with ThreadPoolExecutor(8) as ex: ims=list(ex.map(lambda u:grab(u,half,px),lst))
     # Pictures from other days are tinted to match where they meet, and melt into each other over a few kilometres.
@@ -76,13 +83,10 @@ far=make(110000,2048,urls); print("far gap",(far.sum(-1)==0).mean(),flush=True)
 near4={tile(LAT+y*26/111.2,LON+x*26/111.2/math.cos(math.radians(LAT))) for y in(-1,0,1) for x in(-1,0,1)}
 nu=[u for _,u in sorted([(i-(10 if t==home else 0),s[3]) for t in near4 if t in S for i,s in enumerate(order(t))],key=lambda q:q[0])]
 near=make(26000,2048,nu)
+if np.median(near.mean(-1))>140: BRIGHT=True; far,near=make(110000,2048,urls),make(26000,2048,nu)
 def tone(im): a=im.astype(np.float32)/255; g=a.mean(-1,keepdims=True); return g+(a-g)*.92
 far,near=tone(far),tone(near); sea=np.array([.035,.075,.13],np.float32)
 far=np.where((far.sum(-1)<.01)[...,None],sea,far); near=np.where((near.sum(-1)<.01)[...,None],sea,near)
-def desert(a):
-    # Bright sand comes white from the archive's pictures: it is brought down to the colour of sand.
-    l=a.mean(-1,keepdims=True); w=np.clip((l-.6)/.4,0,1); w=w*w*(3-2*w); return a*(1-.24*np.clip((l-.2)/.5,0,1))*(1-w+w*np.array([.96,.86,.72]))
-if np.median(near.mean(-1))>.55: far,near=desert(far),desert(near)
 for a,n,q in((far,"far",68),(near,"near",70)): Image.fromarray((np.clip(a,0,1)*255).astype(np.uint8)).save(f"{O}{CODE}-{n}.webp",quality=q,method=4)
 Z,H2=8,110.; n=2**Z; r,c=np.mgrid[0:256,0:256]; nn=(127.5-r)/127.5*H2; e=(c-127.5)/127.5*H2
 la=LAT+np.degrees(nn/6371); lo=LON+np.degrees(e/6371/math.cos(math.radians(LAT)))
