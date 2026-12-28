@@ -117,7 +117,7 @@ struct WindowBackdrop: View {
         ZStack(alignment: .topLeading) {
             Theme.sheet
             // Down under the panel too, so that no edge shows when it is pulled lower.
-            OpenSky(light: WindowLight(flight: flight, at: now), horizon: 0.36).opacity(grown ? 1 : 1 - FlightOpener.veil)
+            SkyBehind(light: WindowLight(flight: flight, at: now), horizon: 0.36).opacity(grown ? 1 : 1 - FlightOpener.veil)
             WindowPane(flight: flight, now: now, arriving: arriving, rim: grown ? 1 : 0)
                 .frame(width: unit.width, height: unit.height)
                 .scaleEffect(grown ? 1 : small, anchor: .center)

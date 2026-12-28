@@ -59,6 +59,9 @@ import SwiftUI
             let stage = try XCTUnwrap(PlaneScene(file: try XCTUnwrap(PlaneModel.file(for: "B789")), tail: PlaneModel.tail("HY"), dark: dark))
             let r = SCNRenderer(device: device, options: nil)
             r.scene = stage.scene; r.pointOfView = stage.camera
+            for (side, l, w) in [("left", 0.7, 0.05), ("right", 0.1, 0.6)] {
+                try show("mac-above-\(side)-\(dark ? "dark" : "light")", PlaneAbove.picture(file: try XCTUnwrap(PlaneModel.file(for: "B789")), tail: PlaneModel.tail("HY"), dark: dark, left: l, right: w, size: CGSize(width: 330, height: 176), scale: 2))
+            }
             let image = r.snapshot(atTime: 0, with: CGSize(width: 800, height: 500), antialiasingMode: .multisampling4X)
             try show("mac-plane-\(dark ? "dark" : "light")", image.cgImage(forProposedRect: nil, context: nil, hints: nil))
         }

@@ -51,6 +51,7 @@ struct WindowSideCard: View {
         DetailCard(title: String(localized: "Window side"), systemImage: "sun.max") {
             Text(Self.headline(plan)).font(.headline)
             if plan.sunnyMinutes > 0 {
+                SunnyPlane(flight: f, plan: plan)
                 AdaptiveRow {
                     KeyValue(key: String(localized: "Sun on the left (A seats)"), value: Fmt.duration(Double(plan.leftMinutes) * 60), mono: true,
                              spoken: Fmt.spokenDuration(Double(plan.leftMinutes) * 60))
@@ -68,5 +69,59 @@ struct WindowSideCard: View {
             Text("Worked out from the great-circle route and the sun's position. The real route can differ a little.")
                 .font(.caption2).foregroundStyle(Theme.muted)
         }
+    }
+}
+
+/// The flight's own plane from above, with sunlight coming in on each side as strong as its share of the flight. A flat
+/// plane stands in until the model has been drawn, and stays when there is none of this type.
+private struct SunnyPlane: View {
+    var flight: Flight
+    var plan: SunSide.Plan
+    @State private var picture: CGImage?
+    @State private var near = false
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var displayScale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        let dark = scheme == .dark, whole = Double(max(1, plan.sunnyMinutes)), left = Double(plan.leftMinutes) / whole, right = Double(plan.rightMinutes) / whole
+        GeometryReader { g in
+            let y = g.frame(in: .global).minY
+            ZStack {
+                Color(cgColor: PlaneAbove.ground(dark: dark))
+                if let picture {
+                    Image(decorative: picture, scale: displayScale).resizable().transition(.opacity)
+                } else {
+                    Image(systemName: "airplane").font(.system(size: 64)).rotationEffect(.degrees(-90)).foregroundStyle(Theme.ink)
+                }
+                HStack(spacing: 0) {
+                    glow(.leading, left)
+                    glow(.trailing, right)
+                }
+                .blendMode(dark ? .plusLighter : .multiply)
+            }
+            .frame(width: g.size.width, height: g.size.height)
+            // Drawn once the card comes near the screen.
+            .onAppear { near = near || y < Self.reach }
+            .onChange(of: y < Self.reach) { _, close in near = near || close }
+            .task(id: Key(near: near, dark: dark, width: g.size.width, left: left, right: right)) {
+                guard near, let file = PlaneModel.file(for: flight.aircraft?.typeCode) else { return }
+                await Task.yield()
+                let drawn = PlaneAbove.picture(file: file, tail: PlaneModel.tail(flight.airlineIATA), dark: dark, left: left, right: right, size: g.size, scale: displayScale)
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.45)) { picture = drawn }
+            }
+        }
+        .frame(height: 176)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .accessibilityHidden(true)
+    }
+
+    private struct Key: Hashable { var near: Bool; var dark: Bool; var width: CGFloat; var left: Double; var right: Double }
+    private static let reach: CGFloat = 1300
+
+    private func glow(_ edge: UnitPoint, _ share: Double) -> some View {
+        // Light adds to a dark card and warms a light one.
+        let colour = scheme == .dark ? WindowColour.hex(0xFFB45A).opacity(0.5 * share) : WindowColour.hex(0xFFC87A).opacity(0.75 * share)
+        return LinearGradient(colors: [colour, colour.opacity(0)], startPoint: edge, endPoint: edge == .leading ? .trailing : .leading)
     }
 }

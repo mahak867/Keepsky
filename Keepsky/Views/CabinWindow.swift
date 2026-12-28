@@ -137,7 +137,7 @@ struct DayWash: View {
 }
 
 /// The same sky as in the window, from edge to edge behind it. The wing stays in the window.
-struct OpenSky: View {
+struct SkyBehind: View {
     var light: WindowLight
     /// How far down the horizon is, where the picture reaches: it is halfway down the picture itself.
     var horizon: CGFloat = 0.5
@@ -242,7 +242,7 @@ struct CabinWindow: View {
             GeometryReader { g in
                 let h = min(g.size.height * 0.96, g.size.width / WindowUnit.aspect)
                 ZStack {
-                    OpenSky(light: light)
+                    SkyBehind(light: light)
                     WindowUnit(light: light, shade: closed ? 1 : 0, slide: 0.76)
                         .animation(reduceMotion ? nil : .timingCurve(0.3, 0, 0.15, 1, duration: 0.42), value: closed)
                         .frame(width: h * WindowUnit.aspect, height: h)
