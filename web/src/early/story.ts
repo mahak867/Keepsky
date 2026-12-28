@@ -90,7 +90,7 @@ function run(phone: Phone): void {
   const top = scrollY < innerHeight * 0.3;
   gsap.set("#tag", { opacity: 0 });
   const near = { z: parseFloat(getComputedStyle($("#loader")).getPropertyValue("--fit")) || 1 }, turnSky = sky(phone); // the window comes closer until the sky is all there is
-  gsap.timeline({ onComplete: () => { $("#loader").remove(); $("#air").classList.add("all"); } })
+  gsap.timeline({ onComplete: () => { $("#loader").remove(); $("#air").classList.add("all"); (["day", "night", "sunrise"] as const).forEach((s, i) => setTimeout(() => phone.reflections(s), 700 * (i + 1))); } })
     .to(".loader .pct, .loader .word", { opacity: 0, duration: 0.4, ease: "power2.out" })
     .to(near, { z: () => Math.max(innerWidth / 220, innerHeight / 304) * 1.5, duration: 1.25, ease: "power3.in", onUpdate: () => { $("#wall").style.setProperty("--z", String(near.z)); $("#window").style.transform = `scale(${near.z})`; } }, 0.1)
     .to(".glare", { opacity: 0, duration: 0.5 }, 0.75).to("#window", { opacity: 0, duration: 0.35 }, 1)
@@ -147,7 +147,7 @@ function run(phone: Phone): void {
   for (const a of $$<HTMLAnchorElement>('a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); go(a.getAttribute("href")!, { duration: 1.4 }); });
   if (/^#(steps|inside|everything|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
 
-  gsap.from("#band", { y: 90, opacity: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: "bottom-=75% bottom", end: "bottom bottom", scrub: 0.4 } });
+  gsap.from("#band", { y: 90, autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: "bottom-=75% bottom", end: "bottom bottom", scrub: 0.4 } });
   ScrollTrigger.create({ trigger: "#dark", start: "bottom-=22% bottom", onEnter: () => { $(".band p").classList.add("in"); }, onLeaveBack: () => { $(".band p").classList.remove("in"); } });
   // Only a slight turn towards the pointer, and only where there is one.
   if (matchMedia("(hover: hover)").matches) { const tx = gsap.quickTo(phone.lean, "x", { duration: 0.9, ease: "power3", onUpdate: phone.draw }), ty = gsap.quickTo(phone.lean, "y", { duration: 0.9, ease: "power3" }); addEventListener("pointermove", (e) => { if (scrollY < $("#dark").offsetHeight) { tx((e.clientX / innerWidth - 0.5) * 0.09); ty((e.clientY / innerHeight - 0.5) * 0.06); } }); }

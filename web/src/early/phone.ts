@@ -34,14 +34,14 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
   const box = (x: number, y: number, z: number, w: number, h: number, d: number) => { const m = new MeshBasicMaterial(), b = new Mesh(new BoxGeometry(w, h, d), m); b.position.set(x, y, z); studio.add(b); return m.color; };
   const room = [dark, box(-6, 1, 3, 0.2, 9, 3), box(0, 7, 2, 9, 0.2, 3), box(6.5, 0, -1, 0.2, 8, 1.2), box(3.5, 2, 8, 1.6, 5, 0.2), box(-1, -7, 1, 7, 0.2, 2)];
   const pm = new PMREMGenerator(gl), sun = new DirectionalLight(); scene.add(sun);
-  let lit = "", old: ReturnType<typeof pm.fromScene> | undefined, shine: MeshPhysicalMaterial | undefined;
-  /** Lights the phone as one sky turns into another; `mix` runs from 0 to 1 and is taken in eighths, as each step costs a render. */
+  // Each sky's reflections are drawn once and kept. Drawing them again while the page scrolls made it stutter.
+  const kept: Partial<Record<Sky, Texture>> = {}; let shine: MeshPhysicalMaterial | undefined;
+  const reflections = (s: Sky) => (kept[s] ??= (room.forEach((c, i) => { c.setRGB(...LIGHT[s].room[i]!); }), pm.fromScene(studio, 0.025).texture));
+  /** Lights the phone as one sky turns into another; `mix` runs from 0 to 1. The reflections dim, change over halfway and come back. */
   function light(from: Sky, to: Sky, mix: number) {
-    const k = Math.round(mix * 8) / 8, key = k === 0 ? from : k === 1 ? to : `${from} ${to} ${k}`; if (key === lit) return; lit = key;
-    const a = LIGHT[from], b = LIGHT[to], at = (x: RGB, y: RGB) => x.map((v, i) => v + (y[i]! - v) * k) as RGB;
-    room.forEach((c, i) => { c.setRGB(...at(a.room[i]!, b.room[i]!)); });
-    sun.color.setRGB(...at(a.sun, b.sun)); sun.position.set(...at(a.from, b.from)); sun.intensity = a.power + (b.power - a.power) * k;
-    const next = pm.fromScene(studio, 0.025); scene.environment = next.texture; if (shine) shine.envMap = next.texture; old?.dispose(); old = next;
+    const a = LIGHT[from], b = LIGHT[to], at = (x: RGB, y: RGB) => x.map((v, i) => v + (y[i]! - v) * mix) as RGB, env = reflections(mix < 0.5 ? from : to), dim = from === to ? 1 : 0.35 + 0.65 * Math.abs(1 - 2 * mix);
+    sun.color.setRGB(...at(a.sun, b.sun)); sun.position.set(...at(a.from, b.from)); sun.intensity = a.power + (b.power - a.power) * mix;
+    scene.environment = env; scene.environmentIntensity = dim; if (shine) { shine.envMap = env; shine.envMapIntensity = 0.16 * dim; }
   }
   light("sunrise", "sunrise", 0);
 
@@ -82,5 +82,5 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
   }
   const draw = () => { if (!asked) { asked = true; requestAnimationFrame(paint); } };
   size();
-  return { pose, view, enter, lean, draw, size, light, gl };
+  return { pose, view, enter, lean, draw, size, light, reflections, gl };
 }
