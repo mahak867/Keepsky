@@ -9,7 +9,7 @@ const land = (code: string, lat: number, lon: number, top: number): Coord & Pack
 /** Made by tools/sky/land.py; `top` is the highest ground in kilometres. */
 export const PACKS: (Coord & Pack)[] = [
   land("MAA", 12.9941, 80.1709, 1.075), land("LHR", 51.4707, -0.4599, 0.315), land("DEL", 28.5556, 77.0952, 0.676), land("BOM", 19.0887, 72.8679, 1.477), land("JFK", 40.6394, -73.7793, 1.532),
-  land("BLR", 13.1979, 77.7063, 1.402), land("DXB", 25.2498, 55.371, 2.007), land("SFO", 37.6198, -122.3748, 1.254),
+  land("BLR", 13.1979, 77.7063, 1.402), land("DXB", 25.2498, 55.371, 2.007), land("HYD", 17.2313, 78.4299, 0.879), land("SFO", 37.6198, -122.3748, 1.254),
 ];
 /** Land is centred on its airport, so it only fits a place close by. */
 export const landNear = (at: Coord): Pack | null => PACKS.find((p) => distanceKm(p, at) < 1.5) ?? null;

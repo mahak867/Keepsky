@@ -128,7 +128,7 @@
 .sky3 canvas:active { cursor: grabbing; }
 .sky3[data-ready] canvas { opacity: 1; }
 /* A little shade at the top and bottom, so white words read on any sky. */
-.sky3::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0c1c3a8c, #0c1c3a00 24%, #141a2e00 52%, #141a2ea6); }
+.sky3::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#0c1c3a8c, #0c1c3a00 24%, #141a2e00 60%, #141a2e6b); }
 .sky3-names { position: absolute; inset: 0; pointer-events: none; color: #fff; text-shadow: 0 0 3px #000c, 0 1px 2px #000a, 0 0 10px #0006; transition: opacity 260ms; }
 .sky3.close .sky3-names { opacity: 0; }
 .sky3-names > * { position: absolute; left: 0; top: 0; }

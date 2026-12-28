@@ -41,7 +41,9 @@ void main() {
   float hill = clamp(dot(n, sunAt) / max(sunAt.y, .2), .55, 1.35);
   float dark = dot(c, vec3(.33)), water = smoothstep(.004, .02, c.b - c.r) * (1. - smoothstep(.03, .09, c.r)) * step(texture2D(high, uv).r, .004);
   vec3 look = normalize(at - cameraPosition);
-  c *= (sunColour * min(power, 3.2) * .3 * hill + mix(vec3(1.), horizon, .35) * fill * .42) * ground;
+  // A low sun is warm on the slopes that face it, and the shade between them takes the blue of the sky overhead.
+  float low = 1. - smoothstep(.06, .36, sunAt.y), day = smoothstep(.3, 1.4, power); vec3 warm = mix(sunColour, vec3(dot(sunColour, vec3(.3, .55, .15))), .72 * low);
+  c *= (warm * min(power, 3.2) * .3 * mix(hill, hill * hill, low) + mix(mix(vec3(1.), horizon, .35), zenith * 2.2 + .3, .85 * low * day) * fill * (.42 + .5 * low * day)) * ground;
   // Wet ground is darker and gives back some of the sky.
   c *= 1. - .2 * rain;
   // Small waves: they move, and break the sun up on the sea.

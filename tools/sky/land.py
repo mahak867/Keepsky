@@ -79,6 +79,10 @@ near=make(26000,2048,nu)
 def tone(im): a=im.astype(np.float32)/255; g=a.mean(-1,keepdims=True); return g+(a-g)*.92
 far,near=tone(far),tone(near); sea=np.array([.035,.075,.13],np.float32)
 far=np.where((far.sum(-1)<.01)[...,None],sea,far); near=np.where((near.sum(-1)<.01)[...,None],sea,near)
+def desert(a):
+    # Bright sand comes white from the archive's pictures: it is brought down to the colour of sand.
+    l=a.mean(-1,keepdims=True); w=np.clip((l-.6)/.4,0,1); w=w*w*(3-2*w); return a*(1-.24*np.clip((l-.2)/.5,0,1))*(1-w+w*np.array([.96,.86,.72]))
+if np.median(near.mean(-1))>.55: far,near=desert(far),desert(near)
 for a,n,q in((far,"far",68),(near,"near",70)): Image.fromarray((np.clip(a,0,1)*255).astype(np.uint8)).save(f"{O}{CODE}-{n}.webp",quality=q,method=4)
 Z,H2=8,110.; n=2**Z; r,c=np.mgrid[0:256,0:256]; nn=(127.5-r)/127.5*H2; e=(c-127.5)/127.5*H2
 la=LAT+np.degrees(nn/6371); lo=LON+np.degrees(e/6371/math.cos(math.radians(LAT)))
