@@ -1,10 +1,8 @@
 // Shows the 3D globe over the drawn one once everything it needs is there. Loaded only when a comparison is open.
 import { useEffect, useRef, useState } from "react";
 import { cx } from "../../ui";
-import { Globe } from "./Globe";
+import { Globe, STILL } from "./Globe";
 
-/** The moment shown when nothing may move: both planes in front of the Earth. */
-const STILL = 1.9;
 export default function Stage({ laps, onShown, onLost }: { laps: [number, number]; onShown: () => void; onLost: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null), [shown, setShown] = useState(false), [a, b] = laps, flown = useRef(laps), other = useRef<() => void>(undefined);
   // One globe for as long as the comparison is open: a canvas can't be used again once its 3D has ended.

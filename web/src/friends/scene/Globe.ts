@@ -9,6 +9,8 @@ import { lengths, placeAt, sinkFor } from "./path";
 const PINK = 0xff3fae, BLUE = 0x35c8ff;
 /** The longitude that faces the viewer first, and how many degrees a second the Earth turns under the planes. */
 const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Where in their course they start: at the left edge, about to pass in front. */ FROM = 57.3;
+/** The moment shown when nothing may move, or can: both planes in front of the Earth. */
+export const STILL = 1.9;
 const WHITE = new Color(0xffffff), UP = new Vector3(0, 1, 0);
 /** The whole plane in its person's colour, as lacquered metal: at this size a coloured tail alone can't be told apart. */
 function painted(o: Object3D, tint: number): Object3D {
@@ -26,7 +28,7 @@ export class Globe {
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(22, 2, 1, 60);
   private ground: Ground; private planes: [Group, Group] = [new Group(), new Group()]; private trails: ReturnType<typeof contrail>[] = []; private small = Math.min(innerWidth, innerHeight) < 600;
   private sun = new DirectionalLight(0xfff0d8, 2.3); private env: WebGLRenderTarget; private at: [Vector3, Vector3] = [new Vector3(), new Vector3()];
-  private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false; private slow = 0; private tall = 1; private seen = 0; private share = 1;
+  private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false; private slow = 0; private tall = 1; private seen = 0; private share = 1; private spent = 0; private held = false;
   private a = new Vector3(); private b = new Vector3(); private f = new Vector3(); private u = new Vector3(); private r = new Vector3(); private m = new Matrix4();
 
   /** Throws where there is no WebGL 2; `lost` is called when the graphics chip takes it away. */
@@ -47,7 +49,7 @@ export class Globe {
     // Enough to look like a cloud, few enough for a phone: at most 36,000 on a phone and 90,000 on a computer.
     const each = this.small ? 8_000 : 15_000, most = this.small ? 18_000 : 45_000, long = lengths(laps), sink = sinkFor(Math.max(...long));
     this.trails = long.map((l, who) => contrail(who as 0 | 1, who ? BLUE : PINK, l, sink, Math.round(Math.min(most, Math.max(700, (l / (Math.PI * 2)) * each))), this.ground.sun));
-    this.scene.add(...this.trails); this.opened = 0; this.dots();
+    this.scene.add(...this.trails); this.opened = this.held ? 1 : 0; this.dots();
   }
   private clear(): void { for (const p of this.trails) { p.removeFromParent(); p.geometry.dispose(); p.material.dispose(); } this.trails = []; }
   /** How large a particle is drawn, and what share of them: both follow the picture's size and what this phone can do. */
@@ -73,20 +75,26 @@ export class Globe {
   still(t: number): void { this.pause(); this.t = t; this.opened = 1; this.draw(); }
   play(): void {
     if (this.running) return;
+    if (this.held) { this.opened = 1; this.draw(); return; }
     this.running = true; this.was = performance.now();
     const go = (now: number) => {
       if (!this.running) return;
       const gap = Math.max(0, now - this.was), passed = Math.min(0.05, gap / 1000); this.was = now; this.ease(gap); this.t += passed; this.opened = Math.min(1, this.opened + passed / 2.4);
-      this.draw(); this.frame = requestAnimationFrame(go);
+      if (this.held) { this.pause(); this.opened = 1; this.t = STILL; }
+      this.draw(); if (this.running) this.frame = requestAnimationFrame(go);
     };
     this.frame = requestAnimationFrame(go);
   }
-  /** Too much for this phone: half the particles and a coarser picture, once, then half again. */
+  /** Too much for this phone or computer: half the particles and a coarser picture, once, then half again. Where even
+   *  that crawls (3D worked out without a graphics chip) it stops as a picture, so the rest of the page stays quick. */
   private ease(gap: number): void {
-    this.seen++; if (gap > 26) this.slow++;
-    if (this.seen < 90) return;
-    if (this.slow > 60 && this.share > 0.3) { this.share /= 2; this.gl.setPixelRatio(Math.min(1.25, this.gl.getPixelRatio())); this.dots(); }
-    this.seen = this.slow = 0;
+    this.seen++; this.spent += gap; if (gap > 26) this.slow++;
+    if (this.seen < 90 && (this.spent < 1500 || this.seen < 5)) return;
+    if (this.slow > this.seen * 0.66) {
+      if (this.share > 0.3) { this.share /= 2; this.gl.setPixelRatio(Math.min(1.25, this.gl.getPixelRatio())); this.dots(); }
+      else if (this.spent / this.seen > 90) this.held = true;
+    }
+    this.seen = this.slow = this.spent = 0;
   }
   pause(): void { this.running = false; cancelAnimationFrame(this.frame); }
   private pose(who: 0 | 1): void {
