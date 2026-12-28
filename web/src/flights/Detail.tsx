@@ -9,7 +9,7 @@ import { Locked } from "../premium/Locked";
 import { isSample, removeFlight, restoreFlight, updateFlight } from "../store/flights";
 import { settings } from "../store/settings";
 import { useStore } from "../store/store";
-import { AirlineTile, Button, Card, Countdown, cx, Dialog, Field, GateTile, Icon, MenuButton, Notice, SampleTag, StatusPill, toast, type MenuItem } from "../ui";
+import { AirlineTile, Button, Card, Countdown, cx, Dialog, Field, GateTile, Icon, IconButton, MenuButton, Notice, SampleTag, StatusPill, toast, type MenuItem } from "../ui";
 import { SunSide } from "./SunSide";
 import { connectionAfter, shareText, steps } from "./logic";
 import { Arc, ConnectionRow, Fact, Facts } from "./parts";
@@ -25,7 +25,8 @@ function End({ e, side }: { e: FlightEndpoint; side: "from" | "to" }) {
   );
 }
 
-export function Detail({ flight: f, all, t }: { flight: Flight; all: Flight[]; t: Secs }) {
+/** `onClose` where this is a panel over the map. On a phone it is a page, with its own way back. */
+export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Flight[]; t: Secs; onClose?: () => void }) {
   const [editing, setEditing] = useState(false);
   const miles = useStore(settings, (s) => s.miles), p = phase(f, t), next = nextMilestone(f, t), sample = isSample(f);
   const early = useFeature("early_warnings"), planeDay = useFeature("plane_history");
@@ -50,11 +51,12 @@ export function Detail({ flight: f, all, t }: { flight: Flight; all: Flight[]; t
 
   return (
     <div className="fl-detail">
+      <div className="spread fl-id">
+        <div className="row" style={{ minWidth: 0 }}><AirlineTile code={f.airlineIATA} size={40} /><div style={{ minWidth: 0 }}><div className="row"><b>{f.number}</b>{sample && <SampleTag />}</div><div className="foot muted truncate">{f.friendName ? `${f.friendName}, ${f.airlineName}` : f.airlineName}</div></div></div>
+        <div className="row">{!onClose && <StatusPill flight={f} t={t} />}<MenuButton label="More for this flight" look="filled" items={items} />{onClose && <IconButton icon="close" label="Close this flight" look="filled" onClick={onClose} />}</div>
+      </div>
       <header className="stack">
-        <div className="spread">
-          <div className="row" style={{ minWidth: 0 }}><AirlineTile code={f.airlineIATA} size={40} /><div style={{ minWidth: 0 }}><div className="row"><b>{f.number}</b>{sample && <SampleTag />}</div><div className="foot muted truncate">{f.friendName ? `${f.friendName}, ${f.airlineName}` : f.airlineName}</div></div></div>
-          <div className="row"><StatusPill flight={f} t={t} /><MenuButton label="More for this flight" look="filled" items={items} /></div>
-        </div>
+        {onClose && <div className="row"><StatusPill flight={f} t={t} /></div>}
         <h1 className="fl-title">{f.departure.airport.city} <span className="muted">to</span> {f.arrival.airport.city}</h1>
         <div className="fl-ends"><End e={f.departure} side="from" /><End e={f.arrival} side="to" /></div>
         {p !== "cancelled" && <Arc progress={gateProgress(f, t)} label={`${Math.round(gateProgress(f, t) * 100)}% of the way`} />}
