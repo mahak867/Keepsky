@@ -9,9 +9,15 @@ const Nothing: ComponentType<StageProps> = () => null;
 /** When it can't be fetched the drawn one simply stays. */
 const Stage = lazy<ComponentType<StageProps>>(() => import("./scene/Stage").catch(() => ({ default: Nothing })));
 const saving = (): boolean => Boolean((navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
+/** Whether there is a graphics chip to draw it. Without one the browser works 3D out itself, and the whole page crawls. */
+function chip(): boolean {
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return gl !== null;
+}
 let able: boolean | undefined;
 /** Asked once: a browser gives out only so many of these. */
-const canShow = (): boolean => (able ??= typeof WebGL2RenderingContext !== "undefined" && typeof createImageBitmap === "function" && typeof ResizeObserver !== "undefined" && !saving());
+const canShow = (): boolean => (able ??= typeof WebGL2RenderingContext !== "undefined" && typeof createImageBitmap === "function" && typeof ResizeObserver !== "undefined" && !saving() && chip());
 
 export function Around({ km, label }: { km: [number, number]; label: string }) {
   const [solid, setSolid] = useState(false), [flat, setFlat] = useState(!canShow());

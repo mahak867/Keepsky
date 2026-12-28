@@ -1,7 +1,7 @@
 // Pictures of every screen at phone and computer size, light and dark, into web/screens. Sample trips and made-up posts.
 import { expect, test, type Page } from "@playwright/test";
 import { saveTrips } from "./fixtures/trips";
-import { stubFeed } from "./stub";
+import { stubFeed, with3D } from "./stub";
 import { friendsAnswer, PRIYA_ID } from "./fixtures/friends";
 
 const only = process.env.SHOTS ? new RegExp(process.env.SHOTS) : /./;
@@ -74,6 +74,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     if (OWN.test(name)) { await p.clock.setFixedTime("2026-12-26T05:00:00Z"); await saveTrips(p); }
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
+    await with3D(p);
     await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
     await expect(p.locator("main h1").first()).toBeAttached();
@@ -94,7 +95,7 @@ if (CLIP) test("36-globe-clip", async ({ browser }) => {
   test.setTimeout(900_000);
   const c = await browser.newContext({ baseURL: "http://localhost:8787", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, colorScheme: "dark", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" });
   const p = await c.newPage(); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("PAGE", m.text().slice(0, 600)); });
-  await stubFeed(p, true); await p.goto(`/friends/${PRIYA_ID}`);
+  await with3D(p); await stubFeed(p, true); await p.goto(`/friends/${PRIYA_ID}`);
   const globe = p.locator(".fr-stage.shown"); await expect(globe).toBeAttached({ timeout: 60_000 }); await p.waitForTimeout(1500);
   const card = p.locator(".fr-hero");
   for (let i = 0; i < CLIP; i++) {

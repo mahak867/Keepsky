@@ -92,7 +92,7 @@ export class Globe {
     if (this.seen < 90 && (this.spent < 1500 || this.seen < 5)) return;
     if (this.slow > this.seen * 0.66) {
       if (this.share > 0.3) { this.share /= 2; this.gl.setPixelRatio(Math.min(1.25, this.gl.getPixelRatio())); this.dots(); }
-      else if (this.spent / this.seen > 90) this.held = true;
+      else if (this.spent / this.seen > 50) this.held = true;
     }
     this.seen = this.slow = this.spent = 0;
   }
