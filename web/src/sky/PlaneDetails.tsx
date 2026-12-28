@@ -34,8 +34,8 @@ function LookStrip({ s }: { s: Sighting }): ReactElement {
     <svg className="sky-strip" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       {[15, 30, 60].filter((u) => u < top).map((u) => <path key={u} className="level" d={`M12 ${y(u)}H${W - 12}`} />)}
       <path className="ground" d={`M4 ${ground}H${W - 4}`} />
-      {ticks.map((b) => <path key={b} className={cx("tick", mod(b, 45) === 0 && "main")} d={`M${x(b)} ${ground}v${mod(b, 45) === 0 ? 8 : 4}`} />)}
-      {ticks.filter((b) => mod(b, 45) === 0).map((b) => <text key={b} className={cx(b === nearest && "on")} x={x(b)} y={H - 2}>{WAYS[mod(b, 360) / 45]}</text>)}
+      {/* A mark and its letters move as one. */}
+      {ticks.map((b) => { const main = mod(b, 45) === 0; return <g key={b} transform={`translate(${x(b).toFixed(1)} 0)`}><path className={cx("tick", main && "main")} d={`M0 ${ground}v${main ? 8 : 4}`} />{main && <text className={cx(b === nearest && "on")} y={H - 2}>{WAYS[mod(b, 360) / 45]}</text>}</g>; })}
       {Array.from({ length: n }, (_, i) => <Fist key={i} x={W / 2} y={y((i + 1) * (s.up / n)) + 1} h={Math.max(4, y(0) - y(s.up / n) - 2)} />)}
       <g transform={`translate(${W / 2} ${Math.max(11, y(s.up) - (n ? 9 : 4))}) rotate(${s.plane.track !== null && Math.sin(((s.plane.track - s.bearing) * Math.PI) / 180) < 0 ? -90 : 90})`}><path className="there" transform="scale(.98) translate(-12 -12)" d={PLANE_PATH} /></g>
     </svg>
