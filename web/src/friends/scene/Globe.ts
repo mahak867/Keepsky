@@ -24,9 +24,9 @@ function painted(o: Object3D, tint: number): Object3D {
 
 export class Globe {
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(22, 2, 1, 60);
-  private ground: Ground; private planes: [Group, Group] = [new Group(), new Group()]; private trails: ReturnType<typeof contrail>[];
+  private ground: Ground; private planes: [Group, Group] = [new Group(), new Group()]; private trails: ReturnType<typeof contrail>[] = []; private small = Math.min(innerWidth, innerHeight) < 600;
   private sun = new DirectionalLight(0xfff0d8, 2.3); private env: WebGLRenderTarget; private at: [Vector3, Vector3] = [new Vector3(), new Vector3()];
-  private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false; private slow = 0; private tall = 1; private seen = 0;
+  private t = 0; private was = 0; private frame = 0; private running = false; private spin = 0; private opened = 0; private big: number; private ended = false; private slow = 0; private tall = 1; private seen = 0; private share = 1;
   private a = new Vector3(); private b = new Vector3(); private f = new Vector3(); private u = new Vector3(); private r = new Vector3(); private m = new Matrix4();
 
   /** Throws where there is no WebGL 2; `lost` is called when the graphics chip takes it away. */
@@ -34,15 +34,26 @@ export class Globe {
     this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
     canvas.addEventListener("webglcontextlost", (e) => { if (this.ended) return; e.preventDefault(); this.pause(); lost(); }, { once: true });
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.gl.setClearColor(0, 0);
-    const small = Math.min(innerWidth, innerHeight) < 600, long = lengths(laps), sink = sinkFor(Math.max(...long));
-    this.big = small ? 0.4 : 0.34;
+    this.big = this.small ? 0.4 : 0.34;
     this.ground = new Ground(secs, this.big);
-    // Enough to look like a cloud, few enough for a phone: at most 36,000 on a phone and 90,000 on a computer.
-    const each = small ? 8_000 : 15_000, most = small ? 18_000 : 45_000;
-    this.trails = long.map((l, who) => contrail(who as 0 | 1, who ? BLUE : PINK, l, sink, Math.round(Math.min(most, Math.max(700, (l / (Math.PI * 2)) * each))), this.ground.sun));
     const pm = new PMREMGenerator(this.gl), room = new RoomEnvironment(); this.env = pm.fromScene(room, 0.03); room.dispose(); pm.dispose();
     this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.55;
-    this.scene.add(this.ground.air, this.ground.body, ...this.trails, ...this.planes, this.sun, new HemisphereLight(0xbcd6ff, 0x17335c, 0.4));
+    this.scene.add(this.ground.air, this.ground.body, ...this.planes, this.sun, new HemisphereLight(0xbcd6ff, 0x17335c, 0.4));
+    this.fly(laps);
+  }
+  /** Other distances, such as one year's: the contrails grow anew, and the Earth and the planes stay as they are. */
+  fly(laps: [number, number]): void {
+    this.clear();
+    // Enough to look like a cloud, few enough for a phone: at most 36,000 on a phone and 90,000 on a computer.
+    const each = this.small ? 8_000 : 15_000, most = this.small ? 18_000 : 45_000, long = lengths(laps), sink = sinkFor(Math.max(...long));
+    this.trails = long.map((l, who) => contrail(who as 0 | 1, who ? BLUE : PINK, l, sink, Math.round(Math.min(most, Math.max(700, (l / (Math.PI * 2)) * each))), this.ground.sun));
+    this.scene.add(...this.trails); this.opened = 0; this.dots();
+  }
+  private clear(): void { for (const p of this.trails) { p.removeFromParent(); p.geometry.dispose(); p.material.dispose(); } this.trails = []; }
+  /** How large a particle is drawn, and what share of them: both follow the picture's size and what this phone can do. */
+  private dots(): void {
+    const px = (this.tall * this.gl.getPixelRatio()) / (2 * Math.tan((this.cam.fov * Math.PI) / 360));
+    for (const p of this.trails) { p.material.uniforms["px"]!.value = px; p.geometry.setDrawRange(0, Math.round(p.geometry.getAttribute("seed").count * this.share)); }
   }
   async load(): Promise<void> {
     const [m] = await Promise.all([loadModel("B789"), this.ground.load()]);
@@ -50,11 +61,11 @@ export class Globe {
   }
   size(w: number, h: number): void {
     this.tall = h;
-    this.gl.setPixelRatio(Math.min(2, devicePixelRatio || 1)); this.gl.setSize(w, h, false);
+    this.gl.setPixelRatio(Math.min(this.share < 1 ? 1.25 : 2, devicePixelRatio || 1)); this.gl.setSize(w, h, false);
     // The planes' whole course fits: at the sides on a narrow card, above and below on a wide one.
     const tall = Math.tan((this.cam.fov * Math.PI) / 360), wide = tall * (w / h), far = Math.max(2.05 / wide, 1.32 / tall);
     this.cam.aspect = w / h; this.cam.position.set(0, Math.sin(LEAN) * far, Math.cos(LEAN) * far); this.cam.up.set(Math.sin(TIP), Math.cos(TIP), 0); this.cam.lookAt(0, 0, 0); this.cam.updateProjectionMatrix();
-    for (const p of this.trails) p.material.uniforms["px"]!.value = (h * this.gl.getPixelRatio()) / (2 * tall);
+    this.dots();
     if (!this.running) this.draw();
   }
   /** Turned by a finger or the mouse, in degrees. */
@@ -74,7 +85,7 @@ export class Globe {
   private ease(gap: number): void {
     this.seen++; if (gap > 26) this.slow++;
     if (this.seen < 90) return;
-    if (this.slow > 60) { for (const p of this.trails) { const g = p.geometry, all = g.getAttribute("seed").count, now = Math.min(all, g.drawRange.count); if (now > all * 0.3) g.setDrawRange(0, Math.round(now / 2)); } if (this.gl.getPixelRatio() > 1.25) { this.gl.setPixelRatio(1.25); for (const p of this.trails) p.material.uniforms["px"]!.value = (this.tall * 1.25) / (2 * Math.tan((this.cam.fov * Math.PI) / 360)); } }
+    if (this.slow > 60 && this.share > 0.3) { this.share /= 2; this.gl.setPixelRatio(Math.min(1.25, this.gl.getPixelRatio())); this.dots(); }
     this.seen = this.slow = 0;
   }
   pause(): void { this.running = false; cancelAnimationFrame(this.frame); }
@@ -97,5 +108,5 @@ export class Globe {
     for (const p of this.trails) { p.material.uniforms["t"]!.value = this.t + FROM; p.material.uniforms["grow"]!.value = grown; }
     this.gl.render(this.scene, this.cam);
   }
-  end(): void { this.ended = true; this.pause(); this.ground.end(); this.env.dispose(); for (const p of this.trails) { p.geometry.dispose(); p.material.dispose(); } this.gl.dispose(); this.gl.forceContextLoss(); }
+  end(): void { this.ended = true; this.pause(); this.ground.end(); this.env.dispose(); this.clear(); this.gl.dispose(); this.gl.forceContextLoss(); }
 }

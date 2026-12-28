@@ -36,5 +36,9 @@ test("the 3D globe comes and stays, on a computer too", async ({ page }) => {
   await page.waitForTimeout(2500);
   console.log(`GLOBE ${test.info().project.name}: came ${got}, there ${await globe.count()}, ${said.join(" | ")}`);
   // Where a test browser has no 3D at all, the drawn one is what a person sees.
-  if (got) { await expect(globe).toBeAttached(); await expect(page.locator(".fr-around.solid")).toBeAttached(); }
+  if (!got) return;
+  await expect(globe).toBeAttached(); await expect(page.locator(".fr-around.solid")).toBeAttached();
+  // Another period keeps the same globe, and it isn't lost on the way there or back.
+  for (const name of [/^20\d\d$/, "All time"]) { await page.getByRole("radio", { name }).click(); await page.waitForTimeout(1200); await expect(page.locator(".fr-around.solid .fr-stage.shown")).toBeAttached(); }
+  expect(said.filter((x) => x.startsWith("globe lost") || x.startsWith("globe removed"))).toEqual([]);
 });
