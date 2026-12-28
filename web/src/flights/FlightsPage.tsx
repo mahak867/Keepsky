@@ -7,22 +7,32 @@ import { LIVE_ERROR_TEXT } from "../data/provider";
 import { RouteMap } from "../map/RouteMap";
 import { flights, isSample, refresh, start, visible } from "../store/flights";
 import { changeSettings, settings } from "../store/settings";
-import { useStore } from "../store/store";
+import { createStore, useStore } from "../store/store";
 import { sync, syncNow } from "../sync/sync";
-import { Button, Empty, Icon, IconButton, Notice, Skeleton, useNow, useOnline, useWide } from "../ui";
+import { Button, Empty, Icon, IconButton, Notice, Skeleton, useEscape, useNow, useOnline, useWide } from "../ui";
 import { Detail } from "./Detail";
 import "./flights.css";
 import { connectionAfter, group, matches, toRoute } from "./logic";
 import { ConnectionRow, FlightRow, NextUp } from "./parts";
 
+/** Set once someone closes a flight on a computer: from then on none opens by itself, until the page is loaded again. */
+const closed = createStore({ on: false });
 /** My flights, and one of them open: beside each other on a computer, one at a time on a phone. */
 export function FlightsPage({ id }: { id?: string }) {
   const t = useNow(20), wide = useWide(), online = useOnline();
-  const state = useStore(flights, (s) => s), hidden = useStore(settings, (s) => s.samplesHidden), satellite = useStore(settings, (s) => s.map === "satellite"), link = useStore(sync, (s) => s);
+  const state = useStore(flights, (s) => s), hidden = useStore(settings, (s) => s.samplesHidden), satellite = useStore(settings, (s) => s.map === "satellite"), link = useStore(sync, (s) => s), quiet = useStore(closed, (s) => s.on);
   const [query, setQuery] = useState(""), [older, setOlder] = useState(false);
   const all = visible(state, hidden), top = featured(all, t);
   // Beside the list the next flight opens by itself, except on satellite, where the whole Earth comes first.
-  const open = id ? all.find((f) => f.id === id) : wide && !satellite ? top : undefined;
+  const open = id ? all.find((f) => f.id === id) : wide && !satellite && !quiet ? top : undefined;
+  const close = () => {
+    if (!open) return;
+    closed.set({ on: true });
+    if (id) go("/");
+    // Focus goes back to the flight in the list, once the page has moved.
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(`.fl-list .fl-row[href="/flights/${open.id}"]`)?.focus({ preventScroll: true })));
+  };
+  useEscape(open ? close : null);
   useScreen(id && open ? `${open.number} to ${open.arrival.airport.city}` : "Flights");
 
   const list = all.filter((f) => matches(f, query)), g = group(list, t);
@@ -38,11 +48,11 @@ export function FlightsPage({ id }: { id?: string }) {
   if (id && !open) return <div className="page"><div className="page-inner"><h1 className="vh">Flight not found</h1><Empty icon="flights" title="This flight isn't on this browser" actions={<><Button onClick={() => go("/")}>See your flights</Button><Button kind="quiet" onClick={() => go("/link")}>Connect your phone</Button></>}>It may have been removed, or it's saved on another device.</Empty></div></div>;
 
   const map = <RouteMap className="fl-map" routes={routes} focus={open?.id} controls={wide} switcher home={!id} label={open ? `Map of ${open.number}, ${open.departure.airport.city} to ${open.arrival.airport.city}` : "Map of your flights"}
-    insets={wide ? { top: 24, right: 72, bottom: 24, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => go(`/flights/${x}`)} />;
+    insets={wide ? { top: 24, right: 72, bottom: 24, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => go(`/flights/${x}`)} onAway={wide && open ? close : undefined} />;
 
   if (id && open && !wide) return (
     <div className="fl-phone">
-      <div className="fl-stage">{map}<div className="fl-over"><IconButton icon="back" label="Back to flights" look="glass" onClick={() => go("/")} /></div></div>
+      <div className="fl-stage">{map}<div className="fl-over"><IconButton icon="back" label="Back to flights" look="glass" onClick={close} /></div></div>
       <div className="fl-sheet"><Detail key={open.id} flight={open} all={all} t={t} /></div>
     </div>
   );
@@ -82,7 +92,7 @@ export function FlightsPage({ id }: { id?: string }) {
   return (
     <div className="fl-wide">
       <div className="fl-side fl-list">{body}</div>
-      <div className="fl-stage">{map}{open && <section className="fl-panel" aria-label={`${open.number}, ${code(open.departure.airport)} to ${code(open.arrival.airport)}`}><Detail key={open.id} flight={open} all={all} t={t} /></section>}</div>
+      <div className="fl-stage">{map}{open && <section className="fl-panel" aria-label={`${open.number}, ${code(open.departure.airport)} to ${code(open.arrival.airport)}`}><Detail key={open.id} flight={open} all={all} t={t} onClose={close} /></section>}</div>
     </div>
   );
 }
