@@ -1,0 +1,6 @@
+/* The picture, and what to do with it: under each other on a phone, beside each other where there is room. */
+.share-flight { display: grid; gap: var(--s4); justify-items: center; }
+.share-flight canvas { width: auto; max-width: 100%; height: min(54dvh, 560px); aspect-ratio: 4 / 5; border-radius: 18px; box-shadow: var(--lift); background: #04101a; }
+.share-flight canvas[hidden] { display: none; }
+.share-do { display: grid; gap: var(--s3); width: 100%; align-content: center; }
+@media (min-width: 700px) { .share-flight { grid-template-columns: auto minmax(0, 1fr); gap: var(--s6); align-items: center; } .share-flight canvas { height: min(68dvh, 600px); } }
