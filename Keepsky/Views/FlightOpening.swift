@@ -110,14 +110,14 @@ struct WindowBackdrop: View {
     /// 0 while only the mark shows, 1 once the window is in place.
     var grown: Bool
     var arriving: Bool
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         let area = WindowStage.area(size: size, panel: panel), unit = WindowStage.unit(in: area, safeTop: safeTop), pane = WindowStage.pane(of: unit)
         let centre = FlightOpeningOverlay.centre(size), small = FlightOpener.markHeight / pane.height
         ZStack(alignment: .topLeading) {
             Theme.sheet
-            WindowColour.wall(scheme).frame(height: area.height).opacity(grown ? 1 : 1 - FlightOpener.veil)
+            // Down under the panel too, so that no edge shows when it is pulled lower.
+            OpenSky(light: WindowLight(flight: flight, at: now), horizon: 0.36).opacity(grown ? 1 : 1 - FlightOpener.veil)
             WindowPane(flight: flight, now: now, arriving: arriving, rim: grown ? 1 : 0)
                 .frame(width: unit.width, height: unit.height)
                 .scaleEffect(grown ? 1 : small, anchor: .center)

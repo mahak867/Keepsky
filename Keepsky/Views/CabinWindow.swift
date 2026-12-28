@@ -113,11 +113,51 @@ struct ShadeFace: View {
 enum WindowColour {
     static func hex(_ v: UInt32) -> Color { Color(.sRGB, red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255, blue: Double(v & 0xFF) / 255, opacity: 1) }
 
-    /// The cabin wall around the window.
-    static func wall(_ scheme: ColorScheme) -> LinearGradient {
-        let c: [UInt32] = scheme == .dark ? [0x374860, 0x2B3A50, 0x1E2939] : [0xD3D5D7, 0xC9CBCD, 0xC0C3C6]
-        return LinearGradient(stops: [.init(color: hex(c[0]), location: 0), .init(color: hex(c[1]), location: 0.45), .init(color: hex(c[2]), location: 1)],
-                              startPoint: .top, endPoint: .bottom)
+    /// The light of each sky, for what lies under it (the web app has the same in web/src/flights/window/Window.tsx).
+    static func light(_ s: WindowLight.Sky) -> UInt32 {
+        switch s {
+        case .night: 0x33507F
+        case .dusk: 0xB0668F
+        case .sun: 0xEAA873
+        case .day: 0x7DB4EA
+        }
+    }
+    static func light(_ l: WindowLight) -> Color {
+        let a = light(l.under), b = light(l.over)
+        func part(_ shift: UInt32) -> Double { (Double((a >> shift) & 0xFF) * (1 - l.mix) + Double((b >> shift) & 0xFF) * l.mix) / 255 }
+        return Color(.sRGB, red: part(16), green: part(8), blue: part(0), opacity: 1)
+    }
+}
+
+/// The page under the window in the light from outside: a wash of its colour, faint enough for every word on it.
+struct DayWash: View {
+    var light: WindowLight
+    @Environment(\.colorScheme) private var scheme
+    var body: some View { WindowColour.light(light).opacity(scheme == .dark ? 0.09 : 0.15) }
+}
+
+/// The same sky as in the window, from edge to edge behind it. The wing stays in the window.
+struct OpenSky: View {
+    var light: WindowLight
+    /// How far down the horizon is, where the picture reaches: it is halfway down the picture itself.
+    var horizon: CGFloat = 0.5
+    var body: some View {
+        GeometryReader { g in
+            ZStack {
+                picture(light.under, g.size)
+                if light.mix > 0.02 { picture(light.over, g.size).opacity(light.mix) }
+            }
+        }
+        .clipped()
+        .accessibilityHidden(true)
+    }
+
+    private func picture(_ s: WindowLight.Sky, _ size: CGSize) -> some View {
+        // Only the left 70% of the picture is free of the wing.
+        let h = max(size.height * 2 * max(horizon, 1 - horizon), size.width / 0.7 * 585 / 1040), w = h * 1040 / 585
+        let up = min(max(0, h * 0.5 - size.height * horizon), h - size.height)
+        return Image("WindowSky-\(s.rawValue)").resizable().frame(width: w, height: h)
+            .offset(x: -(w * 0.7 - size.width) * 0.2, y: -up).frame(width: size.width, height: size.height, alignment: .topLeading)
     }
 }
 
@@ -145,6 +185,8 @@ struct WindowUnit: View, Animatable {
             let w = g.size.width, h = g.size.height
             let pane = CGSize(width: w * Self.opening.width, height: h * Self.opening.height)
             ZStack {
+                WindowOutline().fill(WindowColour.hex(0x3A4250)).frame(width: w * 0.86, height: h * 0.89)
+                    .shadow(color: WindowColour.hex(0x0A1630).opacity(0.4), radius: 20, y: 14).opacity(rim)
                 ZStack {
                     sky(light.under, pane)
                     if light.mix > 0.02 { sky(light.over, pane).opacity(light.mix) }
@@ -156,8 +198,12 @@ struct WindowUnit: View, Animatable {
                 }
                 .frame(width: pane.width, height: pane.height)
                 .clipShape(WindowOutline())
-                Image("WindowRim").resizable().opacity(rim)
-                Image("WindowSunlight").resizable().opacity(light.glow * rim)
+                ZStack {
+                    Image("WindowRim").resizable()
+                    Image("WindowSunlight").resizable().opacity(light.glow)
+                }
+                .mask { WindowOutline().frame(width: w * 0.88, height: h * 0.91) }
+                .opacity(rim)
             }
             .frame(width: w, height: h)
         }
@@ -181,32 +227,25 @@ struct WindowUnit: View, Animatable {
     }
 }
 
-/// The window or row of windows at the top of an open flight. Press it to pull the shade.
+/// The window at the top of an open flight, in front of the open sky. Press it to pull the shade.
 struct CabinWindow: View {
     var flight: Flight
     var now: Date
-    var count = 1
     /// Closed while the flight is still opening; lifts once it is.
     var arriving = false
     @State private var down = false
-    @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let light = WindowLight(flight: flight, at: now), closed = down || arriving
         Button { down.toggle() } label: {
             GeometryReader { g in
-                let h = count == 1 ? min(g.size.height, g.size.width / WindowUnit.aspect) : g.size.height * 0.86
+                let h = min(g.size.height * 0.96, g.size.width / WindowUnit.aspect)
                 ZStack {
-                    WindowColour.wall(scheme)
-                    HStack(spacing: 6) {
-                        ForEach(0..<count, id: \.self) { i in
-                            WindowUnit(light: light, shade: closed ? 1 : 0, slide: count == 1 ? 0.76 : 0.3 + 0.26 * CGFloat(i))
-                                .animation(reduceMotion ? nil : .timingCurve(0.3, 0, 0.15, 1, duration: 0.42).delay(Double(i) * 0.045), value: closed)
-                                .frame(width: h * WindowUnit.aspect, height: h)
-                        }
-                    }
-                    .fixedSize()
+                    OpenSky(light: light)
+                    WindowUnit(light: light, shade: closed ? 1 : 0, slide: 0.76)
+                        .animation(reduceMotion ? nil : .timingCurve(0.3, 0, 0.15, 1, duration: 0.42), value: closed)
+                        .frame(width: h * WindowUnit.aspect, height: h)
                 }
                 .frame(width: g.size.width, height: g.size.height)
             }

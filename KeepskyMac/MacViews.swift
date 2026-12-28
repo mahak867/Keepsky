@@ -268,8 +268,8 @@ struct MacFlightDetail: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                CabinWindow(flight: flight, now: now, count: 3)
-                    .frame(height: 230)
+                CabinWindow(flight: flight, now: now)
+                    .frame(height: 260)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .modifier(WindowArrival(id: flight.id))
                 NextFlightCard(flight: flight, now: now)

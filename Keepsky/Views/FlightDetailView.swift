@@ -228,7 +228,7 @@ struct FlightDetailView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                         .opacity(opening == .open ? 1 : 0)
                 }
-                DetailPanel(detent: current, metrics: metrics, sidebar: wide,
+                DetailPanel(detent: current, metrics: metrics, sidebar: wide, light: WindowLight(flight: f, at: now),
                             onDetent: choose, onStripHeight: { stripHeight = $0 },
                             scrollTarget: ScreenshotScenario.card.map(AnyHashable.init)) {
                     DetailStrip(flight: f, now: now) { gate in
@@ -284,9 +284,9 @@ struct FlightDetailView: View {
         let kinds = DetailLayout.cards(for: ph, flight: f, hasIncomingConnection: before != nil, hasOutgoingConnection: after != nil,
                                        predictedGate: predicted, now: now)
         return VStack(spacing: 14) {
-            // Beside the map on an iPad there is room for a row of windows at the top of the panel.
+            // Beside the map on an iPad the window heads the panel.
             if sizeClass == .regular {
-                CabinWindow(flight: f, now: now, count: 3).frame(height: 190).clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                CabinWindow(flight: f, now: now).frame(height: 230).clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
             if let mins = AccuracyBridge.unconfirmedMinutes(f, now: now) {
                 UnconfirmedBanner(minutes: mins)
