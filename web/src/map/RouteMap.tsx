@@ -8,7 +8,7 @@ import { airports } from "../core/airports";
 import { changeSettings, settings, type MapStyle } from "../store/settings";
 import { useStore } from "../store/store";
 import { loadNames, startMap } from "./basemap";
-import { CLOSEST, Earth } from "./earth";
+import { CLOSEST_PLAIN, Earth } from "./earth";
 import * as flat from "./flat";
 import { land, loadLand } from "./land";
 import * as round from "./logic";
@@ -92,7 +92,7 @@ export function RouteMap(p: Props): ReactElement {
   const middle = useCallback(() => { const f = frame(live.current.size, cur.current.insets); return { x: f.x + f.w / 2, y: f.y + f.h / 2 }; }, []);
   /** The camera's moves for the map on show. */
   const by = () => (live.current.flat ? flat : round);
-  const clamp = useCallback((c: Camera): Camera => (live.current.flat ? flat.clampCamera(c, live.current.size, middle().y) : (() => { const g = round.clampCamera(c, live.current.size); return cur.current.satellite ? { ...g, k: Math.min(g.k, CLOSEST) } : g; })()), [middle]);
+  const clamp = useCallback((c: Camera): Camera => (live.current.flat ? flat.clampCamera(c, live.current.size, middle().y) : (() => { const g = round.clampCamera(c, live.current.size); return cur.current.satellite ? { ...g, k: Math.min(g.k, live.current.earth?.closest ?? CLOSEST_PLAIN) } : g; })()), [middle]);
 
   const paint = useCallback(() => {
     const s = live.current, el = root.current;
@@ -328,7 +328,7 @@ export function RouteMap(p: Props): ReactElement {
   const zoom = (times: number) => {
     const s = live.current, from = s.flight?.to ?? s.cam;
     if (!from) return;
-    if (satellite && times > 1 && from.k > CLOSEST * 0.98) { toast("The satellite pictures blur any closer. The map goes on.", { label: "Open the map", run: () => changeSettings({ map: "detailed" }) }); return; }
+    if (satellite && times > 1 && from.k > (s.earth?.closest ?? CLOSEST_PLAIN) * 0.98) { toast("The satellite pictures blur any closer. The map goes on.", { label: "Open the map", run: () => changeSettings({ map: "detailed" }) }); return; }
     hold(); s.touched = true; moveTo(by().zoomAt(from, times, 0, 0, s.size));
   };
   const keys = (e: KeyboardEvent) => {

@@ -1,13 +1,17 @@
 // The satellite globe: NASA's Blue Marble wrapped round a sphere by the graphics chip, in the sunlight of this moment.
 // Where it is day, twilight or night comes from the sun's real place over the Earth; where it is dark, NASA's picture of
 // the lights at night shows through. One small picture shows first; sharper pieces follow when the view is close enough
-// to need them. Nothing here loads until satellite is opened.
+// to need them, and small close-ups of what is on screen after that. Nothing here loads until satellite is opened.
 import { subsolarPoint, type Coord } from "../core/geo";
 import type { Camera, Size } from "./logic";
 
-/** As close as the pictures stay clear: about two screen pixels for each of theirs. */
-export const CLOSEST = 2_000;
+/** As close as the pictures stay clear: about two screen pixels for each of theirs, with the close-ups and without them. */
+export const CLOSEST = 3_600, CLOSEST_PLAIN = 2_000;
 const BASE = 2048, SHARP = { w: 5400, h: 2700, side: 1350, across: 4, down: 2 };
+/** The close-ups: the Earth 21600 points round, in squares with `edge` more points on each side so that they join. */
+const CLOSE = { w: 21_600, side: 675, edge: 2, across: 32, down: 16 }, FULL = CLOSE.side + 2 * CLOSE.edge;
+/** The pictures' edition, so that a browser never mixes ones it kept from an older one with these. */
+const EDITION = 2;
 /** How far off, in Earth's radii, the viewer stands for the sun to come out from behind the edge: it does when the middle
  *  of the night is about 15 degrees from the middle of the view. */
 const AWAY = Math.sqrt(4 * 4 - 1);
@@ -15,8 +19,10 @@ const VERT = `#version 300 es
 in vec2 at; void main() { gl_Position = vec4(at, 0.0, 1.0); }`;
 // In here the height of the sun is its sine: 0 on the horizon, 1 overhead, -0.1 at six degrees below, when lamps are on.
 const FRAG = `#version 300 es
-precision highp float;
+precision highp float; precision highp sampler2DArray; precision highp usampler2D;
 uniform vec2 middle; uniform float radius, tall, near, lit; uniform mat3 turn; uniform vec3 sun, star; uniform sampler2D whole, sharp, lamps; uniform float have[8];
+// Close-ups in layers, by day and by night, and for each square of the Earth which layer it is in, plus one (0: none).
+uniform sampler2DArray close, bright; uniform usampler2D places;
 out vec4 colour;
 const float PI = 3.14159265359;
 const vec3 SKY = vec3(0.42, 0.68, 1.0), DUSK = vec3(0.98, 0.58, 0.36);
@@ -27,6 +33,12 @@ float lampsNear(vec2 uv) {
   vec2 a = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0, b = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0, d = f * f * f / 6.0, c = 1.0 - a - b - d;
   vec2 g = a + b, h = c + d, lo = (at + b / g - 0.5) / size, hi = (at + 1.5 + d / h) / size;
   return g.y * (g.x * textureLod(lamps, lo, 0.0).r + h.x * textureLod(lamps, vec2(hi.x, lo.y), 0.0).r) + h.y * (g.x * textureLod(lamps, vec2(lo.x, hi.y), 0.0).r + h.x * textureLod(lamps, hi, 0.0).r);
+}
+float brightNear(vec2 uv, float n) {
+  vec2 p = uv * ${FULL}.0 - 0.5, f = fract(p), at = floor(p);
+  vec2 a = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0, b = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0, d = f * f * f / 6.0, c = 1.0 - a - b - d;
+  vec2 g = a + b, h = c + d, lo = (at + b / g - 0.5) / ${FULL}.0, hi = (at + 1.5 + d / h) / ${FULL}.0;
+  return g.y * (g.x * textureLod(bright, vec3(lo, n), 0.0).r + h.x * textureLod(bright, vec3(hi.x, lo.y, n), 0.0).r) + h.y * (g.x * textureLod(bright, vec3(lo.x, hi.y, n), 0.0).r + h.x * textureLod(bright, vec3(hi, n), 0.0).r);
 }
 void main() {
   vec2 p = vec2(gl_FragCoord.x - middle.x, gl_FragCoord.y - (tall - middle.y)) / radius;
@@ -46,6 +58,11 @@ void main() {
     c = textureLod(whole, uv, level).rgb;
     int piece = int(min(uv.y * 2.0, 1.0)) * 4 + int(min(uv.x * 4.0, 3.0));
     c = mix(c, textureLod(sharp, uv, 0.0).rgb, near * have[piece] * smoothstep(0.12, 0.3, z));
+    vec2 grid = uv * vec2(${CLOSE.across}.0, ${CLOSE.down}.0), inner = (fract(grid) * ${CLOSE.side}.0 + ${CLOSE.edge}.0) / ${FULL}.0;
+    uvec2 layer = texelFetch(places, min(ivec2(grid), ivec2(${CLOSE.across - 1}, ${CLOSE.down - 1})), 0).rg;
+    // How many of the close-up's points fall on one of the screen's, as a power of two. Where it is many there is nothing to gain.
+    float fine = exact + ${Math.log2(21_600 / 2048).toFixed(4)}, worth = 1.0 - smoothstep(1.6, 2.4, fine);
+    if (layer.r > 0u) c = mix(c, textureLod(close, vec3(inner, float(layer.r) - 1.0), clamp(fine, 0.0, 2.0)).rgb, worth);
     float up = dot(n, sun), water = smoothstep(0.02, 0.05, c.b - c.r) * (1.0 - smoothstep(0.2, 0.3, c.r));
     // Brightest under the sun and dimmer towards evening, a little warm as it sets, then a blue dark with the land just showing.
     float low = (up - 0.04) / 0.075;
@@ -56,8 +73,13 @@ void main() {
     float dark = (1.0 - smoothstep(-0.12, -0.01, up)) * smoothstep(0.05, 0.3, z) * lit;
     if (dark > 0.0) {
       // Eased from one way of reading the picture to the other, or the change would show as a ring. Close in, towns stay small.
-      float lamp = exact > -1.0 ? textureLod(lamps, uv, max(exact - 0.7, 0.0)).r : 0.0;
-      if (exact < 0.0) { float town = lampsNear(uv); lamp = mix(lamp, town * (0.6 + 0.55 * town), smoothstep(0.0, 1.0, -exact)); }
+      float own = exact + 1.0, lamp = own > -1.0 ? textureLod(lamps, uv, max(own - 0.7, 0.0)).r : 0.0;
+      if (own < 0.0) { float town = lampsNear(uv); lamp = mix(lamp, town * (0.6 + 0.55 * town), smoothstep(0.0, 1.0, -own)); }
+      if (layer.g > 0u) {
+        float n = float(layer.g) - 1.0, town = fine < 0.0 ? brightNear(inner, n) : textureLod(bright, vec3(inner, n), clamp(fine - 0.3, 0.0, 2.0)).r;
+        // Seen from further off, small towns run together: lifted, so that they don't go out.
+        lamp = mix(lamp, pow(town, mix(1.0, 0.72, clamp(fine * 0.5, 0.0, 1.0))), worth);
+      }
       lamp = min(1.1, lamp * 1.35) * dark;
       c += lamp * vec3(1.0, 0.72, 0.4) + lamp * lamp * lamp * vec3(0.0, 0.18, 0.32);
     }
@@ -81,7 +103,7 @@ void main() {
 }`;
 
 const picture = async (name: string): Promise<ImageBitmap> => {
-  const r = await fetch(`/data/satellite/${name}.webp`);
+  const r = await fetch(`/data/satellite/${name}.webp?v=${EDITION}`);
   if (!r.ok) throw new Error(name);
   return createImageBitmap(await r.blob());
 };
@@ -97,15 +119,62 @@ export function starAt(c: Camera, sun: Coord): { x: number; y: number; shows: nu
   return { x: x * out, y: y * out, shows: side(0.985, 1.03, far) * (1 - side(2.6, 4, far)) };
 }
 
+/** Close-ups of one kind, in the layers of one texture: as many as are on screen, and older ones until their room is needed. */
+class Shelf {
+  private at = new Map<number, number>();
+  private asked = new Set<number>();
+  private want: number[] = [];
+  private stale = false;
+  private texture: WebGLTexture;
+  coming = 0;
+  constructor(private gl: WebGL2RenderingContext, private unit: number, private folder: string, private format: number, inside: number, private room: number, private changed: (square: number, layer: number) => void, private done: () => void) {
+    this.texture = gl.createTexture(); this.bind();
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 3, inside, FULL, FULL, room);
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]] as const) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v);
+  }
+  private bind(): void { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + this.unit); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.texture); }
+  get complete(): boolean { return this.want.every((i) => this.at.has(i)); }
+  /** Asks for these, the most wanted first. */
+  need(squares: number[]): void {
+    this.want = squares.slice(0, this.room);
+    for (const i of this.want) {
+      if (this.at.has(i) || this.asked.has(i)) continue;
+      this.asked.add(i); this.coming++;
+      picture(`${this.folder}/${i % CLOSE.across}-${Math.floor(i / CLOSE.across)}`).then((image) => { this.coming--; this.asked.delete(i); this.put(i, image); image.close(); this.done(); }, () => { this.coming--; setTimeout(() => this.asked.delete(i), 20_000); this.done(); });
+    }
+  }
+  private put(i: number, image: ImageBitmap): void {
+    const gl = this.gl;
+    let layer = this.at.size;
+    if (layer >= this.room) {
+      const old = [...this.at.keys()].find((k) => !this.want.includes(k));
+      if (old === undefined || !this.want.includes(i)) return;
+      layer = this.at.get(old)!; this.at.delete(old); this.changed(old, 0);
+    }
+    this.bind(); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, FULL, FULL, 1, this.format, gl.UNSIGNED_BYTE, image);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    this.at.set(i, layer); this.changed(i, layer + 1); this.stale = true;
+  }
+  /** Before drawing: the smaller sizes of what came in since the last time. */
+  ready(): void { if (!this.stale) return; this.bind(); this.gl.generateMipmap(this.gl.TEXTURE_2D_ARRAY); this.stale = false; }
+  end(): void { this.gl.deleteTexture(this.texture); }
+}
+
 export class Earth {
   private gl: WebGL2RenderingContext;
   private spots: Record<string, WebGLUniformLocation | null> = {};
   private have = new Float32Array(8);
+  private table = new Uint8Array(CLOSE.across * CLOSE.down * 2);
   private asked = new Set<number>();
   private whole: WebGLTexture | null = null;
   private sharp: WebGLTexture | null = null;
   private lamps: WebGLTexture | null = null;
   private roomy: boolean;
+  private room: number;
+  private day: Shelf | null = null;
+  private night: Shelf | null = null;
+  private places: WebGLTexture;
   private coming = 0;
   private lampsTried = false;
   gone = false;
@@ -121,20 +190,28 @@ export class Earth {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { const why = gl.getProgramInfoLog(program) ?? ""; this.gone = true; gl.getExtension("WEBGL_lose_context")?.loseContext(); throw new Error(`shader ${why}`); }
     gl.useProgram(program);
-    for (const u of ["middle", "radius", "tall", "near", "turn", "sun", "star", "whole", "sharp", "lamps", "lit", "have"]) this.spots[u] = gl.getUniformLocation(program, u);
+    for (const u of ["middle", "radius", "tall", "near", "turn", "sun", "star", "whole", "sharp", "lamps", "lit", "have", "close", "bright", "places"]) this.spots[u] = gl.getUniformLocation(program, u);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     // One triangle larger than the canvas covers it without a seam.
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const at = gl.getAttribLocation(program, "at"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     gl.uniform1i(this.spots.whole!, 0); gl.uniform1i(this.spots.sharp!, 1); gl.uniform1i(this.spots.lamps!, 2);
+    gl.uniform1i(this.spots.close!, 3); gl.uniform1i(this.spots.bright!, 4); gl.uniform1i(this.spots.places!, 5);
+    this.places = gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.places);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8UI, CLOSE.across, CLOSE.down, 0, gl.RG_INTEGER, gl.UNSIGNED_BYTE, new Uint8Array(CLOSE.across * CLOSE.down * 2));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     const n = navigator as { connection?: { saveData?: boolean }; deviceMemory?: number };
     // The sharp picture takes about 60 MB on the graphics chip: not on a phone short of memory, nor when saving data.
     this.roomy = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= SHARP.w && !n.connection?.saveData && (n.deviceMemory ?? 8) >= 3;
+    // Close-ups take 3 MB each there, by day and by night together. A phone's screen is never wider than a few of them.
+    this.room = Math.min(screen.width, screen.height) < 700 || (n.deviceMemory ?? 8) < 8 ? 24 : 40;
   }
   /** Everything the last drawing asked for has arrived, or has failed once. */
-  get settled(): boolean { return Boolean(this.whole) && this.lampsTried && !this.coming; }
+  get settled(): boolean { return Boolean(this.whole) && this.lampsTried && !this.coming && !this.day?.coming && !this.night?.coming; }
   /** Nothing the last drawing asked for is missing. */
-  get complete(): boolean { return this.settled && Boolean(this.lamps) && [...this.asked].every((i) => this.have[i]); }
+  get complete(): boolean { return this.settled && Boolean(this.lamps) && [...this.asked].every((i) => this.have[i]) && (this.day?.complete ?? true) && (this.night?.complete ?? true); }
+  /** As close as this browser's pictures stay clear. */
+  get closest(): number { return this.roomy ? CLOSEST : CLOSEST_PLAIN; }
   /** The small picture of the whole Earth. Rejects when it can't be had. */
   async start(): Promise<void> {
     const image = await picture("base"), gl = this.gl;
@@ -179,19 +256,33 @@ export class Earth {
       }, () => { this.coming--; setTimeout(() => this.asked.delete(i), 20_000); if (!this.gone) this.drawn(); });
     }
   }
+  /** Close-ups of what is on screen: of the ground where there is light, and of the lamps where there isn't. */
+  private closer(size: Size, cx: number, cy: number, cam: Camera, sun: Coord): void {
+    const gl = this.gl, s = pointOf(sun);
+    const shelf = (unit: number, folder: string, format: number, inside: number, part: number) => new Shelf(gl, unit, folder, format, inside, this.room, (square, layer) => {
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.places); this.table[square * 2 + part] = layer;
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, CLOSE.across, CLOSE.down, gl.RG_INTEGER, gl.UNSIGNED_BYTE, this.table);
+    }, () => { if (!this.gone) this.drawn(); });
+    const seen = squaresIn(cam, size, cx, cy), up = (i: number) => { const p = pointOf(middleOf(i)); return p[0] * s[0] + p[1] * s[1] + p[2] * s[2]; };
+    const light = seen.filter((i) => up(i) > -0.2), dark = seen.filter((i) => up(i) < 0.15);
+    if (light.length) this.day ??= shelf(3, "close", gl.RGBA, gl.RGBA8, 0);
+    if (dark.length) this.night ??= shelf(4, "lamps", gl.RED, gl.R8, 1);
+    this.day?.need(light); this.night?.need(dark);
+  }
   draw(size: Size, dpr: number, cx: number, cy: number, cam: Camera, secs: number, moving: boolean): void {
     const gl = this.gl, u = this.spots;
     if (this.gone || !this.whole) return;
     const radius = cam.k * dpr, near = this.roomy && radius > BASE / (2 * Math.PI);
-    if (near && !moving) this.sharpen(cam);
+    const sun = subsolarPoint(secs), star = starAt(cam, sun);
+    if (near && !moving) { this.sharpen(cam); if (radius > (1.1 * SHARP.w) / (2 * Math.PI)) this.closer(size, cx, cy, cam, sun); }
+    this.day?.ready(); this.night?.ready();
     gl.viewport(0, 0, Math.round(size.w * dpr), Math.round(size.h * dpr));
     gl.uniform2f(u.middle!, cx * dpr, cy * dpr); gl.uniform1f(u.radius!, radius); gl.uniform1f(u.tall!, size.h * dpr);
     gl.uniform1f(u.near!, near ? 1 : 0); gl.uniform1fv(u.have!, this.have); gl.uniformMatrix3fv(u.turn!, false, turnOf(cam));
-    const sun = subsolarPoint(secs), star = starAt(cam, sun);
     gl.uniform3f(u.sun!, ...pointOf(sun)); gl.uniform3f(u.star!, star.x, star.y, star.shows); gl.uniform1f(u.lit!, this.lamps ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  end(): void { this.gone = true; const gl = this.gl; gl.deleteTexture(this.whole); gl.deleteTexture(this.sharp); gl.deleteTexture(this.lamps); gl.getExtension("WEBGL_lose_context")?.loseContext(); }
+  end(): void { this.gone = true; const gl = this.gl; gl.deleteTexture(this.whole); gl.deleteTexture(this.sharp); gl.deleteTexture(this.lamps); gl.deleteTexture(this.places); this.day?.end(); this.night?.end(); gl.getExtension("WEBGL_lose_context")?.loseContext(); }
 }
 
 /** Turns a point seen on the globe (x right, y up, z towards the viewer) into one on the Earth (x to 90 east, y to the
@@ -211,4 +302,21 @@ export function piecesIn(c: Camera): number[] {
     }
   }
   return out;
+}
+/** The middle of a close-up square, counted from the north-west corner of the map, row by row. */
+function middleOf(i: number): Coord { const a = 360 / CLOSE.across; return { lat: 90 - (Math.floor(i / CLOSE.across) + 0.5) * a, lon: -180 + ((i % CLOSE.across) + 0.5) * a }; }
+/** The close-up squares on screen, the nearest to its middle first. Those at the globe's edge are seen too flat to need one. */
+export function squaresIn(c: Camera, size: Size, cx: number, cy: number): number[] {
+  const t = turnOf(c), a = 360 / CLOSE.across, found: [square: number, far: number][] = [];
+  const at = (p: [number, number, number], i: number) => t[i]! * p[0] + t[i + 1]! * p[1] + t[i + 2]! * p[2];
+  for (let i = 0; i < CLOSE.across * CLOSE.down; i++) {
+    const m = middleOf(i);
+    const mid = pointOf(m), far = Math.hypot(cx + at(mid, 0) * c.k - size.w / 2, cy - at(mid, 3) * c.k - size.h / 2);
+    if (at(mid, 6) < 0.15) continue;
+    look: for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) {
+      const p = pointOf({ lat: m.lat + (y * a) / 4, lon: m.lon + (x * a) / 4 }), px = cx + at(p, 0) * c.k, py = cy - at(p, 3) * c.k;
+      if (at(p, 6) > 0.3 && px >= 0 && px <= size.w && py >= 0 && py <= size.h) { found.push([i, far]); break look; }
+    }
+  }
+  return found.sort((p, q) => p[1] - q[1]).map((f) => f[0]);
 }
