@@ -17,6 +17,8 @@
 .fl-side { position: relative; overflow-y: auto; padding: var(--s6) var(--s5) var(--s10); background: var(--sheet); border-right: 1px solid var(--hairline); }
 .fl-wide .fl-stage { position: relative; overflow: hidden; }
 .fl-panel { position: absolute; top: 20px; left: 20px; bottom: 20px; width: 400px; max-width: calc(100% - 40px); overflow-y: auto; overscroll-behavior: contain; padding: var(--s5); border-radius: 24px; background: var(--sheet); border: 1px solid var(--hairline); box-shadow: var(--lift); scrollbar-width: thin; }
+/* The flight's name and the way out stay in reach however far down someone reads. */
+.fl-panel .fl-id { position: sticky; top: calc(var(--s5) * -1); z-index: 2; margin: calc(var(--s5) * -1) calc(var(--s5) * -1) 0; padding: var(--s5) var(--s5) var(--s3); background: var(--sheet); }
 
 /* Next up */
 .fl-hero { position: relative; display: grid; gap: var(--s3); padding: var(--s5); border-radius: 22px; background: var(--hero-logbook); text-decoration: none; overflow: hidden; }
