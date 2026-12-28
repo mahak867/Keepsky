@@ -12,8 +12,12 @@ const saving = (): boolean => Boolean((navigator as { connection?: { saveData?: 
 /** Whether there is a graphics chip to draw it. Without one the browser works 3D out itself, and the whole page crawls. */
 function chip(): boolean {
   const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-  gl?.getExtension("WEBGL_lose_context")?.loseContext();
-  return gl !== null;
+  if (!gl) return false;
+  // Chrome doesn't count its own stand-in for a chip as slow, so that one is told by its name.
+  let name = String(gl.getParameter(gl.RENDERER));
+  if (name === "WebKit WebGL") { const more = gl.getExtension("WEBGL_debug_renderer_info"); if (more) name = String(gl.getParameter(more.UNMASKED_RENDERER_WEBGL)); }
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 let able: boolean | undefined;
 /** Asked once: a browser gives out only so many of these. */
