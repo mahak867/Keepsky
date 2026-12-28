@@ -10,6 +10,7 @@ const land = (code: string, lat: number, lon: number, top: number): Coord & Pack
 export const PACKS: (Coord & Pack)[] = [
   land("MAA", 12.9941, 80.1709, 1.075), land("LHR", 51.4707, -0.4599, 0.315), land("DEL", 28.5556, 77.0952, 0.676), land("BOM", 19.0887, 72.8679, 1.477), land("JFK", 40.6394, -73.7793, 1.532),
   land("BLR", 13.1979, 77.7063, 1.402), land("DXB", 25.2498, 55.371, 2.007), land("HYD", 17.2313, 78.4299, 0.879), land("SFO", 37.6198, -122.3748, 1.254),
+  land("DMM", 26.4691, 49.7982, 0.339),
 ];
 /** The sharp land near a place, moved so that the place is in the middle. Null further than 20 km from any of them. */
 export function landNear(at: Coord): Pack | null {
