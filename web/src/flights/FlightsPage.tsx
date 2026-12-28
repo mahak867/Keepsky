@@ -34,7 +34,7 @@ export function FlightsPage({ id }: { id?: string }) {
     if (!open) return;
     closed.set({ on: true });
     // Focus goes back to the flight in the list, once the page has moved.
-    void closeFlight(id ? "/" : null).then(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(`.fl-list .fl-row[href="/flights/${open.id}"]`)?.focus({ preventScroll: true })));
+    void closeFlight(id ? "/" : null).then(() => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(`.fl-list a[href="/flights/${open.id}"]`)?.focus({ preventScroll: true }))));
   };
   useEscape(open ? close : null);
   useScreen(id && open ? `${open.number} to ${open.arrival.airport.city}` : "Flights");
