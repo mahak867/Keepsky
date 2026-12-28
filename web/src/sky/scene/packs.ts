@@ -5,7 +5,11 @@ import type { Report } from "../../core/weather";
 import { readJSON } from "../../store/store";
 import type { SkyWeather } from "./SkyScene";
 import type { Pack } from "./world";
-const PACKS: (Coord & Pack)[] = [{ lat: 12.9941, lon: 80.1709, far: "/sky/MAA-far.webp", near: "/sky/MAA-near.webp", high: "/sky/MAA-high.webp", top: 1.075 }];
+const land = (code: string, lat: number, lon: number, top: number): Coord & Pack => ({ lat, lon, top, far: `/sky/${code}-far.webp`, near: `/sky/${code}-near.webp`, high: `/sky/${code}-high.webp` });
+/** Made by tools/sky/land.py; `top` is the highest ground in kilometres. */
+export const PACKS: (Coord & Pack)[] = [
+  land("MAA", 12.9941, 80.1709, 1.075), land("LHR", 51.4707, -0.4599, 0.315), land("DEL", 28.5556, 77.0952, 0.676), land("BOM", 19.0887, 72.8679, 1.477), land("JFK", 40.6394, -73.7793, 1.532),
+];
 /** Land is centred on its airport, so it only fits a place close by. */
 export const landNear = (at: Coord): Pack | null => PACKS.find((p) => distanceKm(p, at) < 1.5) ?? null;
 /** The sky for an airport's own report. Without one, a fair day that claims nothing: the page then says no weather. */

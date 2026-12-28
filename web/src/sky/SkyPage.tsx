@@ -133,7 +133,7 @@ export default function SkyPage(): ReactElement {
           {details}
           {!open && <div className="sky-gap">{turn}</div>}
         </div>
-        <div className="sky-side">{planes}<div className="glass sky-more">{place}{notice}{credit}<p className="muted caption">Land: contains modified Copernicus Sentinel data 2026. Heights: Mapzen terrain tiles.</p></div></div>
+        <div className="sky-side">{planes}<div className="glass sky-more">{place}{notice}{credit}<p className="muted caption">Land: contains modified Copernicus Sentinel data 2025 and 2026. Heights: Mapzen terrain tiles.</p></div></div>
       </div>
       {picking && <AirportPicker onPick={pickAirport} onClose={() => setPicking(false)} />}
     </div>
