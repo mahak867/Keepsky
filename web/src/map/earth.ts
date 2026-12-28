@@ -106,6 +106,8 @@ export class Earth {
   private sharp: WebGLTexture | null = null;
   private lamps: WebGLTexture | null = null;
   private roomy: boolean;
+  private coming = 0;
+  private lampsTried = false;
   gone = false;
 
   /** Throws where the browser has no WebGL 2. `drawn` is called when there is more to show, `lost` when it can't go on. */
@@ -117,7 +119,7 @@ export class Earth {
     const program = gl.createProgram();
     for (const [kind, text] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) { const s = gl.createShader(kind)!; gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s); }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(`shader ${gl.getProgramInfoLog(program) ?? ""}`);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { const why = gl.getProgramInfoLog(program) ?? ""; this.gone = true; gl.getExtension("WEBGL_lose_context")?.loseContext(); throw new Error(`shader ${why}`); }
     gl.useProgram(program);
     for (const u of ["middle", "radius", "tall", "near", "turn", "sun", "star", "whole", "sharp", "lamps", "lit", "have"]) this.spots[u] = gl.getUniformLocation(program, u);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -129,6 +131,10 @@ export class Earth {
     // The sharp picture takes about 60 MB on the graphics chip: not on a phone short of memory, nor when saving data.
     this.roomy = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= SHARP.w && !n.connection?.saveData && (n.deviceMemory ?? 8) >= 3;
   }
+  /** Everything the last drawing asked for has arrived, or has failed once. */
+  get settled(): boolean { return Boolean(this.whole) && this.lampsTried && !this.coming; }
+  /** Nothing the last drawing asked for is missing. */
+  get complete(): boolean { return this.settled && Boolean(this.lamps) && [...this.asked].every((i) => this.have[i]); }
   /** The small picture of the whole Earth. Rejects when it can't be had. */
   async start(): Promise<void> {
     const image = await picture("base"), gl = this.gl;
@@ -148,8 +154,8 @@ export class Earth {
       // One number a point is enough, and a quarter of the memory.
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, image);
       gl.generateMipmap(gl.TEXTURE_2D); image.close();
-      this.lamps = t; this.drawn();
-    } catch { if (tries > 1 && !this.gone) setTimeout(() => { if (!this.gone) void this.light(tries - 1); }, 20_000); }
+      this.lamps = t; this.lampsTried = true; this.drawn();
+    } catch { if (!this.lampsTried && !this.gone) { this.lampsTried = true; this.drawn(); } if (tries > 1 && !this.gone) setTimeout(() => { if (!this.gone) void this.light(tries - 1); }, 20_000); }
   }
   private texture(unit: number, small: number): WebGLTexture {
     const gl = this.gl, t = gl.createTexture();
@@ -163,14 +169,14 @@ export class Earth {
     if (!this.sharp) { this.sharp = this.texture(1, gl.LINEAR); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, SHARP.w, SHARP.h); }
     for (const i of piecesIn(cam)) {
       if (this.asked.has(i)) continue;
-      this.asked.add(i);
+      this.asked.add(i); this.coming++;
       const x = i % SHARP.across, y = Math.floor(i / SHARP.across);
       picture(`${x}-${y}`).then((image) => {
         if (this.gone) return;
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.sharp);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, x * SHARP.side, y * SHARP.side, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        image.close(); this.have[i] = 1; this.drawn();
-      }, () => { setTimeout(() => this.asked.delete(i), 20_000); });
+        image.close(); this.have[i] = 1; this.coming--; this.drawn();
+      }, () => { this.coming--; setTimeout(() => this.asked.delete(i), 20_000); if (!this.gone) this.drawn(); });
     }
   }
   draw(size: Size, dpr: number, cx: number, cy: number, cam: Camera, secs: number, moving: boolean): void {
