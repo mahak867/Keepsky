@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const press = async (page: Page, touch: boolean, x: number, y: number) => { if (touch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y); };
 /** A place on the map with nothing on it: the corner, past the Earth's edge. */
-const corner = async (page: Page) => { const b = (await page.locator(".fl-stage canvas").last().boundingBox())!; return { x: b.x + b.width - 14, y: b.y + b.height - 14 }; };
+const corner = async (page: Page) => { const b = (await page.locator(".fl-map canvas").last().boundingBox())!; return { x: b.x + b.width - 14, y: b.y + b.height - 14 }; };
 
 test.describe("a flight on a computer", () => {
   test.beforeEach(async ({ page }) => { await page.setViewportSize({ width: 1280, height: 800 }); await page.goto("/"); await page.locator(".fl-row", { hasText: "CB 515" }).click(); await expect(panel(page)).toBeVisible(); });

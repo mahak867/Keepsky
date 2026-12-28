@@ -38,20 +38,8 @@ enum PlaneModel {
     private let turntable = SCNNode()
 
     init?(file: URL, tail: Color, dark: Bool) {
-        guard let model = try? SCNScene(url: file) else { return nil }
+        guard let (plane, lowest) = Self.model(file, tail: tail) else { return nil }
         let ground = dark ? CGColor(srgbRed: 0.051, green: 0.086, blue: 0.149, alpha: 1) : CGColor(srgbRed: 0.796, green: 0.839, blue: 0.894, alpha: 1)
-        let plane = SCNNode()
-        for n in model.rootNode.childNodes { plane.addChildNode(n) }
-        let (lo, hi) = plane.boundingBox
-        let length = CGFloat(hi.x - lo.x)
-        guard length > 0 else { return nil }
-        let size = 10 / length
-        plane.scale = SCNVector3(size, size, size)
-        plane.position = SCNVector3(-CGFloat(lo.x + hi.x) / 2 * size, 0, 0)
-        let accent = tail.resolve(in: EnvironmentValues()).cgColor
-        plane.enumerateHierarchy { n, _ in
-            for m in n.geometry?.materials ?? [] where m.name?.lowercased().contains("livery") == true { m.diffuse.contents = accent }
-        }
         turntable.addChildNode(plane)
         scene.rootNode.addChildNode(turntable)
         scene.background.contents = ground
@@ -65,7 +53,7 @@ enum PlaneModel {
         floor.firstMaterial?.diffuse.contents = ground
         floor.firstMaterial?.lightingModel = .constant
         let floorNode = SCNNode(geometry: floor)
-        floorNode.position = SCNVector3(0, CGFloat(lo.y) * size - 0.55, 0)
+        floorNode.position = SCNVector3(0, lowest - 0.55, 0)
         scene.rootNode.addChildNode(floorNode)
         scene.fogColor = ground
         scene.fogStartDistance = 20
@@ -93,8 +81,26 @@ enum PlaneModel {
         lens.wantsHDR = false
         camera.camera = lens
         scene.rootNode.addChildNode(camera)
-        aim(tip: 13, aspect: 1.6, floor: CGFloat(lo.y) * size)
+        aim(tip: 13, aspect: 1.6, floor: lowest)
         turn(to: 38)
+    }
+
+    /// The model in the airline's colour, ten units long and centred, and how far down it reaches.
+    static func model(_ file: URL, tail: Color) -> (SCNNode, CGFloat)? {
+        guard let model = try? SCNScene(url: file) else { return nil }
+        let plane = SCNNode()
+        for n in model.rootNode.childNodes { plane.addChildNode(n) }
+        let (lo, hi) = plane.boundingBox
+        let length = CGFloat(hi.x - lo.x)
+        guard length > 0 else { return nil }
+        let size = 10 / length
+        plane.scale = SCNVector3(size, size, size)
+        plane.position = SCNVector3(-CGFloat(lo.x + hi.x) / 2 * size, 0, 0)
+        let accent = tail.resolve(in: EnvironmentValues()).cgColor
+        plane.enumerateHierarchy { n, _ in
+            for m in n.geometry?.materials ?? [] where m.name?.lowercased().contains("livery") == true { m.diffuse.contents = accent }
+        }
+        return (plane, CGFloat(lo.y) * size)
     }
 
     private var low: CGFloat = 0
@@ -115,7 +121,7 @@ enum PlaneModel {
     }
 
     /// Soft boxes to reflect: a long one overhead, a cool one to the left, a warm one to the right.
-    private static func studio(dark: Bool) -> CGImage? {
+    static func studio(dark: Bool) -> CGImage? {
         let w = 512, h = 256
         guard let g = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
         let base: CGFloat = dark ? 0.045 : 0.46
@@ -130,6 +136,80 @@ enum PlaneModel {
         box(CGRect(x: 430, y: 116, width: 46, height: 60), (1, 0.82, 0.62))
         box(CGRect(x: 170, y: 150, width: 170, height: 12), (0.9, 0.93, 1))
         return g.makeImage()
+    }
+}
+
+/// The plane from above and a little behind, nose up, with the sun on the side it shines from: one still picture for the
+/// window side card. `left` and `right` are each side's share of the flight in the sun, 0 to 1.
+@MainActor enum PlaneAbove {
+    static func ground(dark: Bool) -> CGColor {
+        dark ? CGColor(srgbRed: 0.047, green: 0.078, blue: 0.125, alpha: 1) : CGColor(srgbRed: 0.902, green: 0.929, blue: 0.961, alpha: 1)
+    }
+
+    static func picture(file: URL, tail: Color, dark: Bool, left: Double, right: Double, size: CGSize, scale: CGFloat) -> CGImage? {
+        guard size.width > 1, size.height > 1, let device = MTLCreateSystemDefaultDevice(), let (plane, lowest) = PlaneScene.model(file, tail: tail) else { return nil }
+        let scene = SCNScene(), ground = ground(dark: dark), most = max(left, right)
+        scene.background.contents = ground
+        scene.lightingEnvironment.contents = PlaneScene.studio(dark: dark)
+        scene.lightingEnvironment.intensity = dark ? 0.7 : 1.15
+
+        // Nose away from us, so that left is left, and leaning a little towards the sun.
+        let turned = SCNNode(), leaning = SCNNode()
+        turned.addChildNode(plane)
+        turned.eulerAngles = SCNVector3(0, -Double.pi / 2, 0)
+        leaning.addChildNode(turned)
+        leaning.eulerAngles = SCNVector3(0, 0, most > 0 ? (left - right) / most * 9 * .pi / 180 : 0)
+        scene.rootNode.addChildNode(leaning)
+
+        let under = SCNPlane(width: 80, height: 80)
+        under.firstMaterial?.diffuse.contents = ground
+        under.firstMaterial?.lightingModel = .constant
+        let underNode = SCNNode(geometry: under)
+        underNode.eulerAngles = SCNVector3(-Double.pi / 2, 0, 0)
+        underNode.position = SCNVector3(0, lowest - 1.1, 0)
+        scene.rootNode.addChildNode(underNode)
+
+        // One sun for each side that gets any; only the stronger one throws a shadow, away from itself.
+        func sun(_ share: Double, _ side: Double, shadow: Bool) {
+            guard share > 0 else { return }
+            let node = SCNNode(), light = SCNLight()
+            light.type = .directional
+            light.color = CGColor(srgbRed: 1, green: 0.86, blue: 0.66, alpha: 1)
+            light.intensity = 1150 * share
+            light.castsShadow = shadow
+            light.shadowMode = .deferred
+            light.shadowRadius = 7
+            light.shadowSampleCount = 24
+            light.shadowColor = CGColor(srgbRed: 0, green: 0.01, blue: 0.04, alpha: dark ? 0.6 : 0.3)
+            light.orthographicScale = 12
+            node.light = light
+            node.position = side == 0 ? SCNVector3(0, 15, -6) : SCNVector3(side * 13, 9, -2.5)
+            node.look(at: SCNVector3(0, 0, 0))
+            scene.rootNode.addChildNode(node)
+        }
+        if most > 0 { sun(left / most, -1, shadow: left >= right); sun(right / most, 1, shadow: right > left) } else { sun(0.6, 0, shadow: true) }
+
+        let lens = SCNCamera(), camera = SCNNode()
+        lens.fieldOfView = 22
+        lens.projectionDirection = .vertical
+        lens.zNear = 1
+        lens.zFar = 90
+        lens.wantsHDR = false
+        camera.camera = lens
+        let up = 58 * Double.pi / 180, far = max(5.1, 5.6 * size.height / size.width) / tan(11 * Double.pi / 180)
+        camera.position = SCNVector3(0, sin(up) * far, cos(up) * far)
+        camera.look(at: SCNVector3(0, -0.2, 0.1))
+        scene.rootNode.addChildNode(camera)
+
+        let renderer = SCNRenderer(device: device, options: nil)
+        renderer.scene = scene
+        renderer.pointOfView = camera
+        let image = renderer.snapshot(atTime: 0, with: CGSize(width: size.width * scale, height: size.height * scale), antialiasingMode: .multisampling4X)
+        #if os(iOS)
+        return image.cgImage
+        #else
+        return image.cgImage(forProposedRect: nil, context: nil, hints: nil)
+        #endif
     }
 }
 

@@ -47,6 +47,8 @@ shot look-04-pass-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight
 shot look-05-plane light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
 shot look-06-plane-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
 WAIT=25 shot map-rain-01 dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent collapsed -keepsky.shot.look map
+shot look-08-window-side light -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
+shot look-09-window-side-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
 shot look-07-map light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent half -keepsky.shot.look map
 shot 03-long-delay-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 702" -keepsky.shot.detent full
 shot 04-cancelled-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "CB 515" -keepsky.shot.detent full -keepsky.shot.card rights

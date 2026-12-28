@@ -8,13 +8,13 @@ const PLAN = { enabled: true, plan: "free", features: [], state: "none", source:
 type Shot = [name: string, path: string, act?: (p: Page) => Promise<unknown>];
 /** On a phone an open flight shows its window; the map is behind this button. */
 const toMap = async (p: Page) => { const b = p.getByRole("button", { name: "Show the map" }); if (await b.isVisible()) await b.click(); };
-const sunny = (p: Page) => p.locator(".sun").evaluate((e) => e.scrollIntoView({ block: "center" }));
+const sunny = async (p: Page) => { await p.locator(".sun").evaluate((e) => e.scrollIntoView({ block: "center" })); await p.locator(".plane-above.ready").waitFor({ timeout: 40_000 }).catch(() => undefined); await p.waitForTimeout(900); };
 /** Pictures that need a person's own trips, at a set time. */
 const OWN = /^5\d-/;
 const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(4000); };
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
-const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30" };
+const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30" };
 const SHOTS: Shot[] = [
   ["50-year-strip", "/passport", async (p) => { await p.locator(".year-strip").evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(1500); }],
   ["51-year-card", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(2500); }],
