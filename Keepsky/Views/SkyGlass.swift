@@ -97,7 +97,7 @@ enum SkyWords {
             case nil: t = p.verticalRateFpm == nil ? Text("At ") + h : big(String(localized: "Level")) + Text(" at ") + h
             }
         }
-        if let kt = p.groundSpeedKt { t = t + Text(trend == nil ? ", " : " at ") + big(SkyDetailText.speed(knots: kt, miles: miles)) }
+        if let kt = p.groundSpeedKt { t = t + Text(trend == nil ? ", " : " at ") + big(SkyDetailText.speed(knots: kt, miles: miles).replacingOccurrences(of: " ", with: "\u{00A0}").replacingOccurrences(of: "/", with: "\u{2060}/\u{2060}")) }
         if let track = p.trackDeg { t = t + Text(", flying ") + big(SkyText.compass(track)) }
         return t + Text(verbatim: ".")
     }

@@ -17,7 +17,9 @@ import { findMe, mayHaveCompass, SPOT_PROBLEM, useCompass, usePlanes, type SpotP
 import { BAND_LABEL, kindChips, KIND_LABEL, LIGHT_LABEL, lightAt, overhead, passingSoon, RANGE_KM, relative, SAMPLE_AIRLINES, sampleSky, SIZE_LABEL, sortOf, type Band, type Kind, type Sighting, type Size } from "./logic";
 import { feet, near, PlaneDetails, speed } from "./PlaneDetails";
 import { BandMark, PlaneShape, SkyChart } from "./SkyChart";
-import { landNear, trialWeather } from "./scene/packs";
+import { isWet } from "../core/weather";
+import { useReports } from "../data/weather";
+import { landNear, reporterFor, skyWeather } from "./scene/packs";
 import { modelFor } from "./scene/models";
 import { pictures } from "./scene/pictures";
 import { typeName } from "./types";
@@ -59,7 +61,7 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
-  const pack = useMemo(() => landNear(spot), [spot]), [flat, setFlat] = useState(false), weather = useMemo(trialWeather, []);
+  const pack = useMemo(() => landNear(spot), [spot]), [flat, setFlat] = useState(false), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report), [report]);
   const scene = pack !== null && !flat;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 
@@ -125,7 +127,7 @@ export default function SkyPage(): ReactElement {
       <div className="page-inner">
         <div className="sky-front">
           {!open && <><header className="page-head"><h1>What's that plane?</h1><SettingsButton /></header>
-            <p className="sky-air"><Icon name={weather.rain ? "rain" : light === "night" || light === "twilight" ? "moon" : "sun"} size={16} />{weather.rain ? "Rain" : LIGHT_LABEL[light]}, within {fmt.distance(RANGE_KM, miles)} of {spot.name}{!live && <SampleTag />}</p>{kinds}</>}
+            <p className="sky-air"><Icon name={weather.kind !== "clear" ? "rain" : light === "night" || light === "twilight" ? "moon" : "sun"} size={16} />{report && isWet(report) ? report.words : LIGHT_LABEL[light]}, within {fmt.distance(RANGE_KM, miles)} of {spot.name}{!live && <SampleTag />}</p>{kinds}</>}
           {open && <h1 className="vh">What's that plane?</h1>}
           {alerts}
           {details}

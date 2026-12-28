@@ -9,7 +9,7 @@ import { placeNames } from "./labels";
 import { modelFor } from "./models";
 import { World, type Craft, type Pack } from "./world";
 
-export interface SkyWeather { rain: number; cloud: number; wind: { from: number; kmh: number } }
+export interface SkyWeather { kind: "clear" | "rain" | "snow" | "fog"; rain: number; cloud: number; wind: { from: number; kmh: number } }
 interface Props { at: Coord; pack: Pack; list: Sighting[]; t: Secs; heading: number; facing: boolean; weather: SkyWeather; selected?: string; onPick: (id: string) => void; onTrouble: () => void; label: string; /** Room taken by the panels, in pixels: the sky keeps to what is left. */ keep: Keep; children?: ReactElement }
 export interface Keep { left: number; right: number; top: number; bottom: number }
 const rad = Math.PI / 180;

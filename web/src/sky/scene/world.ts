@@ -12,7 +12,7 @@ import { loadModel, paintedCopy } from "./planes";
 
 export interface Craft { id: string; model: string | null; accent: number; /** Kilometres east, up and north of you. */ x: number; y: number; z: number; track: number | null; /** Degrees nose up. */ pitch: number; trail: [number, number, number][]; chosen: boolean }
 export interface Pack { far: string; near: string; high: string; /** Highest ground, km. */ top: number }
-export interface Shot { sun: { bearing: number; up: number }; /** 0 to 1. */ rain: number; cloud: number; wind: { from: number; kmh: number } }
+export interface Shot { sun: { bearing: number; up: number }; kind?: "clear" | "rain" | "snow" | "fog"; /** 0 to 1. */ rain: number; cloud: number; wind: { from: number; kmh: number } }
 export interface Seen { id: string; x: number; y: number; /** Half its size on the screen. */ r: number; behind: boolean }
 /** Kilometres from the middle to the edge of the wide land, of the sharp land, and of the clouds. */
 const HALF = 110, INNER = 26, CLOUDS = 80, DEG = Math.PI / 180;
@@ -61,7 +61,7 @@ export class World {
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
-      noise: { value: noise as Texture }, zenith: { value: new Color() }, horizon: { value: new Color() }, sunColour: { value: new Color() }, sunAt: { value: new Vector3(0, 1, 0) }, power: { value: 1 }, rain: { value: 0 }, fill: { value: 1 }, ground: { value: 1 }, cover: { value: 0.3 }, time: { value: 0 }, wind: { value: new Vector2() },
+      noise: { value: noise as Texture }, zenith: { value: new Color() }, horizon: { value: new Color() }, sunColour: { value: new Color() }, sunAt: { value: new Vector3(0, 1, 0) }, power: { value: 1 }, rain: { value: 0 }, fog: { value: 0 }, fill: { value: 1 }, ground: { value: 1 }, cover: { value: 0.3 }, time: { value: 0 }, wind: { value: new Vector2() },
       far_: { value: blank as Texture }, near_: { value: blank as Texture }, high: { value: flat0 as Texture }, half_: { value: HALF }, inner: { value: INNER }, top: { value: pack.top }, dpr: { value: 1 },
     };
     const u = this.u; this.smallSun.position.set(-0.7, 0.9, 0.8); this.small.add(this.smallSun, this.smallSky);
@@ -97,14 +97,14 @@ export class World {
     this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.whole = null; this.pane.resize(w, h); this.now();
   }
   set(shot: Shot): void {
-    const s = this.shot = shot, a = s.sun.bearing * DEG, e = Math.max(s.sun.up, 1.5) * DEG, l = lightFor(s.sun.up, s.rain), u = this.u;
+    const s = this.shot = shot, a = s.sun.bearing * DEG, e = Math.max(s.sun.up, 1.5) * DEG, fog = s.kind === "fog" ? 1 : 0, l = lightFor(s.sun.up, Math.max(s.rain, fog * 0.45)), u = this.u; u.fog.value = fog; this.pane.u.flakes.value = s.kind === "snow" ? 1 : 0;
     u.sunAt.value.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
     u.zenith.value.setRGB(...l.zenith); u.horizon.value.setRGB(...l.horizon); u.sunColour.value.setRGB(...l.sun); u.power.value = l.power; u.fill.value = l.fill; u.ground.value = l.ground; u.rain.value = s.rain;
     u.cover.value = Math.max(s.cloud * 0.52, s.rain * 0.66); this.clouds.visible = u.cover.value > 0.08; this.curtains.visible = s.rain > 0.05;
     const to = (s.wind.from + 180) * DEG, k = s.wind.kmh / 3600; u.wind.value.set(-Math.sin(to) * k, -Math.cos(to) * k);
     this.sun.position.copy(u.sunAt.value).multiplyScalar(100); this.sun.color.setRGB(...l.sun); this.sun.intensity = l.power; this.sky.color.setRGB(...l.zenith).lerp(new Color().setRGB(...l.horizon), 0.6); this.sky.groundColor.set(0x3b3a30); this.sky.intensity = l.fill * 0.9;
     const t = this.pane.u; t.tint.value.setRGB(...l.horizon).multiplyScalar(0.75).convertLinearToSRGB(); t.lean.value.set(Math.max(-0.5, Math.min(0.5, 0.08 + s.wind.kmh / 220)), 1);
-    this.hang(); const key = `${Math.round(s.sun.up)}|${Math.round(s.sun.bearing / 4)}|${s.rain.toFixed(1)}`;
+    this.hang(); const key = `${Math.round(s.sun.up)}|${Math.round(s.sun.bearing / 4)}|${s.rain.toFixed(1)}|${fog}`;
     if (key !== this.envFor) { this.envFor = key; const air = new Scene(), d = new Mesh(this.dome.geometry, this.dome.material); d.frustumCulled = false; air.add(d); this.env?.dispose(); this.env = this.pm.fromScene(air, 0.01, 0.1, 900); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill; }
     // By night a plane still catches a little moonlight, or nobody could see it.
     const dark = 1 - Math.min(1, l.power / 0.7); this.sun.intensity += dark * 0.9; if (dark > 0) this.sun.color.lerp(new Color(0xbfd2ff), dark); this.sky.intensity += dark * 0.55; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill + dark * 0.9;
@@ -208,7 +208,7 @@ export class World {
     const { x: w, y: h } = this.size, dpr = this.gl.getPixelRatio();
     if (!this.whole) { this.whole = new WebGLRenderTarget(w * dpr, h * dpr, { samples: 4 }); this.whole.texture.colorSpace = SRGBColorSpace; }
     this.gl.setRenderTarget(this.whole); this.gl.render(this.scene, this.camera);
-    this.pane.draw(this.whole.texture, dt, this.shot.rain);
+    this.pane.draw(this.whole.texture, dt, this.shot.kind === "snow" ? 0 : this.shot.rain);
   }
   end(): void { this.ended = true; cancelAnimationFrame(this.frame); this.whole?.dispose(); this.pane.end(); this.env?.dispose(); this.pm.dispose(); this.scene.traverse((o) => { if (o instanceof Mesh) { o.geometry.dispose(); } }); this.gl.dispose(); }
 }

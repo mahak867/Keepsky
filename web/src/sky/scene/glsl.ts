@@ -5,7 +5,7 @@ uniform sampler2D noise;
 float lumps(vec2 p) { return texture2D(noise, p).r * .55 + texture2D(noise, p * 2.13 + .17).g * .28 + texture2D(noise, p * 4.7 + .41).b * .17; }
 `;
 const AIR = /* glsl */ `
-uniform vec3 zenith, horizon, sunColour, sunAt; uniform float power, rain;
+uniform vec3 zenith, horizon, sunColour, sunAt; uniform float power, rain, fog;
 vec3 airTowards(vec3 d) {
   float up = max(d.y, 0.), s = max(dot(d, sunAt), 0.);
   vec3 c = mix(horizon, zenith, 1. - pow(1. - up, 7.));
@@ -59,7 +59,7 @@ void main() {
   if (cover > 0.) { vec2 s = q + vec2(sunAt.x, -sunAt.z) / max(sunAt.y, .25) * 1.9; float l = lumps((s + wind * time) * .019); c *= 1. - .5 * smoothstep(1. - cover, 1. - cover + .16, l) * (1. - rain * .6) * min(1., power); }
   // Air between here and there. The land ends in it, not at an edge.
   float d = length(at.xz), away = length(at - cameraPosition);
-  float haze = 1. - exp(-pow(away / 205., 2.4) * (1. + rain * 2.6));
+  float haze = 1. - exp(-pow(away / 205., 2.4) * (1. + rain * 2.6 + fog * 26.));
   haze = max(haze, smoothstep(half_ * .78, half_ * .99, d));
   c = mix(c, airTowards(normalize(vec3(look.x, .0, look.z))), haze);
   gl_FragColor = vec4(c, 1.);
@@ -149,7 +149,9 @@ void main() {
 #ifdef OVER
   // Only what is wet: the picture itself is already there, sharper than this copy of it.
   // Under a rain cloud the light goes too, so the map is a shade darker and the water stands out on a pale one.
-  float shade = flakes > .5 ? .06 : rain * .2; edge = 1. - smoothstep(.3, 1.05, length(n)) * .6;
+  float pale = step(.5, tint.r), shade = flakes > .5 ? .06 : rain * mix(.07, .2, pale); edge = 1. - smoothstep(.3, 1.05, length(n)) * mix(.25, .6, pale);
+  // On a dark map a drop shows by the light it gathers at its lower rim.
+  shine += (1. - pale) * (.07 + .34 * smoothstep(.35, 1., length(n)) * smoothstep(-.2, .8, dot(normalize(n + 1e-4), vec2(.4, -.9))));
   float a = max(wet, min(1., fog * 2.2)); vec3 all = (c * (1. - shade) * mix(1., edge, wet) + wet * shine) * a + tint * .55 * shade * (1. - a); a += shade * (1. - a);
   all = all * (1. - s) + air * s; a = a + s * (1. - a);
   gl_FragColor = vec4(all, a);

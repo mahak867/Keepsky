@@ -1,11 +1,11 @@
 // Drops on the glass. They sit, join, grow heavy and run the way the phone leans; a finger wipes them off. Pixels; y is down.
-export interface Drop { x: number; y: number; r: number; vx: number; vy: number; left: number; seed: number }
+export interface Drop { x: number; y: number; r: number; vx: number; vy: number; left: number; seed: number; /** How far it runs before the next bead, in its own sizes. */ gap: number; /** A bead left behind dries up. */ dries: boolean }
 export class Wet {
   drops: Drop[] = [];
   /** Mist on the glass, 0 to 1, in cells. */
   readonly mist: Float32Array;
   constructor(public w: number, public h: number, readonly cols = 32, readonly rows = 48, private rnd: () => number = Math.random) { this.mist = new Float32Array(cols * rows); }
-  private add(x: number, y: number, r: number): void { if (this.drops.length < 230) this.drops.push({ x, y, r, vx: 0, vy: 0, left: 0, seed: this.rnd() }); }
+  private add(x: number, y: number, r: number, dries = false): void { if (this.drops.length < 230) this.drops.push({ x, y, r, vx: 0, vy: 0, left: 0, seed: this.rnd(), gap: 4, dries }); }
   /** A pane that has been out in it for a while. */
   soak(rain: number): void { const n = Math.round((this.w * this.h) / 2100 * rain); for (let i = 0; i < n; i++) this.add(this.rnd() * this.w, this.rnd() * this.h, 1.3 + this.rnd() ** 3.2 * 8); this.mist.fill(0.16 * rain); }
   /** `lean`: which way is down on the glass, 1 for straight down. */
@@ -16,11 +16,12 @@ export class Wet {
       // Small drops hold on to the glass; big ones let go.
       const pull = Math.max(0, d.r - 4.6) * 34, hold = Math.exp(-dt * 3.2);
       d.vx = d.vx * hold + (lean.x * pull + (this.rnd() - 0.5) * pull * 0.5) * dt * 3.2; d.vy = d.vy * hold + lean.y * pull * dt * 3.2;
+      if (d.dries) d.r -= dt * 0.16;
       const step = Math.hypot(d.vx, d.vy) * dt;
       if (step < 0.01) { if (rain < 0.05) d.r -= dt * 0.25; continue; }
       d.x += d.vx * dt; d.y += d.vy * dt; d.left += step;
       // It leaves a line of beads behind, and shrinks by what it leaves.
-      if (d.left > d.r * 2.6) { d.left = 0; const r = d.r * (0.16 + this.rnd() * 0.16); this.add(d.x - d.vx * dt, d.y - d.r * 1.1, r); d.r = Math.max(2, d.r - r * r * 0.03); }
+      if (d.left > d.r * d.gap) { d.left = 0; d.gap = 2.4 + this.rnd() * 6.6; const r = d.r * (0.1 + this.rnd() * 0.24); this.add(d.x - d.vx * dt + (this.rnd() - 0.5) * d.r * 0.9, d.y - d.r * 1.1, r, true); d.r = Math.max(2, d.r - r * r * 0.03); }
       this.clear(d.x, d.y, d.r * 1.3, 0.8);
       for (const o of this.drops) if (o !== d && o.r > 0 && o.r <= d.r && Math.hypot(o.x - d.x, o.y - d.y) < d.r + o.r * 0.6) { d.r = Math.min(10, Math.cbrt(d.r ** 3 + o.r ** 3)); o.r = 0; }
     }

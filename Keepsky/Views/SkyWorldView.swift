@@ -225,7 +225,7 @@ private struct SkyNames: View {
         var used: [CGRect] = list.map { reach($0.s).insetBy($0.at) }, out: [String: CGPoint] = [:]
         if let you = camera.project(.init(east: 0, up: 0, north: 0)) { used.append(CGRect(x: you.at.x - 13, y: you.at.y - 13, width: 26, height: 26)) }
         let area = CGRect(origin: .zero, size: camera.size).insetBy(dx: 6, dy: 6)
-        for item in list {
+        for item in list where area.insetBy(dx: -12, dy: -12).contains(item.at) {
             let w = max(CGFloat(SkyChartLabel.text(item.s).count) * 9 + 4, 66), h: CGFloat = 31, big = reach(item.s).big
             for c in [CGPoint(x: item.at.x, y: item.at.y + 34 + big), CGPoint(x: item.at.x, y: item.at.y - 34 - big), CGPoint(x: item.at.x + 34 + big + w / 2, y: item.at.y), CGPoint(x: item.at.x - 34 - big - w / 2, y: item.at.y)] {
                 let r = CGRect(x: c.x - w / 2, y: c.y - h / 2, width: w, height: h)
@@ -452,7 +452,7 @@ struct SkyRainGlass: View {
 
 /// The water on the glass, in points.
 final class SkyRainPane {
-    struct Drop { var x: Double, y: Double, r: Double, vx = 0.0, vy = 0.0, left = 0.0 }
+    struct Drop { var x: Double, y: Double, r: Double, vx = 0.0, vy = 0.0, left = 0.0, gap = 4.0, dries = false }
     struct Streak { var at: CGPoint, length: Double, width: Double, alpha: Double, speed: Double }
     private(set) var drops: [Drop] = [], streaks: [Streak] = []
     let slant = 0.16
@@ -500,8 +500,9 @@ final class SkyRainPane {
             let pull = max(0, drops[i].r - 4.4) * 34, hold = exp(-dt * 3.2)
             drops[i].vx = drops[i].vx * hold + (down.x * pull + rnd(-0.25, 0.25) * pull) * dt * 3.2; drops[i].vy = drops[i].vy * hold + down.y * pull * dt * 3.2
             drops[i].x += drops[i].vx * dt; drops[i].y += drops[i].vy * dt; drops[i].left += hypot(drops[i].vx, drops[i].vy) * dt
-            if drops[i].left > drops[i].r * 2.6 {
-                drops[i].left = 0; let r = drops[i].r * rnd(0.16, 0.32); beads.append(Drop(x: drops[i].x, y: drops[i].y - drops[i].r * 1.2, r: r)); drops[i].r = max(2, drops[i].r - r * r * 0.03)
+            if drops[i].dries { drops[i].r -= dt * 0.16 }
+            if drops[i].left > drops[i].r * drops[i].gap {
+                drops[i].left = 0; let r = drops[i].r * rnd(0.1, 0.34); beads.append(Drop(x: drops[i].x + rnd(-0.45, 0.45) * drops[i].r, y: drops[i].y - drops[i].r * 1.2, r: r, dries: true)); drops[i].gap = rnd(2.4, 9); drops[i].r = max(2, drops[i].r - r * r * 0.03)
                 for j in drops.indices where j != i && drops[j].r > 0 && drops[j].r <= drops[i].r && hypot(drops[j].x - drops[i].x, drops[j].y - drops[i].y) < drops[i].r + drops[j].r * 0.6 { drops[i].r = min(9, cbrt(pow(drops[i].r, 3) + pow(drops[j].r, 3))); drops[j].r = 0 }
             }
         }

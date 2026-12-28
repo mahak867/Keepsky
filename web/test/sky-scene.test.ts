@@ -28,7 +28,7 @@ describe("names beside planes", () => {
 describe("rain on the glass", () => {
   const seeded = () => { let s = 5; return () => (s = (s * 48271) % 2147483647) / 2147483647; };
   it("runs down when the phone is upright and sideways when it is tilted", () => {
-    const run = (lean: { x: number; y: number }) => { const w = new Wet(400, 600, 32, 48, seeded()); w.drops.push({ x: 200, y: 200, r: 8, vx: 0, vy: 0, left: 0, seed: 0 }); const d = w.drops[0]!; for (let i = 0; i < 20; i++) w.step(0.03, 0, lean); return { x: d.x - 200, y: d.y - 200 }; };
+    const run = (lean: { x: number; y: number }) => { const w = new Wet(400, 600, 32, 48, seeded()); w.drops.push({ x: 200, y: 200, r: 8, vx: 0, vy: 0, left: 0, seed: 0 , gap: 4, dries: false }); const d = w.drops[0]!; for (let i = 0; i < 20; i++) w.step(0.03, 0, lean); return { x: d.x - 200, y: d.y - 200 }; };
     const down = run({ x: 0, y: 1 }), side = run({ x: 1, y: 0 });
     expect(down.y).toBeGreaterThan(5); expect(side.x).toBeGreaterThan(5); expect(Math.abs(side.y)).toBeLessThan(1);
   });
