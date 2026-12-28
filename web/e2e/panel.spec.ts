@@ -27,7 +27,8 @@ test.describe("a flight on a computer", () => {
     await expect(page.locator(".fl-panel")).toHaveCount(0);
   });
   test("closes with a press on the map beside it, and not with a double one", async ({ page, hasTouch }) => {
-    await page.waitForTimeout(800);
+    // Once the flight has opened and the map has come to rest on it.
+    await expect(page.locator("html[data-opening]")).toHaveCount(0); await page.waitForTimeout(1800);
     const at = await corner(page);
     await press(page, hasTouch, at.x, at.y); await press(page, hasTouch, at.x, at.y);
     await page.waitForTimeout(700); await expect(panel(page)).toBeVisible();
