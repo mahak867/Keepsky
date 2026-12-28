@@ -28,3 +28,17 @@ for (const scheme of ["light", "dark"] as const) test(`an open flight and its pa
     expect(violations.map((v) => `${step}, ${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`)).toEqual([]);
   }
 });
+
+// The page takes the colour of the sky outside, so its words are checked under each one.
+for (const scheme of ["light", "dark"] as const) test(`an open flight by day, sunrise, dusk and night, ${scheme}`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+  for (const time of ["14:40", "11:20", "10:00", "04:00"]) {
+    await page.clock.setFixedTime(`2026-12-25T${time}:00Z`);
+    await page.goto("/");
+    await page.getByRole("link", { name: /VL 12/ }).first().click();
+    await expect(page.locator(".open-sky")).toBeAttached();
+    await page.waitForTimeout(600);
+    const { violations } = await new AxeBuilder({ page }).include("[data-flight]").withRules(["color-contrast"]).analyze();
+    expect(violations.flatMap((v) => v.nodes.slice(0, 6).map((n) => `${time} ${n.target.join(" ")} ${n.any[0]?.message ?? ""}`))).toEqual([]);
+  }
+});

@@ -28,30 +28,26 @@ export function OpenSky({ flight: f, t }: { flight: Flight; t: Secs }) {
   const o = outside(f, t);
   return <div className="open-sky" aria-hidden="true"><img src={SKY[o.under]} alt="" draggable={false} />{o.mix > 0.02 && <img src={SKY[o.over]} alt="" draggable={false} style={{ opacity: o.mix }} />}</div>;
 }
-/** The sky from edge to edge is a trial, only for pictures until it is chosen (e2e/screens.spec.ts). */
-export const EDGE = document.documentElement.dataset.sky === "edge";
 
 /**
  * The cabin window over an open flight: the sky at the plane's place and time, behind glass with a shade that carries
- * the Keepsky mark. One window on a phone, a row of three on a computer. Press it to pull the shade.
+ * the Keepsky mark, in front of the same sky from edge to edge (OpenSky). Press it to pull the shade.
  */
-export function CabinWindow({ flight: f, t, count }: { flight: Flight; t: Secs; count: 1 | 3 }) {
+export function CabinWindow({ flight: f, t }: { flight: Flight; t: Secs }) {
   const cancelled = phase(f, t) === "cancelled", [down, setDown] = useState(cancelled), o = outside(f, t);
   return (
-    <button type="button" className={cx("win", count === 3 && "win-row", down && "down")} aria-pressed={down} aria-label={`Window shade. Outside ${o.when}: ${o.words.toLowerCase()}`} onClick={() => setDown((x) => !x)}>
-      <span className="win-wall" />
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="win-unit" data-window={count === 1 || i === 1 ? "main" : "side"} style={{ "--i": i } as CSSProperties} aria-hidden="true">
-          <span className="win-pane">
-            <img className="win-sky" src={SKY[o.under]} alt="" draggable={false} />
-            {o.mix > 0.02 && <img className="win-sky" src={SKY[o.over]} alt="" draggable={false} style={{ opacity: o.mix }} />}
-            <span className="win-glass" />
-            <span className="win-shade"><img src={shadePicture} alt="" draggable={false} /></span>
-          </span>
-          <span className="win-rim" />
-          {o.glow > 0.02 && <span className="win-sunlight" style={{ opacity: o.glow }} />}
+    <button type="button" className={cx("win", down && "down")} aria-pressed={down} aria-label={`Window shade. Outside ${o.when}: ${o.words.toLowerCase()}`} onClick={() => setDown((x) => !x)}>
+      <span className="win-unit" aria-hidden="true">
+        <span className="win-cast" />
+        <span className="win-pane">
+          <img className="win-sky" src={SKY[o.under]} alt="" draggable={false} />
+          {o.mix > 0.02 && <img className="win-sky" src={SKY[o.over]} alt="" draggable={false} style={{ opacity: o.mix }} />}
+          <span className="win-glass" />
+          <span className="win-shade"><img src={shadePicture} alt="" draggable={false} /></span>
         </span>
-      ))}
+        <span className="win-rim" />
+        {o.glow > 0.02 && <span className="win-sunlight" style={{ opacity: o.glow }} />}
+      </span>
     </button>
   );
 }
