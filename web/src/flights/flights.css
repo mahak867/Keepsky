@@ -34,8 +34,8 @@
 /* The sky fades into the page under the window; with the map there, the sheet has its edge back. */
 .fl-one .fl-sheet { min-height: calc(54dvh + 40px); margin-top: -40px; padding-top: 74px; border-radius: 0; box-shadow: none; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--sheet) 88%, transparent) 62px, var(--sheet) 150px); }
 .fl-one .fl-stage:has(> .fl-map) + .fl-sheet { min-height: calc(54dvh + 26px); margin-top: -26px; padding-top: var(--s5); border-radius: 26px 26px 0 0; box-shadow: 0 -10px 34px light-dark(#0b12201f, #0009); background: var(--sheet); }
-/* The map has its own switch along the top, so the way back to the window goes under it. */
-.fl-one .fl-stage:has(> .fl-map) .fl-over > :last-child { transform: translateY(58px); }
+/* The map has its own buttons along the right, so the way back to the window goes under the way back to the list. */
+.fl-one .fl-stage:has(> .fl-map) .fl-over > :last-child { position: absolute; left: 0; top: 54px; }
 /* On a computer the window heads the panel. */
 .fl-panel-window { position: relative; height: 272px; margin: calc(-1 * var(--s5)) calc(-1 * var(--s5)) var(--s4); border-radius: 23px 23px 0 0; overflow: hidden; }
 .fl-panel-window .open-sky { height: 100%; mask: linear-gradient(#000 70%, transparent); } .fl-panel-window .open-sky img { width: 150%; height: 150%; top: -25%; object-position: 0 50%; }
