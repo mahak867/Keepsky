@@ -147,8 +147,9 @@ function run(phone: Phone): void {
   for (const a of $$<HTMLAnchorElement>('a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); go(a.getAttribute("href")!, { duration: 1.4 }); });
   if (/^#(steps|inside|everything|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
 
-  gsap.from("#band", { y: 90, autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: "bottom-=75% bottom", end: "bottom bottom", scrub: 0.4 } });
-  ScrollTrigger.create({ trigger: "#dark", start: "bottom-=22% bottom", onEnter: () => { $(".band p").classList.add("in"); }, onLeaveBack: () => { $(".band p").classList.remove("in"); } });
+  // Measured in screens: a percentage here would be of the whole dark part, and the band would half show far below.
+  gsap.from("#band", { y: 90, autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: () => `bottom-=${innerHeight * 0.75} bottom`, end: "bottom bottom", scrub: 0.4 } });
+  ScrollTrigger.create({ trigger: "#dark", start: () => `bottom-=${innerHeight * 0.22} bottom`, onEnter: () => { $(".band p").classList.add("in"); }, onLeaveBack: () => { $(".band p").classList.remove("in"); } });
   // Only a slight turn towards the pointer, and only where there is one.
   if (matchMedia("(hover: hover)").matches) { const tx = gsap.quickTo(phone.lean, "x", { duration: 0.9, ease: "power3", onUpdate: phone.draw }), ty = gsap.quickTo(phone.lean, "y", { duration: 0.9, ease: "power3" }); addEventListener("pointermove", (e) => { if (scrollY < $("#dark").offsetHeight) { tx((e.clientX / innerWidth - 0.5) * 0.09); ty((e.clientY / innerHeight - 0.5) * 0.06); } }); }
 

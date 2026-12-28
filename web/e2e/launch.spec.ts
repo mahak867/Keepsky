@@ -80,7 +80,7 @@ test("removing your email also closes the question that could bring it back", as
 
 test("the moving page and the sign-up window pass the accessibility rules", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "one engine is enough for these rules"); test.setTimeout(120_000);
-  await open(page); const check = async () => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => n.target.join(" ")).join(" | ")}`);
+  await open(page); const check = async () => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} (${n.any[0]?.message ?? ""})`).join(" | ")}`);
   await to(page, 0.2); await page.waitForTimeout(2500); expect(await check(), "a step").toEqual([]);
   await page.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await page.waitForTimeout(900); expect(await check(), "the window").toEqual([]);
 });
