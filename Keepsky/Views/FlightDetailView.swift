@@ -223,7 +223,8 @@ struct FlightDetailView: View {
                 if !wide && current != .full {
                     lookSwitch
                         .padding(.leading, 16)
-                        .padding(.bottom, metrics.height(current) + 12)
+                        // Clear of the map's own name and legal link, which stay readable.
+                        .padding(.bottom, metrics.height(current) + (showsMap ? 40 : 12))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                         .opacity(opening == .open ? 1 : 0)
                 }

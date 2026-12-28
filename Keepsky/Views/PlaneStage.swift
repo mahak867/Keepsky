@@ -89,7 +89,8 @@ enum PlaneModel {
         lens.fieldOfView = 26
         lens.zNear = 0.5
         lens.zFar = 90
-        lens.wantsHDR = true
+        // Without tone mapping, so that the floor is the same colour as the ground behind it.
+        lens.wantsHDR = false
         camera.camera = lens
         scene.rootNode.addChildNode(camera)
         aim(tip: 13, aspect: 1.6, floor: CGFloat(lo.y) * size)
@@ -158,19 +159,18 @@ struct PlaneStage: View {
                 }
             }
             .contentShape(Rectangle())
-            // Sideways drags turn the plane; up and down still scrolls the page on a phone.
-            .gesture(DragGesture(minimumDistance: 8).onChanged { v in
+            .sidewaysDrag { move in
                 let start = from ?? (yaw, tip)
                 if from == nil { from = start; touched = true }
-                yaw = start.yaw + Double(v.translation.width) * 0.55
-                tip = max(3, min(60, start.tip + Double(v.translation.height) * 0.2))
+                yaw = start.yaw + Double(move.width) * 0.55
+                tip = max(3, min(60, start.tip + Double(move.height) * 0.2))
                 stage?.turn(to: yaw); stage?.aim(tip: tip, aspect: g.size.width / max(1, g.size.height))
-            }.onEnded { v in
+            } ended: { further in
                 from = nil
                 guard !reduceMotion else { return }
-                yaw += Double(v.predictedEndTranslation.width - v.translation.width) * 0.35
+                yaw += Double(further) * 0.35
                 stage?.turn(to: yaw, over: 0.9)
-            })
+            }
             .task(id: scheme) {
                 // Reading the model takes a moment; the card is already there with its own ground.
                 await Task.yield()
@@ -188,3 +188,59 @@ struct PlaneStage: View {
         .accessibilityIdentifier("aircraft.3d")
     }
 }
+
+private extension View {
+    /// Sideways drags turn the plane. On a phone, a drag that starts up or down belongs to the page and scrolls it:
+    /// SwiftUI's own drag would hold on to it, so the page couldn't be scrolled from here.
+    @ViewBuilder func sidewaysDrag(_ moved: @escaping (CGSize) -> Void, ended: @escaping (CGFloat) -> Void) -> some View {
+        #if os(iOS)
+        overlay { SidewaysPan(moved: moved, ended: ended) }
+        #else
+        gesture(DragGesture(minimumDistance: 8).onChanged { moved($0.translation) }
+            .onEnded { ended($0.predictedEndTranslation.width - $0.translation.width) })
+        #endif
+    }
+}
+
+#if os(iOS)
+private struct SidewaysPan: UIViewRepresentable {
+    var moved: (CGSize) -> Void
+    var ended: (CGFloat) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .clear
+        view.isAccessibilityElement = false
+        let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pan(_:)))
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
+        view.addGestureRecognizer(pan)
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) { context.coordinator.now = self }
+
+    @MainActor final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var now: SidewaysPan
+        init(_ now: SidewaysPan) { self.now = now }
+
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            let v = pan.velocity(in: pan.view)
+            return abs(v.x) > abs(v.y)
+        }
+
+        @objc func pan(_ pan: UIPanGestureRecognizer) {
+            let at = pan.translation(in: pan.view)
+            switch pan.state {
+            case .began, .changed: now.moved(CGSize(width: at.x, height: at.y))
+            case .ended: now.ended(pan.velocity(in: pan.view).x * 0.25)
+            case .cancelled, .failed: now.ended(0)
+            default: break
+            }
+        }
+    }
+}
+#endif
