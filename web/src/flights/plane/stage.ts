@@ -1,18 +1,28 @@
 // A small studio for one plane: soft boxes for long reflections along the body, a polished floor that mirrors it, and
 // a soft shadow. Draws only while something moves.
-import { Color, DirectionalLight, Fog, Group, Mesh, MeshBasicMaterial, BoxGeometry, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, ACESFilmicToneMapping, Box3, WebGLRenderer, type Object3D } from "three";
+import { Color, DirectionalLight, Fog, Group, Mesh, MeshBasicMaterial, BoxGeometry, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, ACESFilmicToneMapping, Box3, WebGLRenderer, type Object3D, type WebGLRenderTarget } from "three";
 import { loadModel, modelFor, paintedCopy } from "../../sky/scene/planes";
 
 const LOOKS = {
   dark: { ground: 0x0d1626, studio: 0x070b14, key: 11, fill: 3.2, floor: 0.8, shadow: 0.55, sun: 1.5 },
   light: { ground: 0xcbd6e4, studio: 0x6d809b, key: 7, fill: 2.6, floor: 0.8, shadow: 0.34, sun: 1.7 },
 } as const;
-const LONG = 10, rad = Math.PI / 180;
+const LONG = 10;
+export const rad = Math.PI / 180;
 /** Where it comes to rest: nose towards you, a little to the left. */
 export const REST = 38;
 
 /** The airline's colour, for the tail and engines. Three reads hsl() only with commas in it. */
-const tint = (css: string): number => new Color(css.replace(/^hsl\((\S+) (\S+) (\S+)\)$/, "hsl($1, $2, $3)")).getHex();
+export const tint = (css: string): number => new Color(css.replace(/^hsl\((\S+) (\S+) (\S+)\)$/, "hsl($1, $2, $3)")).getHex();
+
+/** The studio around the plane, as light and reflections. */
+export function softBoxes(gl: WebGLRenderer, name: "dark" | "light"): WebGLRenderTarget {
+  const look = LOOKS[name];
+  const studio = new Scene(); studio.background = new Color(look.studio);
+  const box = (x: number, y: number, z: number, w: number, h: number, d: number, v: number, tint: [number, number, number] = [1, 1, 1]) => { const m = new Mesh(new BoxGeometry(w, h, d), new MeshBasicMaterial({ color: new Color(v * tint[0], v * tint[1], v * tint[2]) })); m.position.set(x, y, z); studio.add(m); };
+  box(0, 7, 1, 13, 0.2, 2.2, look.key); box(-7.5, 2.5, 3, 0.2, 5, 5, look.fill, [0.72, 0.86, 1]); box(7.5, 1.5, 1, 0.2, 3, 6, look.fill, [1, 0.82, 0.62]); box(0, 1.6, 8, 12, 0.5, 0.2, look.fill); box(0, -5, 0, 14, 0.2, 14, name === "dark" ? 0.05 : 0.7);
+  const pm = new PMREMGenerator(gl), light = pm.fromScene(studio, 0.03); pm.dispose(); return light;
+}
 
 export interface Stage { turn(by: number): void; tip(by: number): void; let(speed: number): void; readonly yaw: number; end(): void }
 
@@ -23,10 +33,7 @@ export async function createStage(canvas: HTMLCanvasElement, type: string, o: { 
   const scene = new Scene(), camera = new PerspectiveCamera(26, 1, 0.5, 90);
   scene.background = new Color(look.ground); scene.fog = new Fog(look.ground, 20, 46);
 
-  const studio = new Scene(); studio.background = new Color(look.studio);
-  const box = (x: number, y: number, z: number, w: number, h: number, d: number, v: number, tint: [number, number, number] = [1, 1, 1]) => { const m = new Mesh(new BoxGeometry(w, h, d), new MeshBasicMaterial({ color: new Color(v * tint[0], v * tint[1], v * tint[2]) })); m.position.set(x, y, z); studio.add(m); };
-  box(0, 7, 1, 13, 0.2, 2.2, look.key); box(-7.5, 2.5, 3, 0.2, 5, 5, look.fill, [0.72, 0.86, 1]); box(7.5, 1.5, 1, 0.2, 3, 6, look.fill, [1, 0.82, 0.62]); box(0, 1.6, 8, 12, 0.5, 0.2, look.fill); box(0, -5, 0, 14, 0.2, 14, o.look === "dark" ? 0.05 : 0.7);
-  const pm = new PMREMGenerator(gl), light = pm.fromScene(studio, 0.03); scene.environment = light.texture; pm.dispose();
+  const light = softBoxes(gl, o.look); scene.environment = light.texture;
 
   const size = LONG / model.length, plane = new Group(), body = paintedCopy(model, tint(o.tail));
   body.scale.multiplyScalar(size); plane.add(body);

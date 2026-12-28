@@ -10,3 +10,10 @@
 .plane-stage.wait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, light-dark(#ffffff80, #ffffff0d) 50%, transparent 70%); animation: plane-wait 1.4s linear infinite; }
 @keyframes plane-wait { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .plane-stage.wait::after { animation: none; opacity: 0; } .plane-stage canvas, .plane-hint { transition: none; } }
+
+/* The plane from above, in the window side card. */
+.plane-above { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.plane-above canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 420ms ease-out; }
+.plane-above svg { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); fill: var(--ink); transition: opacity 300ms; }
+.plane-above.ready canvas { opacity: 1; } .plane-above.ready svg { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .plane-above canvas, .plane-above svg { transition: none; } }

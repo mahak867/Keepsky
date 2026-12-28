@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { airlineColour } from "../../core/airlines";
 import { cx, useCalm, useScheme } from "../../ui";
 import type { Stage } from "./stage";
+import { useStage } from "./useStage";
 import "./plane.css";
 
 const SIDES = ["the left side", "the front left", "the front", "the front right", "the right side", "the back right", "the back", "the back left"];
@@ -10,21 +11,8 @@ const side = (yaw: number) => SIDES[Math.round(yaw / 45) % 8]!;
 /** The plane itself, to turn with a finger, a mouse or the arrow keys. It loads when it comes near the screen, and the
  *  card simply does without it where 3D or data is short. */
 export function PlaneView({ type, name, airline }: { type: string; name: string; airline: string }): ReactElement | null {
-  const box = useRef<HTMLDivElement>(null), stage = useRef<Stage | null>(null), drag = useRef<{ x: number; y: number; at: number; speed: number } | null>(null);
-  const look = useScheme(), calm = useCalm(), [near, setNear] = useState(false), [state, setState] = useState<"wait" | "ready" | "off">("wait"), [yaw, setYaw] = useState(38);
-  useEffect(() => {
-    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) { setState("off"); return; }
-    const el = box.current; if (!el) return;
-    const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); o.disconnect(); } }, { rootMargin: "240px" });
-    o.observe(el); return () => o.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!near) return;
-    // A canvas keeps its first drawing context for good, so each stage gets one of its own.
-    let on = true; const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); box.current?.prepend(canvas);
-    import("./stage").then((m) => m.createStage(canvas, type, { look, calm, tail: airlineColour(airline), lost: () => on && setState("off") })).then((s) => { if (!on) return s.end(); stage.current = s; setState("ready"); }).catch(() => on && setState("off"));
-    return () => { on = false; stage.current?.end(); stage.current = null; canvas.remove(); };
-  }, [near, type, look, calm, airline]);
+  const box = useRef<HTMLDivElement>(null), drag = useRef<{ x: number; y: number; at: number; speed: number } | null>(null), look = useScheme(), calm = useCalm(), [yaw, setYaw] = useState(38);
+  const [stage, state] = useStage<Stage>(box, [type, airline, look, calm].join(), (canvas, lost) => import("./stage").then((m) => m.createStage(canvas, type, { look, calm, tail: airlineColour(airline), lost })));
   if (state === "off") return null;
   const move = (e: PointerEvent) => {
     const d = drag.current; if (!d) return;
