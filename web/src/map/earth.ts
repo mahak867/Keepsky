@@ -124,11 +124,11 @@ class Shelf {
   private at = new Map<number, number>();
   private asked = new Set<number>();
   private want: number[] = [];
-  private stale = false;
+  private halves: [WebGLFramebuffer, WebGLFramebuffer];
   private texture: WebGLTexture;
   coming = 0;
   constructor(private gl: WebGL2RenderingContext, private unit: number, private folder: string, private format: number, inside: number, private room: number, private changed: (square: number, layer: number) => void, private done: () => void) {
-    this.texture = gl.createTexture(); this.bind();
+    this.texture = gl.createTexture(); this.halves = [gl.createFramebuffer(), gl.createFramebuffer()]; this.bind();
     gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 3, inside, FULL, FULL, room);
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]] as const) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v);
   }
@@ -154,11 +154,19 @@ class Shelf {
     this.bind(); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, FULL, FULL, 1, this.format, gl.UNSIGNED_BYTE, image);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    this.at.set(i, layer); this.changed(i, layer + 1); this.stale = true;
+    this.at.set(i, layer); this.changed(i, layer + 1); this.shrink(layer);
   }
-  /** Before drawing: the smaller sizes of what came in since the last time. */
-  ready(): void { if (!this.stale) return; this.bind(); this.gl.generateMipmap(this.gl.TEXTURE_2D_ARRAY); this.stale = false; }
-  end(): void { this.gl.deleteTexture(this.texture); }
+  /** The two smaller sizes of one layer. The chip's own way of making them does every layer again each time. */
+  private shrink(layer: number): void {
+    const gl = this.gl;
+    for (let i = 1; i < 3; i++) {
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.halves[0]); gl.framebufferTextureLayer(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, this.texture, i - 1, layer);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.halves[1]); gl.framebufferTextureLayer(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, this.texture, i, layer);
+      gl.blitFramebuffer(0, 0, FULL >> (i - 1), FULL >> (i - 1), 0, 0, FULL >> i, FULL >> i, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  end(): void { this.gl.deleteTexture(this.texture); for (const f of this.halves) this.gl.deleteFramebuffer(f); }
 }
 
 export class Earth {
@@ -275,7 +283,6 @@ export class Earth {
     const radius = cam.k * dpr, near = this.roomy && radius > BASE / (2 * Math.PI);
     const sun = subsolarPoint(secs), star = starAt(cam, sun);
     if (near && !moving) { this.sharpen(cam); if (radius > (1.1 * SHARP.w) / (2 * Math.PI)) this.closer(size, cx, cy, cam, sun); }
-    this.day?.ready(); this.night?.ready();
     gl.viewport(0, 0, Math.round(size.w * dpr), Math.round(size.h * dpr));
     gl.uniform2f(u.middle!, cx * dpr, cy * dpr); gl.uniform1f(u.radius!, radius); gl.uniform1f(u.tall!, size.h * dpr);
     gl.uniform1f(u.near!, near ? 1 : 0); gl.uniform1fv(u.have!, this.have); gl.uniformMatrix3fv(u.turn!, false, turnOf(cam));
