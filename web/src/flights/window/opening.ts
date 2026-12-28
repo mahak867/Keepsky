@@ -61,16 +61,15 @@ export async function openFlight(id: string, from?: Element | null): Promise<voi
         [mark, [{ opacity: 0, transform: place(start.x, Math.max(80, Math.min(box.height - 80, start.y)), small * 0.5) }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: place(x, y, small) }], { duration: 330, easing: OUT }],
       );
       go(to);
-      const page = await find<HTMLElement>(`[data-flight="${CSS.escape(id)}"]`), win = page?.querySelector<HTMLElement>(".win"), unit = win?.querySelector<HTMLElement>('[data-window="main"]'), pane = unit?.querySelector(".win-pane")?.getBoundingClientRect();
+      const page = await find<HTMLElement>(`[data-flight="${CSS.escape(id)}"]`), win = page?.querySelector<HTMLElement>(".win"), unit = win?.querySelector<HTMLElement>(".win-unit"), pane = unit?.querySelector(".win-pane")?.getBoundingClientRect();
       if (!page || !win || !unit || !pane) return;
       win.classList.add("shut");
       const text = page.querySelectorAll("[data-rise]"), at = host.getBoundingClientRect(), s = (W * small) / pane.width;
       const from0 = `translate(${at.left + x - (pane.left + pane.width / 2)}px, ${at.top + y - (pane.top + pane.height / 2)}px) scale(${s})`;
       const grow = p.run(
         [unit, [{ transform: from0 }, { transform: "none" }], { duration: 380, easing: THROUGH }],
-        [win.querySelector(".win-wall"), [{ opacity: 1 - VEIL }, { opacity: 1 }], { duration: 300, easing: "ease-out" }],
-        ...[...win.querySelectorAll(".win-rim")].map((r): [Element, Keyframe[], KeyframeAnimationOptions] => [r, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 50, easing: "ease-out" }]),
-        ...[...win.querySelectorAll('[data-window="side"]')].map((r): [Element, Keyframe[], KeyframeAnimationOptions] => [r, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 190 }]),
+        [page.querySelector(".open-sky"), [{ opacity: 1 - VEIL }, { opacity: 1 }], { duration: 300, easing: "ease-out" }],
+        ...[...win.querySelectorAll(".win-rim, .win-cast, .win-sunlight")].map((r): [Element, Keyframe[], KeyframeAnimationOptions] => [r, [{ opacity: 0, offset: 0 }], { duration: 240, delay: 50, easing: "ease-out" }]),
         ...[...text].map((r, i): [Element, Keyframe[], KeyframeAnimationOptions] => [r, [{ opacity: 1 - VEIL, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 50, easing: OUT }]),
       );
       // The mark is now the window's own shade, in the same place and size, so the one that floated here can go.
@@ -82,17 +81,17 @@ export async function openFlight(id: string, from?: Element | null): Promise<voi
   });
 }
 
-/** Back to the list on a phone: shade down, window away, list in. */
-export async function closeFlight(): Promise<void> {
+/** Back to the list. On a phone: shade down, window away, list in. On a computer the panel leaves; `to` is null when it stood on the list's own page. */
+export async function closeFlight(to: string | null = "/"): Promise<void> {
   if (busy) return busy.hurry();
-  const page = document.querySelector<HTMLElement>("[data-flight]"), win = page?.querySelector<HTMLElement>(".win");
-  if (still() || !page || !win) return go("/");
+  const leave = () => { if (to) go(to); }, panel = document.querySelector<HTMLElement>(".fl-panel"), page = document.querySelector<HTMLElement>(".fl-one"), win = page?.querySelector<HTMLElement>(".win");
+  if (still() || panel || !page || !win) return leave();
   await play(async (p) => {
     win.classList.add("shutting");
     await p.run([win, [{ opacity: 1 }, { opacity: 1 }], { duration: 190 }]);
-    await p.run([win.querySelector('[data-window="main"]'), [{ transform: "none", opacity: 1 }, { transform: "scale(0.42)", opacity: 0 }], { duration: 240, easing: THROUGH }], [page, [{ opacity: 1 }, { opacity: 0 }], { duration: 230, easing: "ease-in" }]);
-    go("/");
-    const home = await find(".fl-phone");
+    await p.run([win.querySelector(".win-unit"), [{ transform: "none", opacity: 1 }, { transform: "scale(0.42)", opacity: 0 }], { duration: 240, easing: THROUGH }], [page, [{ opacity: 1 }, { opacity: 0 }], { duration: 230, easing: "ease-in" }]);
+    leave();
+    const home = await find(".fl-phone:not(.fl-one)");
     await p.run([home, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }]);
   });
 }

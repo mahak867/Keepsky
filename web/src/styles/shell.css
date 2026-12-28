@@ -2,7 +2,7 @@
 .app { min-height: 100dvh; }
 .rail { display: none; }
 /* While the site is a preview, a line over every page on a phone and a tag beside the name on a computer. */
-.preview-strip { padding-top: env(safe-area-inset-top); background: var(--gate-tile); }
+.preview-strip { position: relative; z-index: 2; padding-top: env(safe-area-inset-top); background: var(--gate-tile); }
 .preview-strip a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; color: #fff; font: 500 var(--t-foot)/1.2 var(--font); text-decoration: none; }
 .preview-strip + main .page { padding-top: var(--s4); }
 .preview-strip a:focus-visible { outline-offset: -3px; }

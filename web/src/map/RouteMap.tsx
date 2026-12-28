@@ -37,6 +37,8 @@ interface Props {
   /** Framed; all routes when absent. */
   focus?: string;
   onPick?: (id: string) => void;
+  /** A tap where there is no route, once it is clear that it wasn't the start of a double tap. */
+  onAway?: () => void;
   label: string;
   /** Parts of the map covered by something else: routes are framed in what is left. */
   insets?: Partial<MapInsets>;
@@ -347,10 +349,14 @@ export function RouteMap(p: Props): ReactElement {
     for (const l of live.current.painted.lines) { const d = distanceToLine(at.x, at.y, l.pts); if (d <= near) { near = d; best = l.id; } }
     return best;
   };
+  const away = useRef<ReturnType<typeof setTimeout>>(undefined), menu = useRef(false);
+  useEffect(() => () => clearTimeout(away.current), []);
   const down = (e: PointerEvent<HTMLCanvasElement>) => {
     if (e.button) return;
     const s = live.current;
-    hold();
+    hold(); clearTimeout(away.current);
+    // A tap that closes an open menu does only that.
+    menu.current = Boolean(document.querySelector("[role=menu]"));
     if (!s.pointers.size) s.travelled = 0; else s.travelled = 99;
     s.pointers.set(e.pointerId, local(e));
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* already gone */ }
@@ -375,7 +381,7 @@ export function RouteMap(p: Props): ReactElement {
     s.lastTap = again ? { t: 0, x: 0, y: 0 } : { t, ...at };
     if (again) { const m = middle(); s.touched = true; moveTo(by().zoomAt(s.cam, 2.2, at.x - m.x, at.y - m.y, s.size)); return; }
     const id = p.onPick && routeAt(at, e.pointerType === "mouse" ? 9 : 20);
-    if (id) p.onPick!(id);
+    if (id) p.onPick!(id); else if (p.onAway && !menu.current) away.current = setTimeout(p.onAway, 330);
   };
   const zoom = (times: number) => {
     const s = live.current, from = s.flight?.to ?? s.cam;
