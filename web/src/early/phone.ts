@@ -1,9 +1,17 @@
 // The phone: built from plain geometry and lit by its own soft boxes. The screens are real pictures of the app.
-import { AdditiveBlending, Color, ExtrudeGeometry, Group, LinearFilter, LinearMipmapLinearFilter, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, PerspectiveCamera, PMREMGenerator, BoxGeometry, Scene, ShaderMaterial, Shape, ShapeGeometry, Texture, Vector2, Vector4, WebGLRenderer } from "three";
+import { AdditiveBlending, Color, DirectionalLight, ExtrudeGeometry, Group, LinearFilter, LinearMipmapLinearFilter, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, PerspectiveCamera, PMREMGenerator, BoxGeometry, Scene, ShaderMaterial, Shape, ShapeGeometry, Texture, Vector2, Vector4, WebGLRenderer } from "three";
 
 export type ScreenName = "flights" | "weather" | "guide" | "passport" | "recap";
 export const SCREENS: ScreenName[] = ["flights", "guide", "weather", "passport", "recap"];
 export type Phone = ReturnType<typeof createPhone>;
+export type Sky = "sunrise" | "day" | "night";
+type RGB = [number, number, number];
+/** What each sky throws on the phone: the dark behind, light from the left, above, the right edge, the front and below, then the sun or moon and its strength. */
+const LIGHT: Record<Sky, { room: RGB[]; sun: RGB; from: RGB; power: number }> = {
+  sunrise: { room: [[0.02, 0.025, 0.05], [38, 17, 5], [1.8, 3, 6.5], [4, 6, 11], [0.9, 0.8, 1], [1.4, 0.7, 0.7]], sun: [1, 0.52, 0.24], from: [-6, 0.8, 0.4], power: 9 },
+  day: { room: [[0.1, 0.18, 0.3], [8, 9, 10], [11, 13, 16], [7, 9, 12], [1.4, 1.5, 1.7], [2.2, 3.6, 5]], sun: [1, 0.96, 0.9], from: [-4, 5, 2], power: 2.6 },
+  night: { room: [[0.004, 0.007, 0.016], [2.6, 3.6, 6], [1.6, 2.4, 4.6], [3.4, 4.6, 7.5], [0.25, 0.3, 0.45], [0.2, 0.3, 0.6]], sun: [0.62, 0.74, 1], from: [-5, 3, -1], power: 0.9 },
+};
 
 const W = 1, H = 2.092, D = 0.108, SW = 0.944, SH = (SW * 2868) / 1320, PX = SW / 1320;
 /** The card that lifts off each screen, in the picture's own pixels: x, y, width, height, corner. */
@@ -21,11 +29,21 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
   const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   const scene = new Scene(), camera = new PerspectiveCamera(28, 1, 0.1, 40); camera.position.z = 8;
 
-  // A dark studio: one tall box to the left, a wide one above, a thin one on the right edge.
-  const studio = new Scene(); studio.background = new Color(0x060607);
-  const box = (x: number, y: number, z: number, w: number, h: number, d: number, v: number) => { const m = new Mesh(new BoxGeometry(w, h, d), new MeshBasicMaterial({ color: new Color(v, v, v * 1.02) })); m.position.set(x, y, z); studio.add(m); };
-  box(-6, 1, 3, 0.2, 9, 3, 9); box(0, 7, 2, 9, 0.2, 3, 6); box(6.5, 0, -1, 0.2, 8, 1.2, 12); box(3.5, 2, 8, 1.6, 5, 0.2, 1.6); box(-1, -7, 1, 7, 0.2, 2, 1.2);
-  const pm = new PMREMGenerator(gl); scene.environment = pm.fromScene(studio, 0.025).texture;
+  // The sky as the phone sees it: one tall light to the left, a wide one above, a thin one on the right edge.
+  const studio = new Scene(), dark = new Color(); studio.background = dark;
+  const box = (x: number, y: number, z: number, w: number, h: number, d: number) => { const m = new MeshBasicMaterial(), b = new Mesh(new BoxGeometry(w, h, d), m); b.position.set(x, y, z); studio.add(b); return m.color; };
+  const room = [dark, box(-6, 1, 3, 0.2, 9, 3), box(0, 7, 2, 9, 0.2, 3), box(6.5, 0, -1, 0.2, 8, 1.2), box(3.5, 2, 8, 1.6, 5, 0.2), box(-1, -7, 1, 7, 0.2, 2)];
+  const pm = new PMREMGenerator(gl), sun = new DirectionalLight(); scene.add(sun);
+  // Each sky's reflections are drawn once and kept. Drawing them again while the page scrolls made it stutter, and half the usual size is plenty for lights this soft.
+  const kept: Partial<Record<Sky, Texture>> = {}; let shine: MeshPhysicalMaterial | undefined;
+  const reflections = (s: Sky) => (kept[s] ??= (room.forEach((c, i) => { c.setRGB(...LIGHT[s].room[i]!); }), pm.fromScene(studio, 0.025, 0.1, 100, { size: 128 }).texture));
+  /** Lights the phone as one sky turns into another; `mix` runs from 0 to 1. The reflections dim, change over halfway and come back. */
+  function light(from: Sky, to: Sky, mix: number) {
+    const a = LIGHT[from], b = LIGHT[to], at = (x: RGB, y: RGB) => x.map((v, i) => v + (y[i]! - v) * mix) as RGB, env = reflections(mix < 0.5 ? from : to), dim = from === to ? 1 : 0.35 + 0.65 * Math.abs(1 - 2 * mix);
+    sun.color.setRGB(...at(a.sun, b.sun)); sun.position.set(...at(a.from, b.from)); sun.intensity = a.power + (b.power - a.power) * mix;
+    scene.environment = env; scene.environmentIntensity = dim; if (shine) { shine.envMap = env; shine.envMapIntensity = 0.16 * dim; }
+  }
+  light("sunrise", "sunrise", 0);
 
   const phone = new Group(); scene.add(phone);
   const metal = new MeshPhysicalMaterial({ color: 0x4a4b50, metalness: 1, roughness: 0.3, clearcoat: 0.25, clearcoatRoughness: 0.3 });
@@ -40,7 +58,7 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
   const make = (w: number, h: number, r: number, z: number) => flat(w, h, r, z, new ShaderMaterial({ ...SCREEN, transparent: true, uniforms: { a: { value: maps.flights }, b: { value: maps.flights }, t: { value: 0 }, o: { value: 1 }, size: { value: new Vector2(w, h) }, at: { value: new Vector4(0, 0, 1, 1) } } }));
   const screen = make(SW, SH, 0.18, 0.0012);
   flat(0.3, 0.088, 0.044, 0.0018, new MeshBasicMaterial({ color: 0x000000 })).position.y = SH / 2 - 0.088;
-  const glass = flat(W - 0.022, H - 0.022, 0.205, 0.0024, new MeshPhysicalMaterial({ color: 0x000000, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, envMap: scene.environment, envMapIntensity: 0.22, blending: AdditiveBlending, transparent: true, depthWrite: false }));
+  const glass = flat(W - 0.022, H - 0.022, 0.205, 0.0024, shine = new MeshPhysicalMaterial({ color: 0x000000, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, envMap: scene.environment, envMapIntensity: 0.16, blending: AdditiveBlending, transparent: true, depthWrite: false }));
 
   // Each screen"s card, and the shade it casts when it comes up.
   const shade = flat(1, 1, 0.01, 0.003, new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { half_: { value: new Vector2() }, o: { value: 0 } }, vertexShader: "varying vec2 p; void main() { p = position.xy * 3.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.xy * 3.0, position.z, 1.0); }", fragmentShader: "uniform vec2 half_; uniform float o; varying vec2 p; void main() { vec2 q = abs(p) - half_ + 0.05; float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.05; gl_FragColor = vec4(0.0, 0.0, 0.0, o * (1.0 - smoothstep(-0.12, 0.16, d))); }" }));
@@ -64,5 +82,5 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
   }
   const draw = () => { if (!asked) { asked = true; requestAnimationFrame(paint); } };
   size();
-  return { pose, view, enter, lean, draw, size, gl };
+  return { pose, view, enter, lean, draw, size, light, reflections, gl };
 }
