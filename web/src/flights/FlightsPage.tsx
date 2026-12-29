@@ -52,7 +52,7 @@ export function FlightsPage({ id }: { id?: string }) {
   if (id && !open) return <div className="page"><div className="page-inner"><h1 className="vh">Flight not found</h1><Empty icon="flights" title="This flight isn't on this browser" actions={<><Button onClick={() => go("/")}>See your flights</Button><Button kind="quiet" onClick={() => go("/link")}>Connect your phone</Button></>}>It may have been removed, or it's saved on another device.</Empty></div></div>;
 
   const map = <RouteMap className="fl-map" routes={routes} focus={open?.id} controls={wide} switcher home={!id} label={open ? `Map of ${open.number}, ${open.departure.airport.city} to ${open.arrival.airport.city}` : "Map of your flights"}
-    insets={wide ? { top: 24, right: 72, bottom: 24, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => void openFlight(x)} onAway={wide && open ? close : undefined} />;
+    insets={wide ? { top: 24, right: 72, bottom: 104, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => void openFlight(x)} onAway={wide && open ? close : undefined} />;
 
   if (id && open && !wide) return (
     <div key={open.id} className="fl-phone fl-one" data-flight={open.id} style={dayLight(open, t)}>
