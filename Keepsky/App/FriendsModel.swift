@@ -17,6 +17,9 @@ final class FriendsModel: ObservableObject {
     @Published private(set) var isLoading = false
     @Published private(set) var isWorking = false
 
+    /// The list is here with no invite in it, and nothing under way would bring one.
+    var lacksInvite: Bool { list != nil && list?.invite == nil && !isLoading && !isWorking }
+
     private var store: FlightFeedStore { FlightFeedStore.shared }
     private var service: FriendsService? { store.service as? FriendsService }
     /// Whose list this is: another account on this iPhone has other friends.
