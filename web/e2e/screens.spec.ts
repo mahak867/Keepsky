@@ -1,5 +1,6 @@
 // Pictures of every screen at phone and computer size, light and dark, into web/screens. Sample trips and made-up posts.
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Page } from "@playwright/test";
+import { answer, feedData } from "./fixtures/feed";
 import { saveTrips } from "./fixtures/trips";
 import { stubFeed } from "./stub";
 
@@ -72,11 +73,14 @@ const SHOTS: Shot[] = [
   ["73-gloss-new-post", "/feed", async (p) => { await p.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Post photo" }).click(); await p.getByRole("dialog").waitFor(); await p.locator('input[type="file"]').setInputFiles("src/flights/window/sky-sun.webp"); await p.waitForTimeout(1200); }],
   ["74-gloss-post", "/feed/POST", real],
   ["75-gloss-flights", "/", async (p) => { await p.waitForTimeout(3000); }],
-  ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
+  ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
 async function real(p: Page) {
   const sky = Object.fromEntries(["sunriseWing", "nightCity", "snowPeaks", "tailAtGate", "coastline", "cloudTops"].map((k, i) => [k, ["dusk", "night", "day", "sun", "sun", "day"][i]!]));
+  const d = feedData(Date.now()); for (const x of d.posts) if (x.photo) Object.assign(x.photo, { width: 1040, height: 585 });
+  await p.route("**/v1/social/posts?*", (r) => { const u = new URL(r.request().url()); return r.fulfill({ json: answer(d, "GET", u.pathname + u.search, undefined, true)!.body }); });
+  await p.route(`**/v1/social/posts/${d.posts[0]!.id}`, (r) => r.fulfill({ json: { post: d.posts[0] } }));
   await p.route(/\/ph\//, (r) => { const k = Object.keys(sky).find((x) => r.request().url().includes(x)); return k ? r.fulfill({ path: `src/flights/window/sky-${sky[k]}.webp` }) : r.fallback(); });
   await p.reload(); await p.waitForTimeout(1800);
 }
@@ -86,7 +90,9 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   const file = `${name}-${size}-${scheme}`;
   // The video sizes are large, so they are only taken when asked for by name.
   if (!only.test(file) || (size.startsWith("video") && !process.env.SHOTS?.includes("video"))) continue;
-  test(file, async ({ browser }) => {
+  test(file, async ({ browser: safari }) => {
+    // This Safari can't draw what is behind glass on a test machine, so the glass is pictured in Chromium.
+    const browser = /-gloss-/.test(name) ? await chromium.launch() : safari;
     const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
@@ -103,7 +109,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     // What a person sees; SHOTS_FULL=1 takes the whole page.
     const full = Boolean(process.env.SHOTS_FULL) || /^1[678]-early/.test(name);
     await p.screenshot({ path: `screens/${file}.jpg`, type: "jpeg", quality: 78, fullPage: full });
-    await c.close();
+    await c.close(); if (browser !== safari) await browser.close();
   });
 }
 
@@ -130,6 +136,31 @@ for (const [size, s] of Object.entries(LAUNCH)) if (only.test(`30-launch-${size}
     if (size === "share") break;
   }
   console.log(`LAUNCH ${size}: ${await p.evaluate(() => `${document.documentElement.scrollWidth - innerWidth} px too wide, ${document.documentElement.className}`)}`);
+});
+
+// The dock, one frame at a time in the same way: each place lifts under the pointer, then the + opens a new post.
+if (only.test("41-dock-film")) test("41-dock-film", async () => {
+  test.setTimeout(240_000);
+  const b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 430, height: 760 }, deviceScaleFactor: 2, colorScheme: "dark", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" });
+  const p = await c.newPage(); await stubFeed(p, true);
+  await p.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })));
+  await p.goto("/feed"); await real(p); await p.locator(".feed-photo.shown").first().waitFor();
+  await p.evaluate(() => {
+    const held = new WeakSet<Animation>(), w = window as unknown as { step: (ms: number) => void };
+    setInterval(() => { for (const a of document.getAnimations()) if (!held.has(a) && a.playState !== "finished") { held.add(a); a.pause(); a.currentTime = 0; } }, 1);
+    w.step = (ms) => { for (const a of document.getAnimations()) if (held.has(a) && a.playState === "paused") { const end = Number(a.effect?.getComputedTiming().endTime), to = Number(a.currentTime) + ms; if (to >= end) a.finish(); else a.currentTime = to; } };
+  });
+  let n = 0;
+  const film = async (frames: number, scroll = 0) => { for (let i = 0; i < frames; i++) {
+    if (scroll) await p.evaluate((y) => scrollBy(0, y), scroll);
+    await p.waitForTimeout(25); await p.screenshot({ path: `screens/41-dock-film-${String(n++).padStart(3, "0")}.jpg`, type: "jpeg", quality: 72 });
+    await p.evaluate(() => (window as unknown as { step: (ms: number) => void }).step(1000 / 30));
+  } };
+  const dock = p.getByRole("navigation", { name: "Main" });
+  await film(26, 14);
+  for (const name of ["Flights", "Post photo", "Sky", "Passport"]) { await dock.getByRole(name === "Post photo" ? "button" : "link", { name }).hover(); await film(9); }
+  await dock.getByRole("button", { name: "Post photo" }).hover(); await film(7); await dock.getByRole("button", { name: "Post photo" }).click({ noWaitAfter: true }); await film(18);
+  await b.close();
 });
 
 // Opening a flight, one frame at a time. The test machines have no graphics card and manage a few frames a second, so

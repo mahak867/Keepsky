@@ -5,8 +5,8 @@
 :root {
   color-scheme: light dark;
   --route: light-dark(#1a4ca8, #8bb7f0);
-  --route-fill: light-dark(#1a4ca8, #8bb7f0);
-  --on-fill: light-dark(#ffffff, #0c1a33);
+  --route-fill: light-dark(#1a4ca8, #f3f5f8);
+  --on-fill: light-dark(#ffffff, #0a0a0c);
   --route-soft: light-dark(#1a4ca812, #8bb7f01f);
   --sky: light-dark(#1a4ca8, #8bb7f0);
   --sky-soft: light-dark(#1a4ca814, #8bb7f024);
@@ -68,6 +68,7 @@
   --dock: calc(104px + env(safe-area-inset-bottom));
   --top: 0px;
 }
+@media (min-width: 1000px) { :root { --top: 64px; } }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-contrast: more) {

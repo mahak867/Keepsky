@@ -11,8 +11,8 @@
 .badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--route-fill); color: var(--on-fill); font: 700 0.6875rem/1 var(--font); }
 
 /* The dock: four places with posting a photo between them, hovering over every page at every size. */
-.dock { position: fixed; z-index: 30; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(424px, calc(100vw - 24px)); height: 74px; padding: 0 6px; border: 1px solid var(--gloss-line); border-radius: 26px; background: linear-gradient(180deg, light-dark(#ffffffd9, #2a2a30b8), light-dark(#f4f7fae6, #0c0c0fd1)); backdrop-filter: blur(20px) saturate(1.8); box-shadow: var(--gloss-edge), var(--gloss-drop); }
-.dock-item { position: relative; display: grid; justify-items: center; align-content: end; gap: 5px; min-width: 0; padding: 0 0 14px; border-radius: 20px; color: var(--muted); text-decoration: none; font: 550 0.6875rem/1.2 var(--font); white-space: nowrap; }
+.dock { position: fixed; z-index: 30; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(424px, calc(100vw - 24px)); grid-template-rows: 100%; height: 76px; padding: 0 6px; border: 1px solid var(--gloss-line); border-radius: 26px; background: linear-gradient(180deg, light-dark(#ffffffe6, #2a2a30cc), light-dark(#f4f7faf0, #0e0e11e6)); backdrop-filter: blur(20px) saturate(1.8); box-shadow: var(--gloss-edge), var(--gloss-drop); }
+.dock-item { position: relative; display: grid; justify-items: center; align-content: end; gap: 5px; min-width: 0; padding: 0 0 13px; border-radius: 20px; color: var(--muted); text-decoration: none; font: 550 0.6875rem/1.2 var(--font); white-space: nowrap; }
 .dock-item[aria-current="page"] { color: var(--ink); font-weight: 650; }
 .dock-item[aria-current="page"] .dock-icon svg { fill: color-mix(in oklab, currentColor 22%, transparent); filter: drop-shadow(0 0 7px light-dark(transparent, #ffffff73)); }
 .dock-icon { position: relative; display: grid; place-items: center; width: 34px; height: 30px; border-radius: 11px; box-shadow: inset 0 1px 0 transparent; transition: transform var(--spring), box-shadow var(--snappy), background var(--snappy); }
@@ -43,7 +43,6 @@
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); text-decoration: none; font: 700 1.25rem/1 var(--round); letter-spacing: -0.025em; }
 .brand img { flex: none; border-radius: 9px; }
 @media (min-width: 1000px) {
-  :root { --top: 64px; }
   .topbar { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; justify-content: space-between; height: var(--top); padding: 0 24px; border-bottom: 1px solid var(--hairline); background: var(--ground); }
   .topbar-end { display: flex; align-items: center; gap: 4px; }
   .top-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 14px; color: var(--muted); text-decoration: none; font: 600 var(--t-foot)/1 var(--font); transition: background var(--snappy), color var(--snappy); }

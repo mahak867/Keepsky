@@ -13,7 +13,7 @@
   /* The posts stay in the middle of the window, with the globe at their side. */
   .feed-page:has(> .feed-side) { grid-template-columns: 312px minmax(0, 440px) 312px; } .feed-page > .feed-main { grid-column: 2; }
   .feed-page:has(> .feed-side-comments) { grid-template-columns: minmax(0, 560px) 340px; } .feed-page:has(> .feed-side-comments) > .feed-main { grid-column: 1; }
-  .feed-side, .feed-side.feed-side-comments { display: grid; gap: var(--s4); align-content: start; position: sticky; top: calc(var(--top) + var(--s6)); max-height: calc(100dvh - var(--top) - 48px); overflow-y: auto; scrollbar-width: none; padding-bottom: 24px; }
+  .feed-side, .feed-side.feed-side-comments { display: grid; gap: var(--s4); align-content: start; position: sticky; top: calc(var(--top) + var(--s6)); max-height: calc(100dvh - var(--top) - 24px); overflow-y: auto; scrollbar-width: none; padding-bottom: 48px; mask: linear-gradient(#000 calc(100% - 56px), transparent); }
 }
 /* The name, activity and account over the three feeds, in reach while scrolling. */
 .feed-top { position: sticky; top: var(--top); z-index: 11; margin: calc(-1 * var(--s4) - env(safe-area-inset-top)) calc(-1 * var(--s4)) var(--s1); padding: env(safe-area-inset-top) var(--s4) 0; border-bottom: 1px solid var(--hairline); background: color-mix(in oklab, var(--ground) 82%, transparent); backdrop-filter: blur(20px) saturate(1.8); }
