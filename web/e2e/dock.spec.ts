@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 import { stubFeed } from "./stub";
 
 // The one way around the app at every size, and the black it opens in.
-for (const width of [360, 1440]) test(`the dock goes everywhere at ${width} px`, async ({ page }) => {
+for (const width of [360, 1440]) test(`the dock goes everywhere at ${width} px`, async ({ page, browserName }) => {
+  test.slow(browserName !== "chromium", "glass and globes are drawn in software here");
   await page.setViewportSize({ width, height: 780 });
   await page.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })));
   await stubFeed(page, true);
@@ -27,14 +28,15 @@ for (const width of [360, 1440]) test(`the dock goes everywhere at ${width} px`,
 test.describe("on a first visit", () => {
   test.use({ storageState: { cookies: [], origins: [] }, colorScheme: "light" });
   test("the app is black, and light stays once picked", async ({ page }) => {
+    const look = page.getByRole("radiogroup", { name: "Appearance" });
     const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     await page.goto("/settings");
     expect(await ground()).toBe("rgb(5, 5, 6)");
-    await page.getByRole("radio", { name: "Light" }).click();
+    await look.getByRole("radio", { name: "Light" }).click();
     expect(await ground()).toBe("rgb(238, 241, 245)");
     await page.reload();
     expect(await ground()).toBe("rgb(238, 241, 245)");
-    await page.getByRole("radio", { name: /^(System|Automatic|Device)/ }).click();
+    await look.getByRole("radio", { name: "Automatic" }).click();
     await page.reload();
     expect(await ground()).toBe("rgb(238, 241, 245)");
   });
