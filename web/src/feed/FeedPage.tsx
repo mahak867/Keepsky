@@ -1,6 +1,6 @@
 // The flight feed: photos from people's flights. Reading needs no account.
 import { useEffect } from "react";
-import { go, useQuery, useScreen } from "../app/router";
+import { go, Link, useQuery, useScreen } from "../app/router";
 import * as fmt from "../core/format";
 import { account } from "../store/account";
 import { flights } from "../store/flights";
@@ -8,6 +8,7 @@ import { useStore } from "../store/store";
 import { Button, Empty, Icon, IconButton, MenuButton, Notice, Segmented, useMedia, useNow, useOnline, type MenuItem } from "../ui";
 import { DraftCard } from "./Composer";
 import { draft, write } from "./draft";
+import { StillWindow } from "../flights/window/Window";
 import { compose, open } from "./overlay";
 import { Overlays } from "./Overlays";
 import { Failure, FailureLine, More, PostSkeleton } from "./parts";
@@ -49,6 +50,7 @@ export default function FeedPage() {
   const refresh = () => { scrollTo(0, 0); void load(true); void loadSide(true); void checkUnread(true); };
   const extra: Scope[] = ["routes", "mine"], segments = extra.includes(scope) ? [...MAIN, scope] : MAIN;
   const menu: MenuItem[] = [
+    { label: l.loading ? "Looking for new posts" : "Look for new posts", icon: "refresh", onPick: refresh },
     ...(me ? [
       { label: "Your profile", icon: "user", onPick: () => go(`/people/${me.id}`) },
       { label: "Change your name", icon: "edit", onPick: () => open({ kind: "name" }) },
@@ -66,21 +68,22 @@ export default function FeedPage() {
     <div className="page feed">
       <div className="feed-page">
         <div className="feed-main">
-          <header className="page-head">
-            <h1>Feed</h1>
-            {!shut && <div className="row">
-              <IconButton icon="refresh" label="Refresh" look="filled" size={20} aria-busy={l.loading || undefined} className={l.loading ? "feed-spin" : undefined} onClick={refresh} />
-              <span className="feed-bell"><IconButton icon="bell" label={unread ? `Activity, ${unread > 99 ? "more than 99" : unread} new` : "Activity"} look="filled" size={20} onClick={() => go("/activity")} />{unread > 0 && <span className="badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</span>
-              <MenuButton label={me ? `Feed account, ${me.displayName}` : "Feed account"} icon="user" look="filled" items={menu} />
-              <Button icon="camera" className="feed-new" onClick={compose}>Post</Button>
+          <header className="feed-top">
+            <div className="feed-bar">
+              <Link to="/" className="brand phone-only"><img src="/icons/icon-180.png" alt="" width={30} height={30} />Keepsky</Link>
+              <h1>Feed</h1>
+              {!shut && <div className="row">
+                <span className="feed-bell"><IconButton icon="bell" label={unread ? `Activity, ${unread > 99 ? "more than 99" : unread} new` : "Activity"} size={23} onClick={() => go("/activity")} />{unread > 0 && <span className="badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</span>
+                <MenuButton label={me ? `Feed account, ${me.displayName}` : "Feed account"} icon="user" items={menu} />
+              </div>}
+            </div>
+            {!shut && <div className="feed-scopes">
+              <Segmented label="Which posts to show" value={scope} options={segments.map((id) => ({ id, label: SCOPE_LABEL[id] }))} onChange={show} />
+              <MenuButton label="More feeds" icon="filter" items={extra.map((id) => ({ label: SCOPE_LABEL[id], icon: id === "routes" ? "flights" : "user", onPick: () => show(id) }))} />
             </div>}
           </header>
           {shut ? <Failure problem={{ kind: "off", text: "" }} busy={l.loading} retry={() => void load(true).then(() => { if (!feed.get().lists[listKey(scope, topic)]?.problem) account.set({ status: account.get().me ? "ready" : "none" }); })} /> : (
             <>
-              <div className="feed-scopes">
-                <Segmented label="Which posts to show" value={scope} options={segments.map((id) => ({ id, label: SCOPE_LABEL[id] }))} onChange={show} />
-                <MenuButton label="More feeds" icon="filter" items={extra.map((id) => ({ label: SCOPE_LABEL[id], icon: id === "routes" ? "flights" : "user", onPick: () => show(id) }))} />
-              </div>
               {scope === "foryou" && !aside && <TrendingChips />}
               {scope === "foryou" && topic && aside && <p className="feed-topic"><span>Posts about <b className="code">{topic.key}</b></span><button type="button" className="feed-text-btn" onClick={() => pickTopic(topic)}>Show all posts</button></p>}
               <DraftCard />
@@ -91,6 +94,7 @@ export default function FeedPage() {
                 {l.ids.map((id, i) => <PostCard key={id} id={id} eager={i < 2} />)}
                 {!l.ids.length && (l.problem && !l.loading ? <Failure problem={l.problem} retry={refresh} />
                   : !l.at || l.loading ? <><span className="vh" role="status">Loading posts</span><PostSkeleton /><PostSkeleton ratio={1.6} /></>
+                  : scope === "foryou" && !topic ? <FirstPost />
                   : <Empty icon="feed" title={empty.title} actions={topic ? <Button kind="quiet" onClick={() => pickTopic(topic)}>Show all posts</Button> : scope === "following" ? <Button kind="quiet" onClick={() => pickScope("all")}>See everyone's posts</Button> : scope === "routes" && !routesOf(own).length ? <Button kind="quiet" onClick={() => go("/?add=1")}>Add a flight</Button> : <Button icon="camera" onClick={compose}>Post a photo</Button>}>{empty.body}</Empty>)}
                 {!l.ids.length && !l.loading && scope === "following" && !aside && <People max={5} />}
                 {l.next ? <More onMore={() => void loadMore()} busy={l.more} problem={l.moreProblem} /> : l.ids.length > 3 && !l.saved && <p className="feed-end"><Icon name="check" size={16} />You're all caught up</p>}
@@ -102,6 +106,16 @@ export default function FeedPage() {
       </div>
       <Overlays />
     </div>
+  );
+}
+/** Before anyone has posted: the shape of a post, with a window seat where its photo will be. */
+function FirstPost() {
+  return (
+    <section className="feed-card feed-first" aria-labelledby="feed-first">
+      <div className="feed-photo-box"><StillWindow sky="dusk" /></div>
+      <div className="feed-first-words"><h2 id="feed-first">The first view could be yours</h2><p>Nobody has posted yet. Share a photo from your window seat and it shows here, with its flight.</p></div>
+      <Button icon="camera" onClick={compose}>Post a photo</Button>
+    </section>
   );
 }
 /** Says when the posts on show are a saved copy, or the connection is gone. */

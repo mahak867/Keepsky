@@ -73,6 +73,7 @@ export function FlightsPage({ id }: { id?: string }) {
     <>
       <header className="page-head"><h1>{wide ? "Flights" : "My flights"}</h1><div className="row">
         <IconButton icon="refresh" label="Check for changes" look="filled" className={state.refreshing || link.syncing ? "spin" : undefined} onClick={() => { void refresh(true); void syncNow(true); }} />
+        <span className="phone-only"><IconButton icon="plus" label="Add a flight" look="filled" onClick={() => go("/?add=1")} /></span>
         <SettingsButton />
       </div></header>
       {problem && <Notice icon="offline" tone="warn">{problem.title}. {online ? "" : "Times below are the last ones saved."}</Notice>}

@@ -19,19 +19,27 @@
   --bad: light-dark(#b82a2a, #ff6b6b);
   --bad-soft: light-dark(#c62f2f1a, #ff6b6b24);
   --violet: light-dark(#6a4fc4, #a996ff);
-  --ground: light-dark(#eef1f5, #08090b);
-  --sheet: light-dark(#f4f6f8, #0c0d0f);
-  --card: light-dark(#ffffff, #16181c);
-  --raised: light-dark(#ffffff, #1f2228);
-  --line: light-dark(#d3d9e1, #30353d);
-  --hairline: light-dark(#e1e6ec, #262a31);
+  --ground: light-dark(#eef1f5, #050506);
+  --sheet: light-dark(#f4f6f8, #0a0a0c);
+  --card: light-dark(#ffffff, #141417);
+  --raised: light-dark(#ffffff, #1e1e22);
+  --line: light-dark(#d3d9e1, #35353b);
+  --hairline: light-dark(#e1e6ec, #26262b);
   --ink: light-dark(#0c0d0f, #f3f5f8);
-  --muted: light-dark(#566070, #98a2b1);
+  --muted: light-dark(#566070, #a9aeb8);
   --gate-tile: light-dark(#0c0d0f, #1f2228);
   --gate-edge: light-dark(transparent, #30353d);
   --glass: light-dark(#ffffffe0, #16181cdb);
   --shadow: 0 1px 2px light-dark(#141c2d0f, #00000080), 0 6px 18px light-dark(#141c2d12, #00000059);
   --lift: 0 2px 5px light-dark(#141c2d14, #0000008c), 0 18px 44px light-dark(#141c2d24, #0000008c);
+  /* Black gloss: polished glass over black, lit along its top edge. For cards and the dock, never one inside another. */
+  --gloss: linear-gradient(180deg, light-dark(#ffffff, #1c1c20c7), light-dark(#f8fafc, #0a0a0ceb));
+  --gloss-line: light-dark(#d9dfe7, #ffffff14);
+  --gloss-edge: inset 0 1px 0 light-dark(#ffffff, #ffffff38), inset 0 -1px 0 light-dark(#0b12200a, #000000d9);
+  --gloss-drop: 0 20px 40px -10px light-dark(#141c2d33, #000000d9);
+  /* What sits on a pane of gloss: a tint, not a second pane. */
+  --chip: light-dark(#0b12200d, #ffffff12);
+  --chip-line: light-dark(#0b122014, #ffffff1f);
   /* A pressable surface catches light along its top edge. */
   --edge: inset 0 1px 0 light-dark(#ffffff3d, #ffffff29);
 
@@ -54,8 +62,11 @@
 
   --snappy: 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
   --smooth: 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --tabbar: calc(76px + env(safe-area-inset-bottom));
-  --rail: 232px;
+  /* A light spring, for things that lift. */
+  --spring: 520ms linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  /* What the dock covers at the foot of a page, and the bar along the top of a computer's. */
+  --dock: calc(104px + env(safe-area-inset-bottom));
+  --top: 0px;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

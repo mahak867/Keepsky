@@ -65,8 +65,21 @@ const SHOTS: Shot[] = [
   ["30-sun-day", "/", me], ["31-sun-night", "/", me], ["32-sun-edge", "/", satellite], ["33-sun-rise", "/", satellite], ["34-sun-noon-globe", "/", satellite],
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await satellite(p); }],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
+  // The black gloss feed. Its sample photos are the app's own window views, so a picture shows real light and not a drawing.
+  ["70-gloss-feed", "/feed", real],
+  ["71-gloss-further", "/feed", async (p) => { await real(p); await p.evaluate(() => document.querySelectorAll("article")[1]!.scrollIntoView()); await p.waitForTimeout(900); }],
+  ["72-gloss-empty", "/feed", async (p) => { await p.route("**/v1/social/posts*", (r) => r.fulfill({ json: { posts: [], next: null } })); await p.route("**/v1/social/trending*", (r) => r.fulfill({ json: { airports: [], aircraft: [], hours: 24, computedAt: null } })); await p.route("**/v1/social/profiles/suggested*", (r) => r.fulfill({ json: { accounts: [] } })); await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.includes("feed")) localStorage.removeItem(k); }); await p.reload(); await p.waitForTimeout(2000); }],
+  ["73-gloss-new-post", "/feed", async (p) => { await p.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Post photo" }).click(); await p.getByRole("dialog").waitFor(); await p.locator('input[type="file"]').setInputFiles("src/flights/window/sky-sun.webp"); await p.waitForTimeout(1200); }],
+  ["74-gloss-post", "/feed/POST", real],
+  ["75-gloss-flights", "/", async (p) => { await p.waitForTimeout(3000); }],
+  ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
+async function real(p: Page) {
+  const sky = Object.fromEntries(["sunriseWing", "nightCity", "snowPeaks", "tailAtGate", "coastline", "cloudTops"].map((k, i) => [k, ["dusk", "night", "day", "sun", "sun", "day"][i]!]));
+  await p.route(/\/ph\//, (r) => { const k = Object.keys(sky).find((x) => r.request().url().includes(x)); return k ? r.fulfill({ path: `src/flights/window/sky-${sky[k]}.webp` }) : r.fallback(); });
+  await p.reload(); await p.waitForTimeout(1800);
+}
 const SIZES = { phone: { width: 390, height: 844, scale: 2, touch: true }, computer: { width: 1440, height: 900, scale: 1, touch: false }, videophone: { width: 390, height: 844, scale: 3, touch: true }, videoscreen: { width: 1600, height: 900, scale: 2, touch: false } } as const;
 
 for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "dark"] as const) for (const [name, path, act] of SHOTS) {
