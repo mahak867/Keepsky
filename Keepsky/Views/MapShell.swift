@@ -4,18 +4,26 @@ import MapKit
 // MARK: - Sections and detents
 
 enum ShellTab: String, CaseIterable, Identifiable {
-    case flights, friends, passport
+    case feed, flights, sky, passport, friends
+    /// The places in the dock. Friends opens from the feed.
+    static let dock: [ShellTab] = [.feed, .flights, .sky, .passport]
     var id: String { rawValue }
+    /// Pages that fill the screen; the others are a sheet over the Earth.
+    var fillsScreen: Bool { self == .feed || self == .sky }
     var title: String {
         switch self {
-        case .flights: return String(localized: "My Flights")
+        case .feed: return String(localized: "Feed")
+        case .flights: return String(localized: "Flights")
+        case .sky: return String(localized: "Sky")
         case .friends: return String(localized: "Friends")
         case .passport: return String(localized: "Passport")
         }
     }
     var symbol: String {
         switch self {
+        case .feed: return "photo.on.rectangle.angled"
         case .flights: return "airplane.departure"
+        case .sky: return "scope"
         case .friends: return "person.2.fill"
         case .passport: return "globe.europe.africa.fill"
         }
@@ -52,11 +60,11 @@ struct MapShell: View {
     @State private var now = Date()
     @State private var showSearch = false
     @State private var showSettings = false
+    @State private var composing = false
     /// The flight opened from the list, through the window.
     @State private var opened: OpenedFlight?
     @StateObject private var opener = FlightOpener()
     @GestureState private var dragY: CGFloat = 0
-    @Namespace private var tabNS
     /// Which airports print their code on the map, and how many nearby airports each code stands for. Nil until the
     /// map has been measured, when every airport shows its own code.
     @State private var labelCounts: [String: Int]?
@@ -75,6 +83,7 @@ struct MapShell: View {
             case .flights: return flightsDetent
             case .friends: return friendsDetent
             case .passport: return passportDetent
+            case .feed, .sky: return .full
             }
         }
         nonmutating set {
@@ -82,6 +91,7 @@ struct MapShell: View {
             case .flights: flightsDetent = newValue
             case .friends: friendsDetent = newValue
             case .passport: passportDetent = newValue
+            case .feed, .sky: break
             }
         }
     }
@@ -90,6 +100,7 @@ struct MapShell: View {
         ShellActions(
             openSettings: { showSettings = true },
             openSearch: { showSearch = true },
+            openFriends: { tab = .friends },
             showOnMap: { flights in setMapFlights(flights) },
             isShell: true
         )
@@ -107,8 +118,12 @@ struct MapShell: View {
                     let metrics = Metrics(size: full, topInset: insets.top,
                                           peekFraction: peekFraction, strip: stripHeight)
                     ZStack(alignment: .topLeading) {
-                        mapStyleButton(metrics: metrics)
-                        sheet(metrics: metrics, bottomInset: insets.bottom)
+                        if tab.fillsScreen {
+                            page(insets: insets)
+                        } else {
+                            mapStyleButton(metrics: metrics)
+                            sheet(metrics: metrics, bottomInset: insets.bottom)
+                        }
                         tabBar(bottomInset: insets.bottom)
                     }
                     .frame(width: full.width, height: full.height, alignment: .topLeading)
@@ -124,6 +139,7 @@ struct MapShell: View {
         .sheet(isPresented: $showSearch) {
             AddFlightView().presentationDetents([.large])
         }
+        .sheet(isPresented: $composing) { FeedComposer().environmentObject(model) }
         .sheet(isPresented: $showSettings) {
             NavigationStack { ShellSettingsSheet() }
         }
@@ -207,11 +223,24 @@ struct MapShell: View {
             case .flights: FlightsView()
             case .friends: FriendsView()
             case .passport: PassportView()
+            case .feed, .sky: EmptyView()
             }
         }
         .id(tab)
         .transition(.opacity)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// The feed and the sky, edge to edge under the dock.
+    private func page(insets: EdgeInsets) -> some View {
+        Group {
+            if tab == .sky { SkyView(sample: ScreenshotScenario.isActive) } else { NavigationStack { FlightFeedView() } }
+        }
+        .environment(\.shell, actions)
+        .safeAreaPadding(.top, insets.top)
+        .safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barLift(bottomInset: insets.bottom) + barHeight + 12) }
+        .background(Theme.sheet)
+        .transition(.opacity)
     }
 
     private func grabber(metrics m: Metrics) -> some View {
@@ -268,30 +297,16 @@ struct MapShell: View {
     private func tabBar(bottomInset: CGFloat) -> some View {
         VStack {
             Spacer(minLength: 0)
-            KeepskyGlassGroup(spacing: 12) {
-                HStack(spacing: 12) {
-                    HStack(spacing: 2) {
-                        ForEach(ShellTab.allCases) { t in tabItem(t) }
-                    }
-                    .padding(4)
-                    .keepskyGlass(in: Capsule(), interactive: true)
-
-                    Button {
-                        showSearch = true
-                    } label: {
-                        Image(systemName: "magnifyingglass")
-                            .font(.title3.weight(.semibold))
-                            .frame(width: barHeight, height: barHeight)
-                            .contentShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .keepskyGlass(in: Circle(), interactive: true)
-                    .accessibilityLabel("Search flights")
-                    .accessibilityIdentifier("shell.search")
-                    // The bar stops growing at xLarge; a long press shows it big for people using larger text.
-                    .accessibilityShowsLargeContentViewer { Label("Search flights", systemImage: "magnifyingglass") }
-                }
+            HStack(alignment: .bottom, spacing: 0) {
+                ForEach(ShellTab.dock.prefix(2)) { t in tabItem(t) }
+                postItem
+                ForEach(ShellTab.dock.suffix(2)) { t in tabItem(t) }
             }
+            .padding(.horizontal, 6)
+            .frame(height: barHeight + 10, alignment: .bottom)
+            .background { DockGlass() }
+            .frame(maxWidth: 440)
+            .frame(maxWidth: .infinity)
             .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .padding(.horizontal, 16)
             .padding(.bottom, barLift(bottomInset: bottomInset))
@@ -299,33 +314,57 @@ struct MapShell: View {
     }
 
     private func tabItem(_ t: ShellTab) -> some View {
-        let selected = tab == t
+        let selected = tab == t || (t == .feed && tab == .friends)
         return Button {
             guard tab != t else { return }
             withAnimation(Theme.Motion.resolve(Theme.Motion.snappy, reduceMotion: reduceMotion)) { tab = t }
         } label: {
-            VStack(spacing: 3) {
-                Image(systemName: t.symbol).font(.system(size: 20, weight: .semibold))
-                Text(t.title).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            VStack(spacing: 4) {
+                Image(systemName: t.symbol).font(.system(size: 21, weight: selected ? .semibold : .regular))
+                    .symbolVariant(selected ? .fill : .none)
+                    .shadow(color: .white.opacity(selected ? 0.4 : 0), radius: 7)
+                    .frame(height: 26)
+                Text(t.title).font(.caption2.weight(selected ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                // Where you are: a small light under the name.
+                Capsule().fill(Color.primary).frame(width: 16, height: 3)
+                    .shadow(color: .white.opacity(0.8), radius: 5)
+                    .scaleEffect(x: selected ? 1 : 0.01).opacity(selected ? 1 : 0)
             }
-            .foregroundStyle(selected ? Theme.sky : Color.primary.opacity(contrast == .increased ? 1 : 0.78))
-            .frame(maxWidth: .infinity, minHeight: barHeight - 8)
-            .padding(.horizontal, 10)
-            .background {
-                if selected {
-                    // A cyan tint, not a dark blob: it reads as selected on the light glass too.
-                    Capsule().fill(Theme.sky.opacity(contrast == .increased ? 0.26 : 0.16))
-                        .overlay(Capsule().strokeBorder(Theme.sky.opacity(0.28), lineWidth: 0.5))
-                        .matchedGeometryEffect(id: "tabPill", in: tabNS)
-                }
-            }
-            .contentShape(Capsule())
+            .foregroundStyle(selected || contrast == .increased ? Color.primary : Theme.muted)
+            .padding(.bottom, 6)
+            .frame(maxWidth: .infinity, minHeight: barHeight, alignment: .bottom)
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DockLift())
         .accessibilityLabel(t.title)
         .accessibilityIdentifier("tab.\(t.rawValue)")
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityShowsLargeContentViewer { Label(t.title, systemImage: t.symbol) }
+    }
+
+    /// Raised in the middle of the dock: a new post.
+    private var postItem: some View {
+        Button { composing = true } label: {
+            VStack(spacing: 4) {
+                Image(systemName: "plus").font(.system(size: 24, weight: .medium)).foregroundStyle(.white)
+                    .frame(width: 54, height: 54)
+                    .background(LinearGradient(colors: [Color(UIColor(hex: 0x4B4B52)), Color(UIColor(hex: 0x1A1A1E)), Color(UIColor(hex: 0x111114))], startPoint: .top, endPoint: .bottom),
+                                in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous)
+                        .strokeBorder(LinearGradient(colors: [.white.opacity(0.5), .white.opacity(0.1)], startPoint: .top, endPoint: .bottom), lineWidth: 1))
+                    .shadow(color: .black.opacity(0.6), radius: 10, y: 8)
+                Text("Post photo").font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+                Color.clear.frame(width: 16, height: 3)
+            }
+            .foregroundStyle(contrast == .increased ? Color.primary : Theme.muted)
+            .padding(.bottom, 6)
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(DockLift())
+        .accessibilityLabel("Post a photo")
+        .accessibilityIdentifier("feed.compose")
+        .accessibilityShowsLargeContentViewer { Label("Post a photo", systemImage: "plus") }
     }
 
     // MARK: Map
@@ -523,5 +562,38 @@ private struct ShellSettingsSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
+    }
+}
+
+/// The dock's pane: black glass over whatever passes under it, lit along its top edge.
+private struct DockGlass: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous), solid = reduceTransparency || contrast == .increased
+        ZStack {
+            if solid { shape.fill(Theme.card) } else {
+                shape.fill(.ultraThinMaterial)
+                shape.fill(LinearGradient(colors: scheme == .dark ? [Color(UIColor(hex: 0x2A2A30)).opacity(0.7), Color(UIColor(hex: 0x0E0E11)).opacity(0.86)] : [.white.opacity(0.8), .white.opacity(0.9)],
+                                          startPoint: .top, endPoint: .bottom))
+            }
+            shape.strokeBorder(LinearGradient(colors: scheme == .dark ? [.white.opacity(0.32), .white.opacity(0.08)] : [.white, Theme.line], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(scheme == .dark ? 0.7 : 0.18), radius: 20, y: 12)
+        .accessibilityHidden(true)
+    }
+}
+
+/// An icon rises a little under the thumb.
+private struct DockLift: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func makeBody(configuration: Configuration) -> some View {
+        let up = configuration.isPressed && !reduceMotion
+        return configuration.label
+            .offset(y: up ? -6 : 0)
+            .scaleEffect(up ? 1.08 : 1, anchor: .bottom)
+            .animation(.spring(response: 0.32, dampingFraction: 0.55), value: configuration.isPressed)
     }
 }

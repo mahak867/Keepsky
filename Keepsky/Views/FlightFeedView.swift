@@ -48,6 +48,7 @@ struct FlightFeedView: View {
     /// The profile pushed from a post's author or the account menu (FeedProfileView.swift).
     @State private var profileFor: FeedAuthor?
     @Environment(\.openURL) private var openURL
+    @Environment(\.shell) private var shell
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// What to do once a display name is set (a like or a follow tapped before there was an account).
     @State private var afterName: (() -> Void)?
@@ -127,8 +128,16 @@ struct FlightFeedView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if isAvailable { FeedActivityButton { showsActivity = true } }
                 }
+                if shell.isShell {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { shell.openFriends() } label: { Image(systemName: "person.2") }
+                            .accessibilityLabel(Text("Friends"))
+                            .accessibilityIdentifier("tab.friends")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
-                    if isAvailable {
+                    // In the shell the dock's + does this.
+                    if isAvailable && !shell.isShell {
                         Button { composing = true } label: {
                             Image(systemName: "plus.circle.fill").font(.title3).foregroundStyle(Theme.route)
                         }
@@ -485,9 +494,8 @@ struct FeedPostCard: View {
                 .padding(.bottom, 4)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Self.corner, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Self.corner, style: .continuous).strokeBorder(Theme.hairline, lineWidth: 0.5))
+        .gloss(Self.corner)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("feed.post.\(post.id)")
     }

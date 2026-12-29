@@ -28,11 +28,11 @@ enum Theme {
     static let ok = dyn(0x17683F, 0x66CF99)
     static let warn = dyn(0x94480A, 0xF1B27A)
     static let bad = dyn(0xB82A2A, 0xFF6B6B)
-    static let card = dyn(0xFFFFFF, 0x16181C)
-    static let ground = dyn(0xEEF1F5, 0x08090B)
+    static let card = dyn(0xFFFFFF, 0x141417)
+    static let ground = dyn(0xEEF1F5, 0x050506)
     // Increase Contrast: darker (light mode) or brighter (dark mode) secondary text and dividers.
-    static let line = dyn(0xD3D9E1, 0x30353D, highContrast: 0x9AA5B4, 0x5D6878)
-    static let muted = dyn(0x566070, 0x98A2B1, highContrast: 0x38424F, 0xC3CCD8)
+    static let line = dyn(0xD3D9E1, 0x35353B, highContrast: 0x9AA5B4, 0x5D6878)
+    static let muted = dyn(0x566070, 0xA9AEB8, highContrast: 0x38424F, 0xC3CCD8)
     /// Gate tile: near-black on light; in dark mode a raised tile with a pale edge (`GateBadge`), so it stands apart
     /// from the cards without the glare of a white block at night. White on it is over 14:1 in both.
     static let gateTile = dyn(0x0C0D0F, 0x262A31)
@@ -59,6 +59,64 @@ extension UIColor {
     }
 }
 
+// MARK: - Black gloss
+
+/// Black unless someone picks light, or asks to follow the iPhone. The same choice as on the website.
+enum Appearance: String, CaseIterable, Identifiable {
+    case black, light, automatic
+    static let key = "look.appearance"
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .black: return String(localized: "Black")
+        case .light: return String(localized: "Light")
+        case .automatic: return String(localized: "Automatic")
+        }
+    }
+    /// Screenshot runs pick light or dark on the simulator, so they aren't overridden.
+    var scheme: ColorScheme? {
+        guard !ScreenshotScenario.isActive else { return nil }
+        switch self {
+        case .black: return .dark
+        case .light: return .light
+        case .automatic: return nil
+        }
+    }
+}
+
+/// One pane of polished black glass: lit along its top edge, darker at the foot. For cards and the dock only, and
+/// never one inside another; what sits on it is a tint. In light it is a plain white card.
+private struct GlossPane: ViewModifier {
+    var corner: CGFloat
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: corner, style: .continuous)
+        content
+            .background {
+                if scheme == .dark {
+                    shape.fill(LinearGradient(colors: [Color(UIColor(hex: 0x1C1C20)), Color(UIColor(hex: 0x0A0A0C))], startPoint: .top, endPoint: .bottom))
+                } else {
+                    shape.fill(Theme.card)
+                }
+            }
+            .overlay {
+                if scheme == .dark {
+                    shape.strokeBorder(LinearGradient(stops: [.init(color: .white.opacity(contrast == .increased ? 0.6 : 0.3), location: 0),
+                                                              .init(color: .white.opacity(contrast == .increased ? 0.4 : 0.1), location: 0.12),
+                                                              .init(color: .white.opacity(contrast == .increased ? 0.4 : 0.07), location: 1)],
+                                                      startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+}
+
+extension View {
+    func gloss(_ corner: CGFloat) -> some View { modifier(GlossPane(corner: corner)) }
+}
+
 // MARK: - Components
 
 struct Card<Content: View>: View {
@@ -82,7 +140,7 @@ struct Card<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .gloss(22)
     }
 }
 

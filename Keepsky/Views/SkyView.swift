@@ -90,6 +90,7 @@ struct SkyView: View {
 
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.shell) private var shell
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var sensors = SkySensors()
@@ -216,8 +217,10 @@ struct SkyView: View {
             .toolbarBackground(SkyAmbient.bar, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Done")) { dismiss() }
+                if !shell.isShell {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Done")) { dismiss() }
+                    }
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showAR = true } label: {

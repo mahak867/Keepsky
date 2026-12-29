@@ -8,9 +8,9 @@ import UIKit
 /// Original to Keepsky; see docs/DESIGN.md.
 extension Theme {
     /// Sheet surface that sits over the full-screen map.
-    static let sheet = dyn(0xF4F6F8, 0x0C0D0F)
+    static let sheet = dyn(0xF4F6F8, 0x070708)
     /// Hairline separators on the sheet.
-    static let hairline = dyn(0xE1E6EC, 0x262A31)
+    static let hairline = dyn(0xE1E6EC, 0x26262B)
     /// Premium accent for small labels and highlights.
     static let gold = dyn(0x8A6414, 0xE8C27A)
     /// Big secondary numerals (countdown gutter).
@@ -428,6 +428,8 @@ extension EnvironmentValues {
 struct ShellActions {
     var openSettings: () -> Void = {}
     var openSearch: () -> Void = {}
+    /// Friends, one tap from the feed.
+    var openFriends: () -> Void = {}
     /// Flights the backdrop map should draw for the current section.
     var showOnMap: ([Flight]) -> Void = { _ in }
     /// True when the screen is hosted in the map-first shell (iPhone); false in the iPad split view.
