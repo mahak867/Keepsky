@@ -12,9 +12,11 @@ const sunny = async (p: Page) => { await p.locator(".sun").evaluate((e) => e.scr
 /** Pictures that need a person's own trips, at a set time. */
 const OWN = /^5\d-/;
 const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(4000); };
+/** Amsterdam to Barcelona, as the map frames it, and then closer. */
+const europe = (closer: number) => async (p: Page) => { await p.getByRole("link", { name: /HY 702/ }).first().click(); await toMap(p); await satellite(p); for (let i = 0; i < closer; i++) { await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700); } await p.waitForTimeout(5000); };
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
-const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30" };
+const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
 const SHOTS: Shot[] = [
   ["50-year-strip", "/passport", async (p) => { await p.locator(".year-strip").evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(1500); }],
   ["51-year-card", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(2500); }],
@@ -64,6 +66,7 @@ const SHOTS: Shot[] = [
   // Real sunlight at set moments: noon, night and sunset over India, and the sun coming out from behind the Earth.
   ["30-sun-day", "/", me], ["31-sun-night", "/", me], ["32-sun-edge", "/", satellite], ["33-sun-rise", "/", satellite], ["34-sun-noon-globe", "/", satellite],
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await satellite(p); }],
+  ["60-sharp-night", "/", europe(0)], ["61-sharp-night-closer", "/", europe(1)], ["62-sharp-day", "/", europe(0)], ["63-sharp-day-closer", "/", europe(1)],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
@@ -98,14 +101,17 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
 // saved as web/public/early/share.jpg.
 const SCENES: [string, number | string][] = [["load", -1], ["open", 0], ["one", 0.2], ["two-a", 0.45], ["two-b", 0.54], ["three", 0.7], ["front", 0.9], ["band", 1], ["claims", ".claims"], ["inside", ".cards"], ["figures", ".figures"], ["views", ".views"], ["everything", "#everything"], ["soon", "#coming-soon"], ["offer", ".offer"], ["faq", ".faq"], ["mail", "#your-email"], ["end", ".closing"], ["foot", "bottom"], ["join", "join"], ["error", "error"], ["joined", "joined"], ["premium", "premium"]];
 const LAUNCH = { computer: { width: 1440, height: 900, scale: 1, touch: false }, laptop: { width: 1366, height: 641, scale: 1, touch: false }, tablet: { width: 768, height: 1024, scale: 1, touch: true }, phone: { width: 390, height: 844, scale: 1.5, touch: true }, narrow: { width: 360, height: 640, scale: 1.5, touch: true }, still: { width: 1440, height: 900, scale: 1, touch: false }, stillphone: { width: 390, height: 844, scale: 1.5, touch: true }, share: { width: 1200, height: 630, scale: 1, touch: false } };
-for (const [size, s] of Object.entries(LAUNCH)) if (only.test(`30-launch-${size}`)) test(`30-launch-${size}`, async ({ browser }) => {
+// The opening at each time of day, as "<size>-<hour>"; every other picture arrives at sunrise.
+const HOURS = ["day", "sunset", "night"], AT_HOUR = Object.fromEntries((["computer", "phone", "laptop", "tablet", "still", "stillphone"] as const).flatMap((k) => HOURS.map((h) => [`${k}-${h}`, LAUNCH[k]])));
+for (const [size, s] of Object.entries({ ...LAUNCH, ...AT_HOUR })) if (only.test(`30-launch-${size}`)) test(`30-launch-${size}`, async ({ browser }) => {
   test.setTimeout(240_000);
   const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", reducedMotion: size.startsWith("still") ? "reduce" : "no-preference" }), p = await c.newPage();
   p.on("console", (m) => { if (m.type() !== "log") console.log(`LAUNCH ${size} ${m.type()}: ${m.text()}`); }); p.on("pageerror", (e) => console.log(`LAUNCH ${size} error: ${e.message}`));
   await p.route("**/v1/early", (r) => r.fulfill({ json: { ok: true } }));
-  await p.goto("/early-access", { waitUntil: "commit" });
+  const hour = HOURS.find((h) => size.endsWith(`-${h}`)); await p.goto(`/early-access#${hour ?? "sunrise"}`, { waitUntil: "commit" });
   const shot = (n: string, i: number) => p.screenshot({ path: `screens/30-launch-${size}-${String(i).padStart(2, "0")}-${n}.jpg`, type: "jpeg", quality: 76, timeout: 60_000 });
   for (const [i, [n, at]] of SCENES.entries()) {
+    if (hour && typeof at !== "number") break;
     if (at === -1) { await p.waitForTimeout(900); if (size !== "share") await shot(n, i); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(3500); continue; }
     if (size.startsWith("still") && typeof at === "number" && at > 0 && at < 1) continue;
     if (at === "join") { await p.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await p.waitForTimeout(900); await shot(n, i); continue; }
