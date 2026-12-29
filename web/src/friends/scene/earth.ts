@@ -2,9 +2,10 @@
 // that planes and contrails can pass behind. The light is worked out as in map/earth.ts.
 import { AddEquation, BackSide, CustomBlending, LinearMipmapLinearFilter, Matrix3, Mesh, NoColorSpace, OneFactor, RepeatWrapping, ShaderMaterial, SphereGeometry, Texture, Vector3 } from "three";
 import { subsolarPoint } from "../../core/geo";
+import { EDITION } from "../../map/earth";
 
 const picture = async (name: string): Promise<Texture> => {
-  const r = await fetch(`/data/satellite/${name}.webp`);
+  const r = await fetch(`/data/satellite/${name}.webp?v=${EDITION}`);
   if (!r.ok) throw new Error(name);
   const t = new Texture(await createImageBitmap(await r.blob()));
   t.flipY = false; t.colorSpace = NoColorSpace; t.wrapS = RepeatWrapping; t.minFilter = LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true;
