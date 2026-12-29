@@ -200,12 +200,12 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
 
 // The launch page's phone, 440 by 956 points: the size of the 3D phone's screen.
 const APP: [string, string, string, ((p: Page) => Promise<unknown>)?][] = [
-  ["flights", "13:30", "/", async (p) => { await p.waitForTimeout(5000); }],
+  ["flights", "10:00", "/", async (p) => { await p.waitForTimeout(5000); }],
   ["add", "13:30", "/?add=1", async (p) => { await p.waitForTimeout(3000); }],
   ["window", "11:20", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(3000); }],
   ["window-day", "13:30", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(3000); }],
-  ["side", "13:30", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(1200); await sunny(p); }],
-  ["pass", "13:30", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.getByRole("button", { name: /^Keepsake pass/ }).click(); await p.waitForTimeout(2500); }],
+  ["side", "10:00", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(1200); await sunny(p); }],
+  ["pass", "10:00", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.getByRole("button", { name: /^Keepsake pass/ }).click(); await p.waitForTimeout(2500); }],
   ["passport", "13:30", "/passport", async (p) => { await p.waitForTimeout(5000); }],
   ["globe", "13:30", "/passport", async (p) => { await p.locator(".rmap").first().evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(6000); }],
   ["year", "13:30", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(5000); }],
