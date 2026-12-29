@@ -2,18 +2,18 @@
 // lit by the real sun. Drawn only when something changes.
 import { Pace } from "./pace";
 import {
-  CanvasTexture, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
+  AdditiveBlending, CanvasTexture, MeshStandardMaterial, Points, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
   LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
 } from "three";
-import { cloud, curtain, dome, land, ribbon, shadow } from "./glsl";
+import { cloud, curtain, dome, lamp, land, ribbon, shadow } from "./glsl";
 import { lightFor } from "./light";
-import { cutOut } from "./anywhere";
+import { cutOut, lampsOut } from "./anywhere";
 import { Pane } from "./pane";
 import { pictures, pose } from "./pictures";
-import { loadModel, paintedCopy } from "./planes";
+import { loadModel, paintedCopy, type Model } from "./planes";
 
 export interface Craft { id: string; model: string | null; accent: number; /** Kilometres east, up and north of you. */ x: number; y: number; z: number; track: number | null; /** Degrees nose up. */ pitch: number; trail: [number, number, number][]; chosen: boolean }
-export interface Pack { far?: string; near?: string; high?: string; /** Highest ground, km. */ top: number; /** Kilometres east and north from the land's middle to where you are. */ shift?: [number, number]; /** No land of its own: a cut from the world picture round here. */ world?: { lat: number; lon: number } }
+export interface Pack { /** The land's middle. */ lat?: number; lon?: number; far?: string; near?: string; high?: string; /** Highest ground, km. */ top: number; /** Kilometres east and north from the land's middle to where you are. */ shift?: [number, number]; /** No land of its own: a cut from the world picture round here. */ world?: { lat: number; lon: number } }
 export interface Shot { sun: { bearing: number; up: number }; kind?: "clear" | "rain" | "snow" | "fog"; /** 0 to 1. */ rain: number; cloud: number; wind: { from: number; kmh: number } }
 export interface Seen { id: string; x: number; y: number; /** Half its size on the screen. */ r: number; behind: boolean }
 /** Kilometres from the middle to the edge of the wide land, of the sharp land, and of the clouds. */
@@ -39,7 +39,7 @@ function noisePicture(n = 256): DataTexture {
   return t;
 }
 interface Line { mesh: Mesh; mat: ShaderMaterial }
-interface Flying { spec: Craft; body: Group; shade: Mesh; shadeMat: ShaderMaterial; trail: Line; drop: Line; model: string | null; length: number; reach: number; loaded: boolean }
+interface Flying { spec: Craft; body: Group; shade: Mesh; shadeMat: ShaderMaterial; trail: Line; drop: Line; model: string | null; length: number; reach: number; loaded: boolean; lamps?: Points }
 
 export class World {
   readonly camera = new PerspectiveCamera(38, 1, 0.5, 900);
@@ -58,13 +58,13 @@ export class World {
   // Rain only: the picture goes to `whole` first, then through the glass.
   private whole: WebGLRenderTarget | null = null; private pane: Pane;
   /** Which way is down on the glass. */ get lean() { return this.pane.lean; } set lean(to) { this.pane.lean = to; }
-  constructor(canvas: HTMLCanvasElement, pack: Pack, private calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}) {
+  constructor(canvas: HTMLCanvasElement, private pack: Pack, private calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}) {
     this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
       noise: { value: noise as Texture }, zenith: { value: new Color() }, horizon: { value: new Color() }, sunColour: { value: new Color() }, sunAt: { value: new Vector3(0, 1, 0) }, power: { value: 1 }, rain: { value: 0 }, fog: { value: 0 }, fill: { value: 1 }, ground: { value: 1 }, cover: { value: 0.3 }, time: { value: 0 }, wind: { value: new Vector2() },
-      far_: { value: blank as Texture }, near_: { value: blank as Texture }, high: { value: flat0 as Texture }, half_: { value: HALF }, inner: { value: INNER }, top: { value: pack.top }, shift: { value: new Vector2(...(pack.shift ?? [0, 0])) }, soft: { value: pack.world ? 1 : 0 }, dpr: { value: 1 },
+      far_: { value: blank as Texture }, near_: { value: blank as Texture }, high: { value: flat0 as Texture }, half_: { value: HALF }, inner: { value: INNER }, top: { value: pack.top }, shift: { value: new Vector2(...(pack.shift ?? [0, 0])) }, soft: { value: pack.world ? 1 : 0 }, lamps: { value: flat0 as Texture }, night: { value: 0 }, dpr: { value: 1 },
     };
     const u = this.u; this.smallSun.position.set(-0.7, 0.9, 0.8); this.small.add(this.smallSun, this.smallSky);
     this.dome = new Mesh(new SphereGeometry(1, 40, 24), new ShaderMaterial({ vertexShader: dome.vertex, fragmentShader: dome.fragment, uniforms: u, side: DoubleSide, depthWrite: false })); this.dome.frustumCulled = false; this.dome.renderOrder = -9;
@@ -112,7 +112,20 @@ export class World {
     if (key !== this.envFor) { this.envFor = key; const air = new Scene(), d = new Mesh(this.dome.geometry, this.dome.material); d.frustumCulled = false; air.add(d); this.env?.dispose(); this.env = this.pm.fromScene(air, 0.01, 0.1, 900); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill; }
     // By night a plane still catches a little moonlight, or nobody could see it.
     const dark = 1 - Math.min(1, l.power / 0.7); this.sun.intensity += dark * 0.9; if (dark > 0) this.sun.color.lerp(new Color(0xbfd2ff), dark); this.sky.intensity += dark * 0.55; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill + dark * 0.9;
+    // The lights come on as the sun goes. Their picture is fetched the first time it is dark.
+    this.dark = Math.max(0, Math.min(1, (3 - s.sun.up) / 8)); u.night.value = this.dark * (1 - 0.35 * s.rain) * (1 - 0.8 * fog); this.shine.strength.value = Math.max(0, Math.min(1, (8 - s.sun.up) / 9));
+    if (this.dark > 0) { this.sky.color.lerp(new Color(0xb9c9ea), this.dark * 0.85); this.sky.groundColor.lerp(new Color(0x8a6a48), this.dark * 0.7); this.sun.intensity += this.dark * 1.3; this.sky.intensity += this.dark * 1.2; }
+    const { lat, lon } = this.pack.world ?? this.pack;
+    if (this.dark > 0 && !this.lit && lat !== undefined && lon !== undefined) { this.lit = true; void lampsOut({ lat, lon }, HALF).then((c) => { if (this.ended) return; u.lamps.value = pixel(new CanvasTexture(c), false); this.ask(); }, () => { this.lit = false; }); }
+    for (const f of this.crafts.values()) this.windows(f);
     this.ask();
+  }
+  /** 0 by day, 1 by night. */ private dark = 0; private lit = false;
+  private shine = { size: { value: 20 }, strength: { value: 0 }, time: { value: 0 } };
+  private windows(f: Flying): void { f.body.traverse((x) => { if (x instanceof Mesh) { const m = x.material as MeshStandardMaterial; if (m.name === "dark") m.emissiveIntensity = this.dark * 0.85; } }); }
+  private lampsOn(m: Model): Points {
+    const g = new BufferGeometry(); g.setAttribute("position", new BufferAttribute(new Float32Array(m.lamps.flat()), 3)); g.setAttribute("which", new BufferAttribute(new Float32Array([0, 1, 2, 3]), 1));
+    const p = new Points(g, new ShaderMaterial({ vertexShader: lamp.vertex, fragmentShader: lamp.fragment, uniforms: { ...this.shine, size: { value: 20 } }, transparent: true, depthWrite: false, blending: AdditiveBlending })); p.frustumCulled = false; p.renderOrder = 7; return p;
   }
   /** Hangs the rain under the thickest cloud. */
   private hang(): void {
@@ -135,7 +148,7 @@ export class World {
       f.spec = c;
       if (c.model && f.model !== c.model) {
         const mine = f; mine.model = c.model;
-        void loadModel(c.model).then((m) => { if (mine.model !== c.model || this.ended) return; const o = paintedCopy(m, c.accent); mine.body.clear(); mine.body.add(o); mine.length = m.length; mine.reach = m.reach; mine.loaded = true; mine.shadeMat.uniforms["shape"]!.value = this.shapeOf(c.model!, m.root); this.ask(); }, () => undefined);
+        void loadModel(c.model).then((m) => { if (mine.model !== c.model || this.ended) return; const o = paintedCopy(m, c.accent); mine.body.clear(); mine.lamps = this.lampsOn(m); mine.body.add(o, mine.lamps); this.windows(mine); mine.length = m.length; mine.reach = m.reach; mine.loaded = true; mine.shadeMat.uniforms["shape"]!.value = this.shapeOf(c.model!, m.root); this.ask(); }, () => undefined);
       }
       f.body.rotation.set(0, 0, 0); f.body.rotation.order = "YXZ"; const a = (c.track ?? 0) * DEG; f.body.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); f.body.rotation.z = -c.pitch * DEG;
       this.draw(f.trail, [...c.trail.map(([x, y, z]): [number, number, number] => [x, y, -z]), [c.x, c.y, -c.z]], (t) => t * t * 0.9);
@@ -168,7 +181,7 @@ export class World {
     const t = performance.now();
     if (!this.calm && !this.pace.starting && this.heed(this.pace.took(t - this.last), t)) return;
     const dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
-    if (!this.calm) this.u.time.value += dt;
+    if (!this.calm) this.u.time.value += dt; this.shine.time.value = this.u.time.value;
     this.portrait(); this.look(dt); const seen = this.place(), rain = this.shot.rain > 0.02;
     if (rain) this.throughGlass(this.calm ? 0 : dt); else this.gl.render(this.scene, this.camera);
     if (!this.calm && this.pace.starting) {
@@ -185,7 +198,7 @@ export class World {
       const f = this.crafts.get(id); if (!f?.loaded || !p.el.isConnected) continue;
       const c = f.spec, { key, turn, over } = pose(f.model!, c.accent, c.x, c.y, c.z, c.track); if (key === p.done) continue;
       const w = 150, h = 88, dpr = Math.min(2, window.devicePixelRatio || 1), k = dpr / this.gl.getPixelRatio(), W = w * k, H = h * k; if (this.size.x < W || this.size.y < H) return;
-      const o = f.body.children[0]!; f.body.remove(o); this.small.add(o);
+      const o = f.body.children.find((x) => x !== f.lamps)!; f.body.remove(o); this.small.add(o);
       // The nose is at -x: turned so that 0 flies away from you and 90 to the right.
       const a = turn * DEG, e = Math.max(-2, Math.min(38, over)) * DEG, far = f.reach * 2.72; o.rotation.set(0, -Math.PI / 2 - a, 0);
       this.smallCam.position.set(0, -Math.sin(e) * far, Math.cos(e) * far); this.smallCam.lookAt(0, 0, 0); this.small.environment = this.scene.environment; this.small.environmentIntensity = 0.55;
@@ -217,6 +230,7 @@ export class World {
       const lift = c.y / Math.max(s.y, 0.34), day = Math.min(1, this.u.power.value / 2); f.shade.visible = f.loaded && day > 0.05;
       f.shade.position.set(c.x - s.x * lift, 0.05, -c.z - s.z * lift); f.shade.scale.setScalar(k * 88); f.shade.rotation.y = f.body.rotation.y; f.shade.renderOrder = 1;
       f.shadeMat.uniforms["soft"]!.value = Math.min(4, 1 + c.y * 0.28); f.shadeMat.uniforms["strength"]!.value = 0.46 * day;
+      f.trail.mat.uniforms["strength"]!.value = c.chosen ? 1 : 0.62 + 0.3 * this.dark; if (f.lamps) (f.lamps.material as ShaderMaterial).uniforms["size"]!.value = Math.max(12, Math.min(64, px * 0.24)) * this.u.dpr.value;
       v.copy(f.body.position).project(this.camera); out.push({ id, x: (v.x * 0.5 + 0.5) * this.size.x, y: (0.5 - v.y * 0.5) * this.size.y, r: px / 2, behind: v.z > 1 });
     }
     return out;
