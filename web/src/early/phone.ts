@@ -15,7 +15,7 @@ const LIGHT: Record<Sky, { room: RGB[]; sun: RGB; from: RGB; power: number }> = 
 
 const W = 1, H = 2.092, D = 0.108, SW = 0.944, SH = (SW * 2868) / 1320, PX = SW / 1320;
 /** The card that lifts off each screen, in the picture's own pixels: x, y, width, height, corner. */
-const CARDS: Record<ScreenName, [number, number, number, number, number]> = { flights: [49, 1907, 1222, 405, 72], window: [226, 264, 866, 1092, 300], side: [99, 974, 1122, 563, 50], passport: [49, 732, 1222, 848, 72], year: [0, 0, 1320, 100, 1] };
+const CARDS: Record<ScreenName, [number, number, number, number, number]> = { flights: [49, 1907, 1222, 405, 72], window: [234, 272, 850, 1070, 320], side: [99, 974, 1122, 563, 50], passport: [49, 732, 1222, 848, 72], year: [0, 0, 1320, 100, 1] };
 
 function rounded(w: number, h: number, r: number): Shape {
   const s = new Shape(), x = -w / 2, y = -h / 2, k = r * 0.35; // a little fuller than a quarter circle, like the real thing
