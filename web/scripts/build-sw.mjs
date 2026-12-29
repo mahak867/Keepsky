@@ -12,7 +12,7 @@ const hash = createHash("sha256");
 for (const f of ["/index.html", ...files]) hash.update(f).update(readFileSync(join(dist, f)));
 // Close-up tiles and satellite pictures are kept apart from the app's own files, so a new version of the app doesn't throw them away.
 const made = createHash("sha256"), basemap = fileURLToPath(new URL("../basemap", import.meta.url));
-for (const f of ["map.pack.br", "countries.json", ...readdirSync(join(basemap, "satellite")).sort().map((x) => `satellite/${x}`)]) made.update(readFileSync(join(basemap, f)));
+for (const f of ["map.pack.br", "countries.json", ...readdirSync(join(basemap, "satellite"), { recursive: true }).filter((x) => x.endsWith(".webp")).map((x) => `satellite/${x.split(sep).join("/")}`).sort()]) made.update(readFileSync(join(basemap, f)));
 const tiles = made.digest("hex").slice(0, 12);
 const script = readFileSync(new URL("./sw-template.js", import.meta.url), "utf8").replace("__VERSION__", hash.digest("hex").slice(0, 12)).replace("__TILES__", tiles).replace("__FILES__", JSON.stringify(["/", ...files]));
 if (/__[A-Z]+__/.test(script)) throw new Error("sw-template.js has a blank that wasn't filled in");

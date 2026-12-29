@@ -16,11 +16,25 @@ const sideways = (page: Page) => page.evaluate(() => document.documentElement.sc
 test("the story runs through its steps with the 3D phone", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = await open(page);
-  if (await isStill(page)) { test.info().annotations.push({ type: "note", description: "no WebGL here: the ordinary page" }); await expect(page.getByRole("heading", { name: "Follow it gate to gate." })).toBeVisible(); return; }
-  for (const [p, name] of [[0.2, "Add your flight."], [0.45, "Follow it gate to gate."], [0.62, "Keep all of it."]] as const) { await to(page, p); await expect(page.locator(".step.in h2")).toContainText(name, { timeout: 15_000 }); }
+  if (await isStill(page)) { test.info().annotations.push({ type: "note", description: "no WebGL here: the ordinary page" }); await expect(page.getByRole("heading", { name: "Open its window." })).toBeVisible(); return; }
+  for (const [p, name] of [[0.2, "Add your flight."], [0.45, "Open its window."], [0.62, "Keep all of it."]] as const) { await to(page, p); await expect(page.locator(".step.in h2")).toContainText(name, { timeout: 15_000 }); }
   await to(page, 1); await expect(page.locator(".band p")).toHaveClass(/in/, { timeout: 15_000 });
   expect(await sideways(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
+});
+
+test("the sky is the one at your hour, comes alone, and turns as you scroll", async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  const asked: string[] = []; page.on("request", (r) => { const m = /sky-(\w+?)(?:-(?:small|tall))?\.webp/.exec(r.url()); if (m) asked.push(m[1]!); });
+  await page.goto("/early-access#night"); await expect(page.locator("html")).toHaveAttribute("data-now", "night");
+  await expect.poll(() => asked.length).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set(["night"]));
+  await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });
+  if (!(await isStill(page))) { await expect.poll(() => new Set(asked).size, { timeout: 15_000 }).toBe(3); await to(page, 0.7); await expect(page.locator("html")).toHaveAttribute("data-now", "sunrise", { timeout: 15_000 }); await to(page, 0); await expect(page.locator("html")).toHaveAttribute("data-now", "night", { timeout: 15_000 }); }
+  // By the visitor's own clock, and without motion only that one sky is ever fetched.
+  for (const [hour, sky] of [["07", "sunrise"], ["12", "day"], ["17", "sunrise"], ["23", "night"]] as const) {
+    const c = await browser.newContext({ baseURL: "http://localhost:8787", reducedMotion: "reduce", timezoneId: "Asia/Kolkata" }), p = await c.newPage(); await p.clock.setFixedTime(new Date(`2026-12-27T${hour}:30:00+05:30`));
+    await p.goto("/early-access"); await expect(p.locator("html")).toHaveAttribute("data-sky", sky); await expect(p.locator(".air picture:visible")).toHaveCount(1); await c.close();
+  }
 });
 
 test("the first screen also leads to the preview", async ({ page }) => {
@@ -66,7 +80,7 @@ test("removing your email also closes the question that could bring it back", as
 
 test("the moving page and the sign-up window pass the accessibility rules", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "one engine is enough for these rules"); test.setTimeout(120_000);
-  await open(page); const check = async () => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => n.target.join(" ")).join(" | ")}`);
+  await open(page); const check = async () => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} (${n.any[0]?.message ?? ""})`).join(" | ")}`);
   await to(page, 0.2); await page.waitForTimeout(2500); expect(await check(), "a step").toEqual([]);
   await page.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await page.waitForTimeout(900); expect(await check(), "the window").toEqual([]);
 });
@@ -97,7 +111,7 @@ test("without motion it is an ordinary page, and the page's own switch is kept",
 test("without scripts or without its pictures the page still opens", async ({ browser, page }) => {
   const plain = await (await browser.newContext({ baseURL: "http://localhost:8787", javaScriptEnabled: false })).newPage();
   await plain.goto("/early-access"); await expect(plain.getByRole("heading", { name: "Add your flight." })).toBeVisible(); await expect(plain.locator(".noscript")).toBeVisible();
-  await page.route("**/early/recap.webp", (r) => r.abort()); await page.goto("/early-access");
+  await page.route("**/early/app-year.webp", (r) => r.abort()); await page.goto("/early-access");
   await expect(page.locator("html")).toHaveClass(/still/, { timeout: 30_000 }); await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
@@ -149,4 +163,18 @@ test("on a phone the hold is lighter", async ({ page, browserName, isMobile }) =
   await put(page, one - h * 0.3); await swipe(Math.round(h * 0.27)); expect(Math.abs(await rest(page) - one), "close: eases in").toBeLessThan(6);
   await put(page, one - h * 0.5); await swipe(Math.round(h * 0.3)); expect(await rest(page), "not close: stays").toBeLessThan(one - h * 0.12);
   await put(page, one - h * 0.3); await swipe(Math.round(h * 0.5), true); await swipe(Math.round(h * 0.5), true); expect(await rest(page), "a firm swipe goes through").toBeGreaterThan(one + h * 0.3); expect(two).toBeGreaterThan(one + h);
+});
+
+test("the film: one shape, only when it is in view, with a pause, and never by itself where less motion is asked for", async ({ page }) => {
+  const asked: string[] = []; page.on("request", (r) => { const m = /film-(tall|wide)\.(mp4|webm)/.exec(r.url()); if (m) asked.push(m[1]!); });
+  await page.goto("/early-access"); await page.waitForTimeout(1500); expect(asked).toEqual([]);
+  const shape = page.viewportSize()!.width <= 700 ? "tall" : "wide", box = page.locator("#film-box"), button = box.getByRole("button");
+  await box.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect.poll(() => asked.length, { timeout: 15_000 }).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set([shape]));
+  // Some test browsers have no player for either kind of film; then the still stays and the button goes.
+  const plays = await expect(button).toHaveAccessibleName("Pause the film", { timeout: 10_000 }).then(() => true, () => false);
+  if (plays) { await button.click(); await expect(button).toHaveAccessibleName("Play the film"); expect(await box.locator("video").evaluate((v: HTMLVideoElement) => v.paused && v.muted)).toBe(true); }
+  await expect(box.locator("img")).toBeVisible();
+  asked.length = 0; await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/early-access"); await box.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(2000);
+  expect(asked).toEqual([]); await expect(button).toHaveAccessibleName("Play the film");
 });

@@ -3,7 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { createPhone, SCREENS, type Phone, type ScreenName } from "./phone";
+import { createPhone, SCREENS, type Phone, type ScreenName, type Sky } from "./phone";
 
 declare global { interface Window { launch?: { lenis: Lenis; stops: () => number[]; frames: number[] } } }
 type Target = number | HTMLElement;
@@ -17,18 +17,19 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const seen = () => { try { const s = sessionStorage.getItem("early.seen"); sessionStorage.setItem("early.seen", "1"); return Boolean(s); } catch { return false; } };
 
 export async function start(): Promise<void> {
-  let done = 0, shown = 0; const need = SCREENS.length + 1, ring = document.querySelector<SVGPathElement>("#load-ring")!, pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
+  let done = 0, shown = 0; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
   let tick = began;
   const count = setInterval(() => { const t = performance.now(), full = (done / need) * 100; shown += (full - shown) * (1 - 0.86 ** ((t - tick) / 16)); tick = t; // by the clock: a tab in the background ticks rarely
-    ring.style.strokeDashoffset = String(100 - shown); pct.textContent = `${Math.round(shown)}%`; }, 16);
+    shade.style.transform = `translateY(${-shown * 0.94}%)`; pct.textContent = `${Math.round(shown)}%`; }, 16);
   let phone: Phone;
   try {
     const maps = await Promise.all(SCREENS.map(async (f) => {
-      const src = `${import.meta.env.BASE_URL}early/${f}.webp`;
+      const src = `${import.meta.env.BASE_URL}early/app-${f}.webp`;
       const pixels = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${f}: ${r.status}`)))).catch(async () => { const i = new Image(); i.src = src; await i.decode(); return i; }); // where fetch isn't allowed, an ordinary picture may be
       const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
     }));
     if (!root.classList.contains("loading")) return; // it took too long, and the page has opened without it
+    await Promise.race([$<HTMLImageElement>(`.air [data-sky="${root.dataset.sky}"] img`).decode().catch(() => undefined), wait(3000)]); done++; // the view, before the shade is all the way up
     phone = createPhone($<HTMLCanvasElement>("#phone"), Object.fromEntries(maps) as Record<ScreenName, ImageBitmap>);
     await document.fonts.ready; done++;
     await wait(Math.max(0, least - (performance.now() - began))); while (shown < 99.4) await wait(16);
@@ -37,6 +38,24 @@ export async function start(): Promise<void> {
   // The opening is for someone who is looking.
   while (document.hidden) await wait(200);
   if (root.classList.contains("loading")) run(phone);
+}
+
+/** The hours of the page: which sky each of its five scenes has, from the one you arrive to. They turn between the scenes, while no words are up. */
+const HOURS: Record<string, Sky[]> = { sunrise: ["sunrise", "day", "day", "sunrise", "night"], day: ["day", "day", "sunrise", "night", "night"], sunset: ["sunrise", "night", "night", "night", "sunrise"], night: ["night", "night", "night", "sunrise", "day"] };
+const TURNS = [1.05, 3.3, 5.7, 7.95];
+function sky(phone: Phone): (t: number) => void {
+  const air = $("#air"), hours = HOURS[root.dataset.hour ?? ""] ?? HOURS.sunrise!, layers = Object.fromEntries($$("picture", air).map((p) => [p.dataset.sky, p])) as Record<Sky, HTMLElement>;
+  let last = "", now = 0;
+  const show = (t: number) => {
+    now = t; let i = 0; while (i < 3 && t > TURNS[i]! + 0.5) i++;
+    const from = hours[i]!, to = hours[i + 1]!, img = $<HTMLImageElement>("img", layers[to]), ready = img.complete && img.naturalWidth > 0, x = ready ? gsap.utils.clamp(0, 1, t - TURNS[i]! + 0.5) : 0, k = from === to ? 0 : x * x * (3 - 2 * x);
+    air.style.transform = `scale(1.07) translateY(${(-t * 0.38).toFixed(3)}%)`;
+    const key = `${from} ${to} ${k.toFixed(3)}`; if (key === last) return; last = key;
+    for (const s in layers) { const l = layers[s as Sky]; l.style.opacity = s === from ? "1" : s === to ? String(k) : "0"; l.style.zIndex = s === to && from !== to ? "1" : "0"; }
+    root.dataset.now = k > 0.5 ? to : from; phone.light(from, to, k); phone.draw();
+  };
+  for (const i of $$<HTMLImageElement>("img", air)) i.addEventListener("load", () => { last = ""; show(now); });
+  show(0); return show;
 }
 
 /** The gentle hold, second half: once you've stopped, and only if a scene is already almost in place, it eases in. */
@@ -70,21 +89,22 @@ function run(phone: Phone): void {
   const from = $("#load-tag").getBoundingClientRect(), to = $("#tag").getBoundingClientRect(), hero = $("#hero"), heroButton = $<HTMLButtonElement>(".pill", hero);
   const top = scrollY < innerHeight * 0.3;
   gsap.set("#tag", { opacity: 0 });
-  gsap.timeline({ onComplete: () => { $("#loader").remove(); } })
-    .to(".loader .mark, .loader .pct, .loader .word", { opacity: 0, duration: 0.5, ease: "power2.out" })
+  const near = { z: parseFloat(getComputedStyle($("#loader")).getPropertyValue("--fit")) || 1 }, turnSky = sky(phone); // the window comes closer until the sky is all there is
+  gsap.timeline({ onComplete: () => { $("#loader").remove(); $("#air").classList.add("all"); (["day", "night", "sunrise"] as const).forEach((s, i) => setTimeout(() => phone.reflections(s), 700 * (i + 1))); } })
+    .to(".loader .pct, .loader .word", { opacity: 0, duration: 0.4, ease: "power2.out" })
+    .to(near, { z: () => Math.max(innerWidth / 220, innerHeight / 304) * 1.5, duration: 1.25, ease: "power3.in", onUpdate: () => { $("#wall").style.setProperty("--z", String(near.z)); $("#window").style.transform = `scale(${near.z})`; } }, 0.1)
+    .to(".glare", { opacity: 0, duration: 0.5 }, 0.75).to("#window", { opacity: 0, duration: 0.35 }, 1)
     .to("#load-tag", top ? { x: to.left - from.left, y: to.top - from.top, yPercent: 0, duration: 1.1, ease: "expo.inOut" } : { opacity: 0, duration: 0.4 }, 0.15)
-    .to(".loader", { backgroundColor: "#0b0b0c00", duration: 0.6 }, 0.55)
     .set("#tag", { opacity: 1 }).add(() => { root.classList.remove("loading", "opening", "slow"); });
-  if (top) gsap.from(".hero .sub, .hero .ticker, .name .pill", { opacity: 0, y: 14, duration: 0.8, delay: 0.95, stagger: 0.08, clearProps: "transform" });
-  gsap.delayedCall(0.6, () => $("h1").classList.add("in"));
-  gsap.from(".head", { opacity: 0, duration: 0.8, delay: 0.8 });
+  if (top) gsap.from(".hero .sub, .name .pill", { opacity: 0, y: 14, duration: 0.8, delay: 1.15, stagger: 0.08, clearProps: "transform" });
+  gsap.from(".head", { opacity: 0, duration: 0.8, delay: 1.1 });
 
   // The dark story, in ten beats. Each pose has a wide and a phone version.
   const pose = phone.pose, wide = () => innerWidth > 700, P = <A>(a: A, b: A): A => (wide() ? a : b);
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
   const at = (t: number, d: number, a: Pose, b: Pose) => tl.to(pose, { ...Object.fromEntries((Object.keys(a) as (keyof Pose)[]).map((k) => [k, () => P(a, b)[k]])), duration: d }, t);
   const base = () => { Object.assign(pose, P({ x: 1.04, y: -0.04, s: 1.52, rx: 0.06, ry: -0.44, rz: 0.05 }, { x: 0.04, y: -0.03, s: 0.94, rx: 0.05, ry: -0.36, rz: 0.04 }), { lift: 0 }); }; base();
-  if (top) gsap.from(phone.enter, { y: -0.5, ry: -0.7, o: 0, duration: 1.7, delay: 0.5, ease: "expo.out", onUpdate: phone.draw });
+  if (top) gsap.from(phone.enter, { y: -0.5, ry: -0.7, o: 0, duration: 1.7, delay: 1, ease: "expo.out", onUpdate: phone.draw });
   tl.to(hero, { opacity: 0, duration: 0.55, ease: "none" }, 0.35);
   at(0.5, 1.1, { x: 0.86, y: 0.12, s: 1.5, rx: 0.02, ry: 0.3, rz: -0.03 }, { x: 0, y: 0.33, s: 1.06, rx: 0.02, ry: 0.26, rz: -0.02 });
   tl.to(pose, { lift: 1, duration: 0.7 }, 1.75).to(pose, { lift: 0, duration: 0.5 }, 3.0);
@@ -97,7 +117,7 @@ function run(phone: Phone): void {
 
   const steps = $$(".step"), pills = $$("#pills li"), marks = $$("#marks button"), aside = $("#aside"), BEAT: [number, number][] = [[1.15, 3.2], [3.45, 5.55], [5.8, 7.9]];
   // Screens change on their own clock, so a stop halfway never leaves two on top of each other.
-  const screenAt = (t: number): ScreenName => (t < 3.3 ? "flights" : t < 4.8 ? "weather" : t < 5.8 ? "guide" : t < 7.95 ? "passport" : "recap");
+  const screenAt = (t: number): ScreenName => (t < 3.3 ? "flights" : t < 4.8 ? "window" : t < 5.8 ? "side" : t < 7.95 ? "passport" : "year");
   const turn = (next: ScreenName) => { const v = phone.view; if (v.to === next) return; v.from = v.to; v.to = next; v.t = 0; gsap.to(v, { t: 1, duration: 0.45, ease: "power1.inOut", overwrite: true, onUpdate: phone.draw }); };
   let state = -2;
   const beat = (t: number) => {
@@ -118,7 +138,7 @@ function run(phone: Phone): void {
   const tell = (p: number) => { const t = story(p * 10); beat(t); if (Math.abs(t - aim) > 1e-4) { aim = t; gsap.to(tl, { progress: t / 10, duration: 0.5, ease: "power3", overwrite: true }); } };
   tl.pause();
   ScrollTrigger.create({ trigger: "#dark", start: "top top", end: "bottom bottom", onUpdate: (s) => tell(s.progress), onRefresh: (s) => { if (was !== wide()) { was = wide(); gsap.killTweensOf(tl); tl.progress(0); base(); tl.invalidate(); aim = -1; } tell(s.progress); } });
-  tl.eventCallback("onUpdate", phone.draw);
+  tl.eventCallback("onUpdate", () => { turnSky(tl.time()); phone.draw(); });
   const span = () => $("#dark").offsetHeight - innerHeight, seat = (t: number) => { let lo = 0, hi = 10; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (story(m) < t) lo = m; else hi = m; } return hi; };
   const stopAt = (n: number) => Math.round((span() * (n === 0 ? 0 : n === 4 ? 10 : seat(REST[n]!))) / 10), stops = () => [0, stopAt(1), stopAt(2), stopAt(3), Math.round($("#end").getBoundingClientRect().top + scrollY)];
   const hold = settle(lenis, stops), jump = (where: Target, o: Parameters<Lenis["scrollTo"]>[1]) => { hold.forget(); lenis.scrollTo(where, o); };
@@ -127,8 +147,9 @@ function run(phone: Phone): void {
   for (const a of $$<HTMLAnchorElement>('a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); go(a.getAttribute("href")!, { duration: 1.4 }); });
   if (/^#(steps|inside|everything|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
 
-  gsap.from("#band", { y: 90, opacity: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: "bottom-=75% bottom", end: "bottom bottom", scrub: 0.4 } });
-  ScrollTrigger.create({ trigger: "#dark", start: "bottom-=22% bottom", onEnter: () => { $(".band p").classList.add("in"); }, onLeaveBack: () => { $(".band p").classList.remove("in"); } });
+  // Measured in screens: a percentage here would be of the whole dark part, and the band would half show far below.
+  gsap.from("#band", { y: 90, autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: () => `bottom-=${innerHeight * 0.75} bottom`, end: "bottom bottom", scrub: 0.4 } });
+  ScrollTrigger.create({ trigger: "#dark", start: () => `bottom-=${innerHeight * 0.22} bottom`, onEnter: () => { $(".band p").classList.add("in"); }, onLeaveBack: () => { $(".band p").classList.remove("in"); } });
   // Only a slight turn towards the pointer, and only where there is one.
   if (matchMedia("(hover: hover)").matches) { const tx = gsap.quickTo(phone.lean, "x", { duration: 0.9, ease: "power3", onUpdate: phone.draw }), ty = gsap.quickTo(phone.lean, "y", { duration: 0.9, ease: "power3" }); addEventListener("pointermove", (e) => { if (scrollY < $("#dark").offsetHeight) { tx((e.clientX / innerWidth - 0.5) * 0.09); ty((e.clientY / innerHeight - 0.5) * 0.06); } }); }
 
