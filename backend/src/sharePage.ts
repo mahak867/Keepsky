@@ -300,7 +300,7 @@ const JS = String.raw`
     $("lgEst").hidden = !(plane && !plane.live);
     var note;
     if (s.status === "cancelled") note = "The planned route. This flight is cancelled.";
-    else if (!departed(s)) note = "The planned route. The plane shows here once it takes off.";
+    else if (!departed(s)) note = s.saved ? "The planned route." : "The planned route. The plane shows here once it takes off.";
     else if (s.status === "diverted") note = s.div ? "The flight was diverted to " + s.div + "." : "The flight was diverted to another airport.";
     else if (done) note = trk.length > 1 ? "The path the plane flew." : "The route it flew.";
     else if (!plane) note = "The planned route. No position yet.";

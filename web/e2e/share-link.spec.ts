@@ -27,7 +27,7 @@ test("a link shows the flight to anyone who has it, until it is switched off", a
   const other = await browser.newContext(), theirs = await other.newPage();
   await theirs.goto(link);
   await expect(theirs.getByRole("heading", { name: "HY 702" })).toBeVisible();
-  await expect(theirs.getByText("Sample flight, Halcyon")).toBeVisible();
+  await expect(theirs.getByText("Halcyon (sample)")).toBeVisible();
   await expect(theirs.getByText(/^Saved .*Times may have changed since\.$/)).toBeVisible();
   await expect(theirs.getByText("This page checks for news every minute.")).toBeHidden();
   await expect.poll(() => theirs.locator("#shot").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1200);

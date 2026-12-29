@@ -26,7 +26,7 @@ export function pageDetails(f: Flight, t: Secs): Record<string, unknown> {
   const p = phase(f, t), ms = (s: Secs | undefined) => (s === undefined ? undefined : Math.round(s * 1000));
   const end = (e: FlightEndpoint) => ({ code: code(e.airport), city: e.airport.city, tz: e.airport.tz, sched: ms(e.scheduled), est: ms(e.revised), act: ms(e.actual), terminal: e.terminal, gate: e.gate, delay: Math.round(delayMinutes(e)), lat: e.airport.lat, lon: e.airport.lon });
   return {
-    v: 1, saved: true, number: f.number, airline: isSample(f) ? `Sample flight, ${f.airlineName}` : f.airlineName, airlineCode: f.airlineIATA, status: p,
+    v: 1, saved: true, number: f.number, airline: isSample(f) ? `${f.airlineName} (sample)` : f.airlineName, airlineCode: f.airlineIATA, status: p,
     dep: end(f.departure), arr: { ...end(f.arrival), belt: f.arrival.baggageBelt }, updated: ms(t),
     ...(hasDeparted(p) ? { ldg: ms(landing(f)) } : {}), ...(f.divertedTo ? { div: code(f.divertedTo) } : {}),
   };
