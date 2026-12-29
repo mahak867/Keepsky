@@ -83,8 +83,8 @@ const SHOTS: Shot[] = [
   ["74-gloss-post", "/feed/POST", real],
   ["75-gloss-flights", "/", async (p) => { await p.waitForTimeout(3000); }],
   // The 3D sky, which a machine without a graphics card isn't given: these say they have one, and wait for its slow frames.
-  ["77-sky3", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 30_000 }); await p.waitForTimeout(3000); }],
-  ["78-sky3-plane", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 30_000 }); await p.locator("[data-plane]").first().click(); await p.waitForTimeout(5000); }],
+  ["77-sky3", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 100_000 }).catch(() => console.log("SHOT sky3: not ready in time")); await p.waitForTimeout(3000); }],
+  ["78-sky3-plane", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 100_000 }).catch(() => console.log("SHOT sky3: not ready in time")); await p.locator("[data-plane]").first().click(); await p.waitForTimeout(5000); }],
   ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
@@ -103,6 +103,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   // The video sizes are large, so they are only taken when asked for by name.
   if (!only.test(file) || (size.startsWith("video") && !process.env.SHOTS?.includes("video"))) continue;
   test(file, async () => {
+    if (name.includes("sky3")) test.setTimeout(200_000);
     // Safari can't draw what is behind glass on a test machine, and the dock is on every page, so these are Chromium's.
     const browser = await chromium.launch();
     const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });

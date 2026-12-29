@@ -114,7 +114,7 @@
 
 @media (min-width: 1000px) {
   .sky-grid { grid-template-columns: minmax(0, 1.2fr) minmax(330px, 1fr); gap: var(--s6); }
-  .sky-left { position: sticky; top: var(--s6); }
+  .sky-left { position: sticky; top: calc(var(--top) + var(--s6)); }
   .sky-chips { margin-inline: 0; padding-inline: 2px; }
   /* The chart and its key fit in the window together. */
   .skyc { max-width: max(320px, calc(100dvh - 260px)); }
