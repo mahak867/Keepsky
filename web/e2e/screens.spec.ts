@@ -13,7 +13,7 @@ const sunny = async (p: Page) => { await p.locator(".sun").evaluate((e) => e.scr
 const OWN = /^5\d-/;
 const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(4000); };
 /** Amsterdam to Barcelona, as the map frames it, and then closer. */
-const europe = (closer: number) => async (p: Page) => { await p.getByRole("link", { name: /HY 702/ }).first().click(); await satellite(p); for (let i = 0; i < closer; i++) { await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700); } await p.waitForTimeout(5000); };
+const europe = (closer: number) => async (p: Page) => { await p.getByRole("link", { name: /HY 702/ }).first().click(); await toMap(p); await satellite(p); for (let i = 0; i < closer; i++) { await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700); } await p.waitForTimeout(5000); };
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
 const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
