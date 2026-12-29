@@ -345,8 +345,9 @@ struct MapShell: View {
     /// Raised in the middle of the dock: a new post.
     private var postItem: some View {
         Button {
-            // With no feed to post to, the feed page says why.
-            if [.local, .remote].contains(FlightFeedStore.shared.mode) { composing = true } else { tab = .feed }
+            // On the feed, so the new post is there when the sheet closes. As on the website.
+            tab = .feed
+            composing = true
         } label: {
             VStack(spacing: 4) {
                 Image(systemName: "plus").font(.system(size: 24, weight: .medium)).foregroundStyle(.white)
