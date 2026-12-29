@@ -1,6 +1,6 @@
 import stored from "../basemap/countries.json";
 import { describe, expect, it } from "vitest";
-import { piecesIn, turnOf } from "../src/map/earth";
+import { piecesIn, squaresIn, turnOf } from "../src/map/earth";
 import { angle, fit, onGlobe } from "../src/map/logic";
 import { countryAt, facing, framePoints, placeWords, readCountries } from "../src/map/where";
 
@@ -41,6 +41,21 @@ describe("the satellite globe", () => {
     const cam = { lat: 20, lon: 78, k: 300 }, m = turnOf(cam), p = { lat: 13, lon: 80 }, g = onGlobe(p, cam);
     const n = [0, 1, 2].map((i) => m[i]! * g.x + m[3 + i]! * g.y + m[6 + i]! * g.z) as [number, number, number];
     expect((Math.asin(n[1]) * 180) / Math.PI).toBeCloseTo(13, 3); expect((Math.atan2(n[0], n[2]) * 180) / Math.PI).toBeCloseTo(80, 3);
+  });
+  it("asks for close-ups of what is on screen, the middle first, and few enough to hold", () => {
+    const india = { lat: 22, lon: 79, k: 2467 }, wide = { w: 1000, h: 800 }, seen = squaresIn(india, wide, 500, 400);
+    // Twenty-five degrees by nineteen: three or four squares across and two or three down.
+    expect(seen.length).toBeGreaterThanOrEqual(6); expect(seen.length).toBeLessThanOrEqual(16);
+    expect(seen[0]).toBe(Math.floor((90 - 22) / 11.25) * 32 + Math.floor((79 + 180) / 11.25));
+    expect(squaresIn({ lat: 52, lon: 5, k: 3600 }, { w: 390, h: 500 }, 195, 250).length).toBeLessThanOrEqual(8);
+    const fiji = squaresIn({ lat: -17, lon: 180, k: 2500 }, wide, 500, 400).map((i) => i % 32);
+    expect(fiji).toContain(0); expect(fiji).toContain(31);
+    // As close as it goes, on a screen of any size, something is always asked for.
+    for (const lat of [-80, 0, 80]) for (const lon of [-179, 0, 96]) expect(squaresIn({ lat, lon, k: 3600 }, { w: 320, h: 300 }, 160, 150).length).toBeGreaterThan(0);
+  });
+  it("has every close-up it can ask for", () => {
+    const all = Object.keys(import.meta.glob("../basemap/satellite/*/*.webp"));
+    for (const d of ["close", "lamps"]) for (let i = 0; i < 512; i++) expect(all).toContain(`../basemap/satellite/${d}/${i % 32}-${Math.floor(i / 32)}.webp`);
   });
   it("asks only for the pieces that show", () => { const india = piecesIn({ lat: 22, lon: 79, k: 1500 }); expect(india).toContain(2); expect(india).not.toContain(0); expect(india).not.toContain(1); expect(piecesIn({ lat: 0, lon: 45, k: 300 }).length).toBeLessThan(8); const pacific = piecesIn({ lat: 30, lon: 180, k: 1500 }); expect(pacific).toEqual(expect.arrayContaining([0, 3])); expect(pacific).not.toContain(1); });
 });

@@ -93,6 +93,25 @@ test("satellite loads its pictures only when opened, turns, and stops when someo
   await expect(page.getByRole("button", { name: "Turn the globe slowly" })).toBeVisible();
 });
 
+test("zoomed in, the satellite Earth gets close-ups of what is on screen and no more", async ({ page, browserName }) => {
+  test.slow(browserName === "webkit", "WebKit draws in software here");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.setFixedTime("2026-12-28T04:57:00Z");
+  const asked = new Set<string>(), failed: string[] = [];
+  page.on("response", (r) => { const m = /satellite\/((?:close|lamps)\/\d+-\d+)\./.exec(r.url()); if (m) { asked.add(m[1]!); if (!r.ok()) failed.push(r.url()); } });
+  page.on("console", (m) => { if (/webgl|INVALID_/i.test(m.text()) && m.type() !== "log") failed.push(m.text()); });
+  await page.goto("/");
+  await page.getByRole("link", { name: /HY 702/ }).first().click();
+  await pick(page, "Satellite");
+  if (!(await canDraw(page))) return;
+  // Before sunrise in Amsterdam: the lamps of the Low Countries are asked for.
+  await expect.poll(() => [...asked].some((x) => x === "lamps/16-3")).toBe(true);
+  await page.waitForTimeout(2000);
+  expect([...asked].filter((x) => x.startsWith("lamps")).length).toBeLessThanOrEqual(40);
+  expect([...asked]).not.toContain("lamps/2-8");
+  expect(failed).toEqual([]);
+});
+
 test("the Earth has a dark side with lights and a bright side, by the clock", async ({ page, browserName }) => {
   test.slow(browserName === "webkit", "WebKit draws in software here");
   await page.emulateMedia({ reducedMotion: "reduce" });
