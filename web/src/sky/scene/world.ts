@@ -159,7 +159,7 @@ export class World {
   private now = (): void => {
     this.frame = 0; if (this.ended) return;
     const t = performance.now();
-    if (!this.calm) { const say = this.pace.took(t - this.last); if (say === "stop" && !import.meta.env.DEV) { this.tooSlow(); return; } if (say === "softer") { this.last = t; this.resize(this.size.x, this.size.y); return; } }
+    if (!this.calm) { const say = this.pace.took(t - this.last); if (say === "stop" && !import.meta.env.DEV) { this.tooSlow(); return; } if (say === "resize") { this.last = t; this.resize(this.size.x, this.size.y); return; } }
     const dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
     if (!this.calm) this.u.time.value += dt;
     this.portrait(); this.look(dt); const seen = this.place(), rain = this.shot.rain > 0.02;

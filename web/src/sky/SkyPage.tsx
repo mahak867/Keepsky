@@ -34,7 +34,8 @@ const KEY = "contrail.sky.airport";
 const FIRST: Spot = { lat: 51.4706, lon: -0.4619, name: "London Heathrow" };
 const spotOf = (a: AirportRef): Spot => ({ lat: a.lat, lon: a.lon, name: `${a.city || a.name} (${code(a)})` });
 
-/** Once this device showed it can't run the 3D sky, later visits go straight to the round chart. */ let tooSlow = false;
+/** Once this device showed it can't run the 3D sky, later visits go straight to the round chart, until the tab is closed. */
+const SLOW = "keepsky.sky.slow", wasSlow = (): boolean => { try { return sessionStorage.getItem(SLOW) !== null; } catch { return false; } }, noteSlow = (): void => { try { sessionStorage.setItem(SLOW, "1"); } catch { /* it is tried again next time */ } };
 
 export default function SkyPage(): ReactElement {
   useScreen("Sky");
@@ -64,7 +65,7 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
-  const pack = useMemo(() => groundAt(spot), [spot]), [flat, setFlat] = useState(() => tooSlow || !hasGraphicsCard()), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
+  const pack = useMemo(() => groundAt(spot), [spot]), [flat, setFlat] = useState(() => wasSlow() || !hasGraphicsCard()), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
   const scene = !flat;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 
@@ -125,7 +126,7 @@ export default function SkyPage(): ReactElement {
   if (ready && scene) return (
     <div className={cx("page sky sky-full", open && "close")}>
       <Suspense fallback={<div className="sky3" aria-busy="true" />}>
-        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} onTrouble={() => { tooSlow = true; setFlat(true); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
+        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} onTrouble={() => { noteSlow(); setFlat(true); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
       </Suspense>
       <div className="page-inner">
         <div className="sky-front">
