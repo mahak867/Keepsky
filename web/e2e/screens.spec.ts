@@ -18,7 +18,7 @@ const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satel
 const europe = (closer: number) => async (p: Page) => { await p.getByRole("link", { name: /HY 702/ }).first().click(); await toMap(p); await satellite(p); for (let i = 0; i < closer; i++) { await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700); } await p.waitForTimeout(5000); };
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
-const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
+const TIMES: Record<string, string> = { "30-sun-day": "06:30", "77-sky3": "05:30", "78-sky3-plane": "12:20", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
 const SHOTS: Shot[] = [
   ["50-year-strip", "/passport", async (p) => { await p.locator(".year-strip").evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(1500); }],
   ["51-year-card", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(2500); }],
@@ -82,6 +82,9 @@ const SHOTS: Shot[] = [
   ["73-gloss-new-post", "/feed", async (p) => { await p.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Post photo" }).click(); await p.getByRole("dialog").waitFor(); await p.locator('input[type="file"]').setInputFiles("src/flights/window/sky-sun.webp"); await p.waitForTimeout(1200); }],
   ["74-gloss-post", "/feed/POST", real],
   ["75-gloss-flights", "/", async (p) => { await p.waitForTimeout(3000); }],
+  // The 3D sky, which a machine without a graphics card isn't given: these say they have one, and wait for its slow frames.
+  ["77-sky3", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 30_000 }); await p.waitForTimeout(3000); }],
+  ["78-sky3-plane", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 30_000 }); await p.locator("[data-plane]").first().click(); await p.waitForTimeout(5000); }],
   ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
@@ -106,6 +109,11 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
     if (OWN.test(name)) { await p.clock.setFixedTime("2026-12-26T05:00:00Z"); await saveTrips(p); }
+    if (name.includes("sky3")) await p.addInitScript(() => {
+      const context = HTMLCanvasElement.prototype.getContext, value = WebGL2RenderingContext.prototype.getParameter;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, o?: object) { return context.call(this, kind as "2d", o && { ...o, failIfMajorPerformanceCaveat: false }); } as typeof context;
+      WebGL2RenderingContext.prototype.getParameter = function (n) { const v = value.call(this, n); return typeof v === "string" && /swiftshader|llvmpipe/i.test(v) ? "Picture machine" : v; };
+    });
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
     await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "system" })); localStorage.setItem("contrail.theme", "system"); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
