@@ -1,5 +1,6 @@
 // Weather over the flight map, as if you looked at it through a window: drops that bend the map behind them, mist, and
 // rain or snow falling past. A finger dragged across the map wipes the glass, and the drops run the way a phone leans.
+import { noGraphicsCard } from "../sky/scene/pace";
 import { CanvasTexture, LinearFilter, WebGLRenderer } from "three";
 import { Pane } from "../sky/scene/pane";
 
@@ -10,7 +11,8 @@ export class MapRain {
   private gl: WebGLRenderer; private pane: Pane; private copy = document.createElement("canvas"); private behind = new CanvasTexture(this.copy); private frame = 0; private last = 0; private slow = 0; private ended = false; private shown = true; private set_ = false; private fall: Falling = { kind: "rain", amount: 0 };
   private watch = typeof IntersectionObserver === "function" ? new IntersectionObserver(([e]) => { this.shown = Boolean(e?.isIntersecting); this.go(); }) : null;
   constructor(canvas: HTMLCanvasElement, private calm: boolean) {
-    this.gl = new WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
+    this.gl = new WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: !import.meta.env.DEV });
+    if (!import.meta.env.DEV && noGraphicsCard(this.gl.getContext())) { this.gl.dispose(); this.gl.forceContextLoss(); throw new Error("no graphics card"); }
     this.pane = new Pane(this.gl, true); this.pane.u.still.value = calm ? 1 : 0; this.behind.minFilter = this.behind.magFilter = LinearFilter; this.behind.generateMipmaps = false;
     this.watch?.observe(canvas); document.addEventListener("visibilitychange", this.go); window.addEventListener("deviceorientation", this.tilt);
   }

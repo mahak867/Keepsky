@@ -29,7 +29,7 @@ export default function SkyScene({ at, pack, list, t, heading, facing, weather, 
   useEffect(() => {
     const el = box.current!, lines = names.current!;
     let w: World;
-    try { w = new World(canvas.current!, pack, calm, () => { el.dataset["ready"] = ""; }); } catch { cur.current.onTrouble(); return; }
+    try { w = new World(canvas.current!, pack, calm, () => { el.dataset["ready"] = ""; }, () => cur.current.onTrouble()); } catch { cur.current.onTrouble(); return; }
     world.current = w;
     w.onDraw = (seen) => {
       const size = { w: el.clientWidth, h: el.clientHeight }, by = new Map(seen.map((s) => [s.id, s])), k = cur.current.keep, fixed: { x: number; y: number; w: number; h: number }[] = [{ x: size.w / 2, y: k.top / 2, w: size.w, h: k.top }, { x: size.w - k.right / 2, y: size.h / 2, w: k.right, h: size.h }, { x: k.left / 2, y: size.h / 2, w: k.left, h: size.h }, { x: size.w / 2, y: size.h - k.bottom / 2, w: size.w, h: k.bottom }];

@@ -1,5 +1,6 @@
 // The sky over a place as you would see it from high up: real satellite land, and each plane at its true height above it,
 // lit by the real sun. Drawn only when something changes.
+import { noGraphicsCard, Pace } from "./pace";
 import {
   CanvasTexture, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
   LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
@@ -57,8 +58,10 @@ export class World {
   // Rain only: the picture goes to `whole` first, then through the glass.
   private whole: WebGLRenderTarget | null = null; private pane: Pane;
   /** Which way is down on the glass. */ get lean() { return this.pane.lean; } set lean(to) { this.pane.lean = to; }
-  constructor(canvas: HTMLCanvasElement, pack: Pack, private calm: boolean, private ready: () => void) {
-    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  constructor(canvas: HTMLCanvasElement, pack: Pack, private calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}) {
+    // No graphics card means a frame a second and a page that hardly answers, so there the round chart is better.
+    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !import.meta.env.DEV });
+    if (!import.meta.env.DEV && noGraphicsCard(this.gl.getContext())) { this.gl.dispose(); this.gl.forceContextLoss(); throw new Error("no graphics card"); }
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
@@ -96,7 +99,7 @@ export class World {
   }
   resize(w: number, h: number): void {
     if (!w || !h) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1); this.gl.setPixelRatio(dpr); this.gl.setSize(w, h, false); this.size.set(w, h); this.u.dpr.value = dpr;
+    const dpr = Math.min(2, window.devicePixelRatio || 1) * this.pace.sharp; this.gl.setPixelRatio(dpr); this.gl.setSize(w, h, false); this.size.set(w, h); this.u.dpr.value = dpr;
     this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.whole = null; this.pane.resize(w, h); this.now();
   }
   set(shot: Shot): void {
@@ -154,9 +157,12 @@ export class World {
   }
   ask(): void { if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }
   wipe(x: number, y: number): void { this.pane.wet?.wipe(x, y); this.ask(); }
+  private pace = new Pace();
   private now = (): void => {
     this.frame = 0; if (this.ended) return;
-    const t = performance.now(), dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
+    const t = performance.now();
+    if (!this.calm) { const say = this.pace.took(t - this.last); if (say === "stop" && !import.meta.env.DEV) { this.tooSlow(); return; } if (say === "softer") { this.last = t; this.resize(this.size.x, this.size.y); return; } }
+    const dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
     if (!this.calm) this.u.time.value += dt;
     this.portrait(); this.look(dt); const seen = this.place(), rain = this.shot.rain > 0.02;
     if (rain) this.throughGlass(this.calm ? 0 : dt); else this.gl.render(this.scene, this.camera);
