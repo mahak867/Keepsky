@@ -25,6 +25,8 @@ simple = { limit = 60, period = 60 }
 
 # Live data, off until you choose a source. Read docs/DATA-SOURCES.md first: a public app that sells a plan needs the
 # source's written permission or a paid plan.
-# [vars]
+# Airport weather reports are the US government's and free for any use, so they are on.
+[vars]
+WEATHER_SOURCE = "noaa"
 # FLIGHT_SOURCE = "aerodatabox"   # flight lookups; each person adds a key, or set the secret FLIGHT_SOURCE_KEY
 # PLANE_SOURCE = "adsbfi"         # positions for the sky view
