@@ -90,8 +90,8 @@ async function sealToDevice(devicePub, plain, ephemeral, iv) {
   if (ephemeral) {
     priv = await importX25519Private(ephemeral);
   } else {
-    const pair = await crypto.subtle.generateKey({ name: "X25519" }, true, ["deriveBits"]);
-    priv = pair.privateKey;
+    const pair2 = await crypto.subtle.generateKey({ name: "X25519" }, true, ["deriveBits"]);
+    priv = pair2.privateKey;
   }
   const epk = await x25519PublicRaw(priv);
   const pub = await crypto.subtle.importKey("raw", devicePub, { name: "X25519" }, false, []);
@@ -2812,8 +2812,8 @@ async function places(env, owner, viewer) {
     env.DB.prepare("SELECT code, n FROM profile_places WHERE account_id = ?1 AND kind = 'a' ORDER BY n DESC, code LIMIT ?2").bind(owner, MAX_PLACES),
     env.DB.prepare("SELECT code, n FROM profile_places WHERE account_id = ?1 AND kind = 'r' ORDER BY n DESC, code LIMIT ?2").bind(owner, MAX_PLACES)
   ]);
-  const list2 = (x) => x.results.map((p) => ({ code: p.code, posts: p.n }));
-  return { airports: list2(a), routes: list2(r), hidden: false };
+  const list3 = (x) => x.results.map((p) => ({ code: p.code, posts: p.n }));
+  return { airports: list3(a), routes: list3(r), hidden: false };
 }
 var REASONS = ["home", "airport", "route", "popular"];
 async function popular(env, url, ctx) {
@@ -2867,8 +2867,8 @@ async function routeCandidates(env, viewer) {
 function mergeCandidates(lists, viewer, max) {
   const seen = /* @__PURE__ */ new Set([viewer]);
   const out = [];
-  for (const list2 of lists) {
-    for (const c of list2) {
+  for (const list3 of lists) {
+    for (const c of list3) {
       if (seen.has(c.id)) continue;
       seen.add(c.id);
       out.push(c);
@@ -2994,8 +2994,273 @@ async function once(env, accountId, key, route, now, work, replay) {
   }
 }
 
+// src/friends.ts
+var INVITE_TTL_MS = 7 * 864e5;
+var MAX_FRIENDS_LISTED = 200;
+var MAX_REQUESTS = 100;
+var SMALL_BODY = 32768;
+var HOUR = 3600;
+var FRIEND_LIMITS = {
+  friendInvitesPerHour: 10,
+  /** Codes looked up or used, right or wrong. */
+  friendTriesPerHour: 30,
+  friendTriesPerHourPerIp: 60,
+  /** Accepting, declining, asking to compare, stopping and sending totals. */
+  friendChangesPerHour: 120,
+  friendChangesPerHourPerIp: 600
+};
+async function requireAccount(env, keyId) {
+  const a = await accountFor(env, keyId);
+  if (!a) throw new HttpError(403, "no_account");
+  if (a.status !== "active") throw new HttpError(403, "account_suspended");
+  return a;
+}
+async function handleFriends(req, env, url, path, keyId, ip, now) {
+  const m = req.method, me = await requireAccount(env, keyId), rest = path.slice("/friends".length);
+  const s = { secret: env.FEED_SECRET ?? "", origin: url.origin, now };
+  let r;
+  const wrong = () => new HttpError(405, "method_not_allowed");
+  if (rest === "") {
+    if (m === "GET") return list(env, s, me);
+    throw wrong();
+  }
+  if (rest === "/invite") {
+    if (m === "POST") return makeInvite(env, me, now);
+    throw wrong();
+  }
+  if (r = /^\/invites\/([^/]+)$/.exec(rest)) {
+    if (m === "GET") return lookUp(env, s, me, r[1], keyId, ip, now);
+    throw wrong();
+  }
+  if (rest === "/requests") {
+    if (m === "POST") return ask(env, me, await readJSON(req, SMALL_BODY), keyId, ip, now);
+    throw wrong();
+  }
+  if (rest === "/card") {
+    if (m === "PUT") return refreshCard(env, me, await readJSON(req, SMALL_BODY), keyId, ip, now);
+    throw wrong();
+  }
+  if ((r = /^\/requests\/([^/]+)$/.exec(rest)) && ID.test(r[1])) {
+    if (m !== "PUT" && m !== "DELETE") throw wrong();
+    await changeLimit(env, me, ip, now);
+    return m === "PUT" ? accept(env, me, r[1]) : decline(env, me, r[1]);
+  }
+  if ((r = /^\/([^/]+)\/compare$/.exec(rest)) && ID.test(r[1])) {
+    if (m === "GET") return compare(env, s, me, r[1]);
+    if (m !== "PUT" && m !== "DELETE") throw wrong();
+    await changeLimit(env, me, ip, now);
+    return m === "PUT" ? agree(env, me, r[1], await readJSON(req, SMALL_BODY), keyId) : stop(env, me, r[1]);
+  }
+  throw new HttpError(404, "not_found");
+}
+function changeLimit(env, me, ip, now) {
+  const lim = configured(env, FRIEND_LIMITS);
+  return enforce(env.DB, now, [[`friend:${me.account_id}`, lim.friendChangesPerHour, HOUR], [`friend:ip:${linkNetwork(ip)}`, lim.friendChangesPerHourPerIp, HOUR]]);
+}
+async function mayStartComparing(env, accountId, now) {
+  const mode = env.PLAN_MODE;
+  if (mode !== "test" && mode !== "live") return true;
+  const row = await env.DB.prepare("SELECT premium_until FROM accounts WHERE account_id = ?1").bind(accountId).first();
+  return (row?.premium_until ?? 0) > now;
+}
+var PERSON = "x.account_id, x.display_name, p.avatar_photo_id, ph.has_thumb";
+var PERSON_JOIN = "LEFT JOIN profiles p ON p.account_id = x.account_id LEFT JOIN photos ph ON ph.photo_id = p.avatar_photo_id";
+var personJSON2 = async (s, r) => ({ id: r.account_id, displayName: r.display_name, avatar: await avatarJSON(s, r.avatar_photo_id, r.has_thumb) });
+var NOT_BLOCKED = (x) => `NOT EXISTS (SELECT 1 FROM blocks WHERE (blocker = ?1 AND blocked = ${x}) OR (blocker = ${x} AND blocked = ?1))`;
+async function list(env, s, me) {
+  const [friends, requests, invite, sharing] = await env.DB.batch([
+    env.DB.prepare(
+      `SELECT ${PERSON}, c.agreed, c.asked_by, k.card FROM follows f
+         JOIN follows g ON g.follower = f.followee AND g.followee = f.follower
+         JOIN accounts x ON x.account_id = f.followee ${PERSON_JOIN}
+         LEFT JOIN comparisons c ON c.a = MIN(?1, x.account_id) AND c.b = MAX(?1, x.account_id)
+         LEFT JOIN compare_cards k ON k.account_id = x.account_id AND c.agreed = 1
+       WHERE f.follower = ?1 AND x.status = 'active' AND ${NOT_BLOCKED("x.account_id")}
+       ORDER BY c.agreed IS NULL, c.agreed DESC, MAX(f.created_at, g.created_at) DESC, x.account_id LIMIT ?2`
+    ).bind(me.account_id, MAX_FRIENDS_LISTED),
+    env.DB.prepare(
+      `SELECT ${PERSON}, r.via FROM friend_requests r JOIN accounts x ON x.account_id = r.asker ${PERSON_JOIN}
+       WHERE r.owner = ?1 AND x.status = 'active' AND ${NOT_BLOCKED("x.account_id")} ORDER BY r.created_at DESC LIMIT ?2`
+    ).bind(me.account_id, MAX_REQUESTS),
+    env.DB.prepare("SELECT code, expires_at FROM friend_invites WHERE account_id = ?1 AND expires_at > ?2").bind(me.account_id, Date.now()),
+    env.DB.prepare("SELECT 1 AS x FROM comparisons WHERE a = ?1 UNION ALL SELECT 1 FROM comparisons WHERE b = ?1 LIMIT 1").bind(me.account_id)
+  ]);
+  const live = invite.results[0];
+  return json({
+    friends: await Promise.all(friends.results.map(async (r) => ({
+      ...await personJSON2(s, r),
+      comparing: r.agreed === null ? "off" : r.agreed === 1 ? "on" : r.asked_by === me.account_id ? "asked" : "asks",
+      totals: r.card ? JSON.parse(r.card).all : null
+    }))),
+    requests: await Promise.all(requests.results.map(async (r) => ({ ...await personJSON2(s, r), via: r.via }))),
+    invite: live ? inviteJSON(env, live.code, live.expires_at) : null,
+    mayAsk: await mayStartComparing(env, me.account_id, s.now),
+    sharing: sharing.results.length > 0
+  });
+}
+var inviteJSON = (env, code, expiresAt) => {
+  const app = (env.WEB_APP_URL ?? "").replace(/\/+$/, "");
+  return { code: groupLinkCode(code), expiresAt, ...app.startsWith("https://") ? { url: `${app}/f/${code}` } : {} };
+};
+async function makeInvite(env, me, now) {
+  await enforce(env.DB, now, [[`friend:new:${me.account_id}`, configured(env, FRIEND_LIMITS).friendInvitesPerHour, HOUR]]);
+  const code = newLinkCode(), expiresAt = Date.now() + INVITE_TTL_MS;
+  await env.DB.prepare(
+    "INSERT INTO friend_invites (account_id, code, expires_at) VALUES (?1, ?2, ?3) ON CONFLICT (account_id) DO UPDATE SET code = excluded.code, expires_at = excluded.expires_at"
+  ).bind(me.account_id, code, expiresAt).run();
+  return json({ invite: inviteJSON(env, code, expiresAt) });
+}
+async function ownerOf(env, me, raw, keyId, ip, now) {
+  const code = normalizeLinkCode(raw), gone = new HttpError(404, "invite_invalid");
+  if (!code) throw gone;
+  const lim = configured(env, FRIEND_LIMITS);
+  await enforce(env.DB, now, [[`friend:try:${keyId}`, lim.friendTriesPerHour, HOUR], [`friend:try:ip:${linkNetwork(ip)}`, lim.friendTriesPerHourPerIp, HOUR]]);
+  const row = await env.DB.prepare(
+    `SELECT ${PERSON} FROM friend_invites i JOIN accounts x ON x.account_id = i.account_id ${PERSON_JOIN}
+     WHERE i.code = ?2 AND i.expires_at > ?3 AND x.status = 'active' AND ${NOT_BLOCKED("x.account_id")}`
+  ).bind(me.account_id, code, Date.now()).first();
+  if (!row) throw gone;
+  if (row.account_id === me.account_id) throw new HttpError(400, "own_invite");
+  return row;
+}
+async function areFriends(env, a, b) {
+  const r = await env.DB.prepare(
+    "SELECT (SELECT COUNT(*) FROM follows WHERE (follower = ?1 AND followee = ?2) OR (follower = ?2 AND followee = ?1)) AS n"
+  ).bind(a, b).first();
+  return r?.n === 2;
+}
+async function lookUp(env, s, me, code, keyId, ip, now) {
+  let raw;
+  try {
+    raw = decodeURIComponent(code);
+  } catch {
+    throw new HttpError(404, "invite_invalid");
+  }
+  const owner = await ownerOf(env, me, raw, keyId, ip, now);
+  return json({ person: await personJSON2(s, owner), friends: await areFriends(env, me.account_id, owner.account_id) });
+}
+async function ask(env, me, body, keyId, ip, now) {
+  const owner = (await ownerOf(env, me, body.code, keyId, ip, now)).account_id;
+  if (await areFriends(env, me.account_id, owner)) return json({ state: "friends" });
+  const theirs = await env.DB.prepare("SELECT 1 AS x FROM friend_requests WHERE owner = ?1 AND asker = ?2").bind(me.account_id, owner).first();
+  if (theirs) {
+    await connect(env, me.account_id, owner);
+    return json({ state: "friends" });
+  }
+  const made = await env.DB.prepare(
+    `INSERT INTO friend_requests (owner, asker, via, created_at)
+     SELECT ?2, ?1, ?3, ?4 WHERE ${NOT_BLOCKED("?2")} AND (SELECT COUNT(*) FROM friend_requests WHERE owner = ?2) < ?5
+     ON CONFLICT (owner, asker) DO UPDATE SET created_at = excluded.created_at RETURNING 1 AS made`
+  ).bind(me.account_id, owner, body.via === "link" ? "link" : "code", Date.now(), MAX_REQUESTS).first();
+  if (!made) throw new HttpError(429, "too_many_requests_waiting");
+  return json({ state: "asked" });
+}
+async function connect(env, owner, asker) {
+  const counts = await env.DB.prepare(
+    "SELECT (SELECT COUNT(*) FROM follows WHERE follower = ?1) AS mine, (SELECT COUNT(*) FROM follows WHERE follower = ?2) AS theirs"
+  ).bind(owner, asker).first();
+  if ((counts?.mine ?? 0) >= MAX_FOLLOWS || (counts?.theirs ?? 0) >= MAX_FOLLOWS) throw new HttpError(429, "too_many_follows");
+  const follow = (from, to) => env.DB.prepare(
+    `INSERT INTO follows (follower, followee, created_at) SELECT ?1, ?2, ?3
+     WHERE EXISTS (SELECT 1 FROM friend_requests WHERE owner = ?4 AND asker = ?5)
+       AND EXISTS (SELECT 1 FROM accounts WHERE account_id = ?5 AND status = 'active') AND ${NOT_BLOCKED("?2")}
+     ON CONFLICT DO NOTHING RETURNING 1 AS made`
+  ).bind(from, to, Date.now(), owner, asker);
+  await env.DB.batch([
+    follow(owner, asker),
+    follow(asker, owner),
+    env.DB.prepare("DELETE FROM friend_requests WHERE (owner = ?1 AND asker = ?2) OR (owner = ?2 AND asker = ?1)").bind(owner, asker)
+  ]);
+  if (!await areFriends(env, owner, asker)) throw new HttpError(404, "request_not_found");
+  await env.DB.batch(followActivity(env, asker, owner, true));
+}
+async function accept(env, me, asker) {
+  await connect(env, me.account_id, asker);
+  return json({ friends: true });
+}
+async function decline(env, me, asker) {
+  await env.DB.prepare("DELETE FROM friend_requests WHERE owner = ?1 AND asker = ?2").bind(me.account_id, asker).run();
+  return json({ friends: false });
+}
+var CAPS = { flights: 1e5, km: 5e8, hours: 1e6, countries: 300, airports: 1e4, longestKm: 21e3 };
+var KEYS = Object.keys(CAPS);
+function cleanTotals(raw) {
+  const o = typeof raw === "object" && raw !== null ? raw : {}, out = {};
+  for (const k of KEYS) {
+    const v = o[k];
+    if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > CAPS[k]) throw new HttpError(400, "bad_card");
+    out[k] = Math.round(v);
+  }
+  return out;
+}
+function cleanCard(raw) {
+  const o = typeof raw === "object" && raw !== null ? raw : {};
+  const all = cleanTotals(o.all), year = cleanTotals(o.year), y = o.year.year;
+  if (typeof y !== "number" || !Number.isInteger(y) || y < 2e3 || y > 2200) throw new HttpError(400, "bad_card");
+  if (KEYS.some((k) => year[k] > all[k] + 1)) throw new HttpError(400, "bad_card");
+  if (!Array.isArray(o.countries) || o.countries.length > CAPS.countries || !o.countries.every((c) => typeof c === "string" && /^[\p{L}\p{M}][\p{L}\p{M} .,'’()&-]{1,59}$/u.test(c))) throw new HttpError(400, "bad_card");
+  const countries2 = [...new Set(o.countries)].sort();
+  if (countries2.length !== all.countries) throw new HttpError(400, "bad_card");
+  return { all, year: { year: y, ...year }, countries: countries2 };
+}
+var pair = (x, y) => x < y ? [x, y] : [y, x];
+var saveCard = (env, me, card, keyId) => env.DB.prepare(
+  `INSERT INTO compare_cards (account_id, card, sent_by, updated_at) SELECT ?1, ?2, ?3, ?4
+     WHERE EXISTS (SELECT 1 FROM comparisons WHERE a = ?1 UNION ALL SELECT 1 FROM comparisons WHERE b = ?1)
+   ON CONFLICT (account_id) DO UPDATE SET card = excluded.card, sent_by = excluded.sent_by, updated_at = excluded.updated_at`
+).bind(me, JSON.stringify(card), keyId, Date.now());
+async function agree(env, me, other, body, keyId) {
+  const card = cleanCard(body.card), [a, b] = pair(me.account_id, other), at = Date.now();
+  const row = await env.DB.prepare("SELECT agreed, asked_by FROM comparisons WHERE a = ?1 AND b = ?2").bind(a, b).first();
+  if (!row && !await mayStartComparing(env, me.account_id, Math.floor(at / 1e3))) throw new HttpError(402, "premium_needed");
+  const friends = `(SELECT COUNT(*) FROM follows WHERE (follower = ?1 AND followee = ?2) OR (follower = ?2 AND followee = ?1)) = 2`;
+  await env.DB.batch([
+    // The other person's question is there: this is the second yes.
+    env.DB.prepare(`UPDATE comparisons SET agreed = 1 WHERE a = MIN(?1, ?2) AND b = MAX(?1, ?2) AND asked_by = ?2 AND ${friends}`).bind(me.account_id, other),
+    env.DB.prepare(
+      `INSERT INTO comparisons (a, b, asked_by, agreed, created_at) SELECT MIN(?1, ?2), MAX(?1, ?2), ?1, 0, ?3
+       WHERE ${friends} AND EXISTS (SELECT 1 FROM accounts WHERE account_id = ?2 AND status = 'active') AND ${NOT_BLOCKED("?2")} ON CONFLICT DO NOTHING`
+    ).bind(me.account_id, other, at),
+    saveCard(env, me.account_id, card, keyId)
+  ]);
+  const now = await env.DB.prepare("SELECT agreed FROM comparisons WHERE a = ?1 AND b = ?2").bind(a, b).first();
+  if (!now) throw new HttpError(404, "friend_not_found");
+  return json({ comparing: now.agreed ? "on" : "asked" });
+}
+async function stop(env, me, other) {
+  const [a, b] = pair(me.account_id, other);
+  await env.DB.prepare("DELETE FROM comparisons WHERE a = ?1 AND b = ?2").bind(a, b).run();
+  return json({ comparing: "off" });
+}
+async function refreshCard(env, me, body, keyId, ip, now) {
+  await changeLimit(env, me, ip, now);
+  const card = cleanCard(body.card);
+  const r = await env.DB.prepare(
+    `UPDATE compare_cards SET card = ?2, sent_by = ?3, updated_at = ?4
+     WHERE account_id = ?1 AND (sent_by = ?3 OR NOT EXISTS (SELECT 1 FROM account_keys WHERE key_id = compare_cards.sent_by AND account_id = ?1))`
+  ).bind(me.account_id, JSON.stringify(card), keyId, Date.now()).run();
+  return json({ saved: r.meta.changes > 0 });
+}
+async function compare(env, s, me, other) {
+  const row = await env.DB.prepare(
+    `SELECT ${PERSON}, mine.card AS my_card, theirs.card AS their_card FROM comparisons c
+       JOIN accounts x ON x.account_id = ?2 ${PERSON_JOIN}
+       JOIN compare_cards mine ON mine.account_id = ?1 JOIN compare_cards theirs ON theirs.account_id = ?2
+     WHERE c.a = MIN(?1, ?2) AND c.b = MAX(?1, ?2) AND c.agreed = 1 AND x.status = 'active' AND ${NOT_BLOCKED("?2")}
+       AND (SELECT COUNT(*) FROM follows WHERE (follower = ?1 AND followee = ?2) OR (follower = ?2 AND followee = ?1)) = 2`
+  ).bind(me.account_id, other).first();
+  if (!row) throw new HttpError(404, "not_comparing");
+  const mine = JSON.parse(row.my_card), theirs = JSON.parse(row.their_card), year = Math.max(mine.year.year, theirs.year.year);
+  const side = (c) => {
+    const { year: y, ...t } = c.year;
+    return { all: c.all, year: y === year ? t : null };
+  };
+  const known = new Set(theirs.countries);
+  return json({ friend: await personJSON2(s, row), year, me: side(mine), them: side(theirs), bothBeenTo: mine.countries.filter((c) => known.has(c)) });
+}
+
 // src/social.ts
-var SMALL_BODY = 16384;
+var SMALL_BODY2 = 16384;
 var MAX_CAPTION = 500;
 var MAX_COMMENT = 300;
 var MAX_NAME = 30;
@@ -3059,7 +3324,7 @@ async function accountFor(env, keyId) {
     "SELECT a.account_id, a.display_name, a.status, a.created_at FROM account_keys k JOIN accounts a ON a.account_id = k.account_id WHERE k.key_id = ?1"
   ).bind(keyId).first();
 }
-async function requireAccount(env, keyId) {
+async function requireAccount2(env, keyId) {
   const a = await accountFor(env, keyId);
   if (!a) throw new HttpError(403, "no_account");
   if (a.status !== "active") throw new HttpError(403, "account_suspended");
@@ -3079,6 +3344,7 @@ async function handleSocial(req, env, url, keyId, ip, now, ctx) {
   const m = req.method;
   let r;
   if (path === "/me/profile" || path.startsWith("/profiles/")) return handleProfiles(req, env, url, path, keyId, ip, now, ctx);
+  if (path === "/friends" || path.startsWith("/friends/")) return handleFriends(req, env, url, path, keyId, ip, now);
   if (path === "/links" || path.startsWith("/links/")) return handleLinks(req, env, secret, path, keyId, ip, now);
   if (path === "/me") {
     if (m === "GET") {
@@ -3086,40 +3352,40 @@ async function handleSocial(req, env, url, keyId, ip, now, ctx) {
       if (!a) throw new HttpError(404, "no_account");
       return json({ account: accountJSON(a) });
     }
-    if (m === "PUT") return putMe(env, keyId, await readJSON(req, SMALL_BODY), ip, now);
+    if (m === "PUT") return putMe(env, keyId, await readJSON(req, SMALL_BODY2), ip, now);
     if (m === "DELETE") return deleteMe(env, keyId);
     throw new HttpError(405, "method_not_allowed");
   }
   if (path === "/uploads" && m === "POST") {
-    const a = await requireAccount(env, keyId);
+    const a = await requireAccount2(env, keyId);
     return once(
       env,
       a.account_id,
       idempotencyKey(req),
       "upload",
       now,
-      async (claim2) => newUpload(env, secret, origin, a, await readJSON(req, SMALL_BODY), ip, now, claim2),
+      async (claim2) => newUpload(env, secret, origin, a, await readJSON(req, SMALL_BODY2), ip, now, claim2),
       (r2) => replayUpload(env, secret, origin, a, r2.photoId, now)
     );
   }
   if ((r = /^\/uploads\/([^/]+)$/.exec(path)) && m === "PUT") {
     precheckUpload(req);
-    return putUpload(req, env, secret, url, r[1], await requireAccount(env, keyId), now);
+    return putUpload(req, env, secret, url, r[1], await requireAccount2(env, keyId), now);
   }
-  if ((r = /^\/uploads\/([^/]+)\/thumb$/.exec(path)) && m === "PUT") return putClientThumb(req, env, secret, url, r[1], () => requireAccount(env, keyId), now);
+  if ((r = /^\/uploads\/([^/]+)\/thumb$/.exec(path)) && m === "PUT") return putClientThumb(req, env, secret, url, r[1], () => requireAccount2(env, keyId), now);
   const ranked = await handleRanking(env, url, path, m, keyId, ctx);
   if (ranked) return ranked;
   if (path === "/posts") {
     if (m === "GET") return listPosts(env, secret, origin, url, await viewerId(env, keyId), now, ctx);
     if (m === "POST") {
-      const a = await requireAccount(env, keyId);
+      const a = await requireAccount2(env, keyId);
       return once(
         env,
         a.account_id,
         idempotencyKey(req),
         "post",
         now,
-        async (claim2) => createPost(env, secret, origin, a, await readJSON(req, SMALL_BODY), ip, now, claim2),
+        async (claim2) => createPost(env, secret, origin, a, await readJSON(req, SMALL_BODY2), ip, now, claim2),
         (r2) => replayPost(env, secret, origin, a, r2.postId, now)
       );
     }
@@ -3127,17 +3393,17 @@ async function handleSocial(req, env, url, keyId, ip, now, ctx) {
   }
   if (r = /^\/posts\/([^/]+)$/.exec(path)) {
     if (m === "GET") return getPost(env, secret, origin, r[1], await viewerId(env, keyId), now);
-    if (m === "DELETE") return deletePost(env, r[1], await requireAccount(env, keyId));
+    if (m === "DELETE") return deletePost(env, r[1], await requireAccount2(env, keyId));
     throw new HttpError(405, "method_not_allowed");
   }
   if (r = /^\/posts\/([^/]+)\/like$/.exec(path)) {
-    if (m === "PUT" || m === "DELETE") return like(env, r[1], await requireAccount(env, keyId), m === "PUT", ip, now);
+    if (m === "PUT" || m === "DELETE") return like(env, r[1], await requireAccount2(env, keyId), m === "PUT", ip, now);
     throw new HttpError(405, "method_not_allowed");
   }
   if (r = /^\/posts\/([^/]+)\/comments$/.exec(path)) {
     if (m === "GET") return listComments(env, r[1], url, await viewerId(env, keyId));
     if (m === "POST") {
-      const a = await requireAccount(env, keyId);
+      const a = await requireAccount2(env, keyId);
       const postId = r[1];
       return once(
         env,
@@ -3145,20 +3411,20 @@ async function handleSocial(req, env, url, keyId, ip, now, ctx) {
         idempotencyKey(req),
         `comment:${postId}`,
         now,
-        async (claim2) => addComment(env, postId, a, await readJSON(req, SMALL_BODY), ip, now, claim2),
+        async (claim2) => addComment(env, postId, a, await readJSON(req, SMALL_BODY2), ip, now, claim2),
         async (stored) => json({ comment: stored.comment })
       );
     }
     throw new HttpError(405, "method_not_allowed");
   }
-  if ((r = /^\/comments\/([^/]+)$/.exec(path)) && m === "DELETE") return deleteComment(env, r[1], await requireAccount(env, keyId));
-  if (path === "/reports" && m === "POST") return report(env, await requireAccount(env, keyId), await readJSON(req, SMALL_BODY), ip, now, url.origin);
-  if (path === "/follows" && m === "GET") return listRelations(env, "follows", await requireAccount(env, keyId));
-  if (path === "/blocks" && m === "GET") return listRelations(env, "blocks", await requireAccount(env, keyId));
+  if ((r = /^\/comments\/([^/]+)$/.exec(path)) && m === "DELETE") return deleteComment(env, r[1], await requireAccount2(env, keyId));
+  if (path === "/reports" && m === "POST") return report(env, await requireAccount2(env, keyId), await readJSON(req, SMALL_BODY2), ip, now, url.origin);
+  if (path === "/follows" && m === "GET") return listRelations(env, "follows", await requireAccount2(env, keyId));
+  if (path === "/blocks" && m === "GET") return listRelations(env, "blocks", await requireAccount2(env, keyId));
   if (r = /^\/(follows|blocks)\/([^/]+)$/.exec(path)) {
     const kind = r[1];
-    if (m === "PUT") return relate(env, kind, await requireAccount(env, keyId), r[2], ip, now);
-    if (m === "DELETE") return unrelate(env, kind, await requireAccount(env, keyId), r[2], ip, now);
+    if (m === "PUT") return relate(env, kind, await requireAccount2(env, keyId), r[2], ip, now);
+    if (m === "DELETE") return unrelate(env, kind, await requireAccount2(env, keyId), r[2], ip, now);
     throw new HttpError(405, "method_not_allowed");
   }
   if (path.startsWith("/activity") || path === "/push") return handleActivity(req, env, url, path, keyId);
@@ -3544,9 +3810,9 @@ async function listPosts(env, secret, origin, url, viewer, now, ctx) {
   let routes = null;
   const rawRoutes = q.get("routes");
   if (rawRoutes) {
-    const list2 = [...new Set(rawRoutes.toUpperCase().split(","))];
-    if (list2.length > MAX_ROUTES || !list2.every((r) => /^[A-Z]{3}-[A-Z]{3}$/.test(r))) throw new HttpError(400, "bad_routes");
-    routes = [...new Set(list2.flatMap((r) => [r, r.slice(4) + "-" + r.slice(0, 3)]))];
+    const list3 = [...new Set(rawRoutes.toUpperCase().split(","))];
+    if (list3.length > MAX_ROUTES || !list3.every((r) => /^[A-Z]{3}-[A-Z]{3}$/.test(r))) throw new HttpError(400, "bad_routes");
+    routes = [...new Set(list3.flatMap((r) => [r, r.slice(4) + "-" + r.slice(0, 3)]))];
   }
   const before = q.get("before");
   const cursor = before ? parseCursor(before) : null;
@@ -3675,14 +3941,14 @@ async function removePostCompletely(env, postId) {
   await env.DB.batch(removePostsStatements(env, JSON.stringify([postId])));
 }
 function removePostsStatements(env, ids) {
-  const list2 = "SELECT value FROM json_each(?1)";
+  const list3 = "SELECT value FROM json_each(?1)";
   return [
-    env.DB.prepare(`DELETE FROM likes WHERE post_id IN (${list2})`).bind(ids),
-    env.DB.prepare(`DELETE FROM reports WHERE kind = 'comment' AND target IN (SELECT comment_id FROM comments WHERE post_id IN (${list2}))`).bind(ids),
-    env.DB.prepare(`DELETE FROM comments WHERE post_id IN (${list2})`).bind(ids),
-    env.DB.prepare(`DELETE FROM reports WHERE kind = 'post' AND target IN (${list2})`).bind(ids),
-    env.DB.prepare(`DELETE FROM jobs WHERE target IN (${list2}) OR target IN (SELECT 'thumb:' || value FROM json_each(?1))`).bind(ids),
-    env.DB.prepare(`DELETE FROM posts WHERE post_id IN (${list2})`).bind(ids)
+    env.DB.prepare(`DELETE FROM likes WHERE post_id IN (${list3})`).bind(ids),
+    env.DB.prepare(`DELETE FROM reports WHERE kind = 'comment' AND target IN (SELECT comment_id FROM comments WHERE post_id IN (${list3}))`).bind(ids),
+    env.DB.prepare(`DELETE FROM comments WHERE post_id IN (${list3})`).bind(ids),
+    env.DB.prepare(`DELETE FROM reports WHERE kind = 'post' AND target IN (${list3})`).bind(ids),
+    env.DB.prepare(`DELETE FROM jobs WHERE target IN (${list3}) OR target IN (SELECT 'thumb:' || value FROM json_each(?1))`).bind(ids),
+    env.DB.prepare(`DELETE FROM posts WHERE post_id IN (${list3})`).bind(ids)
   ];
 }
 async function deletePost(env, postId, a) {
@@ -3939,8 +4205,8 @@ var LINK_CODE_LENGTH = 8;
 var LINK_TTL_MS = 5 * 6e4;
 var MAX_DEVICES = 10;
 var MAX_DEVICE_NAME = 40;
-var SMALL_BODY2 = 4096;
-var HOUR = 3600;
+var SMALL_BODY3 = 4096;
+var HOUR2 = 3600;
 var LINK_LIMITS = {
   /** New codes per hour, per account and per network. */
   linkCodesPerHour: 10,
@@ -3969,7 +4235,7 @@ async function handleLinks(req, env, secret, path, keyId, ip, now) {
     throw new HttpError(405, "method_not_allowed");
   }
   if (path === "/links/claim") {
-    if (m === "POST") return claimCode(env, secret, keyId, await readJSON(req, SMALL_BODY2), ip, now);
+    if (m === "POST") return claimCode(env, secret, keyId, await readJSON(req, SMALL_BODY3), ip, now);
     throw new HttpError(405, "method_not_allowed");
   }
   if (m !== "DELETE") throw new HttpError(405, "method_not_allowed");
@@ -4015,8 +4281,8 @@ async function makeCode(env, secret, keyId, ip, now) {
   if ((keys?.n ?? 0) >= MAX_DEVICES) throw new HttpError(409, "too_many_devices");
   const lim = configured(env, LINK_LIMITS);
   await enforce(env.DB, now, [
-    [`link:new:${a.account_id}`, lim.linkCodesPerHour, HOUR],
-    [`link:new:ip:${linkNetwork(ip)}`, lim.linkCodesPerHourPerIp, HOUR]
+    [`link:new:${a.account_id}`, lim.linkCodesPerHour, HOUR2],
+    [`link:new:ip:${linkNetwork(ip)}`, lim.linkCodesPerHourPerIp, HOUR2]
   ]);
   const code = newLinkCode();
   const expiresAt = Date.now() + LINK_TTL_MS;
@@ -4040,9 +4306,9 @@ async function claimCode(env, secret, keyId, body, ip, now) {
   if (!code) throw new HttpError(404, "link_code_invalid");
   const lim = configured(env, LINK_LIMITS);
   await enforce(env.DB, now, [
-    [`link:try:${keyId}`, lim.linkTriesPerHour, HOUR],
-    [`link:try:ip:${linkNetwork(ip)}`, lim.linkTriesPerHourPerIp, HOUR],
-    [FAILURES, lim.linkFailuresPerHour, HOUR]
+    [`link:try:${keyId}`, lim.linkTriesPerHour, HOUR2],
+    [`link:try:ip:${linkNetwork(ip)}`, lim.linkTriesPerHourPerIp, HOUR2],
+    [FAILURES, lim.linkFailuresPerHour, HOUR2]
   ]);
   const hash = await linkCodeHash(secret, code);
   const at = Date.now();
@@ -4056,7 +4322,7 @@ async function claimCode(env, secret, keyId, body, ip, now) {
        RETURNING account_id`
     ).bind(keyId, cleanDeviceName(body.name), at, hash, MAX_DEVICES),
     env.DB.prepare("DELETE FROM link_codes WHERE code_hash = ?1 AND changes() = 1").bind(hash),
-    env.DB.prepare("UPDATE rate SET count = MAX(0, count - 1) WHERE bucket = ?1 AND win = ?2 AND changes() = 1").bind(FAILURES, windowStart(now, HOUR)),
+    env.DB.prepare("UPDATE rate SET count = MAX(0, count - 1) WHERE bucket = ?1 AND win = ?2 AND changes() = 1").bind(FAILURES, windowStart(now, HOUR2)),
     env.DB.prepare(
       "SELECT 1 AS live FROM link_codes c JOIN accounts a ON a.account_id = c.account_id WHERE c.code_hash = ?1 AND c.expires_at > ?2 AND a.status = 'active'"
     ).bind(hash, at)
@@ -4140,7 +4406,7 @@ var EARLY_LIST_MAX = 5e3;
 var PLANS = ["free", "premium"];
 var PRICES = ["free", "low", "mid", "high"];
 var CURRENCIES = ["INR", "USD"];
-var HOUR2 = 3600;
+var HOUR3 = 3600;
 function cleanEmail(raw) {
   if (typeof raw !== "string") return null;
   const email = raw.trim().toLowerCase();
@@ -4155,7 +4421,7 @@ async function handleEarly(req, env, url, now) {
     case "POST /v1/early/remove":
       return await remove(req, env, now);
     case "GET /v1/early/list":
-      return await list(req, env);
+      return await list2(req, env);
     default:
       throw new HttpError(404, "not_found");
   }
@@ -4172,9 +4438,9 @@ async function join(req, env, now) {
   if (plan !== null && !PLANS.includes(plan)) throw new HttpError(400, "bad_plan");
   const lim = configured(env, EARLY_LIMITS), network = linkNetwork(clientIP(req));
   await enforce(env.DB, now, [
-    [`early:ip:${network}`, lim.earlyJoinsPerHourPerIp, HOUR2],
-    [`early:day:${network}`, lim.earlyJoinsPerDayPerIp, 24 * HOUR2],
-    ["early:all", lim.earlyJoinsPerHour, HOUR2]
+    [`early:ip:${network}`, lim.earlyJoinsPerHourPerIp, HOUR3],
+    [`early:day:${network}`, lim.earlyJoinsPerDayPerIp, 24 * HOUR3],
+    ["early:all", lim.earlyJoinsPerHour, HOUR3]
   ]);
   await env.DB.prepare(
     `INSERT INTO early_access (email, price, currency, created_at, plan) VALUES (?1, ?2, ?3, ?4, ?5)
@@ -4188,11 +4454,11 @@ async function join(req, env, now) {
 async function remove(req, env, now) {
   const email = cleanEmail((await readJSON(req, 2048)).email);
   if (!email) throw new HttpError(400, "bad_email");
-  await enforce(env.DB, now, [[`early:rm:${linkNetwork(clientIP(req))}`, configured(env, EARLY_LIMITS).earlyRemovesPerHourPerIp, HOUR2]]);
+  await enforce(env.DB, now, [[`early:rm:${linkNetwork(clientIP(req))}`, configured(env, EARLY_LIMITS).earlyRemovesPerHourPerIp, HOUR3]]);
   await env.DB.prepare("DELETE FROM early_access WHERE email = ?1").bind(email).run();
   return json({ ok: true });
 }
-async function list(req, env) {
+async function list2(req, env) {
   if (!env.EARLY_LIST_KEY) throw new HttpError(404, "not_found");
   if (!await bearerMatches(req, env.EARLY_LIST_KEY)) throw new HttpError(401, "unauthorized");
   const [groups, people2, plans] = await env.DB.batch([
@@ -4231,9 +4497,9 @@ async function reportsFor(env, kind, targets) {
     "SELECT target, reason, note, created_at FROM reports WHERE resolved = 0 AND kind = ?1 AND target IN (SELECT value FROM json_each(?2)) ORDER BY created_at LIMIT 2000"
   ).bind(kind, JSON.stringify(targets)).all();
   for (const r of rows.results) {
-    const list2 = out.get(r.target) ?? [];
-    list2.push({ reason: r.reason, note: r.note, createdAt: r.created_at });
-    out.set(r.target, list2);
+    const list3 = out.get(r.target) ?? [];
+    list3.push({ reason: r.reason, note: r.note, createdAt: r.created_at });
+    out.set(r.target, list3);
   }
   return out;
 }
@@ -5184,7 +5450,7 @@ async function handleShareRead(req, env, url, now) {
 // src/api.ts
 var MAX_BLOB = 1e6;
 var MAX_BODY = MAX_BLOB + 4096;
-var SMALL_BODY3 = 16384;
+var SMALL_BODY4 = 16384;
 var API_VERSION = 1;
 function features(env) {
   const domain = env.EMAIL_DOMAIN?.trim().toLowerCase() || null;
@@ -5240,7 +5506,7 @@ async function handleFetch(req, env, ctx) {
     if (url.pathname.startsWith("/v1/social/")) return afterSocialRequest(env, req, ctx, await handleSocial(req, env, url, id, clientIP(req), now, ctx));
     const share = /^\/v1\/share\/([^/]+)$/.exec(url.pathname);
     if (share) {
-      if (req.method === "PUT") return await putShare(env, share[1], id, await readJSON(req, SMALL_BODY3), clientIP(req), now);
+      if (req.method === "PUT") return await putShare(env, share[1], id, await readJSON(req, SMALL_BODY4), clientIP(req), now);
       if (req.method === "DELETE") return await deleteShare(env, share[1], id);
       throw new HttpError(405, "method_not_allowed");
     }
@@ -5253,19 +5519,19 @@ async function handleFetch(req, env, ctx) {
       case "DELETE /v1/data":
         return await deleteAll(env, id);
       case "PUT /v1/watch":
-        return await putWatch(env, id, await readJSON(req, SMALL_BODY3), now);
+        return await putWatch(env, id, await readJSON(req, SMALL_BODY4), now);
       case "PUT /v1/provider-key":
-        return await putProviderKey(env, id, await readJSON(req, SMALL_BODY3));
+        return await putProviderKey(env, id, await readJSON(req, SMALL_BODY4));
       case "DELETE /v1/provider-key":
         return await deleteProviderKey(env, id);
       case "GET /v1/feed":
         return await getFeed(env, id, url);
       case "PUT /v1/inbox":
-        return await putInbox(env, id, await readJSON(req, SMALL_BODY3), clientIP(req), now);
+        return await putInbox(env, id, await readJSON(req, SMALL_BODY4), clientIP(req), now);
       case "GET /v1/inbox":
         return await getInbox(env, id);
       case "POST /v1/inbox/ack":
-        return await ackInbox(env, id, await readJSON(req, SMALL_BODY3));
+        return await ackInbox(env, id, await readJSON(req, SMALL_BODY4));
       default:
         throw new HttpError(404, "not_found");
     }
@@ -5303,10 +5569,10 @@ async function deleteAll(env, id) {
 }
 async function putWatch(env, id, body, now) {
   if (!features(env).watch) throw new HttpError(501, "watch_disabled");
-  const list2 = validateWatches(body.flights, now);
-  if (!list2) throw new HttpError(400, "bad_flights");
+  const list3 = validateWatches(body.flights, now);
+  if (!list3) throw new HttpError(400, "bad_flights");
   const stmts = [env.DB.prepare("DELETE FROM watches WHERE id = ?1").bind(id)];
-  for (const w of list2) {
+  for (const w of list3) {
     stmts.push(env.DB.prepare("INSERT INTO watches (id, fkey, dep, arr) VALUES (?1, ?2, ?3, ?4)").bind(id, w.key, w.dep, w.arr));
     stmts.push(
       env.DB.prepare(
@@ -5315,7 +5581,7 @@ async function putWatch(env, id, body, now) {
     );
   }
   await env.DB.batch(stmts);
-  return json({ watching: list2.map((w) => w.key) });
+  return json({ watching: list3.map((w) => w.key) });
 }
 async function putProviderKey(env, id, body) {
   if (!env.KEY_WRAP_SECRET) throw new HttpError(501, "key_sharing_disabled");
@@ -5381,7 +5647,7 @@ async function ackInbox(env, id, body) {
   return json({ deleted: ids.length });
 }
 
-// node_modules/postal-mime/dist/esm/decode-strings.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/decode-strings.js
 var textEncoder = new TextEncoder();
 var isWsp = (c) => c === 32 || c === 9;
 var base64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -5907,7 +6173,7 @@ function decodeParameterValueContinuations(header) {
   });
 }
 
-// node_modules/postal-mime/dist/esm/pass-through-decoder.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/pass-through-decoder.js
 var PassThroughDecoder = class {
   constructor() {
     this.chunks = [];
@@ -5958,7 +6224,7 @@ var PassThroughDecoder = class {
   }
 };
 
-// node_modules/postal-mime/dist/esm/chunk-writer.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/chunk-writer.js
 var ChunkWriter = class {
   constructor(maxChunkSize = 100 * 1024) {
     this.maxChunkSize = maxChunkSize;
@@ -6010,7 +6276,7 @@ var ChunkWriter = class {
   }
 };
 
-// node_modules/postal-mime/dist/esm/base64-decoder.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/base64-decoder.js
 var Base64Decoder = class {
   constructor(opts) {
     opts = opts || {};
@@ -6050,7 +6316,7 @@ var Base64Decoder = class {
   }
 };
 
-// node_modules/postal-mime/dist/esm/qp-decoder.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/qp-decoder.js
 var CHR_EQUALS = 61;
 var QPDecoder = class {
   constructor() {
@@ -6107,7 +6373,7 @@ var QPDecoder = class {
   }
 };
 
-// node_modules/postal-mime/dist/esm/errors.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/errors.js
 var ERROR_TYPES = {
   EINVALIDOPTION: TypeError,
   EINVALIDINPUT: TypeError,
@@ -6123,7 +6389,7 @@ function createError(code, message) {
   return error;
 }
 
-// node_modules/postal-mime/dist/esm/mime-node.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/mime-node.js
 var headerDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
 var FLOWED_JOIN_INTERVAL = 4096;
 var HEADER_LINE_MIN_COST = 64;
@@ -6576,7 +6842,7 @@ var MimeNode = class {
   }
 };
 
-// node_modules/postal-mime/dist/esm/boundary-stack.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/boundary-stack.js
 var keyDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
 var BoundaryStack = class {
   constructor() {
@@ -6591,9 +6857,9 @@ var BoundaryStack = class {
   /** Registers the boundary of a multipart node, which must be ASCII and not end in whitespace */
   push(value, node) {
     const boundary = { value, node, order: this.nextOrder++ };
-    const list2 = this.byValue.get(value);
-    if (list2) {
-      list2.push(boundary);
+    const list3 = this.byValue.get(value);
+    if (list3) {
+      list3.push(boundary);
     } else {
       this.byValue.set(value, [boundary]);
     }
@@ -6607,11 +6873,11 @@ var BoundaryStack = class {
       return;
     }
     this.byNode.delete(node);
-    const list2 = this.byValue.get(boundary.value);
-    if (list2.length === 1) {
+    const list3 = this.byValue.get(boundary.value);
+    if (list3.length === 1) {
       this.byValue.delete(boundary.value);
     } else {
-      list2.splice(list2.indexOf(boundary), 1);
+      list3.splice(list3.indexOf(boundary), 1);
     }
     const count2 = this.lengths.get(boundary.value.length) - 1;
     if (count2) {
@@ -6650,12 +6916,12 @@ var BoundaryStack = class {
     if (!this.lengths.has(end - 2)) {
       return null;
     }
-    const list2 = this.byValue.get(keyDecoder.decode(line.subarray(2, end)));
-    return list2 ? list2[0] : null;
+    const list3 = this.byValue.get(keyDecoder.decode(line.subarray(2, end)));
+    return list3 ? list3[0] : null;
   }
 };
 
-// node_modules/postal-mime/dist/esm/html-entities.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/html-entities.js
 var htmlEntities = {
   "&AElig": "\xC6",
   "&AElig;": "\xC6",
@@ -8890,7 +9156,7 @@ var htmlEntities = {
   "&zwnj;": "\u200C"
 };
 
-// node_modules/postal-mime/dist/esm/text-format.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/text-format.js
 var C1_ENTITY_REPLACEMENTS = /* @__PURE__ */ new Map([
   [128, 8364],
   [130, 8218],
@@ -9244,7 +9510,7 @@ function formatHtmlHeader(message) {
   return template;
 }
 
-// node_modules/postal-mime/dist/esm/address-parser.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/address-parser.js
 var TOKEN_OPERATOR = 1;
 var TOKEN_NO_BREAK = 2;
 var TOKEN_DIRTY = 4;
@@ -9885,10 +10151,10 @@ var Tokenizer = class {
       this.checkChar(str.charAt(i), i);
     }
     this.closeText(len);
-    const list2 = this.list;
-    const slots = list2.slots;
+    const list3 = this.list;
+    const slots = list3.slots;
     let kept = 0;
-    for (let i = 0, count2 = list2.length; i < count2; i++) {
+    for (let i = 0, count2 = list3.length; i < count2; i++) {
       const kind = slots[i * 3];
       let start = slots[i * 3 + 1];
       let end = slots[i * 3 + 2];
@@ -9897,7 +10163,7 @@ var Tokenizer = class {
         if (!value) {
           continue;
         }
-        list2.cleaned.set(kept, value);
+        list3.cleaned.set(kept, value);
       } else if (!(kind & TOKEN_OPERATOR)) {
         while (start < end && isSpaceCode(str.charCodeAt(start))) {
           start++;
@@ -9914,8 +10180,8 @@ var Tokenizer = class {
       slots[kept * 3 + 2] = end;
       kept++;
     }
-    list2.length = kept;
-    return list2;
+    list3.length = kept;
+    return list3;
   }
   /**
    * Ends the text run being collected, if there is one
@@ -10104,10 +10370,10 @@ var Tokenizer = class {
     this.innerEscaped = false;
   }
 };
-function mergeNameFragments(list2) {
+function mergeNameFragments(list3) {
   const merged = [];
-  for (let i = list2.length - 1; i >= 0; i--) {
-    const current2 = list2[i];
+  for (let i = list3.length - 1; i >= 0; i--) {
+    const current2 = list3[i];
     const next = merged.length ? merged[merged.length - 1] : null;
     if (next && current2.address === "" && current2.name && !current2.group && next.address && next.name) {
       next.name = current2.name + ", " + next.name;
@@ -10152,8 +10418,8 @@ function addressParser(str, options) {
   const parsedAddresses = parseAddressList(str);
   if (options && options.flatten) {
     let addresses = [];
-    let walkAddressList = (list2) => {
-      list2.forEach((address) => {
+    let walkAddressList = (list3) => {
+      list3.forEach((address) => {
         if (address.group) {
           return walkAddressList(address.group);
         } else {
@@ -10168,7 +10434,7 @@ function addressParser(str, options) {
 }
 var address_parser_default = addressParser;
 
-// node_modules/postal-mime/dist/esm/base64-encoder.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/base64-encoder.js
 function base64ArrayBuffer(arrayBuffer) {
   let base64 = "";
   const encodings = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -10201,7 +10467,7 @@ function base64ArrayBuffer(arrayBuffer) {
   return base64;
 }
 
-// node_modules/postal-mime/dist/esm/otp-token.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/otp-token.js
 var MAX_FIELD_LENGTH = 8192;
 var NUMBER = /-?(?:\d{1,12}\.\d{1,3}|\d{1,15})/y;
 var STRING = /"((?:[\x20\x21\x23-\x5b\x5d-\x7e]|\\["\\])*)"/y;
@@ -10314,7 +10580,7 @@ function getOtp(headers) {
   return { code: parsed.value, origin };
 }
 
-// node_modules/postal-mime/dist/esm/postal-mime.js
+// ../../feedbuild/node_modules/postal-mime/dist/esm/postal-mime.js
 function isReadableStream(value) {
   return !!value && typeof value.getReader === "function";
 }
@@ -10841,10 +11107,10 @@ function codeFromAddress(to, local, domain) {
   if (base !== local.toLowerCase() || !code || !/^[a-z2-7]{12}$/.test(code)) return null;
   return code;
 }
-function senderAllowed(from, list2) {
-  if (!list2?.trim()) return true;
+function senderAllowed(from, list3) {
+  if (!list3?.trim()) return true;
   const sender = from.trim().toLowerCase();
-  return list2.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).includes(sender);
+  return list3.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).includes(sender);
 }
 async function readRaw(stream, limit) {
   const reader = stream.getReader();
