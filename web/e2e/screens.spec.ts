@@ -215,7 +215,7 @@ const APP: [string, string, string, ((p: Page) => Promise<unknown>)?][] = [
 ];
 for (const [name, at, path, act] of APP) if (only.test(`80-app-${name}`)) test(`80-app-${name}`, async () => {
   test.setTimeout(240_000);
-  const b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, colorScheme: "dark", reducedMotion: "reduce", locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block" });
+  const b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, colorScheme: "dark", reducedMotion: "reduce", locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block", bypassCSP: true });
   const p = await c.newPage(); await stubFeed(p, true); p.setDefaultTimeout(60_000);
   p.on("pageerror", (e) => console.log(`SHOT ${name}: ${e.message}`));
   await p.clock.setFixedTime(`2026-12-25T${at}:00Z`);
