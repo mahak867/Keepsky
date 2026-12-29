@@ -16,6 +16,10 @@ for (const width of [360, 1440]) test(`the dock goes everywhere at ${width} px`,
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
   for (const b of await dock.locator("a, button").all()) { const r = (await b.boundingBox())!; expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(width); expect(r.height).toBeGreaterThanOrEqual(44); }
+  // Friends sits beside the dock's places: along the top of a computer, and at the head of the feed on a phone.
+  await dock.getByRole("link", { name: "Feed" }).click();
+  await page.locator("header").getByRole(width < 1000 ? "button" : "link", { name: "Friends" }).click();
+  await expect(page).toHaveURL(/\/friends$/);
   await dock.getByRole("button", { name: "Post photo" }).click();
   await expect(page.getByRole("dialog", { name: "New post" })).toBeVisible();
 });

@@ -73,6 +73,7 @@ export default function FeedPage() {
               <Link to="/" className="brand phone-only"><img src="/icons/icon-180.png" alt="" width={30} height={30} />Keepsky</Link>
               <h1>Feed</h1>
               {!shut && <div className="row">
+                <span className="phone-only"><IconButton icon="users" label="Friends" size={24} onClick={() => go("/friends")} /></span>
                 <span className="feed-bell"><IconButton icon="bell" label={unread ? `Activity, ${unread > 99 ? "more than 99" : unread} new` : "Activity"} size={23} onClick={() => go("/activity")} />{unread > 0 && <span className="badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</span>
                 <MenuButton label={me ? `Feed account, ${me.displayName}` : "Feed account"} icon="user" items={menu} />
               </div>}
