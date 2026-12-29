@@ -10,7 +10,7 @@ test("the year card is made from your own flights and saves as a picture", async
   test.slow(true, "the Earth is drawn in software here");
   await saveTrips(page);
   const sent: string[] = [], earth = new Set<string>();
-  page.on("request", (r) => { const m = /\/data\/satellite\/(.+)\.webp$/.exec(r.url()); if (m) earth.add(m[1]!); });
+  page.on("request", (r) => { const m = /\/data\/satellite\/(.+)\.webp/.exec(r.url()); if (m) earth.add(m[1]!); });
   await page.goto("/passport");
   await page.getByRole("button", { name: "Open your 2026 card" }).click();
   page.on("request", (r) => { if (r.method() !== "GET") sent.push(r.url()); });

@@ -31,9 +31,6 @@ if (!still()) {
 // The two strips that roll need a second copy to roll into; a page without motion shows each picture once.
 if (!still()) for (const strip of $$("[data-twice]")) for (const n of [...strip.children]) { const again = n.cloneNode(true) as HTMLElement; again.setAttribute("aria-hidden", "true"); strip.append(again); }
 
-// The name is as large as its place allows, whatever its length.
-const name = $("h1"), fit = () => { name.style.fontSize = ""; const r = document.createRange(); r.selectNodeContents(name.lastElementChild ?? name); const wide = r.getBoundingClientRect().width, room = name.parentElement!.clientWidth; if (wide > room) name.style.fontSize = `${Math.floor((parseFloat(getComputedStyle(name).fontSize) * room) / wide)}px`; };
-void document.fonts.ready.then(fit); addEventListener("resize", fit);
 $("#load-skip").addEventListener("click", () => root.classList.replace("loading", "still"));
 
 // ---- The sign-up window ----
