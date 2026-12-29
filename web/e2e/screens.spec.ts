@@ -12,10 +12,16 @@ const OWN = /^5\d-/;
 const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satellite" }).click(); await p.waitForTimeout(4000); };
 /** Amsterdam to Barcelona, as the map frames it, and then closer. */
 const europe = (closer: number) => async (p: Page) => { await p.getByRole("link", { name: /HY 702/ }).first().click(); await satellite(p); for (let i = 0; i < closer; i++) { await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700); } await p.waitForTimeout(5000); };
+/** The eastern United States at night, as in the picture the owner sent. */
+const america = async (p: Page) => {
+  await p.context().setGeolocation({ latitude: 35.1, longitude: -89, accuracy: 900 }); await me(p);
+  await p.getByRole("button", { name: "Hide my location" }).click(); await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700);
+  await p.getByRole("application").focus(); for (const k of ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowDown"]) await p.keyboard.press(k); await p.waitForTimeout(6000);
+};
 const share = (flight: RegExp) => async (p: Page) => { await p.getByRole("link", { name: flight }).first().click(); await p.getByRole("button", { name: "More for this flight" }).click(); await p.getByRole("menuitem", { name: "Share flight" }).click(); await expect(p.getByRole("button", { name: "Save picture" })).toBeEnabled({ timeout: 40_000 }); await p.waitForTimeout(500); };
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
-const TIMES: Record<string, string> = { "30-sun-day": "06:30", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "64-share": "04:57", "65-share-night": "04:57", "66-share-cancelled": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
+const TIMES: Record<string, string> = { "30-sun-day": "06:30", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "67-sharp-america": "08:34", "64-share": "04:57", "65-share-night": "04:57", "66-share-cancelled": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
 const SHOTS: Shot[] = [
   ["50-year-strip", "/passport", async (p) => { await p.locator(".year-strip").evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(1500); }],
   ["51-year-card", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(2500); }],
@@ -23,6 +29,8 @@ const SHOTS: Shot[] = [
   ["53-sun-side", "/", async (p) => { await p.getByRole("link", { name: /VL 330/ }).first().click(); await p.waitForTimeout(1200); await sunny(p); }],
   ["47-sun-sample", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(1200); await sunny(p); }],
   ["48-year-sample", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(2500); }],
+  ["44-panel", "/", async (p) => { await p.locator(".fl-row", { hasText: "CB 515" }).click(); await p.waitForTimeout(1600); }],
+  ["45-panel-closed", "/", async (p) => { await p.locator(".fl-row", { hasText: "CB 515" }).click(); await p.waitForTimeout(600); await p.keyboard.press("Escape"); await p.waitForTimeout(1600); }],
   ["01-flights", "/"],
   ["02-flight", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(1600); }],
   ["03-boarding", "/", async (p) => { await p.getByRole("link", { name: /HY 431/ }).first().click(); await p.waitForTimeout(1600); }],
@@ -56,7 +64,7 @@ const SHOTS: Shot[] = [
   ["30-sun-day", "/", me], ["31-sun-night", "/", me], ["32-sun-edge", "/", satellite], ["33-sun-rise", "/", satellite], ["34-sun-noon-globe", "/", satellite],
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await satellite(p); }],
   ["60-sharp-night", "/", europe(0)], ["61-sharp-night-closer", "/", europe(1)], ["62-sharp-day", "/", europe(0)], ["63-sharp-day-closer", "/", europe(1)],
-  ["64-share", "/", share(/HY 702/)], ["65-share-night", "/", share(/VL 12/)], ["66-share-cancelled", "/", share(/CB 515/)],
+  ["67-sharp-america", "/", america], ["64-share", "/", share(/HY 702/)], ["65-share-night", "/", share(/VL 12/)], ["66-share-cancelled", "/", share(/CB 515/)],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
