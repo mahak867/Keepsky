@@ -94,7 +94,7 @@ private struct SunnyPlane: View {
                 } else {
                     Image(systemName: "airplane").font(.system(size: 64)).rotationEffect(.degrees(-90)).foregroundStyle(Theme.ink)
                 }
-                HStack(spacing: 0) {
+                ZStack {
                     glow(.leading, left)
                     glow(.trailing, right)
                 }
@@ -122,6 +122,6 @@ private struct SunnyPlane: View {
     private func glow(_ edge: UnitPoint, _ share: Double) -> some View {
         // Light adds to a dark card and warms a light one.
         let colour = scheme == .dark ? WindowColour.hex(0xFFB45A).opacity(0.5 * share) : WindowColour.hex(0xFFC87A).opacity(0.75 * share)
-        return LinearGradient(colors: [colour, colour.opacity(0)], startPoint: edge, endPoint: edge == .leading ? .trailing : .leading)
+        return EllipticalGradient(colors: [colour, colour.opacity(0)], center: edge, startRadiusFraction: 0, endRadiusFraction: 0.62)
     }
 }
