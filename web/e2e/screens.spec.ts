@@ -228,3 +228,31 @@ for (const [name, at, path, act] of APP) if (only.test(`80-app-${name}`)) test(`
   await p.screenshot({ path: `screens/80-app-${name}.jpg`, type: "jpeg", quality: 90, timeout: 120_000 });
   await b.close();
 });
+
+// The launch video's monitor, and the filled in form on its phone.
+const WIDE: [string, string, string, ((p: Page) => Promise<unknown>)?][] = [
+  ["flights", "10:00", "/", async (p) => { await p.waitForTimeout(6000); }],
+  ["window", "10:00", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(6000); }],
+  ["passport", "10:00", "/passport", async (p) => { await p.waitForTimeout(6000); }],
+  ["sky", "21:00", "/sky", async (p) => { await p.waitForTimeout(30_000); }],
+];
+for (const [name, at, path, act] of [...WIDE, ["form", "10:00", "/?add=1", undefined] as (typeof WIDE)[number]]) if (only.test(`81-wide-${name}`)) test(`81-wide-${name}`, async () => {
+  test.setTimeout(240_000);
+  const phone = name === "form", b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: phone ? { width: 440, height: 956 } : { width: 1600, height: 900 }, deviceScaleFactor: phone ? 3 : 2, hasTouch: phone, isMobile: phone, colorScheme: "dark", reducedMotion: "reduce", locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block", bypassCSP: true });
+  const p = await c.newPage(); await stubFeed(p, true); p.setDefaultTimeout(60_000);
+  await p.route("**/v1/social/activity/unread*", (r) => r.fulfill({ json: { unread: 0, more: false } }));
+  await p.clock.setFixedTime(`2026-12-25T${at}:00Z`);
+  await p.addInitScript(() => { localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "dark" })); localStorage.setItem("contrail.theme", "dark"); localStorage.setItem("contrail.sky.airport", JSON.stringify("SFO"));
+    addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = ".preview-strip{height:62px;background:#000!important}.preview-strip a{visibility:hidden}*{caret-color:transparent!important}"; document.head.append(s); }); });
+  await p.goto(path); await expect(p.locator("main h1").first()).toBeAttached(); await p.waitForTimeout(1500);
+  try {
+    if (act) await act(p);
+    if (phone) {
+      const d = p.getByRole("dialog"), city = async (label: string, name: string) => { await d.getByRole("combobox", { name: label }).fill(name); await d.getByRole("option", { name: new RegExp(name) }).first().click(); };
+      await p.screenshot({ path: "screens/81-wide-form-empty.jpg", type: "jpeg", quality: 90 });
+      await d.getByLabel("Flight number").fill("VL 12"); await city("From", "London"); await city("To", "New York"); await p.waitForTimeout(800);
+    }
+  } catch (e) { console.log(`SHOT ${name}: ${String(e).slice(0, 400)}`); }
+  await p.screenshot({ path: `screens/81-wide-${name}.jpg`, type: "jpeg", quality: 90, timeout: 120_000 });
+  await b.close();
+});
