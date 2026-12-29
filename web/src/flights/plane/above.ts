@@ -1,7 +1,8 @@
 // The plane from above and a little behind, nose up, with the sun on the side it shines from: for the window side card.
 // Drawn over the card's own colour. It moves only while the light comes round, then it is a still picture.
 import { DirectionalLight, Group, HemisphereLight, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, ShadowMaterial, ACESFilmicToneMapping, Box3, WebGLRenderer } from "three";
-import { loadModel, modelFor, paintedCopy } from "../../sky/scene/planes";
+import { modelFor } from "../../sky/scene/models";
+import { loadModel, paintedCopy } from "../../sky/scene/planes";
 import { rad, softBoxes, tint } from "./stage";
 
 const LONG = 10, UP = 58 * rad;

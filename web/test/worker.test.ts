@@ -44,7 +44,7 @@ describe("the web Worker", () => {
   });
   it("opens shared pages and photos to anyone with the link, without this browser's key", async () => { const w = setup(); await w.send("/s/abc", { headers: { cookie: `__Host-contrail=${KEY}`, "sec-fetch-site": "cross-site" } }); expect(w.seen[0]!.headers.get("authorization")).toBeNull(); });
   it("says live data is off until a source is chosen", async () => {
-    const w = setup(); expect(await (await w.send("/data/live/config")).json()).toEqual({ flights: null, planes: null }); expect((await w.send("/data/live/flights?number=AI302&day=2026-12-24")).status).toBe(501); expect((await w.send("/data/live/planes?lat=1&lon=1")).status).toBe(501);
+    const w = setup(); expect(await (await w.send("/data/live/config")).json()).toEqual({ flights: null, planes: null, weather: null }); expect((await w.send("/data/live/flights?number=AI302&day=2026-12-24")).status).toBe(501); expect((await w.send("/data/live/planes?lat=1&lon=1")).status).toBe(501);
     const on = setup({ FLIGHT_SOURCE: "aerodatabox" }), mine = { headers: { cookie: `__Host-contrail=${KEY}` } };
     expect(await (await on.send("/data/live/config")).json()).toMatchObject({ flights: { name: "AeroDataBox", needsKey: true } }); expect((await on.send("/data/live/flights?number=AI302&day=2026-12-24", mine)).status).toBe(401); expect((await on.send("/data/live/flights?number=../x&day=2026-12-24", mine)).status).toBe(400);
   });
@@ -63,5 +63,25 @@ describe("the web Worker", () => {
     const good = link((r) => me(r.method === "GET" ? "old" : "phone")); expect(await (await good.go()).json()).toMatchObject({ account: { id: "phone" }, oldDeleted: true }); await good.w.settle(); expect(deletes(good.w)).toEqual(["/v1/social/me"]);
     expect(await good.w.seen.find((r) => r.method === "POST")!.text()).toBe('{"code":"K7QM-3XVD","name":"Safari"}');
     const same = link(() => me("phone")); await same.go(); await same.w.settle(); expect(deletes(same.w)).toEqual(["/v1/social/links/current"]);
+  });
+});
+
+describe("airport weather", () => {
+  const mine = { headers: { cookie: `__Host-contrail=${KEY}` } };
+  it("is off until switched on, and only takes airport codes", async () => {
+    expect((await setup().send("/data/live/weather?airports=VOMM", mine)).status).toBe(501);
+    const w = setup({ WEATHER_SOURCE: "noaa" });
+    expect((await w.send("/data/live/weather?airports=VOMM")).status).toBe(401);
+    for (const bad of ["", "MAA", "vomm", "VOMM,,", "VOMM&x=1,A", "AAAA,BBBB,CCCC,DDDD,EEEE"]) expect((await w.send(`/data/live/weather?airports=${encodeURIComponent(bad)}`, mine)).status).toBe(400);
+  });
+  it("passes on only what the app reads", async () => {
+    const asked: string[] = [], kept = globalThis.fetch, store = (globalThis as { caches?: unknown }).caches;
+    (globalThis as { caches?: unknown }).caches = { default: { match: async () => undefined, put: async () => undefined } };
+    globalThis.fetch = (async (r: Request) => { asked.push(r.url); return new Response(JSON.stringify([{ icaoId: "VOMM", obsTime: 1_800_000_000, wxString: "-RA BR", temp: 26, wdir: "VRB", wspd: 6, clouds: [{ cover: "BKN", base: 1800 }], rawOb: "METAR", name: "Chennai" }, { icaoId: null }])); }) as typeof fetch;
+    try {
+      const w = setup({ WEATHER_SOURCE: "noaa" }), r = await w.send("/data/live/weather?airports=VOMM,KJFK", mine);
+      expect(await r.json()).toEqual({ source: "noaa", reports: [{ icao: "VOMM", at: 1_800_000_000, code: "-RA BR", cover: ["BKN"], windFrom: null, windKt: 6, tempC: 26 }] });
+      expect(asked).toEqual(["https://aviationweather.gov/api/data/metar?ids=KJFK,VOMM&format=json"]);
+    } finally { globalThis.fetch = kept; (globalThis as { caches?: unknown }).caches = store; }
   });
 });

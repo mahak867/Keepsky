@@ -202,7 +202,7 @@ final class SkyMotionTests: XCTestCase {
         XCTAssertTrue(trends.contains(.climbing))
         XCTAssertTrue(trends.contains(.descending))
         let pass = try XCTUnwrap(SkySample.headsUp(now: now))
-        XCTAssertEqual(planes.first { $0.id == pass.planeID }?.callsign, "SKW5521")
+        XCTAssertEqual(planes.first { $0.id == pass.planeID }?.callsign, "CBX552")
         XCTAssertEqual(pass.inSeconds, 20, accuracy: 2)
     }
 

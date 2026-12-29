@@ -197,3 +197,32 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   }
   await c.close();
 });
+
+// The launch page's phone, 440 by 956 points: the size of the 3D phone's screen.
+const APP: [string, string, string, ((p: Page) => Promise<unknown>)?][] = [
+  ["flights", "13:30", "/", async (p) => { await p.waitForTimeout(5000); }],
+  ["add", "13:30", "/?add=1", async (p) => { await p.waitForTimeout(3000); }],
+  ["window", "11:20", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(3000); }],
+  ["window-day", "13:30", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(3000); }],
+  ["side", "13:30", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(1200); await sunny(p); }],
+  ["pass", "13:30", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.getByRole("button", { name: /^Keepsake pass/ }).click(); await p.waitForTimeout(2500); }],
+  ["passport", "13:30", "/passport", async (p) => { await p.waitForTimeout(5000); }],
+  ["globe", "13:30", "/passport", async (p) => { await p.locator(".rmap").first().evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(6000); }],
+  ["year", "13:30", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(5000); }],
+  ["sky", "21:00", "/sky", async (p) => { await p.waitForTimeout(25_000); }],
+  ["sky-plane", "21:00", "/sky", async (p) => { await p.waitForTimeout(15_000); await p.locator(".sky-list button").first().click(); await p.waitForTimeout(15_000); }],
+  ["feed", "13:30", "/feed", async (p) => { await p.route("**/v1/social/posts*", (r) => r.fulfill({ json: { posts: [], next: null } })); await p.route("**/v1/social/trending*", (r) => r.fulfill({ json: { airports: [], aircraft: [], hours: 24, computedAt: null } })); await p.reload(); await p.waitForTimeout(2500); }],
+];
+for (const [name, at, path, act] of APP) if (only.test(`80-app-${name}`)) test(`80-app-${name}`, async () => {
+  test.setTimeout(240_000);
+  const b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 440, height: 956 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, colorScheme: "dark", reducedMotion: "reduce", locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block" });
+  const p = await c.newPage(); await stubFeed(p, true); p.setDefaultTimeout(60_000);
+  p.on("pageerror", (e) => console.log(`SHOT ${name}: ${e.message}`));
+  await p.clock.setFixedTime(`2026-12-25T${at}:00Z`);
+  await p.addInitScript(() => { localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "dark" })); localStorage.setItem("contrail.theme", "dark"); localStorage.setItem("contrail.sky.airport", JSON.stringify("SFO"));
+    addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = ".preview-strip{height:62px;background:#000!important}.preview-strip a{visibility:hidden}"; document.head.append(s); }); });
+  await p.goto(path); await expect(p.locator("main h1").first()).toBeAttached(); await p.waitForTimeout(1500);
+  try { if (act) await act(p); } catch (e) { console.log(`SHOT ${name}: ${String(e).slice(0, 400)}`); }
+  await p.screenshot({ path: `screens/80-app-${name}.jpg`, type: "jpeg", quality: 90, timeout: 120_000 });
+  await b.close();
+});
