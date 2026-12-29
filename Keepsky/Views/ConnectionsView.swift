@@ -289,18 +289,20 @@ struct ConnectSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .sheet(isPresented: $naming) { FeedNameSheet().environmentObject(model) }
-            .task(id: store.account?.id) { await prepare() }
+            .task(id: store.account?.id) {
+                if store.account != nil, friends.list == nil { await friends.load(flights: model.myFlights) }
+            }
+            // Asked for once the list is here, whoever loaded it: the page behind this sheet loads it at the same moment.
+            .onChange(of: store.account != nil && friends.lacksInvite, initial: true) { _, lacks in
+                guard lacks, !askedOnce else { return }
+                Task {
+                    guard friends.lacksInvite, !askedOnce else { return }
+                    askedOnce = true
+                    await friends.makeInvite()
+                }
+            }
         }
         .accessibilityIdentifier("friends.connect.sheet")
-    }
-
-    private func prepare() async {
-        guard store.account != nil else { return }
-        if friends.list == nil { await friends.load(flights: model.myFlights) }
-        if friends.list != nil, invite == nil, !askedOnce {
-            askedOnce = true
-            await friends.makeInvite()
-        }
     }
 
     private var nameFirst: some View {
@@ -328,14 +330,14 @@ struct ConnectSheet: View {
                 .font(.footnote.weight(.semibold))
                 .disabled(friends.isWorking)
                 .frame(minHeight: 44)
-        } else if friends.isWorking || friends.isLoading {
+        } else if friends.isWorking || friends.isLoading || (friends.lacksInvite && !askedOnce) {
             ProgressView().frame(maxWidth: .infinity, minHeight: 180).accessibilityLabel(Text("Making your link"))
         } else {
             if let failure = friends.loadFailure { FeedLinkFailureLabel(failure: failure) }
             Button("Try again") {
                 Task {
                     await friends.load(flights: model.myFlights)
-                    if friends.list != nil, invite == nil { await friends.makeInvite() }
+                    if friends.lacksInvite { await friends.makeInvite() }
                 }
             }
             .buttonStyle(.bordered)
