@@ -16,8 +16,8 @@ const sideways = (page: Page) => page.evaluate(() => document.documentElement.sc
 test("the story runs through its steps with the 3D phone", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = await open(page);
-  if (await isStill(page)) { test.info().annotations.push({ type: "note", description: "no WebGL here: the ordinary page" }); await expect(page.getByRole("heading", { name: "Follow it gate to gate." })).toBeVisible(); return; }
-  for (const [p, name] of [[0.2, "Add your flight."], [0.45, "Follow it gate to gate."], [0.62, "Keep all of it."]] as const) { await to(page, p); await expect(page.locator(".step.in h2")).toContainText(name, { timeout: 15_000 }); }
+  if (await isStill(page)) { test.info().annotations.push({ type: "note", description: "no WebGL here: the ordinary page" }); await expect(page.getByRole("heading", { name: "Open its window." })).toBeVisible(); return; }
+  for (const [p, name] of [[0.2, "Add your flight."], [0.45, "Open its window."], [0.62, "Keep all of it."]] as const) { await to(page, p); await expect(page.locator(".step.in h2")).toContainText(name, { timeout: 15_000 }); }
   await to(page, 1); await expect(page.locator(".band p")).toHaveClass(/in/, { timeout: 15_000 });
   expect(await sideways(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
@@ -111,7 +111,7 @@ test("without motion it is an ordinary page, and the page's own switch is kept",
 test("without scripts or without its pictures the page still opens", async ({ browser, page }) => {
   const plain = await (await browser.newContext({ baseURL: "http://localhost:8787", javaScriptEnabled: false })).newPage();
   await plain.goto("/early-access"); await expect(plain.getByRole("heading", { name: "Add your flight." })).toBeVisible(); await expect(plain.locator(".noscript")).toBeVisible();
-  await page.route("**/early/recap.webp", (r) => r.abort()); await page.goto("/early-access");
+  await page.route("**/early/app-year.webp", (r) => r.abort()); await page.goto("/early-access");
   await expect(page.locator("html")).toHaveClass(/still/, { timeout: 30_000 }); await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 

@@ -1,8 +1,8 @@
 // The phone: built from plain geometry and lit by its own soft boxes. The screens are real pictures of the app.
 import { AdditiveBlending, Color, DirectionalLight, ExtrudeGeometry, Group, LinearFilter, LinearMipmapLinearFilter, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, PerspectiveCamera, PMREMGenerator, BoxGeometry, Scene, ShaderMaterial, Shape, ShapeGeometry, Texture, Vector2, Vector4, WebGLRenderer } from "three";
 
-export type ScreenName = "flights" | "weather" | "guide" | "passport" | "recap";
-export const SCREENS: ScreenName[] = ["flights", "guide", "weather", "passport", "recap"];
+export type ScreenName = "flights" | "window" | "side" | "passport" | "year";
+export const SCREENS: ScreenName[] = ["flights", "window", "side", "passport", "year"];
 export type Phone = ReturnType<typeof createPhone>;
 export type Sky = "sunrise" | "day" | "night";
 type RGB = [number, number, number];
@@ -15,7 +15,7 @@ const LIGHT: Record<Sky, { room: RGB[]; sun: RGB; from: RGB; power: number }> = 
 
 const W = 1, H = 2.092, D = 0.108, SW = 0.944, SH = (SW * 2868) / 1320, PX = SW / 1320;
 /** The card that lifts off each screen, in the picture's own pixels: x, y, width, height, corner. */
-const CARDS: Record<ScreenName, [number, number, number, number, number]> = { flights: [47, 1728, 1163, 846, 84], guide: [48, 1093, 1222, 720, 70], weather: [48, 1433, 1222, 730, 62], passport: [47, 2024, 1226, 480, 74], recap: [0, 0, 1320, 100, 1] };
+const CARDS: Record<ScreenName, [number, number, number, number, number]> = { flights: [49, 1907, 1222, 405, 72], window: [226, 264, 866, 1092, 300], side: [99, 974, 1122, 563, 50], passport: [49, 732, 1222, 848, 72], year: [0, 0, 1320, 100, 1] };
 
 function rounded(w: number, h: number, r: number): Shape {
   const s = new Shape(), x = -w / 2, y = -h / 2, k = r * 0.35; // a little fuller than a quarter circle, like the real thing
