@@ -11,7 +11,8 @@ final class FriendsUITests: KeepskyUITestCase {
     func testConnectCompareAndStop() {
         launchWithDemoFlights()
         waitFor(element("nextUp"), "My Flights", timeout: launchTimeout)
-        tap(element("tab.friends"), "the Friends tab")
+        tap(element("tab.feed"), "the Feed tab")
+        tap(element("tab.friends"), "Friends on the feed")
         tap(element("friends.connect"), "Connect in Friends")
         tap(element("friends.pickname"), "Pick your name")
         if element("feed.rules.agree").waitForExistence(timeout: 3) { tap(element("feed.rules.agree"), "the feed rules") }

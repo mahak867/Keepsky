@@ -369,6 +369,8 @@ struct CountdownGutterView: View {
 struct SheetHeader: View {
     var title: String
     var subtitle: String?
+    /// Search for a flight and add it.
+    var onAdd: (() -> Void)?
     var onShare: (() -> Void)?
     var onProfile: (() -> Void)?
 
@@ -383,6 +385,16 @@ struct SheetHeader: View {
             Spacer(minLength: 8)
             KeepskyGlassGroup(spacing: 10) {
                 HStack(spacing: 10) {
+                    if let onAdd {
+                        Button(action: onAdd) {
+                            Image(systemName: "plus").font(.title3.weight(.medium)).frame(width: 48, height: 48)
+                        }
+                        .buttonStyle(.plain)
+                        .keepskyGlass(in: Circle(), interactive: true)
+                        .accessibilityLabel("Search and add a flight")
+                        .accessibilityIdentifier("shell.search")
+                        .accessibilityShowsLargeContentViewer { Label("Search and add a flight", systemImage: "plus") }
+                    }
                     if let onShare {
                         Button(action: onShare) {
                             Image(systemName: "square.and.arrow.up").font(.title3.weight(.medium)).frame(width: 48, height: 48)
