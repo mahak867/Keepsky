@@ -1,0 +1,76 @@
+/* Black glass with a floating dock: a trial, shown only with data-dock="glass" on the page (e2e/screens.spec.ts). */
+.topbar { display: none; }
+:root[data-dock="glass"] {
+  color-scheme: dark;
+  --ground: #050608; --sheet: #0b0c0f; --card: #111318; --raised: #1a1d23; --hairline: #ffffff1a; --line: #ffffff2b; --ink: #f5f7fa; --muted: #a9b1be;
+  --pane: linear-gradient(180deg, #ffffff17, #ffffff0a 38%, #ffffff08); --rim: inset 0 1px 0 #ffffff33, inset 0 0 0 1px #ffffff14, inset 0 -1px 0 #ffffff0d;
+  --tabbar: calc(100px + env(safe-area-inset-bottom));
+  background: var(--ground);
+
+  /* The dock: four places and one act, the same on a phone and a computer. */
+  .tabbar { display: flex; gap: 12px; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); z-index: 30; }
+  .tabbar::before { content: ""; position: absolute; z-index: -1; inset: -40px 0 0; background: linear-gradient(transparent, #050608d9 70%); pointer-events: none; }
+  .tabs { flex: none; max-width: none; gap: 4px; padding: 6px; border: 0; background: linear-gradient(180deg, #2a2d33b8, #15171bc7); backdrop-filter: blur(30px) saturate(1.7); box-shadow: var(--rim), 0 18px 44px #000000b3, 0 2px 6px #00000080; }
+  .tab { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: 54px; height: 52px; padding: 0; border-radius: 26px; color: #dfe4ec; font: 650 0.875rem/1 var(--font); transition: background var(--snappy), color var(--snappy); }
+  .tab .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab[aria-current="page"] { width: auto; padding: 0 18px 0 16px; color: #fff; background: linear-gradient(180deg, #ffffff3d, #ffffff1f); box-shadow: inset 0 1px 0 #ffffff59, inset 0 0 0 1px #ffffff1a, 0 6px 16px #00000059; }
+  .tab[aria-current="page"] .tab-label { position: static; width: auto; height: auto; clip-path: none; }
+  .tab .badge { top: 7px; left: 30px; box-shadow: 0 0 0 2px #1c1e23; }
+  .tab-add { width: 64px; height: 64px; color: #fff; background: linear-gradient(180deg, #ffffff57, #ffffff29); backdrop-filter: blur(30px) saturate(1.7); box-shadow: inset 0 1px 0 #ffffff80, inset 0 0 0 1px #ffffff26, 0 18px 44px #000000b3; }
+  @media (hover: hover) { .tab:not([aria-current="page"]):hover { background: #ffffff14; } .tab-add:hover { background: linear-gradient(180deg, #ffffff70, #ffffff3d); } }
+
+  /* On a computer the dock takes the side rail's place, and what isn't a place goes along the top. */
+  @media (min-width: 1000px) {
+    .app { display: block; } .rail { display: none; }
+    .topbar { position: absolute; z-index: 25; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; pointer-events: none; }
+    .topbar > * { pointer-events: auto; }
+    .topbar .brand { display: flex; align-items: center; gap: 10px; padding: 0; color: var(--ink); text-decoration: none; font: 700 1.125rem/1 var(--round); } .topbar .brand img { border-radius: 9px; }
+    .topbar-end { display: flex; gap: 8px; } .topbar-end a { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; justify-content: center; padding: 0 14px; border-radius: 99px; color: var(--ink); text-decoration: none; font: 600 var(--t-foot)/1 var(--font); background: var(--pane); backdrop-filter: blur(24px); box-shadow: var(--rim); }
+    .fl-wide { padding-top: 0; } .fl-side { padding-top: 84px; }
+    .page { padding-top: 84px; }
+  }
+
+  /* The feed: lit by the photo being looked at, each post a pane of dark glass. */
+  .feed-ambient { position: fixed; z-index: 0; inset: -10vh -10vw; overflow: hidden; pointer-events: none; mask: radial-gradient(120% 90% at 50% 20%, #000 20%, transparent 78%); }
+  .feed-ambient img { width: 100%; height: 100%; object-fit: cover; filter: blur(70px) saturate(1.5) brightness(0.62); animation: dock-light 900ms ease-out; }
+  .feed-page { position: relative; z-index: 1; }
+  .feed { --feed-r: 0px; --feed-gap: 26px; }
+  .feed-new { display: none; }
+  .feed .page-head h1 { font-weight: 700; letter-spacing: -0.03em; }
+  .feed .page-head .icon-btn, .feed-scopes > :last-child .icon-btn { background: var(--pane); border: 0; box-shadow: var(--rim); backdrop-filter: blur(24px); }
+  .feed-scopes { background: none; box-shadow: none; padding-block: 6px; min-height: 60px; backdrop-filter: none; }
+  .feed-scopes .segmented { gap: 2px; padding: 5px; border-radius: 99px; background: linear-gradient(180deg, #24272db3, #15171bc2); backdrop-filter: blur(28px) saturate(1.6); box-shadow: var(--rim), 0 10px 26px #00000073; }
+  .feed-scopes .segmented button { min-height: 40px; padding: 0 16px; border-radius: 99px; font-size: var(--t-foot); color: #c9d0da; }
+  .feed-scopes .segmented button::after { display: none; }
+  .feed-scopes .segmented button[aria-checked="true"] { color: #fff; background: linear-gradient(180deg, #ffffff38, #ffffff1c); box-shadow: inset 0 1px 0 #ffffff4d; }
+  .feed .chip { background: var(--pane); border-color: transparent; box-shadow: var(--rim); }
+  .feed-card { border-radius: 30px; overflow: hidden; background: linear-gradient(180deg, #1c1f24b8, #101216c7); backdrop-filter: blur(34px) saturate(1.6); box-shadow: 0 34px 80px #000000b8, 0 4px 14px #00000066; }
+  .feed-card::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: var(--rim); } .feed-card { position: relative; }
+  .feed-card .feed-head { padding: 14px 12px 8px 18px; } .feed-card .feed-body { padding: 0 18px; } .feed-card .feed-actions { margin: 6px 0 0; padding: 6px 12px 12px; }
+  .feed-act { padding: 0 14px; border-radius: 99px; background: #ffffff12; box-shadow: inset 0 1px 0 #ffffff1f; }
+  .feed-list .feed-photo-box { margin-inline: 0; }
+  .feed-follow:not(.on) { background: #ffffff; color: #0b0c0f; }
+  .feed-side { padding: 4px; } .feed-map, .feed-side-card { padding: 16px; border: 0; border-radius: 26px; background: linear-gradient(180deg, #1c1f24a6, #101216b8); backdrop-filter: blur(30px) saturate(1.5); box-shadow: var(--rim), 0 20px 50px #00000080; }
+  .feed-globe { border-radius: 16px; height: 208px; }
+  @media (max-width: 699.98px) { .page.feed { padding-inline: 10px; } .feed .page-head, .feed-scopes { padding-inline: 6px; margin-inline: 0; } .feed-trending .chips { margin-inline: -10px; padding-inline: 16px; } .feed-scopes .segmented button { padding: 0 13px; } }
+
+  /* Nothing here yet: a window seat with a dusk outside it. */
+  .feed-first { position: relative; display: grid; justify-items: center; gap: 8px; padding: 34px 24px 32px; border-radius: 30px; text-align: center; background: linear-gradient(180deg, #1c1f249e, #101216b8); backdrop-filter: blur(34px) saturate(1.6); box-shadow: var(--rim), 0 34px 80px #000000b8; }
+  .feed-first .win-unit { height: min(46dvh, 380px); } .feed-first .win-rim { background-image: url("../flights/window/rim-dark.webp"); mask: url("../flights/window/pane.svg") center / 88% 91% no-repeat; }
+  .feed-first > div { display: grid; justify-items: center; gap: 8px; } .feed-first h2 { font: 700 1.5rem/1.2 var(--round); letter-spacing: -0.02em; } .feed-first p { color: var(--muted); margin-bottom: 10px; } .feed-first .btn { background: #fff; color: #0b0c0f; min-height: 48px; padding-inline: 22px; }
+
+  /* The owner's page in the same glass. */
+  &:has(.own-page) body { background: radial-gradient(70vw 60vh at 78% -10%, #27457e80, transparent), radial-gradient(50vw 46vh at 8% 0%, #7a466b52, transparent), var(--ground); background-attachment: fixed; }
+  .own-top { background: none; border: 0; } .own-top .btn, .own-top .icon-btn { background: var(--pane); border: 0; box-shadow: var(--rim); }
+  .own-page { display: block; } .own-page main { gap: 22px; padding-block: 20px 140px; }
+  .own-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .own-lead h1 { grid-column: 1 / -1; }
+  .own-lead p { font-size: 1.375rem; } .own-lead p, .own-section { padding: 26px 28px; border: 0; border-radius: 28px; background: linear-gradient(180deg, #1f2228b3, #111317c4); backdrop-filter: blur(30px) saturate(1.5); box-shadow: var(--rim), 0 24px 60px #00000099; }
+  .own-lead b { display: block; font-size: 3.5rem; line-height: 1; letter-spacing: -0.04em; margin-bottom: 6px; } .own-pictures img { border-radius: 20px; }
+  .own-bar-track { height: 10px; background: #ffffff14; } .own-bar-track > span { background: linear-gradient(90deg, #4f86d9, #a9c9f5); }
+  .own-nav { position: fixed; z-index: 30; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); top: auto; margin: 0; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 99px; background: linear-gradient(180deg, #2a2d33b8, #15171bc7); backdrop-filter: blur(30px) saturate(1.7); box-shadow: var(--rim), 0 18px 44px #000000b3; }
+  .own-nav a { display: flex; align-items: center; gap: 8px; margin: 0; min-height: 52px; padding: 0 18px; border-radius: 26px; color: #dfe4ec; text-decoration: none; font: 650 0.875rem/1 var(--font); white-space: nowrap; } .own-nav a:first-child { color: #fff; background: linear-gradient(180deg, #ffffff3d, #ffffff1f); box-shadow: inset 0 1px 0 #ffffff59; }
+  @media (max-width: 699.98px) { .own-lead { grid-template-columns: 1fr; } }
+}
+@keyframes dock-light { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { :root[data-dock="glass"] .feed-ambient img { animation: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root[data-dock="glass"] :is(.tabs, .own-nav, .feed-card, .feed-map, .feed-side-card) { background: #15171b; backdrop-filter: none; } }

@@ -8,6 +8,8 @@ import { useStore } from "../store/store";
 import { Button, Empty, Icon, IconButton, MenuButton, Notice, Segmented, useMedia, useNow, useOnline, type MenuItem } from "../ui";
 import { DraftCard } from "./Composer";
 import { draft, write } from "./draft";
+import { looking } from "./inView";
+import { StillWindow, skyPicture } from "../flights/window/Window";
 import { compose, open } from "./overlay";
 import { Overlays } from "./Overlays";
 import { Failure, FailureLine, More, PostSkeleton } from "./parts";
@@ -19,6 +21,13 @@ import type { Scope } from "./types";
 import { checkUnread } from "./unread";
 import "./feed.css";
 
+/** The glass feed, a trial for pictures only (styles/dock.css). */
+const DOCK = document.documentElement.dataset.dock === "glass";
+/** The page is lit by the photo being looked at, or by a dusk sky when there is none. */
+function Ambient() {
+  const id = useStore(looking, (s) => s.id), photo = useStore(feed, (s) => (id ? s.posts[id]?.photo : null)), src = photo?.thumbURL ?? photo?.url ?? skyPicture("dusk");
+  return <div className="feed-ambient" aria-hidden="true"><img key={src} src={src} alt="" /></div>;
+}
 const MAIN: Scope[] = ["foryou", "following", "all"];
 export default function FeedPage() {
   useScreen("Feed");
@@ -64,6 +73,7 @@ export default function FeedPage() {
   const shut = off || l.problem?.kind === "off";
   return (
     <div className="page feed">
+      {DOCK && <Ambient />}
       <div className="feed-page">
         <div className="feed-main">
           <header className="page-head">
@@ -91,6 +101,7 @@ export default function FeedPage() {
                 {l.ids.map((id, i) => <PostCard key={id} id={id} eager={i < 2} />)}
                 {!l.ids.length && (l.problem && !l.loading ? <Failure problem={l.problem} retry={refresh} />
                   : !l.at || l.loading ? <><span className="vh" role="status">Loading posts</span><PostSkeleton /><PostSkeleton ratio={1.6} /></>
+                  : DOCK && scope === "foryou" && !topic ? <section className="feed-first"><StillWindow sky="dusk" /><div><h2>Nobody has posted a view yet</h2><p>Your window seat could be the first one here.</p><Button icon="camera" onClick={compose}>Post a photo</Button></div></section>
                   : <Empty icon="feed" title={empty.title} actions={topic ? <Button kind="quiet" onClick={() => pickTopic(topic)}>Show all posts</Button> : scope === "following" ? <Button kind="quiet" onClick={() => pickScope("all")}>See everyone's posts</Button> : scope === "routes" && !routesOf(own).length ? <Button kind="quiet" onClick={() => go("/?add=1")}>Add a flight</Button> : <Button icon="camera" onClick={compose}>Post a photo</Button>}>{empty.body}</Empty>)}
                 {!l.ids.length && !l.loading && scope === "following" && !aside && <People max={5} />}
                 {l.next ? <More onMore={() => void loadMore()} busy={l.more} problem={l.moreProblem} /> : l.ids.length > 3 && !l.saved && <p className="feed-end"><Icon name="check" size={16} />You're all caught up</p>}

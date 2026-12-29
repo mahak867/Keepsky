@@ -1,3 +1,4 @@
+import "../styles/dock.css";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { AddFlight } from "../flights/AddFlight";
 import { FlightsPage } from "../flights/FlightsPage";
@@ -25,6 +26,8 @@ const TABS: { to: string; label: string; icon: IconName }[] = [
   { to: "/sky", label: "Sky", icon: "sky" },
   { to: "/passport", label: "Passport", icon: "passport" },
 ];
+/** The glass dock, a trial for pictures only (styles/dock.css). */
+const DOCK = document.documentElement.dataset.dock === "glass";
 const section = (p: string) => (p === "/" || p.startsWith("/flights") ? "/" : p.startsWith("/feed") || p.startsWith("/people") || p.startsWith("/activity") ? "/feed" : "/" + (p.split("/")[1] ?? ""));
 
 function screen(path: string): ReactNode {
@@ -73,13 +76,14 @@ export function App() {
           <Link to="/settings" className="rail-link" aria-current={here === "/settings" ? "page" : undefined}><Icon name="settings" />Settings</Link>
         </div>
       </nav>
+      {DOCK && <header className="topbar"><Link to="/" className="brand"><img src="/icons/icon-180.png" alt="" width={32} height={32} />Keepsky</Link><span className="topbar-end">{!connected && <Link to="/link"><Icon name="phone" size={18} />Connect your phone</Link>}<Link to="/settings" aria-label="Settings"><Icon name="settings" size={20} /></Link></span></header>}
       {PREVIEW && <aside className="preview-strip" aria-label="About this site"><Link to="/settings"><b>Preview</b><span>Live flights aren't on yet</span><Icon name="next" size={14} /></Link></aside>}
       <main id="main" tabIndex={-1} style={{ outline: "none", minWidth: 0 }}>{/* An open flight is the same page as the list, so on a computer the Earth stays instead of starting again. */}<Guard key={path.startsWith("/flights/") ? "/" : path}><Suspense fallback={<Loading />}>{screen(path)}</Suspense></Guard></main>
       <div className="tabbar">
         <nav className="tabs" aria-label="Main">
-          {TABS.map((x) => <Link key={x.to} to={x.to} className={cx("tab")} aria-current={here === x.to ? "page" : undefined}><Icon name={x.icon} size={24} />{x.label}{x.to === "/feed" && badge}</Link>)}
+          {TABS.map((x) => <Link key={x.to} to={x.to} className={cx("tab")} aria-current={here === x.to ? "page" : undefined}><Icon name={x.icon} size={24} /><span className="tab-label">{x.label}</span>{x.to === "/feed" && badge}</Link>)}
         </nav>
-        <button type="button" className="tab-add" aria-label="Add a flight" title="Add a flight" onClick={() => setAdding(true)}><Icon name="plus" size={26} stroke={2.4} /></button>
+        <button type="button" className="tab-add" aria-label={DOCK && here === "/feed" ? "Post a photo" : "Add a flight"} title={DOCK && here === "/feed" ? "Post a photo" : "Add a flight"} onClick={() => (DOCK && here === "/feed" ? go("/feed?compose=1") : setAdding(true))}><Icon name="plus" size={26} stroke={2.4} /></button>
       </div>
       {adding && <AddFlight onClose={() => setAdding(false)} onAdded={(id) => { setAdding(false); go(`/flights/${id}`); }} />}
       <Toasts />

@@ -26,7 +26,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
     modulePreload: { polyfill: false },
     // The app, the launch page, the owner's view of its list and the move from the old address.
-    rolldownOptions: { input: ["index.html", "early-access.html", "early-access-list.html", "move.html"], output: { comments: { legal: true } } },
+    rolldownOptions: { input: ["index.html", "early-access.html", "early-access-list.html", "move.html", "owner.html"], output: { comments: { legal: true } } },
     // The launch page's 3D phone brings three.js (200 KB compressed), and only that page loads it.
     chunkSizeWarningLimit: 800,
   },

@@ -1,6 +1,7 @@
 // Pictures of every screen at phone and computer size, light and dark, into web/screens. Sample trips and made-up posts.
 import { expect, test, type Page } from "@playwright/test";
 import { saveTrips } from "./fixtures/trips";
+import { LIST_KEY, openOwner, stubOwner } from "./owner-stub";
 import { stubFeed } from "./stub";
 
 const only = process.env.SHOTS ? new RegExp(process.env.SHOTS) : /./;
@@ -65,6 +66,20 @@ const SHOTS: Shot[] = [
   ["30-sun-day", "/", me], ["31-sun-night", "/", me], ["32-sun-edge", "/", satellite], ["33-sun-rise", "/", satellite], ["34-sun-noon-globe", "/", satellite],
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await satellite(p); }],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
+  ["40-owner-key", "/owner"],
+  ["41-owner", "/owner", async (p) => { await stubOwner(p); await openOwner(p); }],
+  ["42-owner-report", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.getByRole("button", { name: "Show the photo from Sample Ravi" }).click(); await p.getByAltText("Sample Ravi's photo", { exact: true }).waitFor(); await p.evaluate(() => document.getElementById("reports")!.scrollIntoView()); }],
+  ["43-owner-confirm", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.getByRole("button", { name: "Remove Sample Ravi's post" }).click(); await p.getByRole("dialog").waitFor(); }],
+  ["44-owner-own-key", "/owner", async (p) => { await stubOwner(p); await openOwner(p, LIST_KEY); }],
+  ["45-owner-sign-ups", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.evaluate(() => document.getElementById("signups")!.scrollIntoView()); }],
+  ["46-owner-app", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.evaluate(() => document.getElementById("app")!.scrollIntoView()); }],
+  ["70-dock-feed", "/feed", async (p) => { await p.waitForTimeout(1500); }],
+  ["71-dock-feed-further", "/feed", async (p) => { await p.locator("article").nth(1).scrollIntoViewIfNeeded(); await p.evaluate(() => document.querySelectorAll("article")[1]!.scrollIntoView()); await p.waitForTimeout(1800); }],
+  ["72-dock-empty", "/feed", async (p) => { await p.route("**/v1/feed*", (r) => r.fulfill({ json: { posts: [], next: null } })); await p.route("**/v1/feed/**", (r) => r.fulfill({ json: { posts: [], next: null, people: [], airports: [], aircraft: [], hours: 24, computedAt: null } })); await p.evaluate(() => { localStorage.removeItem("contrail.feed"); }); await p.reload(); await p.waitForTimeout(2500); }],
+  ["73-dock-flights", "/", async (p) => { await p.waitForTimeout(2500); }],
+  ["74-dock-owner", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.waitForTimeout(800); }],
+  ["75-dock-owner-report", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.getByRole("button", { name: "Show the photo from Sample Ravi" }).click(); await p.getByAltText("Sample Ravi's photo", { exact: true }).waitFor(); await p.evaluate(() => document.getElementById("reports")!.scrollIntoView()); await p.waitForTimeout(600); }],
+  ["76-dock-owner-sign-ups", "/owner", async (p) => { await stubOwner(p); await openOwner(p); await p.evaluate(() => document.getElementById("signups")!.scrollIntoView()); await p.waitForTimeout(600); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
 const SIZES = { phone: { width: 390, height: 844, scale: 2, touch: true }, computer: { width: 1440, height: 900, scale: 1, touch: false }, videophone: { width: 390, height: 844, scale: 3, touch: true }, videoscreen: { width: 1600, height: 900, scale: 2, touch: false } } as const;
@@ -78,6 +93,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
     if (OWN.test(name)) { await p.clock.setFixedTime("2026-12-26T05:00:00Z"); await saveTrips(p); }
+    if (/-dock-/.test(name)) await p.addInitScript(() => document.addEventListener("readystatechange", () => { document.documentElement.dataset.dock = "glass"; }));
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
     await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
@@ -88,7 +104,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     await p.waitForFunction(() => [...document.images].filter((i) => { const b = i.getBoundingClientRect(); return b.width > 1 && b.top < innerHeight && b.bottom > 0; }).every((i) => i.complete && i.naturalWidth > 0));
     await p.waitForTimeout(900);
     // What a person sees; SHOTS_FULL=1 takes the whole page.
-    const full = Boolean(process.env.SHOTS_FULL) || /^1[678]-early/.test(name);
+    const full = Boolean(process.env.SHOTS_FULL) || /^1[67]-early|^41-/.test(name);
     await p.screenshot({ path: `screens/${file}.jpg`, type: "jpeg", quality: 78, fullPage: full });
     await c.close();
   });
