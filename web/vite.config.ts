@@ -27,7 +27,7 @@ export default defineConfig({
     modulePreload: { polyfill: false },
     // The app, the launch page, the owner's view of its list and the move from the old address.
     rolldownOptions: { input: ["index.html", "early-access.html", "early-access-list.html", "move.html"], output: { comments: { legal: true } } },
-    // The launch page's 3D phone brings three.js (200 KB compressed), and only that page loads it.
+    // The launch page's 3D phone brings three.js (200 KB compressed), and only that page and an open comparison load it.
     chunkSizeWarningLimit: 800,
   },
   server: { proxy: { "/v1": "http://localhost:8787", "/ph": "http://localhost:8787", "/session": "http://localhost:8787", "/data/live": "http://localhost:8787" } },

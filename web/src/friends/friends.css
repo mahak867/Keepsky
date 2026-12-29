@@ -43,7 +43,11 @@
 .fr-code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); align-items: end; padding-top: var(--s4); border-top: 1px solid var(--hairline); }
 
 .fr-hero { display: grid; padding: var(--s3) var(--s5) var(--s5); border-radius: 24px; background: var(--hero-routes); overflow: clip; }
-.fr-orbits { display: block; width: 100%; height: auto; }
+.fr-around { position: relative; display: grid; align-items: center; aspect-ratio: 640 / 330; margin-inline: calc(var(--s5) * -1); }
+.fr-orbits { display: block; width: 100%; height: auto; padding-inline: var(--s5); transition: opacity 0.6s; }
+.fr-around.solid .fr-orbits { opacity: 0; }
+.fr-stage { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s; touch-action: pan-y; cursor: grab; } .fr-stage.shown { opacity: 1; } .fr-stage:active { cursor: grabbing; }
+@media (max-width: 699px) { .fr-around { aspect-ratio: 5 / 4; } }
 .fr-orbits .fr-me { stroke: #ff4fb8; } .fr-orbits .fr-them { stroke: #4fd2ff; }
 .fr-plane { fill: #fff; stroke: #0a1730; stroke-width: 1.4; paint-order: stroke; }
 .fr-sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
