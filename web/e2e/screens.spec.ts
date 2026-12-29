@@ -19,6 +19,14 @@ const america = async (p: Page) => {
   await p.getByRole("application").focus(); for (const k of ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowDown"]) await p.keyboard.press(k); await p.waitForTimeout(6000);
 };
 const share = (flight: RegExp) => async (p: Page) => { await p.getByRole("link", { name: flight }).first().click(); await p.getByRole("button", { name: "More for this flight" }).click(); await p.getByRole("menuitem", { name: "Share flight" }).click(); await expect(p.getByRole("button", { name: "Save picture" })).toBeEnabled({ timeout: 40_000 }); await p.waitForTimeout(500); };
+/** The server keeps links by the real clock, so these are taken at the real time. */
+const linked = async (p: Page): Promise<string> => { await share(/HY 702/)(p); const copy = p.getByRole("button", { name: "Copy link" }); await expect(copy).toBeEnabled({ timeout: 60_000 }); await copy.click(); const box = p.getByRole("textbox", { name: "Link to this flight" }); await box.waitFor({ timeout: 30_000 }); return box.inputValue(); };
+/** A chat drawn here from the page's own preview tags and picture, since a real one can't open a test server. */
+const chat = async (p: Page) => {
+  const link = await linked(p), url = link.split("#")[0]!, html = await (await p.request.get(url)).text(), tag = (n: string) => new RegExp(`property="og:${n}" content="([^"]*)"`).exec(html)![1]!, card = (await (await p.request.get(`${url}/card`)).body()).toString("base64");
+  await p.goto("about:blank");
+  await p.setContent(`<body style="margin:0;min-height:100vh;background:#0d1418;font:16px system-ui;color:#e9edef;display:grid;align-items:center;justify-items:center"><main style="width:min(360px,92vw);background:#1f4d42;border-radius:14px;padding:5px;overflow:hidden"><h1 style="display:none">Chat</h1><div style="background:#163a32;border-radius:11px;overflow:hidden"><img src="data:image/jpeg;base64,${card}" style="display:block;width:100%"><div style="padding:10px 12px"><b style="font-size:15px">${tag("title")}</b><div style="opacity:.75;font-size:13.5px;margin:3px 0">${tag("description")}</div><div style="opacity:.6;font-size:12.5px">keepsky.mahakf.xyz</div></div></div><div style="padding:8px 8px 6px;font-size:14.5px;color:#7ec8f5;overflow-wrap:anywhere">${link.replace(/^http:..[^/]*/, "https://keepsky.mahakf.xyz")}</div></main></body>`);
+};
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
 const TIMES: Record<string, string> = { "30-sun-day": "06:30", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "67-sharp-america": "08:34", "64-share": "04:57", "65-share-night": "04:57", "66-share-cancelled": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
@@ -65,6 +73,7 @@ const SHOTS: Shot[] = [
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await satellite(p); }],
   ["60-sharp-night", "/", europe(0)], ["61-sharp-night-closer", "/", europe(1)], ["62-sharp-day", "/", europe(0)], ["63-sharp-day-closer", "/", europe(1)],
   ["67-sharp-america", "/", america], ["64-share", "/", share(/HY 702/)], ["65-share-night", "/", share(/VL 12/)], ["66-share-cancelled", "/", share(/CB 515/)],
+  ["68-link-box", "/", async (p) => { await linked(p); await p.waitForTimeout(3500); }], ["69-link-page", "/", async (p) => { await p.goto(await linked(p)); await p.waitForTimeout(2500); }], ["70-link-chat", "/", chat],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
@@ -87,7 +96,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     await p.waitForFunction(() => [...document.images].filter((i) => { const b = i.getBoundingClientRect(); return b.width > 1 && b.top < innerHeight && b.bottom > 0; }).every((i) => i.complete && i.naturalWidth > 0));
     await p.waitForTimeout(900);
     // What a person sees; SHOTS_FULL=1 takes the whole page.
-    const full = Boolean(process.env.SHOTS_FULL) || /^1[678]-early/.test(name);
+    const full = Boolean(process.env.SHOTS_FULL) || /^(1[678]-early|69-link)/.test(name);
     await p.screenshot({ path: `screens/${file}.jpg`, type: "jpeg", quality: 78, fullPage: full });
     await c.close();
   });

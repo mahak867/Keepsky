@@ -29,6 +29,7 @@ export function pictureView(f: Pick<CardFacts, "from" | "to" | "light">): View &
   return { cam: { ...best, k: fits }, cx: PICTURE.w / 2, cy: (TOP + LOW) / 2 + ((high + low) / 2) * fits, secs: f.light };
 }
 type G = CanvasRenderingContext2D;
+type Rest<T extends unknown[]> = T extends [unknown, ...infer R] ? R : never;
 /** The flight's own kind of plane, on its line and pointing along it, clear of both airports. */
 function plane(g: G, v: View, f: CardFacts): void {
   const line = trailPoints(f.from.at, f.to.at, 200).map(seenFrom(v.cam)), i = Math.round(Math.min(0.84, Math.max(0.16, f.along)) * 200), at = line[i]!, a = line[i - 3]!, b = line[i + 3]!, k = v.cam.k;
@@ -48,11 +49,11 @@ function label(g: G, name: string, at: { x: number; y: number }, other: { x: num
   g.lineWidth = 9; g.strokeStyle = "#020812b8"; g.strokeText(name, x, y); g.fillStyle = INK; g.fillText(name, x, y);
 }
 
-export function drawPicture(canvas: HTMLCanvasElement, f: CardFacts, o: { scale?: number; /** The satellite globe, drawn for `pictureView`. */ earth?: CanvasImageSource | null; land?: Land | null; icon?: CanvasImageSource | null; brand: string; site: string }): void {
-  const g = canvas.getContext("2d"), s = o.scale ?? 1, { w, h } = PICTURE, v = pictureView(f), { cam, cx, cy } = v, k = cam.k;
-  if (!g) throw new Error("canvas");
-  canvas.width = Math.round(w * s); canvas.height = Math.round(h * s);
-  g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = "#02040a"; g.fillRect(0, 0, w, h);
+export interface Parts { /** The satellite globe, drawn for `pictureView`. */ earth?: CanvasImageSource | null; land?: Land | null; icon?: CanvasImageSource | null; brand: string; site: string }
+/** The Earth with the flight's line, pins and plane over it, and no words but the airports' codes. */
+function scene(g: G, f: CardFacts, o: Pick<Parts, "earth" | "land">): void {
+  const { w, h } = PICTURE, v = pictureView(f), { cam, cx, cy } = v, k = cam.k;
+  g.fillStyle = "#02040a"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 130; i++) {
     // The same few stars on every picture.
     const a = Math.abs((Math.sin(i * 127.1) * 43758.5) % 1), b = Math.abs((Math.sin(i * 311.7) * 24634.6) % 1), big = Math.abs((Math.sin(i * 74.7) * 9137.3) % 1);
@@ -75,6 +76,18 @@ export function drawPicture(canvas: HTMLCanvasElement, f: CardFacts, o: { scale?
   const pins = [f.from, f.to].map((e) => drawPin(g, v, e.at, 12, paint));
   if (!f.cancelled) plane(g, v, f);
   [f.from, f.to].forEach((e, i) => { const at = pins[i]; if (at && e.code) label(g, e.code, at, pins[1 - i] ?? { x: cx, y: cy }); });
+}
+/** Words in one size, made smaller when they would not fit: long ones, or another language's, are never cut. */
+function write(g: G, t: string, x: number, y: number, size: number, weight: number, face: string, colour: string, room: number, align: CanvasTextAlign = "left"): number {
+  g.textAlign = align; g.fillStyle = colour; g.font = `${weight} ${size}px ${face}`;
+  let wide = g.measureText(t).width; if (wide > room) { g.font = `${weight} ${Math.floor((size * room) / wide)}px ${face}`; wide = g.measureText(t).width; }
+  g.fillText(t, x, y); return wide;
+}
+export function drawPicture(canvas: HTMLCanvasElement, f: CardFacts, o: Parts & { scale?: number }): void {
+  const g = canvas.getContext("2d"), s = o.scale ?? 1, { w, h } = PICTURE;
+  if (!g) throw new Error("canvas");
+  canvas.width = Math.round(w * s); canvas.height = Math.round(h * s);
+  g.setTransform(s, 0, 0, s, 0, 0); scene(g, f, o);
 
   // It fades into the words below, and a little behind the ones above.
   const fade = g.createLinearGradient(0, WORDS - 130, 0, WORDS + 90); for (let i = 0; i <= 8; i++) { const t = i / 8; fade.addColorStop(t, FLOOR + Math.round(255 * t * t * (3 - 2 * t)).toString(16).padStart(2, "0")); }
@@ -82,12 +95,7 @@ export function drawPicture(canvas: HTMLCanvasElement, f: CardFacts, o: { scale?
   const under = g.createLinearGradient(0, WORDS + 90, 0, h); under.addColorStop(0, FLOOR); under.addColorStop(1, "#0a2b3a"); g.fillStyle = under; g.fillRect(0, WORDS + 89, w, h - WORDS - 89);
   const over = g.createLinearGradient(0, 0, 0, 210); over.addColorStop(0, "#02060cb8"); over.addColorStop(1, "#02060c00"); g.fillStyle = over; g.fillRect(0, 0, w, 210);
 
-  const text = (t: string, x: number, y: number, size: number, weight: number, face: string, colour: string, room: number, align: CanvasTextAlign = "left"): number => {
-    g.textAlign = align; g.fillStyle = colour; g.font = `${weight} ${size}px ${face}`;
-    // Long words, or another language's, get smaller letters rather than being cut.
-    let wide = g.measureText(t).width; if (wide > room) { g.font = `${weight} ${Math.floor((size * room) / wide)}px ${face}`; wide = g.measureText(t).width; }
-    g.fillText(t, x, y); return wide;
-  };
+  const text = (...a: Rest<Parameters<typeof write>>): number => write(g, ...a);
   const chip = (t: string, x: number, y: number, ink: string, fill: string): number => { g.font = `700 30px ${PLAIN}`; g.textAlign = "left"; const wide = g.measureText(t).width + 44; g.fillStyle = fill; g.beginPath(); if (g.roundRect) g.roundRect(x, y, wide, 56, 28); else g.rect(x, y, wide, 56); g.fill(); g.fillStyle = ink; g.fillText(t, x + 22, y + 39); return wide; };
   if (o.icon) { g.save(); if (g.roundRect) { g.beginPath(); g.roundRect(X, 62, 64, 64, 16); g.clip(); } g.drawImage(o.icon, X, 62, 64, 64); g.restore(); }
   const beside = X + (o.icon ? 80 : 0); text(o.brand, beside, 92, 42, 800, ROUND, INK, 380); text(o.site, beside, 130, 28, 600, PLAIN, SOFT, 400);
@@ -112,3 +120,36 @@ export function drawPicture(canvas: HTMLCanvasElement, f: CardFacts, o: { scale?
   g.font = `700 32px ${PLAIN}`; const wides = f.more.map((m) => g.measureText(m[1]).width), all = wides.reduce((a, b) => a + b, 0), gap = Math.min(110, Math.max(28, (w - X * 2 - all) / Math.max(1, f.more.length - 1))), shrink = Math.min(1, (w - X * 2 - gap * (f.more.length - 1)) / Math.max(1, all));
   let x = X; f.more.forEach(([name, value], i) => { const room = wides[i]! * shrink + 1; text(name, x, rule + 50, 26, 600, PLAIN, SOFT, Math.max(room, 150)); text(value, x, rule + 90, 32, 700, PLAIN, INK, room); x += Math.max(room, 150) + gap; });
 }
+
+/** The wide picture a chat shows beside the flight's link, and the page has at its top. */
+export const PREVIEW = { w: 1200, h: 630 } as const;
+export function drawPreview(canvas: HTMLCanvasElement, f: CardFacts, o: Parts): void {
+  const g = canvas.getContext("2d"), { w, h } = PREVIEW, X = 632, room = w - X - 56;
+  if (!g) throw new Error("canvas");
+  canvas.width = w; canvas.height = h;
+  // The same Earth, at seven tenths, so that the whole line is left of the words.
+  g.setTransform(0.7, 0, 0, 0.7, -76, 14); scene(g, f, o); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = FLOOR; g.fillRect(0, 0, w, 14); g.fillRect(679, 0, w - 679, h);
+  for (const [x0, y0, x1, y1] of [[580, 0, 680, 0], [0, 70, 0, 14], [0, h - 90, 0, h]] as const) {
+    const fade = g.createLinearGradient(x0, y0, x1, y1); for (let i = 0; i <= 8; i++) { const t = i / 8; fade.addColorStop(t, FLOOR + Math.round(255 * t * t * (3 - 2 * t)).toString(16).padStart(2, "0")); }
+    g.fillStyle = fade; if (x0) g.fillRect(x0, 0, 100, h); else g.fillRect(0, Math.min(y0, y1), 680, Math.abs(y1 - y0));
+  }
+  if (o.icon) { g.save(); if (g.roundRect) { g.beginPath(); g.roundRect(X, 52, 48, 48, 12); g.clip(); } g.drawImage(o.icon, X, 52, 48, 48); g.restore(); }
+  write(g, o.brand, X + (o.icon ? 62 : 0), 88, 34, 800, ROUND, INK, 200);
+  write(g, f.number, w - 56, 82, 34, 800, ROUND, INK, 230, "right"); write(g, f.sample ? `${f.airline}, sample` : f.airline, w - 56, 112, 22, 600, PLAIN, SOFT, 230, "right");
+  const tone = TONE[f.status.tone]; g.font = `700 25px ${PLAIN}`; const wide = Math.min(room, g.measureText(f.status.text).width + 36);
+  g.fillStyle = tone; g.beginPath(); if (g.roundRect) g.roundRect(X, 176, wide, 44, 22); else g.rect(X, 176, wide, 44); g.fill();
+  write(g, f.status.text, X + 18, 207, 25, 700, PLAIN, "#03121c", room - 36);
+  if (!f.cancelled) write(g, f.took, w - 56, 207, 25, 700, PLAIN, SOFT, room - wide - 24, "right");
+  const half = room / 2 - 16;
+  ([[f.from, X, "left"], [f.to, w - 56, "right"]] as const).forEach(([e, x, align]) => {
+    write(g, e.code, x + (align === "left" ? -4 : 3), 366, 112, 900, ROUND, INK, half, align);
+    write(g, e.city, x, 408, 27, 700, PLAIN, INK, half, align);
+    const took = write(g, e.time, x, 478, 52, 800, ROUND, f.cancelled ? SOFT : e.was && f.status.tone === "warn" ? TONE.warn : INK, half - 40, align);
+    if (f.cancelled) { g.fillStyle = SOFT; g.fillRect(align === "left" ? x : x - took, 459, took, 4); }
+    write(g, e.day, x, 516, 23, 600, PLAIN, SOFT, half, align);
+  });
+  write(g, f.cancelled ? "The airline cancelled this flight." : f.more.map(([a, b]) => (a === "Plane" ? b : `${a} ${b}`)).slice(0, 2).join(" · "), X, 582, 22, 600, PLAIN, SOFT, room);
+}
+/** A chat reads a preview's picture only up to a few hundred kilobytes. */
+export const previewFile = (f: CardFacts, o: Parts): Promise<Blob | null> => new Promise((done) => { const c = document.createElement("canvas"); drawPreview(c, f, o); c.toBlob(done, "image/jpeg", 0.84); });

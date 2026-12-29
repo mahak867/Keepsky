@@ -11,13 +11,18 @@ import { App } from "./app/App";
 import { checkUnread } from "./feed/unread";
 import { bringOver } from "./move/bring";
 import { refresh, start } from "./store/flights";
+import { readJSON } from "./store/store";
 import { loadPlan } from "./premium/plan";
 import { syncNow } from "./sync/sync";
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
 
 void bringOver();
-void start().then(() => { void syncNow(); void refresh(); });
+void start().then(() => {
+  void syncNow(); void refresh();
+  // A link whose flight was removed goes with it. The code for it loads only where a link was made.
+  if (Object.keys(readJSON<object>("contrail.links", {})).length) void import("./flights/share/link").then((m) => m.tidyLinks(Date.now() / 1000)).catch(() => undefined);
+});
 void loadPlan();
 void checkUnread();
 // Check again when the page comes back into view, and every minute while it is showing.
