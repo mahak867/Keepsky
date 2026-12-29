@@ -93,9 +93,9 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   const file = `${name}-${size}-${scheme}`;
   // The video sizes are large, so they are only taken when asked for by name.
   if (!only.test(file) || (size.startsWith("video") && !process.env.SHOTS?.includes("video"))) continue;
-  test(file, async ({ browser: safari }) => {
-    // This Safari can't draw what is behind glass on a test machine, so the glass is pictured in Chromium.
-    const browser = /-gloss-/.test(name) ? await chromium.launch() : safari;
+  test(file, async () => {
+    // Safari can't draw what is behind glass on a test machine, and the dock is on every page, so these are Chromium's.
+    const browser = await chromium.launch();
     const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
@@ -112,7 +112,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     // What a person sees; SHOTS_FULL=1 takes the whole page.
     const full = Boolean(process.env.SHOTS_FULL) || /^1[678]-early/.test(name);
     await p.screenshot({ path: `screens/${file}.jpg`, type: "jpeg", quality: 78, fullPage: full });
-    await c.close(); if (browser !== safari) await browser.close();
+    await browser.close();
   });
 }
 
