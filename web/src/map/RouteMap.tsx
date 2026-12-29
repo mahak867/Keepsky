@@ -1,5 +1,6 @@
 // An interactive map with routes on it: a drawn globe, a flat map with borders, towns and roads, or a globe of satellite
 // pictures. All are made here from public-domain data served with the app: no map service.
+import { hasGraphicsCard } from "../ui/graphics";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { greatCircle, type Coord } from "../core/geo";
 import { code, now, type AirportRef } from "../core/models";
@@ -316,7 +317,7 @@ export function RouteMap(p: Props): ReactElement {
   // The solid plane, once a flight in the air is picked and its type has a model. The drawn one stays until then, and wherever 3D can't run.
   const model = useRef<HTMLCanvasElement>(null), flying = p.routes.find((r) => r.id === p.focus && r.plane?.type), solid = flying?.id;
   useEffect(() => {
-    if (!solid || !model.current) return;
+    if (!solid || !model.current || !hasGraphicsCard()) return;
     let on = true; const s = live.current, c = model.current;
     void import("./plane3d").then(({ Plane3D, hasModel }) => {
       if (!on || !hasModel(cur.current.p.routes.find((r) => r.id === solid)?.plane?.type)) return;
@@ -328,7 +329,7 @@ export function RouteMap(p: Props): ReactElement {
   // Rain, snow or mist over the map, for the airport the flight is at or on its way to.
   const glass = useRef<HTMLCanvasElement>(null), [dry, setDry] = useState(false), falls = !dry && p.weather ? p.weather.falling : undefined, falling = falls && `${falls.kind} ${falls.amount}`, wet = Boolean(falls);
   useEffect(() => {
-    if (!wet || !glass.current) return;
+    if (!wet || !glass.current || !hasGraphicsCard()) return;
     let on = true; const s = live.current, c = glass.current;
     void import("./rain").then(({ MapRain }) => {
       if (!on) return;

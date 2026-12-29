@@ -1,5 +1,6 @@
 // "What's that plane?": the sky over a place, with every plane in it. While live positions are switched off on the
 // server the planes are made up and say so.
+import { hasGraphicsCard } from "../ui/graphics";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { SettingsButton } from "../app/App";
 import { useScreen } from "../app/router";
@@ -63,7 +64,7 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
-  const pack = useMemo(() => groundAt(spot), [spot]), [flat, setFlat] = useState(tooSlow), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
+  const pack = useMemo(() => groundAt(spot), [spot]), [flat, setFlat] = useState(() => tooSlow || !hasGraphicsCard()), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
   const scene = !flat;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 

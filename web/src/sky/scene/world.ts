@@ -1,6 +1,6 @@
 // The sky over a place as you would see it from high up: real satellite land, and each plane at its true height above it,
 // lit by the real sun. Drawn only when something changes.
-import { noGraphicsCard, Pace } from "./pace";
+import { Pace } from "./pace";
 import {
   CanvasTexture, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
   LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
@@ -59,9 +59,7 @@ export class World {
   private whole: WebGLRenderTarget | null = null; private pane: Pane;
   /** Which way is down on the glass. */ get lean() { return this.pane.lean; } set lean(to) { this.pane.lean = to; }
   constructor(canvas: HTMLCanvasElement, pack: Pack, private calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}) {
-    // No graphics card means a frame a second and a page that hardly answers, so there the round chart is better.
-    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !import.meta.env.DEV });
-    if (!import.meta.env.DEV && noGraphicsCard(this.gl.getContext())) { this.gl.dispose(); this.gl.forceContextLoss(); throw new Error("no graphics card"); }
+    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
