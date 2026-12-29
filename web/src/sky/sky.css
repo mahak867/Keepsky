@@ -163,7 +163,7 @@
 /* The dock and the top bar stay dark over the sky in either appearance. */
 .app:has(.sky-full) :is(.dock, .topbar) { color-scheme: dark; --ink: #fff; --muted: #ffffffd1; }
 @media (min-width: 1000px) {
-  .app:has(.sky-full) .topbar { border-color: transparent; background: linear-gradient(#050506b3, #05050600); }
+  .app:has(.sky-full) .topbar { border: 0; background: linear-gradient(#050506b3, #05050600); }
   .sky-full { padding: 8px 16px 16px 20px; }
   .sky-full .page-inner { grid-template-columns: minmax(0, 1fr) 392px; gap: 20px; height: calc(100dvh - var(--top) - 24px); align-items: stretch; align-content: stretch; }
   .sky-front { grid-template-rows: auto; align-content: start; padding: 10px 0 0 4px; }
