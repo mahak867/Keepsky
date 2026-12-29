@@ -17,8 +17,8 @@ import UIKit
 ///     ... -keepsky.shot.sky YES -keepsky.shot.skymode map   (the map instead of the sky chart)
 ///     ... -keepsky.shot.sky YES -keepsky.shot.skylist YES   (scrolled to the list)
 ///     ... -keepsky.shot.sky YES -keepsky.shot.skygroup military   (one kind of plane picked in the filter chips)
-///     ... -keepsky.shot.skydetail DAL481 -keepsky.shot.skydetailpart history   (route not known, aircraft looked up, scrolled)
-///     ... -keepsky.shot.skydetail SWA2210   (a plane on an unknown route)
+///     ... -keepsky.shot.skydetail HLN481 -keepsky.shot.skydetailpart history   (route not known, aircraft looked up, scrolled)
+///     ... -keepsky.shot.skydetail CBX221   (a plane on an unknown route)
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.tab friends -keepsky.shot.feed list   (flight feed, sample posts)
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.tab friends -keepsky.shot.feed profile   (a profile on the feed)
 ///     ... -keepsky.shot.feed list -keepsky.shot.feednet offline   (saved posts while offline, a post and a like waiting

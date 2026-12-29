@@ -14,6 +14,8 @@ import { Detail } from "./Detail";
 import "./flights.css";
 import { connectionAfter, group, matches, toRoute } from "./logic";
 import { ConnectionRow, FlightRow, NextUp } from "./parts";
+import { useReports } from "../data/weather";
+import { mapWeather, weatherAirport } from "./weather";
 import { closeFlight, openFlight, warmUp } from "./window/opening";
 import { CabinWindow, dayLight, OpenSky, WINDOW_PICTURES } from "./window/Window";
 
@@ -47,11 +49,14 @@ export function FlightsPage({ id }: { id?: string }) {
     return (id && !wide && open ? [open] : shown).map((f) => { const r = toRoute(f, t); return open && f !== open && r.style !== "quiet" ? { ...r, style: "quiet" as const, plane: undefined } : r; });
   }, [all, t, open, id, wide]);
 
+  const asked = open && !isSample(open) ? weatherAirport(open, t)?.icao : undefined, reports = useReports(asked ? [asked] : []);
+  const weather = useMemo(() => open && mapWeather(open, t, reports, isSample(open)), [open, t, reports]);
+
   if (state.failed) return <div className="page"><div className="page-inner"><h1>Flights</h1><Empty icon="offline" title="Keepsky couldn't load" actions={<Button onClick={() => void start()}>Try again</Button>}>The airport list didn't arrive. Check your connection.</Empty></div></div>;
   if (!state.ready) return <div className="page" aria-busy="true"><div className="page-inner"><h1>Flights</h1><span className="vh" role="status">Loading your flights</span><Skeleton h={220} r={18} /><Skeleton h={92} r={18} /><Skeleton h={92} r={18} /></div></div>;
   if (id && !open) return <div className="page"><div className="page-inner"><h1 className="vh">Flight not found</h1><Empty icon="flights" title="This flight isn't on this browser" actions={<><Button onClick={() => go("/")}>See your flights</Button><Button kind="quiet" onClick={() => go("/link")}>Connect your phone</Button></>}>It may have been removed, or it's saved on another device.</Empty></div></div>;
 
-  const map = <RouteMap className="fl-map" routes={routes} focus={open?.id} controls={wide} switcher home={!id} label={open ? `Map of ${open.number}, ${open.departure.airport.city} to ${open.arrival.airport.city}` : "Map of your flights"}
+  const map = <RouteMap className="fl-map" routes={routes} focus={open?.id} controls={wide} switcher home={!id} weather={weather} label={open ? `Map of ${open.number}, ${open.departure.airport.city} to ${open.arrival.airport.city}` : "Map of your flights"}
     insets={wide ? { top: 24, right: 72, bottom: 24, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => void openFlight(x)} onAway={wide && open ? close : undefined} />;
 
   if (id && open && !wide) return (

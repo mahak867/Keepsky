@@ -14,7 +14,7 @@ import type { Name } from "./basemap";
 export interface Borders { both: GeoPermissibleObjects; general: GeoPermissibleObjects; india: GeoPermissibleObjects }
 export interface Land { land: GeoPermissibleObjects; borders: Borders | null }
 /** Names of the colours in map.css and tokens.css that the canvas needs, resolved for the current appearance. */
-export const COLOURS = ["route", "sky", "ink", "muted", "rmap-sea", "rmap-sea-lit", "rmap-sea-flat", "rmap-land", "rmap-land-flat", "rmap-coast", "rmap-border", "rmap-grid", "rmap-air", "rmap-air-mid", "rmap-air-end", "rmap-night", "rmap-dusk", "rmap-rim", "rmap-star", "rmap-halo", "rmap-dot", "rmap-ice", "rmap-lake", "rmap-urban", "rmap-road", "rmap-state", "rmap-name", "rmap-sea-name", "rmap-state-name", "rmap-city-name", "rmap-airport-name", "rmap-name-photo", "rmap-sea-photo", "rmap-border-photo", "rmap-me", "rmap-me-ring"] as const;
+export const COLOURS = ["route", "sky", "ink", "muted", "rmap-sea", "rmap-space", "rmap-sea-lit", "rmap-sea-flat", "rmap-land", "rmap-land-flat", "rmap-coast", "rmap-border", "rmap-grid", "rmap-air", "rmap-air-mid", "rmap-air-end", "rmap-night", "rmap-dusk", "rmap-rim", "rmap-star", "rmap-halo", "rmap-dot", "rmap-ice", "rmap-lake", "rmap-urban", "rmap-road", "rmap-state", "rmap-name", "rmap-sea-name", "rmap-state-name", "rmap-city-name", "rmap-airport-name", "rmap-name-photo", "rmap-sea-photo", "rmap-border-photo", "rmap-me", "rmap-me-ring"] as const;
 export type Colours = Record<(typeof COLOURS)[number], string>;
 export interface View { size: Size; /** Middle of the globe on the canvas. */ cx: number; cy: number; cam: Camera; colours: Colours; dark: boolean; font: string; /** The flat, detailed map instead of the globe. */ flat?: boolean; /** Where the person is, once they have asked. */ me?: Me | null }
 
@@ -215,12 +215,14 @@ export interface Painted {
   /** Each route's line on the canvas, for finding the one under a tap. Null where it passes behind the globe. */
   lines: { id: string; pts: ([number, number] | null)[] }[];
   planes: { id: string; x: number; y: number }[];
+  /** Where the solid plane goes, when it takes the place of the drawn one. */
+  solid?: { id: string; x: number; y: number; turn: number };
 }
 const LOOK = { active: { width: 3, glow: 10 }, flown: { width: 2.4, glow: 8 }, planned: { width: 2.2, glow: 6 }, quiet: { width: 1.5, glow: 0 } } as const;
 let planeShape: Path2D | undefined;
 
 /** Routes, airports, their names and the planes, on a canvas of their own above the globe. */
-export function paintRoutes(g: CanvasRenderingContext2D, v: View, routes: MapRoute[], focus?: string): Painted {
+export function paintRoutes(g: CanvasRenderingContext2D, v: View, routes: MapRoute[], focus?: string, solid?: string): Painted {
   const { size: { w, h }, colours: c } = v, proj = projectionFor(v), path = geoPath(proj, g);
   g.clearRect(0, 0, w, h);
   g.lineCap = "round"; g.lineJoin = "round";
@@ -271,6 +273,7 @@ export function paintRoutes(g: CanvasRenderingContext2D, v: View, routes: MapRou
       if (!p || !xy) continue;
       const next = at(destination(p.at, p.track, 30)) ?? [xy[0], xy[1] - 1];
       const turn = Math.atan2(next[0] - xy[0], xy[1] - next[1]);
+      if (r.id === solid && !dx) { out.solid = { id: r.id, x: xy[0], y: xy[1], turn }; continue; }
       if (p.live) {
         const glow = g.createRadialGradient(xy[0], xy[1], 2, xy[0], xy[1], 24);
         glow.addColorStop(0, c.sky); glow.addColorStop(1, c["rmap-air-end"]);

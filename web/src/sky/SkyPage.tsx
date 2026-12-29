@@ -1,6 +1,7 @@
 // "What's that plane?": the sky over a place, with every plane in it. While live positions are switched off on the
 // server the planes are made up and say so.
-import { useEffect, useMemo, useState, type ReactElement } from "react";
+import { hasGraphicsCard } from "../ui/graphics";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { SettingsButton } from "../app/App";
 import { useScreen } from "../app/router";
 import { airports, loadAirports } from "../core/airports";
@@ -14,15 +15,27 @@ import { settings } from "../store/settings";
 import { readJSON, useStore, writeJSON } from "../store/store";
 import { Button, Chip, cx, Dialog, Empty, Field, Icon, IconButton, Notice, SampleTag, Skeleton, useNow, useOnline, useWide } from "../ui";
 import { findMe, mayHaveCompass, SPOT_PROBLEM, useCompass, usePlanes, type SpotProblem } from "./live";
-import { BAND_LABEL, kindChips, KIND_LABEL, LIGHT_LABEL, lightAt, overhead, passingSoon, RANGE_KM, relative, SAMPLE_AIRLINES, sampleSky, SIZE_LABEL, type Band, type Kind, type Sighting, type Size } from "./logic";
+import { BAND_LABEL, kindChips, KIND_LABEL, LIGHT_LABEL, lightAt, overhead, passingSoon, RANGE_KM, relative, SAMPLE_AIRLINES, sampleSky, SIZE_LABEL, sortOf, type Band, type Kind, type Sighting, type Size } from "./logic";
 import { feet, near, PlaneDetails, speed } from "./PlaneDetails";
 import { BandMark, PlaneShape, SkyChart } from "./SkyChart";
+import { isWet } from "../core/weather";
+import { useReports } from "../data/weather";
+import { groundAt, reporterFor, skyWeather } from "./scene/packs";
+import { modelFor } from "./scene/models";
+import { pictures } from "./scene/pictures";
+import { typeName } from "./types";
 import "./sky.css";
+
+const modelled = (s: Sighting) => modelFor(s.plane.type) !== null;
+const SkyScene = lazy(() => import("./scene/SkyScene"));
 
 interface Spot extends Coord { name: string; here?: boolean }
 const KEY = "contrail.sky.airport";
 const FIRST: Spot = { lat: 51.4706, lon: -0.4619, name: "London Heathrow" };
 const spotOf = (a: AirportRef): Spot => ({ lat: a.lat, lon: a.lon, name: `${a.city || a.name} (${code(a)})` });
+
+/** Once this device showed it can't run the 3D sky, later visits go straight to the round chart, until the tab is closed. */
+const SLOW = "keepsky.sky.slow", wasSlow = (): boolean => { try { return sessionStorage.getItem(SLOW) !== null; } catch { return false; } }, noteSlow = (): void => { try { sessionStorage.setItem(SLOW, "1"); } catch { /* it is tried again next time */ } };
 
 export default function SkyPage(): ReactElement {
   useScreen("Sky");
@@ -52,6 +65,8 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
+  const pack = useMemo(() => groundAt(spot), [spot]), [flat, setFlat] = useState(() => wasSlow() || !hasGraphicsCard()), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
+  const scene = !flat;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 
   const here = async () => {
@@ -61,55 +76,88 @@ export default function SkyPage(): ReactElement {
   };
   const pickAirport = (a: AirportRef) => { writeJSON(KEY, code(a)); setPicked(spotOf(a)); setProblem(null); setPicking(false); setChosen(undefined); };
 
-  const details = open && <PlaneDetails s={open} from={spot} t={t} miles={miles} sample={!live} heading={wide} />;
+  const close = () => { const id = chosen; setChosen(undefined); if (id) requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-plane="${CSS.escape(id)}"]`)?.focus({ preventScroll: true })); };
+  const pick = (id: string) => { setChosen(id); if (scene) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  useEffect(() => { if (!open || !scene) return; const key = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(); }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
+
+  const notice = !live && <Notice icon={online ? "info" : "offline"}><p><SampleTag /> <b>{online ? "Live positions aren't switched on yet." : "You're offline."}</b> {online ? "The planes here are made up, to show how it works." : "Live positions need a connection. The planes here are made up."}{all.some((s) => s.own && s.own.source !== "demo") && " Your own flights are real, placed from their times."}</p></Notice>;
+  const place = (
+    <section className="sky-place" aria-label="Where you're looking from">
+      <p><Icon name={spot.here ? "locate" : "target"} size={18} /><span>Looking up from <b>{spot.name}</b></span></p>
+      <div className="row">
+        <Button kind="tint" small icon="locate" busy={finding} onClick={() => void here()}>{finding ? "Finding you" : spot.here ? "Find me again" : "Use my location"}</Button>
+        <Button kind="quiet" small icon="search" onClick={() => setPicking(true)}>Pick an airport</Button>
+      </div>
+      <p className="muted caption">{live ? `Your location stays in this browser. Only a spot rounded to about a kilometre is sent, to look up the planes there.` : "Your location stays in this browser and isn't saved or sent."}</p>
+    </section>
+  );
+  const alerts = <>
+    {problem && <Notice icon="locate" tone="warn" action={<IconButton icon="close" label="Dismiss" size={18} onClick={() => setProblem(null)} />}><p role="alert">{SPOT_PROBLEM[problem]}</p></Notice>}
+    {live && feed.problem && (stale || feed.answeredAt === null) && (
+      <Notice icon={feed.problem === "offline" ? "offline" : "clock"} tone="warn" action={<Button kind="plain" small onClick={feed.retry}>Try again</Button>}>
+        <p role="status">{feed.problem === "offline" ? "Can't reach the live positions. Check your connection." : "The live positions are busy. They'll be asked again shortly."}{feed.answeredAt !== null && ` These planes are where they were seen ${fmt.ago(feed.answeredAt, t)}.`}</p>
+      </Notice>
+    )}
+    {soonPlane && soonPlane.id !== putAway && !open && (
+      <div className="sky-soon"><Icon name="up" size={20} /><button type="button" onClick={() => pick(soonPlane.id)}>Look up: <b>{soonPlane.name}</b> passes nearly overhead in about <span className="num">{soon!.seconds}</span> seconds{!live && " (sample)"}</button><IconButton icon="close" label="Dismiss" size={18} onClick={() => setPutAway(soonPlane.id)} /></div>
+    )}
+  </>;
+  const kinds = chips.length > 0 && <div className="chips sky-chips" role="group" aria-label="Kinds of plane"><Chip on={!filter} count={all.length} onClick={() => setKind(null)}>All</Chip>{chips.map((c) => <Chip key={c.kind} on={filter === c.kind} count={c.count} onClick={() => setKind(filter === c.kind ? null : c.kind)}>{KIND_LABEL[c.kind]}</Chip>)}</div>;
+  const turn = mayHaveCompass() && (
+    <div className="sky-compass">
+      <Button kind={facing ? "tint" : "quiet"} small icon="locate" aria-pressed={facing} busy={compass.state === "waiting"} onClick={facing ? compass.stop : compass.start}>{facing ? "Turning with your phone" : "Turn with my phone"}</Button>
+      <p className="muted caption" role="status">{compass.state === "denied" ? "Your phone said no to motion access, so north stays at the top." : compass.state === "none" ? "No compass reading arrived, so north stays at the top." : facing ? `Facing ${compassWords(heading)}. Hold the phone flat.` : ""}</p>
+    </div>
+  );
+  const planes = (
+    <section className={cx("sky-list", scene ? "glass" : "card")} aria-label="Planes, nearest first">
+      <h2>Nearest first {!live && <SampleTag />}</h2>
+      {waiting ? <div className="stack" aria-busy="true"><span className="vh" role="status">Looking for planes</span><Skeleton h={56} /><Skeleton h={56} /><Skeleton h={56} /></div>
+        : list.length ? <ul>{list.map((s) => <Row key={s.id} s={s} heading={heading} miles={miles} pictured={scene && modelled(s)} on={s.id === chosen} onPick={() => (s.id === chosen ? close() : pick(s.id))} />)}</ul>
+        : feed.problem && live ? <Empty icon="clock" level={3} title="No answer yet">Planes will show here as soon as one comes.</Empty>
+        : <Empty icon="sky" level={3} title="No planes up there right now" actions={<Button kind="quiet" onClick={() => setPicking(true)}>Try a busier place</Button>}>Nothing is flying within {fmt.distance(RANGE_KM, miles)} of {spot.name}. This keeps looking.</Empty>}
+    </section>
+  );
+  const credit = live && source && <p className="muted caption">Positions from <a href={source.credit} rel="noreferrer" target="_blank">{source.name}</a>{feed.answeredAt !== null && `, updated ${fmt.ago(feed.answeredAt, t)}`}.</p>;
+  const details = open && <PlaneDetails s={open} from={spot} t={t} miles={miles} sample={!live} onClose={scene || wide ? close : undefined} />;
+  const said = `${live ? "" : "Sample. "}The sky from above, ${facing ? "facing the way you face" : "facing north"}. ${fmt.plural(list.length, "plane")}, also in the list.`;
+
+  // With land to show, the sky fills the window and everything else is glass on top of it.
+  if (ready && scene) return (
+    <div className={cx("page sky sky-full", open && "close")}>
+      <Suspense fallback={<div className="sky3" aria-busy="true" />}>
+        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} onTrouble={() => { noteSlow(); setFlat(true); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
+      </Suspense>
+      <div className="page-inner">
+        <div className="sky-front">
+          {!open && <><header className="page-head"><h1>What's that plane?</h1><SettingsButton /></header>
+            <p className="sky-air"><Icon name={weather.kind !== "clear" ? "rain" : light === "night" || light === "twilight" ? "moon" : "sun"} size={16} />{report && isWet(report) ? report.words : LIGHT_LABEL[light]}, within {fmt.distance(RANGE_KM, miles)} of {spot.name}{!live && <SampleTag />}</p>{kinds}</>}
+          {open && <h1 className="vh">What's that plane?</h1>}
+          {alerts}
+          {details}
+          {!open && <div className="sky-gap">{turn}</div>}
+        </div>
+        <div className="sky-side">{planes}<div className="glass sky-more">{place}{notice}{credit}<p className="muted caption">Land: contains modified Copernicus Sentinel data 2025 and 2026. Heights: Mapzen terrain tiles.</p></div></div>
+      </div>
+      {picking && <AirportPicker onPick={pickAirport} onClose={() => setPicking(false)} />}
+    </div>
+  );
   return (
     <div className="page sky"><div className="page-inner">
       <header className="page-head"><h1>What's that plane?</h1><SettingsButton /></header>
       {!ready ? <div className="sky-grid" aria-busy="true"><span className="vh" role="status">Loading the sky</span><Skeleton h={360} r="50%" /><div className="stack"><Skeleton h={80} r={18} /><Skeleton h={80} r={18} /><Skeleton h={80} r={18} /></div></div> : <>
-        {!live && <Notice icon={online ? "info" : "offline"}><p><SampleTag /> <b>{online ? "Live positions aren't switched on yet." : "You're offline."}</b> {online ? "The planes here are made up, to show how it works." : "Live positions need a connection. The planes here are made up."}{all.some((s) => s.own && s.own.source !== "demo") && " Your own flights are real, placed from their times."}</p></Notice>}
-        {problem && <Notice icon="locate" tone="warn" action={<IconButton icon="close" label="Dismiss" size={18} onClick={() => setProblem(null)} />}><p role="alert">{SPOT_PROBLEM[problem]}</p></Notice>}
-        <section className="sky-place" aria-label="Where you're looking from">
-          <p><Icon name={spot.here ? "locate" : "target"} size={18} /><span>Looking up from <b>{spot.name}</b></span></p>
-          <div className="row">
-            <Button kind="tint" small icon="locate" busy={finding} onClick={() => void here()}>{finding ? "Finding you" : spot.here ? "Find me again" : "Use my location"}</Button>
-            <Button kind="quiet" small icon="search" onClick={() => setPicking(true)}>Pick an airport</Button>
-          </div>
-          <p className="muted caption">{live ? `Your location stays in this browser. Only a spot rounded to about a kilometre is sent, to look up the planes there.` : "Your location stays in this browser and isn't saved or sent."}</p>
-        </section>
-
-        {live && feed.problem && (stale || feed.answeredAt === null) && (
-          <Notice icon={feed.problem === "offline" ? "offline" : "clock"} tone="warn" action={<Button kind="plain" small onClick={feed.retry}>Try again</Button>}>
-            <p role="status">{feed.problem === "offline" ? "Can't reach the live positions. Check your connection." : "The live positions are busy. They'll be asked again shortly."}{feed.answeredAt !== null && ` These planes are where they were seen ${fmt.ago(feed.answeredAt, t)}.`}</p>
-          </Notice>
-        )}
-        {soonPlane && soonPlane.id !== putAway && (
-          <div className="sky-soon"><Icon name="up" size={20} /><button type="button" onClick={() => setChosen(soonPlane.id)}>Look up: <b>{soonPlane.name}</b> passes nearly overhead in about <span className="num">{soon!.seconds}</span> seconds{!live && " (sample)"}</button><IconButton icon="close" label="Dismiss" size={18} onClick={() => setPutAway(soonPlane.id)} /></div>
-        )}
-        {chips.length > 0 && <div className="chips sky-chips" role="group" aria-label="Kinds of plane"><Chip on={!filter} count={all.length} onClick={() => setKind(null)}>All</Chip>{chips.map((c) => <Chip key={c.kind} on={filter === c.kind} count={c.count} onClick={() => setKind(filter === c.kind ? null : c.kind)}>{KIND_LABEL[c.kind]}</Chip>)}</div>}
-
+        {notice}{place}{alerts}{kinds}
         <div className="sky-grid">
           <section className="sky-left" aria-label="Sky chart">
             <div className="sky-caption"><span><Icon name={light === "night" || light === "twilight" ? "moon" : "sun"} size={16} />{LIGHT_LABEL[light]}</span>{!live && <SampleTag />}<span><Icon name="target" size={16} />Within {fmt.distance(RANGE_KM, miles)}</span></div>
             <SkyChart at={spot} list={list} t={t} heading={heading} facing={facing} wide={wide} selected={chosen} onPick={setChosen}
               label={`${live ? "" : "Sample. "}Round chart of the sky with ${facing ? "the way you face" : "north"} at the top. ${fmt.plural(list.length, "plane")}, also in the list.`} />
-            {mayHaveCompass() && (
-              <div className="sky-compass">
-                <Button kind={facing ? "tint" : "quiet"} small icon="locate" aria-pressed={facing} busy={compass.state === "waiting"} onClick={facing ? compass.stop : compass.start}>{facing ? "Turning with your phone" : "Turn with my phone"}</Button>
-                <p className="muted caption" role="status">{compass.state === "denied" ? "Your phone said no to motion access, so north stays at the top." : compass.state === "none" ? "No compass reading arrived, so north stays at the top." : facing ? `Facing ${compassWords(heading)}. Hold the phone flat.` : ""}</p>
-              </div>
-            )}
+            {turn}
             <Key />
           </section>
           <div className="stack">
-            {wide && open && <section className={cx("card sky-panel", open.own && "own")} aria-label={`Details of ${open.name}`}><IconButton icon="close" label="Close details" look="filled" size={18} className="sky-shut" onClick={() => setChosen(undefined)} />{details}</section>}
-            <section className="card sky-list" aria-label="Planes, nearest first">
-              <h2 className="card-title">Nearest first {!live && <SampleTag />}</h2>
-              {waiting ? <div className="stack" aria-busy="true"><span className="vh" role="status">Looking for planes</span><Skeleton h={56} /><Skeleton h={56} /><Skeleton h={56} /></div>
-                : list.length ? <ul>{list.map((s) => <Row key={s.id} s={s} heading={heading} miles={miles} on={s.id === chosen} onPick={() => setChosen(s.id)} />)}</ul>
-                : feed.problem && live ? <Empty icon="clock" level={3} title="No answer yet">Planes will show here as soon as one comes.</Empty>
-                : <Empty icon="sky" level={3} title="No planes up there right now" actions={<Button kind="quiet" onClick={() => setPicking(true)}>Try a busier place</Button>}>Nothing is flying within {fmt.distance(RANGE_KM, miles)} of {spot.name}. This keeps looking.</Empty>}
-            </section>
-            {live && source && <p className="muted caption">Positions from <a href={source.credit} rel="noreferrer" target="_blank">{source.name}</a>{feed.answeredAt !== null && `, updated ${fmt.ago(feed.answeredAt, t)}`}.</p>}
+            {wide && open && <section className="card sky-panel" aria-label={`Details of ${open.name}`}>{details}</section>}
+            {planes}{credit}
           </div>
         </div>
       </>}
@@ -118,20 +166,26 @@ export default function SkyPage(): ReactElement {
     </div></div>
   );
 }
+/** What the rail, the list and the panels cover, so the sky sits in the open part. */
+const KEEP_WIDE = { left: 232, right: 424, top: 164, bottom: 0 }, KEEP_PHONE = { left: 0, right: 0, top: 178, bottom: 250 };
 
-function Row({ s, heading, miles, on, onPick }: { s: Sighting; heading: number; miles: boolean; on: boolean; onPick: () => void }): ReactElement {
+/** A plane's own picture, drawn by the 3D sky as you would see it from here. */
+function Picture({ id }: { id: string }): ReactElement {
+  const el = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { const mine = { el: el.current!, done: "" }; pictures.set(id, mine); return () => { if (pictures.get(id) === mine) pictures.delete(id); }; }, [id]);
+  return <canvas ref={el} className="sky-pic" aria-hidden="true" />;
+}
+
+function Row({ s, heading, miles, on, pictured, onPick }: { s: Sighting; heading: number; miles: boolean; on: boolean; pictured: boolean; onPick: () => void }): ReactElement {
   const p = s.plane, fpm = p.climbFpm ?? 0;
   return (
-    <li><button type="button" className={cx("sky-row", `band-${s.band}`, s.own && "own")} aria-pressed={on} onClick={onPick}>
-      <span className="sky-tile"><PlaneShape size={s.size} px={s.size === "light" ? 24 : 30} turn={p.track === null ? 0 : relative(p.track, heading)} /></span>
+    <li><button type="button" data-plane={s.id} className={cx("sky-row", s.own && "own")} aria-pressed={on} onClick={onPick}>
+      <span className="sky-shape">{pictured ? <Picture id={s.id} /> : <PlaneShape size={s.size} px={{ light: 34, regional: 46, narrow: 54, wide: 66 }[s.size]} turn={p.track === null ? 0 : relative(p.track, heading)} />}</span>
       <span className="sky-who">
-        <span className="row"><b className="code truncate">{s.name}</b>{p.type && <span className="sky-type">{p.type}</span>}</span>
-        <span className="muted foot truncate">{s.own ? `Your flight ${s.own.number}, ${code(s.own.departure.airport)} to ${code(s.own.arrival.airport)}` : (s.airline ?? SIZE_LABEL[s.size])}{s.estimated && ", estimated"}</span>
-        <span className="sky-where foot num"><svg width={12} height={12} viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.500 4 4.500 0 2.300-4 4.500Z" fill="currentColor" transform={`rotate(${relative(s.bearing, heading)})`} /></svg>{near(s.km, miles)} {compassWords(s.bearing)}</span>
-      </span>
-      <span className="sky-high num">
-        <b><svg width={12} height={12} viewBox="-6 -6 12 12" aria-hidden="true"><BandMark band={s.band} /></svg>{feet(p.altitudeFt)}{Math.abs(fpm) > 200 && <><Icon name={fpm > 0 ? "up" : "fall"} size={13} stroke={2.6} /><span className="vh">{fpm > 0 ? "climbing" : "descending"}</span></>}</b>
-        <span className="muted foot">{speed(p.speedKt, miles)}</span><span className="muted foot">{Math.round(s.up)}° up</span>
+        <span><b className="truncate">{s.name}</b><b className="num">{near(s.km, miles)}</b></span>
+        <span><span className="truncate">{s.own ? `Your flight ${s.own.number}` : (s.airline ?? sortOf(s))}</span><span>{compassWords(s.bearing)}</span></span>
+        <span className="quiet num">{[s.own ? `${code(s.own.departure.airport)} to ${code(s.own.arrival.airport)}` : (typeName(p.type) ?? (s.airline ? sortOf(s) : "Type not reported")), `${Math.round(s.up)}° up`, s.estimated && "estimated"].filter(Boolean).join(", ")}</span>
+        <span className="quiet num">{feet(p.altitudeFt)}{Math.abs(fpm) > 200 && <> <Icon name={fpm > 0 ? "up" : "fall"} size={12} stroke={2.6} /><span className="vh">{fpm > 0 ? "climbing" : "descending"}</span></>}, {speed(p.speedKt, miles)}</span>
       </span>
     </button></li>
   );
