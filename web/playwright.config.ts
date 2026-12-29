@@ -4,7 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
 // Edge's. The app runs as built, with the real server and an empty local database (e2e/server/start.mjs).
 // The app opens on the satellite Earth, which machines without a graphics card draw at a frame or two a second, so the
 // tests start with the drawn globe chosen. map.spec.ts has the first visit.
-const drawnGlobe = { cookies: [], origins: [{ origin: "http://localhost:8787", localStorage: [{ name: "contrail.settings", value: JSON.stringify({ map: "globe", mapPicked: true }) }] }] };
+// The app is black by default. Tests follow the device, so they can ask for light and dark.
+const drawnGlobe = { cookies: [], origins: [{ origin: "http://localhost:8787", localStorage: [{ name: "contrail.theme", value: "system" }, { name: "contrail.settings", value: JSON.stringify({ map: "globe", mapPicked: true, theme: "system" }) }] }] };
 const desktop = { viewport: { width: 1440, height: 900 } };
 export default defineConfig({
   testDir: "e2e",

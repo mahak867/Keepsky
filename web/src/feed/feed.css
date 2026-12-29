@@ -227,7 +227,7 @@
 .feed-error svg { flex: none; color: var(--bad); }
 
 /* A new post opens as a drawer of the same gloss. */
-.dialog:has(.feed-composer) { max-width: 440px; border: 1px solid var(--gloss-line); background: linear-gradient(180deg, light-dark(#ffffff, #1c1c20), light-dark(#f8fafc, #0a0a0c) 60%); box-shadow: var(--gloss-edge), var(--gloss-drop); --sheet: light-dark(#f8fafc, #0b0b0d); }
+.dialog:has(.feed-composer) { max-width: 440px; }
 .feed-composer { display: grid; gap: var(--s4); min-width: 0; }
 .feed-drop { display: grid; place-content: center; justify-items: center; gap: var(--s2); min-height: 200px; padding: var(--s5); border: 1.5px dashed var(--line); border-radius: var(--r-card); background: var(--card); transition: border-color var(--snappy), background var(--snappy); }
 .feed-drop-glyph { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--sky-soft); color: var(--sky); }
@@ -248,7 +248,7 @@
 /* Profile */
 .feed-hero { display: grid; gap: var(--s4); padding: var(--s5); border-radius: 24px; background: var(--hero-routes); }
 .feed-hero-who { display: flex; align-items: center; gap: var(--s4); min-width: 0; }
-.feed-hero-who > .feed-avatar { box-shadow: 0 0 0 3px #13254a, 0 0 0 5px #ffffff59; }
+.feed-hero-who > .feed-avatar { box-shadow: 0 0 0 3px #1d1f26, 0 0 0 5px #ffffff59; }
 .feed-hero-text { display: grid; gap: 6px; min-width: 0; justify-items: start; }
 .feed-hero-name { font-size: 1.5rem; overflow-wrap: anywhere; }
 .feed-home { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 10px; border-radius: 999px; background: #ffffff24; font-size: var(--t-caption); }
