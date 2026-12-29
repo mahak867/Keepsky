@@ -13,7 +13,7 @@ export async function createAbove(canvas: HTMLCanvasElement, type: string, sun: 
   const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   gl.toneMapping = ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = PCFShadowMap; gl.setClearAlpha(0);
   const scene = new Scene(), camera = new PerspectiveCamera(22, 1, 1, 80), light = softBoxes(gl, o.look);
-  scene.environment = light.texture; scene.environmentIntensity = dark ? 0.32 : 0.62;
+  scene.environment = light.texture; scene.environmentIntensity = dark ? 0.3 : 0.5;
 
   const plane = new Group(), body = paintedCopy(model, tint(o.tail));
   body.scale.multiplyScalar(LONG / model.length); body.rotation.y -= 90 * rad; plane.add(body);
@@ -24,7 +24,7 @@ export async function createAbove(canvas: HTMLCanvasElement, type: string, sun: 
 
   // One sun for each side that gets any. Only the stronger one throws a shadow, away from itself.
   const most = Math.max(sun.left, sun.right), lamp = (share: number, side: -1 | 0 | 1) => {
-    const l = new DirectionalLight(0xffd7a0, 4.2 * share), main = side === 0 || (side < 0 ? sun.left >= sun.right : sun.right > sun.left);
+    const l = new DirectionalLight(0xffc687, 6 * share), main = side === 0 || (side < 0 ? sun.left >= sun.right : sun.right > sun.left);
     l.userData.side = side; l.castShadow = main;
     if (main) { l.shadow.mapSize.set(1024, 1024); l.shadow.radius = 5; l.shadow.normalBias = 0.03; Object.assign(l.shadow.camera, { left: -11, right: 11, top: 9, bottom: -9, near: 1, far: 34 }); }
     scene.add(l); return l;

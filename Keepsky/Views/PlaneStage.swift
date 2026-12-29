@@ -167,6 +167,8 @@ enum PlaneModel {
         let underNode = SCNNode(geometry: under)
         underNode.eulerAngles = SCNVector3(-Double.pi / 2, 0, 0)
         underNode.position = SCNVector3(0, lowest - 1.1, 0)
+        // It only catches the shadow. Throwing one as well would shade itself in a faint square.
+        underNode.castsShadow = false
         scene.rootNode.addChildNode(underNode)
 
         // One sun for each side that gets any; only the stronger one throws a shadow, away from itself.
