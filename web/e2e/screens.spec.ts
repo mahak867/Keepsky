@@ -211,7 +211,9 @@ const APP: [string, string, string, ((p: Page) => Promise<unknown>)?][] = [
   ["year", "13:30", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(5000); }],
   ["sky", "21:00", "/sky", async (p) => { await p.waitForTimeout(25_000); }],
   ["sky-plane", "21:00", "/sky", async (p) => { await p.waitForTimeout(15_000); await p.locator(".sky-list button").first().click(); await p.waitForTimeout(15_000); }],
-  ["feed", "13:30", "/feed", async (p) => { await p.route("**/v1/social/posts*", (r) => r.fulfill({ json: { posts: [], next: null } })); await p.route("**/v1/social/trending*", (r) => r.fulfill({ json: { airports: [], aircraft: [], hours: 24, computedAt: null } })); await p.reload(); await p.waitForTimeout(2500); }],
+  ["window-dusk", "10:00", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(3000); }],
+  ["window-night", "04:00", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); await p.waitForTimeout(3000); }],
+  ["feed", "13:30", "/feed", async (p) => { await p.route("**/v1/social/notifications*", (r) => r.fulfill({ json: { notifications: [], unread: 0, next: null } })); await p.route("**/v1/social/me*", async (r) => { const a = await r.fetch(); const j = await a.json().catch(() => null); if (!j) return r.fallback(); const z = JSON.parse(JSON.stringify(j, (k, v) => (/unread/i.test(k) ? 0 : v))); return r.fulfill({ json: z }); }); await p.route("**/v1/social/posts*", (r) => r.fulfill({ json: { posts: [], next: null } })); await p.route("**/v1/social/trending*", (r) => r.fulfill({ json: { airports: [], aircraft: [], hours: 24, computedAt: null } })); await p.reload(); await p.waitForTimeout(2500); }],
 ];
 for (const [name, at, path, act] of APP) if (only.test(`80-app-${name}`)) test(`80-app-${name}`, async () => {
   test.setTimeout(240_000);
