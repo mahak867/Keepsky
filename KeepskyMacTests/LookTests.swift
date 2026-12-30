@@ -41,6 +41,16 @@ import SwiftUI
         }
     }
 
+    /// The whole window in black, with the list beside an open flight.
+    func testTheWindowDraws() async throws {
+        let store = MacStore(), flights = WidgetSample.today(now: Date())
+        for f in flights { store.add(f) }
+        defer { for f in flights { store.removeLocal(f.id) } }
+        store.selectedID = flights[1].id
+        try show("mac-window", try await draw(MainWindowView().environmentObject(store).macLook(), CGSize(width: 1040, height: 760), dark: true))
+        try show("mac-settings", try await draw(MacSettingsView().environmentObject(store).macLook(), CGSize(width: 480, height: 620), dark: true))
+    }
+
     func testThePassDraws() async throws {
         let now = Date(timeIntervalSince1970: 1_798_300_000)
         var done = flight(from: now.addingTimeInterval(-30 * 3600)); done.arrival.actual = done.arrival.scheduled

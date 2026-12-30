@@ -297,7 +297,7 @@ struct FlightDetailView: View {
             }
             ForEach(kinds, id: \.self) { kind in
                 // The keepsake pass sits right under the flight's own card.
-                if kind == kinds.first(where: { $0 != .header }) { KeepsakePassCard(flight: f, now: now, surface: Theme.card) }
+                if kind == kinds.first(where: { $0 != .header }) { KeepsakePassCard(flight: f, now: now, surface: .clear).gloss(20) }
                 card(kind, f, now: now, ph: ph, before: before, after: after)
                     // One container per card, so UI tests (and VoiceOver's rotor) can find each card as a whole.
                     .accessibilityElement(children: .contain)
