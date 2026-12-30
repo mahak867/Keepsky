@@ -1118,9 +1118,9 @@ struct FeedComposer: View {
         }
     }
 
-    /// The composer's screenshot: a drawn photo, the newest flight and a caption, as if just filled in.
+    /// The composer's screenshot: a sample photo, the newest flight and a caption, as if just filled in.
     @MainActor private func fillForScreenshot() {
-        let renderer = ImageRenderer(content: SampleFlightArt(index: 3).frame(width: 800, height: 600))
+        let renderer = ImageRenderer(content: SampleFlightArt(index: 0).frame(width: 800, height: 600))
         renderer.scale = 1
         if let image = renderer.cgImage { try? upload.use(cgImage: image) }
         caption = String(localized: "Golden hour somewhere over the Bay of Bengal.")

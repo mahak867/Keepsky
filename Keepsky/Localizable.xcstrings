@@ -99061,42 +99061,42 @@
         }
       }
     },
-    "Window seat, clear skies all the way across." : {
+    "Window seat, clouds all the way across." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ventanilla y cielo despejado todo el trayecto."
+            "value" : "Asiento de ventanilla y nubes durante todo el trayecto."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hublot et ciel dégagé tout du long."
+            "value" : "Côté hublot, des nuages tout du long."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fensterplatz, die ganze Strecke klarer Himmel."
+            "value" : "Fensterplatz und Wolken auf der ganzen Strecke."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "窓側の席、ずっと快晴でした。"
+            "value" : "窓側の席、ずっと雲の上でした。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खिड़की वाली सीट, पूरे रास्ते साफ़ आसमान।"
+            "value" : "खिड़की वाली सीट, पूरे रास्ते बादल।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "靠窗座位，一路晴空。"
+            "value" : "靠窗座位，一路都是云海。"
           }
         }
       }
@@ -110251,42 +110251,42 @@
         }
       }
     },
-    "Haze lifting just as we turned onto final." : {
+    "The clouds opened just before we started down." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La neblina se disipó justo al girar hacia la final."
+            "value" : "Las nubes se abrieron justo antes de empezar a descender."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La brume s’est levée juste au moment de virer en finale."
+            "value" : "Les nuages se sont ouverts juste avant la descente."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Dunst hob sich genau, als wir in den Endanflug drehten."
+            "value" : "Die Wolken rissen kurz vor dem Sinkflug auf."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ファイナルに旋回したちょうどその時、もやが晴れた。"
+            "value" : "降下を始める直前に雲が切れました。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जैसे ही हम फ़ाइनल पर मुड़े, धुंध छँट गई।"
+            "value" : "नीचे उतरना शुरू करने से ठीक पहले बादल छँट गए।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "刚转入五边，雾霾就散开了。"
+            "value" : "就在开始下降之前，云层散开了。"
           }
         }
       }
@@ -110411,82 +110411,82 @@
         }
       }
     },
-    "Morning departure, Mount Fuji off the left side." : {
+    "Night departure. One last look at the bay." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salida por la mañana, el monte Fuji a la izquierda."
+            "value" : "Salida nocturna. Una última mirada a la bahía."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Départ du matin, le mont Fuji sur la gauche."
+            "value" : "Départ de nuit. Un dernier regard sur la baie."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abflug am Morgen, der Fuji links vom Flugzeug."
+            "value" : "Abflug bei Nacht. Ein letzter Blick auf die Bucht."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "朝の出発、左側に富士山。"
+            "value" : "夜の出発。最後にもう一度、湾の夜景を。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सुबह की उड़ान, बाईं ओर माउंट फ़ूजी।"
+            "value" : "रात की उड़ान। खाड़ी की एक आख़िरी झलक।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "早班出发，左侧就是富士山。"
+            "value" : "夜间出发，再看一眼海湾。"
           }
         }
       }
     },
-    "The Golden Gate from 8,000 feet." : {
+    "Cliffs and surf from the window seat." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El Golden Gate desde 8000 pies."
+            "value" : "Acantilados y olas desde la ventanilla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le Golden Gate à 8 000 pieds."
+            "value" : "Falaises et vagues depuis le hublot."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Golden Gate aus 8.000 Fuß."
+            "value" : "Klippen und Brandung vom Fensterplatz aus."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "高度8,000フィートから見たゴールデンゲート。"
+            "value" : "窓側の席から見た断崖と白波。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "8,000 फ़ुट से गोल्डन गेट।"
+            "value" : "खिड़की वाली सीट से चट्टानें और लहरें।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从 8000 英尺看金门大桥。"
+            "value" : "靠窗座位看到的悬崖与浪花。"
           }
         }
       }
@@ -110571,42 +110571,42 @@
         }
       }
     },
-    "Rain bands over the Bay of Bengal." : {
+    "Clouds building all the way to Delhi." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bandas de lluvia sobre el golfo de Bengala."
+            "value" : "Nubes creciendo durante todo el camino a Delhi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bandes de pluie au-dessus du golfe du Bengale."
+            "value" : "Des nuages qui s’amoncellent jusqu’à Delhi."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regenbänder über dem Golf von Bengalen."
+            "value" : "Immer mehr Wolken auf dem ganzen Weg nach Delhi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ベンガル湾上空の雨雲の帯。"
+            "value" : "デリーまでずっと、雲がわき上がっていました。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "बंगाल की खाड़ी के ऊपर बारिश की पट्टियाँ।"
+            "value" : "दिल्ली तक पूरे रास्ते घने होते बादल।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "孟加拉湾上空的雨带。"
+            "value" : "飞往德里的一路上，云越积越多。"
           }
         }
       }

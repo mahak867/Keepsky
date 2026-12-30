@@ -335,6 +335,7 @@ struct LocalProfileBook {
             String(localized: "Last one before landing."),
             String(localized: "Golden hour at the gate."),
         ]
+        let scenes: [[Int]] = [[0], [2], [5, 1, 4], [3]] // the sample photos that fit each caption
         let routes: [(String, String, String)] = [("VL 21", "LHR", "JFK"), ("HY 9", "SFO", "SIN"), ("CB 207", "MAA", "DEL"),
                                                   ("VL 44", "DEL", "DXB"), ("HY 310", "HND", "SYD"), ("CB 18", "BOM", "MAA")]
         let plan: [(String, Int)] = [(meID, 4), (ana, 8), (kenji, 5), (priya, 5), (sam, 2), (mei, 9), (arjun, 3),
@@ -353,7 +354,8 @@ struct LocalProfileBook {
                 let when = now.addingTimeInterval(-hoursAgo * 3600)
                 let r = routes[(n + i) % routes.count]
                 let flight = FeedFlightTag(number: r.0, from: r.1, to: r.2, date: day.string(from: when))
-                let photo = FeedPhoto(url: "sample:\(n % 6)", thumbURL: nil, width: 1600, height: 1200) // six drawn scenes
+                let fitting = scenes[n % captions.count]
+                let photo = FeedPhoto(url: "sample:\(fitting[(n / captions.count) % fitting.count])", thumbURL: nil, width: 1600, height: 1000)
                 out.append(FeedPost(id: String(format: "localgrid%013ld", n), author: author, caption: captions[n % captions.count],
                                     flight: flight, photo: photo, likes: 3 + (n * 7) % 60, comments: n % 4, likedByMe: false,
                                     mine: owner == meID, status: "visible", createdAt: when.timeIntervalSince1970 * 1000))
