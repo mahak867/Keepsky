@@ -1,7 +1,8 @@
 import SwiftUI
 
-// Drawn stand-ins for photos in the local feed, screenshots and UI tests: six original scenes from a window seat,
-// each in its own light so layouts can be judged with variety. Shapes and gradients only, no image files.
+// Stand-ins for photos in the local feed, screenshots and UI tests: six scenes, each in its own light so layouts can be
+// judged with variety. A scene with a real photo in FeedSamples.xcassets ("FeedSample-<n>", sources in
+// THIRD_PARTY_NOTICES.md) shows the photo; the others are drawn with shapes and gradients.
 //
 //   0  sunrise past a wing          3  a tail fin at the gate at dusk
 //   1  city lights from above        4  snow peaks at dawn
@@ -18,11 +19,20 @@ struct SampleFlightArt: View {
     }
 
     var body: some View {
-        scene
+        artwork
             .clipped()
             // Flattened into one layer, so scrolling past many scenes doesn't redraw every blur.
             .drawingGroup()
             .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private var artwork: some View {
+        if let photo = UIImage(named: "FeedSample-\(Self.scene(for: index))") {
+            // The clear colour takes the frame it is given; the photo fills it and is cropped, never stretched.
+            Color.clear.overlay { Image(uiImage: photo).resizable().scaledToFill() }
+        } else {
+            scene
+        }
     }
 
     @ViewBuilder private var scene: some View {

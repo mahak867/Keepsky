@@ -98901,42 +98901,42 @@
         }
       }
     },
-    "Sunrise over the Alps from seat 12A. Worth the 5 a.m. alarm." : {
+    "Sunrise from seat 12A. Worth the 5 a.m. alarm." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Amanecer sobre los Alpes desde el asiento 12A. Valió la pena madrugar a las 5."
+            "value" : "Amanecer desde el asiento 12A. Valió la pena madrugar a las 5."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lever de soleil sur les Alpes depuis le siège 12A. Ça valait le réveil à 5 h."
+            "value" : "Lever de soleil depuis le siège 12A. Ça valait le réveil à 5 h."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonnenaufgang über den Alpen von Platz 12A. Der Wecker um 5 Uhr hat sich gelohnt."
+            "value" : "Sonnenaufgang von Platz 12A. Der Wecker um 5 Uhr hat sich gelohnt."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "12A席からアルプスの日の出。朝5時起きの価値ありでした。"
+            "value" : "12A席から日の出。朝5時起きの価値ありでした。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सीट 12A से आल्प्स पर सूर्योदय। सुबह 5 बजे का अलार्म वसूल।"
+            "value" : "सीट 12A से सूर्योदय। सुबह 5 बजे का अलार्म वसूल।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从 12A 座位看阿尔卑斯山日出，早上 5 点起床很值。"
+            "value" : "从 12A 座位看日出，早上 5 点起床很值。"
           }
         }
       }
@@ -110291,42 +110291,42 @@
         }
       }
     },
-    "Wingtip vapour on a humid evening climb-out." : {
+    "Last light on the wing." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estelas en las puntas de las alas en un ascenso húmedo al atardecer."
+            "value" : "La última luz sobre el ala."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traînées en bout d’aile lors d’une montée humide en soirée."
+            "value" : "Dernière lumière sur l’aile."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kondensfahnen an den Flügelspitzen beim feuchten Abendsteigflug."
+            "value" : "Letztes Licht auf der Tragfläche."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "湿った夕方の上昇中、翼端に雲が引いた。"
+            "value" : "翼に残る最後の光。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "नम शाम की चढ़ाई में विंगटिप से भाप की लकीरें।"
+            "value" : "पंख पर दिन की आख़िरी रोशनी।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "潮湿傍晚爬升时翼尖拉出的水汽。"
+            "value" : "机翼上的最后一抹光。"
           }
         }
       }

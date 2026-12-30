@@ -279,9 +279,9 @@ enum FlightFeedSamples {
         let sam = FeedAuthor(id: "localsam00000000000000", displayName: "Sam Rivera", avatar: FeedAvatarPhoto(url: "sample:5", thumbURL: nil))
         let posts = [
             FeedPost(id: "localpost0000000000001", author: ana,
-                     caption: String(localized: "Sunrise over the Alps from seat 12A. Worth the 5 a.m. alarm."),
+                     caption: String(localized: "Sunrise from seat 12A. Worth the 5 a.m. alarm."),
                      flight: FeedFlightTag(number: "VL 12", airline: "Vela Airlines", from: "LHR", to: "DEL", date: day(5), aircraft: "Airbus A350-900", registration: "G-VLAA"),
-                     photo: FeedPhoto(url: "sample:0", thumbURL: nil, width: 1200, height: 1500, tint: "#c8685e"),
+                     photo: FeedPhoto(url: "sample:0", thumbURL: nil, width: 1200, height: 1200, tint: "#4c4c5e"),
                      likes: 42, comments: 3, likedByMe: true, mine: false, status: "visible", createdAt: ms(2)),
             FeedPost(id: "localpost0000000000002", author: kenji,
                      caption: String(localized: "Night arrival into Haneda. The whole bay lit up."),

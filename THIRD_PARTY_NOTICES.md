@@ -33,6 +33,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## Photos in the iPhone app's sample feed
+
+Files are in `Keepsky/FeedSamples.xcassets`. The project's licence doesn't cover them.
+
+- `sample-0.jpg`: sunrise past a wing, photo by Stefan Stefancik on Pexels,
+  https://www.pexels.com/photo/aerial-view-of-white-clouds-during-sunset-91217/. Pexels licence
+  (https://www.pexels.com/license/): free for commercial use, credit not required. The airline's web address was painted
+  out, and the photo was mirrored, cropped and resized.
+
 ## The web app (web/)
 
 The built site contains these packages, unchanged:

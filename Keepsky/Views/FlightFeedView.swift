@@ -867,7 +867,7 @@ enum FeedTime {
 // MARK: - Photos
 
 /// One post's photo: the server's feed copy or full photo (FeedRemoteImage), a photo just posted in local mode, or a
-/// drawn sample for screenshots.
+/// sample picture for screenshots.
 struct FeedPhotoView: View {
     let photo: FeedPhoto
     let postID: String

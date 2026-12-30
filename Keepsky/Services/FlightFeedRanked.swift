@@ -64,7 +64,7 @@ extension FlightFeedSamples {
         let mei = FeedAuthor(id: "localmei00000000000000", displayName: "Mei Tan", avatar: FeedAvatarPhoto(url: "sample:3", thumbURL: nil))
         let luca = FeedAuthor(id: "localluca0000000000000", displayName: "Luca B", avatar: FeedAvatarPhoto(url: "sample:4", thumbURL: nil))
         let omar = FeedAuthor(id: "localomar0000000000000", displayName: "Omar F")
-        // The drawn scene (SampleFlightArt) that fits each caption.
+        // The scene (SampleFlightArt) that fits each caption.
         let scenes: [Int: Int] = [1: 2, 2: 0, 3: 4, 4: 3, 5: 4, 6: 5, 7: 1, 8: 2]
         func post(_ n: Int, _ author: FeedAuthor, _ caption: String, _ flight: FeedFlightTag, _ size: (Int, Int),
                   likes: Int, comments: Int, hoursAgo: Double) -> FeedPost {
@@ -76,7 +76,7 @@ extension FlightFeedSamples {
             post(1, mei, String(localized: "Haze lifting just as we turned onto final."),
                  FeedFlightTag(number: "VL 241", airline: "Vela Airlines", from: "BOM", to: "DEL", date: day(4), aircraft: "Airbus A350-900"),
                  (1600, 1200), likes: 31, comments: 2, hoursAgo: 4),
-            post(2, omar, String(localized: "Wingtip vapour on a humid evening climb-out."),
+            post(2, omar, String(localized: "Last light on the wing."),
                  FeedFlightTag(number: "HY 516", airline: "Hyperion Air", from: "DXB", to: "DEL", date: day(3), aircraft: "Boeing 787-9"),
                  (1200, 1500), likes: 9, comments: 1, hoursAgo: 3),
             post(3, luca, String(localized: "Snow on the Alps, all the way to London."),
