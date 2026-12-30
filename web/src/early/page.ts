@@ -97,7 +97,8 @@ for (const b of $$("[data-motion]")) {
 }
 
 // The header follows the ground it stands on.
-const head = $("#head"), light = $("#light"), ground = () => { const b = light.getBoundingClientRect(); head.classList.toggle("day", b.top < 44 && b.bottom > 44); };
+const head = $("#head"), light = $("#light"), black = $("#fund"), under = (e: Element) => { const b = e.getBoundingClientRect(); return b.top < 44 && b.bottom > 44; };
+const ground = () => { const over = under(black); head.classList.toggle("day", !over && under(light)); head.classList.toggle("black", over); };
 addEventListener("scroll", ground, { passive: true }); addEventListener("resize", ground); ground();
 
 if (!still()) import("./story").then((s) => s.start()).catch(() => root.classList.replace("loading", "still"));
