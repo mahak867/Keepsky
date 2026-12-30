@@ -1,6 +1,6 @@
 // The launch page's sign-up against the real server: joining, the price question, the owner's list and removing an email.
 import { expect, test, type Page } from "@playwright/test";
-import { EARLY_OFF, NAME } from "../src/early/brand";
+import { EARLY_OFF, FUND_URL, NAME } from "../src/early/brand";
 
 const KEY = "browser-tests-only-browser-tests-only";
 async function openForm(page: Page): Promise<void> {
@@ -76,10 +76,10 @@ test("a mistyped email is caught, nothing scrolls sideways and the preview is on
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("Fund it says what money would buy, takes none, and keeps who would chip in", async ({ page, browser }) => {
+test("Fund it says what support pays for, opens the payment page, and keeps who would give every month", async ({ page, browser }) => {
   await page.goto("/early-access"); await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });
-  const fund = page.locator("#fund"); await fund.scrollIntoViewIfNeeded(); await expect(fund).toContainText("You can't pay anything here yet"); await expect(fund.getByRole("link")).toHaveCount(0);
-  await fund.getByRole("button", { name: "Yes, every month" }).click();
+  const fund = page.locator("#fund"); await fund.scrollIntoViewIfNeeded(); await expect(fund).toContainText("isn't Premium, a subscription or a share"); const pay = fund.getByRole("link", { name: /^Support/ }); await expect(pay).toHaveAttribute("href", FUND_URL); await expect(pay).toHaveAttribute("rel", /noopener/);
+  await fund.getByRole("button", { name: "I'd give every month" }).click();
   await expect(page.getByRole("radio", { name: "Every month" })).toBeChecked();
   const email = someone(); await page.getByLabel(/Leave your email/).fill(email); await page.getByRole("button", { name: "I want early access" }).click();
   await expect(page.getByRole("heading", { name: "You're on the list" })).toBeFocused();

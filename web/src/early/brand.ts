@@ -7,8 +7,7 @@ export const EMAIL = "keepsky@mahakf.xyz";
 /** How much cheaper the first year of Premium is for the early Premium list, in percent. A promise to everyone who joined. */
 export const EARLY_OFF = 50;
 
-/** The payment page behind "Fund it" (Razorpay). Empty until its owner has made and checked it: then the page only asks
- *  whether people would chip in, and takes nothing. Once it is here, the same place opens it. */
-export const FUND_URL = "";
+/** The payment page behind "Fund it": Razorpay's own page, where the supporter picks the amount. The pages write it as {{fund}}. */
+export const FUND_URL = "https://rzp.io/rzp/rZlA8QZ";
 
-export const fill = (html: string) => html.replaceAll("{{off}}", `${EARLY_OFF}%`).replaceAll("{{name}}", NAME).replaceAll("{{email}}", EMAIL);
+export const fill = (html: string) => html.replaceAll("{{fund}}", FUND_URL).replaceAll("{{off}}", `${EARLY_OFF}%`).replaceAll("{{name}}", NAME).replaceAll("{{email}}", EMAIL);

@@ -125,7 +125,7 @@ for (const [size, s] of Object.entries({ ...LAUNCH, ...AT_HOUR })) if (only.test
     if (hour && typeof at !== "number") break;
     if (at === -1) { await p.waitForTimeout(900); if (size !== "share") await shot(n, i); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(3500); continue; }
     if (size.startsWith("still") && typeof at === "number" && at > 0 && at < 1) continue;
-    if (at === "chip") { await p.getByRole("button", { name: "Yes, once" }).click(); await p.waitForTimeout(900); await shot(n, i); await p.keyboard.press("Escape"); continue; }
+    if (at === "chip") { await p.getByRole("button", { name: "I'd give every month" }).click(); await p.waitForTimeout(900); await shot(n, i); await p.keyboard.press("Escape"); continue; }
     if (at === "join") { await p.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await p.waitForTimeout(900); await shot(n, i); continue; }
     if (at === "error") { await p.getByLabel(/Leave your email/).fill("asha@"); await p.getByRole("button", { name: "I want early access" }).click(); await p.waitForTimeout(400); await shot(n, i); continue; }
     if (at === "joined") { await p.getByLabel(/Leave your email/).fill("asha@example.com"); await p.getByRole("button", { name: "I want early access" }).click(); await p.getByLabel(/100 to/).check(); await p.waitForTimeout(500); await shot(n, i); continue; }
