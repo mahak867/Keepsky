@@ -11,7 +11,7 @@ import { EARTH_ROUND_KM } from "../passport/stats";
 import { settings } from "../store/settings";
 import { useStore } from "../store/store";
 import { Confirm, Icon, IconButton, MenuButton, Segmented, Skeleton, useWide } from "../ui";
-import { Orbits } from "./Orbits";
+import { Around } from "./Around";
 import { firstName, stop } from "./store";
 import type { Comparison, Totals } from "./types";
 
@@ -41,7 +41,7 @@ export function Compare({ id }: { id: string }) {
       <Segmented<Span> value={span} label="Time" onChange={setSpan} options={[{ id: "all", label: "All time" }, { id: "year", label: String(c.year) }]} />
       {!mine || !theirs ? <p className="card">{mine ? `${name} hasn't` : "You haven't"} opened Keepsky in {c.year} yet, so there's nothing to compare for this year.</p> : <>
       <section className="fr-hero on-dark" aria-label="Distance flown">
-        <Orbits km={[mine.km, theirs.km]} label={`You: ${km(mine.km)}, ${laps(mine.km)}. ${name}: ${km(theirs.km)}, ${laps(theirs.km)}.`} />
+        <Around km={[mine.km, theirs.km]} label={`You: ${km(mine.km)}, ${laps(mine.km)}. ${name}: ${km(theirs.km)}, ${laps(theirs.km)}.`} />
         <div className="fr-sides">
           {side("fr-me", "You", mine, <Avatar id={me?.id ?? "me"} name={me?.displayName ?? "You"} size={32} />)}
           {side("fr-them", name, theirs, <Avatar id={c.friend.id} name={c.friend.displayName} photo={c.friend.avatar} size={32} />)}

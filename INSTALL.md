@@ -22,7 +22,7 @@ This needs about an hour the first time, most of it downloading Xcode.
 
 1. Install **Xcode 26 or later** from the Mac App Store (free, large download).
 2. Open Xcode › **Settings › Accounts**, press **+**, choose **Apple ID**, and sign in with **your** Apple ID. Xcode creates a free "Personal Team" for you.
-3. Get the code: `git clone https://github.com/mahak867/contrail.git` (or download the zip from GitHub), then `cd contrail`.
+3. Get the code: `git clone https://github.com/mahak867/Keepsky.git` (or download the zip from GitHub), then `cd Keepsky`.
 4. Open `Config/Base.xcconfig` and change `BUNDLE_PREFIX = com.example` to something unique, for example `com.roshini123`. Bundle IDs are global, so `com.example` will be refused.
 5. Regenerate the project for a free account:
 

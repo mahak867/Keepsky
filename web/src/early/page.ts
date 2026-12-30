@@ -3,6 +3,7 @@
 import "./launch.css";
 import { film } from "./film";
 import "./join";
+import { FUND_URL, NAME } from "./brand";
 
 const $ = <T extends HTMLElement = HTMLElement>(q: string, el: ParentNode = document) => el.querySelector<T>(q)!;
 const $$ = <T extends HTMLElement = HTMLElement>(q: string, el: ParentNode = document) => [...el.querySelectorAll<T>(q)];
@@ -36,8 +37,14 @@ $("#load-skip").addEventListener("click", () => root.classList.replace("loading"
 
 // ---- The sign-up window ----
 const dialog = $<HTMLDialogElement>("#join"), email = $<HTMLInputElement>("#email");
-const openJoin = (plan = "") => { if (dialog.open) return; if (plan) $<HTMLInputElement>(`#join-form [value="${plan}"]`).checked = true; dialog.showModal(); if (!$("#join-form").hidden) email.focus(); };
-for (const b of $$("[data-join]")) b.addEventListener("click", () => openJoin((b as HTMLElement).dataset.join));
+const chipAsk = $("#chip-ask");
+const openJoin = (plan = "", chip = "") => { if (dialog.open) return; chipAsk.hidden = !chip; if (chip) $<HTMLInputElement>(`#chip-ask [value="${chip}"]`).checked = true; if (plan) $<HTMLInputElement>(`#join-form [value="${plan}"]`).checked = true; dialog.showModal(); if (!$("#join-form").hidden) email.focus(); };
+for (const b of $$("[data-join]")) b.addEventListener("click", () => openJoin((b as HTMLElement).dataset.join, (b as HTMLElement).dataset.chip));
+// ---- Fund it ----
+if (FUND_URL) {
+  const ask = $(".fund-ask p"), a = document.createElement("a"); a.className = "pill"; a.href = FUND_URL; a.target = "_blank"; a.rel = "noopener noreferrer"; a.append("Support ", NAME, $("#fund-acts svg").cloneNode(true));
+  ask.replaceChildren(`Support ${NAME}. `, Object.assign(document.createElement("span"), { textContent: "It opens our payment page at Razorpay, and you pick the amount. It's support for the project: it doesn't buy a subscription or a share in it, and we can't promise dates." })); $("#fund-acts").replaceChildren(a);
+}
 $("#join-close").addEventListener("click", () => dialog.close());
 // Only a press that starts and ends outside closes it: selecting text in the field and letting go outside doesn't.
 let outside = false;
@@ -94,7 +101,8 @@ for (const b of $$("[data-motion]")) {
 film($("#film-box"), still() || quiet.matches || !wanted());
 
 // The header follows the ground it stands on.
-const head = $("#head"), light = $("#light"), ground = () => { const b = light.getBoundingClientRect(); head.classList.toggle("day", b.top < 44 && b.bottom > 44); };
+const head = $("#head"), light = $("#light"), black = $("#fund"), under = (e: Element) => { const b = e.getBoundingClientRect(); return b.top < 44 && b.bottom > 44; };
+const ground = () => { const over = under(black); head.classList.toggle("day", !over && under(light)); head.classList.toggle("black", over); };
 addEventListener("scroll", ground, { passive: true }); addEventListener("resize", ground); ground();
 
 if (!still()) import("./story").then((s) => s.start()).catch(() => root.classList.replace("loading", "still"));

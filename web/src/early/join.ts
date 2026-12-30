@@ -41,7 +41,8 @@ joinForm.addEventListener("submit", (e) => {
   send(joinForm, $("join-error"), input, async () => {
     const email = emailIn(input);
     const plan = new FormData(joinForm).get("plan") === "premium" ? "premium" : "free";
-    await post("/v1/early", { email, plan, nickname: (joinForm.elements.namedItem("zq") as HTMLInputElement).value });
+    const says = (name: string) => new FormData(joinForm).get(name) || undefined;
+    await post("/v1/early", { email, plan, use: says("use"), chip: $("chip-ask").hidden ? undefined : says("chip"), nickname: (joinForm.elements.namedItem("zq") as HTMLInputElement).value });
     joinedAs = email; showJoined(plan);
   });
 });
@@ -84,7 +85,7 @@ removeForm.addEventListener("submit", (e) => {
     input.value = "";
     // Removed means removed: the window behind "Early access" goes back to its start, so a late answer to the price
     // question can't put the email back.
-    if (joinedAs.toLowerCase() === email.toLowerCase()) { joinedAs = ""; joinedPlan = "free"; joinForm.reset(); showPrices(priceForm.dataset.currency as Currency); priceForm.reset(); joinForm.hidden = priceForm.hidden = false; $("joined").hidden = $("price-thanks").hidden = true; }
+    if (joinedAs.toLowerCase() === email.toLowerCase()) { joinedAs = ""; joinedPlan = "free"; joinForm.reset(); $("chip-ask").hidden = true; showPrices(priceForm.dataset.currency as Currency); priceForm.reset(); joinForm.hidden = priceForm.hidden = false; $("joined").hidden = $("price-thanks").hidden = true; }
     $("remove-done").textContent = "Done. If that email was on the list, it's gone now.";
   });
 });

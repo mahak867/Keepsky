@@ -14,6 +14,7 @@ test("someone joins, says what they'd pay, shows up in the owner's list and remo
   await page.goto("/early-access");
   await openForm(page);
   await page.getByLabel(/Leave your email/).fill(email);
+  await page.getByRole("group", { name: /Would you use it/ }).getByText("Maybe").click(); await expect(page.getByRole("group", { name: /Would you chip in/ })).toBeHidden();
   await page.getByRole("button", { name: "I want early access" }).click();
   await expect(page.getByRole("heading", { name: "You're on the list" })).toBeFocused();
   await expect(page.getByLabel("I'd stay on the free version")).toBeVisible();
@@ -36,7 +37,7 @@ test("someone joins, says what they'd pay, shows up in the owner's list and remo
   await expect(owner.getByText("That key isn't right.")).toBeVisible();
   await owner.getByLabel("Your list key").fill(KEY);
   await owner.getByRole("button", { name: "Open the list" }).click();
-  await expect(owner.getByRole("row", { name: email })).toContainText("Early Premium₹100 to ₹250");
+  await expect(owner.getByRole("row", { name: email })).toContainText("Early Premium₹100 to ₹250Maybe");
   const saved = owner.waitForEvent("download");
   await owner.getByRole("button", { name: "Download for a spreadsheet" }).click();
   expect((await saved).suggestedFilename()).toBe(`${NAME.toLowerCase()}-early-access.csv`);
@@ -73,4 +74,16 @@ test("a mistyped email is caught, nothing scrolls sideways and the preview is on
   await page.locator("#menu summary").click(); await page.getByRole("navigation", { name: "Page" }).getByRole("link", { name: "Try the preview" }).click();
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeAttached();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("Fund it says what money would buy, takes none, and keeps who would chip in", async ({ page, browser }) => {
+  await page.goto("/early-access"); await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });
+  const fund = page.locator("#fund"); await fund.scrollIntoViewIfNeeded(); await expect(fund).toContainText("You can't pay anything here yet"); await expect(fund.getByRole("link")).toHaveCount(0);
+  await fund.getByRole("button", { name: "Yes, every month" }).click();
+  await expect(page.getByRole("radio", { name: "Every month" })).toBeChecked();
+  const email = someone(); await page.getByLabel(/Leave your email/).fill(email); await page.getByRole("button", { name: "I want early access" }).click();
+  await expect(page.getByRole("heading", { name: "You're on the list" })).toBeFocused();
+  const owner = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage(); await owner.goto("/early-access-list");
+  await owner.getByLabel("Your list key").fill(KEY); await owner.getByRole("button", { name: "Open the list" }).click();
+  await expect(owner.getByRole("row", { name: email })).toContainText("Every month"); await expect(owner.locator("#chips")).toContainText("every month");
 });
