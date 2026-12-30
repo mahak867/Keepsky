@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { stubFeed } from "./stub";
 
+// WebKit doesn't let a test answer for what a service worker fetches, so later pages would ask the real server, where
+// this person has no account.
+test.use({ serviceWorkers: "block" });
 // The one way around the app at every size, and the black it opens in.
 for (const width of [360, 1440]) test(`the dock goes everywhere at ${width} px`, async ({ page, browserName }) => {
   test.slow(browserName !== "chromium", "glass and globes are drawn in software here");

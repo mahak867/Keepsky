@@ -23,7 +23,7 @@ Restart when asked, open "Ubuntu" from the Start menu and create your Linux user
 Clone into your Linux home folder, not `/mnt/c`, so builds are fast and file permissions work:
 
 ```bash
-cd ~ && git clone https://github.com/mahak867/contrail && cd contrail/xtool-build
+cd ~ && git clone https://github.com/mahak867/Keepsky && cd Keepsky/xtool-build
 ```
 
 ```bash
