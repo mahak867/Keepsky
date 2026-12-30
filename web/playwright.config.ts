@@ -11,7 +11,7 @@ export default defineConfig({
   testDir: "e2e",
   timeout: 45_000,
   expect: { timeout: 10_000 },
-  retries: process.env.CI ? 1 : 0,
+  retries: process.env.CI ? 0 : 0,
   workers: process.env.CI ? 4 : undefined,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
