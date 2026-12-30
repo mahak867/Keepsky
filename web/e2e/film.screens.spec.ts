@@ -73,4 +73,3 @@ for (const [shape, s] of Object.entries(SHAPES)) if (ask && (!ask[3] || ask[3] =
   const r = spawnSync("sh", ["-c", `which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1; ffmpeg -y -loglevel error -framerate ${FPS} -i ${folder}/%04d.jpg -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p screens/part.mp4 && mv screens/part.mp4 screens/90-film-${shape}-${PART || "all"}.webm`], { encoding: "utf8" });
   console.log(`FILM ${shape} ${PART}: ${n} pictures, ${r.status} ${r.stderr.slice(-300)}`); rmSync(folder, { recursive: true }); expect(r.status).toBe(0);
 });
-});
