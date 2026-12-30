@@ -133,7 +133,8 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
       WebGL2RenderingContext.prototype.getParameter = function (n) { const v = value.call(this, n); return typeof v === "string" && /swiftshader|llvmpipe/i.test(v) ? "Picture machine" : v; };
     });
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
-    await with3D(p);
+    // The plain sky picture is what a machine without a graphics card gets; the sky3 ones ask for the 3D and wait for it.
+    if (name !== "10-sky") await with3D(p);
     await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "system" })); localStorage.setItem("contrail.theme", "system"); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
     await expect(p.locator("main h1").first()).toBeAttached();
