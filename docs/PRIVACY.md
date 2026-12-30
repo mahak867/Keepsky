@@ -52,6 +52,8 @@ Sync, server flight checks, email import, live pages and the flight feed need a 
 
 **Live pages.** A shared flight page holds an encrypted flight summary. The key is in the part of the link after `#`, which browsers never send to the server. A page is deleted 6 hours after the flight lands, or at once when you tap Stop sharing.
 
+A link made on the web also stores a picture of the flight and one line with its number and cities, so that a chat can show a preview. These two are not encrypted. They hold no seat, booking code or notes, search engines are told not to list them, and they are deleted with the page. The web page shows the times from when the link was last copied.
+
 **Flight feed.** The feed is public to everyone who uses the same server. When you use it, the server stores:
 
 - the display name you pick and a random account ID. There is no email, phone number or password. Your device makes a random feed key and the server keeps only a hash of it. It is separate from your sync key, so posts can't be linked to your synced flights. If you link another device to the account, the server also keeps a hash of that device's key and the name it gave itself (such as "iPhone"), which only your own devices can see.

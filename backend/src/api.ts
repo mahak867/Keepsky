@@ -9,7 +9,7 @@ import { validateWatches } from "./schedule";
 import { handleEarly } from "./early";
 import { handleJobs } from "./jobs";
 import { handleMod } from "./modqueue";
-import { deleteShare, handleShareRead, putShare } from "./share";
+import { deleteShare, handleShareRead, putShare, putShareCard } from "./share";
 import { bearerMatches, handlePhotoRead, handleSocial, socialFeatures } from "./social";
 import { activityFeatures, afterSocialRequest } from "./activity";
 
@@ -82,6 +82,11 @@ export async function handleFetch(req: Request, env: Env, ctx?: ExecutionContext
       [env.KEY_LIMITER, `id:${id}`, lim.keyPerMinute],
     ]);
     if (url.pathname.startsWith("/v1/social/")) return afterSocialRequest(env, req, ctx, await handleSocial(req, env, url, id, clientIP(req), now, ctx));
+    const card = /^\/v1\/share\/([^/]+)\/card$/.exec(url.pathname);
+    if (card) {
+      if (req.method === "PUT") return await putShareCard(env, req, card[1], id, clientIP(req), now);
+      throw new HttpError(405, "method_not_allowed");
+    }
     const share = /^\/v1\/share\/([^/]+)$/.exec(url.pathname);
     if (share) {
       if (req.method === "PUT") return await putShare(env, share[1], id, await readJSON(req, SMALL_BODY), clientIP(req), now);
