@@ -4669,6 +4669,8 @@ main{max-width:560px;margin:0 auto;padding:20px 16px 32px}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.3}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.shot{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:22px;border:1px solid var(--line)}
+.live.saved{color:var(--muted)}.live.saved::before{display:none}
 .head{display:flex;align-items:center;gap:12px}
 .badge{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--tile);color:var(--tileInk);font-size:16px;font-weight:800}
 .title{flex:1;min-width:0}
@@ -4930,7 +4932,7 @@ var JS = String.raw`
     $("lgEst").hidden = !(plane && !plane.live);
     var note;
     if (s.status === "cancelled") note = "The planned route. This flight is cancelled.";
-    else if (!departed(s)) note = "The planned route. The plane shows here once it takes off.";
+    else if (!departed(s)) note = s.saved ? "The planned route." : "The planned route. The plane shows here once it takes off.";
     else if (s.status === "diverted") note = s.div ? "The flight was diverted to " + s.div + "." : "The flight was diverted to another airport.";
     else if (done) note = trk.length > 1 ? "The path the plane flew." : "The route it flew.";
     else if (!plane) note = "The planned route. No position yet.";
@@ -5116,6 +5118,7 @@ var JS = String.raw`
     $("stale").hidden = true;
     $("updated").hidden = true;
     $("ends").hidden = true;
+    if ($("shot")) $("shot").hidden = true;
     message(s, isError);
   }
 
@@ -5191,6 +5194,8 @@ var JS = String.raw`
       else { text(d, lead + " " + duration(delay) + " early"); d.className = "delay ok"; }
     }
     var c = countdown(s, now);
+    // A saved page doesn't hear that the flight left or landed, so it stops counting instead of saying "now" for hours.
+    if (s.saved && / now$/.test(c)) c = "";
     text($("count"), c);
     $("count").hidden = !c;
 
@@ -5230,11 +5235,14 @@ var JS = String.raw`
     drawMap();
 
     var updated = num(s.updated) ? s.updated : meta.updatedAt;
-    text($("updated"), (failed ? "Couldn't refresh just now. " : "") + "Updated " + ago(updated));
+    text($("kind"), s.saved ? "Shared flight" : "Live flight");
+    $("kind").className = s.saved ? "live saved" : "live";
+    $("checks").hidden = !!s.saved;
+    text($("updated"), (failed ? "Couldn't refresh just now. " : "") + (s.saved ? "Saved " + fmt(updated, null, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + ". Times may have changed since." : "Updated " + ago(updated)));
     $("updated").className = failed ? "err" : "";
     $("updated").hidden = false;
     var quiet = meta && num(meta.updatedAt) ? now - meta.updatedAt : 0;
-    if (quiet > 30 * 60000 && !landed(s) && s.status !== "cancelled") {
+    if (!s.saved && quiet > 30 * 60000 && !landed(s) && s.status !== "cancelled") {
       text($("stale"), "No news from the sharer's phone for " + duration(quiet / 60000) + ". Times may have changed since.");
       $("stale").hidden = false;
     } else {
@@ -5313,6 +5321,7 @@ function sideHTML(id, title, belt) {
   const beltHTML = belt ? `<div hidden><dt>Belt</dt><dd data-f="belt"></dd></div>` : "";
   return `<div class="side" id="${id}"><h2>${title}</h2><div class="kind" data-f="kind"></div><div class="big" data-f="time"></div><div class="was" data-f="was" hidden></div><div class="muted" data-f="date"></div><dl><div><dt>Terminal</dt><dd data-f="terminal"></dd></div><div><dt>Gate</dt><dd data-f="gate"></dd></div>${beltHTML}</dl></div>`;
 }
+var SEALED = `<p class="muted">Encrypted on the sharer's device. The server that hosts this page can't read it.</p>`;
 var pageHTML = `<!doctype html>
 <html lang="en">
 <head>
@@ -5329,7 +5338,7 @@ var pageHTML = `<!doctype html>
 </head>
 <body>
 <main>
-<header class="top"><span class="mark">keepsky</span><span class="live">Live flight</span></header>
+<header class="top"><span class="mark">keepsky</span><span class="live" id="kind">Live flight</span></header>
 <section class="card msg" id="msg"><p id="msgText">Loading the flight\u2026</p></section>
 <section class="card" id="flight" hidden>
 <div class="head"><span class="badge" id="code" aria-hidden="true"></span><div class="title"><h1 id="number"></h1><p class="muted" id="airline"></p></div><span class="pill" id="status"></span></div>
@@ -5349,9 +5358,9 @@ var pageHTML = `<!doctype html>
 <p class="stale err" id="stale" hidden></p>
 <footer>
 <p id="updated" hidden></p>
-<p class="muted">This page checks for news every minute.</p>
+<p class="muted" id="checks">This page checks for news every minute.</p>
 <p class="muted" id="ends" hidden></p>
-<p class="muted">Encrypted on the sharer's device. The server that hosts this page can't read it.</p>
+${SEALED}
 <p class="muted">Map: Natural Earth.</p>
 </footer>
 </main>
@@ -5359,6 +5368,17 @@ var pageHTML = `<!doctype html>
 </body>
 </html>
 `;
+var escaped = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+function pageWithCard(origin, id, title) {
+  const t = escaped(title), src = `/s/${id}/card`;
+  const put = (html2, from, to) => html2.replace(from, () => to);
+  let html = put(pageHTML, "<title>Live flight \xB7 Keepsky</title>", `<title>${t} \xB7 Keepsky</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Keepsky"><meta property="og:title" content="${t}"><meta property="og:description" content="Open it for the flight's times, gate and map.">
+<meta property="og:image" content="${escaped(origin)}${src}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t}"><meta name="twitter:card" content="summary_large_image">`);
+  html = put(html, '<section class="card" id="flight" hidden>', `<img class="shot" id="shot" src="${src}" width="1200" height="630" alt="${t}">
+<section class="card" id="flight" hidden>`);
+  return put(html, SEALED, `<p class="muted">The picture and its title are on the server, so that chats can show them. The other details are encrypted on the sharer's device, and the server can't read them.</p>`);
+}
 async function sha256Base64(text) {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
   let s = "";
@@ -5372,7 +5392,7 @@ function contentSecurityPolicy() {
     `script-src 'sha256-${await sha256Base64(JS)}'`,
     `style-src 'sha256-${await sha256Base64(CSS)}'`,
     "connect-src 'self'",
-    "img-src data:",
+    "img-src 'self' data:",
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'"
@@ -5400,6 +5420,8 @@ var MAX_SHARE_BLOB = 8192;
 var SHARE_GRACE_SECONDS = 6 * 3600;
 var SHARE_MAX_AHEAD_SECONDS = 30 * 86400;
 var MAX_ACTIVE_SHARES = 500;
+var MAX_CARD_BYTES = 3e5;
+var MAX_CARD_TITLE = 90;
 var SHARE_HEADERS = { "cross-origin-resource-policy": "same-origin", "x-robots-tag": "noindex, nofollow" };
 async function putShare(env, sid, owner, body, ip, now) {
   if (!SHARE_ID.test(sid)) throw new HttpError(404, "not_found");
@@ -5428,6 +5450,25 @@ async function putShare(env, sid, owner, body, ip, now) {
   if (!row) throw new HttpError(403, "not_owner");
   return json({ id: sid, updatedAt: row.updated_at, expiresAt: row.expires_at * 1e3 });
 }
+async function putShareCard(env, req, sid, owner, ip, now) {
+  if (!SHARE_ID.test(sid)) throw new HttpError(404, "not_found");
+  if ((req.headers.get("content-type") ?? "").toLowerCase() !== "image/jpeg") throw new HttpError(415, "jpeg_only");
+  let title = "";
+  try {
+    title = decodeURIComponent(req.headers.get("x-card-title") ?? "").replace(/[\p{C}\s]+/gu, " ").trim();
+  } catch {
+    throw new HttpError(400, "bad_title");
+  }
+  if (!title || title.length > MAX_CARD_TITLE) throw new HttpError(400, "bad_title");
+  const row = await env.DB.prepare("SELECT owner FROM shares WHERE sid = ?1 AND expires_at > ?2").bind(sid, now).first();
+  if (!row) throw new HttpError(404, "share_not_found");
+  if (row.owner !== owner) throw new HttpError(403, "not_owner");
+  await check(env.DB, `sharecard:${ip}`, limits(env).sharesPerHour * 3, 3600, now);
+  const bytes = await readBody(req, MAX_CARD_BYTES);
+  if (!looksLike("image/jpeg", bytes)) throw new HttpError(400, "bad_picture");
+  await env.DB.prepare("UPDATE shares SET card = ?3, card_title = ?4 WHERE sid = ?1 AND owner = ?2").bind(sid, owner, bytes, title).run();
+  return json({ ok: true });
+}
 async function deleteShare(env, sid, owner) {
   if (!SHARE_ID.test(sid)) throw new HttpError(404, "not_found");
   const r = await env.DB.prepare("DELETE FROM shares WHERE sid = ?1 AND owner = ?2").bind(sid, owner).run();
@@ -5437,10 +5478,16 @@ async function handleShareRead(req, env, url, now) {
   if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "method_not_allowed");
   const asset = handleMapAsset(req, url);
   if (asset) return asset;
-  const m = /^\/s\/([^/]+)(\/data)?\/?$/.exec(url.pathname);
+  const m = /^\/s\/([^/]+)(\/data|\/card)?\/?$/.exec(url.pathname);
   if (!m || !SHARE_ID.test(m[1])) throw new HttpError(404, "not_found");
   if (!m[2]) {
-    return new Response(req.method === "HEAD" ? null : pageHTML, { headers: await pageHeaders() });
+    const has = await env.DB.prepare("SELECT card_title AS title FROM shares WHERE sid = ?1 AND expires_at > ?2 AND card IS NOT NULL").bind(m[1], now).first();
+    return new Response(req.method === "HEAD" ? null : has ? pageWithCard(url.origin, m[1], has.title) : pageHTML, { headers: await pageHeaders() });
+  }
+  if (m[2] === "/card") {
+    const got = await env.DB.prepare("SELECT card FROM shares WHERE sid = ?1 AND expires_at > ?2").bind(m[1], now).first();
+    if (!got?.card) throw new HttpError(404, "share_not_found");
+    return new Response(req.method === "HEAD" ? null : new Uint8Array(got.card), { headers: { ...SHARE_HEADERS, "content-type": "image/jpeg", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
   }
   const row = await env.DB.prepare("SELECT blob, updated_at, expires_at FROM shares WHERE sid = ?1 AND expires_at > ?2").bind(m[1], now).first();
   if (!row) throw new HttpError(404, "share_not_found");
@@ -5504,6 +5551,11 @@ async function handleFetch(req, env, ctx) {
       [env.KEY_LIMITER, `id:${id}`, lim.keyPerMinute]
     ]);
     if (url.pathname.startsWith("/v1/social/")) return afterSocialRequest(env, req, ctx, await handleSocial(req, env, url, id, clientIP(req), now, ctx));
+    const card = /^\/v1\/share\/([^/]+)\/card$/.exec(url.pathname);
+    if (card) {
+      if (req.method === "PUT") return await putShareCard(env, req, card[1], id, clientIP(req), now);
+      throw new HttpError(405, "method_not_allowed");
+    }
     const share = /^\/v1\/share\/([^/]+)$/.exec(url.pathname);
     if (share) {
       if (req.method === "PUT") return await putShare(env, share[1], id, await readJSON(req, SMALL_BODY4), clientIP(req), now);
@@ -6496,7 +6548,7 @@ var MimeNode = class {
   stripComments(str) {
     let result = "";
     let depth = 0;
-    let escaped = false;
+    let escaped2 = false;
     let inQuote = false;
     let commentStart = -1;
     let inParameterValue = false;
@@ -6514,10 +6566,10 @@ var MimeNode = class {
     const opensComment = () => !inParameterValue || !keptAny || endsWithWsp;
     for (let i = 0; i < str.length; i++) {
       const chr = str.charAt(i);
-      if (escaped) {
-        escaped = false;
+      if (escaped2) {
+        escaped2 = false;
       } else if (chr === "\\") {
-        escaped = true;
+        escaped2 = true;
       } else if (chr === '"' && depth === 0) {
         inQuote = !inQuote;
       } else if (!inQuote) {
@@ -6565,7 +6617,7 @@ var MimeNode = class {
     let pendingSpace = "";
     let quoteClosed = false;
     let quote = false;
-    let escaped = false;
+    let escaped2 = false;
     let chr;
     const flushSpace = () => {
       if (value.length) {
@@ -6630,14 +6682,14 @@ var MimeNode = class {
           break;
         case "value":
           if (quoteClosed && chr !== ";") {
-            escaped = false;
+            escaped2 = false;
             break;
           }
-          if (escaped) {
+          if (escaped2) {
             addChr(i);
           } else if (quote && chr === "\\") {
             closeRun(i);
-            escaped = true;
+            escaped2 = true;
             continue;
           } else if (quote && chr === quote) {
             closeRun(i);
@@ -6657,7 +6709,7 @@ var MimeNode = class {
           } else {
             addChr(i);
           }
-          escaped = false;
+          escaped2 = false;
           break;
       }
     }
@@ -10207,15 +10259,15 @@ var Tokenizer = class {
   cleanValue(start, end, kind) {
     const str = this.str;
     const escapes = (kind & TOKEN_ESCAPES) !== 0;
-    let escaped = (kind & TOKEN_STARTS_ESCAPED) !== 0;
+    let escaped2 = (kind & TOKEN_STARTS_ESCAPED) !== 0;
     let value = "";
     for (let i = start; i < end; i++) {
       const chr = str.charAt(i);
-      if (escapes && !escaped && chr === "\\") {
-        escaped = true;
+      if (escapes && !escaped2 && chr === "\\") {
+        escaped2 = true;
         continue;
       }
-      escaped = false;
+      escaped2 = false;
       if (chr === "\n") {
         value += " ";
       } else if (chr.charCodeAt(0) >= 33 || chr === " " || chr === "	") {
