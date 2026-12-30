@@ -21,8 +21,8 @@ You need a Mac with macOS 14 or newer and Xcode 16 or newer (free from the Mac A
 
 1. Get the code and add the Mac targets to the project (they aren't in the committed project, so the iPhone build stays the same):
    ```sh
-   git clone https://github.com/mahak867/contrail.git
-   cd contrail
+   git clone https://github.com/mahak867/Keepsky.git
+   cd Keepsky
    python3 tools/gen_xcodeproj.py --with-mac
    open Keepsky.xcodeproj
    ```

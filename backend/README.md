@@ -392,8 +392,8 @@ When updating a server that already runs, apply the migrations first and deploy 
 1. **Install Node.js** 22 LTS or newer from https://nodejs.org (or `brew install node`).
 2. **Get the code and install:**
    ```sh
-   git clone https://github.com/mahak867/contrail.git
-   cd contrail/backend
+   git clone https://github.com/mahak867/Keepsky.git
+   cd Keepsky/backend
    npm ci
    ```
 3. **Sign in to Cloudflare** (opens the browser; create a free account there first if you don't have one):

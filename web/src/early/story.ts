@@ -24,7 +24,7 @@ export async function start(): Promise<void> {
   let phone: Phone;
   try {
     const maps = await Promise.all(SCREENS.map(async (f) => {
-      const src = `${import.meta.env.BASE_URL}early/${f}.webp`;
+      const src = `${import.meta.env.BASE_URL}early/app-${f}.webp`;
       const pixels = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${f}: ${r.status}`)))).catch(async () => { const i = new Image(); i.src = src; await i.decode(); return i; }); // where fetch isn't allowed, an ordinary picture may be
       const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
     }));
@@ -117,7 +117,7 @@ function run(phone: Phone): void {
 
   const steps = $$(".step"), pills = $$("#pills li"), marks = $$("#marks button"), aside = $("#aside"), BEAT: [number, number][] = [[1.15, 3.2], [3.45, 5.55], [5.8, 7.9]];
   // Screens change on their own clock, so a stop halfway never leaves two on top of each other.
-  const screenAt = (t: number): ScreenName => (t < 3.3 ? "flights" : t < 4.8 ? "weather" : t < 5.8 ? "guide" : t < 7.95 ? "passport" : "recap");
+  const screenAt = (t: number): ScreenName => (t < 3.3 ? "flights" : t < 4.8 ? "window" : t < 5.8 ? "side" : t < 7.95 ? "passport" : "year");
   const turn = (next: ScreenName) => { const v = phone.view; if (v.to === next) return; v.from = v.to; v.to = next; v.t = 0; gsap.to(v, { t: 1, duration: 0.45, ease: "power1.inOut", overwrite: true, onUpdate: phone.draw }); };
   let state = -2;
   const beat = (t: number) => {
@@ -145,7 +145,7 @@ function run(phone: Phone): void {
   marks.forEach((m, i) => m.addEventListener("click", () => jump(stopAt(i), { duration: 1.1 })));
   const place = (id: string): Target => (id === "#steps" ? stopAt(1) : id === "#top" ? 0 : $(id)), go = (id: string, o: { duration?: number; immediate?: boolean }) => jump(place(id), { ...o, onComplete: () => { const t = $(id); t.tabIndex = -1; t.focus({ preventScroll: true }); } });
   for (const a of $$<HTMLAnchorElement>('a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); go(a.getAttribute("href")!, { duration: 1.4 }); });
-  if (/^#(steps|inside|everything|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
+  if (/^#(steps|inside|everything|fund|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
 
   // Measured in screens: a percentage here would be of the whole dark part, and the band would half show far below.
   gsap.from("#band", { y: 90, autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: () => `bottom-=${innerHeight * 0.75} bottom`, end: "bottom bottom", scrub: 0.4 } });

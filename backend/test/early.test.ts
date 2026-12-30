@@ -28,7 +28,7 @@ describe("joining", () => {
     expect(await join({ email: "asha@example.com" })).toMatchObject({ status: 200, body: { ok: true } });
     const all = await rows();
     expect(all).toHaveLength(1);
-    expect(Object.keys(all[0]).sort()).toEqual(["created_at", "currency", "email", "plan", "price"]);
+    expect(Object.keys(all[0]).sort()).toEqual(["chip_in", "created_at", "currency", "email", "plan", "price", "would_use"]);
     expect(all[0]).toMatchObject({ email: "asha@example.com", plan: "free", price: null, currency: null });
   });
   it("takes the price answer afterwards, once", async () => {
@@ -53,6 +53,15 @@ describe("joining", () => {
     expect((await rows())[1]).toMatchObject({ plan: "free", price: null });
     for (const plan of ["gold", "", 1, {}]) expect((await join({ email: "cy@example.com", plan })).body).toEqual({ error: "bad_plan" });
     expect(await rows()).toHaveLength(2);
+  });
+  it("keeps the first answer on using it and on chipping in, given when joining or later", async () => {
+    await join({ email: "asha@example.com", use: "yes" }); await join({ email: "asha@example.com", use: "curious", chip: "monthly" }); await join({ email: "asha@example.com", chip: "once" });
+    await join({ email: "ben@example.com" }); await join({ email: "ben@example.com", use: "maybe" });
+    expect(await rows()).toMatchObject([{ would_use: "yes", chip_in: "monthly" }, { would_use: "maybe", chip_in: null }]);
+    for (const extra of [{ use: "never" }, { use: "" }, { chip: "daily" }, { chip: 5 }]) expect((await join({ email: "cy@example.com", ...extra })).body).toEqual({ error: "bad_answer" });
+    expect(await rows()).toHaveLength(2);
+    const { body } = await call("GET", "/v1/early/list", undefined, { key: E.EARLY_LIST_KEY });
+    expect(body.uses).toEqual({ yes: 1, maybe: 1, curious: 0 }); expect(body.chips).toEqual({ once: 0, monthly: 1 });
   });
   it("refuses what isn't an email or an answer", async () => {
     for (const email of ["", "asha", "asha@", "@example.com", "a b@example.com", "a@example", "a..b@example.com", "a.@example.com", "=1+1@example.com", "+a@example.com", 'a"b@example.com', "a,b@example.com", "a@exa_mple.com", "a@-x.com", `${"a".repeat(65)}@example.com`, 7, null]) expect((await join({ email })).body, String(email)).toEqual({ error: "bad_email" });
@@ -103,7 +112,7 @@ describe("the owner's list", () => {
     expect(body.plans).toEqual({ free: 3, premium: 1 });
     expect(body.count).toBe(4);
     expect(body.people.map((p: any) => p.email[0])).toEqual(["d", "b", "c", "a"]);
-    expect(body.people[1]).toEqual({ email: "b@example.com", plan: "free", price: "mid", currency: "INR", joinedAt: 30 });
+    expect(body.people[1]).toEqual({ email: "b@example.com", plan: "free", price: "mid", currency: "INR", use: null, chip: null, joinedAt: 30 });
     expect(body.answers).toContainEqual({ price: "mid", currency: "INR", people: 2 });
   });
 });
