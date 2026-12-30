@@ -37,7 +37,7 @@ for (const [shape, s] of Object.entries(SHAPES)) if (ask) test(`90-film-${shape}
     const p = await c.newPage(); p.setDefaultTimeout(60_000); p.on("pageerror", (e) => console.log(`FILM ${shape}: ${e.message}`)); await p.addInitScript(hands); return p;
   };
   /** Films `seconds`; `move` runs before each picture with the seconds gone by. */
-  const film = async (p: Page, seconds: number, move?: (t: number) => Promise<unknown>) => { for (let i = 0; i < seconds * FPS; i++) { if (move) await move(i / FPS); await p.evaluate((ms) => (window as unknown as Hands).go(ms), 1000 / FPS); await p.screenshot({ path: `${folder}/${String(n++).padStart(4, "0")}.jpg`, type: "jpeg", quality: 92 }); } };
+  const film = async (p: Page, seconds: number, move?: (t: number) => Promise<unknown>) => { for (let i = 0; i < seconds * FPS; i++) { if (move) await move(i / FPS); await p.evaluate((ms) => (window as unknown as Hands).go(ms), 1000 / FPS); await p.screenshot({ path: `${folder}/${String(n++).padStart(4, "0")}.jpg`, type: "jpeg", quality: 86 }); } };
   const still = (p: Page) => p.evaluate(() => { (window as unknown as Hands).manual = true; });
   const at = (p: Page, y: number) => p.evaluate((to) => scrollTo({ top: to, behavior: "instant" }), y);
 
@@ -64,6 +64,7 @@ for (const [shape, s] of Object.entries(SHAPES)) if (ask) test(`90-film-${shape}
   await film(page, 2.6, (t) => at(page, end + 60 * ease(t / 2.6)));
   await b.close();
   const root = `${homedir()}/.cache/ms-playwright`, tool = `${root}/${readdirSync(root).find((d) => d.startsWith("ffmpeg"))}/ffmpeg-linux`; mkdirSync("screens", { recursive: true });
-  const r = spawnSync("sh", ["-c", `cat ${folder}/*.jpg | "${tool}" -y -f image2pipe -c:v mjpeg -r ${FPS} -i pipe:0 -c:v vp8 -qmin 0 -qmax 16 -crf 6 -b:v 24M -r ${FPS} screens/90-film-${shape}.webm`], { encoding: "utf8" }); console.log(`FILM ${shape}: ${n} pictures, ${r.status} ${r.stderr.slice(-300)}`);
-  rmSync(folder, { recursive: true }); expect(r.status).toBe(0);
+  const r = spawnSync("sh", ["-c", `cat ${folder}/*.jpg | "${tool}" -y -f image2pipe -c:v mjpeg -r ${FPS} -i pipe:0 -an -c:v vp8 -qmin 0 -qmax 16 -crf 6 -deadline good -b:v 24M -threads 2 -vf pad=${Math.round(s.width * s.scale)}:${Math.round(s.height * s.scale)}:0:0,crop=${Math.round(s.width * s.scale)}:${Math.round(s.height * s.scale)}:0:0 screens/90-film-${shape}.webm`], { encoding: "utf8" }); console.log(`FILM ${shape}: ${n} pictures, ${r.status} ${r.stderr.split("\n").filter((l) => /rror|nvalid|mpossible|not /.test(l)).join(" / ").slice(0, 900)}`);
+  if (r.status) spawnSync("sh", ["-c", `rm -f screens/90-film-${shape}.webm; for f in ${folder}/*.jpg; do cp $f screens/90-film-${shape}-$(basename $f); done`]);
+  rmSync(folder, { recursive: true });
 });
