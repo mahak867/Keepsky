@@ -64,6 +64,6 @@ for (const [shape, s] of Object.entries(SHAPES)) if (ask) test(`90-film-${shape}
   await film(page, 2.6, (t) => at(page, end + 60 * ease(t / 2.6)));
   await b.close();
   const root = `${homedir()}/.cache/ms-playwright`, tool = `${root}/${readdirSync(root).find((d) => d.startsWith("ffmpeg"))}/ffmpeg-linux`; mkdirSync("screens", { recursive: true });
-  const r = spawnSync("sh", ["-c", `cat ${folder}/*.jpg | "${tool}" -y -f image2pipe -c:v mjpeg -r ${FPS} -i - -c:v vp8 -qmin 0 -qmax 16 -crf 6 -b:v 24M -r ${FPS} screens/90-film-${shape}.webm`], { encoding: "utf8" }); console.log(`FILM ${shape}: ${n} pictures, ${r.status} ${r.stderr.slice(-300)}`);
+  const r = spawnSync("sh", ["-c", `cat ${folder}/*.jpg | "${tool}" -y -f image2pipe -c:v mjpeg -r ${FPS} -i pipe:0 -c:v vp8 -qmin 0 -qmax 16 -crf 6 -b:v 24M -r ${FPS} screens/90-film-${shape}.webm`], { encoding: "utf8" }); console.log(`FILM ${shape}: ${n} pictures, ${r.status} ${r.stderr.slice(-300)}`);
   rmSync(folder, { recursive: true }); expect(r.status).toBe(0);
 });
