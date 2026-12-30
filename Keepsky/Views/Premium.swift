@@ -89,7 +89,7 @@ struct HeroCard<Content: View>: View {
         .background { HeroBackground(style: style) }
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
-            .strokeBorder(style.isLight ? Color.black.opacity(0.06) : Color.white.opacity(0.10), lineWidth: 1))
+            .strokeBorder(style.isLight ? Color.black.opacity(0.06) : Color.white.opacity(0.14), lineWidth: 1))
         .sheet(item: $shareImage) { item in
             ActivitySheet(items: [item.image, item.title]).presentationDetents([.medium, .large])
         }
@@ -131,22 +131,31 @@ struct ShareableImage: Identifiable {
 /// diagonal "contrail" streak. MeshGradient on iOS 18+.
 struct HeroBackground: View {
     var style: Theme.Hero
+    @Environment(\.colorScheme) private var scheme
+
+    /// In black the card is black glass, and its own colour stays only as light in the top corner.
+    private var black: Bool { scheme == .dark && !style.isLight }
 
     var body: some View {
         let c = style.colors
         ZStack {
-            if #available(iOS 18.0, *) {
-                MeshGradient(width: 3, height: 3, points: [
-                    [0, 0], [0.5, 0], [1, 0],
-                    [0, 0.5], [0.62, 0.45], [1, 0.5],
-                    [0, 1], [0.5, 1], [1, 1]
-                ], colors: [c[0], c[0], c[1], c[0], c[1], c[2], c[1], c[2], c[2]])
+            if black {
+                LinearGradient(colors: [Color(hex: 0x1D1F26), Color(hex: 0x0A0A0C)], startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [c[2].opacity(0.5), .clear], center: .topTrailing, startRadius: 0, endRadius: 300)
             } else {
-                LinearGradient(colors: c, startPoint: .topLeading, endPoint: .bottomTrailing)
+                if #available(iOS 18.0, *) {
+                    MeshGradient(width: 3, height: 3, points: [
+                        [0, 0], [0.5, 0], [1, 0],
+                        [0, 0.5], [0.62, 0.45], [1, 0.5],
+                        [0, 1], [0.5, 1], [1, 1]
+                    ], colors: [c[0], c[0], c[1], c[0], c[1], c[2], c[1], c[2], c[2]])
+                } else {
+                    LinearGradient(colors: c, startPoint: .topLeading, endPoint: .bottomTrailing)
+                }
+                RadialGradient(colors: [style.glow.opacity(style.isLight ? 0.18 : 0.32), .clear],
+                               center: .topTrailing, startRadius: 0, endRadius: 260)
             }
-            RadialGradient(colors: [style.glow.opacity(style.isLight ? 0.18 : 0.32), .clear],
-                           center: .topTrailing, startRadius: 0, endRadius: 260)
-            ContrailStreak().stroke(style.glow.opacity(style.isLight ? 0.10 : 0.14), lineWidth: 1.2)
+            ContrailStreak().stroke(style.glow.opacity(style.isLight || black ? 0.10 : 0.14), lineWidth: 1.2)
         }
         .accessibilityHidden(true)
     }
@@ -442,6 +451,7 @@ struct ShellActions {
     var openSearch: () -> Void = {}
     /// Friends, one tap from the feed.
     var openFriends: () -> Void = {}
+    var openFlights: () -> Void = {}
     /// Flights the backdrop map should draw for the current section.
     var showOnMap: ([Flight]) -> Void = { _ in }
     /// True when the screen is hosted in the map-first shell (iPhone); false in the iPad split view.

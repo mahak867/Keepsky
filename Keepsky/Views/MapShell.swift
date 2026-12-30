@@ -101,6 +101,7 @@ struct MapShell: View {
             openSettings: { showSettings = true },
             openSearch: { showSearch = true },
             openFriends: { tab = .friends },
+            openFlights: { tab = .flights },
             showOnMap: { flights in setMapFlights(flights) },
             isShell: true
         )
@@ -118,13 +119,11 @@ struct MapShell: View {
                     let metrics = Metrics(size: full, topInset: insets.top,
                                           peekFraction: peekFraction, strip: stripHeight)
                     ZStack(alignment: .topLeading) {
-                        if tab.fillsScreen {
-                            page(insets: insets)
-                        } else {
+                        if !tab.fillsScreen {
                             mapStyleButton(metrics: metrics)
                             sheet(metrics: metrics, bottomInset: insets.bottom)
+                            tabBar(bottomInset: insets.bottom)
                         }
-                        tabBar(bottomInset: insets.bottom)
                     }
                     .frame(width: full.width, height: full.height, alignment: .topLeading)
                     .ignoresSafeArea()
@@ -134,6 +133,8 @@ struct MapShell: View {
             .navigationDestination(for: UUID.self) { FlightDetailView(flightID: $0) }
             .navigationDestination(item: $opened) { FlightDetailView(flightID: $0.id, opener: opener) }
         }
+        .accessibilityHidden(tab.fillsScreen)
+        .overlay { if tab.fillsScreen { page } }
         .overlay { FlightOpeningOverlay(opener: opener) }
         .sensoryFeedback(.selection, trigger: tab)
         .sheet(isPresented: $showSearch) {
@@ -231,14 +232,19 @@ struct MapShell: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// The feed and the sky, edge to edge under the dock.
-    private func page(insets: EdgeInsets) -> some View {
-        Group {
-            if tab == .sky { SkyView(sample: ScreenshotScenario.isActive) } else { NavigationStack { FlightFeedView() } }
+    /// The feed and the sky, edge to edge with the dock over them. They lie over the map's own navigation, because each
+    /// has a title bar of its own.
+    private var page: some View {
+        GeometryReader { geo in
+            Group {
+                if tab == .sky { SkyView(sample: ScreenshotScenario.isActive) } else { NavigationStack { FlightFeedView() } }
+            }
+            .environment(\.shell, actions)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Color.clear.frame(height: max(0, barLift(bottomInset: geo.safeAreaInsets.bottom) + barHeight + 22 - geo.safeAreaInsets.bottom))
+            }
+            .overlay { tabBar(bottomInset: geo.safeAreaInsets.bottom).ignoresSafeArea() }
         }
-        .environment(\.shell, actions)
-        .safeAreaPadding(.top, insets.top)
-        .safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barLift(bottomInset: insets.bottom) + barHeight + 12) }
         .background(Theme.sheet)
         .transition(.opacity)
     }
@@ -324,7 +330,7 @@ struct MapShell: View {
                     .symbolVariant(selected ? .fill : .none)
                     .shadow(color: .white.opacity(selected ? 0.4 : 0), radius: 7)
                     .frame(height: 26)
-                Text(t.title).font(.caption2.weight(selected ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(t.title).font(.caption2.weight(selected ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                 // Where you are: a small light under the name.
                 Capsule().fill(Color.primary).frame(width: 16, height: 3)
                     .shadow(color: .white.opacity(0.8), radius: 5)
@@ -357,7 +363,7 @@ struct MapShell: View {
                     .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous)
                         .strokeBorder(LinearGradient(colors: [.white.opacity(0.5), .white.opacity(0.1)], startPoint: .top, endPoint: .bottom), lineWidth: 1))
                     .shadow(color: .black.opacity(0.6), radius: 10, y: 8)
-                Text("Post photo").font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7)
+                Text("Post photo").font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                 Color.clear.frame(width: 16, height: 3)
             }
             .foregroundStyle(contrast == .increased ? Color.primary : Theme.muted)
@@ -549,7 +555,7 @@ private struct ShellAirportDot: View {
                 .overlay(Circle().stroke(Theme.mapLine, lineWidth: 3))
             // A hidden label keeps its space, so the dot stays exactly where it was.
             Text(label).font(.caption2.weight(.bold)).foregroundStyle(.white)
-                .lineLimit(1).fixedSize()
+                .lineLimit(1).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                 .shadow(color: .black.opacity(0.7), radius: 2)
                 .opacity(more == nil ? 0 : 1)
         }

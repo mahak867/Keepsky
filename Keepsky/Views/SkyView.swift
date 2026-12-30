@@ -281,7 +281,7 @@ struct SkyView: View {
         guard let id = trackAfterDetail else { return }
         trackAfterDetail = nil
         model.selectedFlightID = id
-        dismiss()
+        if shell.isShell { shell.openFlights() } else { dismiss() }
     }
 
     /// A plane tapped in the camera view: show its details once the camera view has closed.
