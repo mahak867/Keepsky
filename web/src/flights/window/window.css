@@ -33,3 +33,7 @@
 /* The same sky from edge to edge, behind the window and down under the details. */
 .open-sky { position: absolute; z-index: 0; inset: 0 0 auto; height: min(74dvh, 740px); overflow: hidden; pointer-events: none; }
 .open-sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% 50%; }
+
+/* The same window with nothing to press. */
+.win-still { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; } .win-still .win-unit { height: 88%; }
+.win-still-sky { position: absolute; inset: -20%; width: 140%; height: 140%; max-width: none; object-fit: cover; filter: blur(26px) brightness(0.5) saturate(1.2); }

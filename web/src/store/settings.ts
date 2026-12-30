@@ -3,6 +3,7 @@ import { createStore, readJSON, writeJSON } from "./store";
 
 export type MapStyle = "globe" | "detailed" | "satellite";
 export interface Settings {
+  /** Black unless someone picks light, or asks to follow the device. */
   theme: "system" | "light" | "dark";
   /** Miles and miles per hour instead of kilometres. */
   miles: boolean;
@@ -17,9 +18,12 @@ export interface Settings {
   mapPicked: boolean;
 }
 const KEY = "contrail.settings";
-const DEFAULTS: Settings = { theme: "system", miles: false, clock: "system", samplesHidden: false, feedRules: 0, map: "satellite", mapPicked: false };
+const DEFAULTS: Settings = { theme: "dark", miles: false, clock: "system", samplesHidden: false, feedRules: 0, map: "satellite", mapPicked: false };
+const THEME = "contrail.theme", GROUND = { light: "#eef1f5", dark: "#050506" };
+/** "system" was saved for everyone while it was the default. It counts as chosen only where theme.js was told so too. */
+const followsDevice = (): boolean => { try { return localStorage.getItem(THEME) === "system"; } catch { return false; } };
 /** Before the satellite Earth came first, "globe" was saved for everyone, chosen or not. */
-const read = (): Settings => { const s = { ...DEFAULTS, ...readJSON<Partial<Settings>>(KEY, {}) }; return s.map === "globe" && !s.mapPicked ? { ...s, map: DEFAULTS.map } : s; };
+const read = (): Settings => { const s = { ...DEFAULTS, ...readJSON<Partial<Settings>>(KEY, {}) }; return { ...s, theme: s.theme === "system" && !followsDevice() ? DEFAULTS.theme : s.theme, map: s.map === "globe" && !s.mapPicked ? DEFAULTS.map : s.map }; };
 export const settings = createStore<Settings>(read());
 
 function apply(s: Settings): void {
@@ -27,7 +31,9 @@ function apply(s: Settings): void {
   if (s.theme === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = s.theme;
   // theme.js reads this one before the first paint.
-  try { if (s.theme === "system") localStorage.removeItem("contrail.theme"); else localStorage.setItem("contrail.theme", s.theme); } catch { /* private window */ }
+  try { localStorage.setItem(THEME, s.theme); } catch { /* private window */ }
+  // The browser's own bars match the page.
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = GROUND[s.theme === "system" ? (m.media.includes("dark") ? "dark" : "light") : s.theme]; });
 }
 apply(settings.get());
 // Saved in another tab, or just moved here from the old address (src/move).

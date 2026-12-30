@@ -1,7 +1,9 @@
 // Pictures of every screen at phone and computer size, light and dark, into web/screens. Sample trips and made-up posts.
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Page } from "@playwright/test";
+import { answer, feedData } from "./fixtures/feed";
 import { saveTrips } from "./fixtures/trips";
-import { stubFeed } from "./stub";
+import { stubFeed, with3D } from "./stub";
+import { friendsAnswer, PRIYA_ID } from "./fixtures/friends";
 
 const only = process.env.SHOTS ? new RegExp(process.env.SHOTS) : /./;
 const PLAN = { enabled: true, plan: "free", features: [], state: "none", source: null, period: null, expiresAt: null, renews: false, offlineUntil: null, badge: false, test: true };
@@ -16,7 +18,7 @@ const satellite = async (p: Page) => { await p.getByRole("radio", { name: "Satel
 const europe = (closer: number) => async (p: Page) => { await p.getByRole("link", { name: /HY 702/ }).first().click(); await toMap(p); await satellite(p); for (let i = 0; i < closer; i++) { await p.getByRole("button", { name: "Zoom in" }).click(); await p.waitForTimeout(700); } await p.waitForTimeout(5000); };
 const me = async (p: Page) => { await satellite(p); await p.getByRole("button", { name: "Show where I am" }).click(); await p.waitForTimeout(4000); };
 /** The time the page thinks it is, where a picture depends on it. */
-const TIMES: Record<string, string> = { "30-sun-day": "06:30", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
+const TIMES: Record<string, string> = { "30-sun-day": "06:30", "77-sky3": "05:30", "78-sky3-plane": "12:20", "60-sky-day": "14:40", "47-sun-sample": "13:30", "60-sky-sun": "11:20", "60-sky-dusk": "10:00", "60-sky-night": "04:00", "31-sun-night": "16:30", "32-sun-edge": "12:20", "33-sun-rise": "19:50", "34-sun-noon-globe": "06:30", "35-sun-night-flight": "17:30", "36-map-night": "17:30", "60-sharp-night": "04:57", "61-sharp-night-closer": "04:57", "62-sharp-day": "11:30", "63-sharp-day-closer": "11:30" };
 const SHOTS: Shot[] = [
   ["50-year-strip", "/passport", async (p) => { await p.locator(".year-strip").evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(1500); }],
   ["51-year-card", "/passport", async (p) => { await p.getByRole("button", { name: /^Open your/ }).click(); await p.waitForTimeout(2500); }],
@@ -40,6 +42,11 @@ const SHOTS: Shot[] = [
   ["04-add", "/?add=1", async (p) => { const d = p.getByRole("dialog"); await d.getByLabel("Flight number").fill("AI 302"); await d.getByRole("combobox", { name: "From" }).fill("del"); }],
   ["05-feed", "/feed"], ["05b-feed-further", "/feed", async (p) => { await p.locator("article").nth(1).scrollIntoViewIfNeeded(); await p.evaluate(() => document.querySelectorAll("article")[2]!.scrollIntoView()); await p.waitForTimeout(1500); }], ["05c-feed-words", "/feed", async (p) => { await p.getByRole("radio", { name: "Everyone" }).click(); await p.waitForTimeout(800); await p.locator("article.words").first().scrollIntoViewIfNeeded(); await p.waitForTimeout(800); }], ["05d-feed-loading", "/feed", async (p) => { await p.route("**/v1/social/feed**", () => undefined); await p.evaluate(() => { localStorage.removeItem("contrail.feed"); sessionStorage.clear(); }); await p.reload(); await p.waitForTimeout(1200); }], ["06-post", "/feed/POST"], ["07-profile", "/people/PROFILE"], ["08-activity", "/activity"],
   ["09-new-post", "/feed?compose=1"],
+  ["30-friends", "/friends"], ["31-compare", `/friends/${PRIYA_ID}`, async (p) => { await expect(p.locator(".fr-stage.shown")).toBeAttached({ timeout: 25_000 }); await p.waitForTimeout(1200); }], ["31b-compare-further", `/friends/${PRIYA_ID}`, async (p) => { await p.locator(".fr-rows").scrollIntoViewIfNeeded(); await p.evaluate(() => { scrollBy(0, 480); document.querySelector(".fr-panel")?.scrollBy(0, 480); }); }],
+  ["32-connect", "/friends", async (p) => { if (p.viewportSize()!.width < 1000) await p.getByRole("button", { name: "Connect" }).click(); if (p.viewportSize()!.width < 1000) await expect(p.getByRole("dialog")).toBeVisible(); await p.waitForTimeout(1500); }],
+  ["33-agree", "/friends", async (p) => { await p.getByRole("button", { name: "Look" }).click(); await expect(p.getByRole("dialog")).toBeVisible(); await p.waitForTimeout(1500); }],
+  ["34-friends-none", "/friends", async (p) => { await p.route("**/v1/social/friends", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ ...(friendsAnswer("/v1/social/friends", Date.now()) as object), friends: [], requests: [] }) })); await p.reload(); }],
+  ["35-invite", "/f/HR7M2QXK"],
   ["10-sky", "/sky"], ["11-passport", "/passport"], ["12-settings", "/settings"], ["13-connect", "/link"], ["14-premium", "/premium"],
   ["16-early", "/early-access"],
   ["17-early-joined", "/early-access", async (p) => { await p.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await p.getByLabel(/Leave your email/).fill("asha@example.com"); await p.getByRole("button", { name: "I want early access" }).click(); await p.getByLabel(/100 to/).check(); }],
@@ -68,21 +75,49 @@ const SHOTS: Shot[] = [
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await satellite(p); }],
   ["60-sharp-night", "/", europe(0)], ["61-sharp-night-closer", "/", europe(1)], ["62-sharp-day", "/", europe(0)], ["63-sharp-day-closer", "/", europe(1)],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
+  // The black gloss feed. Its sample photos are the app's own window views, so a picture shows real light and not a drawing.
+  ["70-gloss-feed", "/feed", real],
+  ["71-gloss-further", "/feed", async (p) => { await real(p); await p.evaluate(() => document.querySelectorAll("article")[1]!.scrollIntoView()); await p.waitForTimeout(900); }],
+  ["72-gloss-empty", "/feed", async (p) => { await p.route("**/v1/social/posts*", (r) => r.fulfill({ json: { posts: [], next: null } })); await p.route("**/v1/social/trending*", (r) => r.fulfill({ json: { airports: [], aircraft: [], hours: 24, computedAt: null } })); await p.route("**/v1/social/profiles/suggested*", (r) => r.fulfill({ json: { accounts: [] } })); await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.includes("feed")) localStorage.removeItem(k); }); await p.reload(); await p.waitForTimeout(2000); }],
+  ["73-gloss-new-post", "/feed", async (p) => { await p.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Post photo" }).click(); await p.getByRole("dialog").waitFor(); await p.locator('input[type="file"]').setInputFiles("src/flights/window/sky-sun.webp"); await p.waitForTimeout(1200); }],
+  ["74-gloss-post", "/feed/POST", real],
+  ["75-gloss-flights", "/", async (p) => { await p.waitForTimeout(3000); }],
+  // The 3D sky, which a machine without a graphics card isn't given: these say they have one, and wait for its slow frames.
+  ["77-sky3", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 100_000 }).catch(() => console.log("SHOT sky3: not ready in time")); await p.waitForTimeout(3000); }],
+  ["78-sky3-plane", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 100_000 }).catch(() => console.log("SHOT sky3: not ready in time")); await p.locator("[data-plane]").first().click(); await p.waitForTimeout(5000); }],
+  ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
+async function real(p: Page) {
+  const sky = Object.fromEntries(["sunriseWing", "nightCity", "snowPeaks", "tailAtGate", "coastline", "cloudTops"].map((k, i) => [k, ["dusk", "night", "day", "sun", "sun", "day"][i]!]));
+  const d = feedData(Date.now()); for (const x of d.posts) if (x.photo) Object.assign(x.photo, { width: 1040, height: 585 });
+  await p.route("**/v1/social/posts?*", (r) => { const u = new URL(r.request().url()); return r.fulfill({ json: answer(d, "GET", u.pathname + u.search, undefined, true)!.body }); });
+  await p.route(`**/v1/social/posts/${d.posts[0]!.id}`, (r) => r.fulfill({ json: { post: d.posts[0] } }));
+  await p.route(/\/ph\//, (r) => { const k = Object.keys(sky).find((x) => r.request().url().includes(x)); return k ? r.fulfill({ path: `src/flights/window/sky-${sky[k]}.webp` }) : r.fallback(); });
+  await p.reload(); await p.waitForTimeout(1800);
+}
 const SIZES = { phone: { width: 390, height: 844, scale: 2, touch: true }, computer: { width: 1440, height: 900, scale: 1, touch: false }, videophone: { width: 390, height: 844, scale: 3, touch: true }, videoscreen: { width: 1600, height: 900, scale: 2, touch: false } } as const;
 
 for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "dark"] as const) for (const [name, path, act] of SHOTS) {
   const file = `${name}-${size}-${scheme}`;
   // The video sizes are large, so they are only taken when asked for by name.
   if (!only.test(file) || (size.startsWith("video") && !process.env.SHOTS?.includes("video"))) continue;
-  test(file, async ({ browser }) => {
+  test(file, async () => {
+    if (name.includes("sky3")) test.setTimeout(200_000);
+    // Safari can't draw what is behind glass on a test machine, and the dock is on every page, so these are Chromium's.
+    const browser = await chromium.launch();
     const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
     if (OWN.test(name)) { await p.clock.setFixedTime("2026-12-26T05:00:00Z"); await saveTrips(p); }
+    if (name.includes("sky3")) await p.addInitScript(() => {
+      const context = HTMLCanvasElement.prototype.getContext, value = WebGL2RenderingContext.prototype.getParameter;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, o?: object) { return context.call(this, kind as "2d", o && { ...o, failIfMajorPerformanceCaveat: false }); } as typeof context;
+      WebGL2RenderingContext.prototype.getParameter = function (n) { const v = value.call(this, n); return typeof v === "string" && /swiftshader|llvmpipe/i.test(v) ? "Picture machine" : v; };
+    });
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
-    await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })); });
+    await with3D(p);
+    await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "system" })); localStorage.setItem("contrail.theme", "system"); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
     await expect(p.locator("main h1").first()).toBeAttached();
     await p.waitForTimeout(1500);
@@ -93,9 +128,25 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     // What a person sees; SHOTS_FULL=1 takes the whole page.
     const full = Boolean(process.env.SHOTS_FULL) || /^1[678]-early/.test(name);
     await p.screenshot({ path: `screens/${file}.jpg`, type: "jpeg", quality: 78, fullPage: full });
-    await c.close();
+    await browser.close();
   });
 }
+
+// The comparison's globe in motion, picture by picture, to be joined into a clip: SHOTS=36-globe-90 takes 90 of them.
+const CLIP = Number(/36-globe-(\d+)/.exec(process.env.SHOTS ?? "")?.[1] ?? 0);
+if (CLIP) test("36-globe-clip", async ({ browser }) => {
+  test.setTimeout(900_000);
+  const c = await browser.newContext({ baseURL: "http://localhost:8787", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, colorScheme: "dark", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" });
+  const p = await c.newPage(); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("PAGE", m.text().slice(0, 600)); });
+  await with3D(p); await stubFeed(p, true); await p.goto(`/friends/${PRIYA_ID}`);
+  const globe = p.locator(".fr-stage.shown"); await expect(globe).toBeAttached({ timeout: 60_000 }); await p.waitForTimeout(1500);
+  const card = p.locator(".fr-hero");
+  for (let i = 0; i < CLIP; i++) {
+    await globe.evaluate((e, t) => { e.dispatchEvent(new CustomEvent("moment", { detail: t })); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, i / 20);
+    await card.screenshot({ path: `screens/36-globe-${String(i).padStart(3, "0")}.jpg`, type: "jpeg", quality: 80 });
+  }
+  await c.close();
+});
 
 // The launch page from top to bottom, at the sizes people have. "share" is the picture that shows beside a shared link:
 // saved as web/public/early/share.jpg.
@@ -123,6 +174,31 @@ for (const [size, s] of Object.entries({ ...LAUNCH, ...AT_HOUR })) if (only.test
     if (size === "share") break;
   }
   console.log(`LAUNCH ${size}: ${await p.evaluate(() => `${document.documentElement.scrollWidth - innerWidth} px too wide, ${document.documentElement.className}`)}`);
+});
+
+// The dock, one frame at a time in the same way: each place lifts under the pointer, then the + opens a new post.
+if (only.test("41-dock-film")) test("41-dock-film", async () => {
+  test.setTimeout(240_000);
+  const b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 430, height: 760 }, deviceScaleFactor: 2, colorScheme: "dark", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" });
+  const p = await c.newPage(); await stubFeed(p, true);
+  await p.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })));
+  await p.goto("/feed"); await real(p); await p.locator(".feed-photo.shown").first().waitFor();
+  await p.evaluate(() => {
+    const held = new WeakSet<Animation>(), w = window as unknown as { step: (ms: number) => void };
+    setInterval(() => { for (const a of document.getAnimations()) if (!held.has(a) && a.playState !== "finished") { held.add(a); a.pause(); a.currentTime = 0; } }, 1);
+    w.step = (ms) => { for (const a of document.getAnimations()) if (held.has(a) && a.playState === "paused") { const end = Number(a.effect?.getComputedTiming().endTime), to = Number(a.currentTime) + ms; if (to >= end) a.finish(); else a.currentTime = to; } };
+  });
+  let n = 0;
+  const film = async (frames: number, scroll = 0) => { for (let i = 0; i < frames; i++) {
+    if (scroll) await p.evaluate((y) => scrollBy(0, y), scroll);
+    await p.waitForTimeout(25); await p.screenshot({ path: `screens/41-dock-film-${String(n++).padStart(3, "0")}.jpg`, type: "jpeg", quality: 72 });
+    await p.evaluate(() => (window as unknown as { step: (ms: number) => void }).step(1000 / 30));
+  } };
+  const dock = p.getByRole("navigation", { name: "Main" });
+  await film(26, 14);
+  for (const name of ["Flights", "Post photo", "Sky", "Passport"]) { await dock.getByRole(name === "Post photo" ? "button" : "link", { name }).hover(); await film(9); }
+  await dock.getByRole("button", { name: "Post photo" }).hover(); await film(7); await dock.getByRole("button", { name: "Post photo" }).click({ noWaitAfter: true }); await film(18);
+  await b.close();
 });
 
 // Opening a flight, one frame at a time. The test machines have no graphics card and manage a few frames a second, so

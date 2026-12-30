@@ -63,7 +63,7 @@ jobs:
   browsers:
     if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: web
@@ -96,7 +96,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps webkit
+      - run: npx playwright install --with-deps webkit chromium
       - run: npm run build
       - name: Take the pictures
         env:

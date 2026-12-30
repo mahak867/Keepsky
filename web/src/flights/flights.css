@@ -6,17 +6,17 @@
 .fl-over > * { pointer-events: auto; }
 .fl-over .icon-btn { width: 44px; height: 44px; }
 /* The sheet scrolls up over the map. */
-.fl-sheet { position: relative; z-index: 1; margin-top: -26px; min-height: calc(56dvh + 26px); padding: var(--s5) var(--s4) calc(var(--tabbar) + var(--s6)); border-radius: 26px 26px 0 0; background: var(--sheet); box-shadow: 0 -10px 34px light-dark(#0b12201f, #0009); }
+.fl-sheet { position: relative; z-index: 1; margin-top: -26px; min-height: calc(56dvh + 26px); padding: var(--s5) var(--s4) calc(var(--dock) + var(--s6)); border-radius: 26px 26px 0 0; background: var(--sheet); box-shadow: 0 -10px 34px light-dark(#0b12201f, #0009); }
 .fl-stage:empty { height: 0; min-height: 0; } .fl-stage:empty + .fl-sheet { margin-top: 0; border-radius: 0; min-height: 100dvh; box-shadow: none; padding-top: calc(var(--s4) + env(safe-area-inset-top)); }
 .fl-list { display: grid; grid-auto-rows: max-content; gap: var(--s4); align-content: start; }
 .fl-list .icon-btn.spin svg { animation: fl-spin 0.9s linear infinite; }
 @keyframes fl-spin { to { transform: rotate(1turn); } }
 
-.fl-wide { display: grid; grid-template-columns: minmax(360px, 412px) minmax(0, 1fr); height: 100dvh; }
+.fl-wide { display: grid; grid-template-columns: minmax(360px, 412px) minmax(0, 1fr); height: calc(100dvh - var(--top)); }
 /* relative: text for screen readers is positioned, and without it the text below the fold would stretch the page itself. */
-.fl-side { position: relative; overflow-y: auto; padding: var(--s6) var(--s5) var(--s10); background: var(--sheet); border-right: 1px solid var(--hairline); }
+.fl-side { position: relative; overflow-y: auto; padding: var(--s6) var(--s5) var(--dock); background: var(--sheet); border-right: 1px solid var(--hairline); }
 .fl-wide .fl-stage { position: relative; overflow: hidden; }
-.fl-panel { position: absolute; top: 20px; left: 20px; bottom: 20px; width: 400px; max-width: calc(100% - 40px); overflow-y: auto; overscroll-behavior: contain; padding: var(--s5); border-radius: 24px; background: var(--sheet); border: 1px solid var(--hairline); box-shadow: var(--lift); scrollbar-width: thin; }
+.fl-panel { position: absolute; top: 20px; left: 20px; bottom: 20px; width: 400px; max-width: calc(100% - 40px); overflow-y: auto; overscroll-behavior: contain; padding: var(--s5) var(--s5) var(--dock); border-radius: 24px; background: var(--sheet); border: 1px solid var(--hairline); box-shadow: var(--lift); scrollbar-width: thin; }
 /* The flight's name and the way out stay in reach however far down someone reads. */
 .fl-panel .fl-id { position: sticky; top: calc(var(--s5) * -1); z-index: 2; margin: calc(var(--s5) * -1) calc(var(--s5) * -1) 0; padding: var(--s5) var(--s5) var(--s3); background: var(--sheet); }
 
@@ -24,8 +24,8 @@
 .fl-one { position: relative; }
 /* The page takes the colour of the light outside (--day, from window/Window.tsx). */
 .fl-one, .fl-panel {
-  --sheet: light-dark(color-mix(in oklab, var(--day) 17%, #f8f9fb), color-mix(in oklab, var(--day) 13%, #0a0b0d)); --card: color-mix(in oklab, var(--day) 7%, light-dark(#ffffff, #15171b));
-  --hairline: color-mix(in oklab, var(--day) 30%, light-dark(#e1e6ec, #262a31)); --muted: light-dark(#465062, #aab3c1);
+  --sheet: light-dark(color-mix(in oklab, var(--day) 17%, #f8f9fb), color-mix(in oklab, var(--day) 6%, #060607)); --card: color-mix(in oklab, var(--day) 7%, light-dark(#ffffff, #131316));
+  --hairline: color-mix(in oklab, var(--day) 26%, light-dark(#e1e6ec, #26262b)); --muted: light-dark(#465062, #aeb4be);
   --ok: light-dark(color-mix(in oklab, #17683f 86%, #000), #66cf99); --warn: light-dark(color-mix(in oklab, #94480a 86%, #000), #f1b27a); --bad: light-dark(color-mix(in oklab, #b82a2a 86%, #000), #ff6b6b);
 }
 .fl-one .open-sky { position: fixed; }
@@ -42,9 +42,9 @@
 .fl-panel-window .win { padding: 6px 0 16px; }
 
 /* Next up: the one raised thing in the list */
-.fl-hero { display: grid; gap: 10px; padding: 18px; border-radius: 20px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: var(--lift); border: 1px solid light-dark(transparent, var(--hairline)); transition: transform var(--snappy), box-shadow var(--snappy); }
-.fl-hero:active { transform: scale(0.985); box-shadow: var(--shadow); }
-.fl-hero[aria-current="true"] { box-shadow: 0 0 0 2px var(--sky), var(--lift); }
+.fl-hero { display: grid; gap: 10px; padding: 18px; border-radius: 22px; background: var(--gloss); color: var(--ink); text-decoration: none; box-shadow: var(--gloss-edge), var(--lift); border: 1px solid light-dark(transparent, #ffffff14); transition: transform var(--snappy), box-shadow var(--snappy); }
+.fl-hero:active { transform: scale(0.985); }
+.fl-hero[aria-current="true"] { box-shadow: 0 0 0 2px var(--sky), var(--gloss-edge), var(--lift); }
 .fl-hero-cities { font: 700 1.25rem/1.25 var(--round); letter-spacing: -0.02em; min-width: 0; } .fl-hero-cities .muted { font-weight: 600; }
 .fl-hero-line { font-size: var(--t-foot); color: var(--muted); } .fl-hero-line b { color: var(--ink); font-weight: 600; }
 .fl-hero-count .num { color: var(--ink); font-weight: 600; } .fl-hero-number { white-space: nowrap; }

@@ -51,3 +51,8 @@ export function CabinWindow({ flight: f, t }: { flight: Flight; t: Secs }) {
     </button>
   );
 }
+
+/** A window to look at, with no flight behind it: for a page that has nothing on it yet. */
+export function StillWindow({ sky }: { sky: Sky }) {
+  return <span className="win-still" aria-hidden="true"><img className="win-still-sky" src={SKY[sky]} alt="" /><span className="win-unit"><span className="win-cast" /><span className="win-pane"><img className="win-sky" src={SKY[sky]} alt="" /><span className="win-glass" /></span><span className="win-rim" /></span></span>;
+}

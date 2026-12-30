@@ -166,8 +166,8 @@ export default function SkyPage(): ReactElement {
     </div></div>
   );
 }
-/** What the rail, the list and the panels cover, so the sky sits in the open part. */
-const KEEP_WIDE = { left: 232, right: 424, top: 164, bottom: 0 }, KEEP_PHONE = { left: 0, right: 0, top: 178, bottom: 250 };
+/** What the bars, the list and the panels cover, so the sky sits in the open part. */
+const KEEP_WIDE = { left: 24, right: 424, top: 180, bottom: 96 }, KEEP_PHONE = { left: 0, right: 0, top: 178, bottom: 250 };
 
 /** A plane's own picture, drawn by the 3D sky as you would see it from here. */
 function Picture({ id }: { id: string }): ReactElement {

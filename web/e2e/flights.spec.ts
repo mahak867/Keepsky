@@ -141,7 +141,7 @@ test("light, dark and units are remembered", async ({ page }) => {
   await page.getByRole("switch", { name: "Miles instead of kilometres" }).click();
   await page.reload();
   await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(8, 9, 11)");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(5, 5, 6)");
   await expect(page.getByRole("switch", { name: "Miles instead of kilometres" })).toBeChecked();
 });
 

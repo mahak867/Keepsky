@@ -1,7 +1,7 @@
 /* Controls and pieces shared by every screen (src/ui). */
-.card { background: var(--card); border: 1px solid light-dark(transparent, var(--hairline)); border-radius: var(--r-card); padding: var(--s4); display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+.card { background: var(--gloss); border: 1px solid light-dark(transparent, #ffffff14); border-radius: 22px; padding: var(--s4); display: grid; gap: var(--s3); align-content: start; min-width: 0; }
 .card > .card-title { display: flex; align-items: center; gap: 6px; font: 600 var(--t-foot)/1.3 var(--font); color: var(--muted); }
-.card { box-shadow: var(--shadow); }
+.card { box-shadow: var(--gloss-edge), var(--shadow); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background var(--snappy), transform var(--snappy), opacity var(--snappy); }
 .btn > svg { flex: none; }
@@ -23,7 +23,7 @@
 .btn-small::after, .icon-btn::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
 
 .icon-btn { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); transition: background var(--snappy); }
-.icon-btn.filled { background: var(--card); border: 1px solid var(--hairline); }
+.icon-btn.filled { background: var(--chip); border: 1px solid var(--chip-line); }
 .icon-btn.glass { background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid var(--hairline); }
 @media (hover: hover) { .icon-btn:hover:not(:disabled) { background: color-mix(in oklab, var(--card) 88%, var(--ink)); } }
 
@@ -41,6 +41,8 @@
   --ink: #f4f6fa; --muted: #a9b5c6; --route: #ffffff; --route-soft: #ffffff24; --sky: #ffffff; --sky-soft: #ffffff24;
   --ok: #8fe3b6; --ok-soft: #3ccf8e24; --warn: #ffb547; --warn-soft: #ffb54724; --bad: #ff8585; --bad-soft: #ff6b6b24;
 }
+
+:is(.pass-hero, .pr-hero, .feed-hero) { box-shadow: inset 0 1px 0 #ffffff38, inset 0 0 0 1px #ffffff14, var(--shadow); }
 
 .sample { color: var(--muted); font: 500 var(--t-caption)/1.5 var(--font); }
 .airline { display: grid; place-items: center; flex: none; border-radius: 28%; color: #fff; font-family: var(--round); font-weight: 800; }
@@ -79,7 +81,7 @@ textarea.input { padding: 12px 14px; min-height: 96px; resize: vertical; line-he
 .empty p { max-width: 36ch; color: var(--muted); }
 .empty .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s1); }
 
-.notice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; font-size: var(--t-foot); background: var(--card); border: 1px solid var(--hairline); }
+.notice { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; font-size: var(--t-foot); background: var(--chip); border: 1px solid var(--chip-line); }
 .notice > svg { flex: none; margin-top: 1px; }
 .notice.warn { background: var(--warn-soft); border-color: transparent; }
 .notice.warn > svg { color: var(--warn); }
@@ -89,7 +91,7 @@ textarea.input { padding: 12px 14px; min-height: 96px; resize: vertical; line-he
 @keyframes sweep { from { background-position: 100% 0; } to { background-position: -50% 0; } }
 
 /* Dialogs are the browser's own <dialog>: a bottom sheet on a phone, a centred panel on a computer. */
-.dialog { width: 100%; max-width: 520px; max-height: min(88dvh, 860px); margin: auto auto 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--sheet); color: var(--ink); box-shadow: var(--lift); overflow: hidden; }
+.dialog { width: 100%; max-width: 520px; max-height: min(88dvh, 860px); margin: auto auto 0; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: linear-gradient(180deg, light-dark(var(--sheet), #1a1a1e), var(--sheet) 60%); color: var(--ink); box-shadow: var(--gloss-edge), var(--gloss-drop); overflow: hidden; }
 .dialog[open] { display: flex; flex-direction: column; animation: rise var(--smooth); }
 .dialog::backdrop { background: #04070cb3; animation: fade var(--snappy); }
 .dialog-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s3); padding: var(--s4) var(--s4) var(--s3); }
@@ -97,7 +99,7 @@ textarea.input { padding: 12px 14px; min-height: 96px; resize: vertical; line-he
 .dialog-body { grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--s4) calc(var(--s5) + env(safe-area-inset-bottom)); display: grid; gap: var(--s4); align-content: start; }
 @keyframes rise { from { transform: translateY(32px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
-@media (min-width: 700px) { .dialog { margin: auto; border-radius: 24px; } .dialog.wide { max-width: 760px; } }
+@media (min-width: 700px) { .dialog { margin: auto; border-radius: 26px; } .dialog.wide { max-width: 760px; } }
 
 .menu { position: absolute; z-index: 30; min-width: 220px; padding: 6px; border-radius: 16px; background: var(--raised); border: 1px solid var(--hairline); box-shadow: var(--lift); animation: fade var(--snappy); }
 .menu button, .menu a { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px; text-align: left; color: var(--ink); text-decoration: none; }
@@ -105,7 +107,7 @@ textarea.input { padding: 12px 14px; min-height: 96px; resize: vertical; line-he
 .menu button:focus-visible, .menu a:focus-visible { outline-offset: -2px; }
 @media (hover: hover) { .menu button:hover, .menu a:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); } }
 
-.toasts { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--tabbar) + 12px); transform: translateX(-50%); display: grid; gap: 8px; width: min(420px, calc(100vw - 32px)); pointer-events: none; }
+.toasts { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--dock) + 12px); transform: translateX(-50%); display: grid; gap: 8px; width: min(420px, calc(100vw - 32px)); pointer-events: none; }
 .toast { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: light-dark(#0b1220, #f4f6fa); color: light-dark(#fff, #0b1220); box-shadow: var(--lift); font-size: var(--t-foot); font-weight: 550; pointer-events: auto; animation: rise var(--smooth); }
 .toast span { flex: 1; }
 .toast button { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }

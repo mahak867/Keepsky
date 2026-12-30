@@ -1,7 +1,6 @@
-// Runs before the first paint so a saved light or dark choice never flashes the other one.
+// Runs before the first paint. The app is black unless a saved choice says light, or to follow the device.
 (function () {
-  try {
-    var t = localStorage.getItem("contrail.theme");
-    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-  } catch (e) {}
+  var t = null;
+  try { t = localStorage.getItem("contrail.theme"); } catch (e) {}
+  if (t !== "system") document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
 })();
