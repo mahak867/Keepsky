@@ -796,7 +796,7 @@ final class FlightFeedStore: ObservableObject {
         guard scenario == .offline else { return }
         let fiveMinutesAgo = Date().addingTimeInterval(-5 * 60)
         cache.save(posts: sample, next: nil, key: FeedDiskCache.key(server: serverKey, scope: .everyone, routes: []), now: fiveMinutesAgo)
-        let renderer = ImageRenderer(content: SampleFlightArt(index: 2).frame(width: 400, height: 250))
+        let renderer = ImageRenderer(content: SampleFlightArt(index: 5).frame(width: 400, height: 250))
         renderer.scale = 1
         let jpeg = renderer.uiImage?.jpegData(compressionQuality: 0.7)
         let tag = FeedFlightTag(number: "CB 515", airline: "Cobalt", from: "MAA", to: "BOM", date: sample.first?.flight?.date ?? "2026-12-20",

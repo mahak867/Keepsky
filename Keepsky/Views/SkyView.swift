@@ -90,6 +90,7 @@ struct SkyView: View {
 
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.shell) private var shell
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var sensors = SkySensors()
@@ -216,8 +217,10 @@ struct SkyView: View {
             .toolbarBackground(SkyAmbient.bar, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Done")) { dismiss() }
+                if !shell.isShell {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Done")) { dismiss() }
+                    }
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showAR = true } label: {
@@ -278,7 +281,7 @@ struct SkyView: View {
         guard let id = trackAfterDetail else { return }
         trackAfterDetail = nil
         model.selectedFlightID = id
-        dismiss()
+        if shell.isShell { shell.openFlights() } else { dismiss() }
     }
 
     /// A plane tapped in the camera view: show its details once the camera view has closed.

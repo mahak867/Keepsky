@@ -135,6 +135,13 @@ shot widgets-03-lock-screen dark -keepsky.shot.tab flights -keepsky.shot.widgets
 shot widgets-04-lock-screen-trip dark -keepsky.shot.tab flights -keepsky.shot.widgets lockTrip
 # Flight feed (Friends > Flight feed) with made-up posts: the feed in dark and light, a post's comments, and a new post
 # from one of your flights.
+# The black app: its dock and gloss, page by page.
+WAIT=20 shot black-01-feed dark -keepsky.shot.tab feed -keepsky.shot.feed list
+shot black-02-flights dark -keepsky.shot.tab flights
+WAIT=40 shot black-03-sky dark -keepsky.shot.tab sky -keepsky.shot.skyday YES
+shot black-04-passport dark -keepsky.shot.tab passport
+shot black-05-friends dark -keepsky.shot.tab friends
+shot black-06-flight dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full
 shot feed-01-flight-feed dark -keepsky.shot.tab friends -keepsky.shot.feed list
 shot feed-02-flight-feed-light light -keepsky.shot.tab friends -keepsky.shot.feed list
 shot feed-03-comments dark -keepsky.shot.tab friends -keepsky.shot.feed comments

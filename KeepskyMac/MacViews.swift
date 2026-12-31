@@ -6,6 +6,7 @@ import AppKit
 enum MacTheme {
     static let route = Color("AccentColor")
     static let sky = route
+    static let fill = Color(red: 0.18, green: 0.39, blue: 0.78)
     static let ok = Color(red: 0.24, green: 0.81, blue: 0.56)
     static let warn = Color(red: 1.0, green: 0.71, blue: 0.28)
     static let bad = Color(red: 1.0, green: 0.42, blue: 0.42)
@@ -19,6 +20,73 @@ enum MacTheme {
         default: return delay >= 15 ? warn : ok
         }
     }
+}
+
+// MARK: - Black gloss
+
+/// Black unless someone picks light, or asks to follow the Mac. The same choice as on the iPhone and the website.
+enum MacAppearance: String, CaseIterable, Identifiable {
+    case black, light, automatic
+    static let key = "look.appearance"
+    var id: String { rawValue }
+    var title: LocalizedStringKey {
+        switch self {
+        case .black: return "Black"
+        case .light: return "Light"
+        case .automatic: return "Automatic"
+        }
+    }
+    var scheme: ColorScheme? {
+        switch self {
+        case .black: return .dark
+        case .light: return .light
+        case .automatic: return nil
+        }
+    }
+}
+
+/// A window in the picked look: true black behind everything when it's dark.
+private struct MacLook: ViewModifier {
+    @AppStorage(MacAppearance.key) private var appearance: MacAppearance = .black
+    func body(content: Content) -> some View { content.modifier(MacGround()).preferredColorScheme(appearance.scheme) }
+}
+
+private struct MacGround: ViewModifier {
+    @Environment(\.colorScheme) private var scheme
+    func body(content: Content) -> some View {
+        content.scrollContentBackground(scheme == .dark ? .hidden : .automatic)
+            .background { if scheme == .dark { Color(red: 0.02, green: 0.02, blue: 0.024).ignoresSafeArea() } }
+    }
+}
+
+/// One pane of polished black glass, lit along its top edge. In light, a plain card.
+private struct MacGloss: ViewModifier {
+    var corner: CGFloat
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: corner, style: .continuous), strong = contrast == .increased
+        content
+            .background {
+                if scheme == .dark {
+                    shape.fill(LinearGradient(colors: [Color(red: 0.11, green: 0.11, blue: 0.125), Color(red: 0.04, green: 0.04, blue: 0.047)], startPoint: .top, endPoint: .bottom))
+                } else {
+                    shape.fill(Color(nsColor: .controlBackgroundColor))
+                }
+            }
+            .overlay {
+                shape.strokeBorder(scheme == .dark
+                    ? LinearGradient(stops: [.init(color: .white.opacity(strong ? 0.6 : 0.3), location: 0), .init(color: .white.opacity(strong ? 0.4 : 0.1), location: 0.12),
+                                             .init(color: .white.opacity(strong ? 0.4 : 0.07), location: 1)], startPoint: .top, endPoint: .bottom)
+                    : LinearGradient(colors: [.black.opacity(strong ? 0.4 : 0.08)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                    .allowsHitTesting(false)
+            }
+    }
+}
+
+extension View {
+    func macLook() -> some View { modifier(MacLook()) }
+    func macGloss(_ corner: CGFloat = 18) -> some View { modifier(MacGloss(corner: corner)) }
 }
 
 // MARK: - Menu bar panel
@@ -145,7 +213,7 @@ struct NextFlightCard: View {
             .font(.caption.weight(.medium))
         }
         .padding(12)
-        .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .macGloss(18)
         .contentShape(Rectangle())
     }
 }
@@ -173,6 +241,8 @@ struct EndpointColumn: View {
 struct FlightRow: View {
     let flight: Flight
     let now: Date
+    /// On the picked row the colours sit on a filled ground, so they turn white.
+    @Environment(\.backgroundProminence) private var prominence
 
     var body: some View {
         let ph = FlightClock.phase(flight, at: now)
@@ -189,9 +259,9 @@ struct FlightRow: View {
             if let friend = flight.friendName {
                 Text(verbatim: friend).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             } else if !ph.hasDeparted, !ph.isFinished, let g = flight.departure.gate, !g.isEmpty {
-                Text("Gate \(g)").font(.caption.weight(.medium)).foregroundStyle(MacTheme.route)
+                Text("Gate \(g)").font(.caption.weight(.medium)).foregroundStyle(prominence == .increased ? Color.white : MacTheme.route)
             } else {
-                Text(verbatim: ph.label).font(.caption).foregroundStyle(MacTheme.color(ph, delay: delay))
+                Text(verbatim: ph.label).font(.caption).foregroundStyle(prominence == .increased ? Color.white : MacTheme.color(ph, delay: delay))
             }
         }
         .padding(.vertical, 4)
@@ -219,6 +289,9 @@ struct MainWindowView: View {
                     }
                 }
             }
+            .modifier(MacGround())
+            // Deep enough for white words on the picked row; the accent itself is light on black.
+            .tint(MacTheme.fill)
             .navigationSplitViewColumnWidth(min: 260, ideal: 300)
             .overlay {
                 if store.flights.isEmpty {
@@ -273,8 +346,9 @@ struct MacFlightDetail: View {
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .modifier(WindowArrival(id: flight.id))
                 NextFlightCard(flight: flight, now: now)
-                KeepsakePassCard(flight: flight, now: now, surface: Color(nsColor: .controlBackgroundColor))
-                HStack(alignment: .top, spacing: 24) {
+                KeepsakePassCard(flight: flight, now: now, surface: .clear)
+                    .macGloss(20)
+                HStack(alignment: .top, spacing: 14) {
                     endpointDetails(String(localized: "Departure"), flight.departure)
                     endpointDetails(String(localized: "Arrival"), flight.arrival)
                 }
@@ -333,7 +407,9 @@ struct MacFlightDetail: View {
             }
             .font(.callout)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .macGloss(18)
     }
 }
 
@@ -421,9 +497,15 @@ struct MacSettingsView: View {
     @State private var syncKey = ""
     @State private var providerKey = ""
     @State private var syncMessage: String?
+    @AppStorage(MacAppearance.key) private var appearance: MacAppearance = .black
 
     var body: some View {
         Form {
+            Section("Look") {
+                Picker("Appearance", selection: $appearance) {
+                    ForEach(MacAppearance.allCases) { Text($0.title).tag($0) }
+                }
+            }
             Section("Your server") {
                 TextField("Server address", text: $server, prompt: Text(verbatim: "https://keepsky.example.workers.dev"))
                 SecureField("Sync key", text: $syncKey, prompt: Text(verbatim: "CS1-…"))
