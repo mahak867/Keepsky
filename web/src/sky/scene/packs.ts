@@ -1,4 +1,4 @@
-// The places that have satellite land to stand on. Elsewhere the round chart stays.
+// The places that have satellite land to stand on. Elsewhere the ground takes its colours from the world picture.
 import { distanceKm, type Coord } from "../../core/geo";
 import type { AirportRef } from "../../core/models";
 import type { Report } from "../../core/weather";

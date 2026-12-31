@@ -28,7 +28,9 @@ export const land = {
   vertex: /* glsl */ `uniform sampler2D high; uniform float top, half_; uniform vec2 shift; varying vec3 at;
 void main() { vec2 uv = (position.xz + vec2(shift.x, -shift.y)) / (2. * half_) + .5; vec3 p = position; p.y = texture2D(high, vec2(uv.x, 1. - uv.y)).r * top; at = p; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
   fragment: /* glsl */ `varying vec3 at; ${NOISE} ${AIR}
-uniform sampler2D far_, near_, high; uniform float half_, inner, top, ground, fill, cover, time, dpr; uniform vec2 wind, shift; uniform float soft;
+uniform sampler2D far_, near_, high; uniform float half_, inner, top, ground, fill, cover, time, dpr; uniform vec2 wind, shift; uniform float soft; uniform sampler2D lamps; uniform float night;
+// Four numbers from 0 to 1 for a square of the ground, always the same ones.
+vec4 dice(vec2 p) { vec4 a = fract(vec4(p.xyxy) * vec4(.1031, .1030, .0973, .1099)); a += dot(a, a.wzxy + 33.33); return fract((a.xxyz + a.yzzw) * a.zywx); }
 void main() {
   vec2 q = vec2(at.x, -at.z), g = q + shift;
   vec3 c = texture2D(far_, g / (2. * half_) + .5).rgb;
@@ -36,6 +38,7 @@ void main() {
   if (soft > .5) { float land_ = 1. - smoothstep(.0, .03, c.b - c.r), grain = lumps(g * .031) * .6 + lumps(g * .17 + 3.) * .4; c *= mix(1., .55 + .9 * grain, land_); }
   float edge = max(abs(g.x), abs(g.y)), close = 1. - smoothstep(inner * .72, inner * .98, edge);
   if (close > 0.) c = mix(c, texture2D(near_, g / (2. * inner) + .5).rgb, close);
+  vec3 land0 = c; float bare = dot(c, vec3(.33)), away_ = length(at - cameraPosition);
   // The pictures are already lit, so hills get only a little more shape.
   vec2 uv = g / (2. * half_) + .5; float e = 1. / 256.;
   float hx = texture2D(high, uv + vec2(e, 0.)).r - texture2D(high, uv - vec2(e, 0.)).r, hy = texture2D(high, uv + vec2(0., e)).r - texture2D(high, uv - vec2(0., e)).r;
@@ -59,6 +62,22 @@ void main() {
   c += sunColour * water * (pow(shine, 160.) * 1.5 + pow(shine, 22.) * .16) * min(power, 2.);
   float puddle = smoothstep(.52, .7, lumps(q * .11)) * rain * (1. - water);
   c = mix(c, airTowards(back) * .5, puddle * (.12 + .5 * bend) + rain * .06);
+  // Towns by night: how much light there is comes from the night pictures. The fine points inside a town follow its streets where the land is sharp.
+  if (night > 0.) {
+    float town = texture2D(lamps, g / (2. * half_) + .5).r, fine = 1. / (1. + pow(away_ / 60., 2.));
+    float streets = clamp((bare - .06) * 7., .12, 1.5), many = town * town, points = 0.;
+    // Three uneven layers of points, turned against each other, so no grid shows. Each stays about a pixel or two wide, near or far.
+    for (int i = 0; i < 3; i++) {
+      float often = i == 0 ? 2.3 : i == 1 ? 4.7 : 11., turn = float(i) * 1.13 + .6, wide_ = clamp(away_ * .0013 * often, .035, .32);
+      vec2 cell = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * q * often, id = floor(cell); vec4 r = dice(id + float(i) * 91.);
+      points += smoothstep(wide_, wide_ * .15, length(fract(cell) - .5 - (r.rg - .5) * (1. - 2. * wide_))) * step(r.b, many * (.18 + .27 * streets)) * (.35 + 2.4 * r.a * r.a * r.a) * (i < 2 ? 1. : 1. - smoothstep(14., 40., away_));
+    }
+    float blocks = .35 + 1.1 * smoothstep(.3, .75, lumps(q * .21));
+    vec3 lampColour = mix(vec3(1., .5, .18), vec3(1., .68, .36), many);
+    c += lampColour * night * blocks * (many * .032 * (.6 + streets * streets) + many * points * mix(.4, 3.4, fine));
+    // A little moonlight, so the land between the towns is still land.
+    c += land0 * vec3(.04, .07, .14) * night;
+  }
   // Clouds put shade on the ground, where the sun would.
   if (cover > 0.) { vec2 s = q + vec2(sunAt.x, -sunAt.z) / max(sunAt.y, .25) * 1.9; float l = lumps((s + wind * time) * .019); c *= 1. - .5 * smoothstep(1. - cover, 1. - cover + .16, l) * (1. - rain * .6) * min(1., power); }
   // Air between here and there. The land ends in it, not at an edge.
@@ -165,4 +184,17 @@ void main() {
   gl_FragColor = vec4(c, 1.);
 #endif
 }`,
+};
+
+/** The lights on a plane: red on the left wing tip, green on the right, white on the tail, and flashes. */
+export const lamp = {
+  vertex: /* glsl */ `attribute float which; uniform float size, strength, time; varying vec3 colour; varying float bright;
+void main() {
+  float t = fract(time * .8 + position.x * .013), flash = smoothstep(.0, .015, t) * smoothstep(.09, .03, t), beacon = pow(max(0., sin(time * 3.4)), 6.);
+  colour = which < .5 ? mix(vec3(1., .1, .07), vec3(1.), flash) : which < 1.5 ? mix(vec3(.1, 1., .35), vec3(1.), flash) : which < 2.5 ? vec3(1.) : vec3(1., .12, .08);
+  bright = strength * (which < 1.5 ? .8 + flash * 1.6 : which < 2.5 ? .8 : .15 + beacon);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z -= .0006 * gl_Position.w; gl_PointSize = size * (which < 1.5 ? 1. + flash * .7 : 1.);
+}`,
+  fragment: /* glsl */ `varying vec3 colour; varying float bright;
+void main() { float d = length(gl_PointCoord - .5) * 2.; float core = smoothstep(.2, .06, d), glow = pow(max(0., 1. - d), 2.6) * .55; gl_FragColor = vec4(mix(colour, vec3(1.), core * .6) * (core + glow) * bright, 1.); }`,
 };

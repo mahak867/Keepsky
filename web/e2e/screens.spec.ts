@@ -177,7 +177,7 @@ for (const [size, s] of Object.entries({ ...LAUNCH, ...AT_HOUR })) if (only.test
   const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", reducedMotion: size.startsWith("still") ? "reduce" : "no-preference" }), p = await c.newPage();
   p.on("console", (m) => { if (m.type() !== "log") console.log(`LAUNCH ${size} ${m.type()}: ${m.text()}`); }); p.on("pageerror", (e) => console.log(`LAUNCH ${size} error: ${e.message}`));
   await p.route("**/v1/early", (r) => r.fulfill({ json: { ok: true } }));
-  const hour = HOURS.find((h) => size.endsWith(`-${h}`)); await p.goto(`/early-access#${hour ?? "sunrise"}`, { waitUntil: "commit" });
+  const hour = HOURS.find((h) => size.endsWith(`-${h}`)); await p.addInitScript(() => sessionStorage.setItem("keepsky.graphics", "yes")); await p.goto(`/early-access#${hour ?? "sunrise"}`, { waitUntil: "commit" });
   const shot = (n: string, i: number) => p.screenshot({ path: `screens/30-launch-${size}-${String(i).padStart(2, "0")}-${n}.jpg`, type: "jpeg", quality: 76, timeout: 60_000 });
   for (const [i, [n, at]] of SCENES.entries()) {
     if (hour && typeof at !== "number") break;
