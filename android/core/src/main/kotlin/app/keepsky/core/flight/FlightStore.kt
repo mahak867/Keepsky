@@ -7,6 +7,7 @@ import app.keepsky.core.data.PositionSource
 import app.keepsky.core.data.Problems
 import app.keepsky.core.data.SampleFlightSource
 import app.keepsky.core.flight.FlightReconciler.withEvents
+import app.keepsky.core.friends.knowing
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.AlertLevel
@@ -193,8 +194,10 @@ class FlightStore(
 
     private fun publish(also: (FlightsState) -> FlightsState = { it }) {
         synchronized(lock) {
-            val shown = (saved.flights + currentSamples()).sortedBy { it.departure.scheduled }
-            _state.update { also(it.copy(loaded = loaded.isCompleted, flights = shown, settings = saved.settings, source = sourceStatus())) }
+            val (friends, own) = saved.flights.partition { it.isFriend }
+            val shown = (own + currentSamples()).sortedBy { it.departure.scheduled }
+            val followed = friends.sortedBy { it.departure.scheduled }
+            _state.update { also(it.copy(loaded = loaded.isCompleted, flights = shown, friendFlights = followed, settings = saved.settings, source = sourceStatus())) }
         }
     }
 
@@ -236,10 +239,11 @@ class FlightStore(
             if (twin != null) {
                 data.copy(flights = data.flights.map { if (it.id == twin.id) FlightReconciler.merge(twin, flight, now) else it })
             } else {
-                val added = if (flight.events.isEmpty()) flight.withEvents(listOf(FlightEvent(now, EventKind.Added, tr("Added to your flights")))) else flight
+                val how = flight.friendName?.let { tr("Shared by %@", it) } ?: tr("Added to your flights")
+                val added = if (flight.events.isEmpty()) flight.withEvents(listOf(FlightEvent(now, EventKind.Added, how))) else flight
                 // One just looked up doesn't need looking up again.
                 val checked = if (flight.source == FlightSource.Live) data.checkedAt + (flight.id to now.toEpochMilli()) else data.checkedAt
-                data.copy(flights = data.flights.filterNot { it.id == flight.id } + added, checkedAt = checked)
+                data.copy(flights = data.flights.filterNot { it.id == flight.id } + added, checkedAt = checked, settings = data.settings.knowing(flight.friendName))
             }
         }
         justAdded += kept
@@ -295,6 +299,10 @@ class FlightStore(
         if (isSampleTrip(id)) data.copy(hiddenSamples = data.hiddenSamples + id) else data.copy(flights = data.flights.filterNot { it.id == id })
     }
 
+    override fun removeFriend(name: String) = edit { data ->
+        data.copy(flights = data.flights.filterNot { it.friendName == name }, settings = data.settings.copy(friends = data.settings.friends.filterNot { it.name == name }))
+    }
+
     override fun restore(flight: Flight) = edit { data ->
         if (flight.id in data.hiddenSamples) data.copy(hiddenSamples = data.hiddenSamples - flight.id)
         else data.copy(flights = data.flights.filterNot { it.id == flight.id } + flight)
@@ -341,6 +349,41 @@ class FlightStore(
             !connectivity.isOnline() -> LookupResult.Failed(Problems.offline())
             else -> attempt { from.flights(number, day) }.fold({ LookupResult.Found(it) }, { LookupResult.Failed(it) })
         }
+    }
+
+    override suspend fun alternates(id: String): AlternateFlights.Answer = withContext(io) {
+        loaded.await()
+        val (from, flight) = synchronized(lock) { dataSource to saved.flights.firstOrNull { it.id == id } }
+        when {
+            flight == null -> AlternateFlights.Answer.Failed(Problems.notFound())
+            from == null -> AlternateFlights.Answer.Failed(Problems.noKey())
+            !connectivity.isOnline() -> AlternateFlights.Answer.Failed(Problems.offline())
+            else -> {
+                val now = clock.now()
+                val asked = attempt { from.departures(flight.departure.airport, now, AlternateFlights.SEARCH_HOURS) }
+                // This service's way to say that nothing leaves in these hours.
+                val rows = asked.value ?: if (asked.problem?.kind == FlightProblem.Kind.NotFound) emptyList() else return@withContext AlternateFlights.Answer.Failed(asked.problem ?: Problems.unexpected())
+                AlternateFlights.Answer.Found(AlternateFlights.options(flight, flight.phase == FlightPhase.Cancelled, rows, now))
+            }
+        }
+    }
+
+    // Keeping step with your other devices
+
+    /** The flights that are really yours to keep: no sample trips. Waits until they are read. */
+    internal suspend fun forSync(): Pair<List<Flight>, Settings> {
+        loaded.await()
+        return synchronized(lock) { saved.flights.filterNot { it.isSample } to saved.settings }
+    }
+
+    /** Puts what a sync made of your flights and settings in their place, in one step, and returns once it is on disk. */
+    internal suspend fun applySync(change: (List<Flight>, Settings) -> Pair<List<Flight>, Settings>) {
+        edit { data ->
+            val (samples, own) = data.flights.partition { it.isSample }
+            val (flights, settings) = change(own, data.settings)
+            data.copy(flights = flights + samples, settings = flights.mapNotNull { it.friendName }.distinct().fold(settings) { s, name -> s.knowing(name) })
+        }
+        saved()
     }
 
     override suspend fun setDataKey(key: String?): FlightProblem? = withContext(io) {
@@ -559,13 +602,13 @@ class FlightStore(
     }
 }
 
-/** One number can fly several legs in a day, so the airport it leaves from counts too. */
+/** One number can fly several legs in a day, so the airport it leaves from counts too. Yours and the same one shared by a friend are two. */
 fun isSameFlight(a: Flight, b: Flight): Boolean = sameFlightKeys(a).any(sameFlightKeys(b)::contains)
 
 /** What names a flight: where and on which day it leaves, with each of its numbers. Two that share one are the same flight. */
 fun sameFlightKeys(f: Flight): List<String> {
     val day = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
-    return listOfNotNull(f.number, f.operatingNumber).map { sameFlightKey(f.departure.airport, day, it) }.distinct()
+    return listOfNotNull(f.number, f.operatingNumber).map { sameFlightKey(f.departure.airport, day, it) + if (f.isFriend) "|friend" else "" }.distinct()
 }
 
 fun sameFlightKey(from: Airport, day: LocalDate, number: String): String = "${from.code}|$day|${FlightNumber.compact(number)}"

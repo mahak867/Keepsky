@@ -16,7 +16,7 @@ object FlightCsv {
     /** Sample trips are never yours to keep. */
     fun export(flights: List<Flight>): String = buildString {
         append(HEADER).append('\n')
-        for (f in flights.filter { !it.isSample }.sortedBy { it.departure.scheduled }) {
+        for (f in flights.filter { !it.isSample && !it.isFriend }.sortedBy { it.departure.scheduled }) {
             val out = f.departure
             val into = f.arrival
             fun local(at: Instant, zone: ZoneId) = minute.format(at.atZone(zone))

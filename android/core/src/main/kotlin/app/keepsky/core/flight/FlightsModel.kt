@@ -1,5 +1,6 @@
 package app.keepsky.core.flight
 
+import app.keepsky.core.friends.FriendProfile
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
@@ -40,6 +41,11 @@ data class Settings(
     /** When badges were first looked at on this phone, and the levels that have been shown since or were there already. */
     val badgesSince: Long? = null,
     val badgesSeen: Set<String> = emptySet(),
+    /** Your name on the flights you share by link. Empty says "A friend". */
+    val displayName: String = "",
+    val alertFriends: Boolean = true,
+    /** People whose flights you follow. The order here is the order on screen. */
+    val friends: List<FriendProfile> = emptyList(),
 )
 
 /** Where flight data comes from right now, in words for the screen. */
@@ -53,13 +59,18 @@ data class FlightsState(
     val loaded: Boolean = false,
     /** Yours, sorted by departure. Includes sample trips while they are on, each with `isSample`. */
     val flights: List<Flight> = emptyList(),
+    /** Flights others shared with you, sorted by departure. Apart from yours, so nothing that counts yours can count them. */
+    val friendFlights: List<Flight> = emptyList(),
     val refreshing: Boolean = false,
     val lastRefresh: Instant? = null,
     val problem: FlightProblem? = null,
     val online: Boolean = true,
     val source: SourceStatus = SourceStatus("", isSample = false, hasKey = false, canLookUp = false),
     val settings: Settings = Settings(),
-)
+) {
+    /** One flight, yours or a friend's. */
+    fun find(id: String): Flight? = flights.firstOrNull { it.id == id } ?: friendFlights.firstOrNull { it.id == id }
+}
 
 /** What you type for a flight no source can look up. Times are local to each airport. */
 data class ManualFlight(
@@ -86,10 +97,14 @@ interface FlightsModel {
     suspend fun lookUp(number: String, day: LocalDate): LookupResult
     /** Keeps [flight], or adds what it knows to the same flight already in the list. Gives the id it is kept under. */
     fun add(flight: Flight): String
+    /** Other nonstop flights to the same place soon. Costs one request on the reader's key, so only when they ask. */
+    suspend fun alternates(id: String): AlternateFlights.Answer
     /** Adds the ones that aren't in the list yet, and leaves the others as they are. Gives how many were new. */
     fun addAll(flights: List<Flight>): Int
     fun addManual(input: ManualFlight): FlightProblem?
     fun remove(id: String)
+    /** Forgets someone whose flights you follow, and removes the flights they shared. */
+    fun removeFriend(name: String)
     fun restore(flight: Flight)
     fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?)
     fun setAlerts(id: String, level: AlertLevel)

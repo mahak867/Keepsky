@@ -60,6 +60,7 @@ object FlightReconciler {
             alerts = old.alerts,
             countdown = old.countdown,
             divertedTo = new.divertedTo ?: old.divertedTo,
+            friendName = old.friendName,
         )
         new.events.filter { it.kind == EventKind.Note }.forEach { merged = merged.withNote(it.message, now) }
         if (lockSchedule) merged = noteRetimes(merged, old, new, now)

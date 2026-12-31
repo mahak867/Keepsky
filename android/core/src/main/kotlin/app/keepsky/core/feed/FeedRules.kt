@@ -56,7 +56,7 @@ object FeedRules {
      * trips count only on the [sampleFeed].
      */
     fun routes(flights: List<Flight>, sampleFeed: Boolean = false): List<String> = flights.asSequence()
-        .filter { sampleFeed || !it.isSample }
+        .filter { !it.isFriend && (sampleFeed || !it.isSample) }
         .sortedByDescending { it.departure.scheduled }
         .mapNotNull { f -> routeKey(f.departure.airport.iata.uppercase(), f.arrival.airport.iata.uppercase()) }
         .distinct().take(MAX_ROUTES).toList()
@@ -66,7 +66,7 @@ object FeedRules {
      * trip never goes on a real feed, where nobody could tell it was made up.
      */
     fun postable(flights: List<Flight>, now: Instant, sampleFeed: Boolean = false): List<Flight> = flights
-        .filter { sampleFeed || !it.isSample }
+        .filter { !it.isFriend && (sampleFeed || !it.isSample) }
         .filter { it.departure.scheduled in now.minus(Duration.ofDays(366))..now.plus(Duration.ofDays(1)) && tagFor(it) != null }
         .sortedByDescending { it.departure.scheduled }.take(30)
 

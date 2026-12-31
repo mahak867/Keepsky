@@ -105,7 +105,7 @@ data class Print(
         val readyAfterLanding: Duration = Duration.ofMinutes(15)
 
         fun isReady(f: Flight, now: Instant): Boolean {
-            if (f.phase == FlightPhase.Cancelled) return false
+            if (f.isFriend || f.phase == FlightPhase.Cancelled) return false
             val landedLongEnough = now >= FlightClock.landing(f) + readyAfterLanding
             if (f.phase == FlightPhase.Diverted) return f.divertedTo != null && landedLongEnough
             return when (FlightClock.phase(f, now)) {
@@ -258,7 +258,7 @@ data class Print(
 
         /** The flight's place in your logbook: 1 for your first. Cancelled flights don't count. */
         fun sealNumber(f: Flight, among: List<Flight>): Int = 1 + among.count { o ->
-            o.phase != FlightPhase.Cancelled && o.id != f.id &&
+            !o.isFriend && o.phase != FlightPhase.Cancelled && o.id != f.id &&
                 (o.departure.scheduled < f.departure.scheduled || o.departure.scheduled == f.departure.scheduled && o.id < f.id)
         }
 

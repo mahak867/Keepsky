@@ -198,7 +198,11 @@ data class Flight(
     val lastUpdated: Instant? = null,
     val operatingNumber: String? = null,
     val divertedTo: Airport? = null,
+    /** Whose flight this is, when someone shared it with you. Null for your own. */
+    val friendName: String? = null,
 ) {
+    /** A friend's flight is followed and never counted as yours. */
+    val isFriend: Boolean get() = friendName != null
     val isSample: Boolean get() = source == FlightSource.Sample
     val routeKey: String get() = "${departure.airport.code}-${arrival.airport.code}"
 }

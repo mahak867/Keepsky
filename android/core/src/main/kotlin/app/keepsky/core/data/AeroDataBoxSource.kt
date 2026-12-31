@@ -1,5 +1,6 @@
 package app.keepsky.core.data
 
+import app.keepsky.core.flight.BoardRow
 import app.keepsky.core.flight.FlightNumber
 import app.keepsky.core.flight.FlightProblem
 import app.keepsky.core.flight.PlaneHistory
@@ -16,6 +17,7 @@ import app.keepsky.core.model.FlightSource
 import app.keepsky.core.model.Inbound
 import app.keepsky.core.model.LivePosition
 import app.keepsky.core.net.answer
+import app.keepsky.core.net.list
 import app.keepsky.core.net.num
 import app.keepsky.core.net.obj
 import app.keepsky.core.net.parseTimestamp
@@ -35,6 +37,8 @@ import java.io.InterruptedIOException
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.abs
 
 /**
@@ -184,6 +188,27 @@ class AeroDataBoxSource(
         }
         val last = legs.filter { brings(it, flight) }.maxByOrNull { it.arrival.scheduled } ?: return null
         return Inbound(PlaneHistory.leg(last), PlaneHistory.earlierLegs(legs, last))
+    }
+
+    override suspend fun departures(airport: Airport, from: Instant, hours: Int): List<BoardRow> {
+        // The service takes the airport's own clock and at most twelve hours.
+        val minute = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm", Locale.US).withZone(airport.zone)
+        val until = from + Duration.ofHours(minOf(hours, 12).toLong()) - Duration.ofMinutes(1)
+        val query = mapOf(
+            "withLeg" to "false", "direction" to "Departure", "withCancelled" to "true", "withCodeshared" to "false",
+            "withCargo" to "false", "withPrivate" to "false", "withLocation" to "false",
+        )
+        val (kind, code) = if (airport.iata.isNotEmpty()) "iata" to airport.iata else "icao" to airport.icao
+        val json = get(listOf("flights", "airports", kind, code, minute.format(from), minute.format(until)), query, keep = Duration.ofSeconds(60))
+        return json.list("departures").mapNotNull(::boardRow)
+    }
+
+    private fun boardRow(j: JsonElement): BoardRow? {
+        val movement = j.obj("movement") ?: return null
+        return BoardRow(
+            number = FlightNumber.display(j.str("number") ?: return null), airline = j.obj("airline").str("name").orEmpty(), to = airport(movement.obj("airport")),
+            scheduled = time(movement, "scheduledTime") ?: return null, revised = time(movement, "revisedTime"), status = j.str("status").orEmpty(), gate = movement.str("gate"),
+        )
     }
 
     private fun brings(leg: Flight, f: Flight): Boolean {

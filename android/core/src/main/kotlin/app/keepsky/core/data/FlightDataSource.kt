@@ -1,9 +1,12 @@
 package app.keepsky.core.data
 
+import app.keepsky.core.flight.BoardRow
 import app.keepsky.core.flight.FlightProblem
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.Inbound
+import java.time.Instant
 import java.time.LocalDate
 
 /** Somewhere flight details come from. Every call throws [FlightDataException] when it has no answer. */
@@ -17,6 +20,8 @@ interface FlightDataSource {
     suspend fun refresh(flight: Flight): Flight
     /** The flight that brings the plane, or null when that isn't known. */
     suspend fun inbound(flight: Flight): Inbound?
+    /** What leaves from [airport] in the hours after [from], at most twelve. */
+    suspend fun departures(airport: Airport, from: Instant, hours: Int): List<BoardRow> = throw FlightDataException(Problems.notFound())
     /** One small request that fails when the source can't be used. */
     suspend fun check() {}
 }

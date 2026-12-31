@@ -103,7 +103,7 @@ object PrintTraits {
 
     /** First time at either airport, or in either country, among your earlier flights. */
     private fun novelty(f: Flight, history: List<Flight>): Pair<Boolean, Boolean> {
-        val earlier = history.filter { it.phase != FlightPhase.Cancelled && it.id != f.id && it.departure.scheduled < f.departure.scheduled }
+        val earlier = history.filter { !it.isFriend && it.phase != FlightPhase.Cancelled && it.id != f.id && it.departure.scheduled < f.departure.scheduled }
         val codes = earlier.flatMapTo(HashSet()) { listOf(it.departure.airport.code, Print.end(it).code) }
         val countries = earlier.flatMapTo(HashSet()) { listOf(it.departure.airport.country, Print.end(it).country) }
         val ends = listOf(f.departure.airport, Print.end(f))

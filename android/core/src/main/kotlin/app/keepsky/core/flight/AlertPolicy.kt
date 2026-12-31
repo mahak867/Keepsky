@@ -1,5 +1,7 @@
 package app.keepsky.core.flight
 
+import app.keepsky.core.friends.allows
+import app.keepsky.core.friends.friendAlerts
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.EventKind
@@ -67,19 +69,21 @@ object AlertPolicy {
         now: Instant,
         device: ZoneId = ZoneId.systemDefault(),
     ): Alert? {
-        if (flight.isSample || !settings.alertsOn) return null
+        if (flight.isSample || !settings.alertsOn || flight.isFriend && !settings.alertFriends) return null
         // A flight that was reinstated and is cancelled again is news.
         if (flight.phase != FlightPhase.Cancelled) lastSent.remove(key(flight, EventKind.Cancelled))
 
         val fresh = events
             .filter { isAlert(it.kind, flight, now) && (it.kind != EventKind.InboundLate || earlyWarnings) }
+            .filter { !flight.isFriend || settings.friendAlerts(flight.friendName).allows(it.kind, flight) }
             .distinctBy { it.kind }
             .filter { lastSent[key(flight, it.kind)] != fact(it.kind, flight) }
             .sortedBy { rank(it.kind) }
         val top = fresh.firstOrNull() ?: return null
         val urgency = fresh.maxOf { urgency(it.kind, flight, now) }
         val critical = fresh.any { it.kind == EventKind.Cancelled || it.kind == EventKind.Diverted }
-        val allowed = when (flight.alerts) {
+        // How much a friend's flight may say was chosen for the person, above.
+        val allowed = when (if (flight.isFriend) AlertLevel.All else flight.alerts) {
             AlertLevel.All -> true
             AlertLevel.Important -> critical || urgency == Urgency.Urgent
             AlertLevel.Off -> critical
@@ -88,9 +92,10 @@ object AlertPolicy {
 
         fresh.forEach { lastSent[key(flight, it.kind)] = fact(it.kind, flight) }
         val headline = headline(top, flight, previous)
+        val title = if (fresh.size == 1) headline else tr("%@ (+%@)", headline, fresh.size - 1)
         return Alert(
             flightId = flight.id,
-            title = if (fresh.size == 1) headline else tr("%@ (+%@)", headline, fresh.size - 1),
+            title = flight.friendName?.let { tr("%@: %@", it, title) } ?: title,
             body = if (fresh.size == 1) singleBody(top, flight, previous, now, device) else combinedBody(fresh, flight, now, device, critical),
             channel = channel(top.kind),
             urgency = urgency,
@@ -101,7 +106,7 @@ object AlertPolicy {
     fun urgency(kind: EventKind, f: Flight, now: Instant): Urgency {
         val left = Duration.between(now, f.departure.best)
         val leaving = !FlightClock.phase(f, now).hasDeparted
-        return when (kind) {
+        val own = when (kind) {
             EventKind.Cancelled, EventKind.Diverted, EventKind.Boarding -> Urgency.Urgent
             EventKind.GateChange, EventKind.TerminalChange -> if (leaving && left <= Duration.ofHours(2)) Urgency.Urgent else Urgency.Normal
             EventKind.Delay -> if (leaving && left <= Duration.ofHours(6) && f.departure.delayMinutes >= 30) Urgency.Urgent else Urgency.Normal
@@ -109,11 +114,13 @@ object AlertPolicy {
             EventKind.Departed, EventKind.Takeoff, EventKind.Added, EventKind.Note -> Urgency.Quiet
             else -> Urgency.Normal
         }
+        // It is not your plane to catch.
+        return if (f.isFriend) minOf(own, Urgency.Normal) else own
     }
 
     /** Check-in, setting off and boarding, for as long as they are of use. One whose time has come may still be on its way: Android can be late. */
     fun reminders(f: Flight, settings: Settings, now: Instant, device: ZoneId = ZoneId.systemDefault()): List<Reminder> {
-        if (f.isSample || !settings.alertsOn || f.alerts == AlertLevel.Off || FlightClock.phase(f, now).let { it.isFinished || it.hasDeparted }) return emptyList()
+        if (f.isSample || f.isFriend || !settings.alertsOn || f.alerts == AlertLevel.Off || FlightClock.phase(f, now).let { it.isFinished || it.hasDeparted }) return emptyList()
         val departs = timeText(f.departure.best, f, device)
         return buildList {
             if (settings.checkInReminder && f.alerts == AlertLevel.All) {

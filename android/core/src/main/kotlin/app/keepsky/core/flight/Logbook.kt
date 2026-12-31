@@ -82,7 +82,7 @@ data class Logbook(
         fun years(all: List<Flight>, now: Instant): List<Int> = finished(all, now).first.map(::localYear).distinct().sortedDescending()
 
         private fun finished(all: List<Flight>, now: Instant): Pair<List<Flight>, Boolean> {
-            val (samples, own) = all.filter { it.phase != FlightPhase.Cancelled && it.arrival.best <= now }.partition { it.isSample }
+            val (samples, own) = all.filter { !it.isFriend && it.phase != FlightPhase.Cancelled && it.arrival.best <= now }.partition { it.isSample }
             return if (own.isEmpty() && samples.isNotEmpty()) samples to true else own to false
         }
 

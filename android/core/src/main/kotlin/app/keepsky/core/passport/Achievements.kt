@@ -237,7 +237,7 @@ data class BadgeBoard(val badges: List<Badge>, /** From the sample trips, becaus
 object Achievements {
     /** Yours that have landed, in that order; the sample trips only while there are none of yours, as in the logbook. */
     fun counted(all: List<Flight>, now: Instant): List<Flight> {
-        val (samples, own) = all.filter { it.phase != FlightPhase.Cancelled && it.arrival.best <= now }.partition { it.isSample }
+        val (samples, own) = all.filter { !it.isFriend && it.phase != FlightPhase.Cancelled && it.arrival.best <= now }.partition { it.isSample }
         return own.ifEmpty { samples }.sortedWith(compareBy({ it.arrival.best }, { it.id }))
     }
 

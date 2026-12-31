@@ -38,7 +38,7 @@ object FriendRules {
      * instead, for the made-up friends only.
      */
     fun card(flights: List<Flight>, now: Instant, zone: ZoneId = ZoneId.systemDefault(), samples: Boolean = false): CompareCard {
-        val landed = flights.filter { it.isSample == samples && it.phase != FlightPhase.Cancelled && it.arrival.best <= now }
+        val landed = flights.filter { !it.isFriend && it.isSample == samples && it.phase != FlightPhase.Cancelled && it.arrival.best <= now }
         val year = now.atZone(zone).year
         // The year is the one on the calendar where the flight left.
         val part = landed.filter { it.departure.scheduled.atZone(it.departure.airport.zone).year == year }
