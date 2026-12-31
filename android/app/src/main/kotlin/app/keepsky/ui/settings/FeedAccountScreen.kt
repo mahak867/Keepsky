@@ -60,6 +60,7 @@ import app.keepsky.core.feed.FeedAvailability
 import app.keepsky.core.feed.FeedImage
 import app.keepsky.core.feed.FeedModel
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.plan.PlanModel
 import app.keepsky.ui.feed.Avatar
 import app.keepsky.ui.feed.FeedFrame
 import app.keepsky.ui.feed.FeedRulesList
@@ -84,8 +85,9 @@ private enum class Page { Account, Rules, Delete }
 
 /** Everything about the account behind your posts: who you are there, the rules, who you blocked, your devices, and the way out. */
 @Composable
-fun FeedAccountScreen(feed: FeedModel, nav: Navigator, modifier: Modifier = Modifier) {
+fun FeedAccountScreen(feed: FeedModel, plan: PlanModel, nav: Navigator, modifier: Modifier = Modifier) {
     val state by feed.state.collectAsState()
+    val plans by plan.state.collectAsState()
     val me by remember(feed, state.account?.id) { feed.profile("me") }.collectAsState()
     var page by rememberSaveable { mutableStateOf(Page.Account) }
     val account = state.account
@@ -94,7 +96,7 @@ fun FeedAccountScreen(feed: FeedModel, nav: Navigator, modifier: Modifier = Modi
         val sample = state.availability == FeedAvailability.Sample
         when (page) {
             Page.Rules -> SettingsPage(tr("Feed rules"), { page = Page.Account }) { FeedRulesList(Modifier.padding(vertical = Space.s)) }
-            Page.Delete -> if (account != null) DeletePage(account, feed, onBack = { page = Page.Account }, onDeleted = { page = Page.Account; actions.say(tr("Your feed account is deleted.")) })
+            Page.Delete -> if (account != null) DeletePage(account, feed, plans.enabled, onBack = { page = Page.Account }, onDeleted = { page = Page.Account; actions.say(tr("Your feed account is deleted.")) })
             Page.Account -> SettingsPage(tr("Feed account"), { nav.back() }, sample) {
                 if (account == null) {
                     val open = state.availability != FeedAvailability.NotConfigured && state.availability != FeedAvailability.TurnedOff
@@ -149,7 +151,7 @@ private fun Identity(account: FeedAccount, avatar: FeedImage?, bio: String, onEd
 
 /** Says exactly what goes and what doesn't, and asks for a tick before the button works. */
 @Composable
-private fun DeletePage(account: FeedAccount, feed: FeedModel, onBack: () -> Unit, onDeleted: () -> Unit) {
+private fun DeletePage(account: FeedAccount, feed: FeedModel, plans: Boolean, onBack: () -> Unit, onDeleted: () -> Unit) {
     val c = Keepsky.colors
     val device = LocalDevice.current
     val scope = rememberCoroutineScope()
@@ -179,7 +181,7 @@ private fun DeletePage(account: FeedAccount, feed: FeedModel, onBack: () -> Unit
             ),
         )
         Fate(tr("Stays as it is"), Icons.Rounded.Check, c.ok, listOf(tr("Your flights, passport and settings on this phone"), tr("Photos in your phone's gallery")))
-        Row(
+        if (plans) Row(
             Modifier.fillMaxWidth().clip(Corner.inner).background(c.warn.copy(alpha = 0.12f)).padding(14.dp).semantics(mergeDescendants = true) { }, horizontalArrangement = Arrangement.spacedBy(Space.m),
         ) {
             Icon(Icons.Rounded.Info, null, Modifier.size(20.dp), tint = c.warn)

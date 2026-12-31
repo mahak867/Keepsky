@@ -129,7 +129,7 @@ fun FeedHome(feed: FeedModel, flights: FlightsModel, nav: Navigator, bottomInset
         when (state.availability) {
             FeedAvailability.NotConfigured -> Unavailable(
                 Icons.Rounded.Dns, tr("No feed yet"), tr("The feed needs a Keepsky server. Add its address in Settings."),
-                tr("Open settings"), { nav.open(Screen.Settings) }, bottomInset,
+                tr("Add the address"), { nav.open(Screen.Server) }, bottomInset,
             )
             FeedAvailability.TurnedOff -> Unavailable(
                 Icons.Rounded.PhotoCamera, tr("The feed is turned off"), tr("Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual."),

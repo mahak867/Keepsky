@@ -52,6 +52,7 @@ import app.keepsky.core.flight.FlightProblem
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.LookupResult
+import app.keepsky.core.flight.isSameFlight
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.Flight
@@ -160,10 +161,10 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
                 when (val r = result) {
                     is LookupResult.Found -> Column(side, verticalArrangement = Arrangement.spacedBy(Space.m)) {
                         if (r.flights.size > 1) Text(tr("%@ makes %@ flights that day. Which one is yours?", FlightNumber.display(number), r.flights.size), style = MaterialTheme.typography.bodyMedium, color = c.ink)
-                        for (f in r.flights) FoundCard(f, mine = state.flights.firstOrNull { same(it, f) }, onOpen = { nav.replace(Screen.FlightDetail(it.id)) }) {
-                            flights.add(f)
+                        for (f in r.flights) FoundCard(f, mine = state.flights.firstOrNull { isSameFlight(it, f) }, onOpen = { nav.replace(Screen.FlightDetail(it.id)) }) {
+                            val kept = flights.add(f)
                             device.tap(Device.Tap.Success)
-                            nav.replace(Screen.FlightDetail(f.id))
+                            nav.replace(Screen.FlightDetail(kept))
                         }
                     }
                     is LookupResult.Failed -> Trouble(r.problem, day, today, ::find, { nav.open(Screen.FlightData) }, side)
@@ -174,9 +175,6 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
         }
     }
 }
-
-private fun same(a: Flight, b: Flight): Boolean = FlightNumber.compact(a.number) == FlightNumber.compact(b.number) &&
-    a.departure.airport.code == b.departure.airport.code && a.departure.scheduled == b.departure.scheduled
 
 /** Nothing to look flights up with yet: said plainly, with both ways on. */
 @Composable

@@ -230,6 +230,18 @@ class HttpFeedApiTest {
         assertEquals(first, again.token())
     }
 
+    @Test fun `only a Keepsky server passes for one`() = runBlocking {
+        answer("""{"api":1,"features":["social"],"email":null}""")
+        api.checkServer()
+        val request = server.takeRequest()
+        assertEquals("/v1/info", request.path)
+        assertEquals("no key goes to an address nobody has checked", null, request.getHeader("Authorization"))
+        for ((body, status) in listOf("<html>Hello</html>" to 200, "{}" to 200, "" to 404)) {
+            answer(body, status)
+            assertEquals("There is no Keepsky server at this address.", problem { checkServer() }.problem.message)
+        }
+    }
+
     @Test fun `each server has its own key, made once and kept`() {
         val secrets = MemorySecretStore()
         val a = FeedKey(secrets, "https://a.example")

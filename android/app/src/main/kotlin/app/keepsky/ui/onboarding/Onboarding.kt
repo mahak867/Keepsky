@@ -107,7 +107,7 @@ fun OnboardingScreen(flights: FlightsModel, onDone: () -> Unit, onAddFlight: () 
                     Text(title, Modifier.semantics { heading() }, style = Keepsky.type.title, color = c.ink)
                     Text(text, style = MaterialTheme.typography.bodyLarge, color = c.muted)
                     when (shown) {
-                        Page.Welcome -> Text(tr("Nothing to sign up for. Your flights stay on this phone."), style = MaterialTheme.typography.bodyLarge, color = c.muted)
+                        Page.Welcome -> Text(tr("Nothing to sign up for. Your list of flights is kept on this phone."), style = MaterialTheme.typography.bodyLarge, color = c.muted)
                         Page.Alerts -> ExampleAlert()
                         Page.Start -> Unit
                     }

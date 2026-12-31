@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Notifications
@@ -98,6 +99,9 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedA
             }
             SwitchRow(tr("Miles instead of kilometres"), settings.useMiles, { on -> flights.updateSettings { it.copy(useMiles = on) } })
         }
-        Group(null) { LinkRow(tr("About Keepsky"), { nav.open(Screen.About) }, icon = Icons.Rounded.Info, detail = tr("Privacy, data sources and version")) }
+        Group(null) {
+            LinkRow(tr("Server"), { nav.open(Screen.Server) }, icon = Icons.Rounded.Dns, detail = settings.serverUrl.substringAfter("://").ifEmpty { tr("Where the feed lives") })
+            LinkRow(tr("About Keepsky"), { nav.open(Screen.About) }, icon = Icons.Rounded.Info, detail = tr("Privacy, data sources and version"))
+        }
     }
 }

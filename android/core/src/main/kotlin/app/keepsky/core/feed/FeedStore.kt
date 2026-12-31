@@ -262,6 +262,16 @@ class FeedStore(
 
     override suspend fun removeDevice(id: String): Outcome = act { calls.run(Limit.Account) { removeDevice(id) } }
 
+    override suspend fun checkServer(url: String): Outcome {
+        val clean = FeedServer.clean(url) ?: return FeedProblems.badAddress
+        return try {
+            withContext(io) { serverApi(clean, FeedKey(secrets, clean)).checkServer() }
+            null
+        } catch (e: FeedException) {
+            e.problem
+        }
+    }
+
     /** True when this device was last known to have an account on the server at [url]. Reads the disk. */
     fun hasSavedAccount(url: String): Boolean = FeedDisk(files, url).account()?.account != null
 

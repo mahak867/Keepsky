@@ -165,7 +165,7 @@ val AlertLevel.words: String
     get() = when (this) {
         AlertLevel.All -> tr("All alerts")
         AlertLevel.Important -> tr("Only urgent changes")
-        AlertLevel.Off -> tr("No alerts")
+        AlertLevel.Off -> tr("Only cancellations")
     }
 
 /** Corners for one row of a group that is drawn row by row in a lazy list. */

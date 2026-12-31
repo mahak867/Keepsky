@@ -27,9 +27,10 @@ fun AboutScreen(version: String, nav: Navigator) {
         KeepskyCard {
             SectionTitle(tr("Privacy"))
             for (line in listOf(
-                tr("Your flights, seats, booking codes and notes stay on this phone. There are no ads and no analytics."),
+                tr("Your list of flights, your seats, booking codes and notes are kept on this phone only. There are no ads and no analytics."),
                 tr("To check a flight, Keepsky sends its number and date to AeroDataBox with your own key."),
-                tr("The feed is separate. Only what you post there leaves your phone, never your seat, booking code or notes."),
+                tr("The feed is separate, on a Keepsky server. It gets your profile, what you post and who you follow, never your seat, booking code or notes."),
+                tr("\u201cYour routes\u201d and people to follow send the server up to 40 airport pairs you have flown, without dates or flight numbers. Linking a device sends your phone's model name."),
             )) Text(line, style = MaterialTheme.typography.bodyMedium, color = c.ink)
         }
         Group(tr("Where the data comes from"), tr("Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.")) {

@@ -26,6 +26,9 @@ data class ProfileChange(
  * throws [FeedException] and nothing else (apart from cancellation).
  */
 interface FeedApi {
+    /** Throws unless a Keepsky server answers. Says nothing about who asks. */
+    suspend fun checkServer()
+
     /** Null when this device has no feed account yet, or one that was never given a name. */
     suspend fun account(): FeedAccount?
     suspend fun setDisplayName(name: String): FeedAccount

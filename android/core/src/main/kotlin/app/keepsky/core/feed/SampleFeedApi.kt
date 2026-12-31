@@ -16,6 +16,8 @@ import kotlin.math.max
  * `3` a sunset, `4` open sky above the clouds, `5` northern lights.
  */
 class SampleFeedApi(private val clock: Clock, signedIn: Boolean = true) : FeedApi {
+    override suspend fun checkServer() = Unit
+
     private val start = clock.now()
     private val world = SampleWorld(start)
     private var me: FeedAccount? = if (signedIn) world.me else null

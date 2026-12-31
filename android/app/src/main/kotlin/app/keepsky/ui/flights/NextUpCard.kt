@@ -39,6 +39,7 @@ import app.keepsky.ui.kit.LATE_MINUTES
 import app.keepsky.ui.kit.RollingText
 import app.keepsky.ui.kit.RouteArc
 import app.keepsky.ui.kit.SampleBadge
+import app.keepsky.ui.kit.SideOrUnder
 import app.keepsky.ui.kit.arrivalOffset
 import app.keepsky.ui.kit.clock
 import app.keepsky.ui.kit.spokenFlight
@@ -84,13 +85,7 @@ fun NextUpCard(f: Flight, now: Instant, onOpen: () -> Unit, modifier: Modifier =
                 }
             }
             val gate = gateNow(f, now)
-            if (big) {
-                Next(f, now)
-                gate?.let { GateTile(it.gate.orEmpty(), it.terminal) }
-            } else Row(verticalAlignment = Alignment.Bottom) {
-                Next(f, now, Modifier.weight(1f))
-                gate?.let { GateTile(it.gate.orEmpty(), it.terminal) }
-            }
+            SideOrUnder(gate?.let { { GateTile(it.gate.orEmpty(), it.terminal) } }) { Next(f, now) }
             if (connection != null) ConnectionLine(connection)
         }
     }
@@ -131,10 +126,10 @@ private fun End(end: Endpoint, offset: String?, modifier: Modifier, side: Alignm
 }
 
 @Composable
-private fun Next(f: Flight, now: Instant, modifier: Modifier = Modifier) {
+private fun Next(f: Flight, now: Instant) {
     val c = Keepsky.colors
     val next = FlightClock.nextMilestone(f, now)
-    Column(modifier) {
+    Column {
         Text(next?.label ?: tr("Arrived"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
         Box {
             if (next != null) Countdown(next.at, Keepsky.type.hero, c.ink)

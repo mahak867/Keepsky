@@ -74,8 +74,8 @@ is no such workflow yet.
 
 1. **Create app**: name Keepsky, type App. Choose **Free**: the subscriptions are inside it, and a paid app can't be changed
    back.
-2. **Subscriptions** (Monetize with Play > Products > Subscriptions): make `premium_monthly` with one monthly base plan and
-   `premium_yearly` with one yearly base plan, both renewing by themselves, and set the prices. The names have to match
+2. **Subscriptions** (Monetize with Play > Products > Subscriptions): make `keepsky.premium.monthly` with one monthly base plan and
+   `keepsky.premium.yearly` with one yearly base plan, both renewing by themselves, and set the prices. The names have to match
    `gradle.properties` and the server's `GOOGLE_PRODUCT_MONTHLY` and `GOOGLE_PRODUCT_YEARLY`. You may have to upload a
    first file before Google lets you add them.
 3. **The server** needs `GOOGLE_PACKAGE` set to `xyz.mahakf.keepsky` and a Google service account that may read and
@@ -108,7 +108,7 @@ read each one before you send it.
 
 - Does the app collect or share any of the required user data types? **Yes**, for people who use the feed or Premium.
 - Is all of it encrypted on the way? **Yes.** The app refuses unencrypted connections.
-- Can people ask for their data to be deleted? **Yes**: Settings > Feed account > Delete account. Google also wants a **web page**
+- Can people ask for their data to be deleted? **Yes**: Settings > Your feed account > Delete my feed account. Google also wants a **web page**
   where someone without the app can ask. You have to publish one and give its address.
 
 | Data type | Collected | Optional | Why | Where it goes |
@@ -118,15 +118,17 @@ read each one before you send it.
 | Photos (only the ones posted or used as a profile photo) | Yes | Yes | App functionality | Your server, shown to others |
 | Other user-generated content (posts with their flight, comments, profile, likes, follows, reports) | Yes | Yes | App functionality | Your server, shown to others |
 | Purchase history (the subscription and its Google purchase number) | Yes | Yes | App functionality | Your server |
+| Other info (up to 40 airport pairs from the person's own flights, for "Your routes" and people to follow; no dates) | Yes | Yes | App functionality, personalization | Your server |
+| Other info (the phone's model name, when devices are linked) | Yes | Yes | App functionality | Your server, shown to that person only |
 | Other actions (the flight numbers and dates looked up) | Yes | Yes | App functionality | AeroDataBox, with the person's own key |
 
 Answer **No** to the rest: location, email, phone number, address, contacts, calendar, messages, health, web history, app
 activity beyond the last row, advertising or device IDs, crash logs and diagnostics. The app has no ads, no analytics and no
 crash reporting.
 
-- **Shared** with other companies: **No** for the first five. The last row goes straight to AeroDataBox, because the person
+- **Shared** with other companies: **No** for all but the last row. The last row goes straight to AeroDataBox, because the person
   asked for that flight with a key of their own, which Google's rules don't count as sharing.
-- **Not collected, because it stays on the phone**: flights, seats, booking codes, notes, settings and the flight-data key.
+- **Not collected, because it stays on the phone**: the list of flights with its times, seats, booking codes, notes, settings and the flight-data key.
   Backup is off, so they aren't copied to Google either. Deleting the app deletes them.
 - The server counts requests by internet address to stop abuse and forgets the counts within two days. Your privacy policy
   has to say so. `../docs/PRIVACY.md` does, but is written for the iPhone app: it needs a part about Android and Google Play

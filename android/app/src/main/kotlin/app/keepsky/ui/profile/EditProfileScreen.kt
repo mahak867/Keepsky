@@ -60,6 +60,7 @@ import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.ui.feed.Avatar
 import app.keepsky.ui.feed.ConfirmDialog
+import app.keepsky.ui.feed.FeedActions
 import app.keepsky.ui.feed.FeedFrame
 import app.keepsky.ui.feed.FeedJoin
 import app.keepsky.ui.feed.FeedTrouble
@@ -71,6 +72,7 @@ import app.keepsky.ui.kit.GuardBack
 import app.keepsky.ui.kit.IconTap
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPickedPhotos
+import app.keepsky.ui.kit.PickedPhoto
 import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.kit.RowGroup
 import app.keepsky.ui.kit.ScreenBar
@@ -88,12 +90,12 @@ import kotlinx.coroutines.launch
 fun EditProfileScreen(feed: FeedModel, flights: FlightsModel, nav: Navigator, modifier: Modifier = Modifier) {
     val state by feed.state.collectAsState()
     val mine by remember(feed) { feed.profile("me") }.collectAsState()
-    FeedFrame(feed, nav, modifier, bottom = 76.dp) { _ ->
+    FeedFrame(feed, nav, modifier, bottom = 76.dp) { actions ->
         val profile = mine.profile
         val problem = mine.problem
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
             when {
-                profile != null -> EditForm(profile, feed, flights, nav)
+                profile != null -> EditForm(profile, feed, flights, nav, actions)
                 else -> {
                     ScreenBar(tr("Edit profile"), { nav.back() }, Modifier.widthIn(max = Space.reading))
                     if (state.account == null && !mine.loading) FeedJoin(feed, null, onClose = null, onJoined = { feed.refreshProfile("me") })
@@ -109,7 +111,7 @@ fun EditProfileScreen(feed: FeedModel, flights: FlightsModel, nav: Navigator, mo
 }
 
 @Composable
-private fun EditForm(start: FeedProfile, feed: FeedModel, flights: FlightsModel, nav: Navigator) {
+private fun EditForm(start: FeedProfile, feed: FeedModel, flights: FlightsModel, nav: Navigator, actions: FeedActions) {
     val device = LocalDevice.current
     val scope = rememberCoroutineScope()
     // What it was when the screen opened: a refresh meanwhile doesn't type over you.
@@ -143,6 +145,14 @@ private fun EditForm(start: FeedProfile, feed: FeedModel, flights: FlightsModel,
         }
     }
 
+    fun pick() = device.pickPhoto(square = true) {
+        when (it) {
+            is PickedPhoto.Ready -> { photo = it.photo; noPhoto = false }
+            PickedPhoto.Unreadable -> actions.say(tr("That photo couldn't be opened. Try another one."))
+            PickedPhoto.Cancelled -> Unit
+        }
+    }
+
     GuardBack(changed && !busy) { leaving = true }
     Column(Modifier.fillMaxSize().imePadding().navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         ScreenBar(tr("Edit profile"), { if (changed) leaving = true else nav.back() }, Modifier.widthIn(max = Space.reading))
@@ -150,7 +160,7 @@ private fun EditForm(start: FeedProfile, feed: FeedModel, flights: FlightsModel,
             Modifier.weight(1f).widthIn(max = Space.reading).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.edge),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Face(was, name, photo, noPhoto, onPick = { device.pickPhoto(square = true) { if (it != null) { photo = it; noPhoto = false } } }, onRemove = { photo = null; noPhoto = true })
+            Face(was, name, photo, noPhoto, onPick = ::pick, onRemove = { photo = null; noPhoto = true })
             TextBox(
                 name, { name = it; refused = null }, tr("Display name"), showLabel = true, problem = nameProblem(name), limit = FeedLimits.MAX_NAME,
                 keyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Words),

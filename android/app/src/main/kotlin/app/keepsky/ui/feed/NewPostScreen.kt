@@ -72,6 +72,7 @@ import app.keepsky.ui.kit.GuardBack
 import app.keepsky.ui.kit.LocalClock
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPickedPhotos
+import app.keepsky.ui.kit.PickedPhoto
 import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.kit.ScreenBar
 import app.keepsky.ui.nav.Navigator
@@ -97,9 +98,16 @@ fun NewPostScreen(flightId: String?, feed: FeedModel, flights: FlightsModel, nav
     var leaving by remember { mutableStateOf(false) }
     val flight = choices.firstOrNull { it.id == picked }
     val started = photo != null || caption.isNotBlank()
-    fun pick() {
+    fun pick(actions: FeedActions) {
         picking = true
-        device.pickPhoto(square = false) { picking = false; if (it != null) photo = it }
+        device.pickPhoto(square = false) {
+            picking = false
+            when (it) {
+                is PickedPhoto.Ready -> photo = it.photo
+                PickedPhoto.Unreadable -> actions.say(tr("That photo couldn't be opened. Try another one."))
+                PickedPhoto.Cancelled -> Unit
+            }
+        }
     }
 
     GuardBack(started) { leaving = true }
@@ -112,7 +120,7 @@ fun NewPostScreen(flightId: String?, feed: FeedModel, flights: FlightsModel, nav
                     Modifier.weight(1f).widthIn(max = Space.reading).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.edge),
                     verticalArrangement = Arrangement.spacedBy(Space.l),
                 ) {
-                    PhotoPicker(photo, picking, cap, ::pick, onRemove = { photo = null })
+                    PhotoPicker(photo, picking, cap, { pick(actions) }, onRemove = { photo = null })
                     TextBox(
                         caption, { caption = it }, tr("Say something about the flight"), limit = FeedLimits.MAX_CAPTION, lines = 3..8,
                         keyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),

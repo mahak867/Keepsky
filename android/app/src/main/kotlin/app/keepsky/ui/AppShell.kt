@@ -63,6 +63,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -85,6 +86,8 @@ import app.keepsky.core.plan.PlanModel
 import app.keepsky.ui.detail.FlightDetailScreen
 import app.keepsky.ui.profile.ActivityScreen
 import app.keepsky.ui.feed.FeedHome
+import app.keepsky.ui.feed.LocalNoticeDesk
+import app.keepsky.ui.feed.NoticeDesk
 import app.keepsky.ui.feed.NewPostScreen
 import app.keepsky.ui.feed.PostScreen
 import app.keepsky.ui.flights.AddFlightScreen
@@ -107,6 +110,7 @@ import app.keepsky.ui.settings.BlockedScreen
 import app.keepsky.ui.settings.DevicesScreen
 import app.keepsky.ui.settings.FeedAccountScreen
 import app.keepsky.ui.settings.FlightDataScreen
+import app.keepsky.ui.settings.ServerScreen
 import app.keepsky.ui.settings.SettingsScreen
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
@@ -116,7 +120,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 
 /** From here on there is room for the tabs at the side. */
 private val RAIL_FROM = 600.dp
@@ -191,9 +196,10 @@ private fun Tabs(
         nav.show(asked, flights)
         onShown()
     }
-    Messages(feed, plan, nav, snackbars)
+    val desk = remember { NoticeDesk() }
+    Messages(feed, plan, nav, snackbars, desk)
 
-    CompositionLocalProvider(LocalBackGuards provides guards) {
+    CompositionLocalProvider(LocalBackGuards provides guards, LocalNoticeDesk provides desk) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val underBars = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             if (maxWidth >= RAIL_FROM) {
@@ -222,6 +228,10 @@ private fun Navigator.show(screen: Screen, flights: FlightsModel) {
         is Screen.FlightDetail -> {
             select(Tab.Flights)
             if (flights.state.value.flights.any { it.id == screen.id }) open(screen)
+        }
+        Screen.AddFlight -> {
+            select(Tab.Flights)
+            open(screen)
         }
         else -> {
             select(Tab.Feed)
@@ -287,9 +297,10 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Settings -> SettingsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
         Screen.FlightData -> FlightDataScreen(flights = flights, nav = nav)
         Screen.Alerts -> AlertsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
-        Screen.FeedAccount -> FeedAccountScreen(feed = feed, nav = nav)
+        Screen.FeedAccount -> FeedAccountScreen(feed = feed, plan = plan, nav = nav)
         Screen.Devices -> DevicesScreen(feed = feed, nav = nav)
         Screen.Blocked -> BlockedScreen(feed = feed, nav = nav)
+        Screen.Server -> ServerScreen(flights = flights, feed = feed, nav = nav)
         Screen.About -> AboutScreen(version = version, nav = nav)
         Screen.Premium -> PremiumScreen(plan = plan, nav = nav)
         Screen.Stats -> StatsScreen(flights = flights, plan = plan, nav = nav)
@@ -392,16 +403,18 @@ private fun TabIcon(tab: Tab, feed: FeedModel) {
 
 /** Says what didn't go through, or what became of a purchase. A newer message takes the place of an older one. */
 @Composable
-private fun Messages(feed: FeedModel, plan: PlanModel, nav: Navigator, snackbars: SnackbarHostState) {
+private fun Messages(feed: FeedModel, plan: PlanModel, nav: Navigator, snackbars: SnackbarHostState, desk: NoticeDesk) {
     LaunchedEffect(feed, snackbars) {
-        feed.notices.collectLatest { problem ->
+        // A feed screen says it itself, and can ask for a name on the spot.
+        feed.notices.filter { desk.frames == 0 }.collectLatest { problem ->
             val needsAccount = problem.kind == FeedProblem.Kind.SignedOut
             val answer = snackbars.showSnackbar(problem.message, if (needsAccount) tr("Set up") else null, duration = SnackbarDuration.Short)
             if (answer == SnackbarResult.ActionPerformed) nav.open(Screen.Profile("me"))
         }
     }
     LaunchedEffect(plan, snackbars) {
-        plan.state.map { it.message }.distinctUntilChanged().filterNotNull().collect { message ->
+        // The Premium screen shows its own messages in place.
+        combine(plan.state, snapshotFlow { nav.top == Screen.Premium }) { s, there -> s.message.takeIf { !there } }.distinctUntilChanged().filterNotNull().collect { message ->
             snackbars.showSnackbar(message, duration = SnackbarDuration.Long)
             // Only now, so a message that came up while the app was closed isn't lost.
             plan.clearMessage()

@@ -244,14 +244,6 @@ class FlightStore(
         return kept
     }
 
-    /** One number can fly several legs in a day, so the airport it leaves from counts too. */
-    private fun isSameFlight(a: Flight, b: Flight): Boolean {
-        fun numbers(f: Flight) = listOfNotNull(f.number, f.operatingNumber).mapTo(mutableSetOf(), FlightNumber::compact)
-        return a.departure.airport.code == b.departure.airport.code && localDay(a) == localDay(b) && numbers(a).any(numbers(b)::contains)
-    }
-
-    private fun localDay(f: Flight): LocalDate = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
-
     override fun addManual(input: ManualFlight): FlightProblem? {
         fun refuse(why: String) = FlightProblem(FlightProblem.Kind.NotFound, why)
         val departs = input.departure.atZone(input.from.zone).toInstant()
@@ -544,4 +536,11 @@ class FlightStore(
         private val LONGEST_FLIGHT: Duration = Duration.ofHours(24)
         private val SAMPLES_LAST: Duration = Duration.ofHours(3)
     }
+}
+
+/** One number can fly several legs in a day, so the airport it leaves from counts too. */
+fun isSameFlight(a: Flight, b: Flight): Boolean {
+    fun numbers(f: Flight) = listOfNotNull(f.number, f.operatingNumber).mapTo(mutableSetOf(), FlightNumber::compact)
+    fun day(f: Flight) = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
+    return a.departure.airport.code == b.departure.airport.code && day(a) == day(b) && numbers(a).any(numbers(b)::contains)
 }

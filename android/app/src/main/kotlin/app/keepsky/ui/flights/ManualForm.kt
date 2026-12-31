@@ -2,6 +2,7 @@ package app.keepsky.ui.flights
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -89,7 +90,11 @@ fun ManualForm(number: String, day: LocalDate, flights: FlightsModel, onAdded: (
         AirportField(tr("To"), to, flights) { toCode = it?.code; problem = null }
         val outField = @Composable { m: Modifier -> TimeField(tr("Leaves"), out, { out = it; problem = null }, m, use24) }
         val inField = @Composable { m: Modifier -> TimeField(tr("Lands"), into, { into = it; problem = null }, m, use24) }
-        if (big) { outField(Modifier); inField(Modifier) } else Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) { outField(Modifier.weight(1f)); inField(Modifier.weight(1f)) }
+        // AM and PM take up half a narrow field, and the time itself mustn't be cut off.
+        BoxWithConstraints {
+            if (big || !use24 && maxWidth < 380.dp * LocalDensity.current.fontScale) Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { outField(Modifier); inField(Modifier) }
+            else Row(horizontalArrangement = Arrangement.spacedBy(Space.m)) { outField(Modifier.weight(1f)); inField(Modifier.weight(1f)) }
+        }
         Text(
             if (from != null && to != null && leaves != null && lands != null) {
                 val start = leaves.atZone(from.zone).toInstant()

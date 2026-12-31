@@ -21,6 +21,7 @@ import app.keepsky.core.flight.Settings
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.plan.PlanModel
 import app.keepsky.core.plan.PremiumFeature
+import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.PrimaryButton
@@ -52,7 +53,7 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
                 }
             }
             // Android stops asking after two refusals, and then only its own settings help.
-            PrimaryButton(tr("Allow alerts"), { device.requestAlerts { ok -> if (!ok) device.openAlertSettings() } }, Modifier.fillMaxWidth())
+            PrimaryButton(tr("Allow alerts"), { device.requestAlerts { if (it == AlertsAnswer.NotAsked) device.openAlertSettings() } }, Modifier.fillMaxWidth())
         }
         Group(null, tr("Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.")) {
             SwitchRow(tr("Flight alerts"), on, { v -> change { it.copy(alertsOn = v) } }, enabled = allowed)

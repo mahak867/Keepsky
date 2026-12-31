@@ -177,6 +177,19 @@ class HttpFeedApi(
         return ActivityPage(groups, page["next"]?.jsonPrimitive?.contentOrNull, page["seenId"]?.jsonPrimitive?.longOrNull ?: 0)
     }
 
+    override suspend fun checkServer() {
+        val request = Request.Builder().url(base.newBuilder().addPathSegments("v1/info").build())
+            .header("Accept", "application/json").header("User-Agent", "Keepsky-Android/1.0").build()
+        val answer = try {
+            execute(http, request)
+        } catch (e: FeedException) {
+            // Whatever a stranger's website says, the news for the person is the same.
+            throw if (e.problem.kind == Kind.Offline || e.problem.kind == Kind.Server) e else FeedException(FeedProblems.notKeepsky)
+        }
+        val info = runCatching { KeepskyJson.decodeFromString<Info>(answer) }.getOrNull()
+        if (info?.api == null) throw FeedException(FeedProblems.notKeepsky)
+    }
+
     override suspend fun unread(): ActivityUnread = get("social/activity/unread")
     override suspend fun markSeen(upTo: Long): ActivityUnread = send("POST", "social/activity/seen") { put("upTo", upTo) }
 
@@ -300,6 +313,7 @@ class HttpFeedApi(
         })
     }
 
+    @Serializable private data class Info(val api: Int? = null)
     @Serializable private data class ErrorAnswer(val error: String? = null)
     @Serializable private data class AccountAnswer(val account: FeedAccount)
     @Serializable private data class PostAnswer(val post: FeedPost)

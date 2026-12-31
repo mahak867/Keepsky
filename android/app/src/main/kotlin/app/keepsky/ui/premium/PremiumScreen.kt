@@ -4,6 +4,9 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -86,7 +89,7 @@ fun PremiumScreen(plan: PlanModel, nav: Navigator) {
         // A payment that may still be collected has to be settled first, or a new plan would charge twice.
         val held = state.answer?.takeIf { !state.premium && it.state == "on_hold" }
         val sells = !state.premium && !state.pending && held == null
-        LazyColumn(Modifier.widthIn(max = Space.reading).weight(1f).fillMaxWidth(), contentPadding = PaddingValues(start = Space.edge, end = Space.edge, top = Space.xs, bottom = Space.xl), verticalArrangement = Arrangement.spacedBy(Space.l)) {
+        LazyColumn(Modifier.widthIn(max = Space.reading).weight(1f).fillMaxWidth(), contentPadding = PaddingValues(start = Space.edge, end = Space.edge, top = Space.xs, bottom = Space.xl + if (sells && pinned) 0.dp else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()), verticalArrangement = Arrangement.spacedBy(Space.l)) {
             if (state.answer?.test == true) item(key = "test") { Notice(tr("Test mode. Nothing here costs real money."), tint = c.sky) }
             state.message?.let { m -> item(key = "message") { Notice(m, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, tint = c.sky, action = tr("OK"), onAction = plan::clearMessage) } }
             if (state.pending) item(key = "pending") {

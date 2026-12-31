@@ -150,6 +150,9 @@ interface FeedModel {
     suspend fun setDisplayName(name: String): Outcome
     suspend fun deleteAccount(): Outcome
 
+    /** Asks the server at [url] whether it is a Keepsky server, before the app moves there. */
+    suspend fun checkServer(url: String): Outcome
+
     /** Linking: this device shows a code, or joins the account another device showed a code for. */
     suspend fun makeLinkCode(): Result<LinkCode>
     suspend fun claimLinkCode(code: String, deviceName: String): Outcome

@@ -1,5 +1,9 @@
 package app.keepsky.ui.feed
 
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -116,6 +120,11 @@ internal sealed interface Question {
     data class DeleteComment(val postId: String, val id: String) : Question
 }
 
+/** Counts the feed screens on show, so a notice is said in one place only. */
+class NoticeDesk { var frames = 0 }
+
+val LocalNoticeDesk = staticCompositionLocalOf { NoticeDesk() }
+
 /**
  * The frame every feed screen sits in: the ground, the questions it can ask, short messages, and the join step on top.
  * [bottom] keeps messages clear of a tab bar or a button, and [covered] is how much of the screen a tab bar lies over.
@@ -127,12 +136,19 @@ fun FeedFrame(feed: FeedModel, nav: Navigator, modifier: Modifier = Modifier, bo
     val host = remember { SnackbarHostState() }
     val device = LocalDevice.current
     val actions = remember(feed, nav, join, scope, device) { FeedActions(feed, nav, join, scope, host, device) }
+    val desk = LocalNoticeDesk.current
+    DisposableEffect(desk) {
+        desk.frames++
+        onDispose { desk.frames-- }
+    }
     LaunchedEffect(feed) {
         feed.notices.collect { if (it.kind == FeedProblem.Kind.SignedOut) join.run(JoinFor.Other) {} else actions.say(it.message) }
     }
     Box(modifier.fillMaxSize().background(Keepsky.colors.ground)) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) { content(actions) }
-        Messages(host, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom))
+        // A tab bar already stands on the system's own bar. Everywhere else, and over a keyboard, that has to be left free.
+        val clear = Modifier.align(Alignment.BottomCenter).imePadding().then(if (covered == 0.dp) Modifier.navigationBarsPadding() else Modifier)
+        Messages(host, clear.padding(bottom = bottom))
         JoinOverlay(join, feed, covered)
         actions.asking?.let { Ask(it, actions) }
     }
