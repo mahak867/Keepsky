@@ -190,6 +190,8 @@ data class Flight(
     val bookingCode: String? = null,
     val notes: String? = null,
     val alerts: AlertLevel = AlertLevel.All,
+    /** Your own choice about this flight's countdown on the lock screen; null follows the setting. */
+    val countdown: Boolean? = null,
     val source: FlightSource = FlightSource.Manual,
     /** Shown to the reader beside the time it was last checked: "AeroDataBox", "Sample data", "You". */
     val sourceName: String = "",

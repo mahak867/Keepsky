@@ -45,9 +45,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.keepsky.core.flight.Countdown
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.PlaneHistory
+import app.keepsky.core.flight.Settings
 import app.keepsky.core.flight.detail
 import app.keepsky.core.geo.GeoMath
 import app.keepsky.core.i18n.tr
@@ -69,8 +71,10 @@ import app.keepsky.ui.kit.LATE_MINUTES
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.Notice
 import app.keepsky.ui.kit.PillButton
+import app.keepsky.ui.kit.RowGroup
 import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.kit.SoftButton
+import app.keepsky.ui.kit.SwitchRow
 import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.premium.PremiumLock
 import app.keepsky.ui.theme.Keepsky
@@ -336,6 +340,15 @@ fun AlertsCard(level: AlertLevel, on: Boolean, onChange: (AlertLevel) -> Unit, o
             }
         }
     }
+}
+
+/** The countdown on the lock screen, for this one flight. */
+@Composable
+fun CountdownSwitch(f: Flight, settings: Settings, allowed: Boolean, onChange: (Boolean?) -> Unit) = RowGroup {
+    SwitchRow(
+        tr("Countdown on your lock screen"), allowed && Countdown.wanted(f, settings), { onChange(Countdown.choice(f, settings, it)) },
+        detail = tr("From 4 hours before you leave until you have landed"), enabled = allowed,
+    )
 }
 
 /** Who says so, and how long ago. */

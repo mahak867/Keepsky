@@ -17,6 +17,8 @@ data class Settings(
     val checkInReminder: Boolean = true,
     val earlyWarnings: Boolean = true,
     val feedAlerts: Boolean = true,
+    /** The countdown on the lock screen, for every flight you haven't chosen something else for. */
+    val countdown: Boolean = true,
     /** "system", "light" or "dark". */
     val appearance: String = "dark",
     val sampleTrips: Boolean = false,
@@ -74,6 +76,8 @@ interface FlightsModel {
     fun restore(flight: Flight)
     fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?)
     fun setAlerts(id: String, level: AlertLevel)
+    /** Shows or hides this flight's countdown whatever the setting says; null follows the setting again. */
+    fun setCountdown(id: String, on: Boolean?)
     fun searchAirports(query: String, limit: Int = 8): List<Airport>
     fun airport(code: String): Airport?
 

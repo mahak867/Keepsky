@@ -101,6 +101,7 @@ class FlightStoreTest {
         first.add(live("BA 5", T0 + hours(4)))
         first.setDetails("BA 5", " 31K ", "ABC123", "")
         first.setAlerts("BA 5", AlertLevel.Important)
+        first.setCountdown("BA 5", false)
         first.updateSettings { it.copy(useMiles = true) }
         runCurrent()
         val again = store()
@@ -109,8 +110,17 @@ class FlightStoreTest {
         val f = again.flights.first()
         assertEquals(listOf("31K", "ABC123", null), listOf(f.seat, f.bookingCode, f.notes))
         assertEquals(AlertLevel.Important, f.alerts)
+        assertEquals("swiped away before the restart", listOf(false, null), again.flights.map { it.countdown })
         assertTrue(again.state.value.settings.useMiles)
         assertEquals(EventKind.Added, f.events.first().kind)
+    }
+
+    @Test fun `saved returns when the change is on disk`() = runTest {
+        val s = store()
+        s.add(live())
+        s.setCountdown("BA 117", false)
+        s.saved()
+        assertTrue("\"countdown\":false" in files.read("flights.json").orEmpty().replace(" ", ""))
     }
 
     @Test fun `a flight already in the list keeps its id, and add says which`() = runTest {

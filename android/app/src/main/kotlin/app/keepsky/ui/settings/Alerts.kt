@@ -58,6 +58,9 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
         Group(null, tr("Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.")) {
             SwitchRow(tr("Flight alerts"), on, { v -> change { it.copy(alertsOn = v) } }, enabled = allowed)
         }
+        Group(tr("On your lock screen"), tr("Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.")) {
+            SwitchRow(tr("Countdown"), s.countdown && allowed, { v -> change { it.copy(countdown = v) } }, detail = tr("Gate, countdown and changes until you land."), enabled = allowed)
+        }
         Group(tr("Reminders")) {
             SwitchRow(tr("Check-in opens"), s.checkInReminder, { v -> change { it.copy(checkInReminder = v) } }, detail = tr("A day before you leave"), enabled = on)
             SwitchRow(tr("Boarding soon"), s.boardingReminder, { v -> change { it.copy(boardingReminder = v) } }, detail = tr("With the gate, when boarding usually starts"), enabled = on)

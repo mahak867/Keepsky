@@ -156,10 +156,13 @@ fun FlightPane(
                     Card.Plane -> PlaneCard(f, now, planState, premium)
                     Card.Timeline -> TimelineCard(f, now)
                     Card.Yours -> YourDetailsCard(f, { seat, code, notes -> flights.setDetails(f.id, seat, code, notes); device.tap(Device.Tap.Success) })
-                    Card.Alerts -> AlertsCard(
-                        f.alerts, on = state.settings.alertsOn && device.alertsAllowed.value,
-                        onChange = { flights.setAlerts(f.id, it); device.tap() }, onFix = { nav.open(Screen.Alerts) },
-                    )
+                    Card.Alerts -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+                        AlertsCard(
+                            f.alerts, on = state.settings.alertsOn && device.alertsAllowed.value,
+                            onChange = { flights.setAlerts(f.id, it); device.tap() }, onFix = { nav.open(Screen.Alerts) },
+                        )
+                        if (!FlightClock.phase(f, now).isFinished) CountdownSwitch(f, state.settings, device.alertsAllowed.value) { flights.setCountdown(f.id, it); device.tap() }
+                    }
                 }
             }
             item(key = "source") {

@@ -17,7 +17,7 @@ import java.time.Instant
  * - A source that lacks a field never wipes one we have.
  * - A schedule from a source is kept: a new one shows as a revised time and a note.
  * - An update that can't be true, or is another day's flight, is ignored with a note.
- * - Your number, seat, booking code, notes and alert choice are never touched.
+ * - Your number, seat, booking code, notes, alert and countdown choices are never touched.
  */
 object FlightReconciler {
     private const val UNKNOWN_AIRPORT = "???"
@@ -58,6 +58,7 @@ object FlightReconciler {
             bookingCode = old.bookingCode ?: new.bookingCode,
             notes = old.notes ?: new.notes,
             alerts = old.alerts,
+            countdown = old.countdown,
             divertedTo = new.divertedTo ?: old.divertedTo,
         )
         new.events.filter { it.kind == EventKind.Note }.forEach { merged = merged.withNote(it.message, now) }

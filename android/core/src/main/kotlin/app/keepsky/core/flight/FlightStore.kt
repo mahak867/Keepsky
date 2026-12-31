@@ -168,6 +168,9 @@ class FlightStore(
         scope.launch(io) { writeChanges() }
     }
 
+    /** Returns once everything is on disk, or the device refused it. */
+    suspend fun saved() = withContext(io) { writeChanges() }
+
     /** Writes the files that changed. When the device refuses (a full disk), the next change tries again. */
     private suspend fun writeChanges() {
         loaded.await()
@@ -220,7 +223,7 @@ class FlightStore(
         return sampleTrips.filter { it.id !in saved.hiddenSamples }
     }
 
-    private fun Flight.withYours(from: Flight) = copy(seat = from.seat, cabin = from.cabin, bookingCode = from.bookingCode, notes = from.notes, alerts = from.alerts)
+    private fun Flight.withYours(from: Flight) = copy(seat = from.seat, cabin = from.cabin, bookingCode = from.bookingCode, notes = from.notes, alerts = from.alerts, countdown = from.countdown)
 
     // Your flights
 
@@ -287,6 +290,8 @@ class FlightStore(
     }
 
     override fun setAlerts(id: String, level: AlertLevel) = editFlight(id) { it.copy(alerts = level) }
+
+    override fun setCountdown(id: String, on: Boolean?) = editFlight(id) { it.copy(countdown = on) }
 
     private fun editFlight(id: String, how: (Flight) -> Flight) = edit { data ->
         if (isSampleTrip(id)) {
