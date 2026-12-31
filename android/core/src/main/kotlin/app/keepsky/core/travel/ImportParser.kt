@@ -90,8 +90,9 @@ class ImportParser(private val airports: AirportDatabase, private val today: Loc
 
     /** The line of a flight and the two on each side, the likeliest first, without those that are another flight's. */
     private fun nearby(i: Int, flights: List<Int>, routeAbove: Boolean): List<Int> {
-        val before = flights.lastOrNull { it < i } ?: -9
-        val after = flights.firstOrNull { it > i } ?: (i + 9)
+        val here = flights.binarySearch(i)
+        val before = flights.getOrNull(here - 1) ?: -9
+        val after = flights.getOrNull(here + 1) ?: (i + 9)
         val above = listOf(i - 1, i - 2).filter { it > if (routeAbove) before else before + 2 }
         val below = listOf(i + 1, i + 2).filter { it < if (routeAbove) after - 2 else after }
         return listOf(i) + if (routeAbove) above + below else below + above
@@ -188,8 +189,9 @@ class ImportParser(private val airports: AirportDatabase, private val today: Loc
         if (v.length == 8 || p.params["VALUE"] == "DATE") LocalDate.parse(v.take(8), DateTimeFormatter.BASIC_ISO_DATE) to null
         else {
             val local = LocalDateTime.parse(v.removeSuffix("Z"), stamp)
-            val zone = if (v.endsWith("Z")) ZoneOffset.UTC else p.params["TZID"]?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: floating
-            local.toLocalDate() to local.atZone(zone).toInstant()
+            val zone = if (v.endsWith("Z")) ZoneOffset.UTC else p.params["TZID"].let { if (it == null) floating else CalendarZones.find(it) }
+            // A clock nobody can place gives the day only, and the person is asked for the time.
+            local.toLocalDate() to zone?.let { local.atZone(it).toInstant() }
         }
     } catch (_: DateTimeParseException) {
         null
@@ -227,7 +229,11 @@ class ImportParser(private val airports: AirportDatabase, private val today: Loc
 
         // One date past the twelfth tells how the whole file writes them.
         val written = date?.let { d -> lines.mapNotNull { slashed.find(it.getOrNull(d).orEmpty()) } }.orEmpty()
-        val dayFirst = written.none { it.groupValues[2].toInt() > 12 }
+        val dayFirst = when {
+            written.any { it.groupValues[1].toInt() > 12 } -> true
+            written.any { it.groupValues[2].toInt() > 12 } -> false
+            else -> dates.dayFirst
+        }
 
         fun day(cell: String): LocalDate? {
             val t = cell.trim()
@@ -289,7 +295,7 @@ class ImportParser(private val airports: AirportDatabase, private val today: Loc
         var row = mutableListOf<String>()
         val cell = StringBuilder()
         var quoted = false
-        fun endCell() { row += cell.toString(); cell.clear() }
+        fun endCell() { if (row.size < MAX_COLUMNS) row += cell.toString(); cell.clear() }
         fun endRow() { endCell(); if (row.size > 1 || row[0].isNotEmpty()) rows += row; row = mutableListOf() }
         var i = 0
         while (i < text.length && rows.size <= MAX_FLIGHTS + 4) {
@@ -314,6 +320,7 @@ class ImportParser(private val airports: AirportDatabase, private val today: Loc
         private const val MAX_CELL = 500
         /** Longer than any logbook. */
         const val MAX_FLIGHTS = 5_000
+        private const val MAX_COLUMNS = 200
 
         private val flightNumber = Regex("(?<![\\p{L}\\d])((?:[A-Za-z]\\d|\\d[A-Za-z]|[A-Za-z]{2})[A-Za-z]?)([\\s-]{0,3})\\d{1,4}(?![\\p{L}\\d:/])")
         private val airportCode = Regex("(?<![\\p{L}\\d])[A-Z]{3}(?![\\p{L}\\d])")

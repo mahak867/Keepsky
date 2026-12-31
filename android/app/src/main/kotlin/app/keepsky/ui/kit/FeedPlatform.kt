@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -27,7 +28,9 @@ val LocalPickedPhotos = staticCompositionLocalOf<PickedPhotos> {
  * when nobody took it, so an unfinished post isn't lost to one swipe.
  */
 class BackGuards {
-    private val guards = ArrayList<() -> Unit>()
+    private val guards = mutableStateListOf<() -> Unit>()
+    /** Something on screen waits for Back. */
+    val any: Boolean get() = guards.isNotEmpty()
 
     /** True when a screen took it. The one that came up last is asked. */
     fun handle(): Boolean {

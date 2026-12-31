@@ -48,6 +48,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -182,7 +183,7 @@ private fun Tabs(
     val opener = rememberFlightOpener()
 
     // First, so that a dialog or a sheet inside a screen hears about Back before this does.
-    backHandler(nav.canGoBack || opener.busy) { if (!opener.cancel() && !guards.handle()) nav.back() }
+    backHandler(nav.canGoBack || opener.busy || guards.any) { if (!opener.cancel() && !guards.handle()) nav.back() }
 
     val tell by rememberUpdatedState(onTop)
     LaunchedEffect(place) { tell(place.screen, place.isGlobe) }
@@ -197,7 +198,10 @@ private fun Tabs(
     CompositionLocalProvider(LocalBackGuards provides guards, LocalNoticeDesk provides desk, LocalFlightOpener provides opener) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val underBars = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-            if (maxWidth >= RAIL_FROM) {
+            val wide = maxWidth >= RAIL_FROM
+            var covered by remember { mutableStateOf(false) }
+            // A screen reader stays on the badge while it is up.
+            Box(Modifier.fillMaxSize().then(if (covered) Modifier.clearAndSetSemantics {} else Modifier)) { if (wide) {
                 Row(Modifier.fillMaxSize()) {
                     Rail(nav, feed, feedAvailable(feed))
                     Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))) {
@@ -213,8 +217,8 @@ private fun Tabs(
                 Dock(place.screen == null, nav, feed, feedAvailable(feed), Modifier.align(Alignment.BottomCenter).onSizeChanged { if (it.height > 0) barHeight = with(density) { it.height.toDp() } })
                 Snackbars(snackbars, if (place.screen == null) barHeight else underBars)
                 FlightOpeningOverlay(opener)
-            }
-            BadgeMoment(flights)
+            } }
+            BadgeMoment(flights) { covered = it }
         }
     }
 }

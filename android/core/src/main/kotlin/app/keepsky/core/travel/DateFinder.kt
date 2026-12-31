@@ -12,7 +12,8 @@ class DateFinder(private val today: LocalDate, locale: Locale = Locale.getDefaul
     /** [at] is where in the text it stands. */
     data class Found(val day: LocalDate, val time: LocalTime?, val at: IntRange)
 
-    private val dayFirst = locale.country !in setOf("US", "PH", "FM", "MH", "PW")
+    /** How this phone's country writes 3/4. */
+    val dayFirst = locale.country !in setOf("US", "PH", "FM", "MH", "PW")
 
     private val months: Map<String, Int> = buildMap {
         for (m in Month.entries) for (l in listOf(locale, Locale.ENGLISH)) for (s in listOf(TextStyle.FULL, TextStyle.SHORT)) {

@@ -44,7 +44,8 @@ class PassengerRightsTest {
         assertNotNull(f)
         assertNull(f?.amount)
         assertEquals("unknown notice still quotes the cap", 10_000, india(true)?.amount)
-        assertTrue(india(true, notice = 3.0)!!.items.any { "₹10,000" in it && "3 hours ahead" in it })
+        // Noticed 3 hours ahead, maybe told a day before that: nothing is claimed about when.
+        assertTrue(india(true, notice = 3.0)!!.items.any { "₹10,000" in it && "if you were told less than 24 hours ahead" in it })
     }
 
     @Test fun indianMealsDependOnTheFlightTime() {
