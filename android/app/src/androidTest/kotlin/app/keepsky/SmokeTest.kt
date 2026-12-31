@@ -73,6 +73,20 @@ class SmokeTest {
         press(tab("Passport"))
         waitFor(tab("Passport") and isSelected())
         shot("7-passport")
+
+        press(showing("Year in review") and hasClickAction())
+        waitFor(showing("2 of") or showing("Page 1") or hasContentDescription("Close") or back)
+        shot("10-year")
+        goBack()
+        press(showing("Year card") and hasClickAction())
+        waitFor(showing("Share year card"))
+        shot("11-year-card")
+        goBack()
+        waitFor(tab("Feed"))
+        press(tab("Feed"))
+        press(hasContentDescription("Friends") and hasClickAction())
+        waitFor(showing("Your friends"))
+        shot("12-friends")
     }
 
     private val back = hasContentDescription("Back") and hasClickAction()

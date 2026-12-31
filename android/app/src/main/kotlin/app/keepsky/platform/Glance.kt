@@ -25,7 +25,7 @@ class Glance(private val context: Context) {
         // A moment ahead, so what is about to change is drawn as it will be and not twice.
         val now = Instant.now() + Duration.ofSeconds(1)
         val allowed = lockScreen.allowed
-        val card = if (allowed) Countdown.pick(state.flights, state.settings, now)?.let { Countdown.card(it, now) } else null
+        val card = if (allowed) Countdown.pick(state.flights, state.settings, now)?.let { Countdown.card(it, now, canLookUp = state.source.canLookUp) } else null
         if (card != null) lockScreen.show(card) else lockScreen.hide()
         val placed = widgets.any
         if (placed) widgets.draw(state, now)

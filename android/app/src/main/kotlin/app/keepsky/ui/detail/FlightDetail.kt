@@ -210,7 +210,7 @@ fun FlightPane(
                             f.alerts, on = state.settings.alertsOn && device.alertsAllowed.value,
                             onChange = { flights.setAlerts(f.id, it); device.tap() }, onFix = { nav.open(Screen.Alerts) },
                         )
-                        if (!FlightClock.phase(f, now).isFinished) CountdownSwitch(f, state.settings, device.alertsAllowed.value) { flights.setCountdown(f.id, it); device.tap() }
+                        if (!FlightClock.phase(f, now).isFinished) CountdownSwitch(f, state.settings, device.countdownAllowed.value) { flights.setCountdown(f.id, it); device.tap() }
                     }
                 }
             }

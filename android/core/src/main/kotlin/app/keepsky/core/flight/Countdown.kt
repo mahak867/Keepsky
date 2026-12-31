@@ -137,7 +137,7 @@ object Countdown {
         else -> CountdownCard.Stage.BeforeBoarding
     }
 
-    fun card(f: Flight, now: Instant, device: ZoneId = ZoneId.systemDefault()): CountdownCard {
+    fun card(f: Flight, now: Instant, device: ZoneId = ZoneId.systemDefault(), canLookUp: Boolean = true): CountdownCard {
         val phase = FlightClock.phase(f, now)
         val stage = stage(f, now)
         val out = f.departure
@@ -194,7 +194,7 @@ object Countdown {
                 val at = Fmt.time(it, device)
                 if (Duration.between(it, now) > OLD) tr("Last checked %@", at) else tr("Checked %@", at)
             },
-            canCheck = f.source == FlightSource.Live && stage != CountdownCard.Stage.Landed && phase != FlightPhase.Cancelled,
+            canCheck = canLookUp && f.source == FlightSource.Live && stage != CountdownCard.Stage.Landed && phase != FlightPhase.Cancelled,
             turnsAt = turns.minOrNull() ?: (now + Duration.ofMinutes(5)),
             movesAt = if (stage == CountdownCard.Stage.InTheAir) now + step(f) else null,
             endsAt = end,

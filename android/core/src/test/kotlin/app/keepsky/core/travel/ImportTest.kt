@@ -131,6 +131,17 @@ class ImportTest {
         assertEquals(listOf("2025-03-04", "2025-03-14"), days("4/3/2025", "14/3/2025"))
     }
 
+    @Test fun withoutSuchADateTheCountryDecides() {
+        val file = "Date,From,To\n3/4/2025,LHR,JFK"
+        assertEquals("2025-04-03", parser.csv(file).single().day.toString())
+        assertEquals("2025-03-04", ImportParser(airports, today, Locale.US).csv(file).single().day.toString())
+    }
+
+    @Test fun flightsWithoutANumberAreToldApartByWhereTheyGo() {
+        val two = parser.csv("From,To,Date\nLHR,JFK,2020-01-02\nLHR,DEL,2020-01-02\nLHR,JFK,2020-01-02")
+        assertEquals(listOf(true, false), listOf(Import.key(two[0]) == Import.key(two[2]), Import.key(two[0]) == Import.key(two[1])))
+    }
+
     @Test fun readsBackWhatItWrote() {
         val f = flight().copy(seat = "12A", cabin = "Economy", notes = "=a, \"b\"\nc")
         val c = parser.csv(FlightCsv.export(listOf(f))).single()
@@ -159,6 +170,15 @@ class ImportTest {
         assertEquals("BA 117 LHR-JFK 2027-06-14", zoned.route())
         assertEquals("a folded line is one line", "23A", zoned.seat)
         assertEquals(at("2027-06-14T07:25:00Z"), zoned.departs)
+    }
+
+    @Test fun readsTheZonesOutlookNames() {
+        fun at(zone: String) = calendar("SUMMARY:BA 117 LHR to JFK", "DTSTART;TZID=$zone:20270614T135500").single()
+        assertEquals(java.time.Instant.parse("2027-06-14T08:25:00Z"), at("India Standard Time").departs)
+        assertEquals(java.time.Instant.parse("2027-06-14T12:55:00Z"), at("/citadel.org/20210210_1/Europe/London").departs)
+        val nobodyKnows = at("Customized Time Zone 2")
+        assertNull(nobodyKnows.departs)
+        assertEquals(LocalDate.of(2027, 6, 14), nobodyKnows.day)
     }
 
     @Test fun aWholeDaySaysNothingAboutTheTime() {
@@ -210,6 +230,11 @@ class ImportTest {
     }
 
     // What can be done with it
+
+    @Test(timeout = 20_000) fun aWallOfFlightNumbersIsReadInTime() {
+        assertTrue(parser.text("BA 117\n".repeat(28_000)).size <= 1)
+        assertTrue(parser.csv("From,To" + ",".repeat(2_000_000)).isEmpty())
+    }
 
     @Test fun saysWhatIsMissing() {
         val lhr = airports.airport("LHR")

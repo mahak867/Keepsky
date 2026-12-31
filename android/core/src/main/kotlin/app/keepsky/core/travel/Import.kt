@@ -91,7 +91,7 @@ object Import {
     }
 
     /** What names the flight it would become, as the store has it. Null while its airport or day is missing. */
-    fun key(c: ImportCandidate): String? = if (c.from == null || c.day == null) null else sameFlightKey(c.from, c.day, c.number)
+    fun key(c: ImportCandidate): String? = if (c.from == null || c.day == null) null else sameFlightKey(c.from, c.day, c.number, c.to)
 
     /** Live data is for flights still to come, or just gone. A logbook is taken as it is, whatever it holds. */
     private fun shouldLookUp(c: ImportCandidate, today: LocalDate, canLookUp: Boolean): Boolean {

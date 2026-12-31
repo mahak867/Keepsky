@@ -318,7 +318,7 @@ private fun earnedLine(e: EarnedLevel, flights: List<Flight>): String {
 
 /** Says once, over whatever is open, that a landing has earned a badge. An old or imported logbook earns quietly. */
 @Composable
-fun BadgeMoment(flights: FlightsModel) {
+fun BadgeMoment(flights: FlightsModel, onShow: (Boolean) -> Unit) {
     val state by flights.state.collectAsState()
     val board by rememberBoard(state.flights)
     val now by rememberNow(600_000)
@@ -330,6 +330,7 @@ fun BadgeMoment(flights: FlightsModel) {
         if (s.badgesSince == null || seen != s.badgesSeen) flights.updateSettings { it.copy(badgesSince = it.badgesSince ?: now.toEpochMilli(), badgesSeen = it.badgesSeen + seen) }
         waiting = (waiting + show).distinctBy { it.id }
     }
+    LaunchedEffect(waiting.isEmpty()) { onShow(waiting.isNotEmpty()) }
     val e = waiting.firstOrNull() ?: return
     BadgeCard(e, state.flights.firstOrNull { it.id == e.flightId }, state.settings.useMiles) { waiting = waiting.drop(1) }
 }

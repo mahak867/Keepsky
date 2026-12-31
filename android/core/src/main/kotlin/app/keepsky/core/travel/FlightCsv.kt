@@ -29,10 +29,14 @@ object FlightCsv {
         }
     }
 
+    private val afterSemicolon = Regex("(;\\s*)(?=[=+@])")
+
     private fun cell(value: String?): String {
         val v = value.orEmpty()
         // A cell that starts like a formula would run in a spreadsheet. A number such as -5 stays as it is.
         val formula = v.isNotEmpty() && (v[0] in "=+@\t\r" || v[0] == '-' && !number.matches(v))
-        return "\"${(if (formula) "'$v" else v).replace("\"", "\"\"")}\""
+        // Where a spreadsheet splits at semicolons, what follows one is a cell of its own.
+        val safe = (if (formula) "'$v" else v).replace(afterSemicolon, "$1'")
+        return "\"${safe.replace("\"", "\"\"")}\""
     }
 }

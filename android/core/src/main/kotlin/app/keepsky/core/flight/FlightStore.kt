@@ -608,7 +608,11 @@ fun isSameFlight(a: Flight, b: Flight): Boolean = sameFlightKeys(a).any(sameFlig
 /** What names a flight: where and on which day it leaves, with each of its numbers. Two that share one are the same flight. */
 fun sameFlightKeys(f: Flight): List<String> {
     val day = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
-    return listOfNotNull(f.number, f.operatingNumber).map { sameFlightKey(f.departure.airport, day, it) + if (f.isFriend) "|friend" else "" }.distinct()
+    val whose = if (f.isFriend) "|friend" else ""
+    // One from a logbook without its number is known by where it goes instead.
+    if (FlightNumber.parse(f.number) == null) return listOf(sameFlightKey(f.departure.airport, day, null, f.arrival.airport) + whose)
+    return listOfNotNull(f.number, f.operatingNumber).map { sameFlightKey(f.departure.airport, day, it, f.arrival.airport) + whose }.distinct()
 }
 
-fun sameFlightKey(from: Airport, day: LocalDate, number: String): String = "${from.code}|$day|${FlightNumber.compact(number)}"
+fun sameFlightKey(from: Airport, day: LocalDate, number: String?, to: Airport?): String =
+    if (number != null && FlightNumber.parse(number) != null) "${from.code}|$day|${FlightNumber.compact(number)}" else "${from.code}|$day|to ${to?.code}"

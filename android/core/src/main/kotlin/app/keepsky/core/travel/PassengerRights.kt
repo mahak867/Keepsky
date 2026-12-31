@@ -128,9 +128,9 @@ object PassengerRights {
             val cap = if (s.blockMinutes <= 60) 5_000 else if (s.blockMinutes <= 120) 7_500 else 10_000
             val notice = s.cancellationNoticeHours
             items += when {
-                notice == null -> tr("Compensation of up to %@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).", rupees(cap))
-                notice >= 24 -> tr("No cash compensation, because the cancellation was announced at least 24 hours ahead.")
-                else -> tr("Compensation of up to %@, or your one-way basic fare plus fuel charge if that is lower, because you were told %@ hours ahead.", rupees(cap), maxOf(0, notice.roundToInt()))
+                // What Keepsky noticed is the latest you were told, so only a long notice is certain.
+                notice == null || notice < 24 -> tr("Compensation of up to %@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).", rupees(cap))
+                else -> tr("No cash compensation, because the cancellation was announced at least 24 hours ahead.")
             }
             if (notice == null || notice < 24) amount = cap
             items += tr("Meals and refreshments while you wait at the airport for the replacement flight.")

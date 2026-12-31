@@ -53,7 +53,8 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
         }
 
         private fun pace(flight: Flight, now: Instant): Duration? {
-            val leaves = flight.departure.best
+            // As the countdown has it, so there is news for a card that is already up.
+            val leaves = minOf(flight.departure.best, flight.departure.scheduled)
             val over = maxOf(flight.arrival.best, flight.arrival.scheduled) + HOURLY
             return when {
                 flight.isSample || flight.phase == FlightPhase.Cancelled || now > over -> null

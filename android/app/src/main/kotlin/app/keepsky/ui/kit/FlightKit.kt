@@ -130,11 +130,11 @@ fun spokenFlight(f: Flight, now: Instant): String = listOfNotNull(
 ).joinToString(". ")
 
 /** Text a friend can read. The seat and booking code are left out on purpose. */
-fun shareText(f: Flight, now: Instant): String = buildString {
+fun shareText(f: Flight, now: Instant, lasting: Boolean = false): String = buildString {
     val out = f.departure
     val into = f.arrival
     append("${f.number} ${out.airport.code} → ${into.airport.code}\n")
-    append(statusLook(f, now).text).append(" · ").append(nextLine(f, now)).append('\n')
+    if (!lasting) append(statusLook(f, now).text).append(" · ").append(nextLine(f, now)).append('\n')
     append(tr("Departs %@ %@ %@", clock(out), Fmt.zoneLabel(out.best, out.airport.zone, out.airport.place), Fmt.day(out.best, out.airport.zone)))
     out.gate?.let { append(" · ").append(tr("Gate %@", it)) }
     append('\n').append(tr("Arrives %@ %@", clock(into), Fmt.zoneLabel(into.best, into.airport.zone, into.airport.place)))

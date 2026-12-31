@@ -105,6 +105,13 @@ class WidgetFacesTest {
         assertEquals(listOf("f1", "b", "c"), FlightPick.pickable(listOf(later, landed, old, f), T0 + hours(1)).map { it.id })
     }
 
+    @Test fun `a flight on its way to another airport stays the one that matters`() {
+        val away = f.reported(FlightPhase.Diverted).copy(divertedTo = BOS)
+        val later = flight(id = "b", departs = T0 + hours(30))
+        assertEquals("f1", FlightPick.featured(listOf(later, away), T0 + hours(4))?.id)
+        assertEquals("b", FlightPick.featured(listOf(later, away), T0 + hours(12))?.id)
+    }
+
     // Today's trip
 
     private val delhi = flight(id = "1", number = "BA 142", from = LHR, to = DEL)

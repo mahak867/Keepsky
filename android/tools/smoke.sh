@@ -13,9 +13,26 @@ adb shell settings put global hide_error_dialogs 1
 adb install -r -g "$app"
 adb install -r -g "$tests"
 mkdir -p out/shots
+: > out/smoke.txt
 adb logcat -c
-adb shell am instrument -w "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee out/smoke.txt || true
-adb pull "/sdcard/Android/data/$package/files/shots/." out/shots || true
-adb logcat -d -b crash | tee out/shots/crash.txt | head -80
+
+# One class at a time, each with its pictures fetched at once: an emulator that drops off later can't take them along.
+# It sometimes does, for reasons of its own, and then the class gets one more try after a restart.
+run() {
+  timeout 420 adb shell am instrument -w -e class "app.keepsky.$1" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee "out/$1.txt" || true
+  timeout 60 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots || true
+}
+for class in SmokeTest GlanceTest; do
+  run "$class"
+  if ! timeout 20 adb shell true; then
+    echo "The emulator went offline during $class; trying once more."
+    timeout 20 adb reconnect offline || true
+    timeout 120 adb wait-for-device || true
+    run "$class"
+  fi
+  cat "out/$class.txt" >> out/smoke.txt
+done
+timeout 30 adb logcat -d -b crash > out/shots/crash.txt || true
+head -80 out/shots/crash.txt
 # `am instrument` ends with success even when a test failed, so its words decide.
-grep -q '^OK (' out/smoke.txt
+[ "$(grep -c '^OK (' out/smoke.txt)" = 2 ]

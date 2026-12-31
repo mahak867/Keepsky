@@ -25,6 +25,7 @@ import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.PrimaryButton
+import app.keepsky.ui.kit.SoftButton
 import app.keepsky.ui.kit.SwitchRow
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
@@ -39,6 +40,7 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
     val premium by plan.state.collectAsState()
     val device = LocalDevice.current
     val allowed by device.alertsAllowed
+    val counts by device.countdownAllowed
     val s = state.settings
     val on = s.alertsOn && allowed
     fun change(how: (Settings) -> Settings) = flights.updateSettings(how)
@@ -59,7 +61,9 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
             SwitchRow(tr("Flight alerts"), on, { v -> change { it.copy(alertsOn = v) } }, enabled = allowed)
         }
         Group(tr("On your lock screen"), tr("Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.")) {
-            SwitchRow(tr("Countdown"), s.countdown && allowed, { v -> change { it.copy(countdown = v) } }, detail = tr("Gate, countdown and changes until you land."), enabled = allowed)
+            SwitchRow(tr("Countdown"), s.countdown && counts, { v -> change { it.copy(countdown = v) } }, detail = tr("Gate, countdown and changes until you land."), enabled = counts)
+            // Only this kind is off there. When all are, the card at the top says so.
+            if (allowed && !counts) SoftButton(tr("Allow it in your phone's settings"), device::openAlertSettings, Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s))
         }
         Group(tr("Reminders")) {
             SwitchRow(tr("Check-in opens"), s.checkInReminder, { v -> change { it.copy(checkInReminder = v) } }, detail = tr("A day before you leave"), enabled = on)

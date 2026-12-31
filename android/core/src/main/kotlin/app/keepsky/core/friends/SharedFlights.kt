@@ -4,6 +4,7 @@ import app.keepsky.core.data.AirlineDirectory
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.FlightNumber
 import app.keepsky.core.flight.Settings
+import app.keepsky.core.geo.distanceKm
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Endpoint

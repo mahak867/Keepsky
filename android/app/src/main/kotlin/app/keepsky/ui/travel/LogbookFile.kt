@@ -64,5 +64,5 @@ fun ImportLink(nav: Navigator, modifier: Modifier = Modifier) = RowGroup(modifie
 @Composable
 fun CalendarButton(f: Flight, now: Instant, modifier: Modifier = Modifier) {
     val device = LocalDevice.current
-    SoftButton(tr("Add to Calendar"), { device.addToCalendar(CalendarEvent.of(f, shareText(f, now))) }, modifier.fillMaxWidth(), Icons.Rounded.CalendarMonth)
+    SoftButton(tr("Add to Calendar"), { device.addToCalendar(CalendarEvent.of(f, shareText(f, now, lasting = true))) }, modifier.fillMaxWidth(), Icons.Rounded.CalendarMonth)
 }
