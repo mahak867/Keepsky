@@ -64,6 +64,7 @@ struct SkyWorldView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var position: MapCameraPosition
     @State private var camera: SkyMapCamera?
+    @State private var towns: SkyTownLights?
 
     init(sightings: [SkySighting], trails: SkyTrails, observer: Coord, facing: Double?, now: Date, focusID: String?, onSelect: @escaping (String) -> Void) {
         self.sightings = sightings; self.trails = trails; self.observer = observer; self.facing = facing; self.now = now
@@ -82,7 +83,7 @@ struct SkyWorldView: View {
     }
 
     var body: some View {
-        let sun = SkyChart.sun(observer: observer, date: now)
+        let sun = SkyChart.sun(observer: observer, date: now), night = Self.night(sun.elevationDeg)
         GeometryReader { box in
             MapReader { proxy in
                 Map(position: $position, interactionModes: [.pan, .zoom, .rotate, .pitch]) {
@@ -98,12 +99,12 @@ struct SkyWorldView: View {
             .overlay {
                 if let camera {
                     // Apple's pictures are always taken by day, so evening and night are laid over them.
-                    Color(red: 0.01, green: 0.03, blue: 0.1).opacity(0.62 * max(0, min(1, (4 - sun.elevationDeg) / 14))).allowsHitTesting(false)
-                    SkyTrailLines(sightings: sightings, trails: trails, camera: camera, now: now, focusID: focusID, place: place).allowsHitTesting(false)
+                    Color(red: 0.01, green: 0.03, blue: 0.1).opacity(0.76 * max(0, min(1, (4 - sun.elevationDeg) / 14))).allowsHitTesting(false)
+                    SkyTrailLines(sightings: sightings, trails: trails, camera: camera, now: now, focusID: focusID, night: night, place: place).allowsHitTesting(false)
                     SkyAirScene(camera: camera, planes: sightings.map { s in
                         SkyAirScene.Craft(id: s.id, at: place(s), track: s.plane.trackDeg ?? 0, climb: Self.climb(s.plane), model: SkyPlaneModel.name(s.plane.typeCode),
                                           chosen: s.id == focusID, yours: s.route?.isYours == true)
-                    }, sun: sun, weather: weather)
+                    }, sun: sun, weather: weather, towns: towns)
                     .allowsHitTesting(false)
                     if weather.rain > 0.02 { SkyRainGlass(rain: weather.rain, still: reduceMotion || ScreenshotScenario.calmMotion).allowsHitTesting(false) }
                     SkyNames(sightings: sightings, camera: camera, focusID: focusID, place: place, onSelect: onSelect)
@@ -112,6 +113,22 @@ struct SkyWorldView: View {
         }
         .frame(height: 520)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .task(id: townsKey(night)) { await lightTowns(night) }
+    }
+
+    /// 0 while the sun is up, 1 once it is well down.
+    static func night(_ up: Double) -> Double { max(0, min(1, (3 - up) / 8)) }
+
+    /// Changes when it gets dark, and when someone has gone far enough to see other towns.
+    private func townsKey(_ night: Double) -> String {
+        night > 0 ? "\(Int((observer.lat * 5).rounded()))|\(Int((observer.lon * 5).rounded()))" : "day"
+    }
+
+    private func lightTowns(_ night: Double) async {
+        guard night > 0 else { return }
+        let o = observer
+        let found = await Task.detached(priority: .userInitiated) { SkyTownLights.around(o) }.value
+        if !Task.isCancelled { towns = found }
     }
 
     static func climb(_ p: SkyPlane) -> Double {
@@ -143,6 +160,7 @@ private struct SkyTrailLines: View {
     var camera: SkyMapCamera
     var now: Date
     var focusID: String?
+    var night: Double
     var place: (SkySighting) -> SkyMapCamera.Point
 
     var body: some View {
@@ -160,7 +178,7 @@ private struct SkyTrailLines: View {
                 for i in 1..<max(1, way.count) {
                     let k = Double(i) / Double(way.count)
                     var p = Path(); p.move(to: way[i - 1]); p.addLine(to: way[i])
-                    g.stroke(p, with: .color((chosen ? Color(red: 0.6, green: 0.84, blue: 1) : .white).opacity(k * k * (chosen ? 0.95 : 0.7))), style: StrokeStyle(lineWidth: (chosen ? 4 : 2.6) * k, lineCap: .butt))
+                    g.stroke(p, with: .color((chosen ? Color(red: 0.6, green: 0.84, blue: 1) : .white).opacity(k * k * (chosen ? 0.95 : 0.7 + 0.2 * night))), style: StrokeStyle(lineWidth: (chosen ? 4 : 2.6) * k, lineCap: .butt))
                 }
             }
         }
@@ -247,6 +265,7 @@ struct SkyAirScene: UIViewRepresentable {
     var planes: [Craft]
     var sun: (azimuthDeg: Double, elevationDeg: Double)
     var weather: SkyWeather
+    var towns: SkyTownLights?
     /// One plane on the whole screen: how wide it is, in points.
     var wide: Double?
 
@@ -260,6 +279,8 @@ struct SkyAirScene: UIViewRepresentable {
         v.scene = context.coordinator.scene
         v.pointOfView = context.coordinator.eye
         v.isUserInteractionEnabled = false
+        // The blinking lights redraw it all night, and 30 a second is smooth enough for them.
+        v.preferredFramesPerSecond = 30
         return v
     }
 
@@ -291,6 +312,8 @@ struct SkyAirScene: UIViewRepresentable {
         private let sun = SCNNode(), clouds = SCNNode()
         private var crafts: [String: (body: SCNNode, shade: SCNNode, model: String?, length: Double)] = [:]
         private var lit = "", cloudy = -1.0
+        private let ground = SCNNode()
+        private var lampsFor: Coord?
 
         init() {
             eye.camera = SCNCamera()
@@ -299,7 +322,7 @@ struct SkyAirScene: UIViewRepresentable {
             eye.camera?.wantsHDR = false
             sun.light = SCNLight()
             sun.light?.type = .directional
-            for n in [eye, sun, clouds] { scene.rootNode.addChildNode(n) }
+            for n in [eye, sun, clouds, ground] { scene.rootNode.addChildNode(n) }
         }
 
         func show(_ s: SkyAirScene) {
@@ -316,6 +339,8 @@ struct SkyAirScene: UIViewRepresentable {
             let to = SIMD3<Double>(sin(a) * cos(e), sin(e), -cos(a) * cos(e)), day = max(0, min(1, (up + 4) / 12)) * (1 - 0.86 * s.weather.rain)
             light(up: up, towards: to, rain: s.weather.rain)
             hangClouds(s.weather)
+            lightGround(s.towns, night: SkyWorldView.night(up) * (1 - 0.35 * s.weather.rain))
+            let lamps = max(0, min(1, (8 - up) / 9)), still = UIAccessibility.isReduceMotionEnabled || ScreenshotScenario.calmMotion
 
             for id in crafts.keys where !s.planes.contains(where: { $0.id == id }) {
                 if let c = crafts.removeValue(forKey: id) { c.body.removeFromParentNode(); c.shade.removeFromParentNode() }
@@ -329,6 +354,7 @@ struct SkyAirScene: UIViewRepresentable {
                 if c.model != p.model, let name = p.model, let made = SkyPlaneModel.node(name, accent: SkyAirScene.accent(id: p.id, yours: p.yours)) {
                     c.body.childNodes.forEach { $0.removeFromParentNode() }
                     c.body.addChildNode(made.node); c.model = name; c.length = made.length
+                    SkyPlaneLights.fit(made.node, model: name)
                     let g = SCNPlane(width: 88, height: 88), mat = SCNMaterial()
                     mat.lightingModel = .constant; mat.diffuse.contents = UIImage(named: "\(name)-shadow.png"); mat.isDoubleSided = true; mat.writesToDepthBuffer = false; mat.readsFromDepthBuffer = false
                     g.materials = [mat]; c.shade.childNodes.forEach { $0.removeFromParentNode() }
@@ -341,6 +367,9 @@ struct SkyAirScene: UIViewRepresentable {
                 let t = p.track * .pi / 180, turn = atan2(-cos(t), -sin(t))
                 c.body.position = v(p.at); c.body.scale = SCNVector3(k, k, k)
                 c.body.simdOrientation = simd_quatf(angle: Float(turn), axis: [0, 1, 0]) * simd_quatf(angle: Float(-p.climb * .pi / 180), axis: [0, 0, 1])
+                if let plane = c.body.childNodes.first {
+                    SkyPlaneLights.set(plane, strength: lamps, size: max(12, min(64, points * 0.24)), scale: points / c.length, still: still)
+                }
                 let lift = p.at.up / max(to.y, 0.34)
                 c.shade.position = SCNVector3(p.at.east - to.x * lift, 0.05, -p.at.north - to.z * lift); c.shade.scale = SCNVector3(k, 1, k)
                 c.shade.eulerAngles.y = Float(turn); c.shade.opacity = CGFloat(0.5 * day); c.shade.isHidden = c.model == nil || day < 0.04
@@ -359,6 +388,55 @@ struct SkyAirScene: UIViewRepresentable {
             scene.lightingEnvironment.intensity = CGFloat(2.4 - 0.9 * bright)
         }
 
+
+        /// The towns round here: a soft glow on the land, and in it every lamp as a point that stays about a pixel wide.
+        private func lightGround(_ towns: SkyTownLights?, night: Double) {
+            ground.isHidden = towns == nil || night <= 0
+            if ground.opacity != CGFloat(night) { ground.opacity = CGFloat(night) }
+            guard let towns, night > 0, lampsFor != towns.origin else { return }
+            lampsFor = towns.origin
+            ground.childNodes.forEach { $0.removeFromParentNode() }
+
+            var px = [UInt8](repeating: 0, count: towns.side * towns.side * 4)
+            for i in 0..<(towns.side * towns.side) {
+                let a = Double(towns.glow[i]) * 0.42
+                px[i * 4] = UInt8(a); px[i * 4 + 1] = UInt8(a * 0.63); px[i * 4 + 2] = UInt8(a * 0.32); px[i * 4 + 3] = UInt8(a)
+            }
+            let wide = CGFloat(towns.reach * 2), plane = SCNPlane(width: wide, height: wide), soft = Self.flat()
+            soft.diffuse.contents = Self.picture(&px, towns.side, towns.side)
+            plane.materials = [soft]
+            let glow = SCNNode(geometry: plane)
+            glow.eulerAngles.x = -.pi / 2; glow.renderingOrder = -12
+            ground.addChildNode(glow)
+
+            guard !towns.points.isEmpty else { return }
+            var places: [SCNVector3] = [], colours: [Float] = []
+            places.reserveCapacity(towns.points.count); colours.reserveCapacity(towns.points.count * 4)
+            for p in towns.points {
+                places.append(SCNVector3(p.east, 0.02, -p.north))
+                colours.append(1)
+                colours.append(0.60 + 0.30 * p.warmth)
+                colours.append(0.26 + 0.52 * p.warmth)
+                colours.append(min(1, 0.22 + 0.9 * p.strength))
+            }
+            let colour = SCNGeometrySource(data: colours.withUnsafeBufferPointer { Data(buffer: $0) }, semantic: .color, vectorCount: places.count, usesFloatComponents: true,
+                                           componentsPerVector: 4, bytesPerComponent: 4, dataOffset: 0, dataStride: 16)
+            let each = SCNGeometryElement(indices: (0..<places.count).map { UInt32($0) }, primitiveType: .point)
+            each.pointSize = 0.07; each.minimumPointScreenSpaceRadius = 0.9; each.maximumPointScreenSpaceRadius = 2.6
+            let all = SCNGeometry(sources: [SCNGeometrySource(vertices: places), colour], elements: [each])
+            all.materials = [Self.flat()]
+            let lamps = SCNNode(geometry: all)
+            lamps.renderingOrder = -11
+            ground.addChildNode(lamps)
+        }
+
+        /// Paint that lies on the land: no light of its own to work out, and nothing hides behind it.
+        private static func flat() -> SCNMaterial {
+            let m = SCNMaterial()
+            m.lightingModel = .constant; m.blendMode = .alpha; m.isDoubleSided = true
+            m.writesToDepthBuffer = false; m.readsFromDepthBuffer = false
+            return m
+        }
 
         nonisolated static func picture(_ px: inout [UInt8], _ w: Int, _ h: Int) -> UIImage {
             let info = CGImageAlphaInfo.premultipliedLast.rawValue

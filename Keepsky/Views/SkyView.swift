@@ -1138,11 +1138,15 @@ enum SkyShot {
         ScreenshotScenario.isActive && UserDefaults.standard.bool(forKey: "keepsky.shot.skylist")
     }
 
-    /// `-keepsky.shot.skyday YES` puts the sample sky in the middle of the local afternoon, whatever the time is.
+    /// `-keepsky.shot.skyday YES` puts the sample sky in the middle of the local afternoon, whatever the time is, and
+    /// `-keepsky.shot.skynight YES` in the middle of the night.
     static var day: Date? {
-        guard ScreenshotScenario.isActive, UserDefaults.standard.bool(forKey: "keepsky.shot.skyday") else { return nil }
+        let night = UserDefaults.standard.bool(forKey: "keepsky.shot.skynight")
+        guard ScreenshotScenario.isActive, night || UserDefaults.standard.bool(forKey: "keepsky.shot.skyday") else { return nil }
         let start = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 / 86_400).rounded(.down) * 86_400)
-        return (0..<48).map { start.addingTimeInterval(Double($0) * 1_800) }.last { SkyChart.sun(observer: SkySample.observer, date: $0).elevationDeg > 21 }
+        let times = (0..<48).map { start.addingTimeInterval(Double($0) * 1_800) }
+        if night { return times.last { SkyChart.sun(observer: SkySample.observer, date: $0).elevationDeg < -20 } }
+        return times.last { SkyChart.sun(observer: SkySample.observer, date: $0).elevationDeg > 21 }
     }
 
     /// `-keepsky.shot.skygroup military` (or airliner, business, private, helicopter) picks that filter chip.

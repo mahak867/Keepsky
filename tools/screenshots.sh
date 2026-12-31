@@ -102,6 +102,9 @@ shot follow-02-airdropped-flight-light light -keepsky.shot.tab flights -keepsky.
 shot sky-01-whats-that-plane dark -keepsky.shot.tab flights -keepsky.shot.sky YES
 shot sky-02-whats-that-plane-light light -keepsky.shot.tab flights -keepsky.shot.sky YES
 shot sky-08-day light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES
+shot sky-12-night dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skynight YES
+shot sky-12-night-near dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skynight YES -keepsky.shot.skyfar 45000
+shot sky-12-night-plane dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skynight YES -keepsky.shot.skydetail VLA12
 shot sky-08-near light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyfar 45000
 WAIT=40 shot sky-10-glass light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail VLA12
 shot sky-10-glass-heli light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail CTLIF
