@@ -103,6 +103,9 @@ const SHOTS: Shot[] = [
   ["77-sky3", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 100_000 }).catch(() => console.log("SHOT sky3: not ready in time")); await p.waitForTimeout(3000); }],
   ["78-sky3-plane", "/sky", async (p) => { await p.locator(".sky3[data-ready]").waitFor({ timeout: 100_000 }).catch(() => console.log("SHOT sky3: not ready in time")); await p.locator("[data-plane]").first().click(); await p.waitForTimeout(5000); }],
   ["76-gloss-dock", "/feed", async (p) => { await real(p); await p.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Sky" }).hover(); await p.waitForTimeout(700); }],
+  ["80-privacy", "/privacy"],
+  ["81-privacy-table", "/privacy", async (p) => { await p.locator("#other-services-the-apps-ask").evaluate((e) => e.scrollIntoView()); await p.waitForTimeout(900); }],
+  ["82-support", "/support"],
   ["15-empty", "/", async (p) => { await p.evaluate(() => localStorage.setItem("contrail.settings", JSON.stringify({ samplesHidden: true }))); await p.reload(); await p.waitForTimeout(600); }],
 ];
 async function real(p: Page) {

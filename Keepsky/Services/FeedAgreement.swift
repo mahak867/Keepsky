@@ -4,7 +4,7 @@ import Foundation
 /// 1.2). The agreed version is kept in `AppSettings.feedRulesAgreed`; pure, so the version check is unit-tested.
 enum FeedAgreement {
     /// Bump when the rules change enough that everyone should read and agree to them again.
-    static let rulesVersion = 1
+    static let rulesVersion = 2
 
     /// True when the rules sheet has to show before posting or commenting.
     /// - Parameters:
@@ -41,6 +41,8 @@ enum FeedAgreement {
                  text: String(localized: "There is zero tolerance for objectionable content and abusive users. Posts and comments that break these rules are removed, and the accounts that post them are banned, usually within 24 hours of a report.")),
             Rule(id: 4, symbol: "flag",
                  text: String(localized: "Report a post from its ••• menu, or a comment by touching and holding it. Block anyone you don't want to see: you won't see their posts or comments, and they won't see yours.")),
+            Rule(id: 5, symbol: "person.crop.circle.badge.exclamationmark",
+                 text: String(localized: "Nobody under 13 may use the feed.")),
         ]
     }
 }

@@ -8,6 +8,8 @@ on:
     types: [opened, synchronize, reopened, labeled]
     paths:
       - 'web/**'
+      - 'docs/PRIVACY.md'
+      - 'docs/SUPPORT.md'
       - 'backend/src/**'
       - 'backend/migrations/**'
       - 'Keepsky/Resources/airports.json'
@@ -16,6 +18,8 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'docs/PRIVACY.md'
+      - 'docs/SUPPORT.md'
       - '.github/workflows/web-tests.yml'
   workflow_dispatch:
     inputs:

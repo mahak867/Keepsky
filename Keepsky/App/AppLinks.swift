@@ -6,9 +6,9 @@ import Foundation
 /// and support URLs, and App Review checks that they open.
 enum AppLinks {
     /// The online copy of the privacy policy (docs/PRIVACY.md with its placeholders filled in).
-    static let privacyPolicy: URL = URL(string: "https://mahakf.xyz/keepsky/privacy")!
+    static let privacyPolicy: URL = URL(string: "https://keepsky.mahakf.xyz/privacy")!
     /// The support page: contact details and the feed server's address.
-    static let support: URL = URL(string: "https://mahakf.xyz/keepsky/support")!
+    static let support: URL = URL(string: "https://keepsky.mahakf.xyz/support")!
     /// The Keepsky server a new install uses for the flight feed, friends and live pages: the web app's own address, so
     /// the app and keepsky.mahakf.xyz share one feed. Its Worker passes `/v1`, `/ph` and `/s` on to the server
     /// (web/worker/index.ts, backend/). This is the only place the address is written; empty means no server until

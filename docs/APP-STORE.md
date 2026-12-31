@@ -1,26 +1,46 @@
 # Releasing Keepsky on the App Store
 
-A checklist for the first public release, written for building without owning a Mac. Work top to bottom. Items marked **(code)** need a change in the app before you submit; everything else is setup or typing into App Store Connect.
+Everything for the first public release, written for building without owning a Mac. Section 1 is the owner's list; the rest is what each step needs, ready to paste.
 
-Apple's rules change; links to the source pages are at the end. Re-check anything marked "check" on the day you submit.
+Checked against Apple's pages on December 31, 2026. Apple's rules change: the pages are linked at the end, so look again on the day you submit.
 
-## 1. Fix before you submit
+**What 1.0 is:** the iPhone and iPad app. Free, no purchases, Premium off. The Mac app, the Apple Watch app and Apple Wallet passes are left for later (section 10).
 
-These would most likely get the app rejected, or are needed for the public feed to work.
+## 1. What only the owner can do
 
-- [x] **(code) Privacy policy inside the app.** Guideline 5.1.1(i) wants the link in App Store Connect *and* "within the app in an easily accessible manner". Settings › About › Privacy policy, the feed's account menu and the feed rules open a native Privacy policy screen (`Keepsky/Views/PrivacyPolicyView.swift`, the same policy in plain language), which links to the online copy.
-- [x] **(code) Contact details for the feed.** Guideline 1.2 requires "published contact information so users can easily reach you" in apps with user posts. Settings › About has Contact the developer and Support website; the feed's account menu has Contact or report a problem (a new mail).
-- [x] **(code) Feed rules people agree to.** Before a first post, comment or display name, the feed shows its rules (section 9) with an I agree button. The agreed version is kept per device (`FeedAgreement.rulesVersion`; bump it when the rules change and everyone is asked again). The rules can be read again from the feed's account menu.
-- [ ] **Fill in `Keepsky/App/AppLinks.swift`.** The privacy policy URL, support URL and contact address the app shows. Publish PRIVACY.md (placeholders filled in) and a support page at those addresses, and use the same URLs in App Store Connect.
-- [x] **(code) A server from the first start.** A new install uses `AppLinks.publicServer` (`https://keepsky.mahakf.xyz`, the web app's address) for the flight feed, friends and live pages. Personal sync stays off until someone turns it on in Settings › Sync and email import, where they can also pick their own server or none.
-- [ ] **Let the app through on that address.** `web/worker/index.ts` answers 403 to every request that changes something without a browser's `Origin` header, and the app sends none, so today the app can read the feed there but not make an account, post, like, connect with friends or start a live page. Allow `/v1/` requests that carry no `Origin`, no `Sec-Fetch-Site` and no session cookie (nothing a website could forge), and test one post from the app. Or set `AppLinks.publicServer` to the backend Worker's own address.
-- [ ] **Run the public feed server.** Set `FEED_SECRET` and `MOD_TOKEN` on it ([backend/README.md](../backend/README.md)). A free D1 database holds roughly 1,500 feed photos; bind an R2 bucket before launch if you expect more.
-- [ ] **Answer reports quickly.** Guideline 1.2 asks for "timely responses". Check `GET /v1/mod/queue` at least daily (Apple reviewers commonly expect action within 24 hours) and suspend accounts that post abuse.
-- [ ] **Permission to use the data feeds (guideline 5.2.2).** adsb.fi open data and OpenSky allow personal, non-commercial use; adsb.lol's terms for apps aren't confirmed (it is off by default). Keep Keepsky free with no ads or purchases, keep the credits and links, and ideally get a short written OK from adsb.fi and OpenSky that a free App Store app is fine. AeroDataBox and the FAA NOTAM API use each person's own key, so their terms apply to that person.
-- [ ] **App name.** Names are unique on the App Store. Check "Keepsky" is free when you create the app record; have a fallback ready, such as "Keepsky Flight Tracker".
-- [ ] **Watch app.** The default project doesn't embed the watch app. To ship it, generate with `--with-watch` (section 3) and provide Apple Watch screenshots. Otherwise leave it out for 1.0.
+In this order. Nobody else can do these, and no workflow does them.
 
-Already in place (verified in the code): in-app account deletion for the feed (Flight feed › account menu › Delete my feed account, guideline 5.1.1(v)); report and block from every post (its ••• menu) and every comment (touch and hold, or swipe to report); a word filter on the server plus automatic hiding after 3 reports; airlines shown as two-letter code tiles, never logos; no ads, analytics, tracking SDKs or in-app purchases; privacy manifests for every target; usage descriptions for every permission the app asks for.
+1. **Join the Apple Developer Program.** 99 USD a year, at developer.apple.com/programs/enroll, from a browser or the Apple Developer app (section 2).
+2. **Reserve the name.** App Store Connect › Apps › + › New App: platform iOS, name Keepsky, your bundle ID, SKU `keepsky-ios`. The form says at once if the name is taken (section 5).
+3. **Make the API key.** App Store Connect › Users and Access › Integrations › Team Keys, role Admin; download the `.p8` once and save it as a GitHub secret with its two IDs (section 4).
+4. **Settle the data permissions.** Get a written yes from adsb.fi and OpenSky for a public App Store app, or have both switched off by default before the upload ([DATA-SOURCES.md](DATA-SOURCES.md)).
+5. **Put the pages online.** The website's build turns [PRIVACY.md](PRIVACY.md) and [SUPPORT.md](SUPPORT.md) into keepsky.mahakf.xyz/privacy and /support. Read them, say yes, open both on a phone, and send a test mail to keepsky@mahakf.xyz.
+6. **Try the app on a real iPhone.** This has never been done. Run the release workflow, install the build through TestFlight and go through the list in section 5.
+7. **Fill in App Store Connect and press Submit.** Paste section 6, upload the pictures from section 7, answer the EU trader question, choose "Manually release this version".
+8. **Look at the reports every day.** From the day the feed is open, read the moderation queue daily, act within 24 hours and answer the mail. If nobody can for a while, switch the feed off.
+
+## Before you submit: the checklist
+
+**Must be true, or the app is likely to be sent back**
+
+- [x] **(code) A server from the first start.** A new install uses `AppLinks.publicServer` (`https://keepsky.mahakf.xyz`) for the feed, friends, comparing and live pages. Sync stays off until someone turns it on.
+- [x] **(code) The app is let through on that address.** `web/worker/index.ts` accepts `/v1/` requests that carry the device's own key and nothing a browser adds. Once it is online, test a post, a report and a live page from a real iPhone.
+- [ ] **Live planes: permission or off (guideline 5.2.2).** Apple asks that an app is "specifically permitted" to use a service, and may ask for proof. adsb.fi's open data is for personal, non-commercial use, and OpenSky wants a written licence for a live product. Both are on by default today. Until this is settled, the Sky page, the live dot on the map, "What's that plane?" and the recorded track have no source that a public app may use. If the answer is no, switch both off by default, and hide the Sky page or say on it plainly that live planes are off. Leave the optional paragraph (section 6) and the sky pictures out.
+- [ ] **Real flights need the person's own AeroDataBox key.** Without one the app shows made-up flights marked Demo. The store text says so near the top. A reviewer may still ask why the main feature needs a key from somewhere else, so make sure that the demo trip shows everything.
+- [ ] **Policy and support pages online**, and the same addresses in App Store Connect. The app links to `https://keepsky.mahakf.xyz/privacy` and `https://keepsky.mahakf.xyz/support`.
+- [x] **(code) The policy inside the app matches PRIVACY.md** (`Keepsky/Views/PrivacyPolicyView.swift`). Change both together.
+- [x] **(code) Contacts and Device ID in `Keepsky/PrivacyInfo.xcprivacy`** (section 6, App Privacy).
+- [x] **(code) The location question names adsb.fi**, as guideline 5.1.2(i) asks.
+- [ ] **The server is ready:** `FEED_SECRET` and `MOD_TOKEN` are set, every migration in `backend/migrations` is applied, and you can open the moderation queue. D1's free plan holds roughly 1,500 feed photos; bind an R2 bucket if you expect more.
+- [ ] **Built with a current SDK.** Since April 28, 2026 uploads must use Xcode 26 or later. The workflow picks the newest released Xcode on the runner.
+
+**Should be done**
+
+- [ ] Public holidays come from an API version whose maker ends it on January 31, 2027 (DATA-SOURCES.md, Nager.Date).
+- [ ] Aircraft photos: find out each photo's licence, or hide them (DATA-SOURCES.md).
+- [ ] Store pictures: take them again, now that the sample flights use codes no airline holds (XX, YY, ZZ, X0).
+
+**Already in the app** (checked in the code): delete the feed account in the app; report and block on posts, comments and people; a word filter; hiding after 3 reports; rules people agree to before the first post, comment or name; a privacy policy and contact in Settings and in the feed's menu; no airline logos; no ads, analytics, tracking or purchases; a privacy manifest in every target; a usage text for every permission.
 
 ## 2. Apple Developer Program
 
@@ -30,7 +50,7 @@ Already in place (verified in the code): in-app account deletion for the feed (F
 
 ## 3. Bundle ID, App Group and signing
 
-1. In `Config/Base.xcconfig` set `BUNDLE_PREFIX` to a reverse domain you own or a unique one (for example `com.yourname`), and `DEVELOPMENT_TEAM` to your 10-character Team ID (Membership page on developer.apple.com).
+1. Pick a `BUNDLE_PREFIX`: a reverse domain you own (for example `com.yourname`). It can't be changed once a build is uploaded. Note your 10-character Team ID (Membership page on developer.apple.com). The release workflow takes both as settings (section 4), so `Config/Base.xcconfig` can stay as it is; on a Mac of your own, set `BUNDLE_PREFIX` and `DEVELOPMENT_TEAM` there.
 2. That gives these IDs. Register them in Certificates, Identifiers & Profiles (works in a browser):
 
    | Target | Bundle ID |
@@ -42,56 +62,51 @@ Already in place (verified in the code): in-app account deletion for the feed (F
 
    Turn on **App Groups** for each and create the group `group.<prefix>.keepsky`. Turn on **Time Sensitive Notifications** for the app.
 3. Generate the project for a paid account (no `--free-apple-id`): `python3 tools/gen_xcodeproj.py`, or `python3 tools/gen_xcodeproj.py --with-watch` to ship the watch app. This uses `Config/Keepsky.entitlements` (App Group plus Time Sensitive).
-4. Version and build: `MARKETING_VERSION` (1.0) and `CURRENT_PROJECT_VERSION` (1) live in `tools/gen_xcodeproj.py` and `project.yml`. Every upload needs a higher build number; in CI pass `CURRENT_PROJECT_VERSION=<run number>` to `xcodebuild` instead of editing files.
-5. **Mac and Vision Pro.** The iPhone app is set to run on Apple silicon Macs and Vision Pro ("Designed for iPad"), so App Store Connect offers it there automatically. Untick those in Pricing and Availability if you haven't tested them. The native Mac app (`--with-mac`) has its own bundle ID, so it would need its own App Store listing; leave it for later.
+4. Version and build: `MARKETING_VERSION` (1.0) and `CURRENT_PROJECT_VERSION` (1) live in `tools/gen_xcodeproj.py` and `project.yml`. Every upload needs a higher build number; the release workflow sets one from its run number, so there is nothing to edit.
+5. **Mac and Vision Pro.** The iPhone app is set to run on Apple silicon Macs and Vision Pro ("Designed for iPad"), so App Store Connect offers it there automatically. Untick both in Pricing and Availability for 1.0: neither has been tried. The native Mac app (`--with-mac`) has its own bundle ID, so it would need its own App Store listing; leave it for later.
 
 ## 4. Building and uploading without a Mac
 
-**Option A: GitHub Actions macOS runner (recommended).** The repo already builds on `macos-26` runners. Add a release workflow that archives and uploads with an App Store Connect API key, so the runner signs with Apple's cloud-managed certificates:
+The workflow [ios-release.yml](../.github/workflows/ios-release.yml) builds the app on a GitHub Mac, signs it and uploads it to App Store Connect. It is started by hand, runs from main only, stops in its first step if something is missing, and never submits for review. **It has never been run**: that needs the paid account.
 
-1. App Store Connect › Users and Access › Integrations › App Store Connect API › create a **Team key** with the **Admin** role (cloud signing for distribution needs Admin). Download the `.p8` once.
-2. Add repository secrets: `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_P8` (the file's contents, base64-encoded).
-3. Workflow steps (sketch, run on `workflow_dispatch`):
+1. **The key.** App Store Connect › Users and Access › Integrations › App Store Connect API › **Team Keys** › +, role **Admin**. Signing for the App Store without a Mac needs that role, according to developers on Apple's forum. The `.p8` can be downloaded once. Whoever has it can act on your whole developer account: keep it out of the repository, mail and chats, and revoke it on the same page if it ever leaks.
+2. **Where it goes.** GitHub › Settings › Environments › New environment, named `app-store`. Under Deployment branches and tags choose Selected branches and add `main`, so that no other branch can read the secrets. Add there:
 
-   ```yaml
-   runs-on: macos-26
-   steps:
-     - uses: actions/checkout@v4
-     - uses: maxim-lobanov/setup-xcode@v1
-       with: { xcode-version: latest-stable }
-     - run: echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/key.p8"
-       env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
-     - run: python3 tools/gen_xcodeproj.py          # add --with-watch to ship the watch app
-     - run: |
-         AUTH="-allowProvisioningUpdates -authenticationKeyPath $RUNNER_TEMP/key.p8 \
-               -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}"
-         xcodebuild archive -project Keepsky.xcodeproj -scheme Keepsky -configuration Release \
-           -destination 'generic/platform=iOS' -archivePath build/Keepsky.xcarchive \
-           CURRENT_PROJECT_VERSION=${{ github.run_number }} $AUTH
-         cat > build/ExportOptions.plist <<'EOF'
-         <?xml version="1.0" encoding="UTF-8"?>
-         <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-         <plist version="1.0"><dict>
-           <key>method</key><string>app-store-connect</string>
-           <key>destination</key><string>upload</string>
-           <key>signingStyle</key><string>automatic</string>
-         </dict></plist>
-         EOF
-         xcodebuild -exportArchive -archivePath build/Keepsky.xcarchive \
-           -exportOptionsPlist build/ExportOptions.plist -exportPath build/export $AUTH
-   ```
+   | Name | Kind | Value |
+   | --- | --- | --- |
+   | `ASC_KEY_ID` | Secret | The key's ID |
+   | `ASC_ISSUER_ID` | Secret | The Issuer ID above the list of keys |
+   | `ASC_KEY_P8` | Secret | The `.p8` file, base64-encoded (its text as it is works too) |
+   | `APPLE_TEAM_ID` | Variable | The 10-character Team ID |
+   | `BUNDLE_PREFIX` | Variable | The prefix from section 3 |
 
-   The upload appears in App Store Connect › TestFlight after processing (usually 10 to 30 minutes). fastlane (`gym` plus `pilot`) does the same job if you prefer it.
+   On Windows, this copies the file base64-encoded: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("AuthKey_XXXX.p8")) | Set-Clipboard`
+3. **Before the first run,** do section 3 (IDs and App Group), create the app record (section 5), and add your iPhone under Certificates, Identifiers & Profiles › Devices. The archive is first signed for development, and Apple can refuse to make that profile for a team with no device.
+4. **Run it.** Actions › ios-release › Run workflow › main. Leave the version empty for 1.0. The build appears in App Store Connect › TestFlight after Apple has processed it.
+5. **If signing fails:** "no devices" means step 3. "Cloud signing permission error" means the key isn't Admin. A message about too many certificates means that old "Created via API" development certificates have to be revoked, since each run may make one.
 
-**Option B: a borrowed Mac.** Sign in to Xcode with your paid account, regenerate as in section 3, then Product › Archive › Distribute App › App Store Connect › Upload. Before uploading, use Organizer's **Validate App**, and right-click the archive › **Generate Privacy Report** to check the privacy manifests were picked up.
+**On a borrowed Mac instead:** sign in to Xcode with the paid account, set the two values in `Config/Base.xcconfig`, run `python3 tools/gen_xcodeproj.py`, then Product › Archive › Distribute App › App Store Connect. In Organizer, right-click the archive › Generate Privacy Report to see the privacy manifests put together.
 
-Either way, create the app record first: App Store Connect › Apps › + › New App (platform iOS, the bundle ID above, a SKU such as `keepsky-ios`). This works from a browser.
+## 5. App record and TestFlight
 
-## 5. TestFlight
+- **The app record** has to exist before the first upload: App Store Connect › Apps › + › New App. If Keepsky is taken, use `Keepsky: Flight Logbook` (23 characters).
+- **Internal testing:** you and up to 100 people on your team, with no review. A build works for 90 days.
+- **External testing:** up to 10,000 people by email or public link. The first build of a version gets a short review.
 
-- **Internal testing:** add yourself and friends (up to 100 people on your team) and they install through the TestFlight app straight away. No 7-day re-signing, and a build lasts 90 days.
-- **External testing:** up to 10,000 people by email or public link. The first build of each version needs a short beta review.
-- Test on a real iPhone: the sky camera view, calendar import, saving a Print to Photos, the feed (post, comment, report, block, delete account), sync, a live page, and a clean install with no key (demo mode).
+**On a real iPhone, for the first time.** So far the app has run only in simulators, with demo data. Go through all of it:
+
+- [ ] A clean install: the welcome, "Try a demo trip", and removing it in one tap
+- [ ] Every place in the dock: Feed, Flights, Sky, Passport, and + (post a photo); Friends from the feed; black, light and automatic
+- [ ] A real flight with an AeroDataBox key, followed for a day, with its alerts arriving while the app is closed
+- [ ] Scanning a real boarding pass, on paper and from a screenshot; import from the calendar and from a confirmation email
+- [ ] The Lock Screen, Dynamic Island, Home Screen widgets, StandBy, Control Center
+- [ ] Sky: the location question, the compass, the camera view, and what it shows when you say no
+- [ ] The plane in 3D and the keepsake pass: how smooth they are, how warm the phone gets, sharing the pass, saving a print to Photos
+- [ ] The feed with two accounts: post, comment, report, block, delete a post, delete the account
+- [ ] Friends with two phones: connect, compare, stop comparing
+- [ ] A live page opened on another phone, then stopped; sync with a second device
+- [ ] No connection, Low Power Mode, large text, VoiceOver, Reduce Motion, and another language
+- [ ] Privacy policy, Support website and Contact the developer all open
 
 ## 6. App Store Connect fields
 
@@ -100,96 +115,133 @@ Either way, create the app record first: App Store Connect › Apps › + › Ne
 | Field | Value |
 | --- | --- |
 | Name (30) | Keepsky |
-| Subtitle (30) | Flight tracker, gates & delays |
+| Subtitle (30) | Flight tracker and logbook |
 | Primary category | Travel |
 | Secondary category | Navigation |
-| Privacy policy URL | [PRIVACY POLICY URL], your hosted copy of PRIVACY.md (for example on your Cloudflare portfolio site) |
-| Support URL | [SUPPORT URL], a page with your contact email |
-| Marketing URL (optional) | [MARKETING URL] |
+| Privacy policy URL | https://keepsky.mahakf.xyz/privacy |
+| Support URL | https://keepsky.mahakf.xyz/support |
+| Marketing URL (optional) | https://keepsky.mahakf.xyz/early-access |
 | Price | Free |
-| Copyright | 2026 [DEVELOPER NAME] |
+| Copyright | 2026 Mahak Fahad |
+| Content rights | Yes, it shows third-party content, and you have the rights to it (true only once the data permissions are settled) |
+| EU trader status | Your own answer (Digital Services Act). Traders' address, phone and email are shown on the store page. Apple's page lists what decides it |
 
-**Promotional text (170):**
+### Promotional text (170)
 
-> See your likely gate before it's announced, the plane flying over you, and a live page your family can follow in any browser. No account, no ads.
+<!-- store:promo -->
+> Follow a flight from gate to gate, keep a pass from every trip, and see how far you've flown. Look around first with a made-up trip. No ads and no tracking.
 
-**Keywords (100, no spaces after commas; name and subtitle words are already indexed):**
+This one can be changed at any time without a new review.
 
+### Keywords (100 bytes, no spaces after commas)
+
+<!-- store:keywords -->
 ```
-plane,airport,boarding pass,live activity,ADS-B,arrivals,departures,airline,trip,logbook,EU261
+plane,airport,gate,delay,boarding,arrivals,departures,airline,travel,trip,layover,widget,passport
 ```
 
-**Description (4000):**
+The name and subtitle are searched already, so their words aren't repeated. No names of airlines or other apps: guideline 2.3.7 forbids it.
 
-> Keepsky is a calm, honest flight tracker. Add a flight by number, by scanning your boarding pass, from your calendar or by pasting the confirmation email, and Keepsky follows it from check-in to the baggage belt.
->
-> EVERY STEP OF THE FLIGHT
-> • Check-in, boarding, gate closed, gate departure, takeoff, landing, gate arrival and bags on belt, in each airport's local time
-> • A full-screen map with the route, the live position of the plane and the path it actually flew
-> • Gate and terminal changes, delays and boarding, with alerts that get through Focus
-> • Live Activities and the Dynamic Island, Home Screen and Lock Screen widgets, StandBy and Control Center
->
-> KNOW WHAT'S COMING
-> • Where's my plane: follows the aircraft that will fly your flight and warns you when it is running late
-> • A delay forecast with plain-language reasons: late inbound plane, weather, ground stops, airport delays
-> • Your likely gate before it's announced, always marked as a prediction
-> • When to leave for the airport, with your own security and parking times
-> • Airport weather read into plain words, and turbulence areas near your route
->
-> CONNECTIONS AND YOUR RIGHTS
-> • A connection check that rates your layover as relaxed, normal, tight or risky, with the walk from gate to gate
-> • When a flight is cancelled or badly delayed, what the airline may owe you under EU261, UK261, the US DOT refund rule and India's DGCA rules
->
-> WHAT'S THAT PLANE?
-> • Point at the sky and see the planes above you, where they're going and how high they are, from community ADS-B receivers
->
-> SHARE WITH FAMILY
-> • A live web page for one flight that anyone can open in a browser, encrypted end to end, that ends by itself after landing
-> • Share a flight with a friend so they get the alerts too
-> • A flight feed for photos from your flights, with likes and comments
->
-> YOUR FLYING LIFE
-> • Passport: distance, hours, airports, countries, aircraft and routes, a year in review and shareable prints
-> • Import your history from other flight logs, and export it any time
->
-> PRIVATE BY DESIGN
-> • No ads, no tracking, no sign-up. Your flights stay on your device
-> • Every time and gate shows where it came from and when it was last confirmed
->
-> Try everything right away with demo flights. For live schedules, paste your own free AeroDataBox key in Settings. Live positions come from community ADS-B networks (adsb.fi and OpenSky) and work without a key.
->
-> Works on iPhone, iPad and Apple Watch. English, Spanish, French, German, Japanese, Hindi and Simplified Chinese.
+### Description (4000)
 
-Remove the watch line if you don't ship the watch app, and the feed line if no public server is running.
+<!-- store:description -->
+> Keepsky follows your flights from check-in to the baggage belt, and keeps every one of them afterwards: a pass, a line on your globe and a page in your logbook. Add a flight by its number, by scanning your boarding pass, from your calendar or from a confirmation email.
+>
+> GOOD TO KNOW FIRST
+> For real schedules, gates and delays, add your own AeroDataBox key in Settings. AeroDataBox is a separate service and has a free plan. Without a key, flights you look up are made up and marked Demo, so you can try every screen.
+>
+> FOLLOW A FLIGHT
+> • Each step in the airport's own time: check-in, boarding, takeoff, landing, bags
+> • Alerts for delays, new gates, boarding and when to leave for the airport
+> • Your next flight on the Lock Screen, in the Dynamic Island, in widgets and in Control Center
+> • Where each time and gate came from, and how old it is
+>
+> SEE WHAT MAY COME
+> • A delay forecast that gives its reasons: a late plane, the weather, the airport
+> • A likely gate before the real one is known, always marked as a prediction
+> • Airport weather in plain words
+> • A connection check: how long you have, and the walk from gate to gate
+> • Which side of the plane gets the sun, and when it rises or sets
+>
+> WHEN IT GOES WRONG
+> • What the airline may owe you after a long delay or a cancellation, under EU, UK, US and Indian rules
+> • Other flights on the same route
+>
+> KEEP IT
+> • A keepsake pass for each flight, stamped when you land. A souvenir, not a boarding pass
+> • Your plane in 3D: turn it around and look at it from any side
+> • Passport: distance, hours, airports, countries and planes, with a year in review
+> • Bring your history from a spreadsheet or another logbook, and take it out again at any time
+>
+> SHARE IT, IF YOU LIKE
+> • A live page for one flight that family can open in any browser. It ends by itself after landing
+> • A feed for photos from your flights, with likes and comments
+> • Friends: connect with a link or a code, and compare how far you have both flown. Only totals are shared, and only when you both say yes
+>
+> YOURS
+> • No ads and no tracking. The feed needs a name you pick, no email and no password. The rest needs no account
+> • Your flights stay on your device. If you sync them, they are encrypted before they leave it
+> • Black by default, with a light look in Settings
+>
+> For iPhone and iPad. In English, Spanish, French, German, Japanese, Hindi and Simplified Chinese.
+>
+> Keepsky isn't connected to any airline or airport. On the day, go by what they tell you.
 
-**What's New (1.0):** "First release."
+**Add this only when the live-plane permissions are in writing** (after "FOLLOW A FLIGHT"):
+
+<!-- store:optional -->
+> THE SKY ABOVE YOU
+> • Point your phone up and see which planes are over you, how high they are and which way they are going
+> • Watch your own plane on a satellite Earth, with the path it has flown
+> • Positions come from volunteers' receivers, so some planes and some places are missing
+
+Leave out: Premium and prices (it is off), the Apple Watch app and the Mac app (not in this build), Wallet passes (switched off), other phone systems (guideline 2.3.10), and any count of users, planes or airports.
+
+**What's New:** not asked for on a first version.
 
 ### Age rating
 
-Answer the questionnaire like this (Apple works out the rating from the answers; expect 13+ or higher because of the feed):
+Apple works out the rating from these answers. With them it should be **13+** in most countries, because a social feed alone gives 13+; Apple's table gives A16 in Brazil, 15+ in Korea and 16+ in Vietnam.
 
-- Violence, sexual content, profanity, horror, drugs, alcohol, gambling, contests, medical: **None**
-- Unrestricted web access: **No** (links open in Safari; there is no in-app browser)
-- **User-Generated Content: Yes**, **Messaging and Chat: Yes** (public comments), **Social Media: Yes** (the flight feed)
-- Social media disabled for users under 13: **No** (the app doesn't check age; the privacy policy says the feed is not for under-13s)
-- Advertising: **No**. Parental controls: **No**. Age assurance: **No**
-- Made for Kids: **No**
+| Question | Answer | Why |
+| --- | --- | --- |
+| Parental Controls | No | |
+| Age Assurance | No | The app doesn't check ages |
+| Unrestricted Web Access | No | Links open in Safari; there is no browser inside |
+| User-Generated Content | **Yes** | The feed |
+| Social Media | **Yes** | A feed with likes, comments and follows |
+| Social Media Disabled for Users Under 13 | No | That needs Apple's Declared Age Range API |
+| Messaging and Chat | **Yes** | Comments count: Apple's text includes public posting |
+| Shared Location | No | A live page shows a plane, not a person's position. If you would rather say Yes, the rating stays the same |
+| Advertising | No | |
+| Profanity, horror, alcohol, tobacco, drugs, dating | None | |
+| Medical information, health topics | None | |
+| Sexual content, nudity | None | |
+| Violence, weapons | None | |
+| Gambling, simulated gambling, contests, loot boxes | None / No | |
+| Made for Kids | No | |
 
-### App Privacy (the "nutrition label")
+### App Privacy
 
-This must match `Keepsky/PrivacyInfo.xcprivacy`. "Collected" means sent off the device to you (your server) and kept longer than it takes to answer the request. Calls the app makes straight to adsb.fi, OpenSky, Open-Meteo and the other public services are not collection by you under Apple's definition, but they are listed in the privacy policy.
+Answer **Yes, we collect data from this app**. This must match PRIVACY.md and `Keepsky/PrivacyInfo.xcprivacy`. "Collect" means sent off the device and kept longer than it takes to answer. For every line: used for tracking **No**, purpose **App Functionality** only.
 
-- **If you run a public feed server** (the manifest is written for this case), answer **Yes, we collect data**, then:
+| Data type | What it is here | Linked to the person | In `Keepsky/PrivacyInfo.xcprivacy` |
+| --- | --- | --- | --- |
+| Identifiers › User ID | Feed display name and account number | Yes | Yes |
+| Identifiers › Device ID | Counters per IP address and device key, against abuse, about 2 days | No | Yes |
+| Contacts | Who you follow, block and are friends with. Apple's definition includes a "social graph". The address book is never read | Yes | Yes |
+| User Content › Photos or Videos | Feed photos, profile picture | Yes | Yes |
+| User Content › Other User Content | Captions, comments, likes, bio, reports | Yes | Yes |
+| Other Data › Other Data Types | Flight tags, home airport, totals for comparing, watched flights, linked devices' names | Yes | Yes |
 
-  | Data type | Linked to the person | Tracking | Purpose |
-  | --- | --- | --- | --- |
-  | Identifiers › User ID (feed display name and account ID) | Yes | No | App Functionality |
-  | User Content › Photos or Videos (feed photos) | Yes | No | App Functionality |
-  | User Content › Other User Content (captions, comments, reports) | Yes | No | App Functionality |
-  | Other Data › Other Data Types (flight number, date and airports for server flight checks) | Yes | No | App Functionality |
+**Not collected, and why:**
 
-  Not collected: location (never sent to your server), contacts, health, financial, browsing, search history, diagnostics, usage data. Synced flights, email imports and live pages are encrypted on the device with keys the server never has, so the server can't read them.
-- **If you don't run a server for the public,** nobody's data reaches you: answer **No, we do not collect data**, and remove the four entries from `NSPrivacyCollectedDataTypes` in `Keepsky/PrivacyInfo.xcprivacy` so the two match.
+- *Location.* It never goes to our server. The sky view sends it straight to adsb.fi, which is not a partner whose code is in the app, so by Apple's definition it isn't collected by us. The privacy policy says it openly. If you would rather be on the safe side, declare Precise Location, App Functionality, not linked, in both places.
+- *Synced flights, live pages and email import results.* Encrypted so that the server can't read them.
+- *Email address.* The app never asks for one. The early access list is on the web page only.
+- *Health, financial, browsing, search history, usage data, diagnostics.* Not sent.
+
+The manifests of the widgets, the Mac app and the watch app declare no collected data. That holds: they send nothing that is kept (the Mac app reads the synced copy).
 
 ### Export compliance
 
@@ -198,63 +250,111 @@ This must match `Keepsky/PrivacyInfo.xcprivacy`. "Collected" means sent off the 
 ### App Review information
 
 - Sign-in required: **No**.
-- Contact: your name, phone and email.
-- Notes (draft):
+- Contact: your name, email, and phone with its country code (`+`).
+- Notes (up to 4000 bytes):
 
-> Keepsky needs no account. On first launch it runs in demo mode with simulated flights, so every screen can be tried without any key: open a demo flight to see the map, delay forecast, connection check, "Your rights" card and Live Activity.
+<!-- store:notes -->
+> Keepsky is a flight tracker and logbook. No account or key is needed to review it.
 >
-> Live schedules need the person's own free AeroDataBox key (Settings › Flight data); this is optional. Live aircraft positions and "What's that plane?" (the nearby traffic button on a flight's map) come from community ADS-B networks (adsb.fi, and OpenSky for tracked flights) and work without a key. Please allow location to see planes overhead.
+> DEMO MODE. On the welcome screen, tap Continue and then "Try a demo trip" under "Just looking?". It adds made-up flights, marked Demo, that follow the real clock: one in the air, one boarding soon with a tight connection, one delayed, one cancelled and some past ones. Every screen can be seen with them. Remove them in one tap on the banner in Flights.
+> - Flights (dock): tap the flight in the air for its map, times, delay forecast, connection, airport weather, the plane in 3D (aircraft card) and the keepsake pass.
+> - The cancelled flight shows "Your rights" and other flights on the route.
+> - Passport (dock): totals, year in review, prints.
+> - Add a flight with the search button. In demo mode any flight number gives a made-up flight, marked Demo.
+> - The + in the dock posts a photo to the feed.
 >
-> Flight feed (user posts): open Friends › Flight feed; no setup is needed. The first post, comment or display name shows the feed rules with I agree; then pick a display name to post. Every post (its ••• menu) and every comment (touch and hold) has Report and Block; the account menu has Delete my feed account, which removes everything the account posted. Posts are filtered for slurs on the server, hidden automatically after 3 reports, and reviewed by us within 24 hours. Contact: [CONTACT EMAIL].
+> REAL FLIGHTS use the person's own key for AeroDataBox, a separate schedule service (Settings > Flight data). It is optional, we sell nothing, and the app says which mode it is in.
 >
-> Airlines appear as two-letter code tiles; the app includes no airline logos.
+> FEED (user content). Tap Feed in the dock. Reading needs no account. The first post, comment or name shows the feed rules with I agree; then pick a display name. There is no email or password.
+> - Report and Block: the ... menu on each post, touch and hold on a comment, the ... menu on a profile.
+> - Delete the account and everything in it: the person icon in the feed > Delete my feed account.
+> - Rules, privacy policy and contact are in the same menu.
+> - Slurs and web links are refused when posting. Anything three people report is hidden until we look. We read the reports every day and remove bad content and ban the account within 24 hours.
+>
+> FRIENDS. Open Friends from the feed. Connecting needs two devices, each with a display name: one shows a link or code, the other enters it, the first says yes.
+>
+> PERMISSIONS are asked for only when used: camera (boarding pass, sky camera), location (Sky, When to leave), calendar, notifications, add to Photos. Everything else works if they are refused.
+>
+> No purchases, ads, analytics or tracking. Airlines appear as two-letter tiles; there are no airline logos. Contact: keepsky@mahakf.xyz
+
+Add this when live planes are on, and send Apple the written permissions if they ask:
+
+> SKY (dock) shows the planes near the device from adsb.fi. Allow location. Some places have no coverage. We have written permission from the data provider.
+
+Check each path in these notes on the build you submit. They were written from the code, not by tapping through the app.
 
 ## 7. Screenshots
 
-Required sizes (up to 10 per size, PNG or JPEG, no transparency):
+Apple changed the sizes. Its page now asks for the **medium** iPhone size, and for iPad 13-inch because the app runs on iPad. Up to 10 pictures per size, PNG or JPEG, no transparency.
 
-| Device | Size to upload | Needed |
-| --- | --- | --- |
-| iPhone 6.9" | 1320×2868 (or 1290×2796, 1260×2736) | Yes, unless you give 6.5" instead |
-| iPhone 6.5" | 1284×2778 or 1242×2688 | Only if there is no 6.9" set |
-| iPad 13" | 2064×2752 (or 2048×2732) | Yes, the app runs on iPad |
-| Apple Watch | e.g. 416×496 (Series 10/11), 422×514 (Ultra 3) | Only if you ship the watch app |
-| Mac | 2880×1800, 2560×1600, 1440×900 or 1280×800 | Only for a native Mac listing |
+| Set | Size | Needed | How |
+| --- | --- | --- | --- |
+| iPhone, medium Dynamic Island (iPhone 17 Pro) | 1206 × 2622 | **Yes** | `ios-tests` with `store_sizes` **off** |
+| iPhone, large Dynamic Island (iPhone 17 Pro Max) | 1320 × 2868 | Yes in practice: without it Apple asks for the older 6.5-inch size | `ios-tests` with `store_sizes` **on** (1290 × 2796 if the runner has only a 15 Pro Max) |
+| iPad 13-inch | 2064 × 2752 | **Yes** | Not made yet, see below |
 
-Apple scales the largest set down for smaller devices, so one 6.9" set and one 13" set are enough.
+The two iPhone sets are the same pictures from two runs: Actions › ios-tests › Run workflow, `screens_only` on, and this in `shots`:
 
-**From the existing CI job.** `ios-tests` › Run workflow (it only runs on `workflow_dispatch`) has a `screenshots` job that builds a Debug simulator app and runs `tools/screenshots.sh` with demo data, then uploads the `keepsky-screens` artifact. Today it picks the newest iPhone whose name ends in "Pro", for example iPhone 17 Pro at 1206×2622, which App Store Connect **does not accept**. To get store sizes:
+```
+^(black-02|black-06|look-04|look-06|03-long|05-tight|black-01|friends-02|black-04|01-my)
+```
 
-1. Run the workflow with **store_sizes** ticked. The screenshots job then picks the newest iPhone Pro Max (iPhone 17 Pro Max and 16 Pro Max give 1320×2868, 15 Pro Max 1290×2796) and its log reports the pixel size and whether App Store Connect accepts it. Without it, the job keeps using the iPhone Pro.
-2. For iPad, copy the pick and capture steps for a simulator whose name starts with `iPad Pro 13-inch` (2064×2752) and run `tools/screenshots.sh` with that UDID into a separate folder. The script takes any simulator; check the iPad shots by eye, since the iPad shows a sidebar.
-3. Use the `shots` input (a regex such as `^(01|02|03|06|sky-01|guide-02)`) to take only the screens you want to upload.
-4. Pick 5 to 8 that tell the story: My Flights, a flight in the air, delay forecast or Your rights, connection check, What's that plane?, Passport, live page, feed. Don't show anything that suggests a real airline endorses the app.
-5. Apple Watch: there is no CI job. Build the watch app for a Series 11 46 mm simulator, open it, and run `xcrun simctl io <watch UDID> screenshot watch.png`.
+The run's own log still says that App Store Connect refuses 1206 × 2622. That was true before; Apple's page lists it now.
 
-## 8. Final checks before Submit for Review
+**Order, and the line above each picture if you add one:**
 
-- [ ] `PrivacyInfo.xcprivacy` is inside the built `.app` and each `.appex` (Generate Privacy Report shows them; or unzip the `.ipa` and look).
-- [ ] The App Privacy answers match the manifest (section 6).
-- [ ] Privacy policy and support pages are live, with the placeholders in PRIVACY.md filled in.
-- [ ] The feed server is deployed, `FEED_SECRET` and `MOD_TOKEN` are set, and you can open the moderation queue.
-- [ ] Demo mode works on a fresh install with no key, and after Disconnect in Settings › Sync and email import (no server).
-- [ ] Build number is higher than the last upload.
-- [ ] Release option: "Manually release this version" for the first launch, so you can check the store page first.
+| | Shot in `tools/screenshots.sh` | Shows | Line |
+| --- | --- | --- | --- |
+| 1 | `black-06-flight` | A flight in the air, black look | From gate to gate |
+| 2 | `look-04-pass-in-the-air` | The keepsake pass | Keep a pass from every flight |
+| 3 | `look-06-plane-dark` | The plane in 3D | The plane you flew on |
+| 4 | `03-long-delay-your-rights` | A long delay | Know what you may be owed |
+| 5 | `05-tight-connection` | The connection check | Will you make it? |
+| 6 | `black-04-passport` | Totals and globe | Every flight adds up |
+| 7 | `black-01-feed` | The feed, with the dock | Photos from the window |
+| 8 | `friends-02-compare` | Two friends compared | Who has flown further? |
+| Spare | `black-02-flights`, `01-my-flights` | The list of flights | |
+| Only with permission | `black-03-sky`, `sky-10-glass` | Planes over you | What's up there? |
 
-## 9. Community rules (draft for the in-app agreement and support page)
+Before you upload: the demo flights must be marked as they are in the app, no real airline's name or code may show, every photo in the sample feed must be yours to use, and the picture has to match the build you submit.
 
-The in-app wording is in `FeedAgreement.rules` (`Keepsky/Services/FeedAgreement.swift`); change `FeedAgreement.rulesVersion` with it so everyone agrees again.
+**iPad.** The script's `ipad-` shots use an 11-inch iPad, whose size alone isn't enough. For the 13-inch set, change `"Pro 11"` to `"Pro 13"` in the iPad part of `tools/screenshots.sh` and run with `^ipad-`. Use `ipad-01-flights-portrait-dark`, `ipad-03-rights-portrait-light`, `ipad-05-connection-landscape-dark` and `ipad-06-friends-landscape-dark`. Check them by eye.
 
-> **Flight feed rules.** Post your own photos from your own flights. No hate, harassment, threats, nudity, violence, spam, or other people's personal details, boarding passes or booking codes. We have zero tolerance for objectionable content and abusive users: we remove posts that break these rules and ban the accounts that post them, usually within 24 hours of a report. Report a post or comment from its ••• menu, and block anyone you don't want to see. Contact: [CONTACT EMAIL].
+## 8. On the day
+
+- [ ] The checklist at the top is done, and the build came from main.
+- [ ] The build number is higher than the last upload (the workflow sees to it).
+- [ ] App Privacy, PRIVACY.md, the policy in the app and the manifests say the same.
+- [ ] A fresh install with no key: the demo trip works, and the feed opens.
+- [ ] The privacy and support pages open from the store page's links.
+- [ ] Release: "Manually release this version".
+- [ ] Someone reads the moderation queue and the mail while Apple reviews, and every day after.
+
+## 9. Community rules
+
+The app's own words are in `FeedAgreement.rules` (`Keepsky/Services/FeedAgreement.swift`); the support page has the same rules. If they change, raise `FeedAgreement.rulesVersion`, so that everyone agrees again.
+
+> **Flight feed rules.** Post your own photos from your own flights. No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes. There is zero tolerance for objectionable content and abusive users: posts and comments that break these rules are removed, and the accounts that post them are banned, usually within 24 hours of a report. Report a post from its ••• menu, or a comment by touching and holding it, and block anyone you don't want to see. Nobody under 13 may use the feed. Contact: keepsky@mahakf.xyz.
+
+## 10. Later versions
+
+- **Mac.** The Mac app ([MAC.md](MAC.md)) has its own bundle ID, so it needs its own App Store record, 16:10 pictures (for example 2880 × 1800) and a trial on a real Mac. It shows AeroDataBox data with no credit yet.
+- **Apple Watch.** Tick `with_watch` in the release workflow, register the two watch IDs, and add watch pictures (for example 416 × 496).
+- **Wallet passes.** Need a pass certificate from the paid account ([WALLET.md](WALLET.md)).
+- **Premium.** Apple's own in-app purchase, commercial licences for the data, and a new privacy policy, label and review notes.
 
 ## Sources
 
-- App Review Guidelines (1.2, 4.2, 5.1.1, 5.2.2): https://developer.apple.com/app-store/review/guidelines/
+- App Review Guidelines (1.2, 2.1, 2.3, 5.1.1, 5.1.2, 5.2.2): https://developer.apple.com/app-store/review/guidelines/
 - App privacy details (what "collect" means, data types): https://developer.apple.com/app-store/app-privacy-details/
-- Required reason APIs and privacy manifests: https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api and https://developer.apple.com/documentation/technotes/tn3183-adding-required-reason-api-entries-to-your-privacy-manifest
-- Screenshot specifications: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+- Name, subtitle, bundle ID: https://developer.apple.com/help/app-store-connect/reference/app-information/app-information
+- Promotional text, description, keywords, review notes: https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/
+- Screenshot sizes: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
 - Age ratings: https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/
+- Current upload requirements (SDK): https://developer.apple.com/news/upcoming-requirements/?id=04282026a
+- EU trader status: https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/
+- Required reason APIs and privacy manifests: https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api
 - Encryption export rules: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
 - Fee waivers: https://developer.apple.com/help/account/membership/fee-waivers/
 - App Store Connect API keys: https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api
-- Cloud signing with an API key needs Admin: https://developer.apple.com/forums/thread/698117
+- Signing with an API key needs Admin (developers' reports, not a statement by Apple): https://developer.apple.com/forums/thread/698117
