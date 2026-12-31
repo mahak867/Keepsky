@@ -29,8 +29,11 @@ struct RootView: View {
         return n
     }
 
+    @AppStorage(Appearance.key) private var appearance: Appearance = .black
+
     var body: some View {
         withFeedback
+            .preferredColorScheme(appearance.scheme)
             .badgeCelebrations()
             .widgetGalleryShot()
             .skyViewShot()
@@ -286,8 +289,8 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
     /// The split-view section that matches an iPhone shell tab.
     init(_ tab: ShellTab) {
         switch tab {
-        case .flights: self = .flights
-        case .friends: self = .friends
+        case .flights, .sky: self = .flights
+        case .friends, .feed: self = .friends
         case .passport: self = .passport
         }
     }

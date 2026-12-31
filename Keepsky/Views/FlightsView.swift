@@ -141,6 +141,7 @@ struct FlightsView: View {
         return List {
             if shell.isShell {
                 SheetHeader(title: String(localized: "My Flights"),
+                            onAdd: { shell.openSearch() },
                             onShare: upcoming.isEmpty ? nil : ({ itinerary = ItineraryShare(text: itineraryText(upcoming)) } as () -> Void),
                             onProfile: { shell.openSettings() })
                     .overlay(alignment: .bottomLeading) {

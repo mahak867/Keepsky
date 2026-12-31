@@ -11,6 +11,7 @@ struct KeepskyMacApp: App {
         MenuBarExtra {
             MenuBarPanel()
                 .environmentObject(store)
+                .macLook()
         } label: {
             MenuBarLabel(title: store.menuTitle)
         }
@@ -19,12 +20,14 @@ struct KeepskyMacApp: App {
         Window(Text(verbatim: "Keepsky"), id: MacWindowID.main) {
             MainWindowView()
                 .environmentObject(store)
+                .macLook()
         }
         .defaultSize(width: 880, height: 580)
 
         Settings {
             MacSettingsView()
                 .environmentObject(store)
+                .macLook()
         }
     }
 }

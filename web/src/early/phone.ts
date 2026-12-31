@@ -81,6 +81,12 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
     gl.render(scene, camera);
   }
   const draw = () => { if (!asked) { asked = true; requestAnimationFrame(paint); } };
+  /** How long one drawing really takes, in milliseconds: the best of three after a first one that also gets things ready. Reading a dot back waits until the picture is done. */
+  function time(): number {
+    const c = gl.getContext(), dot = new Uint8Array(4); let best = Infinity;
+    for (let i = 0; i < 4 && best > 60; i++) { const from = performance.now(); paint(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, dot); if (i) best = Math.min(best, performance.now() - from); }
+    return best;
+  }
   size();
-  return { pose, view, enter, lean, draw, size, light, reflections, gl };
+  return { time, pose, view, enter, lean, draw, size, light, reflections, gl };
 }
