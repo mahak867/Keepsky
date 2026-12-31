@@ -1,6 +1,8 @@
 package app.keepsky.core.feed
 
 import app.keepsky.core.feed.FeedProblem.Kind
+import app.keepsky.core.friends.FriendProblems
+import app.keepsky.core.friends.FriendsApi
 import app.keepsky.core.store.Clock
 import app.keepsky.core.store.Connectivity
 import app.keepsky.core.store.FileStore
@@ -261,6 +263,15 @@ class FeedStore(
     }
 
     override suspend fun removeDevice(id: String): Outcome = act { calls.run(Limit.Account) { removeDevice(id) } }
+
+    /** One call of the friends screens (core/friends): this feed's server, key, account and waits. */
+    internal suspend fun <T> friends(limit: Limit, block: suspend FriendsApi.() -> T): Result<T> = answer {
+        needAccount()
+        calls.run(limit) { (friends ?: throw FriendProblems.refusal(FriendProblems.NO_ROUTE)).block() }
+    }
+
+    /** The server changed who you follow, as saying yes to a friend does. */
+    internal fun followsChanged() { session?.followsChanged() }
 
     override suspend fun checkServer(url: String): Outcome {
         val clean = FeedServer.clean(url) ?: return FeedProblems.badAddress
@@ -885,6 +896,8 @@ class FeedStore(
                 // The saved account stays, and the next refresh asks again.
             }
         }
+
+        fun followsChanged() { scope.launch { checkAccount() } }
 
         private fun setAccount(account: FeedAccount?) {
             val before = state.value.account

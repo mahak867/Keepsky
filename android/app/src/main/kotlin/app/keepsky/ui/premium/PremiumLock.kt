@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Route
@@ -41,6 +42,7 @@ val PremiumFeature.title: String
         PremiumFeature.FullReplays -> tr("Full flight replays")
         PremiumFeature.DetailedStats -> tr("Detailed statistics")
         PremiumFeature.FeedExtras -> tr("Extras in the feed")
+        PremiumFeature.CompareFriends -> tr("Compare with friends")
     }
 
 /** What it adds, in one line. */
@@ -51,6 +53,7 @@ val PremiumFeature.adds: String
         PremiumFeature.FullReplays -> tr("Every flight you followed live, from gate to gate, in Keepsky on iPhone.")
         PremiumFeature.DetailedStats -> tr("Your delays, on-time share, aircraft and busiest months.")
         PremiumFeature.FeedExtras -> tr("A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.")
+        PremiumFeature.CompareFriends -> tr("See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.")
     }
 
 val PremiumFeature.icon: ImageVector
@@ -60,6 +63,7 @@ val PremiumFeature.icon: ImageVector
         PremiumFeature.FullReplays -> Icons.Rounded.Replay
         PremiumFeature.DetailedStats -> Icons.Rounded.BarChart
         PremiumFeature.FeedExtras -> Icons.Rounded.AutoAwesome
+        PremiumFeature.CompareFriends -> Icons.Rounded.Group
     }
 
 /** Says once, quietly, what Premium would add here. Nothing at all while plans are off or the feature is open. */

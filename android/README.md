@@ -1,8 +1,8 @@
 # Keepsky for Android
 
-The Android version of Keepsky: your flights on a globe, alerts, a passport of where you have been, and the flight feed.
+The Android version of Keepsky: your flights on a globe, alerts, a passport of where you have been, the flight feed, and friends to compare with.
 It is written in Kotlin with Jetpack Compose and runs on Android 8.0 (API 26) and newer. The iPhone app in `../Keepsky`
-is the reference for what it does, and `../backend` is the server for the feed and Premium.
+is the reference for what it does, and `../backend` is the server for the feed, friends and Premium.
 
 ## What is where
 

@@ -42,6 +42,12 @@ sealed class Screen(val key: String) {
     data object Prints : Screen("prints")
     data class YearReview(val year: Int) : Screen("year/$year")
     data class YearCard(val year: Int?) : Screen("year-card/${year ?: ""}")
+    data object Friends : Screen("friends")
+    data object Connect : Screen("friends/connect")
+    data class Friend(val id: String) : Screen("friends/one/$id")
+    /** What comparing shares, before saying yes to it. */
+    data class Agree(val id: String) : Screen("friends/agree/$id")
+    data class Compare(val id: String) : Screen("friends/compare/$id")
 
     companion object {
         fun parse(key: String): Screen? {
@@ -77,6 +83,14 @@ sealed class Screen(val key: String) {
                 "prints" -> Prints
                 "year" -> YearReview(p.getOrNull(1)?.toIntOrNull() ?: return null)
                 "year-card" -> YearCard(p.getOrNull(1)?.toIntOrNull())
+                "friends" -> when (p.getOrNull(1)) {
+                    null -> Friends
+                    "connect" -> Connect
+                    "one" -> Friend(p.getOrNull(2) ?: return null)
+                    "agree" -> Agree(p.getOrNull(2) ?: return null)
+                    "compare" -> Compare(p.getOrNull(2) ?: return null)
+                    else -> null
+                }
                 else -> null
             }
         }

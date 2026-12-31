@@ -255,7 +255,7 @@ private fun DrawScope.drawGraticule(view: GlobeView) {
  * Coastlines crossing the edge of the globe follow the edge until they come back round. A shore that also surrounds
  * the point straight behind the view would come out inside out, so the whole disc is added for it (even-odd fill).
  */
-private fun DrawScope.drawLand(view: GlobeView) {
+internal fun DrawScope.drawLand(view: GlobeView) {
     val fill = Path().apply { fillType = PathFillType.EvenOdd }
     val line = Path()
     val r = view.radius

@@ -7,7 +7,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
 /** What the server counts separately, so being told to wait with one doesn't hold up the others. */
-internal enum class Limit { Read, Post, Like, Comment, Follow, Report, Account }
+internal enum class Limit { Read, Post, Like, Comment, Follow, Report, Account, FriendCode, FriendInvite, FriendChange }
 
 /**
  * Every request goes through here: off the main thread, never before a Retry-After has passed, and with "You're

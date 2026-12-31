@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Flight
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Person
@@ -192,8 +193,14 @@ private fun Posts(state: FeedState, actions: FeedActions, bottomInset: Dp) = Box
 private fun Modifier.offsetY(y: () -> Float) = offset { IntOffset(0, y().roundToInt()) }
 
 @Composable
-private fun FeedTitle(state: FeedState, nav: Navigator) = TabTitle(tr("Feed"), Modifier.padding(top = Space.xs), logo = true) {
-    if (state.availability == FeedAvailability.Sample) SampleBadge(Modifier.padding(end = Space.xs))
+private fun FeedTitle(state: FeedState, nav: Navigator) = Row(Modifier.padding(top = Space.xs), verticalAlignment = Alignment.CenterVertically) {
+    IconTap(Icons.Rounded.Group, tr("Friends"), { nav.open(Screen.Friends) }, Modifier.padding(start = Space.xs))
+    FeedBar(state, nav)
+}
+
+@Composable
+private fun FeedBar(state: FeedState, nav: Navigator) = TabTitle(tr("Feed"), logo = true, start = Space.xs) {
+    if (state.availability == FeedAvailability.Sample) SampleBadge(Modifier.padding(start = Space.s, end = Space.xs))
     Box {
         val badge = FeedText.badge(state.unread)
         IconTap(Icons.Rounded.Notifications, listOfNotNull(tr("Activity"), FeedText.spokenBadge(state.unread)).joinToString(", "), { nav.open(Screen.Activity) })

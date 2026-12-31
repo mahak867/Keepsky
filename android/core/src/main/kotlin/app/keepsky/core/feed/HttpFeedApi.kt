@@ -1,6 +1,8 @@
 package app.keepsky.core.feed
 
 import app.keepsky.core.feed.FeedProblem.Kind
+import app.keepsky.core.friends.FriendsApi
+import app.keepsky.core.friends.HttpFriendsApi
 import app.keepsky.core.model.KeepskyJson
 import app.keepsky.core.store.Clock
 import kotlinx.coroutines.CancellationException
@@ -217,6 +219,12 @@ class HttpFeedApi(
     } catch (e: FeedException) {
         throw if (e.code == NO_ROUTE) FeedException(FeedProblems.noLinking, NO_ROUTE) else e
     }
+
+    override val friends: FriendsApi = HttpFriendsApi(this)
+
+    /** One request for the friends routes. */
+    internal suspend fun <T> ask(method: String, path: String, answer: KSerializer<T>, body: (JsonObjectBuilder.() -> Unit)?): T =
+        decode(execute(http, request(method, path, null, body)), answer)
 
     /** Photos come from the server's own signed addresses only. */
     override fun ownsPhoto(url: String): Boolean {

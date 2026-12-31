@@ -60,6 +60,7 @@ internal class FeedDisk(private val files: FileStore, private val server: String
     fun clear() {
         clearPages()
         files.delete(ACCOUNT)
+        files.delete(FRIENDS)
         load<SavedOutbox>(OUTBOX)?.items?.forEach { deletePhoto(it.id) }
         files.delete(OUTBOX)
     }
@@ -81,6 +82,8 @@ internal class FeedDisk(private val files: FileStore, private val server: String
     companion object {
         /** The version of the feed rules agreed to; kept apart from any server. */
         const val RULES = "feed-rules"
+        /** Written by core/friends; here so that deleting the account takes it along. */
+        const val FRIENDS = "friends.json"
         private const val ACCOUNT = "feed-account.json"
         private const val OUTBOX = "feed-outbox.json"
         private const val MAX_POSTS = 60

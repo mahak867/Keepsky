@@ -34,6 +34,7 @@ import app.keepsky.platform.windowPictures
 import app.keepsky.ui.AppShell
 import app.keepsky.ui.keepsake.LocalHandTilt
 import app.keepsky.ui.keepsake.LocalWindowPictures
+import app.keepsky.ui.friends.LocalFriends
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPhotos
 import app.keepsky.ui.kit.LocalPickedPhotos
@@ -132,7 +133,10 @@ class MainActivity : ComponentActivity() {
         val window = remember { windowPictures(this@MainActivity) }
         val tilt = remember { PhoneTilt(this@MainActivity) }
         KeepskyTheme(dark, Nunito, reduceMotion) {
-            CompositionLocalProvider(LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos, LocalWindowPictures provides window, LocalHandTilt provides tilt) {
+            CompositionLocalProvider(
+                LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos,
+                LocalWindowPictures provides window, LocalHandTilt provides tilt, LocalFriends provides graph.friends,
+            ) {
                 AppShell(
                     flights = graph.flights, feed = graph.feed, plan = graph.plan, version = BuildConfig.VERSION_NAME,
                     asked = asked, onShown = { asked = null },

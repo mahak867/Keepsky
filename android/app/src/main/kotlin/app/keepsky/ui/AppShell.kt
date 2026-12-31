@@ -75,6 +75,11 @@ import app.keepsky.ui.keepsake.PrintScreen
 import app.keepsky.ui.keepsake.PrintsScreen
 import app.keepsky.ui.keepsake.YearCardScreen
 import app.keepsky.ui.keepsake.YearReviewScreen
+import app.keepsky.ui.friends.AgreeScreen
+import app.keepsky.ui.friends.CompareScreen
+import app.keepsky.ui.friends.ConnectScreen
+import app.keepsky.ui.friends.FriendScreen
+import app.keepsky.ui.friends.FriendsScreen
 import app.keepsky.ui.kit.BackGuards
 import app.keepsky.ui.kit.LocalBackGuards
 import app.keepsky.ui.nav.Navigator
@@ -312,6 +317,11 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Prints -> PrintsScreen(flights = flights, nav = nav)
         is Screen.YearReview -> YearReviewScreen(year = screen.year, flights = flights, nav = nav)
         is Screen.YearCard -> YearCardScreen(year = screen.year, flights = flights, nav = nav)
+        Screen.Friends -> FriendsScreen(feed = feed, plan = plan, nav = nav)
+        Screen.Connect -> ConnectScreen(feed = feed, plan = plan, nav = nav)
+        is Screen.Friend -> FriendScreen(id = screen.id, feed = feed, plan = plan, nav = nav)
+        is Screen.Agree -> AgreeScreen(id = screen.id, feed = feed, plan = plan, nav = nav)
+        is Screen.Compare -> CompareScreen(id = screen.id, feed = feed, flights = flights, plan = plan, nav = nav)
     }
 }
 

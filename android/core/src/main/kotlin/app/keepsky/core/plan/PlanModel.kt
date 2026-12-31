@@ -10,6 +10,8 @@ enum class PremiumFeature(val id: String) {
     FullReplays("full_replays"),
     DetailedStats("detailed_stats"),
     FeedExtras("feed_extras"),
+    /** Starting a comparison. Being asked, and saying yes, is free. */
+    CompareFriends("compare_friends"),
 }
 
 /** The answer of GET /v1/plan. */
