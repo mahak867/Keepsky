@@ -8,9 +8,11 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.travel.Connections
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
@@ -22,8 +24,17 @@ import java.time.Instant
 /** What can't wait. */
 fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
     val plans = Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles)
+    val phase = FlightClock.phase(f, now)
+    // From the day before, setting off in time comes first.
+    if (phase == FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     plans.firstOrNull { it.next.id == f.id }?.let { item(key = "arriving") { ConnectionCard(it, now, incoming = true) } }
     plans.firstOrNull { it.first.id == f.id }?.let { item(key = "connection") { ConnectionCard(it, now, incoming = false) } }
+}
+
+/** What is there when you plan. */
+fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
+    val phase = FlightClock.phase(f, now)
+    if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
 }
 
 @Composable

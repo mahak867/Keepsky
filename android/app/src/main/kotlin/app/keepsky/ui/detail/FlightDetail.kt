@@ -66,6 +66,7 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
 import app.keepsky.ui.travel.travelFirst
+import app.keepsky.ui.travel.travelLater
 import kotlinx.coroutines.launch
 import java.time.Instant
 
@@ -164,6 +165,7 @@ fun FlightPane(
                     )
                 }
             }
+            travelLater(f, now, state, flights, nav)
             item(key = "source") {
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {
                     { checking = true; scope.launch { try { flights.refreshOne(f.id) } finally { checking = false } } }

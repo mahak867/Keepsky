@@ -50,7 +50,7 @@ class Alerts(private val context: Context) {
                 channel(id(AlertChannel.Time), tr("Delays"), tr("A flight leaves later or earlier than before."), high),
                 channel(id(AlertChannel.Status), tr("Flight status"), tr("Cancelled, diverted, taken off, landed, and where your bags arrive."), high),
                 channel(id(AlertChannel.Early), tr("Early warnings"), tr("Keepsky's own warning when your plane is running late, before the airline says so."), normal),
-                channel(id(AlertChannel.Reminder), tr("Reminders"), tr("Check-in opens and boarding starts."), high),
+                channel(id(AlertChannel.Reminder), tr("Reminders"), tr("Check-in opens, time to leave and boarding."), high),
                 channel(FEED, tr("Feed activity"), tr("New likes, comments and followers."), NotificationManager.IMPORTANCE_LOW),
             ),
         )
@@ -176,7 +176,7 @@ class Alerts(private val context: Context) {
 }
 
 /**
- * Check-in and boarding reminders, set with the phone's alarm clock but not to the minute: exact alarms need a
+ * Check-in, leaving and boarding reminders, set with the phone's alarm clock but not to the minute: exact alarms need a
  * permission that a reminder like this doesn't justify. Android can be up to an hour late with these, so each one
  * carries the moment it stops being useful and is left out after that.
  */

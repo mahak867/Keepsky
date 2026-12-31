@@ -60,6 +60,7 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
         }
         Group(tr("Reminders")) {
             SwitchRow(tr("Check-in opens"), s.checkInReminder, { v -> change { it.copy(checkInReminder = v) } }, detail = tr("A day before you leave"), enabled = on)
+            SwitchRow(tr("Time to leave"), s.leaveReminder, { v -> change { it.copy(leaveReminder = v) } }, detail = tr("Once you've typed how long you need to the airport"), enabled = on)
             SwitchRow(tr("Boarding soon"), s.boardingReminder, { v -> change { it.copy(boardingReminder = v) } }, detail = tr("With the gate, when boarding usually starts"), enabled = on)
         }
         if (premium.unlocked(PremiumFeature.EarlyWarnings)) Group(tr("Before the airline says so")) {

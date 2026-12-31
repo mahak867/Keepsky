@@ -3,6 +3,7 @@ package app.keepsky.core.flight
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
+import app.keepsky.core.travel.AirportRoutine
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import java.time.Instant
@@ -31,6 +32,9 @@ data class Settings(
     /** Minutes it takes you to each airport, as you typed them, by the airport's code. */
     val travelMinutes: Map<String, Int> = emptyMap(),
     val leaveReminder: Boolean = true,
+    /** Your own steps at the airport take the place of the two buffers. */
+    val useRoutine: Boolean = false,
+    val routine: AirportRoutine = AirportRoutine(),
 )
 
 /** Where flight data comes from right now, in words for the screen. */

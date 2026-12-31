@@ -88,6 +88,7 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.TripPlanningScreen
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -269,6 +270,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Settings -> SettingsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
         Screen.FlightData -> FlightDataScreen(flights = flights, nav = nav)
         Screen.Alerts -> AlertsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
+        Screen.TripPlanning -> TripPlanningScreen(flights = flights, nav = nav)
         Screen.FeedAccount -> FeedAccountScreen(feed = feed, plan = plan, nav = nav)
         Screen.Devices -> DevicesScreen(feed = feed, nav = nav)
         Screen.Blocked -> BlockedScreen(feed = feed, nav = nav)
