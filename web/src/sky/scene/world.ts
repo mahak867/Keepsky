@@ -175,14 +175,16 @@ export class World {
     else this.frame = requestAnimationFrame(this.now);
   }
   private rest: Rest | null = null; private later: ReturnType<typeof setTimeout> | undefined;
-  private settle(): void { this.rest = new Rest(); this.calm = true; const all = this.clouds.geometry; this.clouds.geometry = this.sheets(5); all.dispose(); }
+  /** `once`: it may start moving again, one time. */
+  private settle(once = false): void { this.rest = new Rest(once); this.calm = true; const all = this.clouds.geometry; this.clouds.geometry = this.sheets(5); all.dispose(); }
   wipe(x: number, y: number): void { this.pane.wet?.wipe(x, y); this.ask(true); }
-  private pace = new Pace();
+  private pace = new Pace(); private again = false;
   /** Does what the pace asks for. True when this frame is over. */
-  private heed(say: "resize" | "rest" | "stop" | null, t: number): boolean {
+  private heed(say: "resize" | "rest" | "move" | "stop" | null, t: number): boolean {
     // Pictures for looking at are taken on machines that crawl.
     if (say === "stop") { if (this.insist || import.meta.env.DEV) return false; this.tooSlow(); return true; }
-    if (say === "rest") { if (import.meta.env.DEV) return false; this.settle(); this.pane.u.still.value = 1; this.resize(this.size.x, this.size.y); return true; }
+    if (say === "rest") { if (import.meta.env.DEV) return false; this.settle(!this.again); this.again = true; this.pane.u.still.value = 1; this.resize(this.size.x, this.size.y); return true; }
+    if (say === "move") { this.rest = null; this.calm = false; this.pace = new Pace(); const few = this.clouds.geometry; this.clouds.geometry = this.sheets(); few.dispose(); this.pane.u.still.value = 0; this.last = performance.now(); this.resize(this.size.x, this.size.y); this.ask(); return true; }
     if (say === "resize") { this.last = t; this.resize(this.size.x, this.size.y); return true; }
     return false;
   }

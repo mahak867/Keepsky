@@ -27,15 +27,20 @@ export class Pace {
   }
 }
 
+/** A picture this quick, in milliseconds, can be a moving one. */
+const QUICK = 70;
 /** For a device that can't keep the sky moving: a new picture now and then, with the time in between left to the page. */
 export class Rest {
   /** How much of the screen's sharpness to draw at. */ sharp = 0.5;
   private tries: number[] = []; private cost = 0; private drawn = 0; private over = 0;
-  /** The first two pictures are timed until they are really drawn. */
-  get timing(): boolean { return this.tries.length < 2; }
+  /** `mayMove`: the sky was moving until now, and moves again if its slow pictures were only the loading ones. */
+  constructor(private mayMove = false) {}
+  /** The first two pictures are timed until they are really drawn. Slow ones may only have been getting land and planes ready, so up to four more are asked. */
+  get timing(): boolean { return this.tries.length < 2 || (this.tries.length < 6 && Math.min(...this.tries) > (this.mayMove ? QUICK : 1500)); }
   /** One of them took this long. "stop" when even one picture now and then is too much. */
-  timed(ms: number): "resize" | "stop" | null {
+  timed(ms: number): "resize" | "move" | "stop" | null {
     this.tries.push(ms); if (ms > 12_000) return "stop"; this.cost = Math.min(...this.tries); if (this.timing) return null;
+    if (this.mayMove && this.cost <= QUICK) return "move";
     if (this.cost > 2500) return "stop";
     // Twice as sharp is four times the work. Half a second for a picture is fine, since they are seconds apart.
     this.sharp = Math.max(0.5, Math.min(1, 0.5 * Math.sqrt(500 / Math.max(1, this.cost)))); this.cost *= (this.sharp / 0.5) ** 2;
@@ -43,5 +48,5 @@ export class Rest {
   }
   done(t: number): void { this.drawn++; this.over = t; }
   /** How long to wait before the next picture. Something the person does comes sooner, and so do the first ones, while land and planes arrive. */
-  wait(t: number, hand: boolean): number { return Math.max(0, this.over + this.cost * 1.5 + (hand ? 0 : this.drawn < 8 ? 400 : 4000) - t); }
+  wait(t: number, hand: boolean): number { return Math.max(0, this.over + (this.timing ? Math.min(600, this.cost) : this.cost) * 1.5 + (hand ? 0 : this.drawn < 8 ? 400 : 4000) - t); }
 }
