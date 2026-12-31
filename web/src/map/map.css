@@ -1,5 +1,6 @@
 /* The route map. The canvas reads these colours, so the globe follows the appearance like everything else. */
 .rmap {
+  --route: light-dark(#b5166f, #ff4fb8); --sky: light-dark(#096a8b, #4fd2ff); --sheet: light-dark(#f5f7fa, #0b111b); --ink: light-dark(#0b1220, #f4f6fa); --muted: light-dark(#5a6678, #8b98ab);
   --rmap-space: light-dark(#e4eaf2, #04070d); --rmap-space-2: light-dark(#f4f7fb, #0a1220);
   --rmap-sea: light-dark(#c3d9ea, #071222); --rmap-sea-lit: light-dark(#e2eef7, #0e2440);
   --rmap-land: light-dark(#ffffff, #243b5a); --rmap-coast: light-dark(#8fabc4, #55799f); --rmap-border: light-dark(#a3b4c7, #6785a8);
@@ -14,7 +15,9 @@
   position: relative; overflow: hidden; min-height: 180px; isolation: isolate;
   background: radial-gradient(120% 100% at 50% 0%, var(--rmap-space-2), var(--rmap-space));
 }
-.rmap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rmap canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 600ms ease-out; }
+.rmap[data-wait] canvas { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .rmap canvas { transition: none; } }
 /* A finger moving up or down scrolls the page past a map that is only part of it; sideways turns the globe. */
 .rmap-top { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .rmap-top:active { cursor: grabbing; }
@@ -46,8 +49,18 @@
 .rmap-found p { white-space: nowrap; padding: 0; background: none; backdrop-filter: none; font: inherit; }
 .rmap-found .icon-btn { width: 40px; height: 40px; }
 .rmap-phone .rmap-here { max-width: min(340px, calc(100% - 90px)); }
+/* On a phone it sits in the corner, off the Earth. */
+.rmap-phone .rmap-here.rmap-under { left: 12px; right: auto; transform: none; translate: none; justify-items: start; gap: 2px; }
+.rmap-phone .rmap-here .btn { min-height: 36px; padding-inline: 12px; font-size: var(--t-caption); }
+.rmap-phone .rmap-here > p { padding: 0 0 0 13px; background: none; backdrop-filter: none; font-size: 0.6875rem; opacity: 0.9; }
 .rmap-under { left: var(--mid, 50%); transform: translateX(-50%); }
 /* On a phone the choice of map sits at the top, beside Back, and the buttons under it. */
 .rmap-phone .rmap-views { top: calc(12px + env(safe-area-inset-top)); right: 14px; }
 .rmap-phone .rmap-views .segmented button { padding: 0 11px; min-height: 40px; }
 .rmap-phone .rmap-corner { top: calc(66px + env(safe-area-inset-top)); }
+/* Weather over the map: a pane of wet glass, and what it is. */
+.rmap .rmap-rain { pointer-events: none; opacity: 0; } .rmap .rmap-rain[data-on] { opacity: 1; }
+.rmap-weather { position: absolute; z-index: 1; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 28px); padding: 4px 4px 4px 14px; border-radius: 18px; background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid var(--hairline); color: var(--ink); }
+.rmap-weather p { margin: 0; display: grid; font: 500 var(--t-caption)/1.35 var(--font); } .rmap-weather b { font: 650 var(--t-foot)/1.3 var(--font); } .rmap-weather span { color: var(--muted); }
+.rmap-weather .icon-btn { width: 40px; height: 40px; }
+.rmap .rmap-solid { inset: auto; left: 0; top: 0; width: 260px; height: 260px; pointer-events: none; }

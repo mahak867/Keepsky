@@ -221,3 +221,22 @@ final class ArrivalWeatherStripTests: XCTestCase {
         XCTAssertEqual(ArrivalWeather.closestIndex(demo, to: landing), 1)
     }
 }
+
+/// What the flight map says about an airport's report.
+final class MapWeatherTests: XCTestCase {
+    func testReadsWhatFalls() {
+        XCTAssertEqual(MapWeather.read("-RA BR")?.name, .lightRain)
+        XCTAssertEqual(MapWeather.read("+SHRA")?.name, .heavyRain)
+        XCTAssertEqual(MapWeather.read("+TSRA")?.name, .storm)
+        XCTAssertEqual(MapWeather.read("-SN")?.kind, .snow)
+        XCTAssertEqual(MapWeather.read("FG")?.kind, .fog)
+        XCTAssertLessThan(MapWeather.read("-RA")!.amount, MapWeather.read("RA")!.amount)
+    }
+
+    func testLeavesOutWeatherThatIsOnlyNearbyOrOver() {
+        XCTAssertNil(MapWeather.read("VCTS"))
+        XCTAssertNil(MapWeather.read("RERA"))
+        XCTAssertNil(MapWeather.read("HZ"))
+        XCTAssertNil(MapWeather.read(nil))
+    }
+}

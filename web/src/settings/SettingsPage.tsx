@@ -55,7 +55,7 @@ export default function SettingsPage() {
           <li>Satellite pictures: Blue Marble and the lights at night, <a href="https://visibleearth.nasa.gov/collection/1484/blue-marble" target="_blank" rel="noreferrer">NASA Earth Observatory</a>. NASA doesn't endorse Keepsky</li>
           <li>Airports: <a href="https://ourairports.com/data/" target="_blank" rel="noreferrer">OurAirports</a>, with time zones from <a href="https://openflights.org/data" target="_blank" rel="noreferrer">OpenFlights</a> (ODbL)</li>
           {live?.flights && <li>Flight data: <a href={live.flights.credit} target="_blank" rel="noreferrer">{live.flights.name}</a></li>}{live?.planes && <li>Live positions: <a href={live.planes.credit} target="_blank" rel="noreferrer">{live.planes.name}</a></li>}
-          <li>Typefaces: Inter and Nunito (SIL Open Font License)</li>
+          <li>Typefaces: Inter and Hanken Grotesk (SIL Open Font License)</li>
         </ul>
       </Card>
     </div></div>

@@ -39,6 +39,9 @@ struct FlightMapView: View {
     @AppStorage("map.hazardOpacity") private var hazardOpacity = 0.8
     @State private var hazardOverlays: [HazardMapLayer.Overlay] = []
     @State private var hazardState: HazardLayerState = .loading
+    /// The rain, snow or fog at the airport, drawn over the map until the person takes it off.
+    @State private var hidesWeather = false
+    @State private var glass = SkyRainPane()
     @EnvironmentObject private var model: AppModel
     /// Recorded ADS-B tracks, for the line the plane actually flew.
     @ObservedObject private var trackStore = TrackStore.shared
@@ -116,13 +119,28 @@ struct FlightMapView: View {
     var body: some View {
         TimelineView(schedule) { ctx in
             let t = max(now, ctx.date)
+            let weather = interactive ? MapWeather.over(flight, now: t, reports: model.settings.useWeather ? model.weather : [:]) : nil
             mapContent(at: t)
-                .overlay(alignment: .topLeading) { honestyBadges(at: t) }
                 // The map itself can't be read by VoiceOver, so it speaks a summary instead.
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Flight map")
                 .accessibilityValue(mapSummary(at: t))
                 .accessibilityAddTraits(.updatesFrequently)
+                // A drag still moves the map; on the way it wipes the wet glass over it.
+                .simultaneousGesture(DragGesture(minimumDistance: 6).onChanged { glass.wipe($0.location) }, including: weather?.kind == .rain && !hidesWeather ? .all : .subviews)
+                .overlay {
+                    if let weather, !hidesWeather {
+                        MapWeatherPane(weather: weather, pane: glass, still: reduceMotion || lowPower || !onScreen || scenePhase != .active || ScreenshotScenario.calmMotion)
+                            .ignoresSafeArea()
+                            .transition(.opacity)
+                    }
+                }
+                .overlay(alignment: .topLeading) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        honestyBadges(at: t).accessibilityHidden(true)
+                        if let weather { MapWeatherChip(weather: weather, now: t, hidden: $hidesWeather).padding(.leading, 10) }
+                    }
+                }
                 .onChange(of: ctx.date) { _, d in
                     let t = max(now, d)
                     followTick(t)
@@ -599,9 +617,18 @@ struct FlightMapView: View {
             }
             if ph == .enRoute || ph == .taxiOut || (ph == .diverted && f.position?.onGround == false) {
                 Annotation(estimated ? String(localized: "Estimated") : (frame.isLive ? String(localized: "Live") : String(localized: "Estimated")), coordinate: frame.coord.cl) {
-                    AltitudePlaneMarker(heading: heading, mapHeading: mapHeading,
-                                        altitudeFt: FlightClock.estimatedTelemetry(f, at: t).altitudeFt,
-                                        isLive: frame.isLive, estimated: estimated, reduceMotion: reduceMotion)
+                    let up = FlightClock.estimatedTelemetry(f, at: t).altitudeFt
+                    if let type = SkyPlaneModel.name(f.aircraft?.typeCode) {
+                        ZStack {
+                            PulseRing(color: Theme.sky, active: frame.isLive && !estimated && !reduceMotion)
+                                .frame(width: 34, height: 34).opacity(frame.isLive && !estimated ? 1 : 0)
+                            MapPlanePicture(model: type, accent: SkyAirScene.accent(id: "", yours: true), turn: heading - mapHeading, altitudeFt: up,
+                                            sunUp: SkyChart.sun(observer: frame.coord, date: night).elevationDeg, estimated: estimated)
+                        }
+                    } else {
+                        AltitudePlaneMarker(heading: heading, mapHeading: mapHeading, altitudeFt: up,
+                                            isLive: frame.isLive, estimated: estimated, reduceMotion: reduceMotion)
+                    }
                 }
             }
         }
@@ -626,15 +653,15 @@ private struct FlownTrackLine: MapContent {
 
     var body: some MapContent {
         MapPolyline(coordinates: coordinates)
-            .stroke(Theme.route.opacity(dimmed ? 0.10 : 0.25), style: StrokeStyle(lineWidth: 10, lineCap: .round, lineJoin: .round))
+            .stroke(Theme.mapLine.opacity(dimmed ? 0.10 : 0.25), style: StrokeStyle(lineWidth: 10, lineCap: .round, lineJoin: .round))
         MapPolyline(coordinates: coordinates)
-            .stroke(Theme.route.opacity(dimmed ? 0.5 : 1), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+            .stroke(Theme.mapLine.opacity(dimmed ? 0.5 : 1), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
     }
 }
 
 private struct AirportDot: View {
     var dimmed = false
-    var tint: Color = Theme.route
+    var tint: Color = Theme.mapLine
 
     var body: some View {
         Circle().fill(Theme.card).frame(width: 12, height: 12)
@@ -654,11 +681,11 @@ private struct GatePinView: View {
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 8).padding(.vertical, 4)
-                .background(Theme.routeFill, in: Capsule())
+                .background(Theme.mapLine, in: Capsule())
                 .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
             Image(systemName: "arrowtriangle.down.fill")
                 .font(.system(size: 9))
-                .foregroundStyle(Theme.routeFill)
+                .foregroundStyle(Theme.mapLine)
                 .offset(y: -1)
         }
         .accessibilityHidden(true)

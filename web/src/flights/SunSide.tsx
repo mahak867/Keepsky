@@ -5,7 +5,7 @@ import * as fmt from "../core/format";
 import type { Flight } from "../core/models";
 import { flightSun, seatWords, sunHeadline, sunMinutes, sunnySide, type Light } from "../core/sunside";
 import { Card, cx, Icon } from "../ui";
-import { PLANE_PATH } from "../ui/icons";
+import { PlaneAbove } from "./plane/PlaneAbove";
 
 const NAMES: Record<Light, string> = { left: "Left", right: "Right", other: "Ahead, behind or overhead", dark: "Sun down" };
 
@@ -25,8 +25,8 @@ export function SunSide({ f }: { f: Flight }): ReactElement | null {
       {sunMinutes(p) > 0 && (
         <>
           <div className="sun-cabin" style={{ "--l": p.left / total, "--r": p.right / total } as CSSProperties}>
+            <PlaneAbove type={f.aircraft?.typeCode} airline={f.airlineIATA} sun={{ left: p.left / total, right: p.right / total }} />
             {side("left")}
-            <svg viewBox="0 0 24 24" width="76" height="76" aria-hidden="true"><path d={PLANE_PATH} /></svg>
             {side("right")}
           </div>
           <div className="sun-flight">

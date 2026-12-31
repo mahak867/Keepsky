@@ -13,13 +13,13 @@ import type { FlownRoute, YearRecap } from "./stats";
 export const CARD = { w: 1080, h: 1920 } as const;
 export type Look = "dark" | "light";
 const LOOKS = {
-  dark: { top: "#02040a", bottom: "#0a2f3d", floor: "#071d2a", sea: ["#12304f", "#071222"], land: "#2b4668", coast: "#6d93bb66", rim: "#6cbcff", ink: "#ffffff", soft: "#ffffffb8", line: "#ffffff2e" },
+  dark: { top: "#02040a", bottom: "#16356f", floor: "#0c1c40", sea: ["#16356f", "#081127"], land: "#2b4668", coast: "#6d93bb66", rim: "#6cbcff", ink: "#ffffff", soft: "#ffffffb8", line: "#ffffff2e" },
   light: { top: "#cfe1f0", bottom: "#fbf6f0", floor: "#ecf0f2", sea: ["#ffffff", "#b9d3e6"], land: "#fffdf8", coast: "#7f9db866", rim: "#ffffff", ink: "#0b1220", soft: "#3f4c5e", line: "#0b122026" },
 } as const;
 const CORD: Paint = { body: "#f0268f", edge: "#5c0a38", lit: "#ff7cc0", shine: "#fff4fa", glow: 1 };
-const ROUND = `"Nunito Variable", ui-rounded, sans-serif`, PLAIN = `"Inter Variable", system-ui, sans-serif`;
+const ROUND = `"Hanken Grotesk", ui-rounded, sans-serif`, PLAIN = `"Inter Variable", system-ui, sans-serif`;
 /** The card's type has to be here before it is drawn: a canvas doesn't wait for it. */
-export const cardFonts = (): Promise<unknown> => Promise.all([`900 200px ${ROUND}`, `800 60px ${ROUND}`, `600 30px ${PLAIN}`].map((f) => document.fonts?.load(f, "2026 km"))).catch(() => undefined);
+export const cardFonts = (): Promise<unknown> => Promise.all([`700 200px ${ROUND}`, `800 60px ${ROUND}`, `600 30px ${PLAIN}`].map((f) => document.fonts?.load(f, "2026 km"))).catch(() => undefined);
 
 /** The part of the card the Earth is drawn on. */
 export const SCENE = { w: CARD.w, h: 1140 } as const;

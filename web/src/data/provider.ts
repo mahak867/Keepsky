@@ -13,6 +13,8 @@ export interface LiveConfig {
   flights: { id: string; name: string; credit: string; needsKey: boolean } | null;
   /** Live positions around a place, for the sky view. */
   planes: { id: string; name: string; credit: string } | null;
+  /** Airports' own weather reports. */
+  weather?: { id: string; name: string; credit: string } | null;
 }
 export type LiveError = "off" | "needs_key" | "bad_key" | "not_found" | "busy" | "offline";
 export class LiveFailure extends Error { constructor(readonly reason: LiveError) { super(reason); } }
