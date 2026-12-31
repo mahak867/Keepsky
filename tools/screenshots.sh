@@ -38,44 +38,44 @@ shot() {
 
 # The first launch seeds the demo flights and lets map tiles load.
 WAIT=20 shot 01-my-flights dark -keepsky.shot.tab flights
-shot 02-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12"
+shot 02-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12"
 # The keepsake pass, and the plane in 3D on its aircraft card.
-shot look-01-window light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent half
-shot look-02-window-ahead dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent half
-shot look-03-pass light -keepsky.shot.tab flights -keepsky.shot.flight "CB 907" -keepsky.shot.pass YES
-shot look-04-pass-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.pass YES
-shot look-05-plane light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
-shot look-06-plane-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
-WAIT=25 shot map-rain-01 dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent collapsed -keepsky.shot.look map
-shot look-08-window-side light -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
-shot look-09-window-side-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
-shot look-07-map light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent half -keepsky.shot.look map
-shot 03-long-delay-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 702" -keepsky.shot.detent full
-shot 04-cancelled-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "CB 515" -keepsky.shot.detent full -keepsky.shot.card rights
-shot 09-other-nonstop-flights dark -keepsky.shot.tab flights -keepsky.shot.flight "CB 515" -keepsky.shot.detent full -keepsky.shot.card alternates
-shot 10-gate-to-gate light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card outgoingConnection
-shot 11-trip-helpers light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card helpers
-shot 12-weather-outlook dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card outlook -keepsky.shot.weather YES
-shot 13-plane-day light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card inbound
-shot 14-window-side dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card windowSide
+shot look-01-window light -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent half
+shot look-02-window-ahead dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 88" -keepsky.shot.detent half
+shot look-03-pass light -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 907" -keepsky.shot.pass YES
+shot look-04-pass-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.pass YES
+shot look-05-plane light -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
+shot look-06-plane-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
+WAIT=25 shot map-rain-01 dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent collapsed -keepsky.shot.look map
+shot look-08-window-side light -keepsky.shot.tab flights -keepsky.shot.flight "YY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
+shot look-09-window-side-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
+shot look-07-map light -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent half -keepsky.shot.look map
+shot 03-long-delay-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 702" -keepsky.shot.detent full
+shot 04-cancelled-your-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 515" -keepsky.shot.detent full -keepsky.shot.card rights
+shot 09-other-nonstop-flights dark -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 515" -keepsky.shot.detent full -keepsky.shot.card alternates
+shot 10-gate-to-gate light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card outgoingConnection
+shot 11-trip-helpers light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card helpers
+shot 12-weather-outlook dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card outlook -keepsky.shot.weather YES
+shot 13-plane-day light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card inbound
+shot 14-window-side dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card windowSide
 # Airport guide: the card in the flight details, then the full page (made-up places, AirportGuideSamples).
-shot guide-01-card light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide
-shot guide-02-page dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide -keepsky.shot.guide YES
+shot guide-01-card light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide
+shot guide-02-page dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide -keepsky.shot.guide YES
 # Arrival phrasebook (iOS 18 Translation; fixed sample Japanese here, the simulator can't translate) and its full-screen view.
-shot phrasebook-01-card dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 3" -keepsky.shot.detent full -keepsky.shot.card arrival
-shot phrasebook-02-show-to-someone light -keepsky.shot.tab flights -keepsky.shot.flight "VL 3" -keepsky.shot.detent full -keepsky.shot.card arrival -keepsky.shot.phrasebook large
-shot 15-on-time-record light -keepsky.shot.tab flights -keepsky.shot.flight "VL 3" -keepsky.shot.detent full -keepsky.shot.card history
+shot phrasebook-01-card dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 3" -keepsky.shot.detent full -keepsky.shot.card arrival
+shot phrasebook-02-show-to-someone light -keepsky.shot.tab flights -keepsky.shot.flight "XX 3" -keepsky.shot.detent full -keepsky.shot.card arrival -keepsky.shot.phrasebook large
+shot 15-on-time-record light -keepsky.shot.tab flights -keepsky.shot.flight "XX 3" -keepsky.shot.detent full -keepsky.shot.card history
 shot 16-airport-outlook dark -keepsky.shot.weather YES -keepsky.shot.airport DEL -keepsky.shot.section outlook
 shot 17-board-at-a-glance light -keepsky.shot.airport DEL -keepsky.shot.section insights
-shot 05-tight-connection light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full
+shot 05-tight-connection light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full
 shot 06-passport dark -keepsky.shot.tab passport
 shot 07-friends light -keepsky.shot.tab friends
 shot 08-my-flights-light light -keepsky.shot.tab flights
-# Keepsky Prints: the print on a flight that has landed (CB 907), and the gallery opened from Passport.
-shot 21-print-card dark -keepsky.shot.tab flights -keepsky.shot.flight "CB 907" -keepsky.shot.detent full -keepsky.shot.card history
+# Keepsky Prints: the print on a flight that has landed (ZZ 907), and the gallery opened from Passport.
+shot 21-print-card dark -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 907" -keepsky.shot.detent full -keepsky.shot.card history
 shot 22-print-gallery dark -keepsky.shot.tab passport -keepsky.shot.prints YES
-shot 23-arrival-weather light -keepsky.shot.tab flights -keepsky.shot.flight "VL 3" -keepsky.shot.detent full -keepsky.shot.card arrival -keepsky.shot.weather YES
-shot 24-leave-directions dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card leave
+shot 23-arrival-weather light -keepsky.shot.tab flights -keepsky.shot.flight "XX 3" -keepsky.shot.detent full -keepsky.shot.card arrival -keepsky.shot.weather YES
+shot 24-leave-directions dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 88" -keepsky.shot.detent full -keepsky.shot.card leave
 # Badges: the grid (opened over Passport) and the unlock pop-up.
 shot badges-01-grid dark -keepsky.shot.tab passport -keepsky.shot.badges grid
 shot badges-02-unlock dark -keepsky.shot.tab passport -keepsky.shot.badges unlock
@@ -83,17 +83,17 @@ shot badges-02-unlock dark -keepsky.shot.tab passport -keepsky.shot.badges unloc
 # before takeoff (made-up SIGMET, G-AIRMET and pilot report, since live hazards come and go).
 shot trips-01-passport-trips dark -keepsky.shot.tab passport -keepsky.shot.trips YES
 shot trips-02-my-flights light -keepsky.shot.tab flights -keepsky.shot.detent full
-shot hazards-01-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card hazards -keepsky.shot.hazards YES
-shot hazards-02-before-takeoff light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card hazards -keepsky.shot.hazards YES
+shot hazards-01-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full -keepsky.shot.card hazards -keepsky.shot.hazards YES
+shot hazards-02-before-takeoff light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card hazards -keepsky.shot.hazards YES
 # Schedule watch: a flight the airline retimed weeks ahead ("Your flight changed", made-up booked schedule), and holding
 # plus a go-around on the arrival forecast (made-up approach track).
-shot schedule-01-flight-changed dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 3" -keepsky.shot.detent full -keepsky.shot.schedule YES
-shot holding-01-arrival-forecast light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card arrivalForecast -keepsky.shot.holding YES
+shot schedule-01-flight-changed dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 3" -keepsky.shot.detent full -keepsky.shot.schedule YES
+shot holding-01-arrival-forecast light -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full -keepsky.shot.card arrivalForecast -keepsky.shot.holding YES
 # The hazard layer on the flight map (made-up reports), and the replay of a flown flight (made-up recorded track).
-shot hazardmap-01-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent collapsed -keepsky.shot.hazards YES -keepsky.shot.hazardmap YES
-shot hazardmap-02-before-takeoff light -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent collapsed -keepsky.shot.hazards YES -keepsky.shot.hazardmap YES -keepsky.shot.hazardlegend YES
-shot replay-01-flight-replay dark -keepsky.shot.tab flights -keepsky.shot.flight "CB 907" -keepsky.shot.replay YES
-shot replay-02-flight-replay-light light -keepsky.shot.tab flights -keepsky.shot.flight "CB 907" -keepsky.shot.replay YES
+shot hazardmap-01-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent collapsed -keepsky.shot.hazards YES -keepsky.shot.hazardmap YES
+shot hazardmap-02-before-takeoff light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent collapsed -keepsky.shot.hazards YES -keepsky.shot.hazardmap YES -keepsky.shot.hazardlegend YES
+shot replay-01-flight-replay dark -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 907" -keepsky.shot.replay YES
+shot replay-02-flight-replay-light light -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 907" -keepsky.shot.replay YES
 shot replay-03-passport-replays light -keepsky.shot.tab passport -keepsky.shot.replays YES
 # A flight a friend sent by AirDrop: "Follow this flight".
 shot follow-01-airdropped-flight dark -keepsky.shot.tab flights -keepsky.shot.follow YES
@@ -141,7 +141,7 @@ shot black-02-flights dark -keepsky.shot.tab flights
 WAIT=40 shot black-03-sky dark -keepsky.shot.tab sky -keepsky.shot.skyday YES
 shot black-04-passport dark -keepsky.shot.tab passport
 shot black-05-friends dark -keepsky.shot.tab friends
-shot black-06-flight dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full
+shot black-06-flight dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full
 shot feed-01-flight-feed dark -keepsky.shot.tab friends -keepsky.shot.feed list
 shot feed-02-flight-feed-light light -keepsky.shot.tab friends -keepsky.shot.feed list
 shot feed-03-comments dark -keepsky.shot.tab friends -keepsky.shot.feed comments
@@ -175,7 +175,7 @@ if [ -n "${SHOTS:-}" ] && ! [[ "a11y-" =~ $SHOTS ]]; then
   echo "skipping the accessibility screenshots (SHOTS=$SHOTS)"
 elif xcrun simctl ui "$UDID" content_size accessibility-extra-large; then
   WAIT=15 shot a11y-my-flights dark -keepsky.shot.tab flights -keepsky.shot.detent full
-  shot a11y-flight-detail light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full
+  shot a11y-flight-detail light -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full
   xcrun simctl ui "$UDID" content_size large || true
 else
   echo "warning: could not set the text size; skipping the accessibility screenshots"
@@ -203,9 +203,9 @@ elif [ -n "$IPAD" ]; then
   xcrun simctl status_bar "$UDID" override --batteryState charged --batteryLevel 100 --wifiBars 3 || true
   READY="$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)/Library/Caches/keepsky-shot-ready"
 
-  WAIT=20 shot ipad-01-flights-portrait-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12"
+  WAIT=20 shot ipad-01-flights-portrait-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12"
   shot ipad-02-passport-portrait-light light -keepsky.shot.tab passport
-  shot ipad-03-rights-portrait-light light -keepsky.shot.tab flights -keepsky.shot.flight "CB 515" -keepsky.shot.detent full -keepsky.shot.card rights
+  shot ipad-03-rights-portrait-light light -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 515" -keepsky.shot.detent full -keepsky.shot.card rights
 
   # simctl cannot rotate a device, so turn it with the Simulator app's Device menu; the app also asks for
   # landscape itself (-keepsky.shot.orientation), in case the menu is out of reach on the runner.
@@ -215,8 +215,8 @@ elif [ -n "$IPAD" ]; then
     -e 'tell application "System Events" to tell process "Simulator" to click menu item "Rotate Left" of menu "Device" of menu bar 1' \
     || echo "warning: could not rotate the iPad from the Simulator menu"
   sleep 3
-  shot ipad-04-flights-landscape-light light -keepsky.shot.orientation landscape -keepsky.shot.tab flights -keepsky.shot.flight "VL 12"
-  shot ipad-05-connection-landscape-dark dark -keepsky.shot.orientation landscape -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card outgoingConnection
+  shot ipad-04-flights-landscape-light light -keepsky.shot.orientation landscape -keepsky.shot.tab flights -keepsky.shot.flight "XX 12"
+  shot ipad-05-connection-landscape-dark dark -keepsky.shot.orientation landscape -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card outgoingConnection
   shot ipad-06-friends-landscape-dark dark -keepsky.shot.orientation landscape -keepsky.shot.tab friends
   for f in "$OUT"/ipad-*.png; do echo "$(basename "$f"): $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"; done
 else
@@ -224,6 +224,6 @@ else
 fi
 ls -l "$OUT"
 # The launch page's close-ups (web/public/early/close-*.webp): one connection, all three cards dark.
-shot close-1-weather dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card outlook -keepsky.shot.weather YES
-shot close-2-plane-day dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card inbound
-shot close-3-guide dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide -keepsky.shot.guide YES
+shot close-1-weather dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card outlook -keepsky.shot.weather YES
+shot close-2-plane-day dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card inbound
+shot close-3-guide dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide -keepsky.shot.guide YES

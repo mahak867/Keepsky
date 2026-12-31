@@ -54,7 +54,7 @@ final class FlightFeedTests: XCTestCase {
     func testDecodesAPostAsTheServerSendsIt() throws {
         let json = """
         {"posts":[{"id":"\(postID)","author":{"id":"BBECAwQFBgcICQoLDA0ODw","displayName":"Ana"},"caption":"Wing view",
-        "flight":{"number":"VL 12","airline":null,"from":"LHR","to":"DEL","date":"2026-12-20","aircraft":"Airbus A350-900","registration":null},
+        "flight":{"number":"XX 12","airline":null,"from":"LHR","to":"DEL","date":"2026-12-20","aircraft":"Airbus A350-900","registration":null},
         "photo":{"url":"https://keepsky.example.workers.dev/ph/x/full?exp=1&sig=a","thumbURL":null,"width":1600,"height":1200},
         "likes":3,"comments":1,"likedByMe":true,"mine":false,"status":"visible","createdAt":1766000000000}],"next":"1766000000000_\(postID)"}
         """
@@ -292,7 +292,7 @@ final class FlightFeedTests: XCTestCase {
         let all = try await feed.posts(scope: .everyone, routes: [], before: nil)
         XCTAssertEqual(all.posts.map(\.id), sample.posts.map(\.id))
         let routes = try await feed.posts(scope: .myRoutes, routes: ["DEL-LHR"], before: nil)
-        XCTAssertEqual(routes.posts.map(\.flight?.number), ["VL 12"])
+        XCTAssertEqual(routes.posts.map(\.flight?.number), ["XX 12"])
         try await feed.setBlocked(true, accountID: sample.posts[0].author.id)
         let afterBlock = try await feed.posts(scope: .everyone, routes: [], before: nil)
         XCTAssertFalse(afterBlock.posts.contains { $0.author.id == sample.posts[0].author.id })

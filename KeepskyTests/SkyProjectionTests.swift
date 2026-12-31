@@ -220,9 +220,9 @@ final class SkyPlaneInfoTests: XCTestCase {
 
     func testFlightFromACarriedRouteNeedsTheSameAirports() {
         var s = SkyGeometry.sighting(of: plane(callsign: "VLA12"), from: SkySample.observer)
-        s.route = SkyRoute(from: "SFO", to: "NRT", flightNumber: "VL 12", friendName: nil)
-        let right = makeFlight("VL 12", dep: now.addingTimeInterval(-86_400 * 3))
-        let wrong = makeFlight("VL 12", from: "LHR", to: "JFK", dep: now)
+        s.route = SkyRoute(from: "SFO", to: "NRT", flightNumber: "XX 12", friendName: nil)
+        let right = makeFlight("XX 12", dep: now.addingTimeInterval(-86_400 * 3))
+        let wrong = makeFlight("XX 12", from: "LHR", to: "JFK", dep: now)
         XCTAssertEqual(SkyPlaneInfo.flight(for: s, flights: [wrong, right], now: now)?.id, right.id)
         XCTAssertNil(SkyPlaneInfo.flight(for: s, flights: [wrong], now: now))
     }

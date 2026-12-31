@@ -727,7 +727,7 @@ private struct BadgeCelebrationHost: ViewModifier {
             if let reached = board.progress(.distance).earned.last ?? board.earned.last {
                 queue = [reached]
             } else {
-                let flight = model.flights.first { $0.number == "VL 12" && !$0.isFriend } ?? model.myFlights.first
+                let flight = model.flights.first { $0.number == "XX 12" && !$0.isFriend } ?? model.myFlights.first
                 queue = [EarnedTier(tier: BadgeTier(family: .flights, level: 1), flightID: flight?.id ?? UUID(), date: .now)]
             }
         default:

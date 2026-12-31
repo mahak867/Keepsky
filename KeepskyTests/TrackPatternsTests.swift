@@ -80,7 +80,7 @@ final class TrackPatternsTests: XCTestCase {
     private let t0 = Date(timeIntervalSince1970: 1_766_230_000)
 
     private func flight(arrival: AirportRef = jfkRef) -> Flight {
-        var f = Flight(number: "VL 12", airlineName: "Vela", airlineIATA: "VL",
+        var f = Flight(number: "XX 12", airlineName: "Vela", airlineIATA: "XX",
                        departure: FlightEndpoint(airport: lhrRef, scheduled: t0.addingTimeInterval(-7 * 3600)),
                        arrival: FlightEndpoint(airport: arrival, scheduled: t0.addingTimeInterval(3600)))
         f.source = .live
@@ -209,7 +209,7 @@ final class TrackPatternsTests: XCTestCase {
         XCTAssertEqual(NotificationPolicy.apply([ev], flight: fl, lastSent: &lastSent).count, 1)
         XCTAssertEqual(NotificationPolicy.apply([ev], flight: fl, lastSent: &lastSent).count, 0)
         let m = try XCTUnwrap(NotificationPolicy.message(events: [ev], flight: fl, previous: fl, now: now))
-        XCTAssertTrue(m.title.hasPrefix("VL 12"), m.title)
+        XCTAssertTrue(m.title.hasPrefix("XX 12"), m.title)
         XCTAssertEqual(m.body, ev.message)
     }
 

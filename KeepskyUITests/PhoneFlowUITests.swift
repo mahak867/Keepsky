@@ -44,8 +44,8 @@ final class PhoneFlowUITests: KeepskyUITestCase {
 
     /// A flight before departure with a connection: every card the phase allows, each with its title, scrolled through.
     func testFlightDetailsShowEveryCard() {
-        launchWithDemoFlights(["-keepsky.shot.flight", "HY 431", "-keepsky.shot.detent", "full"])
-        waitFor(card("header"), "HY 431's details", timeout: launchTimeout)
+        launchWithDemoFlights(["-keepsky.shot.flight", "YY 431", "-keepsky.shot.detent", "full"])
+        waitFor(card("header"), "YY 431's details", timeout: launchTimeout)
         assertCards([
             ("header", nil), ("leave", "When to leave"), ("inbound", "Where's my plane"), ("gate", "Gates and bags"),
             ("airportGuide", "Airport guide"),
@@ -54,13 +54,13 @@ final class PhoneFlowUITests: KeepskyUITestCase {
             ("aircraft", "Aircraft"), ("windowSide", "Window side"), ("history", "On-time record"), ("arrival", "On arrival"),
             ("footprint", "Distance and footprint"), ("events", "Alert history"), ("personal", "Your booking"),
         ], last: "personal")
-        attachScreenshot("HY 431 bottom of details")
+        attachScreenshot("YY 431 bottom of details")
     }
 
     /// A cancelled flight: rights and other flights come first.
     func testCancelledFlightShowsRightsAndAlternatives() {
-        launchWithDemoFlights(["-keepsky.shot.flight", "CB 515", "-keepsky.shot.detent", "full"])
-        waitFor(card("header"), "CB 515's details", timeout: launchTimeout)
+        launchWithDemoFlights(["-keepsky.shot.flight", "ZZ 515", "-keepsky.shot.detent", "full"])
+        waitFor(card("header"), "ZZ 515's details", timeout: launchTimeout)
         assertCards([
             ("header", nil), ("rights", "Your rights"), ("alternates", "Other nonstop flights"),
             ("events", "Alert history"), ("personal", "Your booking"),
@@ -69,8 +69,8 @@ final class PhoneFlowUITests: KeepskyUITestCase {
 
     /// A flight in the air: its position comes first.
     func testFlightInTheAirShowsItsPosition() {
-        launchWithDemoFlights(["-keepsky.shot.flight", "VL 12", "-keepsky.shot.detent", "full"])
-        let telemetry = waitFor(card("telemetry"), "VL 12's position card", timeout: launchTimeout)
+        launchWithDemoFlights(["-keepsky.shot.flight", "XX 12", "-keepsky.shot.detent", "full"])
+        let telemetry = waitFor(card("telemetry"), "XX 12's position card", timeout: launchTimeout)
         let live = telemetry.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Live position")).firstMatch
         let estimated = telemetry.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Estimated position")).firstMatch
         XCTAssertTrue(live.exists || estimated.exists, "The position card has no title")
@@ -79,7 +79,7 @@ final class PhoneFlowUITests: KeepskyUITestCase {
     }
 
     func testShareSheetOpensFromAFlight() {
-        launchWithDemoFlights(["-keepsky.shot.flight", "CB 515"])
+        launchWithDemoFlights(["-keepsky.shot.flight", "ZZ 515"])
         tap(element("detail.share"), "Share flight", timeout: launchTimeout)
         let candidates = [
             app.otherElements["ActivityListView"],
@@ -109,7 +109,7 @@ final class PhoneFlowUITests: KeepskyUITestCase {
     }
 
     func testFlightActionsMenu() {
-        launchWithDemoFlights(["-keepsky.shot.flight", "HY 431"])
+        launchWithDemoFlights(["-keepsky.shot.flight", "YY 431"])
         openFlightActions()
         for item in ["Add to Calendar", "Edit seat, notes and times", "Refresh now", "Delete flight"] {
             waitFor(button(item), "\(item) in the actions menu", timeout: 10)
@@ -126,7 +126,7 @@ final class PhoneFlowUITests: KeepskyUITestCase {
     /// The live page (sharing a flight as a web page from your own server) needs a server address. A fake one is set,
     /// so nothing is sent. Skipped when this build doesn't have live pages.
     func testLivePageSheetWithAServer() throws {
-        launchWithDemoFlights(["-keepsky.shot.flight", "HY 431", "-keepsky.uitest.server", "https://keepsky.invalid"])
+        launchWithDemoFlights(["-keepsky.shot.flight", "YY 431", "-keepsky.uitest.server", "https://keepsky.invalid"])
         openFlightActions()
         waitFor(button("Refresh now"), "the actions menu", timeout: 10)
         let live = button("Share live page")
@@ -282,6 +282,8 @@ final class PhoneFlowUITests: KeepskyUITestCase {
         openSettingsPage(element("settings.sync"), title: "Sync and email import") {
             let url = self.waitFor(self.element("sync.url"), "the server address field")
             XCTAssertTrue((url.value as? String ?? "").contains("keepsky.invalid"), "The server address isn't filled in")
+            XCTAssertFalse(self.element("sync.publicServer").exists, "Your own server is shown as Keepsky's")
+            self.waitFor(self.element("sync.usePublicServer"), "Use Keepsky's own server")
             self.waitFor(self.button("Create a sync key"), "Create a sync key")
             self.waitFor(self.button("Join with a key from another device"), "Join with a key")
             self.waitFor(self.button("Disconnect this device"), "Disconnect this device")
@@ -306,8 +308,8 @@ final class PhoneFlowUITests: KeepskyUITestCase {
         // Every step is slower at this text size, so give it more than the default 5 minutes.
         executionTimeAllowance = 600
         launchWithDemoFlights(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
-                               "-keepsky.shot.flight", "HY 431", "-keepsky.shot.detent", "full"])
-        waitFor(card("header"), "HY 431's details", timeout: launchTimeout)
+                               "-keepsky.shot.flight", "YY 431", "-keepsky.shot.detent", "full"])
+        waitFor(card("header"), "YY 431's details", timeout: launchTimeout)
         // At this size every card is several screens tall, so swipe further and more often to reach the last one.
         assertCards([("gate", "Gates and bags"), ("personal", "Your booking")], last: "personal",
                     maxDrags: 60, dragFrom: 0.88, dragTo: 0.18)

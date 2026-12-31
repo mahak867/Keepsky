@@ -370,10 +370,10 @@ final class ScheduleStore: ObservableObject {
         if let data = try? JSONEncoder().encode(checks) { SharedStore.defaults.set(data, forKey: Self.checksKey) }
     }
 
-    /// Screenshot runs with `-keepsky.shot.schedule YES`: "VL 3" was booked 6 h 40 min earlier, and the change was seen
+    /// Screenshot runs with `-keepsky.shot.schedule YES`: "XX 3" was booked 6 h 40 min earlier, and the change was seen
     /// 10 days before departure, so the card shows a retime with the US refund line.
     func seedForScreenshots(_ flights: [Flight], now: Date = .now) {
-        guard let f = flights.first(where: { $0.number == "VL 3" && !$0.isFriend }) else { return }
+        guard let f = flights.first(where: { $0.number == "XX 3" && !$0.isFriend }) else { return }
         var booked = ScheduleWatch.snapshot(f, at: now.addingTimeInterval(-40 * 86_400))
         booked.departure = f.departure.scheduled.addingTimeInterval(-400 * 60)
         booked.arrival = f.arrival.scheduled.addingTimeInterval(-400 * 60)

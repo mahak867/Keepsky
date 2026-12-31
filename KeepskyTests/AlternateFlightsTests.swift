@@ -8,11 +8,11 @@ private func airport(_ code: String) -> AirportRef {
 private let BLR = airport("BLR"), DEL = airport("DEL"), BOM = airport("BOM")
 private let now = Date(timeIntervalSince1970: 1_780_000_000)
 
-private func flight(delay: Int = 0, number: String = "CB 515") -> Flight {
+private func flight(delay: Int = 0, number: String = "ZZ 515") -> Flight {
     let dep = now.addingTimeInterval(3600)
     var departure = FlightEndpoint(airport: BLR, scheduled: dep)
     if delay != 0 { departure.revised = dep.addingTimeInterval(Double(delay) * 60) }
-    return Flight(number: number, airlineName: "Cobalt Air", airlineIATA: "CB",
+    return Flight(number: number, airlineName: "Cobalt Air", airlineIATA: "ZZ",
                   departure: departure, arrival: FlightEndpoint(airport: DEL, scheduled: dep.addingTimeInterval(2.5 * 3600)))
 }
 
@@ -34,15 +34,15 @@ final class AlternateFlightsTests: XCTestCase {
     }
 
     func testKeepsSameDestinationSoonestFirst() {
-        let board = [row("AI 501", inMinutes: 300), row("XX 9", to: BOM, inMinutes: 90), row("CB 517", inMinutes: 120)]
+        let board = [row("AI 501", inMinutes: 300), row("XX 9", to: BOM, inMinutes: 90), row("ZZ 517", inMinutes: 120)]
         let o = AlternateFlights.options(for: flight(), cancelled: true, departures: board, now: now)
-        XCTAssertEqual(o.map(\.row.number), ["CB 517", "AI 501"])
+        XCTAssertEqual(o.map(\.row.number), ["ZZ 517", "AI 501"])
         XCTAssertEqual(o.map(\.sameAirline), [true, false])
         XCTAssertNil(o[0].minutesEarlier)
     }
 
     func testSkipsYourOwnFlightGoneFlightsAndTooSoon() {
-        let board = [row("CB515", inMinutes: 60), row("AI 1", inMinutes: 90, status: "Departed"),
+        let board = [row("ZZ515", inMinutes: 60), row("AI 1", inMinutes: 90, status: "Departed"),
                      row("AI 2", inMinutes: 100, status: "Canceled"), row("AI 3", inMinutes: 20),
                      row("AI 4", inMinutes: 150, status: "GateClosed"), row("AI 5", inMinutes: 200)]
         let o = AlternateFlights.options(for: flight(), cancelled: true, departures: board, now: now)
@@ -69,9 +69,9 @@ final class AlternateFlightsTests: XCTestCase {
     }
 
     func testNumbersAndAirlineCodes() {
-        XCTAssertEqual(AlternateFlights.normalized("cb  515"), "CB515")
+        XCTAssertEqual(AlternateFlights.normalized("zz  515"), "ZZ515")
         XCTAssertEqual(AlternateFlights.airline(of: "6E2134"), "6E")
-        XCTAssertEqual(AlternateFlights.airline(of: "CB 515"), "CB")
+        XCTAssertEqual(AlternateFlights.airline(of: "ZZ 515"), "ZZ")
     }
 
     func testCancelledLayoutPutsAlternatesAfterRights() {
