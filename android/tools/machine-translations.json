@@ -617,6 +617,14 @@
    "hi": "मेरी उड़ानों में जोड़ें",
    "zh-Hans": "添加到我的航班"
   },
+  "Added %@##date": {
+   "es": "Añadido el %@",
+   "fr": "Ajouté le %@",
+   "de": "Hinzugefügt am %@",
+   "ja": "%@に追加",
+   "hi": "%@ को जोड़ा गया",
+   "zh-Hans": "%@ 添加"
+  },
   "AeroDataBox didn't accept this key. Copy it again, and check that your plan is active.": {
    "es": "AeroDataBox no aceptó esta clave. Cópiala de nuevo y comprueba que tu plan esté activo.",
    "fr": "AeroDataBox n'a pas accepté cette clé. Copiez-la à nouveau et vérifiez que votre formule est active.",
@@ -745,14 +753,6 @@
    "hi": "पूछ लिया। %@ के हाँ कहने पर वे यहाँ दिखेंगे।",
    "zh-Hans": "已发送请求。%@ 同意后就会显示在这里。"
   },
-  "Automatic": {
-   "es": "Automático",
-   "fr": "Automatique",
-   "de": "Automatisch",
-   "ja": "自動",
-   "hi": "अपने आप",
-   "zh-Hans": "自动"
-  },
   "Back": {
    "es": "Atrás",
    "fr": "Retour",
@@ -832,14 +832,6 @@
    "ja": "参加する前に",
    "hi": "शामिल होने से पहले",
    "zh-Hans": "加入之前"
-  },
-  "Black": {
-   "es": "Negro",
-   "fr": "Noir",
-   "de": "Schwarz",
-   "ja": "ブラック",
-   "hi": "काला",
-   "zh-Hans": "黑色"
   },
   "Block %@?": {
    "es": "¿Bloquear a %@?",
@@ -1464,14 +1456,6 @@
    "ja": "フィードの特典",
    "hi": "फ़ीड में अतिरिक्त सुविधाएँ",
    "zh-Hans": "动态中的额外功能"
-  },
-  "Feed": {
-   "es": "Feed",
-   "fr": "Fil",
-   "de": "Feed",
-   "ja": "フィード",
-   "hi": "फ़ीड",
-   "zh-Hans": "动态"
   },
   "Feed activity": {
    "es": "Actividad del feed",
@@ -2105,14 +2089,6 @@
    "hi": "आपके मित्र लोड हो रहे हैं",
    "zh-Hans": "正在加载好友"
   },
-  "Look": {
-   "es": "Ver",
-   "fr": "Voir",
-   "de": "Ansehen",
-   "ja": "見る",
-   "hi": "देखें",
-   "zh-Hans": "查看"
-  },
   "Look at what %@ asks": {
    "es": "Mira lo que pide %@",
    "fr": "Voir ce que demande %@",
@@ -2745,14 +2721,6 @@
    "hi": "अपना नाम चुनें",
    "zh-Hans": "选择你的名字"
   },
-  "Post a photo": {
-   "es": "Publicar una foto",
-   "fr": "Publier une photo",
-   "de": "Foto posten",
-   "ja": "写真を投稿",
-   "hi": "फ़ोटो पोस्ट करें",
-   "zh-Hans": "发布照片"
-  },
   "Post deleted.": {
    "es": "Publicación eliminada.",
    "fr": "Publication supprimée.",
@@ -2760,14 +2728,6 @@
    "ja": "投稿を削除しました。",
    "hi": "पोस्ट हटा दी गई।",
    "zh-Hans": "帖子已删除。"
-  },
-  "Post photo": {
-   "es": "Publicar foto",
-   "fr": "Publier",
-   "de": "Foto posten",
-   "ja": "写真を投稿",
-   "hi": "फ़ोटो पोस्ट",
-   "zh-Hans": "发布照片"
   },
   "Post to feed": {
    "es": "Publicar en el feed",

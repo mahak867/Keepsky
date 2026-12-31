@@ -191,7 +191,7 @@ Add the next one and it shows here with its gate and a countdown.	添加下一�
 Add to Calendar	添加到日历
 Add to my flights	添加到我的航班
 Add up the distance of every flight you take.	累计你每次飞行的距离。
-Added %@	已添加%@
+Added %@##date	%@ 添加
 Added to your flights	已添加到你的航班
 Adding this route to my list.	这条航线加入我的清单了。
 AeroDataBox API key	AeroDataBox API 密钥
@@ -300,6 +300,7 @@ Boards in	距登机
 Booking code	预订代码
 Border Crosser	跨境者
 Buffers are the minutes you want at the airport before departure.	缓冲是指你希望起飞前在机场预留的分钟数。
+Business	商务舱
 CSV import	CSV 导入
 CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	CSV 导入支持 myFlightradar24、OpenFlights、App in the Air、FlightMemory、Logmyflight、JetLovers、Flighty 及大多数电子表格的导出文件。
 Cabin crew. Views from the jump seat.	空乘一枚。来自折叠座椅的风景。
@@ -457,6 +458,7 @@ Early start, good coffee, better view.	早起出发，咖啡不错，风景更�
 Early warnings	提前预警
 Earned %@	于 %@ 获得
 Earned %@ on %@	于 %@ 在 %@ 获得
+Economy	经济舱
 Edit	编辑
 Edit how long you need to %@	编辑前往%@所需的时间
 Edit profile	编辑个人资料
@@ -491,6 +493,7 @@ Fifteen hours, and every one of them worth it.	十五个小时，每一个小时
 Find a flight	查找航班
 Find flight	查找航班
 Find flights	查找航班
+First	头等舱
 First light	破晓
 First snow on the peaks, right under the wing.	山顶初雪，就在机翼下方。
 First time at this airport in your Passport.	你的护照中首次到访这个机场。
@@ -683,7 +686,7 @@ Long Hauler	长途飞行家
 Long Way Round	远行者
 Long haul	远程
 Longest flight	最长航班
-Look	查看
+Look	外观
 Look at what %@ asks	查看 %@ 的请求
 Look it up instead	改为查询
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。
@@ -864,7 +867,7 @@ Popular on the feed	动态热门
 Post	发布
 Post a photo	发布照片
 Post deleted.	帖子已删除。
-Post photo	发布照片
+Post photo	发照片
 Post to feed	发布到动态
 Post your own photos from your own flights.	请发布你自己在自己的航班上拍的照片。
 Posting as %@. Everyone on the feed can see it.	以 %@ 的身份发布。动态中的所有人都能看到。
@@ -876,6 +879,7 @@ Posts from people who flew the routes in your Passport show here.	飞过你护�
 Posts from your airport	从你的机场发帖
 Posts you've seen before show here once they've loaded. Connect to see what's new.	看过的帖子加载后会显示在这里。联网后可查看新内容。
 Premium	Premium
+Premium economy	超级经济舱
 Premium is on	Premium 已开启
 Premium is on.	Premium 已开启。
 Premium is paused	Premium 已暂停

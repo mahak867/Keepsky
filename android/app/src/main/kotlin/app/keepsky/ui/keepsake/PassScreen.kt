@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightsModel
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.keepsake.PassFacts
 import app.keepsky.core.model.Flight
@@ -161,7 +162,7 @@ private fun PassInHand(facts: PassFacts, seat: String?, width: Dp, modifier: Mod
     if (tilt != null && !reduce) LaunchedEffect(tilt) {
         tilt.lean().collectLatest { t -> if (!held) lean.animateTo(Offset((rest.x + t.x).coerceIn(-1f, 1f), (rest.y + t.y).coerceIn(-1f, 1f)), spring(stiffness = Spring.StiffnessMedium)) }
     }
-    val spoken = facts.spoken + seat?.let { " " + tr("Seat %@", it) }.orEmpty()
+    val spoken = sentences(listOfNotNull(facts.spoken, seat?.let { tr("Seat %@", it) }))
     Canvas(
         modifier.size(width, width / PASS_ASPECT)
             .pointerInput(Unit) {

@@ -156,7 +156,7 @@ private fun Linked(feed: FeedModel, actions: FeedActions, accountId: String) {
                         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
                             Text(d.name.ifEmpty { tr("Unnamed device") }, style = MaterialTheme.typography.bodyLarge, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
-                                if (d.current) tr("The one you're using") else tr("Added %@", FeedText.time(Instant.ofEpochMilli(d.createdAt.toLong()), now)),
+                                if (d.current) tr("The one you're using") else tr("Added %@##date", FeedText.time(Instant.ofEpochMilli(d.createdAt.toLong()), now)),
                                 style = MaterialTheme.typography.bodySmall, color = c.muted,
                             )
                         }

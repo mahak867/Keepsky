@@ -191,7 +191,7 @@ Add the next one and it shows here with its gate and a countdown.	Añade el sigu
 Add to Calendar	Añadir al calendario
 Add to my flights	Añadir a mis vuelos
 Add up the distance of every flight you take.	Suma la distancia de cada vuelo que haces.
-Added %@	%@ añadido
+Added %@##date	Añadido el %@
 Added to your flights	Añadido a tus vuelos
 Adding this route to my list.	Añado esta ruta a mi lista.
 AeroDataBox API key	Clave de API de AeroDataBox
@@ -300,6 +300,7 @@ Boards in	Embarque en
 Booking code	Código de reserva
 Border Crosser	Cruzafronteras
 Buffers are the minutes you want at the airport before departure.	Los márgenes son los minutos que quieres pasar en el aeropuerto antes de la salida.
+Business	Business
 CSV import	Importación CSV
 CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	La importación CSV funciona con exportaciones de myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty y la mayoría de las hojas de cálculo.
 Cabin crew. Views from the jump seat.	Tripulante de cabina. Vistas desde el asiento plegable.
@@ -457,6 +458,7 @@ Early start, good coffee, better view.	Madrugón, buen café y mejor vista.
 Early warnings	Avisos tempranos
 Earned %@	Conseguida el %@
 Earned %@ on %@	Conseguida el %@ en %@
+Economy	Turista
 Edit	Editar
 Edit how long you need to %@	Editar cuánto tardas en llegar a %@
 Edit profile	Editar perfil
@@ -491,6 +493,7 @@ Fifteen hours, and every one of them worth it.	Quince horas, y cada una valió l
 Find a flight	Buscar un vuelo
 Find flight	Buscar vuelo
 Find flights	Buscar vuelos
+First	Primera
 First light	Primera luz
 First snow on the peaks, right under the wing.	Primera nieve en las cumbres, justo bajo el ala.
 First time at this airport in your Passport.	Primera vez en este aeropuerto en tu Pasaporte.
@@ -683,7 +686,7 @@ Long Hauler	Largo recorrido
 Long Way Round	La vuelta larga
 Long haul	Largo radio
 Longest flight	Vuelo más largo
-Look	Ver
+Look	Aspecto
 Look at what %@ asks	Mira lo que pide %@
 Look it up instead	Mejor búscalo
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Busca el camino a %@ en tu app de mapas y escribe cuánto se tarda. Keepsky calcula cuándo salir, con %@ en el aeropuerto antes de la salida.
@@ -864,7 +867,7 @@ Popular on the feed	Popular en el feed
 Post	Publicar
 Post a photo	Publicar una foto
 Post deleted.	Publicación eliminada.
-Post photo	Publicar foto
+Post photo	Publicar
 Post to feed	Publicar en el feed
 Post your own photos from your own flights.	Publica tus propias fotos de tus propios vuelos.
 Posting as %@. Everyone on the feed can see it.	Publicas como %@. Todo el feed puede verlo.
@@ -876,6 +879,7 @@ Posts from people who flew the routes in your Passport show here.	Aquí aparecen
 Posts from your airport	Publica desde tu aeropuerto
 Posts you've seen before show here once they've loaded. Connect to see what's new.	Las publicaciones que ya has visto aparecen aquí cuando se han cargado. Conéctate para ver lo nuevo.
 Premium	Premium
+Premium economy	Turista premium
 Premium is on	Premium está activado
 Premium is on.	Premium está activado.
 Premium is paused	Premium está en pausa

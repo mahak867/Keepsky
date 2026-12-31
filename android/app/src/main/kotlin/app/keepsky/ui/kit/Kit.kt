@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -68,6 +69,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
@@ -197,14 +199,14 @@ fun Beside(side: @Composable () -> Unit, modifier: Modifier = Modifier, lines: I
     } else layout(room.maxWidth, start.height + gap / 2 + end.height) { start.placeRelative(0, 0); end.placeRelative(0, start.height + gap / 2) }
 }
 
-/** [style], made smaller where the longest word of [text] is wider than [room]: German writes as one word what English writes as two. */
+/** [style], made smaller, down to seven tenths, where the longest word of [text] is wider than [room], or all of it when [whole]. German writes as one word what English writes as two. */
 @Composable
-fun fitWords(text: String, style: TextStyle, room: Dp): TextStyle {
+fun fitWords(text: String, style: TextStyle, room: Dp, whole: Boolean = false): TextStyle {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     return remember(text, style, room, density) {
-        val widest = text.split(' ').maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
-        val share = with(density) { room.toPx() } / widest
+        val widest = (if (whole) listOf(text) else text.split(' ')).maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
+        val share = with(density) { room.toPx() } / maxOf(widest, 1)
         if (share >= 1f) style else style.copy(fontSize = style.fontSize * maxOf(share * 0.98f, 0.7f))
     }
 }
@@ -215,7 +217,7 @@ fun SampleBadge(modifier: Modifier = Modifier) {
     val c = Keepsky.colors
     Text(
         tr("SAMPLE"), modifier.border(1.dp, c.warn, Corner.pill).padding(horizontal = 7.dp, vertical = 2.dp).semantics { contentDescription = tr("Sample data") },
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp), color = c.warn, maxLines = 1,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = if (Languages.now.language.spacesLetters) 0.8.sp else 0.sp), color = c.warn, maxLines = 1,
     )
 }
 
@@ -337,7 +339,11 @@ fun Skeleton(modifier: Modifier = Modifier, shape: Shape = Corner.inner) {
 fun ScreenBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, backIcon: ImageVector = Glyph.Back, backLabel: String = tr("Back"), actions: @Composable RowScope.() -> Unit = {}) {
     Row(modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = Space.xs), verticalAlignment = Alignment.CenterVertically) {
         IconTap(backIcon, backLabel, onBack)
-        Text(title, Modifier.weight(1f).padding(horizontal = Space.xs).semantics { heading() }, style = MaterialTheme.typography.titleLarge, color = Keepsky.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BoxWithConstraints(Modifier.weight(1f).padding(horizontal = Space.xs)) {
+            // Taken as one word, so a title shrinks a little before it is cut short.
+            val style = fitWords(title, MaterialTheme.typography.titleLarge, maxWidth, whole = true)
+            Text(title, Modifier.semantics { heading() }, style = style, color = Keepsky.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         actions()
     }
 }

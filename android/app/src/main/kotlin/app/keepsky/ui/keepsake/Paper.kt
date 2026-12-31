@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
+import app.keepsky.core.i18n.Languages
 import app.keepsky.ui.theme.LocalDisplayFont
 import kotlin.math.max
 
@@ -56,7 +57,7 @@ class Paper(val scope: DrawScope, val letters: Letters, val k: Float) {
     private fun layout(words: String, size: Float, color: Color, plain: Boolean, tracking: Float, struck: Boolean, lines: Int, room: Float, align: TextAlign): TextLayoutResult {
         val style = TextStyle(
             color = color, fontSize = (size * k).sp, fontFamily = if (plain) FontFamily.Default else letters.display, fontWeight = if (plain) FontWeight.Medium else FontWeight.ExtraBold,
-            letterSpacing = (tracking * k).sp, textDecoration = if (struck) TextDecoration.LineThrough else null, textAlign = align,
+            letterSpacing = (if (Languages.now.language.spacesLetters) tracking * k else 0f).sp, textDecoration = if (struck) TextDecoration.LineThrough else null, textAlign = align,
         )
         val width = if (room.isFinite()) max(1, (room * k).toInt()) else Constraints.Infinity
         return letters.measurer.measure(words, style, TextOverflow.Ellipsis, softWrap = lines > 1, maxLines = lines, constraints = Constraints(maxWidth = width))

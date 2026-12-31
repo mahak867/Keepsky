@@ -17,6 +17,18 @@ fun tr(english: String, vararg args: Any?): String = fill(Languages.now.table[en
 fun trCount(count: Int, one: String, many: String): String =
     tr(if (Languages.now.language.isOne(count)) one else many, if (count < 1_000) count else Fmt.number(count.toDouble()))
 
+/** Things said one after another, each a sentence of its own: "On time. Gate B12.", in Japanese "定刻。ゲートB12。". One that already has its end keeps it. */
+fun sentences(said: List<String>): String {
+    val (stop, space) = when (Languages.now.language) {
+        Language.Japanese, Language.Chinese -> "。" to ""
+        Language.Hindi -> "।" to " "
+        else -> "." to " "
+    }
+    return said.filter { it.isNotEmpty() }.joinToString(space) { if (it.last() in ENDS) it else it + stop }
+}
+
+private const val ENDS = ".!?…。！？।"
+
 private val slot = Regex("%(?:(\\d+)\\$)?@")
 
 private fun fill(pattern: String, args: Array<out Any?>): String {

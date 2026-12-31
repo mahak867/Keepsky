@@ -4,6 +4,7 @@ import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.Logbook
 import app.keepsky.core.geo.distanceKm
 import app.keepsky.core.i18n.Languages
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import app.keepsky.core.model.Airport
@@ -172,7 +173,7 @@ class YearStory private constructor(
         ).joinToString(", ").ifEmpty { null }
         val spoken = listOf(trCount(book.count, "%@ flight", "%@ flights")) + (totals + records).map { "${it.label}: ${it.value}" } +
             listOfNotNull(routes.takeIf { it.isNotEmpty() }?.let { tr("Top routes") + ": " + it.joinToString("; ") }, fresh?.let { tr("New this year") + ": " + it })
-        return YearRecap(totals, records, routes, fresh, (if (year == null) "" else tr("%@ in review.", year) + " ") + spoken.joinToString(". ") + ".")
+        return YearRecap(totals, records, routes, fresh, sentences(listOf(if (year == null) "" else tr("%@ in review.", year)) + spoken))
     }
 
     private fun newAirportCount() = trCount(newAirports.size, "%@ new airport", "%@ new airports")

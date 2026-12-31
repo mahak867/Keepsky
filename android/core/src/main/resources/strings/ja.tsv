@@ -191,7 +191,7 @@ Add the next one and it shows here with its gate and a countdown.	次のフラ�
 Add to Calendar	カレンダーに追加
 Add to my flights	マイフライトに追加
 Add up the distance of every flight you take.	すべてのフライトの距離を積み上げましょう。
-Added %@	%@を追加しました
+Added %@##date	%@に追加
 Added to your flights	フライトに追加しました
 Adding this route to my list.	この路線、リストに追加します。
 AeroDataBox API key	AeroDataBox APIキー
@@ -300,6 +300,7 @@ Boards in	搭乗まで
 Booking code	予約番号
 Border Crosser	国境越え
 Buffers are the minutes you want at the airport before departure.	バッファは、出発前に空港で確保したい時間（分）です。
+Business	ビジネス
 CSV import	CSVインポート
 CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	CSVインポートは、myFlightradar24、OpenFlights、App in the Air、FlightMemory、Logmyflight、JetLovers、Flighty、およびほとんどの表計算ソフトのエクスポートに対応しています。
 Cabin crew. Views from the jump seat.	客室乗務員。ジャンプシートからの眺め。
@@ -457,6 +458,7 @@ Early start, good coffee, better view.	早起き、おいしいコーヒー、�
 Early warnings	早期の警告
 Earned %@	%@ に獲得
 Earned %@ on %@	%@、%@ で獲得
+Economy	エコノミー
 Edit	編集
 Edit how long you need to %@	%@までの所要時間を編集
 Edit profile	プロフィールを編集
@@ -491,6 +493,7 @@ Fifteen hours, and every one of them worth it.	15時間、そのすべてに価�
 Find a flight	フライトを探す
 Find flight	フライトを探す
 Find flights	フライトを探す
+First	ファースト
 First light	夜明け
 First snow on the peaks, right under the wing.	山頂に初雪、ちょうど翼の下に。
 First time at this airport in your Passport.	パスポートでこの空港は初めてです。
@@ -683,7 +686,7 @@ Long Hauler	長距離派
 Long Way Round	遠回りの旅
 Long haul	長距離
 Longest flight	最長フライト
-Look	見る
+Look	外観
 Look at what %@ asks	%@の依頼を見る
 Look it up instead	代わりに検索する
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	地図アプリで%@までの行き方を調べ、所要時間を入力してください。出発前に空港で%@過ごせるように、出発する時刻をKeepskyが計算します。
@@ -864,7 +867,7 @@ Popular on the feed	フィードで人気
 Post	投稿
 Post a photo	写真を投稿
 Post deleted.	投稿を削除しました。
-Post photo	写真を投稿
+Post photo	投稿
 Post to feed	フィードに投稿
 Post your own photos from your own flights.	自分のフライトで自分が撮った写真を投稿してください。
 Posting as %@. Everyone on the feed can see it.	%@として投稿します。フィードの全員が見られます。
@@ -876,6 +879,7 @@ Posts from people who flew the routes in your Passport show here.	パスポー�
 Posts from your airport	あなたの空港から投稿
 Posts you've seen before show here once they've loaded. Connect to see what's new.	一度読み込んだ投稿はここに表示されます。新しい投稿を見るには接続してください。
 Premium	Premium
+Premium economy	プレミアムエコノミー
 Premium is on	Premiumは有効です
 Premium is on.	Premiumが有効になりました。
 Premium is paused	Premiumは一時停止中です

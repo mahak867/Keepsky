@@ -16,6 +16,9 @@ enum class Language(val tag: String) {
         else -> count == 1
     }
 
+    /** Hindi hangs its letters from one line, and space between them tears it. */
+    val spacesLetters: Boolean get() = this != Hindi
+
     companion object {
         /** Null for a language, or a way of writing one, that the app has no words in. */
         fun of(locale: Locale): Language? = when (locale.language) {

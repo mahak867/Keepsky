@@ -191,7 +191,7 @@ Add the next one and it shows here with its gate and a countdown.	अगली �
 Add to Calendar	कैलेंडर में जोड़ें
 Add to my flights	मेरी उड़ानों में जोड़ें
 Add up the distance of every flight you take.	आपकी हर उड़ान की दूरी जुड़ती जाती है।
-Added %@	%@ जोड़ा गया
+Added %@##date	%@ को जोड़ा गया
 Added to your flights	आपकी उड़ानों में जोड़ा गया
 Adding this route to my list.	यह रूट मेरी सूची में जोड़ रहा हूँ।
 AeroDataBox API key	AeroDataBox API कुंजी
@@ -260,7 +260,7 @@ Asked. %@ has to say yes, then you'll see them here.	पूछ लिया। %
 At the airport	एयरपोर्ट पर
 At the gate	गेट पर
 At the gate in	गेट पर पहुँचने में
-Automatic	अपने आप
+Automatic	अपने-आप
 Average delay	औसत देरी
 Back	वापस
 Back to the feed	फ़ीड पर वापस
@@ -300,6 +300,7 @@ Boards in	बोर्डिंग में
 Booking code	बुकिंग कोड
 Border Crosser	सीमा पार
 Buffers are the minutes you want at the airport before departure.	बफ़र वे मिनट हैं जो आप उड़ान से पहले हवाई अड्डे पर चाहते हैं।
+Business	बिज़नेस
 CSV import	CSV आयात
 CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	CSV आयात myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty और अधिकांश स्प्रेडशीट के एक्सपोर्ट के साथ काम करता है।
 Cabin crew. Views from the jump seat.	केबिन क्रू। जंप सीट से नज़ारे।
@@ -457,6 +458,7 @@ Early start, good coffee, better view.	सुबह जल्दी शुरु
 Early warnings	शुरुआती चेतावनियाँ
 Earned %@	%@ को हासिल
 Earned %@ on %@	%@ को %@ पर हासिल
+Economy	इकोनॉमी
 Edit	संपादित करें
 Edit how long you need to %@	%@ तक लगने वाला समय संपादित करें
 Edit profile	प्रोफ़ाइल संपादित करें
@@ -491,6 +493,7 @@ Fifteen hours, and every one of them worth it.	पंद्रह घंटे, 
 Find a flight	उड़ान खोजें
 Find flight	उड़ान खोजें
 Find flights	उड़ानें खोजें
+First	फ़र्स्ट
 First light	भोर
 First snow on the peaks, right under the wing.	चोटियों पर पहली बर्फ़, ठीक पंख के नीचे।
 First time at this airport in your Passport.	आपके पासपोर्ट में इस हवाई अड्डे पर पहली बार।
@@ -683,7 +686,7 @@ Long Hauler	लंबी दूरी
 Long Way Round	लंबा चक्कर
 Long haul	लंबी दूरी
 Longest flight	सबसे लंबी उड़ान
-Look	देखें
+Look	रूप
 Look at what %@ asks	देखें %@ क्या पूछ रहे हैं
 Look it up instead	इसके बजाय खोजें
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	अपने मैप ऐप में %@ का रास्ता देखें और लिखें कि कितना समय लगता है। Keepsky बताएगा कि कब निकलना है, उड़ान से पहले हवाई अड्डे पर %@ रखते हुए।
@@ -864,7 +867,7 @@ Popular on the feed	फ़ीड पर लोकप्रिय
 Post	पोस्ट करें
 Post a photo	फ़ोटो पोस्ट करें
 Post deleted.	पोस्ट हटा दी गई।
-Post photo	फ़ोटो पोस्ट
+Post photo	फ़ोटो डालें
 Post to feed	फ़ीड में पोस्ट करें
 Post your own photos from your own flights.	अपनी फ़्लाइट्स की अपनी खींची हुई फ़ोटो ही पोस्ट करें।
 Posting as %@. Everyone on the feed can see it.	%@ के नाम से पोस्ट हो रहा है। फ़ीड पर हर कोई इसे देख सकता है।
@@ -876,6 +879,7 @@ Posts from people who flew the routes in your Passport show here.	आपके �
 Posts from your airport	आपके हवाई अड्डे से पोस्ट करते हैं
 Posts you've seen before show here once they've loaded. Connect to see what's new.	पहले देखी गई पोस्ट लोड होने के बाद यहाँ दिखती हैं। नया देखने के लिए कनेक्ट करें।
 Premium	Premium
+Premium economy	प्रीमियम इकोनॉमी
 Premium is on	Premium चालू है
 Premium is on.	Premium चालू है।
 Premium is paused	Premium रुका हुआ है

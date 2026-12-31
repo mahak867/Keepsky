@@ -2,6 +2,7 @@ package app.keepsky.core.keepsake
 
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.Fmt
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Endpoint
@@ -37,8 +38,8 @@ data class PassFacts(
     /** What TalkBack reads for the picture. */
     val spoken: String
         get() {
-            val facts = (cells + stub).joinToString(". ") { "${it.name}: ${it.value}" }
-            return tr("Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.", number, from.city, to.city, from.time, to.time) + " $facts. $notice"
+            val flight = tr("Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.", number, from.city, to.city, from.time, to.time)
+            return sentences(listOf(flight) + (cells + stub).map { "${it.name}: ${it.value}" } + notice)
         }
 
     companion object {

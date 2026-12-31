@@ -54,6 +54,7 @@ import app.keepsky.core.friends.Comparing
 import app.keepsky.core.friends.FriendComparison
 import app.keepsky.core.friends.FriendRules
 import app.keepsky.core.friends.FriendTotals
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import app.keepsky.core.plan.PlanModel
@@ -220,7 +221,7 @@ private fun Wings(label: String, a: Int, b: Int, name: String, show: (Int) -> St
         Text(show(a), style = style, color = c.ink, maxLines = 1)
         Text(show(b), style = style, color = c.ink, maxLines = 1)
     }
-    Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$label. " + tr("You: %@. %@: %@.", show(a), name, show(b)) }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = sentences(listOf(label, tr("You: %@. %@: %@.", show(a), name, show(b)))) }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(label, style = MaterialTheme.typography.bodySmall, color = c.muted)
             if (!largeText) Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { values() }

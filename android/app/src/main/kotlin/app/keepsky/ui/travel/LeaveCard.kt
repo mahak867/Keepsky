@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.flight.Fmt
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
@@ -88,7 +89,7 @@ fun LeaveCard(f: Flight, now: Instant, state: FlightsState, flights: FlightsMode
                 Text(Fmt.relative(plan.leaveAt, now), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = if (passed) c.warn else c.ink)
             }
             val reminds = !f.isSample && s.alertsOn && s.leaveReminder && f.alerts == AlertLevel.All && device.alertsAllowed.value && !passed
-            Text(WhenToLeave.sentence(plan) + if (reminds) " " + tr("You'll get a reminder.") else "", style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            Text(sentences(listOfNotNull(WhenToLeave.sentence(plan), if (reminds) tr("You'll get a reminder.") else null)), style = MaterialTheme.typography.bodyMedium, color = c.muted)
             if (WhenToLeave.isRushHour(plan.leaveAt, airport.zone)) Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                 Icon(Icons.Rounded.Warning, null, Modifier.padding(top = 1.dp).size(18.dp), tint = c.warn)
                 Text(tr("Rush hour. The way there can take longer; check a map before you go."), style = MaterialTheme.typography.bodyMedium, color = c.warn)

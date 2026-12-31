@@ -3,6 +3,7 @@ package app.keepsky.core.travel
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.geo.GeoMath
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Flight
@@ -57,7 +58,7 @@ data class ConnectionPlan(
             val arrives = a.gate?.let { tr("%@ arrives at gate %@", first.number, it) } ?: tr("%@ arrives at a gate not published yet", first.number)
             val leaves = d.gate?.let { tr("%@ leaves from gate %@", next.number, it) } ?: tr("%@ leaves from a gate not published yet", next.number)
             fun terminal(t: String?) = t?.let { " (" + tr("Terminal %@", it) + ")" }.orEmpty()
-            return "$arrives${terminal(a.terminal)}. $leaves${terminal(d.terminal)}."
+            return sentences(listOf(arrives + terminal(a.terminal), leaves + terminal(d.terminal)))
         }
 }
 
