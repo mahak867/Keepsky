@@ -65,6 +65,8 @@ struct SkyWorldView: View {
     @State private var position: MapCameraPosition
     @State private var camera: SkyMapCamera?
     @State private var towns: SkyTownLights?
+    /// Whether any of it is on the screen, so the lights don't blink for nobody.
+    @State private var seen = true
 
     init(sightings: [SkySighting], trails: SkyTrails, observer: Coord, facing: Double?, now: Date, focusID: String?, onSelect: @escaping (String) -> Void) {
         self.sightings = sightings; self.trails = trails; self.observer = observer; self.facing = facing; self.now = now
@@ -104,7 +106,7 @@ struct SkyWorldView: View {
                     SkyAirScene(camera: camera, planes: sightings.map { s in
                         SkyAirScene.Craft(id: s.id, at: place(s), track: s.plane.trackDeg ?? 0, climb: Self.climb(s.plane), model: SkyPlaneModel.name(s.plane.typeCode),
                                           chosen: s.id == focusID, yours: s.route?.isYours == true)
-                    }, sun: sun, weather: weather, towns: towns)
+                    }, sun: sun, weather: weather, towns: towns, still: reduceMotion || !seen)
                     .allowsHitTesting(false)
                     if weather.rain > 0.02 { SkyRainGlass(rain: weather.rain, still: reduceMotion || ScreenshotScenario.calmMotion).allowsHitTesting(false) }
                     SkyNames(sightings: sightings, camera: camera, focusID: focusID, place: place, onSelect: onSelect)
@@ -113,6 +115,10 @@ struct SkyWorldView: View {
         }
         .frame(height: 520)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .onGeometryChange(for: Bool.self) { p in
+            let f = p.frame(in: .global)
+            return f.maxY > 0 && f.minY < 1_400
+        } action: { seen = $0 }
         .task(id: townsKey(night)) { await lightTowns(night) }
     }
 
@@ -121,10 +127,12 @@ struct SkyWorldView: View {
 
     /// Changes when it gets dark, and when someone has gone far enough to see other towns.
     private func townsKey(_ night: Double) -> String {
-        night > 0 ? "\(Int((observer.lat * 5).rounded()))|\(Int((observer.lon * 5).rounded()))" : "day"
+        night > 0 ? "\(Int((observer.lat * 20).rounded()))|\(Int((observer.lon * 20).rounded()))" : "day"
     }
 
     private func lightTowns(_ night: Double) async {
+        // The same towns do until someone is well away from where they were looked up.
+        if let towns, GeoMath.distanceKm(towns.origin, observer) < 10 { return }
         guard night > 0 else { return }
         let o = observer
         let found = await Task.detached(priority: .userInitiated) { SkyTownLights.around(o) }.value
@@ -266,6 +274,7 @@ struct SkyAirScene: UIViewRepresentable {
     var sun: (azimuthDeg: Double, elevationDeg: Double)
     var weather: SkyWeather
     var towns: SkyTownLights?
+    var still = false
     /// One plane on the whole screen: how wide it is, in points.
     var wide: Double?
 
@@ -279,12 +288,15 @@ struct SkyAirScene: UIViewRepresentable {
         v.scene = context.coordinator.scene
         v.pointOfView = context.coordinator.eye
         v.isUserInteractionEnabled = false
-        // The blinking lights redraw it all night, and 30 a second is smooth enough for them.
-        v.preferredFramesPerSecond = 30
         return v
     }
 
-    func updateUIView(_ v: SCNView, context: Context) { context.coordinator.show(self) }
+    func updateUIView(_ v: SCNView, context: Context) {
+        // At rest 30 pictures a second are enough for blinking lights. While the map moves, the planes keep up with it.
+        v.preferredFramesPerSecond = context.coordinator.last == camera ? 30 : 0
+        context.coordinator.last = camera
+        context.coordinator.show(self)
+    }
 
     static func accent(id: String, yours: Bool) -> UIColor {
         if yours { return UIColor(red: 0.07, green: 0.25, blue: 0.56, alpha: 1) }
@@ -314,6 +326,7 @@ struct SkyAirScene: UIViewRepresentable {
         private var lit = "", cloudy = -1.0
         private let ground = SCNNode()
         private var lampsFor: Coord?
+        var last: SkyMapCamera?
 
         init() {
             eye.camera = SCNCamera()
@@ -339,8 +352,8 @@ struct SkyAirScene: UIViewRepresentable {
             let to = SIMD3<Double>(sin(a) * cos(e), sin(e), -cos(a) * cos(e)), day = max(0, min(1, (up + 4) / 12)) * (1 - 0.86 * s.weather.rain)
             light(up: up, towards: to, rain: s.weather.rain)
             hangClouds(s.weather)
-            lightGround(s.towns, night: SkyWorldView.night(up) * (1 - 0.35 * s.weather.rain))
-            let lamps = max(0, min(1, (8 - up) / 9)), still = UIAccessibility.isReduceMotionEnabled || ScreenshotScenario.calmMotion
+            lightGround(s.towns, from: s.camera.origin, night: SkyWorldView.night(up) * (1 - 0.35 * s.weather.rain))
+            let lamps = max(0, min(1, (8 - up) / 9)), still = s.still || UIAccessibility.isReduceMotionEnabled || ScreenshotScenario.calmMotion
 
             for id in crafts.keys where !s.planes.contains(where: { $0.id == id }) {
                 if let c = crafts.removeValue(forKey: id) { c.body.removeFromParentNode(); c.shade.removeFromParentNode() }
@@ -393,10 +406,14 @@ struct SkyAirScene: UIViewRepresentable {
 
 
         /// The towns round here: a soft glow on the land, and in it every lamp as a point that stays about a pixel wide.
-        private func lightGround(_ towns: SkyTownLights?, night: Double) {
+        private func lightGround(_ towns: SkyTownLights?, from here: Coord, night: Double) {
             ground.isHidden = towns == nil || night <= 0
             if ground.opacity != CGFloat(night) { ground.opacity = CGFloat(night) }
-            guard let towns, night > 0, lampsFor != towns.origin else { return }
+            guard let towns, night > 0 else { return }
+            // The lamps stay on their streets when the person moves away from where they were looked up.
+            let at = SkyMapCamera.place(towns.origin, up: 0, from: here)
+            ground.position = SCNVector3(at.east, 0, -at.north)
+            guard lampsFor != towns.origin else { return }
             lampsFor = towns.origin
             ground.childNodes.forEach { $0.removeFromParentNode() }
 

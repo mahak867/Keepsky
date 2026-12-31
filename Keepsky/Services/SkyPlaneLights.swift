@@ -10,6 +10,7 @@ final class SkyLampNode: SCNNode {
     fileprivate var model = ""
     fileprivate var windows: [SCNMaterial] = []
     fileprivate var windowsReady = false
+    fileprivate var windowsLit = false
     fileprivate var strength = -1.0
     fileprivate var width = 0.0
     fileprivate var flashing = false
@@ -34,8 +35,9 @@ final class SkyLampNode: SCNNode {
     private static let bigPanes: Set<String> = ["C172", "EC35"]
 
     private static var spotsByModel: [String: Spots] = [:]
-    private static var glowByModel: [String: UIImage] = [:]
-    private static var glowTried: Set<String> = []
+    /// The window pictures, about 2 MB each, let go when memory is short. Being made: one piece of work a model.
+    private static let glows = NSCache<NSString, UIImage>()
+    private static var making: [String: Task<UIImage?, Never>] = [:]
     private static var discs: [String: SCNPlane] = [:]
 
     // MARK: What the sky view calls
@@ -216,31 +218,57 @@ final class SkyLampNode: SCNNode {
     private static func lightWindows(_ all: SkyLampNode, strength: Double) {
         if strength > 0, !all.windowsReady {
             all.windowsReady = true
-            if let picture = glow(all.model) {
-                for m in all.windows {
-                    m.emission.contents = picture
-                    m.emission.contentsTransform = m.diffuse.contentsTransform
-                    m.emission.mappingChannel = m.diffuse.mappingChannel
-                    m.emission.wrapS = m.diffuse.wrapS
-                    m.emission.wrapT = m.diffuse.wrapT
-                    m.emission.minificationFilter = .linear
-                    m.emission.magnificationFilter = .linear
-                    m.emission.mipFilter = .linear
-                }
+            if let picture = glows.object(forKey: all.model as NSString) {
+                put(picture, on: all)
             } else {
-                all.windows = []
+                // Off the main thread: reading and painting it takes a moment, and every type comes at once at nightfall.
+                Task { [weak all] in
+                    guard let picture = await prepare(all?.model ?? ""), let all else { return }
+                    put(picture, on: all)
+                    dim(all)
+                }
             }
         }
-        guard all.windowsReady else { return }
+        dim(all)
+    }
+
+    private static func put(_ picture: UIImage, on all: SkyLampNode) {
+        for m in all.windows {
+            m.emission.contents = picture
+            m.emission.contentsTransform = m.diffuse.contentsTransform
+            m.emission.mappingChannel = m.diffuse.mappingChannel
+            m.emission.wrapS = m.diffuse.wrapS
+            m.emission.wrapT = m.diffuse.wrapT
+            m.emission.minificationFilter = .linear
+            m.emission.magnificationFilter = .linear
+            m.emission.mipFilter = .linear
+        }
+        all.windowsLit = true
+    }
+
+    private static func dim(_ all: SkyLampNode) {
+        guard all.windowsLit else { return }
+        let strength = max(0, all.strength)
         // Windows come on later than the lights outside.
         let most = bigPanes.contains(all.model) ? 0.5 : 1.2
         for m in all.windows { m.emission.intensity = CGFloat(strength * strength * most) }
     }
 
-    /// Black with a warm light wherever the model's own body picture has dark glass. Made the first time it is night.
-    private static func glow(_ model: String) -> UIImage? {
-        if let ready = glowByModel[model] { return ready }
-        guard glowTried.insert(model).inserted, let body = bodyPicture(model)?.cgImage else { return nil }
+    /// The picture of a model's lit windows, made once and off the main thread.
+    static func prepare(_ model: String) async -> UIImage? {
+        if let ready = glows.object(forKey: model as NSString) { return ready }
+        let panes = bigPanes.contains(model)
+        let work = making[model] ?? Task.detached(priority: .utility) { paint(model, oneRoom: panes) }
+        making[model] = work
+        let picture = await work.value
+        making[model] = nil
+        if let picture { glows.setObject(picture, forKey: model as NSString) }
+        return picture
+    }
+
+    /// Black with a warm light wherever the model's own body picture has dark glass.
+    nonisolated private static func paint(_ model: String, oneRoom: Bool) -> UIImage? {
+        guard let body = bodyPicture(model)?.cgImage else { return nil }
         let w = 1_024, h = 512, info = CGImageAlphaInfo.premultipliedLast.rawValue
         var px = [UInt8](repeating: 0, count: w * h * 4)
         let drawn: Bool = px.withUnsafeMutableBytes { raw -> Bool in
@@ -249,7 +277,7 @@ final class SkyLampNode: SCNNode {
             c.draw(body, in: CGRect(x: 0, y: 0, width: w, height: h))
             let b = raw.bindMemory(to: UInt8.self)
             // The first tenth is the pilots' windscreen, which stays nearly dark at night. Small cabins are one room.
-            let cockpit = bigPanes.contains(model) ? 0 : w * 95 / 1_000
+            let cockpit = oneRoom ? 0 : w * 95 / 1_000
             for i in 0..<(w * h) {
                 let o = i * 4, brightest = Int(max(b[o], max(b[o + 1], b[o + 2])))
                 // Glass is under 47 in every model, and the darkest paint is 128.
@@ -263,13 +291,11 @@ final class SkyLampNode: SCNNode {
             return true
         }
         guard drawn else { return nil }
-        let picture = SkyAirScene.Stage.picture(&px, w, h)
-        glowByModel[model] = picture
-        return picture
+        return SkyAirScene.Stage.picture(&px, w, h)
     }
 
     /// The body's picture out of the model's own file. A usdz is a zip whose files are never squeezed, so it lies there whole.
-    static func bodyPicture(_ model: String) -> UIImage? {
+    nonisolated static func bodyPicture(_ model: String) -> UIImage? {
         guard let url = Bundle.main.url(forResource: model, withExtension: "usdz"), let data = try? Data(contentsOf: url) else { return nil }
         let b = [UInt8](data)
         func number(_ at: Int, _ count: Int) -> Int {

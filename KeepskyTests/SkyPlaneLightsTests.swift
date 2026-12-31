@@ -85,7 +85,7 @@ final class SkyPlaneLightsTests: XCTestCase {
         XCTAssertEqual(glow.scale.x, 4, accuracy: 0.01)
     }
 
-    func testWindowsGlowByNightOnThisPlaneOnly() throws {
+    func testWindowsGlowByNightOnThisPlaneOnly() async throws {
         func paint(_ top: SCNNode) -> SCNMaterial? {
             var found: SCNMaterial?
             top.enumerateHierarchy { n, _ in
@@ -95,7 +95,8 @@ final class SkyPlaneLightsTests: XCTestCase {
         }
         for model in models {
             XCTAssertNotNil(SkyPlaneLights.bodyPicture(model), model)
-            let a = try plane(model), b = try plane(model)
+            let a = try plane(model), b = try plane(model), made = await SkyPlaneLights.prepare(model)
+            XCTAssertNotNil(made, model)
             SkyPlaneLights.set(a, strength: 1, size: 16, scale: 1.5, still: true)
             let lit = try XCTUnwrap(paint(a), model), other = try XCTUnwrap(paint(b), model)
             XCTAssertTrue(lit.emission.contents is UIImage, model)
