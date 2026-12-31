@@ -39,6 +39,7 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     val phase = FlightClock.phase(f, now)
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     if (phase < FlightPhase.Landed) item(key = "window side") { WindowSideCard(f) }
+    if (phase < FlightPhase.TaxiOut) item(key = "calendar") { CalendarButton(f, now) }
 }
 
 private val Flight.isTrouble get() = phase == FlightPhase.Cancelled || phase == FlightPhase.Diverted

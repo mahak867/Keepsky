@@ -59,8 +59,8 @@ internal fun SettingsPage(title: String, nav: Navigator, content: @Composable Co
 }
 
 @Composable
-internal fun Group(title: String?, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
+internal fun Group(title: String?, note: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s)) {
         if (title != null) SectionTitle(title, Modifier.padding(start = Space.xs))
         RowGroup(content = content)
         if (note != null) Text(note, Modifier.padding(horizontal = Space.xs), style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted)

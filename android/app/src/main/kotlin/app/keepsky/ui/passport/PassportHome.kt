@@ -81,6 +81,7 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.LogbookFile
 import java.time.Instant
 
 private val TWO_PANES = 840.dp
@@ -156,6 +157,7 @@ private fun PassportList(
                 LinkRow(tr("More statistics"), { nav.open(Screen.Stats) }, icon = Icons.Rounded.BarChart, detail = tr("Delays, aircraft and months"), value = if (locked) tr("Premium") else null)
             }
         }
+        item(key = "file") { LogbookFile(state, nav, side) }
     }
 }
 
