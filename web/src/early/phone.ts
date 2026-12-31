@@ -66,8 +66,10 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
 
   const pose = { x: 0, y: 0, s: 1, rx: 0, ry: 0, rz: 0, lift: 0 }, enter = { y: 0, ry: 0, o: 1 }, lean = { x: 0, y: 0 };
   const view: { from: ScreenName; to: ScreenName; t: number } = { from: "flights", to: "flights", t: 1 };
-  let asked = false;
-  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  // A device that takes long to draw the phone gets it with fewer dots, so the page still answers. Asked once, on its first frames.
+  let asked = false, dots = 1, tries = 0, best = Infinity;
+  const dot = new Uint8Array(4);
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2) * dots); gl.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   function paint() {
     asked = false;
     // Keeps its place on wide and narrow windows alike.
@@ -78,7 +80,9 @@ export function createPhone(canvas: HTMLCanvasElement, bitmaps: Record<ScreenNam
     const now = view.to, up = pose.lift * view.t;
     for (const k of SCREENS) { const m = lifts[k]; m.visible = k === now && up > 0.002; if (!m.visible) continue; const { x, y, w, h } = m.userData as { x: number; y: number; w: number; h: number }; m.position.set(x * (1 - up) + 0.02 * up, y + 0.05 * up, D / 2 + 0.004 + 0.3 * up); m.scale.setScalar(1 + 0.13 * up); shade.position.set(x, y - 0.03 * up, D / 2 + 0.003); shade.material.uniforms.half_!.value.set(w / 2, h / 2); shade.material.uniforms.o!.value = up * 0.75; }
     shade.visible = up > 0.002; glass.material.opacity = 1;
-    gl.render(scene, camera);
+    const t = performance.now(); gl.render(scene, camera);
+    // The first two frames also prepare things; reading a dot back waits until the drawing is really done.
+    if (tries < 5 && ++tries > 2) { const c = gl.getContext(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, dot); best = Math.min(best, performance.now() - t); if (tries === 5 && best > 40) { dots = 0.55; size(); gl.render(scene, camera); } }
   }
   const draw = () => { if (!asked) { asked = true; requestAnimationFrame(paint); } };
   size();
