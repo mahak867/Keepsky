@@ -8,6 +8,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import app.keepsky.core.feed.PreparedPhoto
+import app.keepsky.core.model.Coord
+import app.keepsky.core.travel.CalendarEvent
+import app.keepsky.core.travel.SharedText
 import kotlinx.coroutines.delay
 import java.time.Instant
 
@@ -18,7 +21,15 @@ interface Device {
     fun shareImage(image: ImageBitmap, name: String, text: String)
     /** Opens a page in the browser. Only for addresses written in the app. */
     fun openUrl(url: String)
+    /** Shows a place in whichever map app the person has, under this [name]. */
+    fun openMap(at: Coord, name: String)
     fun copy(text: String)
+    /** Asks where to keep a CSV file, on the phone's own screen for that. Says true once it is written and false when it couldn't be; nothing when the person goes back. */
+    fun saveCsv(name: String, text: String, onResult: (Boolean) -> Unit)
+    /** The phone's own file picker, for text, CSV and calendar files. Null when the file can't be read; nothing when the person goes back. */
+    fun openText(onResult: (SharedText?) -> Unit)
+    /** Opens the calendar with the event filled in. Saving it is up to the person, so this needs no permission. */
+    fun addToCalendar(event: CalendarEvent)
     /** The phone's own photo picker, which needs no permission. */
     fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit)
     fun requestAlerts(onResult: (AlertsAnswer) -> Unit)

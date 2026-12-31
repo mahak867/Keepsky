@@ -117,7 +117,7 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
             horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) Icon(icon, null, Modifier.size(15.dp), tint = if (quiet) c.muted else tint)
-            Text(text, style = MaterialTheme.typography.labelLarge, color = if (quiet) c.muted else tint, maxLines = 1)
+            Text(text, style = MaterialTheme.typography.labelLarge, color = if (quiet) c.muted else tint, maxLines = 2)
         }
     }
 }

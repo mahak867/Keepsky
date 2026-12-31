@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,8 +59,8 @@ internal fun SettingsPage(title: String, nav: Navigator, content: @Composable Co
 }
 
 @Composable
-internal fun Group(title: String?, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
+internal fun Group(title: String?, note: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s)) {
         if (title != null) SectionTitle(title, Modifier.padding(start = Space.xs))
         RowGroup(content = content)
         if (note != null) Text(note, Modifier.padding(horizontal = Space.xs), style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted)
@@ -83,6 +84,7 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedA
         Group(tr("Flights")) {
             LinkRow(tr("Flight data"), { nav.open(Screen.FlightData) }, icon = Icons.Rounded.Key, detail = if (state.source.hasKey) state.source.name else tr("Not set up. Live times and gates need a key."))
             LinkRow(tr("Alerts"), { nav.open(Screen.Alerts) }, icon = Icons.Rounded.Notifications, value = if (settings.alertsOn && device.alertsAllowed.value) tr("On") else tr("Off"))
+            LinkRow(tr("Trip planning"), { nav.open(Screen.TripPlanning) }, icon = Icons.Rounded.Route, detail = tr("When to leave, and time to change planes"))
         }
         Group(null) {
             SwitchRow(tr("Sample trips"), settings.sampleTrips, { on -> flights.updateSettings { it.copy(sampleTrips = on) } }, detail = tr("Made-up flights to try things with. Always marked."))

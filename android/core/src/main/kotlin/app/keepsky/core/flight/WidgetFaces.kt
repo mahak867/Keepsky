@@ -156,7 +156,7 @@ object WidgetFaces {
     val noTrip: EmptyFace
         get() = EmptyFace(tr("No trip coming up"), tr("Add a flight in Keepsky and every leg of the trip shows here."), EmptyFace.Opens.AddFlight)
 
-    fun trip(flights: List<Flight>, now: Instant): TripFace? {
+    fun trip(flights: List<Flight>, now: Instant, citizenship: String = ""): TripFace? {
         val chain = TripChain.of(flights, now) ?: return null
         val first = chain.legs[0]
         val zone = first.departure.airport.zone
@@ -165,12 +165,12 @@ object WidgetFaces {
             title = if (today) tr("Today's trip") else tr("Next trip · %@", Fmt.day(first.departure.best, zone)),
             count = trCount(chain.legs.size, "%@ flight", "%@ flights"),
             route = chain.route,
-            legs = chain.legs.mapIndexed { i, f -> leg(f, chain.legs.getOrNull(i + 1), now) },
+            legs = chain.legs.mapIndexed { i, f -> leg(f, chain.legs.getOrNull(i + 1), now, citizenship) },
             current = chain.current, isSample = first.isSample, chain = chain,
         )
     }
 
-    private fun leg(f: Flight, next: Flight?, now: Instant): TripFace.Leg {
+    private fun leg(f: Flight, next: Flight?, now: Instant, citizenship: String): TripFace.Leg {
         val phase = FlightClock.phase(f, now)
         val gate = f.departure.gate?.takeIf { it.isNotBlank() && !phase.hasDeparted && phase != FlightPhase.Cancelled }
         val status = gate?.let { tr("Gate %@", it) } ?: status(f, phase)
@@ -178,7 +178,7 @@ object WidgetFaces {
         return TripFace.Leg(
             flightId = f.id, route = "${f.departure.airport.code} → ${f.arrival.airport.code}", number = f.number,
             time = clock(f.departure), late = f.departure.delayMinutes >= LATE_MINUTES, status = status, tone = tone(f, phase),
-            connection = next?.takeIf { !off }?.let { Connection.between(f, it) },
+            connection = next?.takeIf { !off }?.let { Connection.between(f, it, citizenship) },
             spoken = listOf(tr("%@ to %@", f.departure.airport.place, f.arrival.airport.place), f.number, tr("Departs %@", clock(f.departure)), status).filter { it.isNotEmpty() }.joinToString(". "),
         )
     }

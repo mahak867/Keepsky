@@ -58,7 +58,7 @@ class Widgets(private val context: Context) {
     }
 
     private fun trip(drawing: WidgetDrawing, state: FlightsState, now: Instant, width: Float, height: Float): RemoteViews {
-        val face = WidgetFaces.trip(state.flights, now) ?: return empty(drawing, WidgetFaces.noTrip, null, width, height)
+        val face = WidgetFaces.trip(state.flights, now, state.settings.citizenship) ?: return empty(drawing, WidgetFaces.noTrip, null, width, height)
         return drawing.trip(face, width, height) { row, view, flight -> row.setOnClickPendingIntent(view, opening(context, Screen.FlightDetail(flight))) }
             .apply { setOnClickPendingIntent(android.R.id.background, opening(context, Screen.FlightDetail(face.legs[face.current].flightId))) }
     }

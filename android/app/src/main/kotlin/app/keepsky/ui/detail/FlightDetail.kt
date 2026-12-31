@@ -65,6 +65,9 @@ import app.keepsky.ui.kit.Glyph
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.RightsCard
+import app.keepsky.ui.travel.travelFirst
+import app.keepsky.ui.travel.travelLater
 import kotlinx.coroutines.launch
 import java.time.Instant
 
@@ -147,9 +150,10 @@ fun FlightPane(
             state.problem?.takeIf { !f.isSample && f.source == FlightSource.Live }?.let { p ->
                 item(key = "problem") { Notice(p.message, offline = p.kind == FlightProblem.Kind.Offline) }
             }
+            travelFirst(f, now, state, flights, nav)
             for (card in cards(f, now)) item(key = card) {
                 when (card) {
-                    Card.Trouble -> TroubleCard(f)
+                    Card.Trouble -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { TroubleCard(f); RightsCard(f) }
                     Card.RightNow -> RightNowCard(f, now, state.settings.useMiles)
                     Card.Changes -> ChangesCard(f, now)
                     Card.Forecast -> ForecastCard(f.forecast, planState, premium)
@@ -165,6 +169,7 @@ fun FlightPane(
                     }
                 }
             }
+            travelLater(f, now, state, flights, nav)
             item(key = "source") {
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {
                     { checking = true; scope.launch { try { flights.refreshOne(f.id) } finally { checking = false } } }

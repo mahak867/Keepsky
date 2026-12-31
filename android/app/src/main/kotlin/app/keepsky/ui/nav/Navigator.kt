@@ -12,6 +12,8 @@ enum class Tab { Flights, Feed, Passport }
 sealed class Screen(val key: String) {
     data class FlightDetail(val id: String) : Screen("flight/$id")
     data object AddFlight : Screen("add")
+    /** Reads what is in the import inbox, or asks for text. */
+    data object ImportFlights : Screen("import")
     data class Post(val id: String) : Screen("post/$id")
     /** [flightId] fills the flight in, when the post starts from one. */
     data class NewPost(val flightId: String? = null) : Screen("compose/${flightId.orEmpty()}")
@@ -23,6 +25,7 @@ sealed class Screen(val key: String) {
     data object Settings : Screen("settings")
     data object FlightData : Screen("settings/data")
     data object Alerts : Screen("settings/alerts")
+    data object TripPlanning : Screen("settings/trip")
     data object FeedAccount : Screen("settings/feed")
     data object Devices : Screen("settings/devices")
     data object Blocked : Screen("settings/blocked")
@@ -30,6 +33,9 @@ sealed class Screen(val key: String) {
     data object Server : Screen("settings/server")
     data object Premium : Screen("premium")
     data object Stats : Screen("stats")
+    /** All of them, or one [family] with its levels. */
+    data class Badges(val family: String? = null) : Screen("badges/${family.orEmpty()}")
+    data object FlightSearch : Screen("search")
 
     companion object {
         fun parse(key: String): Screen? {
@@ -37,6 +43,7 @@ sealed class Screen(val key: String) {
             return when (p[0]) {
                 "flight" -> FlightDetail(p.getOrNull(1) ?: return null)
                 "add" -> AddFlight
+                "import" -> ImportFlights
                 "post" -> Post(p.getOrNull(1) ?: return null)
                 "compose" -> NewPost(p.getOrNull(1)?.ifEmpty { null })
                 "profile" -> Profile(p.getOrNull(1) ?: return null)
@@ -47,6 +54,7 @@ sealed class Screen(val key: String) {
                     null -> Settings
                     "data" -> FlightData
                     "alerts" -> Alerts
+                    "trip" -> TripPlanning
                     "feed" -> FeedAccount
                     "devices" -> Devices
                     "blocked" -> Blocked
@@ -56,6 +64,8 @@ sealed class Screen(val key: String) {
                 }
                 "premium" -> Premium
                 "stats" -> Stats
+                "badges" -> Badges(p.getOrNull(1)?.ifEmpty { null })
+                "search" -> FlightSearch
                 else -> null
             }
         }

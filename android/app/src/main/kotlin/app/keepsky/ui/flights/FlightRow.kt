@@ -18,7 +18,6 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.TransferWithinAStation
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -128,16 +127,6 @@ private fun TimesLine(f: Flight, now: Instant) {
         arrivalOffset(f)?.let { append(" $it") }
     }
     Text(text, style = MaterialTheme.typography.bodyMedium, color = c.muted)
-}
-
-@Composable
-fun ConnectionLine(connection: Connection, modifier: Modifier = Modifier) {
-    val c = Keepsky.colors
-    val tint = if (connection.tight) c.warn else c.muted
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.s), verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Rounded.TransferWithinAStation, null, Modifier.size(18.dp), tint = tint)
-        Text(connection.text, style = MaterialTheme.typography.bodySmall, color = if (connection.tight) c.warn else c.muted)
-    }
 }
 
 @Composable

@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import app.keepsky.core.feed.FeedAvailability
 import app.keepsky.core.feed.FeedModel
 import app.keepsky.core.feed.FeedProblem
+import app.keepsky.core.flight.FlightPick
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.plan.PlanModel
@@ -70,6 +71,9 @@ import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.nav.Tab
 import app.keepsky.ui.onboarding.OnboardingScreen
+import app.keepsky.ui.passport.BadgeMoment
+import app.keepsky.ui.passport.BadgesScreen
+import app.keepsky.ui.passport.FlightSearchScreen
 import app.keepsky.ui.passport.PassportHome
 import app.keepsky.ui.passport.StatsScreen
 import app.keepsky.ui.premium.PremiumScreen
@@ -88,12 +92,15 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.ImportScreen
+import app.keepsky.ui.travel.TripPlanningScreen
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
+import java.time.Instant
 
 /** From here on there is room for the tabs at the side. */
 private val RAIL_FROM = 600.dp
@@ -189,6 +196,7 @@ private fun Tabs(
                 Dock(place.screen == null, nav, feed, feedAvailable(feed), Modifier.align(Alignment.BottomCenter).onSizeChanged { if (it.height > 0) barHeight = with(density) { it.height.toDp() } })
                 Snackbars(snackbars, if (place.screen == null) barHeight else underBars)
             }
+            BadgeMoment(flights)
         }
     }
 }
@@ -199,9 +207,12 @@ private fun Navigator.show(screen: Screen, flights: FlightsModel) {
     when (screen) {
         is Screen.FlightDetail -> {
             select(Tab.Flights)
-            if (flights.state.value.flights.any { it.id == screen.id }) open(screen)
+            val all = flights.state.value.flights
+            // The icon's "Next flight" shortcut can't know which one that is.
+            val id = if (screen.id == "next") FlightPick.featured(all, Instant.now())?.id else screen.id
+            if (all.any { it.id == id }) open(Screen.FlightDetail(id.orEmpty()))
         }
-        Screen.AddFlight -> {
+        Screen.AddFlight, Screen.ImportFlights -> {
             select(Tab.Flights)
             open(screen)
         }
@@ -260,6 +271,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         }
         is Screen.FlightDetail -> FlightDetailScreen(id = screen.id, flights = flights, plan = plan, feedAvailable = feedAvailable(feed), nav = nav)
         Screen.AddFlight -> AddFlightScreen(flights = flights, nav = nav)
+        Screen.ImportFlights -> ImportScreen(flights = flights, nav = nav)
         is Screen.Post -> PostScreen(id = screen.id, feed = feed, nav = nav)
         is Screen.NewPost -> NewPostScreen(flightId = screen.flightId, feed = feed, flights = flights, nav = nav)
         is Screen.Profile -> ProfileScreen(id = screen.id, feed = feed, plan = plan, nav = nav)
@@ -269,12 +281,15 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Settings -> SettingsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
         Screen.FlightData -> FlightDataScreen(flights = flights, nav = nav)
         Screen.Alerts -> AlertsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
+        Screen.TripPlanning -> TripPlanningScreen(flights = flights, nav = nav)
         Screen.FeedAccount -> FeedAccountScreen(feed = feed, plan = plan, nav = nav)
         Screen.Devices -> DevicesScreen(feed = feed, nav = nav)
         Screen.Blocked -> BlockedScreen(feed = feed, nav = nav)
         Screen.Server -> ServerScreen(flights = flights, feed = feed, nav = nav)
         Screen.About -> AboutScreen(version = version, nav = nav)
         Screen.Premium -> PremiumScreen(plan = plan, nav = nav)
+        is Screen.Badges -> BadgesScreen(family = screen.family, flights = flights, nav = nav)
+        Screen.FlightSearch -> FlightSearchScreen(flights = flights, nav = nav)
         Screen.Stats -> StatsScreen(flights = flights, plan = plan, nav = nav)
     }
 }

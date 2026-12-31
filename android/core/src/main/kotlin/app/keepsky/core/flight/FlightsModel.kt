@@ -3,6 +3,7 @@ package app.keepsky.core.flight
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
+import app.keepsky.core.travel.AirportRoutine
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 import java.time.Instant
@@ -25,6 +26,20 @@ data class Settings(
     val onboarded: Boolean = false,
     /** Overrides the address built into the app; empty uses the built-in one. */
     val serverUrl: String = "",
+    /** The country whose passport you hold, only to time passport control on a connection. */
+    val citizenship: String = "",
+    /** Minutes you want at the airport before departure, for a flight within a country and across a border. */
+    val bufferDomestic: Int = 90,
+    val bufferInternational: Int = 150,
+    /** Minutes it takes you to each airport, as you typed them, by the airport's code. */
+    val travelMinutes: Map<String, Int> = emptyMap(),
+    val leaveReminder: Boolean = true,
+    /** Your own steps at the airport take the place of the two buffers. */
+    val useRoutine: Boolean = false,
+    val routine: AirportRoutine = AirportRoutine(),
+    /** When badges were first looked at on this phone, and the levels that have been shown since or were there already. */
+    val badgesSince: Long? = null,
+    val badgesSeen: Set<String> = emptySet(),
 )
 
 /** Where flight data comes from right now, in words for the screen. */
@@ -71,6 +86,8 @@ interface FlightsModel {
     suspend fun lookUp(number: String, day: LocalDate): LookupResult
     /** Keeps [flight], or adds what it knows to the same flight already in the list. Gives the id it is kept under. */
     fun add(flight: Flight): String
+    /** Adds the ones that aren't in the list yet, and leaves the others as they are. Gives how many were new. */
+    fun addAll(flights: List<Flight>): Int
     fun addManual(input: ManualFlight): FlightProblem?
     fun remove(id: String)
     fun restore(flight: Flight)

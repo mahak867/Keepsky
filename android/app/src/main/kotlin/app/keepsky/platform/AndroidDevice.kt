@@ -9,6 +9,8 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
+import android.provider.CalendarContract
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.activity.ComponentActivity
@@ -21,6 +23,9 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
+import app.keepsky.core.model.Coord
+import app.keepsky.core.travel.CalendarEvent
+import app.keepsky.core.travel.SharedText
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.PickedPhoto
@@ -28,6 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Locale
 
 /** What the screens ask of the phone. Make it in onCreate: Android takes the picker and the permission question only then. */
 class AndroidDevice(private val activity: ComponentActivity, private val alerts: Alerts) : Device {
@@ -39,6 +45,10 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     private var couldExplain = false
 
     private val picker = activity.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> picked(uri) }
+    private val saver = activity.registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> save(uri) }
+    private val opener = activity.registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> opened(uri) }
+    private var onText: ((SharedText?) -> Unit)? = null
+    private var toSave: Pair<String, (Boolean) -> Unit>? = null
     private val permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { answered() }
 
     private val allowed = mutableStateOf(alerts.allowed)
@@ -75,9 +85,66 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         open(Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE))
     }
 
+    override fun openMap(at: Coord, name: String) {
+        // Always with a dot, whatever the phone's language.
+        val spot = String.format(Locale.US, "%.5f,%.5f", at.lat, at.lon)
+        open(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$spot?q=$spot(${Uri.encode(name)})")))
+    }
+
     override fun copy(text: String) {
         activity.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Keepsky", text))
     }
+
+    override fun saveCsv(name: String, text: String, onResult: (Boolean) -> Unit) {
+        toSave = text to onResult
+        try {
+            saver.launch(name)
+        } catch (_: ActivityNotFoundException) {
+            toSave = null
+            onResult(false)
+        }
+    }
+
+    private fun save(uri: Uri?) {
+        val wanted = toSave
+        toSave = null
+        if (uri == null) return
+        activity.lifecycleScope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                // Gone when the system closed the app meanwhile. The empty file it made then is of no use to anyone.
+                if (wanted == null) false.also { runCatching { DocumentsContract.deleteDocument(activity.contentResolver, uri) } }
+                else runCatching { checkNotNull(activity.contentResolver.openOutputStream(uri, "wt")).use { it.write(wanted.first.toByteArray()) } }.isSuccess
+            }
+            wanted?.second?.invoke(saved)
+        }
+    }
+
+    override fun openText(onResult: (SharedText?) -> Unit) {
+        onText = onResult
+        try {
+            opener.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/ics", "application/octet-stream"))
+        } catch (_: ActivityNotFoundException) {
+            onText = null
+            onResult(null)
+        }
+    }
+
+    private fun opened(uri: Uri?) {
+        val tell = onText
+        onText = null
+        if (uri == null || tell == null) return
+        activity.lifecycleScope.launch { tell(SharedTextReader(activity.applicationContext).read(uri)) }
+    }
+
+    override fun addToCalendar(event: CalendarEvent) = open(
+        Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
+            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.start.toEpochMilli())
+            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.end.toEpochMilli())
+            .putExtra(CalendarContract.Events.TITLE, event.title)
+            .putExtra(CalendarContract.Events.EVENT_LOCATION, event.place)
+            .putExtra(CalendarContract.Events.DESCRIPTION, event.notes)
+            .putExtra(CalendarContract.Events.EVENT_TIMEZONE, event.zone.id),
+    )
 
     override fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit) {
         this.square = square

@@ -92,7 +92,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
             whenLoaded().map { remindersFor(it) }.distinctUntilChanged().collect { reminders.set(it) }
         }
         background.launch {
-            whenLoaded().map { listOf(WidgetFaces.digest(it.flights), it.settings.countdown, it.settings.appearance, it.source.canLookUp) }.distinctUntilChanged().collect { glance() }
+            whenLoaded().map { listOf(WidgetFaces.digest(it.flights), it.settings.countdown, it.settings.appearance, it.settings.citizenship, it.source.canLookUp) }.distinctUntilChanged().collect { glance() }
         }
         background.launch {
             whenLoaded().map { pace(it) to it.settings.feedAlerts }.distinctUntilChanged().collect { schedule() }

@@ -15,6 +15,8 @@ import app.keepsky.core.model.LivePosition
 import app.keepsky.core.store.FileStore
 import app.keepsky.core.store.MemoryFileStore
 import app.keepsky.core.store.MemorySecretStore
+import app.keepsky.core.travel.Import
+import app.keepsky.core.travel.ImportCandidate
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -128,6 +130,31 @@ class FlightStoreTest {
         assertEquals("typed", s.add(live(id = "typed")))
         assertEquals("typed", s.add(live(id = "looked-up")))
         assertEquals(listOf("typed"), s.flights.map { it.id })
+    }
+
+    @Test fun `a whole logbook goes in at once, without what is there already`() = runTest {
+        val s = store()
+        s.add(live(id = "mine"))
+        val many = (1..3000).map { flight("BA ${it % 900 + 1}", departs = T0 - hours(24 * it), source = FlightSource.Manual, id = "l$it") }
+        assertEquals(3000, s.addAll(many + many.first().copy(id = "again") + live(id = "twin")))
+        assertEquals(3001, s.flights.size)
+        assertEquals(0, s.addAll(many))
+        assertEquals("mine", s.flights.last().id)
+        assertEquals(EventKind.Added, s.flights.first().events.single().kind)
+    }
+
+    @Test fun `a flight read from a mail is looked up, and keeps what the mail said`() = runTest {
+        val s = store()
+        val db = AirportDatabase.shared.value
+        live()
+        val read = ImportCandidate("BA 117", LocalDate.of(2026, 6, 1), db.airport("LHR"), seat = "31K", bookingCode = "K4TQ9Z")
+        val f = Import.resolve(read, s, LocalDate.of(2026, 6, 1), canLookUp = true)
+        assertEquals(listOf("JFK", "31K", "K4TQ9Z", FlightSource.Live), listOf(f?.arrival?.airport?.code, f?.seat, f?.bookingCode, f?.source))
+        assertNull("another airport is another flight", Import.resolve(read.copy(from = db.airport("DEL")), s, LocalDate.of(2026, 6, 1), canLookUp = true))
+        source.problem = FlightProblem.Kind.Offline
+        assertNull("no time to fall back on", Import.resolve(read.copy(to = db.airport("JFK")), s, LocalDate.of(2026, 6, 1), canLookUp = true))
+        val timed = read.copy(to = db.airport("JFK"), departs = T0)
+        assertEquals(T0 to FlightSource.Manual, Import.resolve(timed, s, LocalDate.of(2026, 6, 1), canLookUp = true)?.let { it.departure.scheduled to it.source })
     }
 
     @Test fun `what you do before the files are read is not lost, nor are they`() = runTest {

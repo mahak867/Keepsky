@@ -7,4 +7,6 @@
     <string name="widget_next_about">Your next flight or one you pick: gate, times, delay and progress.</string>
     <string name="widget_trip">Today\'s trip</string>
     <string name="widget_trip_about">Every leg of your journey, with the time to change planes.</string>
+    <string name="shortcut_add">Add a flight</string>
+    <string name="shortcut_next">Next flight</string>
 </resources>

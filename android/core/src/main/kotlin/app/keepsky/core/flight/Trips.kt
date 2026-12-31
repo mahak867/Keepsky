@@ -3,6 +3,8 @@ package app.keepsky.core.flight
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.travel.ConnectionPlan.Rating
+import app.keepsky.core.travel.Connections
 import java.time.Duration
 import java.time.Instant
 
@@ -16,14 +18,12 @@ data class Connection(val place: String, val minutes: Long, val tight: Boolean) 
         }
 
     companion object {
-        /** Null when these two aren't a change of planes. */
-        fun between(a: Flight, b: Flight): Connection? {
+        /** Null when these two aren't a change of planes. Rated as the app rates it, so a widget and the flight's page agree. */
+        fun between(a: Flight, b: Flight, citizenship: String = ""): Connection? {
             val planned = Duration.between(a.arrival.scheduled, b.departure.scheduled)
             if (a.arrival.airport.code != b.departure.airport.code || planned.isNegative || planned > Duration.ofHours(12)) return null
-            val left = Duration.between(a.arrival.best, b.departure.best).toMinutes()
-            // Passports and a second security check take longer than a walk between gates.
-            val abroad = setOf(a.departure.airport.country, a.arrival.airport.country, b.arrival.airport.country).size > 1
-            return Connection(a.arrival.airport.place, left, left < if (abroad) 90 else 60)
+            val plan = Connections.plan(a, b, citizenship)
+            return Connection(a.arrival.airport.place, plan.layoverMinutes.toLong(), plan.rating == Rating.Tight || plan.rating == Rating.Risky)
         }
     }
 }

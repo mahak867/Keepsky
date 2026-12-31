@@ -24,9 +24,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
 import app.keepsky.platform.Alerts
 import app.keepsky.platform.AndroidDevice
 import app.keepsky.platform.FeedPhotos
+import app.keepsky.platform.SharedTextReader
 import app.keepsky.ui.AppShell
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPhotos
@@ -35,6 +37,8 @@ import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.KeepskyTheme
 import app.keepsky.ui.pick
+import app.keepsky.ui.travel.ImportInbox
+import kotlinx.coroutines.launch
 
 private val Nunito = FontFamily(Font(R.font.nunito_bold, FontWeight.Bold), Font(R.font.nunito_extrabold, FontWeight.ExtraBold))
 
@@ -42,7 +46,7 @@ private val Nunito = FontFamily(Font(R.font.nunito_bold, FontWeight.Bold), Font(
 class MainActivity : ComponentActivity() {
     private lateinit var device: AndroidDevice
     private var reduceMotion by mutableStateOf(false)
-    /** What a tapped notification or widget asks for, until the app has shown it. */
+    /** What a tapped notification, widget or icon shortcut asks for, until the app has shown it. */
     private var asked by mutableStateOf<Screen?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,14 +62,24 @@ class MainActivity : ComponentActivity() {
 
         device = AndroidDevice(this, graph.alerts)
         // Made again after the system closed it, the activity still has the old intent.
-        if (savedInstanceState == null) asked = wanted(intent)
+        if (savedInstanceState == null) take(intent)
         setContent { Content() }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        wanted(intent)?.let { asked = it }
+        take(intent)
+    }
+
+    /** Text or a file from another app's share sheet waits on the import screen, where the person picks what to add. */
+    private fun take(intent: Intent?) {
+        val reader = SharedTextReader(applicationContext)
+        if (intent == null || !reader.isShare(intent)) { wanted(intent)?.let { asked = it }; return }
+        lifecycleScope.launch {
+            ImportInbox.put(reader.read(intent))
+            asked = Screen.ImportFlights
+        }
     }
 
     override fun onStart() {
@@ -86,7 +100,7 @@ class MainActivity : ComponentActivity() {
         graph.visible = false
     }
 
-    /** Any app can start this activity with anything in it, so only the screens that notifications and widgets open are taken. */
+    /** Any app can start this activity with anything in it, so only the screens that notifications, widgets and icon shortcuts open are taken. */
     private fun wanted(intent: Intent?): Screen? {
         if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return null
         val key = runCatching { intent.getStringExtra(Alerts.EXTRA_OPEN) }.getOrNull()?.takeIf { it.length <= 200 } ?: return null

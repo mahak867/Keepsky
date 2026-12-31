@@ -6,6 +6,7 @@ import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.travel.WhenToLeave
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -110,7 +111,7 @@ object AlertPolicy {
         }
     }
 
-    /** Check-in and boarding, for as long as they are of use. One whose time has come may still be on its way: Android can be late. */
+    /** Check-in, setting off and boarding, for as long as they are of use. One whose time has come may still be on its way: Android can be late. */
     fun reminders(f: Flight, settings: Settings, now: Instant, device: ZoneId = ZoneId.systemDefault()): List<Reminder> {
         if (f.isSample || !settings.alertsOn || f.alerts == AlertLevel.Off || FlightClock.phase(f, now).let { it.isFinished || it.hasDeparted }) return emptyList()
         val departs = timeText(f.departure.best, f, device)
@@ -121,6 +122,23 @@ object AlertPolicy {
                         "${f.id}-checkin", f.id, FlightClock.checkInOpens(f), tr("Check-in is open for %@", f.number),
                         tr("%@, departs %@.", "${f.departure.airport.code} → ${f.arrival.airport.code}", departs), Urgency.Normal,
                         until = f.departure.best,
+                    ),
+                )
+            }
+            val leave = WhenToLeave.plan(f, settings)
+            if (settings.leaveReminder && f.alerts == AlertLevel.All && leave != null) {
+                val time = WhenToLeave.leaveTime(leave.leaveAt, f, device)
+                // Says the time and not "in 20 min": Android may bring it later than asked.
+                add(
+                    Reminder(
+                        "${f.id}-leavesoon", f.id, leave.leaveAt - Duration.ofMinutes(20), tr("Leave by %@", time),
+                        tr("Get ready to set off at %@ for %@.", time, f.number), Urgency.Normal, until = leave.leaveAt,
+                    ),
+                )
+                add(
+                    Reminder(
+                        "${f.id}-leave", f.id, leave.leaveAt, tr("Time to leave for %@", f.departure.airport.code),
+                        tr("Leave now to make %@ with your usual buffer.", f.number), Urgency.Normal, until = leave.leaveAt + Duration.ofMinutes(20),
                     ),
                 )
             }

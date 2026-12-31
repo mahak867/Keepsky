@@ -247,6 +247,22 @@ class FlightStore(
         return kept
     }
 
+    override fun addAll(flights: List<Flight>): Int {
+        val now = clock.now()
+        var added = emptyList<Flight>()
+        edit { data ->
+            // A logbook holds thousands, so each flight is looked for by what names it and not against every other.
+            val known = data.flights.flatMapTo(mutableSetOf(), ::sameFlightKeys)
+            added = flights.filter { f -> sameFlightKeys(f).let { keys -> keys.none(known::contains).also { if (it) known += keys } } }
+                .map { it.withEvents(listOf(FlightEvent(now, EventKind.Added, tr("Added to your flights")))) }
+            val checked = added.filter { it.source == FlightSource.Live }.associate { it.id to now.toEpochMilli() }
+            data.copy(flights = data.flights + added, checkedAt = data.checkedAt + checked)
+        }
+        justAdded += added.map { it.id }
+        refreshIfDue()
+        return added.size
+    }
+
     override fun addManual(input: ManualFlight): FlightProblem? {
         fun refuse(why: String) = FlightProblem(FlightProblem.Kind.NotFound, why)
         val departs = input.departure.atZone(input.from.zone).toInstant()
@@ -544,8 +560,12 @@ class FlightStore(
 }
 
 /** One number can fly several legs in a day, so the airport it leaves from counts too. */
-fun isSameFlight(a: Flight, b: Flight): Boolean {
-    fun numbers(f: Flight) = listOfNotNull(f.number, f.operatingNumber).mapTo(mutableSetOf(), FlightNumber::compact)
-    fun day(f: Flight) = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
-    return a.departure.airport.code == b.departure.airport.code && day(a) == day(b) && numbers(a).any(numbers(b)::contains)
+fun isSameFlight(a: Flight, b: Flight): Boolean = sameFlightKeys(a).any(sameFlightKeys(b)::contains)
+
+/** What names a flight: where and on which day it leaves, with each of its numbers. Two that share one are the same flight. */
+fun sameFlightKeys(f: Flight): List<String> {
+    val day = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
+    return listOfNotNull(f.number, f.operatingNumber).map { sameFlightKey(f.departure.airport, day, it) }.distinct()
 }
+
+fun sameFlightKey(from: Airport, day: LocalDate, number: String): String = "${from.code}|$day|${FlightNumber.compact(number)}"
