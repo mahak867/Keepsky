@@ -23,13 +23,19 @@ import app.keepsky.core.flight.Reminder
 import app.keepsky.core.flight.Urgency
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
-import app.keepsky.graph
 import app.keepsky.ui.nav.Screen
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
+
+/** Opens the app at [screen]. Notifications and widgets share it. */
+internal fun opening(context: Context, screen: Screen): PendingIntent {
+    val intent = Intent(context, MainActivity::class.java)
+        .setAction(Intent.ACTION_VIEW)
+        // Android tells pending intents apart by their address, not by their extras.
+        .setData(Uri.fromParts("keepsky", screen.key, null))
+        .putExtra(Alerts.EXTRA_OPEN, screen.key)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+}
 
 /** Puts notifications on the phone. What to say, and when, is decided in the core. */
 class Alerts(private val context: Context) {
@@ -52,6 +58,7 @@ class Alerts(private val context: Context) {
                 channel(id(AlertChannel.Early), tr("Early warnings"), tr("Keepsky's own warning when your plane is running late, before the airline says so."), normal),
                 channel(id(AlertChannel.Reminder), tr("Reminders"), tr("Check-in opens and boarding starts."), high),
                 channel(FEED, tr("Feed activity"), tr("New likes, comments and followers."), NotificationManager.IMPORTANCE_LOW),
+                LockScreen.channel(),
             ),
         )
     }
@@ -127,7 +134,7 @@ class Alerts(private val context: Context) {
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
-            .setContentIntent(opening(open))
+            .setContentIntent(opening(context, open))
             .setAutoCancel(true)
             // Shown whole on the lock screen only when the phone is set to show everything there.
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
@@ -136,16 +143,6 @@ class Alerts(private val context: Context) {
     private fun lockScreen(channel: String, title: String): Notification =
         NotificationCompat.Builder(context, channel).setSmallIcon(R.drawable.ic_notification).setColor(ROUTE)
             .setContentTitle(title).setContentText(tr("Unlock your phone to see it.")).build()
-
-    private fun opening(screen: Screen): PendingIntent {
-        val intent = Intent(context, MainActivity::class.java)
-            .setAction(Intent.ACTION_VIEW)
-            // Android tells pending intents apart by their address, not by their extras.
-            .setData(Uri.fromParts("keepsky", screen.key, null))
-            .putExtra(EXTRA_OPEN, screen.key)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    }
 
     /** On Android 12 and older this permission reads as given for as long as the app's notifications are on. */
     private fun post(tag: String, id: Int, notification: Notification) {
@@ -238,21 +235,19 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-/** A restart or an update clears alarms, and another time zone changes what they say. */
+/** A restart or an update clears alarms and notifications, and another clock, time zone or language changes what they and the widgets say. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in ACTIONS) return
-        val result = goAsync()
-        CoroutineScope(Dispatchers.Default).launch {
-            try {
-                withTimeoutOrNull(8_000) { context.graph.setReminders() }
-            } finally {
-                result.finish()
-            }
+        work(context) {
+            it.setReminders()
+            it.glance()
         }
     }
 
     private companion object {
-        val ACTIONS = setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIMEZONE_CHANGED)
+        val ACTIONS = setOf(
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_LOCALE_CHANGED,
+        )
     }
 }

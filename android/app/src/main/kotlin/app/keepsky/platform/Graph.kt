@@ -15,10 +15,12 @@ import app.keepsky.core.feed.FeedStore
 import app.keepsky.core.feed.HttpFeedApi
 import app.keepsky.core.feed.PendingPost
 import app.keepsky.core.flight.AlertPolicy
+import app.keepsky.core.flight.Countdown
 import app.keepsky.core.flight.FlightStore
 import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.Settings
+import app.keepsky.core.flight.WidgetFaces
 import app.keepsky.core.plan.HttpPlanApi
 import app.keepsky.core.plan.PlanStore
 import app.keepsky.core.plan.PremiumFeature
@@ -55,6 +57,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
     private val secrets = KeystoreSecrets(app)
     private val connectivity = PhoneConnectivity(app)
     private val reminders = Reminders(app)
+    private val outside = Glance(app)
     private val notes = app.getSharedPreferences("keepsky.notes", Context.MODE_PRIVATE)
     private val http = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).build()
 
@@ -89,7 +92,10 @@ class Graph(private val app: Context, val alerts: Alerts) {
             whenLoaded().map { remindersFor(it) }.distinctUntilChanged().collect { reminders.set(it) }
         }
         background.launch {
-            whenLoaded().map { RefreshWorker.pace(it, Instant.now()) to it.settings.feedAlerts }.distinctUntilChanged().collect { schedule() }
+            whenLoaded().map { listOf(WidgetFaces.digest(it.flights), it.settings.countdown, it.settings.appearance, it.source.canLookUp) }.distinctUntilChanged().collect { glance() }
+        }
+        background.launch {
+            whenLoaded().map { pace(it) to it.settings.feedAlerts }.distinctUntilChanged().collect { schedule() }
         }
         main.launch { followConnection() }
     }
@@ -184,6 +190,29 @@ class Graph(private val app: Context, val alerts: Alerts) {
         reminders.set(remindersFor(loaded()))
     }
 
+    /** Draws the countdown on the lock screen and the widgets again, and sets when to do that next. */
+    suspend fun glance() {
+        val state = loaded()
+        readClock()
+        outside.show(state)
+    }
+
+    /** Swiped away: this flight's countdown stays away. */
+    suspend fun hideCountdown(id: String) {
+        val state = loaded()
+        val flight = state.flights.firstOrNull { it.id == id } ?: return
+        flights.setCountdown(id, Countdown.choice(flight, state.settings, on = false))
+        // The process may be gone a moment from now.
+        flights.saved()
+    }
+
+    /** Asks for news about one flight, for a button outside the app. What changed is told as always. */
+    suspend fun checkFlight(id: String) {
+        loaded()
+        flights.refreshOne(id)
+        flights.saved()
+    }
+
     /** Checks the flights that are due and says what changed. */
     suspend fun checkFlights() {
         val state = loaded()
@@ -192,11 +221,13 @@ class Graph(private val app: Context, val alerts: Alerts) {
         alerts.show(flights.refreshInBackground())
     }
 
+    private fun pace(state: FlightsState) = RefreshWorker.pace(state, Instant.now(), outside.hasWidgets)
+
     /** Sets how often the background check runs: as often as the next flight or the feed needs, or not at all. */
     suspend fun schedule() {
         val state = loaded()
         val feedPace = RefreshWorker.SELDOM.takeIf { state.settings.feedAlerts && hasFeedAccount() }
-        RefreshWorker.schedule(app, RefreshWorker.pace(state, Instant.now()) ?: feedPace)
+        RefreshWorker.schedule(app, pace(state) ?: feedPace)
     }
 
     // Coming and going
@@ -206,6 +237,8 @@ class Graph(private val app: Context, val alerts: Alerts) {
         readClock()
         flights.refreshIfDue()
         plan.refresh()
+        // Notifications may have been allowed since, or the clock set to 24 hours.
+        background.launch { glance() }
         main.launch {
             useFeed()
             feed.connectivityChanged()

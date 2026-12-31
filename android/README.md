@@ -14,10 +14,13 @@ is the reference for what it does, and `../backend` is the server for the feed a
   - `Graph.kt` builds the stores and connects them.
   - `Stores.kt`: files, secrets (encrypted with a key in the phone's key store) and the connection.
   - `Alerts.kt`: notifications, and reminders set with the alarm clock.
+  - `Glance.kt`: what shows of your flights outside the app, and when it is drawn again. `LockScreen.kt` is the countdown
+    on the lock screen, `Widgets.kt` and `WidgetDrawing.kt` the widgets. What they say is decided in the core
+    (`Countdown.kt`, `WidgetFaces.kt`).
   - `RefreshWorker.kt`: checks flights and sends waiting posts while the app is closed.
   - `PlayBilling.kt`: subscriptions through Google Play.
   - `AndroidDevice.kt`, `PhotoPrep.kt`, `FeedPhotos.kt`: sharing, picking, preparing and showing photos.
-- `app/src/androidTest/`: a walk through the real app on an emulator.
+- `app/src/androidTest/`: a walk through the real app on an emulator, and the countdown and widgets at several sizes.
 - `RELEASE.md`: putting it on Google Play. `THIRD_PARTY_NOTICES.md`: whose work is in it.
 
 ## Build it on Windows

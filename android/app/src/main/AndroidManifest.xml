@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets the countdown be a Live Update on Android 16. The phone doesn't ask about it. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Reminders have to be set again after a restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -55,7 +57,62 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- Redraws the countdown on the lock screen and the widgets. -->
+        <receiver
+            android:name="app.keepsky.platform.GlanceReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="app.keepsky.platform.NextFlightWidget"
+            android:exported="false"
+            android:label="@string/widget_next">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.NextFlightSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_next_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_small" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.TripWidget"
+            android:exported="false"
+            android:label="@string/widget_trip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_trip" />
+        </receiver>
+
+        <!-- Some launchers open this themselves, so it is exported. It takes no widget but its own app's. -->
+        <activity
+            android:name="app.keepsky.platform.WidgetPickActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/widget_next"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Keepsky">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For the widget list of Android 11 and older: the shape of the widget, without words. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="240dp"
+    android:viewportWidth="320"
+    android:viewportHeight="240">
+    <path android:fillColor="#FF141417" android:pathData="M22,0H298A22,22 0,0 1,320 22V218A22,22 0,0 1,298 240H22A22,22 0,0 1,0 218V22A22,22 0,0 1,22 0Z" />
+    <path android:fillColor="@color/black_muted" android:pathData="M19,20H85A3,3 0,0 1,88 23V24A3,3 0,0 1,85 27H19A3,3 0,0 1,16 24V23A3,3 0,0 1,19 20Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M19,40H183A3,3 0,0 1,186 43V55A3,3 0,0 1,183 58H19A3,3 0,0 1,16 55V43A3,3 0,0 1,19 40Z" />
+    <path android:fillColor="@color/black_route" android:pathData="M19,84H16A3,3 0,0 1,19 87V113A3,3 0,0 1,16 116H19A3,3 0,0 1,16 113V87A3,3 0,0 1,19 84Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M31,87H109A3,3 0,0 1,112 90V95A3,3 0,0 1,109 98H31A3,3 0,0 1,28 95V90A3,3 0,0 1,31 87Z" />
+    <path android:fillColor="@color/black_muted" android:pathData="M31,104H71A3,3 0,0 1,74 107V108A3,3 0,0 1,71 111H31A3,3 0,0 1,28 108V107A3,3 0,0 1,31 104Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M265,87H301A3,3 0,0 1,304 90V95A3,3 0,0 1,301 98H265A3,3 0,0 1,262 95V90A3,3 0,0 1,265 87Z" />
+    <path android:fillColor="@color/black_ok" android:pathData="M259,104H301A3,3 0,0 1,304 107V108A3,3 0,0 1,301 111H259A3,3 0,0 1,256 108V107A3,3 0,0 1,259 104Z" />
+    <path android:fillColor="@color/black_line" android:pathData="M19,134H16A3,3 0,0 1,19 137V163A3,3 0,0 1,16 166H19A3,3 0,0 1,16 163V137A3,3 0,0 1,19 134Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M31,137H109A3,3 0,0 1,112 140V145A3,3 0,0 1,109 148H31A3,3 0,0 1,28 145V140A3,3 0,0 1,31 137Z" />
+    <path android:fillColor="@color/black_muted" android:pathData="M31,154H71A3,3 0,0 1,74 157V158A3,3 0,0 1,71 161H31A3,3 0,0 1,28 158V157A3,3 0,0 1,31 154Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M265,137H301A3,3 0,0 1,304 140V145A3,3 0,0 1,301 148H265A3,3 0,0 1,262 145V140A3,3 0,0 1,265 137Z" />
+    <path android:fillColor="@color/black_ok" android:pathData="M259,154H301A3,3 0,0 1,304 157V158A3,3 0,0 1,301 161H259A3,3 0,0 1,256 158V157A3,3 0,0 1,259 154Z" />
+    <path android:fillColor="@color/black_line" android:pathData="M19,184H16A3,3 0,0 1,19 187V213A3,3 0,0 1,16 216H19A3,3 0,0 1,16 213V187A3,3 0,0 1,19 184Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M31,187H109A3,3 0,0 1,112 190V195A3,3 0,0 1,109 198H31A3,3 0,0 1,28 195V190A3,3 0,0 1,31 187Z" />
+    <path android:fillColor="@color/black_muted" android:pathData="M31,204H71A3,3 0,0 1,74 207V208A3,3 0,0 1,71 211H31A3,3 0,0 1,28 208V207A3,3 0,0 1,31 204Z" />
+    <path android:fillColor="@color/black_ink" android:pathData="M265,187H301A3,3 0,0 1,304 190V195A3,3 0,0 1,301 198H265A3,3 0,0 1,262 195V190A3,3 0,0 1,265 187Z" />
+    <path android:fillColor="@color/black_ok" android:pathData="M259,204H301A3,3 0,0 1,304 207V208A3,3 0,0 1,301 211H259A3,3 0,0 1,256 208V207A3,3 0,0 1,259 204Z" />
+</vector>

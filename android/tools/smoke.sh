@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Installs the test build on the running emulator or phone, uses the app the way a person would (SmokeTest.kt) and
-# keeps the pictures it takes in out/shots. Fails when a step does.
+# Installs the test build on the running emulator or phone, uses the app the way a person would (SmokeTest.kt), looks
+# at the countdown and the widgets (GlanceTest.kt) and keeps the pictures in out/shots. Fails when a step does.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 apks="${1:-out}"

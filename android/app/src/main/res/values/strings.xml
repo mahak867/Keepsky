@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Keepsky</string>
+    <!-- What the phone's list of widgets says. Everything inside the app is in the Kotlin code, through tr(). -->
+    <string name="widget_next">Next flight</string>
+    <string name="widget_next_small">Next flight, small</string>
+    <string name="widget_next_about">Your next flight or one you pick: gate, times, delay and progress.</string>
+    <string name="widget_trip">Today\'s trip</string>
+    <string name="widget_trip_about">Every leg of your journey, with the time to change planes.</string>
 </resources>

@@ -42,7 +42,7 @@ private val Nunito = FontFamily(Font(R.font.nunito_bold, FontWeight.Bold), Font(
 class MainActivity : ComponentActivity() {
     private lateinit var device: AndroidDevice
     private var reduceMotion by mutableStateOf(false)
-    /** What a tapped notification asks for, until the app has shown it. */
+    /** What a tapped notification or widget asks for, until the app has shown it. */
     private var asked by mutableStateOf<Screen?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,11 +86,11 @@ class MainActivity : ComponentActivity() {
         graph.visible = false
     }
 
-    /** Any app can start this activity with anything in it, so only the two screens a notification opens are taken. */
+    /** Any app can start this activity with anything in it, so only the screens that notifications and widgets open are taken. */
     private fun wanted(intent: Intent?): Screen? {
         if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return null
         val key = runCatching { intent.getStringExtra(Alerts.EXTRA_OPEN) }.getOrNull()?.takeIf { it.length <= 200 } ?: return null
-        return Screen.parse(key)?.takeIf { it is Screen.FlightDetail || it == Screen.Activity }
+        return Screen.parse(key)?.takeIf { it is Screen.FlightDetail || it == Screen.Activity || it == Screen.AddFlight }
     }
 
     @Composable
