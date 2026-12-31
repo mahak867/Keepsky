@@ -80,6 +80,7 @@ import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.ImportLink
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -172,6 +173,7 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
                 }
                 if (result != null || looking == null) SoftButton(tr("Add it by hand"), { byHand = true }, side.fillMaxWidth(), Icons.Rounded.Edit)
             }
+            ImportLink(nav, side)
         }
     }
 }

@@ -25,6 +25,7 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import app.keepsky.core.model.Coord
 import app.keepsky.core.travel.CalendarEvent
+import app.keepsky.core.travel.SharedText
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.PickedPhoto
@@ -45,6 +46,8 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
 
     private val picker = activity.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> picked(uri) }
     private val saver = activity.registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> save(uri) }
+    private val opener = activity.registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> opened(uri) }
+    private var onText: ((SharedText?) -> Unit)? = null
     private var toSave: Pair<String, (Boolean) -> Unit>? = null
     private val permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { answered() }
 
@@ -114,6 +117,23 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
             }
             wanted?.second?.invoke(saved)
         }
+    }
+
+    override fun openText(onResult: (SharedText?) -> Unit) {
+        onText = onResult
+        try {
+            opener.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/ics", "application/octet-stream"))
+        } catch (_: ActivityNotFoundException) {
+            onText = null
+            onResult(null)
+        }
+    }
+
+    private fun opened(uri: Uri?) {
+        val tell = onText
+        onText = null
+        if (uri == null || tell == null) return
+        activity.lifecycleScope.launch { tell(SharedTextReader(activity.applicationContext).read(uri)) }
     }
 
     override fun addToCalendar(event: CalendarEvent) = open(

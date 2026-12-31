@@ -88,6 +88,7 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.ImportScreen
 import app.keepsky.ui.travel.TripPlanningScreen
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -202,7 +203,7 @@ private fun Navigator.show(screen: Screen, flights: FlightsModel) {
             select(Tab.Flights)
             if (flights.state.value.flights.any { it.id == screen.id }) open(screen)
         }
-        Screen.AddFlight -> {
+        Screen.AddFlight, Screen.ImportFlights -> {
             select(Tab.Flights)
             open(screen)
         }
@@ -261,6 +262,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         }
         is Screen.FlightDetail -> FlightDetailScreen(id = screen.id, flights = flights, plan = plan, feedAvailable = feedAvailable(feed), nav = nav)
         Screen.AddFlight -> AddFlightScreen(flights = flights, nav = nav)
+        Screen.ImportFlights -> ImportScreen(flights = flights, nav = nav)
         is Screen.Post -> PostScreen(id = screen.id, feed = feed, nav = nav)
         is Screen.NewPost -> NewPostScreen(flightId = screen.flightId, feed = feed, flights = flights, nav = nav)
         is Screen.Profile -> ProfileScreen(id = screen.id, feed = feed, plan = plan, nav = nav)

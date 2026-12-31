@@ -81,6 +81,8 @@ interface FlightsModel {
     suspend fun lookUp(number: String, day: LocalDate): LookupResult
     /** Keeps [flight], or adds what it knows to the same flight already in the list. Gives the id it is kept under. */
     fun add(flight: Flight): String
+    /** Adds the ones that aren't in the list yet, and leaves the others as they are. Gives how many were new. */
+    fun addAll(flights: List<Flight>): Int
     fun addManual(input: ManualFlight): FlightProblem?
     fun remove(id: String)
     fun restore(flight: Flight)

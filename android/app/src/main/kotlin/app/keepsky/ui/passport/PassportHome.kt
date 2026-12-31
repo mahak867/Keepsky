@@ -139,6 +139,7 @@ private fun PassportList(
                     action = tr("Add a flight"), onAction = { nav.open(Screen.AddFlight) },
                 )
             }
+            item(key = "file") { LogbookFile(state, nav, side) }
             return@LazyColumn
         }
         if (book.isSample) item(key = "sample") { SampleNotice(flights, side) }
