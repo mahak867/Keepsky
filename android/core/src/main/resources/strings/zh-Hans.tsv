@@ -1,0 +1,801 @@
+%@ ago	%@前
+%@ aircraft swapped	%@ 已更换飞机
+%@ airlines	%@ 家航空公司
+%@ airport	%@ 个机场
+%@ airports	%@ 个机场
+%@ and %@ liked your post.	%@ 和 %@ 赞了你的帖子。
+%@ and %@ others liked your post.	%@ 和其他 %@ 人赞了你的帖子。
+%@ and %@ others started following you.	%@ 和其他 %@ 人关注了你。
+%@ and %@ started following you.	%@ 和 %@ 关注了你。
+%@ arrives at a gate not published yet	%@的到达口尚未公布
+%@ arrives at gate %@	%@抵达，到达口 %@
+%@ at %@. Connection check: %@	在%2$@停留%1$@。转机检查：%3$@
+%@ at the gate	%@ 已到达登机口
+%@ bags on belt %@	%@ 行李在 %@ 号转盘
+%@ boarding now	%@ 正在登机
+%@ cancelled	取消%@个
+%@ check-in is open	%@ 已开放值机
+%@ commented on your post.	%@ 评论了你的帖子。
+%@ continents	%@ 个大洲
+%@ countries	%@ 个国家
+%@ dawn departures	%@ 次黎明出发
+%@ delayed %@ min	%@ 延误 %@ 分钟
+%@ diverted	%@已备降
+%@ diverted to %@	%@备降%@
+%@ early	提前%@
+%@ flight	%@ 个航班
+%@ flights	%@ 个航班
+%@ flown	已飞 %@
+%@ ft	%@ 英尺
+%@ gate now %@	%@ 登机口现为 %@
+%@ hours	%@小时
+%@ in one flight	单次飞行 %@
+%@ in review.	%@ 年度回顾。
+%@ in your collection	收藏中有 %@ 张
+%@ is cancelled	%@已取消
+%@ km/h	%@ 公里/时
+%@ landed	%@ 已降落
+%@ late	延误%@
+%@ layover	中转%@
+%@ leaves from a gate not published yet	%@的登机口尚未公布
+%@ leaves from gate %@	%@从%@登机口出发
+%@ leaving %@ min earlier	%@ 提前 %@ 分钟出发
+%@ left the gate	%@ 已推出登机口
+%@ liked your post.	%@ 赞了你的帖子。
+%@ long layovers	%@ 次长时间中转
+%@ may be delayed	%@ 可能延误
+%@ mentioned you in a comment.	%@ 在评论中提到了你。
+%@ mentioned you in a post.	%@ 在帖子中提到了你。
+%@ min	%@ 分钟
+%@ min earlier	提前 %@ 分钟
+%@ min short	差 %@ 分钟
+%@ min to spare	富余 %@ 分钟
+%@ minutes	%@ 分钟
+%@ more legs in Keepsky	Keepsky 中还有 %@ 段航程
+%@ mph	%@ 英里/时
+%@ new	%@ 条新动态
+%@ new airline	%@ 家新航空公司
+%@ new airlines	%@ 家新航空公司
+%@ new airport	%@ 个新机场
+%@ new airports	%@ 个新机场
+%@ new countries	%@ 个新国家
+%@ new country	%@ 个新国家
+%@ of %@	%1$@ / %2$@
+%@ of %@ arrived within 15 minutes of schedule	%@ 次航班（共 %@ 次）在计划时间 15 分钟内到达
+%@ of %@ earned	已获得 %1$@ / %2$@
+%@ on time in a row	连续 %@ 次准点
+%@ red-eyes	%@ 趟红眼航班
+%@ routes both ways	%@ 条航线往返
+%@ shows cancelled for the airline that sells it, but the operating flight hasn't confirmed. Not treating it as cancelled yet.	销售该航班的航空公司显示%@已取消，但实际承运航班尚未确认。暂不视为已取消。
+%@ spare	富余 %@
+%@ started following you.	%@ 关注了你。
+%@ terminal now %@	%@ 航站楼现为 %@
+%@ time	%@时间
+%@ to %@	%@ 至 %@
+%@ took off	%@ 已起飞
+%@ update	%@ 更新
+%@ years	%@年
+%@ → %@ won't land as planned. Times and gates will change.	%1$@ → %2$@ 将不会按计划降落。时间和登机口将会变化。
+%@, departs %@.	%@，%@出发。
+%@, sample	%@（示例）
+%@: %@ hours in the air. %@.	%@：在空中 %@ 小时。%@。
+%@: you flew %@. %@.	%@：你飞了 %@。%@。
+%@: your longest flight was %@ to %@. %@.	%@：你最长的航班是 %@ 至 %@。%@。
+%@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@：你延误最久的航班是从 %3$@ 到 %4$@ 的 %2$@，晚点 %5$@。
+%@: your most-flown route was %@ to %@, %@.	%@：你飞得最多的航线是 %@ 至 %@，%@。
+%@: your year in contrails, %@ flight paths drawn on one sky.	%1$@：你这一年的航迹云，%2$@ 条航线绘在同一片天空上。
+%@d	%@天
+%@h	%@小时
+%@h %@m	%@小时%@分
+%@m	%@分
++%@ more	另有 %@ 项
+15–29 min	15–29 分钟
+30–59 min	30–59 分钟
+60+ min	60 分钟以上
+A bio can be up to 160 characters on 4 lines.	简介最多 4 行、160 个字符。
+A flight I pick	我选择的航班
+A full refund if you choose not to fly, after 5 hours of delay.	延误5小时后，如果你选择不乘机，可获全额退款。
+A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	国内航班延误3小时或以上，如果你决定不出行，可获全额退款。
+A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	国际航班延误6小时或以上，如果你决定不出行，可获全额退款。
+A full refund to your original payment if you turn down the rebooking or travel credit, whatever the reason for the cancellation.	无论取消原因为何，如果你拒绝改签或旅行抵用金，可按原支付方式获得全额退款。
+A hotel with transfers if you need one.	如有需要，提供含接送的酒店。
+A keepsake from Keepsky. Not valid for travel.	Keepsky 纪念品，不可用于乘机。
+A refund or a new flight, your choice.	退款或改签，由你选择。
+A souvenir, not a boarding pass: an airport can't scan it. It never shows a booking code.	这是纪念品，不是登机牌：机场无法扫描。上面不会显示预订编号。
+A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	这是纪念品，不是登机牌：机场无法扫描。分享的图片不含您的座位号。
+About	关于
+About %@ days aloft	在空中约 %@ 天
+Activity	动态
+Actual	实际
+Add a comment	添加评论
+Add a flight	添加航班
+Add a flight-data API key in Settings to get live data.	在“设置”中添加航班数据 API 密钥，即可获取实时数据。
+Add flight	添加航班
+Add one in Keepsky and it shows here.	在 Keepsky 中添加后会显示在这里。
+Add seat and booking code	添加座位和预订编号
+Add to Calendar	添加到日历
+Add up the distance of every flight you take.	累计你每次飞行的距离。
+Added %@	已添加%@
+Added to your flights	已添加到你的航班
+Adding this route to my list.	这条航线加入我的清单了。
+AeroDataBox API key	AeroDataBox API 密钥
+Age	机龄
+Ahead of Schedule	提前抵达
+Ahead of schedule	提前到达
+Aircraft	机型
+Aircraft %@	飞机 %@
+Aircraft %@ (%@) assigned	已分配飞机 %1$@（%2$@）
+Aircraft %@ assigned	已分配飞机 %@
+Aircraft %@, %@ posts in the last day	机型 %@，过去一天 %@ 条帖子
+Aircraft not assigned yet. The incoming plane usually appears once the airline assigns a tail number.	尚未分配飞机。航空公司分配机尾编号后，通常会显示前序飞机。
+Aircraft swapped: %@	更换飞机：%@
+Aircraft swapped: %@ (%@)	更换飞机：%1$@（%2$@）
+Airline (optional)	航空公司（可选）
+Airline Sampler	航司品鉴家
+Airline code and number, like BA 117	航空公司代码和编号，如 BA 117
+Airlines	航空公司
+Airlines don't owe compensation when the cause was outside their control, such as severe weather or an air traffic control restriction. This is a guide to the published rules, not legal advice.	如果原因不在航空公司控制范围内，例如恶劣天气或空中交通管制限制，航空公司无需赔偿。本内容是已公布规则的指南，不构成法律建议。
+Airport %@, %@ posts in the last day	机场 %@，过去一天 %@ 条帖子
+Airport routine	机场流程
+Airports	机场
+Airports missing: will look up by number	缺少机场：将按航班号查询
+Alerts	提醒
+Alerts for this flight	此航班的提醒
+All	全部
+All alerts	全部提醒
+All flights	所有航班
+All levels earned	已获得全部等级
+All the way to the Moon	一路飞到月球
+All time	全部时间
+Alps, always the Alps.	阿尔卑斯，永远是阿尔卑斯。
+Already in your flights	已在你的航班中
+Altitude	高度
+An alternate flight or a full refund, your choice.	改签其他航班或全额退款，由你选择。
+An alternate flight within 6 hours or a full refund, unless the new time was announced more than 24 hours before departure.	6小时内的替代航班或全额退款，除非新时间在起飞前24小时以上已通知。
+Appearance	外观
+Arrival is before departure	到达时间早于出发时间
+Arrival must be after departure	到达时间必须晚于出发时间
+Arrive 3 hours or more behind schedule. You made it anyway.	比计划晚3小时或更久到达。但你还是到了。
+Arrived	已到达
+Arrived %@	%@到达
+Arrived 10 minutes or more early.	提前 10 分钟或更多到达。
+Arrived at the gate	已停靠到达口
+Arrived at the gate %@	已停靠到达口 %@
+Arrived early %@ times	提前到达 %@ 次
+Arrived early once	提前到达一次
+Arrives %@ %@	到达 %@ %@
+Arriving from %@	来自%@
+At the airport	在机场
+At the gate	已停靠
+At the gate in	距停靠
+Average delay	平均延误
+Badge earned	获得徽章
+Badges	徽章
+Bag drop	托运行李
+Bags belt %@	行李转盘 %@
+Bags on belt %@	行李在%@号转盘
+Based at %@	常驻 %@
+Belt	行李转盘
+Belt %@	转盘 %@
+Bio	简介
+Block	屏蔽
+Block %@	屏蔽 %@
+Blocked people	已屏蔽的人
+Boarding	登机
+Boarding closes	登机截止
+Boarding in	距登机
+Boarding pass	登机牌
+Boarding soon: %@	即将登机：%@
+Boards about	预计登机
+Boards in	距登机
+Booking code	预订代码
+Border Crosser	跨境者
+CSV import	CSV 导入
+CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	CSV 导入支持 myFlightradar24、OpenFlights、App in the Air、FlightMemory、Logmyflight、JetLovers、Flighty 及大多数电子表格的导出文件。
+Cabin crew. Views from the jump seat.	空乘一枚。来自折叠座椅的风景。
+Calendar	日历
+Cancel	取消
+Cancelled	已取消
+Card %@ of %@	第 %@ 张，共 %@ 张
+Card appearance	卡片外观
+Card refunds are due within 7 business days.	银行卡退款应在7个工作日内完成。
+Care while you wait	等待期间的照顾
+Cash refund if you don't fly	不乘机可获现金退款
+Change from Terminal %@ to Terminal %@	从%1$@航站楼转到%2$@航站楼
+Chasing the sun	追逐太阳
+Check-in is open for %@	%@ 已开放值机
+Check-in open	值机已开放
+Check-in opens	值机开放
+Checked %@	%@ 已检查
+Chennai based. Short hops, big views.	常驻金奈。短途航班，壮阔风景。
+Choose a photo	选择照片
+Choose another photo	选择其他照片
+Choose two different airports	请选择两个不同的机场
+Chosen photo	已选照片
+Citizenship (country), for connection timing	国籍（国家），用于估算转机时间
+City, airport or code	城市、机场或代码
+Clear	晴
+Clear search	清除搜索
+Cliffs and surf from the window seat.	靠窗座位看到的悬崖与浪花。
+Clockwork	分秒不差
+Close	关闭
+Closed	已关闭
+Coast to coast, window seat.	横跨东西海岸，靠窗座位。
+Code from the other device	另一台设备上的代码
+Collect bags, customs, and recheck	提取行李、海关及重新托运
+Comments	评论
+Compensation of up to %@%@ for arriving %@ hours or more late.	到达延误%3$@小时或以上，可获得最高%1$@%2$@赔偿。
+Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	最高%1$@%2$@赔偿，除非提前14天或更早通知。如果新航班到达时间接近原定时间，赔偿可能减少。
+Complete a flight and you can share a card of your year.	完成一次航班后，就能分享你的年度卡片。
+Connect	连接
+Connection at %@	在%@中转
+Connections	转机
+Continental Drift	大陆漂移
+Continue	继续
+Copied	已拷贝
+Couldn't load more posts.	无法加载更多帖子。
+Couldn't load this	无法加载
+Couldn't post	无法发布
+Couldn't reach the server.	无法连接到服务器。
+Couldn't read that file.	无法读取该文件。
+Countries	国家
+Cross the international date line, at 180° longitude.	跨越经度180°的国际日期变更线。
+Crossed %@ times	跨越 %@ 次
+Crossed once	跨越一次
+Crossed the equator.	穿越了赤道。
+Crossed the international date line.	穿越了国际日期变更线。
+Customs	海关
+Dark	深色
+Date	日期
+Date line	国际日期变更线
+Dawn Patrol	黎明巡航
+Daylight	日照
+Delay forecast	延误预测
+Delayed %@ min	延误 %@ 分钟
+Delayed two hours but the sunset made up for it.	延误了两个小时，但日落让一切都值了。
+Delays	延误
+Delays alone carry no cash compensation in India.	在印度，仅航班延误不提供现金赔偿。
+Delays happen. Sunsets make up for them.	延误难免，日落会弥补。
+Delete	删除
+Delete %@?	删除%@？
+Delete comment	删除评论
+Delete flight	删除航班
+Delete my feed account	删除我的动态账号
+Delete post	删除帖子
+Delete this post?	删除这条帖子？
+Delete waiting post	删除待发布的帖子
+Departs	出发
+Departs %@	%@出发
+Departs %@ %@	%@ %@出发
+Departs %@ %@ %@	%@ %@ %@出发
+Departs in	距出发
+Departure gate assigned: %@	已分配登机口：%@
+Departure moved %@ min earlier, now %@	起飞提前 %1$@ 分钟，现为%2$@
+Departure moved %@ min later, now %@	起飞推迟 %1$@ 分钟，现为%2$@
+Departure terminal changed to %@	出发航站楼已改为%@
+Desk %@	柜台 %@
+Directions to %@	前往%@的路线
+Display name	显示名称
+Distance	距离
+Distance left	剩余距离
+Diverted	备降
+Diverted to %@	备降%@
+Doors close	关舱门
+Doors close %@	舱门%@关闭
+Doors close in	距舱门关闭
+Doors closing	即将关闭舱门
+EU rules (EU261)	欧盟规则（EU261）
+Earlier	更早
+Earned %@	于 %@ 获得
+Edit	编辑
+Edit profile	编辑个人资料
+Enter a three-letter airport code, like MAA.	请输入三个字母的机场代码，例如 MAA。
+Enter an airline code and number, like BA 117	请输入航空公司代码和编号，如 BA 117
+Equator	赤道
+Estimated	预估
+Estimated · last signal %@	预估 · 最后信号 %@
+Estimated · no live signal	预估 · 无实时信号
+Every airport this year was one you had been to before	今年去过的机场，你以前都去过
+Every change and reminder you've switched on in Settings.	你在设置中开启的所有变更和提醒。
+Every path you flew in %@, drawn on one sky.	%@ 年飞过的每条航线，绘在同一片天空上。
+Everyone	所有人
+Everyone on this Keepsky server's feed can see your post.	这个 Keepsky 服务器动态中的所有人都能看到你的帖子。
+Expand	展开
+Export all flights (CSV)	导出所有航班（CSV）
+Feed account	动态账号
+Feed rules	动态规则
+Fifteen hours, and every one of them worth it.	十五个小时，每一个小时都值得。
+Find flights	查找航班
+First light	破晓
+First time at this airport in your Passport.	你的护照中首次到访这个机场。
+First time in this country in your Passport.	你的护照中首次到访这个国家。
+First time on the A321neo. Quiet cabin, great views of the coast.	第一次坐 A321neo，客舱安静，海岸风景很美。
+Flew above the Arctic or Antarctic Circle.	飞越了北极圈或南极圈。
+Flew west with the sun at nearly the same height most of the way.	向西飞行，太阳在大部分航程中几乎保持同一高度。
+Flies %@	常飞 %@
+Flies your routes	常飞你的航线
+Flight	航班
+Flight %@, %@ to %@, %@	航班 %1$@，%2$@ 至 %3$@，%4$@
+Flight actions	航班操作
+Flight data	航班数据
+Flight number	航班号
+Flight status	航班状态
+Flight time of %@ h is implausibly long	%@ 小时的飞行时间长得不合理
+Flight time of %@ min is implausibly short	%@ 分钟的飞行时间短得不合理
+Flight to show	要显示的航班
+Flights	航班
+Fly farther in a single flight.	单次飞行飞得更远。
+Fly from one side of the equator to the other.	从赤道一侧飞到另一侧。
+Fly from or to different airports.	从不同的机场出发或抵达不同的机场。
+Fly inside the Arctic or Antarctic Circle.	在北极圈或南极圈内飞行。
+Fly the same route in both directions.	同一条航线往返都飞一次。
+Fly to airports on different continents.	飞往不同大洲的机场。
+Fly with different airlines.	乘坐不同航空公司的航班。
+Follow	关注
+Follow %@	关注 %@
+Follow back	回关
+Followers	粉丝
+Following	关注
+Follows you	关注了你
+For You	为你推荐
+Found %@	找到 %@ 个
+Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	此航程的航班延误%@小时起，应免费提供餐食和饮料。
+Friend	好友
+Friends	好友
+From	出发地
+From your airport	来自你的机场
+From your flights	来自你的航班
+Gate	登机口
+Gate %@	登机口 %@
+Gate %@ assigned	已分配登机口 %@
+Gate %@ → %@	登机口 %@ → %@
+Gate %@. Departs %@.	登机口%@。%@出发。
+Gate Hopper	登机口旅人
+Gate changed from %@ to %@	登机口由%@改为%@
+Gate closed	登机口已关闭
+Gate, countdown and changes until you land.	直到降落前的登机口、倒计时和变更。
+Get ready to set off at %@ for %@.	准备在 %1$@ 出发，搭乘 %2$@。
+Golden hour at the gate.	登机口的黄金时刻。
+Ground speed	地速
+Haneda at night never gets old.	夜晚的羽田永远看不腻。
+Heading to %@, not %@	飞往 %@，不是 %@
+Held for review	等待审核
+Hide exact dates	隐藏确切日期
+High confidence	置信度高
+Holding pattern	盘旋等待
+Home airport	常用机场
+Home airport: %@	常用机场：%@
+Hours	小时
+I agree	我同意
+Ignored an update that didn't add up: %@. Kept the previous times.	已忽略一条不合理的更新：%@。保留了之前的时间。
+Import flights	导入航班
+Import past flights (CSV)	导入过去的航班（CSV）
+In the air	空中
+In the air, lands %@	空中，%@降落
+India (DGCA)	印度（DGCA）
+Inside a polar circle	进入极圈
+It follows this flight, and gets a stamp when you land.	它会随航班更新，落地后盖上印章。
+Journeys	旅程
+Just for fun	趣味徽章
+Just now	刚刚
+Keepsake pass	纪念票
+Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@ 纪念票，%2$@ 至 %3$@。%4$@ 出发，%5$@ 到达。
+Keepsky Prints	Keepsky 印记
+Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky 无法连接航班数据服务。请检查网络连接后重试。
+Keepsky print	Keepsky 印记
+Keepsky print number %@: %@, %@ to %@, %@.	Keepsky 印记第 %1$@ 号：%2$@，%3$@ 至 %4$@，%5$@。
+Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky 会发送一份较小的副本，不含拍摄位置和相机信息。
+Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	一次又一次准点落地（最多晚15分钟）。最佳连续纪录会保留，所以一次晚点永远不会拿走徽章。
+Landed	已降落
+Landed %@	%@降落
+Landed at %@	%@降落
+Landed somewhere other than planned.	降落在了计划以外的地方。
+Landing	降落
+Lands	降落
+Lands %@	%@降落
+Lands at %@	%@降落
+Lands in	距降落
+Last checked %@	最后检查 %@
+Last updated %@ ago, may be out of date	%@前更新，可能已过时
+Leave at %@	%@出发
+Leave between 4 and 7 am local time.	在当地时间早上4点至7点之间出发。
+Leave by %@	请在 %@ 前出发
+Leave now to make %@ with your usual buffer.	现在出发，按你惯常的预留时间赶上%@。
+Leave the aircraft	离开飞机
+Leaves the gate	离开登机口
+Left an hour or more late.	晚点一小时或更久起飞。
+Left late at night and flew more than 4 hours.	深夜出发，飞行超过 4 小时。
+Left side, heading east.	左侧，向东飞。
+Left the gate	已推出登机口
+Level %@ of %@	等级 %1$@ / %2$@
+Levels	等级
+Light	浅色
+Like	点赞
+Likely delay of about %@ min before the airline says so	在航空公司通报之前，预计可能延误约 %@ 分钟
+Likely on time	可能准点
+Likely ~%@ min late	可能延误约 %@ 分钟
+Line Crosser	跨赤道者
+Loading	正在加载
+Loading activity	正在加载动态
+Loading posts	正在加载帖子
+Long Hauler	长途飞行家
+Long Way Round	远行者
+Long haul	远程
+Longest flight	最长航班
+Lounge	贵宾厅
+Lounge or food	贵宾厅或用餐
+Low confidence	置信度低
+Made it through a 3-hour delay	熬过了3小时延误
+Meals and refreshments while you wait at the airport for the replacement flight.	在机场等待替代航班期间提供餐食和饮料。
+Meals, refreshments and a way to contact people while you wait, and a hotel if you have to stay overnight.	等待期间的餐食、饮料和联系方式，如需过夜则提供酒店。
+Medium confidence	置信度中
+Miles instead of kilometres	使用英里而非公里
+Minimum %@ min	最少 %@ 分钟
+More	更多
+More feeds	更多动态
+More than 99 new	超过 99 条新动态
+Most delayed	延误最久
+Most-flown route	飞行最多的航线
+My flights	我的航班
+My next flight	我的下一个航班
+New	新
+New airport	新机场
+New country	新国家
+New post	新帖子
+New this year	今年新增
+Next card	下一张卡片
+Next trip · %@	下次行程 · %@
+Nice!	太棒了！
+Night	夜间
+Night Owl	夜猫子
+Night arrival into Haneda. The whole bay lit up.	夜间抵达羽田，整个海湾灯火通明。
+Night arrivals and city lights.	夜间抵达与城市灯火。
+Night departure. One last look at the bay.	夜间出发，再看一眼海湾。
+No activity yet	还没有动态
+No cash compensation, because the cancellation was announced at least 24 hours ahead.	由于取消至少提前24小时通知，因此没有现金赔偿。
+No comments yet	还没有评论
+No compensation, because the cancellation was announced at least 14 days ahead.	由于取消至少提前14天通知，因此没有赔偿。
+No flight	不关联航班
+No flight found for that number and date.	未找到该航班号和日期对应的航班。
+No flights found	未找到航班
+No flights match.	没有匹配的航班。
+No flights this year yet.	今年还没有航班。
+No flights yet	还没有航班
+No followers yet.	还没有粉丝。
+No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	禁止仇恨、骚扰、威胁、裸露、暴力或垃圾信息，也不得发布他人的个人信息、登机牌或订座编号。
+No posts yet	还没有帖子
+No posts yet.	还没有帖子。
+No prints yet	还没有印记
+No trip coming up	没有即将到来的行程
+No upcoming flights	没有即将出发的航班
+Nobody followed yet	还没有关注任何人
+Normal	正常
+Normal connection	正常转机
+Not available	不可用
+Not earned yet	尚未获得
+Not following anyone yet.	还没有关注任何人。
+Not going to %@	不会前往 %@
+Not now	暂不
+Notes	备注
+Nothing for you yet	暂时还没有推荐
+Nothing on your routes yet	你的航线上还没有内容
+Now %@, was %@	现为 %@，原为 %@
+OK	好
+Off	关闭
+Offensive or hateful	冒犯或仇恨内容
+On	已开启
+On time	准点
+Once around the Earth	绕地球一圈
+One long layover	一次长时间中转
+One route both ways	一条航线往返
+Only cancellations and diversions.	仅取消和备降。
+Open flight	打开航班
+Open terminal map	打开航站楼地图
+Open. Outside: %@	已打开。窗外：%@
+Opens the next flight	打开下一个航班
+Operated as %@	以%@执飞
+Over 12,000 km.	超过 12,000 公里。
+Over 6,000 km.	超过 6,000 公里。
+Page %@ of %@	第 %@ 页，共 %@ 页
+Parking	停车
+Parking or drop-off	停车或接送点
+Passport	护照
+Passport control	护照检查
+Passport control (citizen lanes / e-gates)	护照检查（公民通道 / 自助通关）
+Past flights	过往航班
+Paste	粘贴
+Paste a confirmation email, itinerary or message	粘贴确认邮件、行程或消息
+Paste confirmation email	粘贴确认邮件
+Pasted text	已粘贴的文本
+Pause	暂停
+People to follow	推荐关注
+Photo	照片
+Pick a display name	设置显示名称
+Pick a display name first.	请先设置一个显示名称。
+Pick a display name to see who likes and comments on your posts.	设置一个显示名称，就能看到谁赞了、评论了你的帖子。
+Pick a flight	选择一个航班
+Places	地点
+Plane %@ min late	飞机晚点 %@ 分钟
+Plane spotter at Changi on weekends.	周末在樟宜拍飞机。
+Play	播放
+Polar	极地
+Polar Route	极地航线
+Popular on the feed	动态热门
+Post	发布
+Post your own photos from your own flights.	请发布你自己在自己的航班上拍的照片。
+Posting…	正在发布…
+Posts	帖子
+Posts from %@	从 %@ 发帖
+Posts from people who flew the routes in your Passport show here.	飞过你护照中航线的人的帖子会显示在这里。
+Posts from your airport	从你的机场发帖
+Posts you've seen before show here once they've loaded. Connect to see what's new.	看过的帖子加载后会显示在这里。联网后可查看新内容。
+Preparing the photo…	正在准备照片…
+Previous card	上一张卡片
+Private	私人飞机
+Private profile	私密资料
+Punctuality	准点率
+Reach the gate 10 minutes or more ahead of schedule.	比计划提前10分钟或更多到达登机口。
+Reading the text on this device	正在此设备上读取文本
+Red-eye	红眼航班
+Ref %@	参考 %@
+Refresh flights	刷新航班
+Refreshing flights	正在刷新航班
+Refund or a new flight	退款或改签
+Registration	注册号
+Relaxed	宽松
+Relaxed connection	宽松转机
+Remove	移除
+Remove %@?	移除%@？
+Remove photo	移除照片
+Report	举报
+Report comment	举报评论
+Report post	举报帖子
+Risky	有风险
+Risky connection	有风险的转机
+Routes	航线
+Save	存储
+Save to Photos	存储到照片
+Saved to Photos.	已存储到照片。
+Say something about the flight	说说这次航班
+Say something nice.	说点好听的吧。
+Scheduled	计划
+Scheduled time moved by more than 36 h, likely a different day's flight	计划时间偏移超过 36 小时，可能是另一天的航班
+Search by code, city or name	按代码、城市或名称搜索
+Searching	正在搜索
+Seat	座位
+Seat %@	座位 %@
+Seat %@ is a window on the left, the shady side.	座位 %@ 是左侧靠窗，背阴一侧。
+Seat %@ is a window on the left, the sunny side. Keep the blind handy.	座位 %@ 是左侧靠窗，向阳一侧。遮光板随时备用。
+Seat %@ is a window on the left.	座位 %@ 是左侧靠窗。
+Seat %@ is a window on the right, the shady side.	座位 %@ 是右侧靠窗，背阴一侧。
+Seat %@ is a window on the right, the sunny side. Keep the blind handy.	座位 %@ 是右侧靠窗，向阳一侧。遮光板随时备用。
+Seat %@ is a window on the right.	座位 %@ 是右侧靠窗。
+Seats	座位
+Security	安检
+Security and passport control	安检和护照检查
+Send	发送
+Sending…	正在发送…
+Server address	服务器地址
+Settings	设置
+Share	分享
+Share a claim summary	分享索赔摘要
+Share card	分享卡片
+Share flight	分享航班
+Share picture	分享图片
+Share year card	分享年度卡片
+Short hop, long sunset.	航程很短，日落很长。
+Show all %@	显示全部 %@ 项
+Show less	显示更少
+Show map	显示地图
+Show the map	显示地图
+Show the window	显示舷窗
+Showing flights %@	显示航班：%@
+Shown on your profile, and helps people near you find you.	显示在你的个人资料中，帮助附近的人找到你。
+Shown round, cropped to the middle. It's public, like your posts.	以圆形显示，从中间裁剪。和你的帖子一样是公开的。
+Shows how to earn it	显示获得方法
+Skip	跳过
+Someone	有人
+Something else	其他
+Something went wrong getting flight data. Try again in a few minutes.	获取航班数据时出错。请过几分钟再试。
+Spam or a scam	垃圾信息或诈骗
+Stamped on arrival. Yours to keep or share.	抵达时已盖章，可保存或分享。
+Sun mostly on the left side	阳光主要在左侧
+Sun mostly on the right side	阳光主要在右侧
+Sun on both sides	两侧都有阳光
+Sun on the left (A seats)	左侧阳光（A 座）
+Sun on the right	右侧阳光
+Sunrise	日出
+Sunrise about %@ after takeoff	起飞约 %@ 后日出
+Sunrise about %@ after takeoff, on the left	起飞约 %@ 后左侧日出
+Sunrise about %@ after takeoff, on the right	起飞约 %@ 后右侧日出
+Sunrise flight	日出航班
+Sunrise from seat 12A. Worth the 5 a.m. alarm.	从 12A 座位看日出，早上 5 点起床很值。
+Sunset	日落
+Sunset about %@ after takeoff	起飞约 %@ 后日落
+Sunset about %@ after takeoff, on the left	起飞约 %@ 后左侧日落
+Sunset about %@ after takeoff, on the right	起飞约 %@ 后右侧日落
+Sunset flight	日落航班
+Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	乘坐红眼航班：当地时间晚上9点至凌晨3点之间出发，空中飞行超过4小时。
+Take flights. Every landing counts.	坐飞机吧。每次落地都算数。
+Take off or land in different countries.	在不同的国家起飞或降落。
+Takeoff	起飞
+Takeoff in	距起飞
+Takes off	起飞
+Taking a short break	稍作休息
+Tap Follow on a post or a profile and their posts show here.	在帖子或个人资料上轻点“关注”，对方的帖子就会显示在这里。
+Taxiing	滑行中
+Terminal	航站楼
+Terminal %@	航站楼 %@
+Terminal %@ → %@	航站楼 %@ → %@
+Terminal Tourist	航站楼游客
+Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	文本仅在此设备上读取。适用于航空公司和旅行社的邮件、日历邀请和聊天消息。
+Thanks. Comments reported by several people are hidden until they're checked.	谢谢。被多人举报的评论会在审核前隐藏。
+Thanks. Posts reported by several people are hidden until they're checked.	谢谢。被多人举报的帖子会在审核前隐藏。
+That light! Which side of the plane?	这光线！是飞机哪一侧？
+That name can't be used. Try another.	这个名称不能使用，请换一个。
+That photo can't be used. Pick another.	无法使用这张照片，请换一张。
+That photo couldn't be read.	无法读取这张照片。
+That photo is too large to post.	这张照片太大，无法发布。
+That photo is too long and narrow for the feed. Crop it first, then try again.	这张照片对动态来说太窄长了。请先裁剪，然后重试。
+That post isn't there any more.	这条帖子已不存在。
+That text can't be posted.	这段文字无法发布。
+That's %@ times around the Earth	相当于绕地球 %@ 圈
+That's %@% of the way around the Earth	相当于绕地球一圈的 %@%
+The airline already shows %@ min late.	航空公司已显示延误 %@ 分钟。
+The best posts from the last few days show here, with more from people and places you follow and fly.	这里显示最近几天最热门的帖子，你关注的人和你常飞的地方会更多。
+The card shows only the months and year of your flights.	卡片仅显示你航班的月份和年份。
+The card shows the first and last day you flew.	卡片会显示你首次和最后一次飞行的日期。
+The clouds opened just before we started down.	就在开始下降之前，云层散开了。
+The data source lists %@ as the destination; kept the filed %@.	数据源将目的地列为%@；已保留原先申报的%@。
+The feed's server is having trouble. Try again in a few minutes.	动态服务器出现问题，请几分钟后再试。
+The flight number, route, aircraft and day go with the post. Your seat, booking code and notes never do.	航班号、航线、机型和日期会随帖子发布。你的座位、订座编号和备注绝不会。
+The flight-data service isn't answering right now. Keepsky will try again shortly.	航班数据服务暂时没有响应。Keepsky 稍后会再试。
+The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.	航班数据服务返回了 Keepsky 无法读取的回复。请过几分钟再试。
+The flight-data service took too long to answer. Try again in a moment.	航班数据服务响应超时。请稍后再试。
+The flight-data service's rate limit was reached. Try again in a minute.	已达到航班数据服务的请求上限。请一分钟后再试。
+The photo, likes and comments go too.	照片、点赞和评论也会一并删除。
+The server answered %@ (%@).	服务器返回 %1$@(%2$@)。
+The server asked for a pause after a lot of activity.	由于操作频繁，服务器要求暂停一会儿。
+The server is busy. Try again in a minute.	服务器繁忙。请一分钟后重试。
+The server took too long to answer. Check your connection and try again.	服务器响应超时。请检查网络连接后重试。
+The server's answer couldn't be read. Is this a Keepsky server?	无法读取服务器的响应。这是 Keepsky 服务器吗?
+The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	数据源现在将到达地列为%@，而此前为%@。已保留原计划，并将新时间视为变更。
+The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	数据源现在将出发地列为%@，而此前为%@。已保留原计划，并将新时间视为变更。
+The sun is down for the whole flight	整个航程太阳都在地平线下
+The sun rose during the flight.	飞行途中太阳升起。
+The sun set during the flight.	飞行途中太阳落下。
+The sun stays mostly ahead of or behind the plane	太阳大多在飞机前方或后方
+There and Back	往返之旅
+This connection is at risk. Ask the crew before landing about seating near the front, and check the airline app for later options.	此次转机有风险。降落前请向机组询问靠前的座位，并在航空公司应用中查看之后的航班选项。
+This feed account is suspended.	此动态账号已被暂停。
+This flight	本次航班
+This profile is private. Only people they follow see this list.	此资料为私密。只有对方关注的人能看到这个列表。
+This profile isn't available.	此个人资料不可用。
+This week	本周
+Tight	紧张
+Tight connection	紧张转机
+Time	时间
+Time Traveller	时间旅行者
+Time to leave for %@	该出发前往%@了
+Timekeeping	守时
+To	到达地
+To come	待公布
+To the Moon and back	往返月球
+Today	今天
+Today's trip	今日行程
+Tomorrow	明天
+Took off	已起飞
+Took off from %@	从%@起飞
+Top routes	热门航线
+Total at the airport	机场总用时
+Tracked with Keepsky	通过 Keepsky 跟踪
+Transfer security screening	中转安检
+Travel to %@ (%@) and check in again	前往%@（%@）并重新值机
+Trending	热门
+Trip planning	行程规划
+Try again	重试
+Try again in %@ min	%@ 分钟后重试
+Try “longest flight this year” or “to Tokyo”	试试“longest flight this year”或“to Tokyo”
+Turn on	开启
+Turn on alerts	打开提醒
+Twilight	暮光
+UK rules (UK261)	英国规则（UK261）
+US refund rules (DOT)	美国退款规则（DOT）
+US rules don't require cash compensation for delays.	美国规则不要求对延误进行现金赔偿。
+Ultra long haul	超远程
+Unblock	解除屏蔽
+Unblock %@	取消屏蔽 %@
+Undo	撤销
+Unfollow %@	取消关注 %@
+Unknown	未知
+Unknown airport	未知机场
+Unsafe or private information	不安全或隐私信息
+Up to %@%@ compensation	最高%1$@%2$@赔偿
+Use my airport routine	使用我的机场流程
+Wait 2 hours or more between two flights at the same airport.	在同一机场的两个航班之间等待2小时或更久。
+Waiting to post	等待发布
+Waiting to post · offline	等待发布 · 离线
+Walk to gate	步行前往登机口
+Walk to gate %@	步行前往登机口%@
+Walk to the gate	步行前往登机口
+Wallpaper	墙纸
+Was %@ to %@	原定 %@ 飞往 %@
+Web addresses can't be posted, to keep spam out.	为防止垃圾信息，不能发布网址。
+Welcome to %@	欢迎来到%@
+Wheels Up	收起起落架
+When on, the total below replaces the domestic and international buffers in When to Leave.	开启后，下方的总时间将取代“出发时间”中的国内和国际缓冲。
+When people like or comment on your posts, follow you or mention you, it shows here.	有人赞或评论你的帖子、关注你或提到你时，会显示在这里。
+When to leave	出发时间
+Window seat, always. Logging every flight since 2019.	永远靠窗。自 2019 年起记录每一次飞行。
+Window seat, clouds all the way across.	靠窗座位，一路都是云海。
+Window shade	舷窗遮光板
+Window side	靠窗一侧
+Work out my leave time	计算我的出发时间
+Worked out from the great-circle route and the sun's position. The real route can differ a little.	根据大圆航线和太阳位置推算，实际航线可能略有不同。
+Worth the Wait	值得等待
+Year card	年度卡片
+Year in review	年度回顾
+You	你
+You blocked %@. You don't see each other's posts or comments.	你已屏蔽 %@。你们看不到彼此的帖子和评论。
+You have agreed to these rules.	你已同意这些规则。
+You haven't blocked anyone.	你没有屏蔽任何人。
+You haven't posted yet	你还没有发过帖子
+You're all caught up	已经看完了
+You're offline	你已离线
+You're offline.	你已离线。
+You're offline. Keepsky will update your flights when you're back online.	你当前处于离线状态。恢复联网后，Keepsky 会更新你的航班。
+Your data	你的数据
+Your first dawn departure	你的第一次黎明出发
+Your first flight	你的第一次飞行
+Your first red-eye	你的第一趟红眼航班
+Your flight-data key wasn't accepted. Check it in Settings > Flight data.	你的航班数据密钥未被接受。请在“设置 > 航班数据”中检查。
+Your name on the feed	你在动态中的名称
+Your plane	你的飞机
+Your plane has been on time on its %@ flights so far.	你的飞机目前为止的 %@ 个航班都准点。
+Your plane has been running late all day.	你的飞机今天一直晚点。
+Your plane is coming from %@ %@ min late	你的飞机从%@飞来，晚点 %@ 分钟
+Your plane is getting later with each flight. Delays like this often carry on to yours.	你的飞机每一班都更晚。这类延误常会传到你的航班。
+Your plane is making up time on each flight.	你的飞机每一班都在追回时间。
+Your plane is running %@ min late, but the scheduled turnaround absorbs it.	你的飞机晚点 %@ 分钟，但计划的过站时间可以消化这一延误。
+Your plane lands from %@ at %@ and needs about %@ min to turn around.	你的飞机从%@飞来，%@降落，需要约 %@ 分钟完成过站。
+Your plane's day	你的飞机今天的行程
+Your print is ready	你的印记已生成
+Your profile	你的个人资料
+Your report is anonymous.	你的举报是匿名的。
+Your rights	你的权利
+Your routes	你的航线
+Your year in contrails	你这一年的航迹云
+Your year in the air	你的空中一年
+Yours	你的
+above the clouds	云端之上
+ask the airline about next steps	请向航空公司询问后续安排
+boarding %@	登机 %@
+cancelled	已取消
+contact the airline to rebook	请联系航空公司改签
+delayed 15+ min	延误 15 分钟以上
+departing in darkness	夜间出发
+departs %@	出发 %@
+domestic	国内
+done	已完成
+flown	已飞行
+flown %@ times	飞行 %@ 次
+from %@	从%@出发
+gate %@	登机口%@
+in %@	%@后
+in %@ countries	在 %@ 个国家
+in %@ country	在 %@ 个国家
+international	国际
+just now	刚刚
+late into %@	抵达 %@ 晚点
+longest	最长
+longest flight	最长航班
+matching “%@”	匹配“%@”
+not yet assigned	尚未分配
+now	现在
+of %@ levels earned	/ %@ 个等级已获得
+of your flights landed on time	的航班准点降落
+past	过往
+shortest	最短
+to %@	到%@
+upcoming	即将
+was %@	原为 %@

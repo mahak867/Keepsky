@@ -1,18 +1,19 @@
 package app.keepsky.core.i18n
 
+import app.keepsky.core.flight.Fmt
+
 /**
  * Every sentence a person reads goes through [tr], keyed by its English text, the same way the iPhone app's
  * Localizable.xcstrings is keyed. `%@` marks an argument (`%1$@` when a language needs another order), so a translation
- * made for one app can serve the other. A sentence with no translation shows in English.
+ * made for one app can serve the other. A sentence with no translation shows in English. The tables are written by
+ * `android/tools/strings.py`, which finds the sentences by looking for these calls: give them plain text, not a variable
+ * that comes from somewhere else.
  */
-object Translations {
-    @Volatile var table: Map<String, String> = emptyMap()
-}
+fun tr(english: String, vararg args: Any?): String = fill(Languages.now.table[english] ?: english, args)
 
-fun tr(english: String, vararg args: Any?): String = fill(Translations.table[english] ?: english, args)
-
-/** "1 flight" or "3 flights". Both forms carry `%@` for the number. */
-fun trCount(count: Int, one: String, many: String): String = tr(if (count == 1) one else many, count)
+/** "1 flight" or "3 flights". Both forms carry `%@` for the number. Which one a number takes is up to the language: 0 is "0 vol" in French. */
+fun trCount(count: Int, one: String, many: String): String =
+    tr(if (Languages.now.language.isOne(count)) one else many, if (count < 1_000) count else Fmt.number(count.toDouble()))
 
 private val slot = Regex("%(?:(\\d+)\\$)?@")
 

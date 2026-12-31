@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.Fmt
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
@@ -59,12 +60,11 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle as NameStyle
 import java.time.temporal.WeekFields
-import java.util.Locale
 
 private const val AHEAD = 10
 
 private fun LocalDate.spoken(): String = Fmt.dayYear(atStartOfDay().toInstant(ZoneOffset.UTC), ZoneOffset.UTC)
-private fun LocalDate.weekday(): String = dayOfWeek.getDisplayName(NameStyle.SHORT, Locale.getDefault())
+private fun LocalDate.weekday(): String = dayOfWeek.getDisplayName(NameStyle.SHORT, Languages.locale)
 
 /** The days people add flights for, one tap each, and a calendar for every other day. [edge] lets it scroll out to the screen's edges. */
 @Composable
@@ -111,7 +111,7 @@ private fun MonthGrid(day: LocalDate, today: LocalDate, onPick: (LocalDate) -> U
     val c = Keepsky.colors
     var shown by rememberSaveable { mutableStateOf(YearMonth.from(day).toString()) }
     val month = YearMonth.parse(shown)
-    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val first = WeekFields.of(Languages.locale).firstDayOfWeek
     KeepskyCard(modifier, padding = PaddingValues(Space.s)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconTap(Icons.Rounded.KeyboardArrowLeft, tr("Previous month"), { shown = month.minusMonths(1).toString() })
@@ -123,7 +123,7 @@ private fun MonthGrid(day: LocalDate, today: LocalDate, onPick: (LocalDate) -> U
         }
         Column {
             Row(Modifier.clearAndSetSemantics { }) {
-                for (i in 0L..6L) Text(first.plus(i).getDisplayName(NameStyle.NARROW, Locale.getDefault()), Modifier.weight(1f).padding(vertical = Space.xs), style = MaterialTheme.typography.labelMedium, color = c.muted, textAlign = TextAlign.Center)
+                for (i in 0L..6L) Text(first.plus(i).getDisplayName(NameStyle.NARROW, Languages.locale), Modifier.weight(1f).padding(vertical = Space.xs), style = MaterialTheme.typography.labelMedium, color = c.muted, textAlign = TextAlign.Center)
             }
             val lead = (month.atDay(1).dayOfWeek.value - first.value + 7) % 7
             for (week in 0..(lead + month.lengthOfMonth() - 1) / 7) Row {

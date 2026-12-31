@@ -1,5 +1,6 @@
 package app.keepsky.core.flight
 
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import java.text.NumberFormat
 import java.time.Duration
@@ -29,10 +30,10 @@ object Fmt {
 
     private fun formatter(shape: Shape, locale: Locale): DateTimeFormatter = formatters.getOrPut(shape to locale) {
         val pattern = when (shape) {
-            Shape.Time12 -> clockPattern(locale).takeIf { 'a' in it } ?: "h:mm a"
+            Shape.Time12 -> clockPattern(locale).takeIf { 'a' in it } ?: if (locale.language in setOf("zh", "ja")) "ah:mm" else "h:mm a"
             Shape.Time24 -> clockPattern(locale).takeIf { 'H' in it } ?: "HH:mm"
             Shape.Day -> datePattern(locale, year = false)
-            Shape.ShortDay -> datePattern(locale, year = false).replace("EEE, ", "").replace("EEE", "").trim()
+            Shape.ShortDay -> datePattern(locale, year = false).replace(WEEKDAY, "").trim()
             Shape.DayYear -> datePattern(locale, year = true)
         }
         DateTimeFormatter.ofPattern(pattern, locale)
@@ -50,7 +51,8 @@ object Fmt {
             "ko" -> "M월 d일" to "yyyy년 M월 d일"
             else -> null
         }
-        if (cjk != null) return if (year) cjk.second else "${cjk.first} EEE"
+        if (cjk != null) return if (year) cjk.second else if (locale.language == "ja") "${cjk.first}(EEE)" else "${cjk.first} EEE"
+        if (locale.language == "de") return if (year) "d. MMM yyyy" else "EEE, d. MMM"
         val short = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.SHORT, null, IsoChronology.INSTANCE, locale)
         val monthFirst = short.indexOf('M') < short.indexOf('d') && !short.startsWith("y")
         return when {
@@ -59,24 +61,26 @@ object Fmt {
         }
     }
 
+    private val WEEKDAY = Regex("\\(EEE\\)|EEE,?")
+
     // Clock and calendar
 
-    fun uses24Hour(locale: Locale = Locale.getDefault()): Boolean = 'a' !in clockPattern(locale)
+    fun uses24Hour(locale: Locale = Languages.locale): Boolean = 'a' !in clockPattern(locale)
 
     /** "14:05" or "2:05 PM" on the clock at [zone]. */
-    fun time(at: Instant, zone: ZoneId, use24Hour: Boolean? = clock24, locale: Locale = Locale.getDefault()): String {
+    fun time(at: Instant, zone: ZoneId, use24Hour: Boolean? = clock24, locale: Locale = Languages.locale): String {
         val shape = if (use24Hour ?: uses24Hour(locale)) Shape.Time24 else Shape.Time12
         return formatter(shape, locale).format(at.atZone(zone))
     }
 
     /** "Mon 1 Jun". */
-    fun day(at: Instant, zone: ZoneId, locale: Locale = Locale.getDefault()): String = formatter(Shape.Day, locale).format(at.atZone(zone))
+    fun day(at: Instant, zone: ZoneId, locale: Locale = Languages.locale): String = formatter(Shape.Day, locale).format(at.atZone(zone))
 
     /** "1 Jun". */
-    fun shortDay(at: Instant, zone: ZoneId, locale: Locale = Locale.getDefault()): String = formatter(Shape.ShortDay, locale).format(at.atZone(zone))
+    fun shortDay(at: Instant, zone: ZoneId, locale: Locale = Languages.locale): String = formatter(Shape.ShortDay, locale).format(at.atZone(zone))
 
     /** "1 Jun 2026". */
-    fun dayYear(at: Instant, zone: ZoneId, locale: Locale = Locale.getDefault()): String = formatter(Shape.DayYear, locale).format(at.atZone(zone))
+    fun dayYear(at: Instant, zone: ZoneId, locale: Locale = Languages.locale): String = formatter(Shape.DayYear, locale).format(at.atZone(zone))
 
     /** "+1" when the arrival is on a later local date than the departure, "-1" for an earlier one, null for the same day. */
     fun dayOffset(from: Instant, fromZone: ZoneId, to: Instant, toZone: ZoneId): String? {
@@ -161,10 +165,10 @@ object Fmt {
 
     // Amounts
 
-    fun number(value: Double, digits: Int = 0, locale: Locale = Locale.getDefault()): String =
+    fun number(value: Double, digits: Int = 0, locale: Locale = Languages.locale): String =
         NumberFormat.getNumberInstance(locale).apply { minimumFractionDigits = digits; maximumFractionDigits = digits }.format(value)
 
     /** "5,540 km" or "3,442 mi". */
-    fun distance(km: Double, miles: Boolean, locale: Locale = Locale.getDefault()): String =
+    fun distance(km: Double, miles: Boolean, locale: Locale = Languages.locale): String =
         if (miles) tr("%@ mi", number(km / 1.609344, locale = locale)) else tr("%@ km", number(km, locale = locale))
 }

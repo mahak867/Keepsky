@@ -1,5 +1,6 @@
 package app.keepsky.core.feed
 
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import java.text.DecimalFormatSymbols
@@ -19,7 +20,7 @@ object FeedText {
     // Time
 
     /** "Just now", "12m", "2h", "3d", then the date, with the year once it is another year. */
-    fun time(at: Instant, now: Instant, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String {
+    fun time(at: Instant, now: Instant, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Languages.locale): String {
         val minutes = Duration.between(at, now).toMinutes()
         return when {
             minutes < 1 -> tr("Just now")
@@ -34,7 +35,7 @@ object FeedText {
     }
 
     /** The same moment in full words: "2 hours ago". */
-    fun spokenTime(at: Instant, now: Instant, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String {
+    fun spokenTime(at: Instant, now: Instant, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Languages.locale): String {
         val minutes = Duration.between(at, now).toMinutes().toInt()
         return when {
             minutes < 1 -> tr("Just now")
@@ -46,7 +47,7 @@ object FeedText {
     }
 
     /** A post's flight day, "2026-12-18" as "Dec 18, 2026"; whatever the server sent when it isn't a day. */
-    fun flightDay(date: String, locale: Locale = Locale.getDefault()): String =
+    fun flightDay(date: String, locale: Locale = Languages.locale): String =
         runCatching { LocalDate.parse(date) }.getOrNull()?.format(formatter(withYear = true, locale)) ?: date
 
     /** The locale's own medium date, without the year when [withYear] is off. */
@@ -62,17 +63,24 @@ object FeedText {
 
     // Numbers
 
-    /** "940", "1.2K", "12K", "3.4M". Rounded down, so a count never claims more than there are. */
-    fun count(n: Int, locale: Locale = Locale.getDefault()): String {
-        val (unit, suffix) = when {
-            n < 1_000 -> return NumberFormat.getIntegerInstance(locale).format(n)
-            n < 1_000_000 -> 1_000 to "K"
-            else -> 1_000_000 to "M"
-        }
+    /** "940", "1.2K", "12K", "3.4M", or as the language shortens it: "1.2万". Rounded down, so a count never claims more than there are. */
+    fun count(n: Int, locale: Locale = Languages.locale): String {
+        val (unit, suffix) = units(locale).lastOrNull { n >= it.first } ?: return NumberFormat.getIntegerInstance(locale).format(n)
         val tenths = n / (unit / 10)
         val whole = tenths / 10
         val number = if (whole < 10 && tenths % 10 != 0) "$whole${DecimalFormatSymbols.getInstance(locale).decimalSeparator}${tenths % 10}" else "$whole"
         return number + suffix
+    }
+
+    /** From the smallest up, as Unicode's short number formats have them. */
+    private fun units(locale: Locale): List<Pair<Int, String>> = when (locale.language) {
+        "es" -> listOf(1_000 to "\u00A0mil", 1_000_000 to "\u00A0M")
+        "fr" -> listOf(1_000 to "\u00A0k", 1_000_000 to "\u00A0M")
+        "de" -> listOf(1_000_000 to "\u00A0Mio.")
+        "ja" -> listOf(10_000 to "万", 100_000_000 to "億")
+        "zh" -> listOf(10_000 to "万", 100_000_000 to "亿")
+        "hi" -> listOf(1_000 to "\u00A0हज़ार", 100_000 to "\u00A0लाख", 10_000_000 to "\u00A0क॰")
+        else -> listOf(1_000 to "K", 1_000_000 to "M")
     }
 
     fun spokenLikes(n: Int): String = trCount(n, "%@ like", "%@ likes")

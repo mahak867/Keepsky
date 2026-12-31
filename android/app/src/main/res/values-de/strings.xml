@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
+<resources>
+    <string name="widget_next">Nächster Flug</string>
+    <string name="widget_trip">Heutige Reise</string>
+    <string name="shortcut_add">Flug hinzufügen</string>
+    <string name="shortcut_next">Nächster Flug</string>
+</resources>

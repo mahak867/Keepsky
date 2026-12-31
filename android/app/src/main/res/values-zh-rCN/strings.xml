@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
+<resources>
+    <string name="widget_next">下一次航班</string>
+    <string name="widget_trip">今日行程</string>
+    <string name="shortcut_add">添加航班</string>
+    <string name="shortcut_next">下一次航班</string>
+</resources>

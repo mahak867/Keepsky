@@ -3,6 +3,7 @@ package app.keepsky.core.keepsake
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.Logbook
 import app.keepsky.core.geo.distanceKm
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import app.keepsky.core.model.Airport
@@ -208,7 +209,7 @@ class YearStory private constructor(
 
 /** "March – November 2026", month and year only, or "14 Mar 2026 – 22 Nov 2026". */
 object Period {
-    fun label(first: Instant, last: Instant, hideExact: Boolean, zone: ZoneId, locale: Locale = Locale.getDefault()): String {
+    fun label(first: Instant, last: Instant, hideExact: Boolean, zone: ZoneId, locale: Locale = Languages.locale): String {
         val from = minOf(first, last)
         val to = maxOf(first, last)
         if (!hideExact) return listOf(from, to).map { Fmt.dayYear(it, zone, locale) }.distinct().joinToString(" – ")

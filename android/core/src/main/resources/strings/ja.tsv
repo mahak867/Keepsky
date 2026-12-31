@@ -1,0 +1,801 @@
+%@ ago	%@前
+%@ aircraft swapped	%@の機材変更
+%@ airlines	%@ 社の航空会社
+%@ airport	%@空港
+%@ airports	%@空港
+%@ and %@ liked your post.	%@さんと%@さんがあなたの投稿にいいねしました。
+%@ and %@ others liked your post.	%@さんほか%@人があなたの投稿にいいねしました。
+%@ and %@ others started following you.	%@さんほか%@人があなたをフォローしました。
+%@ and %@ started following you.	%@さんと%@さんがあなたをフォローしました。
+%@ arrives at a gate not published yet	%@の到着ゲートはまだ公表されていません
+%@ arrives at gate %@	%@はゲート%@に到着します
+%@ at %@. Connection check: %@	%1$@ %2$@にて。乗り継ぎチェック：%3$@
+%@ at the gate	%@がゲートに到着
+%@ bags on belt %@	%@の荷物はベルト%@
+%@ boarding now	%@の搭乗が始まりました
+%@ cancelled	欠航%@件
+%@ check-in is open	%@のチェックイン開始
+%@ commented on your post.	%@さんがあなたの投稿にコメントしました。
+%@ continents	%@ 大陸
+%@ countries	%@ か国
+%@ dawn departures	早朝出発 %@ 回
+%@ delayed %@ min	%@は%@分遅延
+%@ diverted	%@はダイバートしました
+%@ diverted to %@	%@は%@にダイバートしました
+%@ early	%@早い
+%@ flight	%@便
+%@ flights	%@便
+%@ flown	%@ 飛行
+%@ ft	%@ ft
+%@ gate now %@	%@のゲートは%@に変更
+%@ hours	%@時間
+%@ in one flight	1回のフライトで %@
+%@ in review.	%@年のまとめ。
+%@ in your collection	コレクションに %@ 枚
+%@ is cancelled	%@は欠航です
+%@ km/h	%@ km/h
+%@ landed	%@が着陸しました
+%@ late	%@遅れ
+%@ layover	乗り継ぎ%@
+%@ leaves from a gate not published yet	%@の出発ゲートはまだ公表されていません
+%@ leaves from gate %@	%@はゲート%@から出発します
+%@ leaving %@ min earlier	%@は%@分早く出発
+%@ left the gate	%@がゲートを離れました
+%@ liked your post.	%@さんがあなたの投稿にいいねしました。
+%@ long layovers	長い乗り継ぎ %@ 回
+%@ may be delayed	%@は遅延の可能性
+%@ mentioned you in a comment.	%@さんがコメントであなたをメンションしました。
+%@ mentioned you in a post.	%@さんが投稿であなたをメンションしました。
+%@ min	%@分
+%@ min earlier	%@分早まる
+%@ min short	%@分不足
+%@ min to spare	%@分の余裕
+%@ minutes	%@分
+%@ more legs in Keepsky	Keepsky にさらに %@ 区間
+%@ mph	%@ mph
+%@ new	新着%@件
+%@ new airline	新しい航空会社%@社
+%@ new airlines	新しい航空会社%@社
+%@ new airport	新しい空港%@件
+%@ new airports	新しい空港%@件
+%@ new countries	新しい国%@件
+%@ new country	新しい国%@件
+%@ of %@	%1$@ / %2$@
+%@ of %@ arrived within 15 minutes of schedule	%@便が予定の15分以内に到着（全%@便中）
+%@ of %@ earned	%2$@ 個中 %1$@ 個獲得
+%@ on time in a row	%@ 回連続で定刻
+%@ red-eyes	夜行便 %@ 回
+%@ routes both ways	%@ ルートを往復
+%@ shows cancelled for the airline that sells it, but the operating flight hasn't confirmed. Not treating it as cancelled yet.	%@は販売航空会社では欠航と表示されていますが、運航便では確認されていません。今のところ欠航として扱っていません。
+%@ spare	余裕 %@
+%@ started following you.	%@さんがあなたをフォローしました。
+%@ terminal now %@	%@のターミナルは%@に変更
+%@ time	%@時間
+%@ to %@	%@ → %@
+%@ took off	%@が離陸しました
+%@ update	%@の更新
+%@ years	%@年
+%@ → %@ won't land as planned. Times and gates will change.	%1$@ → %2$@は予定どおり着陸しません。時刻とゲートが変わります。
+%@, departs %@.	%@、%@出発。
+%@, sample	%@（サンプル）
+%@: %@ hours in the air. %@.	%@：飛行時間は%@時間。%@。
+%@: you flew %@. %@.	%@：%@を飛びました。%@。
+%@: your longest flight was %@ to %@. %@.	%@：最長フライトは%@から%@でした。%@。
+%@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@：最も遅れたフライトは%3$@発%4$@行きの%2$@で、%5$@遅れました。
+%@: your most-flown route was %@ to %@, %@.	%@：最も多く飛んだ路線は%@から%@、%@です。
+%@: your year in contrails, %@ flight paths drawn on one sky.	%1$@：飛行機雲で振り返る1年、%2$@ 本の航路をひとつの空に。
+%@d	%@日
+%@h	%@時間
+%@h %@m	%@時間%@分
+%@m	%@分
++%@ more	他%@件
+15–29 min	15〜29分
+30–59 min	30〜59分
+60+ min	60分以上
+A bio can be up to 160 characters on 4 lines.	自己紹介は4行・160文字までです。
+A flight I pick	選んだフライト
+A full refund if you choose not to fly, after 5 hours of delay.	5時間以上遅れた場合、搭乗しないことを選べば全額払い戻し。
+A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	国内線で3時間以上の遅延のため、旅行をやめる場合は全額払い戻し。
+A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	国際線で6時間以上の遅延のため、旅行をやめる場合は全額払い戻し。
+A full refund to your original payment if you turn down the rebooking or travel credit, whatever the reason for the cancellation.	欠航の理由にかかわらず、振替や旅行クレジットを断れば元の支払い方法に全額払い戻し。
+A hotel with transfers if you need one.	必要な場合は送迎付きのホテル。
+A keepsake from Keepsky. Not valid for travel.	Keepskyの記念品です。搭乗には使えません。
+A refund or a new flight, your choice.	払い戻しか振替便のどちらかを選べます。
+A souvenir, not a boarding pass: an airport can't scan it. It never shows a booking code.	搭乗券ではなく記念品です。空港では読み取れません。予約番号は表示されません。
+A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	搭乗券ではなく記念品です。空港では読み取れません。共有する画像に座席は入りません。
+About	情報
+About %@ days aloft	空の上で約%@日
+Activity	アクティビティ
+Actual	実績
+Add a comment	コメントを追加
+Add a flight	フライトを追加
+Add a flight-data API key in Settings to get live data.	ライブデータを取得するには、設定でフライトデータのAPIキーを追加してください。
+Add flight	フライトを追加
+Add one in Keepsky and it shows here.	Keepsky で追加するとここに表示されます。
+Add seat and booking code	座席と予約番号を追加
+Add to Calendar	カレンダーに追加
+Add up the distance of every flight you take.	すべてのフライトの距離を積み上げましょう。
+Added %@	%@を追加しました
+Added to your flights	フライトに追加しました
+Adding this route to my list.	この路線、リストに追加します。
+AeroDataBox API key	AeroDataBox APIキー
+Age	機齢
+Ahead of Schedule	予定より早く
+Ahead of schedule	予定より早く
+Aircraft	機材
+Aircraft %@	機体 %@
+Aircraft %@ (%@) assigned	機体%1$@（%2$@）が割り当てられました
+Aircraft %@ assigned	機体%@が割り当てられました
+Aircraft %@, %@ posts in the last day	機種 %@、過去1日の投稿%@件
+Aircraft not assigned yet. The incoming plane usually appears once the airline assigns a tail number.	機材はまだ割り当てられていません。航空会社が機体番号を割り当てると、到着機が表示されます。
+Aircraft swapped: %@	機材変更：%@
+Aircraft swapped: %@ (%@)	機材変更：%1$@（%2$@）
+Airline (optional)	航空会社（任意）
+Airline Sampler	航空会社めぐり
+Airline code and number, like BA 117	航空会社コードと便名（例：BA 117）
+Airlines	航空会社
+Airlines don't owe compensation when the cause was outside their control, such as severe weather or an air traffic control restriction. This is a guide to the published rules, not legal advice.	悪天候や航空管制による制限など、航空会社の管理外の原因による場合、補償義務はありません。これは公表された規則の案内であり、法的助言ではありません。
+Airport %@, %@ posts in the last day	空港 %@、過去1日の投稿%@件
+Airport routine	空港での流れ
+Airports	空港
+Airports missing: will look up by number	空港が不足しています：便名で検索します
+Alerts	通知
+Alerts for this flight	この便の通知
+All	すべて
+All alerts	すべての通知
+All flights	すべてのフライト
+All levels earned	全レベル獲得
+All the way to the Moon	月まで
+All time	全期間
+Alps, always the Alps.	アルプス、いつだってアルプス。
+Already in your flights	すでにフライトに追加済み
+Altitude	高度
+An alternate flight or a full refund, your choice.	代替便か全額払い戻しのどちらかを選べます。
+An alternate flight within 6 hours or a full refund, unless the new time was announced more than 24 hours before departure.	出発の24時間以上前に新しい時刻が通知された場合を除き、6時間以内の代替便か全額払い戻し。
+Appearance	外観
+Arrival is before departure	到着が出発より前になっています
+Arrival must be after departure	到着は出発より後にしてください
+Arrive 3 hours or more behind schedule. You made it anyway.	予定より3時間以上遅れて到着。それでもたどり着きました。
+Arrived	到着済み
+Arrived %@	%@に到着
+Arrived 10 minutes or more early.	10分以上早く到着しました。
+Arrived at the gate	ゲートに到着しました
+Arrived at the gate %@	ゲート%@に到着しました
+Arrived early %@ times	%@ 回早着
+Arrived early once	1回早着
+Arrives %@ %@	到着 %@ %@
+Arriving from %@	%@から到着
+At the airport	空港で
+At the gate	ゲートに到着
+At the gate in	ゲート到着まで
+Average delay	平均遅延
+Badge earned	バッジ獲得
+Badges	バッジ
+Bag drop	手荷物預け
+Bags belt %@	手荷物ベルト%@
+Bags on belt %@	手荷物はベルト%@
+Based at %@	%@ 拠点
+Belt	ターンテーブル
+Belt %@	ベルト%@
+Bio	自己紹介
+Block	ブロック
+Block %@	%@をブロック
+Blocked people	ブロック中の人
+Boarding	搭乗
+Boarding closes	搭乗締切
+Boarding in	搭乗まで
+Boarding pass	搭乗券
+Boarding soon: %@	まもなく搭乗：%@
+Boards about	搭乗開始予定
+Boards in	搭乗まで
+Booking code	予約番号
+Border Crosser	国境越え
+CSV import	CSVインポート
+CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	CSVインポートは、myFlightradar24、OpenFlights、App in the Air、FlightMemory、Logmyflight、JetLovers、Flighty、およびほとんどの表計算ソフトのエクスポートに対応しています。
+Cabin crew. Views from the jump seat.	客室乗務員。ジャンプシートからの眺め。
+Calendar	カレンダー
+Cancel	キャンセル
+Cancelled	欠航
+Card %@ of %@	カード %@/%@
+Card appearance	カードの外観
+Card refunds are due within 7 business days.	カードへの払い戻しは7営業日以内に行われる必要があります。
+Care while you wait	待機中のケア
+Cash refund if you don't fly	搭乗しない場合は現金で払い戻し
+Change from Terminal %@ to Terminal %@	ターミナル%1$@からターミナル%2$@へ移動
+Chasing the sun	太陽を追いかけて
+Check-in is open for %@	%@のチェックインが開始されました
+Check-in open	チェックイン受付中
+Check-in opens	チェックイン開始
+Checked %@	%@に確認
+Chennai based. Short hops, big views.	チェンナイ拠点。短い便でも絶景。
+Choose a photo	写真を選ぶ
+Choose another photo	別の写真を選ぶ
+Choose two different airports	異なる2つの空港を選択してください
+Chosen photo	選んだ写真
+Citizenship (country), for connection timing	国籍（国）：乗り継ぎ時間の計算用
+City, airport or code	都市、空港、またはコード
+Clear	晴れ
+Clear search	検索をクリア
+Cliffs and surf from the window seat.	窓側の席から見た断崖と白波。
+Clockwork	時計じかけ
+Close	閉じる
+Closed	閉鎖
+Coast to coast, window seat.	東海岸から西海岸まで、窓側で。
+Code from the other device	もう一方のデバイスのコード
+Collect bags, customs, and recheck	手荷物受取、税関、再預け
+Comments	コメント
+Compensation of up to %@%@ for arriving %@ hours or more late.	%3$@時間以上の遅れで到着した場合、最大%1$@%2$@の補償。
+Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	14日以上前に通知された場合を除き、最大%1$@%2$@の補償。新しい便が元の時刻に近く到着する場合は減額されることがあります。
+Complete a flight and you can share a card of your year.	フライトを1回完了すると、あなたの1年のカードを共有できます。
+Connect	接続
+Connection at %@	%@での乗り継ぎ
+Connections	乗り継ぎ
+Continental Drift	大陸移動
+Continue	続ける
+Copied	コピーしました
+Couldn't load more posts.	さらに投稿を読み込めませんでした。
+Couldn't load this	読み込めませんでした
+Couldn't post	投稿できませんでした
+Couldn't reach the server.	サーバーに接続できませんでした。
+Couldn't read that file.	そのファイルを読み込めませんでした。
+Countries	国
+Cross the international date line, at 180° longitude.	経度180°の日付変更線を越えましょう。
+Crossed %@ times	%@ 回通過
+Crossed once	1回通過
+Crossed the equator.	赤道を越えました。
+Crossed the international date line.	国際日付変更線を越えました。
+Customs	税関
+Dark	ダーク
+Date	日付
+Date line	日付変更線
+Dawn Patrol	夜明けの飛行
+Daylight	日照
+Delay forecast	遅延予測
+Delayed %@ min	%@分遅延
+Delayed two hours but the sunset made up for it.	2時間遅れたけど、夕日で帳消しに。
+Delays	遅延
+Delays alone carry no cash compensation in India.	インドでは遅延だけでは金銭補償はありません。
+Delays happen. Sunsets make up for them.	遅延はつきもの。夕焼けが埋め合わせてくれる。
+Delete	削除
+Delete %@?	%@を削除しますか？
+Delete comment	コメントを削除
+Delete flight	フライトを削除
+Delete my feed account	フィードアカウントを削除
+Delete post	投稿を削除
+Delete this post?	この投稿を削除しますか？
+Delete waiting post	投稿待ちの投稿を削除
+Departs	出発
+Departs %@	%@出発
+Departs %@ %@	%@ %@出発
+Departs %@ %@ %@	%@ %@ %@出発
+Departs in	出発まで
+Departure gate assigned: %@	出発ゲートが決まりました：%@
+Departure moved %@ min earlier, now %@	出発が%1$@分早まり、%2$@になりました
+Departure moved %@ min later, now %@	出発が%1$@分遅れ、%2$@になりました
+Departure terminal changed to %@	出発ターミナルが%@に変更されました
+Desk %@	カウンター%@
+Directions to %@	%@への経路
+Display name	表示名
+Distance	距離
+Distance left	残りの距離
+Diverted	ダイバート
+Diverted to %@	%@にダイバート
+Doors close	ドアクローズ
+Doors close %@	ドアクローズ%@
+Doors close in	ドア閉鎖まで
+Doors closing	まもなくドア閉鎖
+EU rules (EU261)	EU規則（EU261）
+Earlier	過去
+Earned %@	%@ に獲得
+Edit	編集
+Edit profile	プロフィールを編集
+Enter a three-letter airport code, like MAA.	MAAのような3文字の空港コードを入力してください。
+Enter an airline code and number, like BA 117	航空会社コードと便名を入力してください（例：BA 117）
+Equator	赤道
+Estimated	推定
+Estimated · last signal %@	推定・最終信号 %@
+Estimated · no live signal	推定・ライブ信号なし
+Every airport this year was one you had been to before	今年訪れた空港はすべて、以前にも行ったことがある空港でした
+Every change and reminder you've switched on in Settings.	設定でオンにしたすべての変更とリマインダー。
+Every path you flew in %@, drawn on one sky.	%@年に飛んだすべての航路を、ひとつの空に描きました。
+Everyone	すべて
+Everyone on this Keepsky server's feed can see your post.	このKeepskyサーバのフィードにいる全員があなたの投稿を見られます。
+Expand	展開
+Export all flights (CSV)	すべてのフライトを書き出す（CSV）
+Feed account	フィードアカウント
+Feed rules	フィードのルール
+Fifteen hours, and every one of them worth it.	15時間、そのすべてに価値があった。
+Find flights	フライトを探す
+First light	夜明け
+First time at this airport in your Passport.	パスポートでこの空港は初めてです。
+First time in this country in your Passport.	パスポートでこの国は初めてです。
+First time on the A321neo. Quiet cabin, great views of the coast.	初めてのA321neo。静かな機内で、海岸の眺めが最高でした。
+Flew above the Arctic or Antarctic Circle.	北極圏または南極圏の上空を飛びました。
+Flew west with the sun at nearly the same height most of the way.	西へ向かい、ほとんどの間、太陽はほぼ同じ高さでした。
+Flies %@	%@ を利用
+Flies your routes	あなたと同じ路線を利用
+Flight	フライト
+Flight %@, %@ to %@, %@	%1$@便、%2$@から%3$@、%4$@
+Flight actions	フライト操作
+Flight data	フライトデータ
+Flight number	便名
+Flight status	フライト状況
+Flight time of %@ h is implausibly long	%@時間の飛行時間は長すぎて不自然です
+Flight time of %@ min is implausibly short	%@分の飛行時間は短すぎて不自然です
+Flight to show	表示するフライト
+Flights	フライト
+Fly farther in a single flight.	1回のフライトでもっと遠くへ。
+Fly from one side of the equator to the other.	赤道の向こう側へ飛びましょう。
+Fly from or to different airports.	いろいろな空港から、またはいろいろな空港へ飛びましょう。
+Fly inside the Arctic or Antarctic Circle.	北極圏または南極圏の内側を飛びましょう。
+Fly the same route in both directions.	同じルートを往復で飛びましょう。
+Fly to airports on different continents.	いろいろな大陸の空港へ飛びましょう。
+Fly with different airlines.	いろいろな航空会社で飛びましょう。
+Follow	フォロー
+Follow %@	%@をフォロー
+Follow back	フォローバック
+Followers	フォロワー
+Following	フォロー中
+Follows you	フォローされています
+For You	おすすめ
+Found %@	%@件見つかりました
+Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	この長さの便では、%@時間以上の遅延で無料の食事と飲み物が提供されます。
+Friend	友だち
+Friends	友だち
+From	出発地
+From your airport	あなたの空港から
+From your flights	あなたのフライトから
+Gate	ゲート
+Gate %@	ゲート%@
+Gate %@ assigned	ゲート%@に決定
+Gate %@ → %@	ゲート%@ → %@
+Gate %@. Departs %@.	ゲート%@。%@出発。
+Gate Hopper	ゲートホッパー
+Gate changed from %@ to %@	ゲートが%@から%@に変更されました
+Gate closed	ゲートクローズ
+Gate, countdown and changes until you land.	着陸までゲート、カウントダウン、変更を表示します。
+Get ready to set off at %@ for %@.	%2$@に向けて%1$@に出発する準備を。
+Golden hour at the gate.	ゲートでのゴールデンアワー。
+Ground speed	対地速度
+Haneda at night never gets old.	夜の羽田は何度見ても飽きません。
+Heading to %@, not %@	%@へ向かっています（%@ではありません）
+Held for review	審査待ち
+Hide exact dates	正確な日付を隠す
+High confidence	信頼度：高
+Holding pattern	ホールディング
+Home airport	ホーム空港
+Home airport: %@	ホーム空港：%@
+Hours	時間
+I agree	同意する
+Ignored an update that didn't add up: %@. Kept the previous times.	辻褄の合わない更新を無視しました：%@。以前の時刻を維持しています。
+Import flights	フライトを取り込む
+Import past flights (CSV)	過去のフライトを取り込む（CSV）
+In the air	上空
+In the air, lands %@	飛行中、%@着陸
+India (DGCA)	インド（DGCA）
+Inside a polar circle	極圏の内側へ
+It follows this flight, and gets a stamp when you land.	この便に合わせて変わり、着陸するとスタンプが押されます。
+Journeys	旅路
+Just for fun	おまけ
+Just now	たった今
+Keepsake pass	記念パス
+Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@の記念パス、%2$@から%3$@。%4$@出発、%5$@到着。
+Keepsky Prints	Keepsky プリント
+Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky がフライトデータサービスに接続できませんでした。接続を確認してもう一度お試しください。
+Keepsky print	Keepsky プリント
+Keepsky print number %@: %@, %@ to %@, %@.	Keepsky プリント No.%1$@：%2$@、%3$@ から %4$@、%5$@。
+Keepsky sends a smaller copy without the photo's location or camera details.	Keepskyは撮影場所やカメラ情報を除いた縮小版を送ります。
+Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	定刻（遅れは15分まで）に着陸し続けましょう。最高記録は残るので、遅れてもバッジが消えることはありません。
+Landed	着陸済み
+Landed %@	%@着陸
+Landed at %@	%@に着陸
+Landed somewhere other than planned.	予定とは別の場所に着陸しました。
+Landing	着陸
+Lands	着陸
+Lands %@	%@着陸
+Lands at %@	%@に着陸
+Lands in	着陸まで
+Last checked %@	最終確認 %@
+Last updated %@ ago, may be out of date	%@前に更新、情報が古い可能性があります
+Leave at %@	%@に出発
+Leave between 4 and 7 am local time.	現地時間の4時から7時の間に出発しましょう。
+Leave by %@	%@ までに出発
+Leave now to make %@ with your usual buffer.	いつもの余裕を持って%@に間に合うよう、今すぐ出発してください。
+Leave the aircraft	機体を降りる
+Leaves the gate	ゲートを出発
+Left an hour or more late.	1時間以上遅れて出発しました。
+Left late at night and flew more than 4 hours.	深夜に出発し、4時間以上飛びました。
+Left side, heading east.	左側、東向きです。
+Left the gate	ゲートを出ました
+Level %@ of %@	レベル %1$@ / %2$@
+Levels	レベル
+Light	ライト
+Like	いいね
+Likely delay of about %@ min before the airline says so	航空会社の発表より前に、約%@分の遅延が見込まれます
+Likely on time	定刻の見込み
+Likely ~%@ min late	遅延の見込み 約%@分
+Line Crosser	赤道越え
+Loading	読み込み中
+Loading activity	アクティビティを読み込み中
+Loading posts	投稿を読み込み中
+Long Hauler	長距離派
+Long Way Round	遠回りの旅
+Long haul	長距離
+Longest flight	最長フライト
+Lounge	ラウンジ
+Lounge or food	ラウンジまたは食事
+Low confidence	信頼度：低
+Made it through a 3-hour delay	3時間の遅れを乗り越えた
+Meals and refreshments while you wait at the airport for the replacement flight.	空港で代替便を待つ間の食事と飲み物。
+Meals, refreshments and a way to contact people while you wait, and a hotel if you have to stay overnight.	待機中の食事と飲み物、連絡手段、宿泊が必要な場合はホテル。
+Medium confidence	信頼度：中
+Miles instead of kilometres	キロメートルではなくマイル
+Minimum %@ min	最小%@分
+More	その他
+More feeds	その他のフィード
+More than 99 new	新着99件以上
+Most delayed	最大の遅延
+Most-flown route	最も多く飛んだ路線
+My flights	マイフライト
+My next flight	次のフライト
+New	新着
+New airport	新しい空港
+New country	新しい国
+New post	新規投稿
+New this year	今年の初めて
+Next card	次のカード
+Next trip · %@	次の旅程 · %@
+Nice!	やった！
+Night	夜
+Night Owl	夜ふかし
+Night arrival into Haneda. The whole bay lit up.	夜の羽田到着。湾全体がきらめいていました。
+Night arrivals and city lights.	夜の到着と街の灯り。
+Night departure. One last look at the bay.	夜の出発。最後にもう一度、湾の夜景を。
+No activity yet	まだアクティビティはありません
+No cash compensation, because the cancellation was announced at least 24 hours ahead.	欠航が24時間以上前に通知されたため、金銭補償はありません。
+No comments yet	まだコメントはありません
+No compensation, because the cancellation was announced at least 14 days ahead.	欠航が14日以上前に通知されたため、補償はありません。
+No flight	フライトなし
+No flight found for that number and date.	その便名と日付のフライトは見つかりませんでした。
+No flights found	フライトが見つかりません
+No flights match.	一致するフライトはありません。
+No flights this year yet.	今年のフライトはまだありません。
+No flights yet	フライトはまだありません
+No followers yet.	まだフォロワーはいません。
+No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	憎悪表現、嫌がらせ、脅迫、ヌード、暴力、スパムは禁止です。他人の個人情報、搭乗券、予約番号も投稿しないでください。
+No posts yet	まだ投稿はありません
+No posts yet.	まだ投稿はありません。
+No prints yet	プリントはまだありません
+No trip coming up	予定の旅程はありません
+No upcoming flights	予定されているフライトはありません
+Nobody followed yet	まだ誰もフォローしていません
+Normal	通常
+Normal connection	通常の乗り継ぎ
+Not available	利用不可
+Not earned yet	まだ獲得していません
+Not following anyone yet.	まだ誰もフォローしていません。
+Not going to %@	%@には向かいません
+Not now	今はしない
+Notes	メモ
+Nothing for you yet	まだおすすめはありません
+Nothing on your routes yet	あなたの路線の投稿はまだありません
+Now %@, was %@	現在%@、以前は%@
+OK	OK
+Off	オフ
+Offensive or hateful	攻撃的・差別的
+On	オン
+On time	定刻
+Once around the Earth	地球1周
+One long layover	長い乗り継ぎ 1 回
+One route both ways	1ルートを往復
+Only cancellations and diversions.	欠航とダイバートのみ。
+Open flight	フライトを開く
+Open terminal map	ターミナルマップを開く
+Open. Outside: %@	開いています。外：%@
+Opens the next flight	次のフライトを開きます
+Operated as %@	%@として運航
+Over 12,000 km.	12,000 km 以上。
+Over 6,000 km.	6,000 km 以上。
+Page %@ of %@	ページ %@/%@
+Parking	駐車場
+Parking or drop-off	駐車場または乗降場
+Passport	パスポート
+Passport control	入国審査
+Passport control (citizen lanes / e-gates)	入国審査（自国民レーン／自動化ゲート）
+Past flights	過去のフライト
+Paste	ペースト
+Paste a confirmation email, itinerary or message	確認メール、旅程、メッセージを貼り付けてください
+Paste confirmation email	確認メールを貼り付け
+Pasted text	ペーストしたテキスト
+Pause	一時停止
+People to follow	おすすめのユーザー
+Photo	写真
+Pick a display name	表示名を決める
+Pick a display name first.	先に表示名を決めてください。
+Pick a display name to see who likes and comments on your posts.	表示名を決めると、誰があなたの投稿にいいねやコメントをしたか見られます。
+Pick a flight	フライトを選択
+Places	訪問先
+Plane %@ min late	機材は%@分遅れ
+Plane spotter at Changi on weekends.	週末はチャンギで飛行機ウォッチング。
+Play	再生
+Polar	極地
+Polar Route	極ルート
+Popular on the feed	フィードで人気
+Post	投稿
+Post your own photos from your own flights.	自分のフライトで自分が撮った写真を投稿してください。
+Posting…	投稿中…
+Posts	投稿
+Posts from %@	%@ から投稿
+Posts from people who flew the routes in your Passport show here.	パスポートの路線を飛んだ人の投稿がここに表示されます。
+Posts from your airport	あなたの空港から投稿
+Posts you've seen before show here once they've loaded. Connect to see what's new.	一度読み込んだ投稿はここに表示されます。新しい投稿を見るには接続してください。
+Preparing the photo…	写真を準備しています…
+Previous card	前のカード
+Private	自家用機
+Private profile	非公開プロフィール
+Punctuality	定時性
+Reach the gate 10 minutes or more ahead of schedule.	予定より10分以上早くゲートに到着しましょう。
+Reading the text on this device	このデバイスでテキストを読み取り中
+Red-eye	深夜便
+Ref %@	参照 %@
+Refresh flights	フライトを更新
+Refreshing flights	フライトを更新中
+Refund or a new flight	払い戻しまたは振替便
+Registration	登録記号
+Relaxed	余裕あり
+Relaxed connection	余裕のある乗り継ぎ
+Remove	削除
+Remove %@?	%@を削除しますか？
+Remove photo	写真を外す
+Report	報告
+Report comment	コメントを報告
+Report post	投稿を報告
+Risky	危険
+Risky connection	危うい乗り継ぎ
+Routes	路線
+Save	保存
+Save to Photos	写真に保存
+Saved to Photos.	写真に保存しました。
+Say something about the flight	フライトについてひとこと
+Say something nice.	すてきな一言をどうぞ。
+Scheduled	予定
+Scheduled time moved by more than 36 h, likely a different day's flight	予定時刻が36時間以上ずれたため、別の日のフライトの可能性があります
+Search by code, city or name	コード、都市、名前で検索
+Searching	検索中
+Seat	座席
+Seat %@	座席%@
+Seat %@ is a window on the left, the shady side.	座席%@は左側の窓側で、日陰側です。
+Seat %@ is a window on the left, the sunny side. Keep the blind handy.	座席%@は左側の窓側で、日の当たる側です。日よけを使えるように。
+Seat %@ is a window on the left.	座席%@は左側の窓側です。
+Seat %@ is a window on the right, the shady side.	座席%@は右側の窓側で、日陰側です。
+Seat %@ is a window on the right, the sunny side. Keep the blind handy.	座席%@は右側の窓側で、日の当たる側です。日よけを使えるように。
+Seat %@ is a window on the right.	座席%@は右側の窓側です。
+Seats	座席
+Security	保安検査
+Security and passport control	保安検査と入国審査
+Send	送信
+Sending…	送信中…
+Server address	サーバのアドレス
+Settings	設定
+Share	共有
+Share a claim summary	請求の要約を共有
+Share card	カードを共有
+Share flight	フライトを共有
+Share picture	画像を共有
+Share year card	年間カードを共有
+Short hop, long sunset.	短いフライト、長い夕焼け。
+Show all %@	%@件すべてを表示
+Show less	表示を減らす
+Show map	地図を表示
+Show the map	地図を表示
+Show the window	窓を表示
+Showing flights %@	フライトを表示中：%@
+Shown on your profile, and helps people near you find you.	プロフィールに表示され、近くの人があなたを見つけやすくなります。
+Shown round, cropped to the middle. It's public, like your posts.	中央を丸く切り抜いて表示します。投稿と同じく公開されます。
+Shows how to earn it	獲得方法を表示します
+Skip	スキップ
+Someone	誰か
+Something else	その他
+Something went wrong getting flight data. Try again in a few minutes.	フライトデータの取得中に問題が発生しました。数分後にもう一度お試しください。
+Spam or a scam	スパムまたは詐欺
+Stamped on arrival. Yours to keep or share.	到着時にスタンプを押しました。保存も共有もできます。
+Sun mostly on the left side	日差しは主に左側
+Sun mostly on the right side	日差しは主に右側
+Sun on both sides	日差しは両側に
+Sun on the left (A seats)	左側の日差し（A席）
+Sun on the right	右側の日差し
+Sunrise	日の出
+Sunrise about %@ after takeoff	離陸の約%@後に日の出
+Sunrise about %@ after takeoff, on the left	離陸の約%@後に左側で日の出
+Sunrise about %@ after takeoff, on the right	離陸の約%@後に右側で日の出
+Sunrise flight	日の出フライト
+Sunrise from seat 12A. Worth the 5 a.m. alarm.	12A席から日の出。朝5時起きの価値ありでした。
+Sunset	日没
+Sunset about %@ after takeoff	離陸の約%@後に日の入り
+Sunset about %@ after takeoff, on the left	離陸の約%@後に左側で日の入り
+Sunset about %@ after takeoff, on the right	離陸の約%@後に右側で日の入り
+Sunset flight	夕日フライト
+Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	夜行便に乗りましょう：現地時間の21時から3時の間に出発し、4時間以上飛行。
+Take flights. Every landing counts.	飛びましょう。着陸するたびにカウントされます。
+Take off or land in different countries.	いろいろな国で離陸または着陸しましょう。
+Takeoff	離陸
+Takeoff in	離陸まで
+Takes off	離陸
+Taking a short break	少し休憩中
+Tap Follow on a post or a profile and their posts show here.	投稿やプロフィールで「フォロー」をタップすると、その人の投稿がここに表示されます。
+Taxiing	地上走行中
+Terminal	ターミナル
+Terminal %@	ターミナル%@
+Terminal %@ → %@	ターミナル%@ → %@
+Terminal Tourist	ターミナル観光
+Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	テキストはこのデバイス上でのみ読み取られます。航空会社や旅行代理店のメール、カレンダーの招待状、チャットに対応しています。
+Thanks. Comments reported by several people are hidden until they're checked.	ありがとうございます。複数の人から報告されたコメントは、確認されるまで非表示になります。
+Thanks. Posts reported by several people are hidden until they're checked.	ありがとうございます。複数の人から報告された投稿は、確認されるまで非表示になります。
+That light! Which side of the plane?	すごい光！どちら側の席？
+That name can't be used. Try another.	その名前は使えません。別の名前にしてください。
+That photo can't be used. Pick another.	その写真は使えません。別の写真を選んでください。
+That photo couldn't be read.	その写真を読み込めませんでした。
+That photo is too large to post.	その写真は大きすぎて投稿できません。
+That photo is too long and narrow for the feed. Crop it first, then try again.	この写真はフィードには細長すぎます。トリミングしてからもう一度お試しください。
+That post isn't there any more.	その投稿はもうありません。
+That text can't be posted.	その文章は投稿できません。
+That's %@ times around the Earth	地球%@周分です
+That's %@% of the way around the Earth	地球一周の%@%にあたります
+The airline already shows %@ min late.	航空会社はすでに%@分の遅延を表示しています。
+The best posts from the last few days show here, with more from people and places you follow and fly.	ここ数日の人気の投稿が表示されます。フォローしている人や、よく飛ぶ場所の投稿が多めに表示されます。
+The card shows only the months and year of your flights.	カードにはフライトの月と年だけが表示されます。
+The card shows the first and last day you flew.	カードには最初と最後に飛んだ日が表示されます。
+The clouds opened just before we started down.	降下を始める直前に雲が切れました。
+The data source lists %@ as the destination; kept the filed %@.	データソースは目的地を%@としていますが、届出済みの%@を維持しました。
+The feed's server is having trouble. Try again in a few minutes.	フィードのサーバーで問題が起きています。数分後にもう一度お試しください。
+The flight number, route, aircraft and day go with the post. Your seat, booking code and notes never do.	便名、路線、機材、日付が投稿に付きます。座席、予約番号、メモは付きません。
+The flight-data service isn't answering right now. Keepsky will try again shortly.	フライトデータサービスが現在応答していません。Keepsky がまもなく再試行します。
+The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.	フライトデータサービスから Keepsky が読み取れない応答が届きました。数分後にもう一度お試しください。
+The flight-data service took too long to answer. Try again in a moment.	フライトデータサービスの応答に時間がかかりすぎました。少ししてからもう一度お試しください。
+The flight-data service's rate limit was reached. Try again in a minute.	フライトデータサービスのリクエスト上限に達しました。1分後にもう一度お試しください。
+The photo, likes and comments go too.	写真、いいね、コメントも削除されます。
+The server answered %@ (%@).	サーバーの応答: %1$@(%2$@)。
+The server asked for a pause after a lot of activity.	操作が多かったため、サーバーから一時停止を求められました。
+The server is busy. Try again in a minute.	サーバーが混み合っています。1 分後にもう一度お試しください。
+The server took too long to answer. Check your connection and try again.	サーバーの応答に時間がかかりすぎました。接続を確認してもう一度お試しください。
+The server's answer couldn't be read. Is this a Keepsky server?	サーバーの応答を読み取れませんでした。Keepsky のサーバーですか?
+The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	ソースは到着地を%@としていますが、当初は%@でした。元のスケジュールを維持し、新しい時刻は変更として扱いました。
+The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	ソースは出発地を%@としていますが、当初は%@でした。元のスケジュールを維持し、新しい時刻は変更として扱いました。
+The sun is down for the whole flight	飛行中ずっと日が沈んでいます
+The sun rose during the flight.	飛行中に日が昇りました。
+The sun set during the flight.	飛行中に日が沈みました。
+The sun stays mostly ahead of or behind the plane	太陽はほぼ機体の前方か後方です
+There and Back	行って帰って
+This connection is at risk. Ask the crew before landing about seating near the front, and check the airline app for later options.	この乗り継ぎは危うい状況です。着陸前に乗務員へ前方の座席について尋ね、航空会社のアプリで後の便を確認してください。
+This feed account is suspended.	このフィードアカウントは停止されています。
+This flight	この便
+This profile is private. Only people they follow see this list.	このプロフィールは非公開です。この人がフォローしている人だけがこのリストを見られます。
+This profile isn't available.	このプロフィールは表示できません。
+This week	今週
+Tight	短い
+Tight connection	余裕のない乗り継ぎ
+Time	時間
+Time Traveller	タイムトラベラー
+Time to leave for %@	%@へ出発する時間です
+Timekeeping	時間厳守
+To	到着地
+To come	未定
+To the Moon and back	月まで往復
+Today	今日
+Today's trip	今日の旅程
+Tomorrow	明日
+Took off	離陸済み
+Took off from %@	%@を離陸
+Top routes	よく飛ぶルート
+Total at the airport	空港での合計
+Tracked with Keepsky	Keepskyで追跡中
+Transfer security screening	乗り継ぎ保安検査
+Travel to %@ (%@) and check in again	%@（%@）へ移動し、再度チェックインしてください
+Trending	トレンド
+Trip planning	旅行の計画
+Try again	もう一度試す
+Try again in %@ min	%@分後にもう一度お試しください
+Try “longest flight this year” or “to Tokyo”	「longest flight this year」や「to Tokyo」を試してみてください
+Turn on	オンにする
+Turn on alerts	通知をオンにする
+Twilight	薄明
+UK rules (UK261)	英国規則（UK261）
+US refund rules (DOT)	米国の払い戻し規則（DOT）
+US rules don't require cash compensation for delays.	米国の規則では遅延に対する金銭補償は義務付けられていません。
+Ultra long haul	超長距離
+Unblock	ブロック解除
+Unblock %@	%@のブロックを解除
+Undo	取り消す
+Unfollow %@	%@のフォローをやめる
+Unknown	不明
+Unknown airport	不明な空港
+Unsafe or private information	危険な内容や個人情報
+Up to %@%@ compensation	最大%1$@%2$@の補償
+Use my airport routine	自分の空港ルーティンを使う
+Wait 2 hours or more between two flights at the same airport.	同じ空港で2つのフライトの間に2時間以上待ちましょう。
+Waiting to post	投稿待ち
+Waiting to post · offline	投稿待ち・オフライン
+Walk to gate	ゲートまで歩く
+Walk to gate %@	ゲート%@まで歩く
+Walk to the gate	ゲートまで歩く
+Wallpaper	壁紙
+Was %@ to %@	%@発%@行きでした
+Web addresses can't be posted, to keep spam out.	スパム防止のため、ウェブアドレスは投稿できません。
+Welcome to %@	%@へようこそ
+Wheels Up	車輪アップ
+When on, the total below replaces the domestic and international buffers in When to Leave.	オンにすると、下の合計が「出発のタイミング」の国内線・国際線バッファの代わりに使われます。
+When people like or comment on your posts, follow you or mention you, it shows here.	誰かがあなたの投稿にいいねやコメントをしたり、あなたをフォローやメンションしたりすると、ここに表示されます。
+When to leave	出発のタイミング
+Window seat, always. Logging every flight since 2019.	いつも窓側。2019年から全フライトを記録中。
+Window seat, clouds all the way across.	窓側の席、ずっと雲の上でした。
+Window shade	窓のシェード
+Window side	窓側の日差し
+Work out my leave time	出発時刻を計算
+Worked out from the great-circle route and the sun's position. The real route can differ a little.	大圏ルートと太陽の位置から計算しています。実際のルートは多少異なる場合があります。
+Worth the Wait	待った甲斐あり
+Year card	年間カード
+Year in review	1年のまとめ
+You	あなた
+You blocked %@. You don't see each other's posts or comments.	%@をブロックしました。お互いの投稿やコメントは表示されません。
+You have agreed to these rules.	これらのルールに同意済みです。
+You haven't blocked anyone.	ブロックしている人はいません。
+You haven't posted yet	まだ投稿していません
+You're all caught up	すべて見終わりました
+You're offline	オフラインです
+You're offline.	オフラインです。
+You're offline. Keepsky will update your flights when you're back online.	オフラインです。オンラインに戻ると Keepsky がフライトを更新します。
+Your data	あなたのデータ
+Your first dawn departure	初めての早朝出発
+Your first flight	初めてのフライト
+Your first red-eye	初めての夜行便
+Your flight-data key wasn't accepted. Check it in Settings > Flight data.	フライトデータキーが受け付けられませんでした。設定 > フライトデータで確認してください。
+Your name on the feed	フィードでの名前
+Your plane	あなたの機材
+Your plane has been on time on its %@ flights so far.	あなたの機体はこれまでの%@便すべて定刻です。
+Your plane has been running late all day.	あなたの機体は一日中遅れています。
+Your plane is coming from %@ %@ min late	機材は%@から%@分遅れで向かっています
+Your plane is getting later with each flight. Delays like this often carry on to yours.	あなたの機体は便ごとに遅れが増えています。こうした遅れはあなたの便にも及びがちです。
+Your plane is making up time on each flight.	あなたの機体は便ごとに遅れを取り戻しています。
+Your plane is running %@ min late, but the scheduled turnaround absorbs it.	機材は%@分遅れていますが、予定の折り返し時間で吸収できます。
+Your plane lands from %@ at %@ and needs about %@ min to turn around.	機材は%@から%@に着陸し、折り返しに約%@分必要です。
+Your plane's day	あなたの機体の一日
+Your print is ready	プリントができました
+Your profile	あなたのプロフィール
+Your report is anonymous.	報告は匿名です。
+Your rights	あなたの権利
+Your routes	あなたの路線
+Your year in contrails	飛行機雲で振り返る1年
+Your year in the air	あなたの空の1年
+Yours	自分の投稿
+above the clouds	雲の上
+ask the airline about next steps	今後の対応は航空会社に確認してください
+boarding %@	搭乗%@
+cancelled	欠航
+contact the airline to rebook	航空会社に連絡して振替を手配してください
+delayed 15+ min	15分以上遅延
+departing in darkness	暗い中の出発
+departs %@	出発%@
+domestic	国内線
+done	完了
+flown	飛行
+flown %@ times	%@回飛行
+from %@	%@発
+gate %@	ゲート%@
+in %@	%@後
+in %@ countries	%@か国
+in %@ country	%@か国
+international	国際線
+just now	たった今
+late into %@	%@ 到着の遅れ
+longest	最長
+longest flight	最長フライト
+matching “%@”	「%@」に一致
+not yet assigned	未割り当て
+now	今
+of %@ levels earned	/ %@ レベル獲得
+of your flights landed on time	のフライトが定刻に着陸
+past	過去
+shortest	最短
+to %@	%@行き
+upcoming	今後
+was %@	以前は %@
