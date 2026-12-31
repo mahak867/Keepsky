@@ -159,8 +159,8 @@ final class SkyRouteLookupTests: XCTestCase {
     // MARK: Screenshot runs
 
     func testSampleAircraftLookupNamesTheSamplePlane() throws {
-        let delta = try XCTUnwrap(SkySample.planes(now: now).first { $0.callsign == "DAL481" })
-        XCTAssertEqual(SkyDetailSample.identity(hex: delta.id)?.summary, "Airbus A321-211 · Delta Air Lines")
+        let halcyon = try XCTUnwrap(SkySample.planes(now: now).first { $0.callsign == "HLN481" })
+        XCTAssertEqual(SkyDetailSample.identity(hex: halcyon.id)?.summary, "Airbus A321-211 · Halcyon")
     }
 
     func testAircraftLineDropsTheAirlineTheTitleAlreadyNames() {

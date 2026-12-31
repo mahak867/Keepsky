@@ -304,7 +304,7 @@ final class SkyPlaneRouteTests: XCTestCase {
     }
 
     func testDetailRouteFromTheSightingsAirportsAndNoneWithoutARoute() throws {
-        var s = try XCTUnwrap(SkySample.sightings(now: now).first { $0.plane.callsign == "ASA331" })
+        var s = try XCTUnwrap(SkySample.sightings(now: now).first { $0.plane.callsign == "VLA331" })
         XCTAssertNil(SkyDetailRoute.make(sighting: s, flight: nil, history: [], track: nil, now: now))
         s.route = SkyRoute(from: "SFO", to: "LAX", flightNumber: "AS 331", friendName: "Sam")
         let r = try XCTUnwrap(SkyDetailRoute.make(sighting: s, flight: nil, history: [], track: nil, now: now))
@@ -314,7 +314,7 @@ final class SkyPlaneRouteTests: XCTestCase {
 
     func testSampleHistoryRunsOldestFirstUpToNow() throws {
         let planes = SkySample.planes(now: now)
-        let asa = try XCTUnwrap(planes.first { $0.callsign == "ASA331" })
+        let asa = try XCTUnwrap(planes.first { $0.callsign == "VLA331" })
         let h = SkyDetailSample.history(for: asa, flight: nil, now: now)
         XCTAssertEqual(h.count, 36)
         XCTAssertEqual(h.map(\.at), h.map(\.at).sorted())

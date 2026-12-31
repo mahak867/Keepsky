@@ -48,7 +48,7 @@ describe("the feed", () => {
     await show(<FeedPage />);
     expect(screen.getAllByRole("article")).toHaveLength(6);
     expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Feed"]);
-    for (const img of document.querySelectorAll("img")) expect(img.getAttribute("src")).toMatch(/^\/ph\//);
+    for (const img of document.querySelectorAll("article img")) expect(img.getAttribute("src")).toMatch(/^\/ph\//);
     expect(screen.getByAltText("Photo from VL 12, LHR to DEL")).toBeTruthy();
     expect(screen.getByRole("button", { name: /DEL/, pressed: false })).toBeTruthy();
   });
@@ -158,8 +158,8 @@ describe("posting", () => {
   });
   it("checks what can be posted, and keeps the draft when the composer closes", async () => {
     member();
+    go("/feed?compose=1", true);
     await show(<FeedPage />);
-    fireEvent.click(screen.getByRole("button", { name: "Post" }));
     const box = screen.getByRole("dialog");
     expect(within(box).getByText(/Location and camera details are taken out/)).toBeTruthy();
     const button = within(box).getByRole("button", { name: "Post" }) as HTMLButtonElement;

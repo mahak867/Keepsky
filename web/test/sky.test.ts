@@ -82,7 +82,7 @@ describe("labels", () => {
 });
 
 describe("words, compass and asking", () => {
-  it("says how high to look", () => { expect(upWords(4)).toBe("Just above the horizon"); expect(upWords(80)).toBe("Nearly overhead"); expect(fists(21)).toBe("about 2 fists above the horizon"); expect(fists(3)).toBeNull(); expect(fists(85)).toBeNull(); });
+  it("says how high to look", () => { expect(upWords(4)).toBe("Just above the horizon"); expect(upWords(80)).toBe("Nearly overhead"); expect(fists(21)).toBe("about 2 fists up"); expect(fists(3)).toBeNull(); expect(fists(85)).toBeNull(); });
   it("knows day from night", () => { expect(lightAt(HERE, T)).toBe("day"); expect(lightAt(HERE, T + 12 * 3600)).toBe("night"); });
   it("reads iPhone and Android compasses", () => {
     expect(headingFrom({ alpha: 10, webkitCompassHeading: 350 }, 90)).toBe(80); expect(headingFrom({ alpha: 90, absolute: true }, 0)).toBe(270);
