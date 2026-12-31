@@ -1197,12 +1197,12 @@ function jpegSize(b) {
   }
   return null;
 }
-function thumbProblem(thumb, photo) {
+function thumbProblem(thumb, photo2) {
   const long = Math.max(thumb.width, thumb.height);
   if (Math.min(thumb.width, thumb.height) < MIN_PHOTO_SIDE || long > MAX_CLIENT_THUMB_SIDE) return "bad_dimensions";
-  if (thumb.width > photo.width || thumb.height > photo.height) return "bad_dimensions";
+  if (thumb.width > photo2.width || thumb.height > photo2.height) return "bad_dimensions";
   const a = thumb.width / thumb.height;
-  const b = photo.width / photo.height;
+  const b = photo2.width / photo2.height;
   const slack = THUMB_ASPECT_TOLERANCE + 1 / Math.min(thumb.width, thumb.height);
   if (Math.abs(a - b) / b > slack) return "wrong_shape";
   return null;
@@ -2638,12 +2638,12 @@ async function editProfile(env, s, accountId, body, ip, now) {
   let replaced = null;
   let newAvatar = false;
   if (avatar !== void 0) {
-    const [cur, photo] = await env.DB.batch([
+    const [cur, photo2] = await env.DB.batch([
       env.DB.prepare("SELECT avatar_photo_id AS id FROM profiles WHERE account_id = ?1").bind(accountId),
       env.DB.prepare("SELECT owner, status FROM photos WHERE photo_id = ?1").bind(avatar ?? "")
     ]);
     const current2 = cur.results[0]?.id ?? null;
-    const p = photo.results[0];
+    const p = photo2.results[0];
     if (avatar !== null && avatar !== current2 && (!p || p.owner !== accountId || p.status !== "uploaded")) throw new HttpError(400, "bad_avatar");
     if (current2 && current2 !== avatar) replaced = current2;
     newAvatar = avatar !== null && avatar !== current2;
@@ -4484,6 +4484,7 @@ async function cleanupEarly(env, now) {
 async function handleMod(req, env, url) {
   const path = url.pathname.slice("/v1/mod".length);
   if (path === "/queue" && req.method === "GET") return queue(env, url);
+  if (path === "/photo" && req.method === "GET") return photo(env, url.searchParams);
   if (path === "/review" && req.method === "POST") return review(env, await readJSON(req, 4096), url.origin);
   if (path === "/suspend" && req.method === "POST") return suspend(env, await readJSON(req, 4096));
   throw new HttpError(404, "not_found");
@@ -4513,12 +4514,12 @@ async function queue(env, url) {
   if (accountsAfter !== null && !/^[A-Za-z0-9_-]{22}$/.test(accountsAfter)) throw new HttpError(400, "bad_cursor");
   const [posts, comments, accounts] = await env.DB.batch([
     env.DB.prepare(
-      `SELECT p.post_id, p.author, a.display_name, p.caption, p.photo_id, p.flight_number, p.dep, p.arr, p.held_reason, p.created_at
+      `SELECT p.post_id, p.author, a.display_name, a.status AS author_status, p.caption, p.photo_id, p.flight_number, p.dep, p.arr, p.held_reason, p.created_at
        FROM posts p JOIN accounts a ON a.account_id = p.author
        WHERE p.status = 'held' AND (p.created_at, p.post_id) > (?1, ?2) ORDER BY p.created_at, p.post_id LIMIT ?3`
     ).bind(postsAfter?.t ?? -1, postsAfter?.id ?? "", n),
     env.DB.prepare(
-      `SELECT c.comment_id, c.post_id, c.author, a.display_name, c.body, c.created_at
+      `SELECT c.comment_id, c.post_id, c.author, a.display_name, a.status AS author_status, c.body, c.created_at
        FROM comments c JOIN accounts a ON a.account_id = c.author
        WHERE c.status = 'held' AND (c.created_at, c.comment_id) > (?1, ?2) ORDER BY c.created_at, c.comment_id LIMIT ?3`
     ).bind(commentsAfter?.t ?? -1, commentsAfter?.id ?? "", n),
@@ -4542,7 +4543,7 @@ async function queue(env, url) {
   return json({
     posts: postRows.map((p) => ({
       id: p.post_id,
-      author: { id: p.author, displayName: p.display_name },
+      author: { id: p.author, displayName: p.display_name, suspended: p.author_status !== "active" },
       caption: p.caption,
       hasPhoto: Boolean(p.photo_id),
       flight: p.flight_number ? `${p.flight_number} ${p.dep}-${p.arr}` : null,
@@ -4553,7 +4554,7 @@ async function queue(env, url) {
     comments: commentRows.map((c) => ({
       id: c.comment_id,
       postId: c.post_id,
-      author: { id: c.author, displayName: c.display_name },
+      author: { id: c.author, displayName: c.display_name, suspended: c.author_status !== "active" },
       text: c.body,
       createdAt: c.created_at,
       reports: commentReports.get(c.comment_id) ?? []
@@ -4571,6 +4572,27 @@ async function queue(env, url) {
     })),
     nextComments: commentRows.length === n && lastComment ? `${lastComment.created_at}_${lastComment.comment_id}` : null,
     nextAccounts: accountRows.length === n && lastAccount ? lastAccount.target : null
+  });
+}
+async function photo(env, q) {
+  const post = q.get("post"), avatar = q.get("avatar"), thumb = q.get("size") === "thumb";
+  const id = post ?? avatar;
+  if (id === null || post !== null && avatar !== null || !ID.test(id)) throw new HttpError(400, "bad_id");
+  const row = await env.DB.prepare(
+    post !== null ? "SELECT ph.photo_id, ph.content_type, ph.storage, ph.has_thumb FROM posts p JOIN photos ph ON ph.photo_id = p.photo_id WHERE p.post_id = ?1 AND p.status = 'held'" : `SELECT ph.photo_id, ph.content_type, ph.storage, ph.has_thumb FROM profiles p JOIN photos ph ON ph.photo_id = p.avatar_photo_id
+         WHERE p.account_id = ?1 AND EXISTS (SELECT 1 FROM reports WHERE kind = 'account' AND target = ?1 AND resolved = 0)`
+  ).bind(id).first();
+  if (!row || thumb && !row.has_thumb) throw new HttpError(404, "not_found");
+  const bytes = await getBytes(env, row.storage, row.photo_id, thumb ? "thumb" : "full");
+  if (!bytes) throw new HttpError(404, "not_found");
+  return new Response(bytes, {
+    headers: {
+      "content-type": thumb ? "image/jpeg" : row.content_type,
+      "cache-control": "private, no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": "default-src 'none'; sandbox"
+    }
   });
 }
 async function review(env, body, origin) {
