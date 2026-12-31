@@ -19,6 +19,12 @@ interface Device {
     fun shareText(text: String)
     /** Hands a picture made in the app to whatever the person picks: a message, a story, their photos. [name] is the file's, without an ending. */
     fun shareImage(image: ImageBitmap, name: String, text: String)
+    /** Whether [saveImage] works here without asking for a permission. */
+    val canSaveImages: Boolean get() = false
+    /** Keeps a picture made in the app among the phone's photos. */
+    fun saveImage(image: ImageBitmap, name: String, onDone: (Boolean) -> Unit) = onDone(false)
+    /** True while a screen reader is on: then nothing moves on by itself. */
+    val screenReaderOn: Boolean get() = false
     /** Opens a page in the browser. Only for addresses written in the app. */
     fun openUrl(url: String)
     /** Shows a place in whichever map app the person has, under this [name]. */

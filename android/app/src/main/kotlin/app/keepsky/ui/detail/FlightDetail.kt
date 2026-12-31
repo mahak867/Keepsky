@@ -2,6 +2,7 @@ package app.keepsky.ui.detail
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,12 +14,15 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddAPhoto
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.TravelExplore
+import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -26,9 +30,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightClock
@@ -37,6 +44,9 @@ import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.geo.GlobeCamera
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.keepsake.Print
+import app.keepsky.core.keepsake.WindowLight
+import app.keepsky.core.keepsake.WindowOpening
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
@@ -45,6 +55,14 @@ import app.keepsky.core.plan.PlanModel
 import app.keepsky.ui.flights.Recenter
 import app.keepsky.ui.globe.Globe
 import app.keepsky.ui.globe.rememberGlobeState
+import app.keepsky.ui.keepsake.CabinWindow
+import app.keepsky.ui.keepsake.DETAILS_SHARE
+import app.keepsky.ui.keepsake.PassCard
+import app.keepsky.ui.keepsake.PrintCard
+import app.keepsky.ui.keepsake.WindowBackdrop
+import app.keepsky.ui.keepsake.glowOf
+import app.keepsky.ui.keepsake.rememberOpening
+import app.keepsky.ui.keepsake.windowFits
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.IconTap
@@ -106,6 +124,12 @@ private fun cards(f: Flight, now: Instant): List<Card> {
     }.filterNotNull() + listOfNotNull(Card.Alerts.takeIf { phase != FlightPhase.Arrived })
 }
 
+/** The flight's pass, and its print once it is over. */
+private fun LazyListScope.keepsakes(f: Flight, state: FlightsState, now: Instant, nav: Navigator) {
+    item(key = "pass") { PassCard(f, now) { nav.open(Screen.Pass(f.id)) } }
+    if (Print.isReady(f, now)) item(key = "print") { PrintCard(f, state.flights, now, state.settings.useMiles) }
+}
+
 /** One flight over its route on the globe: a screen of its own on a phone, the right half on a tablet. */
 @Composable
 fun FlightPane(
@@ -122,21 +146,38 @@ fun FlightPane(
     LaunchedEffect(f.id, f.divertedTo?.code) { globe.goTo(view, animate = !reduce) }
     var checking by remember(f.id) { mutableStateOf(false) }
     val premium = { nav.open(Screen.Premium) }
+    // The window heads the page and the map is a button away. Beside the list, the map stays and the window is a card.
+    var showsMap by rememberSaveable(f.id) { mutableStateOf(false) }
+    val opening by rememberOpening(f.id)
+    val light = remember(f, now) { WindowLight.of(f, now) }
 
+    // The globe draws past its own edges, and a list may be beside this.
+    BoxWithConstraints(modifier.clipToBounds()) {
+    val fits = onBack != null && windowFits(maxWidth, maxHeight, maxHeight * DETAILS_SHARE)
+    val window = fits && !showsMap
     MapSheet(
-        sheet, modifier = modifier, share = 0.62f,
+        sheet, share = DETAILS_SHARE, wash = glowOf(light).copy(alpha = if (Keepsky.colors.isDark) 0.05f else 0.12f),
+        sheet = Modifier.graphicsLayer {
+            alpha = WindowOpening.details(opening.toDouble()).toFloat()
+            translationY = 14.dp.toPx() * (1 - WindowOpening.grown(opening.toDouble()).toFloat())
+        },
         map = { covered ->
+            if (window) { WindowBackdrop(f, now, covered.calculateBottomPadding(), { opening }); return@MapSheet }
             val scene = remember(f, now) { flightScene(listOf(f), f, now) }
             Globe(globe, scene, tr("Map of %@", routeName(f)), now, Modifier.fillMaxSize(), covered)
         },
         bar = {
             Row(Modifier.fillMaxWidth().padding(Space.xs), horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalAlignment = Alignment.CenterVertically) {
                 if (onBack != null) IconTap(Glyph.Back, tr("Back"), onBack, onMap = true)
-                Box(Modifier.weight(1f).padding(start = if (onBack == null) Space.m else 0.dp)) { PositionBadge(f, now) }
-                Recenter(globe, view)
+                Box(Modifier.weight(1f).padding(start = if (onBack == null) Space.m else 0.dp)) { if (!window) PositionBadge(f, now) }
+                if (!window) Recenter(globe, view)
                 if (feedAvailable) IconTap(Icons.Rounded.AddAPhoto, tr("Post to feed"), { nav.open(Screen.NewPost(f.id)) }, onMap = true)
                 IconTap(Icons.Rounded.Share, tr("Share flight"), { device.shareText(shareText(f, now)) }, onMap = true)
             }
+            if (fits) IconTap(
+                if (showsMap) Icons.Rounded.WbTwilight else Icons.Rounded.Map, tr(if (showsMap) "Show the window" else "Show the map"), { showsMap = !showsMap; device.tap() },
+                Modifier.align(Alignment.BottomStart).padding(start = Space.s, bottom = this@BoxWithConstraints.maxHeight * DETAILS_SHARE + Space.xs), onMap = true,
+            )
         },
         header = { FlightName(f, now) },
     ) {
@@ -145,13 +186,17 @@ fun FlightPane(
             Modifier.fillMaxSize().imePadding(), list,
             contentPadding = PaddingValues(start = Space.edge, end = Space.edge, bottom = bottomInset + Space.xl), verticalArrangement = Arrangement.spacedBy(Space.m),
         ) {
+            if (onBack == null) item(key = "window") { CabinWindow(f, now, Modifier.padding(bottom = Space.xs)) }
             item(key = "lead") { FlightLead(f, now, Modifier.padding(bottom = Space.xs)) }
             // Only what went wrong with this flight; the list of flights shows the rest.
             state.problem?.takeIf { !f.isSample && f.source == FlightSource.Live }?.let { p ->
                 item(key = "problem") { Notice(p.message, offline = p.kind == FlightProblem.Kind.Offline) }
             }
             travelFirst(f, now, state, flights, nav)
-            for (card in cards(f, now)) item(key = card) {
+            val shown = cards(f, now)
+            // What went wrong comes before the keepsakes.
+            if (shown.first() != Card.Trouble) keepsakes(f, state, now, nav)
+            for (card in shown) item(key = card) {
                 when (card) {
                     Card.Trouble -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { TroubleCard(f); RightsCard(f) }
                     Card.RightNow -> RightNowCard(f, now, state.settings.useMiles)
@@ -170,6 +215,7 @@ fun FlightPane(
                 }
             }
             travelLater(f, now, state, flights, nav)
+            if (shown.first() == Card.Trouble) keepsakes(f, state, now, nav)
             item(key = "source") {
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {
                     { checking = true; scope.launch { try { flights.refreshOne(f.id) } finally { checking = false } } }
@@ -186,5 +232,6 @@ fun FlightPane(
                 Spacer(Modifier.navigationBarsPadding())
             }
         }
+    }
     }
 }

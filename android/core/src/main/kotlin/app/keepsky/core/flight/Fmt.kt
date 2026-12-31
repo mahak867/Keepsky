@@ -23,7 +23,7 @@ object Fmt {
 
     // Patterns
 
-    private enum class Shape { Time12, Time24, Day, DayYear }
+    private enum class Shape { Time12, Time24, Day, ShortDay, DayYear }
 
     private val formatters = ConcurrentHashMap<Pair<Shape, Locale>, DateTimeFormatter>()
 
@@ -32,6 +32,7 @@ object Fmt {
             Shape.Time12 -> clockPattern(locale).takeIf { 'a' in it } ?: "h:mm a"
             Shape.Time24 -> clockPattern(locale).takeIf { 'H' in it } ?: "HH:mm"
             Shape.Day -> datePattern(locale, year = false)
+            Shape.ShortDay -> datePattern(locale, year = false).replace("EEE, ", "").replace("EEE", "").trim()
             Shape.DayYear -> datePattern(locale, year = true)
         }
         DateTimeFormatter.ofPattern(pattern, locale)
@@ -70,6 +71,9 @@ object Fmt {
 
     /** "Mon 1 Jun". */
     fun day(at: Instant, zone: ZoneId, locale: Locale = Locale.getDefault()): String = formatter(Shape.Day, locale).format(at.atZone(zone))
+
+    /** "1 Jun". */
+    fun shortDay(at: Instant, zone: ZoneId, locale: Locale = Locale.getDefault()): String = formatter(Shape.ShortDay, locale).format(at.atZone(zone))
 
     /** "1 Jun 2026". */
     fun dayYear(at: Instant, zone: ZoneId, locale: Locale = Locale.getDefault()): String = formatter(Shape.DayYear, locale).format(at.atZone(zone))
@@ -123,6 +127,12 @@ object Fmt {
     fun duration(span: Duration): String {
         val m = (abs(span.seconds) / 60.0).roundToInt()
         return if (m < 60) tr("%@m", m) else tr("%@h %@m", m / 60, (m % 60).toString().padStart(2, '0'))
+    }
+
+    /** Total time in the air, one way everywhere: "5h 12m" under a day, whole hours from a day up ("46h"). */
+    fun flightTime(hours: Double): String {
+        val m = maxOf(0, (hours * 60).roundToInt())
+        return if (m >= 24 * 60) tr("%@h", (m / 60.0).roundToInt()) else tr("%@h %@m", m / 60, m % 60)
     }
 
     /** "38 min" under an hour, "2h 30m" from there. */

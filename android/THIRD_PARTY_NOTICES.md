@@ -128,6 +128,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ```
 
+## The plane window
+
+`window_*.webp` in `app/src/main/res/drawable-nodpi`, the skies, the surround and the sunlight on it, are Keepsky's own:
+rendered from the project's own 3D models, the same pictures as in the iPhone app. Nothing in them is from others.
+
 ## Photos in the sample feed
 
 The same six as in the iPhone app; files are in `app/src/main/res/drawable-nodpi`. The project's licence doesn't cover them.

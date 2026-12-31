@@ -86,7 +86,7 @@ data class Logbook(
             return if (own.isEmpty() && samples.isNotEmpty()) samples to true else own to false
         }
 
-        private fun localYear(f: Flight): Int = f.departure.scheduled.atZone(f.departure.airport.zone).year
+        internal fun localYear(f: Flight): Int = f.departure.scheduled.atZone(f.departure.airport.zone).year
 
         private fun airborne(f: Flight): Duration = maxOf(Duration.ZERO, Duration.between(FlightClock.takeoff(f), FlightClock.landing(f)))
 

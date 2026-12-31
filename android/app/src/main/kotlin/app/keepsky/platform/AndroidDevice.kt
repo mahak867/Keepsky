@@ -4,15 +4,19 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.os.SystemClock
 import android.provider.CalendarContract
 import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
+import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -73,11 +77,38 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
                 }.getOrNull()
             } ?: return@launch
             val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.shared", file)
-            val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_TEXT, text)
+            val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = ClipData.newRawUri(null, uri) }
+            if (text.isNotEmpty()) send.putExtra(Intent.EXTRA_TEXT, text)
             open(Intent.createChooser(send, null))
         }
     }
+
+    /** Before Android 10 this would need permission to change every file on the phone. */
+    override val canSaveImages: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
+    override fun saveImage(image: ImageBitmap, name: String, onDone: (Boolean) -> Unit) {
+        activity.lifecycleScope.launch { onDone(withContext(Dispatchers.IO) { runCatching { keep(image, name) }.getOrDefault(false) }) }
+    }
+
+    private fun keep(image: ImageBitmap, name: String): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false
+        val photos = activity.contentResolver
+        val about = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, "$name.png")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+            put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Keepsky")
+            // Other apps see it only once it is whole.
+            put(MediaStore.Images.Media.IS_PENDING, 1)
+        }
+        val place = photos.insert(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), about) ?: return false
+        val written = runCatching { photos.openOutputStream(place)?.use { image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) } == true }.getOrDefault(false)
+        if (written) photos.update(place, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null) else photos.delete(place, null, null)
+        return written
+    }
+
+    override val screenReaderOn: Boolean
+        get() = activity.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
 
     override fun openUrl(url: String) {
         val page = Uri.parse(url)

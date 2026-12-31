@@ -86,6 +86,7 @@ import app.keepsky.core.feed.FeedText
 import app.keepsky.core.i18n.tr
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.LocalDevice
+import app.keepsky.ui.keepsake.LocalFlightOpener
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.nav.Tab
@@ -133,6 +134,8 @@ private fun onFeed(nav: Navigator, hasFeed: Boolean, screen: Screen) = when {
 
 @Composable
 internal fun Dock(visible: Boolean, nav: Navigator, feed: FeedModel, canPost: Boolean, modifier: Modifier) {
+    // A flight that opens through its window comes up over the dock at once.
+    if (LocalFlightOpener.current?.shown == true) return
     val c = Keepsky.colors
     val reduce = LocalReduceMotion.current
     AnimatedVisibility(
