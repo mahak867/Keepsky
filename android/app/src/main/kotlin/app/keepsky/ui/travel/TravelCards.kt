@@ -1,0 +1,30 @@
+package app.keepsky.ui.travel
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import app.keepsky.core.flight.FlightsModel
+import app.keepsky.core.flight.FlightsState
+import app.keepsky.core.model.Flight
+import app.keepsky.core.travel.Connections
+import app.keepsky.ui.nav.Navigator
+import app.keepsky.ui.theme.Keepsky
+import java.time.Instant
+
+// What helps you make this flight and the next one. The flight's page shows [travelFirst] before its own cards and
+// [travelLater] after them.
+
+/** What can't wait. */
+fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
+    val plans = Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles)
+    plans.firstOrNull { it.next.id == f.id }?.let { item(key = "arriving") { ConnectionCard(it, now, incoming = true) } }
+    plans.firstOrNull { it.first.id == f.id }?.let { item(key = "connection") { ConnectionCard(it, now, incoming = false) } }
+}
+
+@Composable
+internal fun Hairline() = Box(Modifier.fillMaxWidth().height(1.dp).background(Keepsky.colors.line.copy(alpha = 0.7f)))

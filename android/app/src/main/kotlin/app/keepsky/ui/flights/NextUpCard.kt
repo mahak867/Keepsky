@@ -31,6 +31,7 @@ import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.travel.ConnectionPlan
 import app.keepsky.ui.kit.AirlineTile
 import app.keepsky.ui.kit.Countdown
 import app.keepsky.ui.kit.FlightPill
@@ -50,6 +51,7 @@ import app.keepsky.ui.theme.LocalColors
 import app.keepsky.ui.theme.LocalLook
 import app.keepsky.ui.theme.Space
 import app.keepsky.ui.theme.hero
+import app.keepsky.ui.travel.ConnectionRow
 import java.time.Instant
 
 /** Keeps the status readable where the card's light is brightest. */
@@ -60,7 +62,7 @@ private val onBlue = KeepskyColors.Dark.copy(muted = Color(0xFFD5DEEC), route = 
 
 /** The flight that matters now, readable from across the gate: where, how long, which gate. White on dark in both themes. */
 @Composable
-fun NextUpCard(f: Flight, now: Instant, onOpen: () -> Unit, modifier: Modifier = Modifier, connection: Connection? = null) {
+fun NextUpCard(f: Flight, now: Instant, onOpen: () -> Unit, modifier: Modifier = Modifier, connection: ConnectionPlan? = null) {
     CompositionLocalProvider(LocalColors provides if (LocalLook.current) KeepskyColors.Dark else onBlue) {
         val c = Keepsky.colors
         val big = LocalDensity.current.fontScale >= 1.25f
@@ -92,7 +94,7 @@ fun NextUpCard(f: Flight, now: Instant, onOpen: () -> Unit, modifier: Modifier =
             }
             val gate = gateNow(f, now)
             SideOrUnder(gate?.let { { GateTile(it.gate.orEmpty(), it.terminal) } }) { Next(f, now) }
-            if (connection != null) ConnectionLine(connection)
+            if (connection != null) ConnectionRow(connection)
         }
     }
 }

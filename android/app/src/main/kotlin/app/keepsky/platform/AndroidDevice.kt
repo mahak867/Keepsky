@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
+import app.keepsky.core.model.Coord
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.PickedPhoto
@@ -28,6 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Locale
 
 /** What the screens ask of the phone. Make it in onCreate: Android takes the picker and the permission question only then. */
 class AndroidDevice(private val activity: ComponentActivity, private val alerts: Alerts) : Device {
@@ -73,6 +75,12 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         val page = Uri.parse(url)
         if (page.scheme != "https") return
         open(Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE))
+    }
+
+    override fun openMap(at: Coord, name: String) {
+        // Always with a dot, whatever the phone's language.
+        val spot = String.format(Locale.US, "%.5f,%.5f", at.lat, at.lon)
+        open(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$spot?q=$spot(${Uri.encode(name)})")))
     }
 
     override fun copy(text: String) {

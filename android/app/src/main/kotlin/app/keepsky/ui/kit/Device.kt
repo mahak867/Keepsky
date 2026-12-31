@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import app.keepsky.core.feed.PreparedPhoto
+import app.keepsky.core.model.Coord
 import kotlinx.coroutines.delay
 import java.time.Instant
 
@@ -18,6 +19,8 @@ interface Device {
     fun shareImage(image: ImageBitmap, name: String, text: String)
     /** Opens a page in the browser. Only for addresses written in the app. */
     fun openUrl(url: String)
+    /** Shows a place in whichever map app the person has, under this [name]. */
+    fun openMap(at: Coord, name: String)
     fun copy(text: String)
     /** The phone's own photo picker, which needs no permission. */
     fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit)

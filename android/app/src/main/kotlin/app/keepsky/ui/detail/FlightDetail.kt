@@ -65,6 +65,7 @@ import app.keepsky.ui.kit.Glyph
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.travelFirst
 import kotlinx.coroutines.launch
 import java.time.Instant
 
@@ -147,6 +148,7 @@ fun FlightPane(
             state.problem?.takeIf { !f.isSample && f.source == FlightSource.Live }?.let { p ->
                 item(key = "problem") { Notice(p.message, offline = p.kind == FlightProblem.Kind.Offline) }
             }
+            travelFirst(f, now, state, flights, nav)
             for (card in cards(f, now)) item(key = card) {
                 when (card) {
                     Card.Trouble -> TroubleCard(f)

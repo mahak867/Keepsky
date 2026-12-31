@@ -64,6 +64,7 @@ import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import app.keepsky.core.model.Flight
 import app.keepsky.core.plan.PlanModel
+import app.keepsky.core.travel.ConnectionPlan
 import app.keepsky.ui.detail.FlightPane
 import app.keepsky.ui.globe.Globe
 import app.keepsky.ui.globe.GlobeState
@@ -93,6 +94,7 @@ import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.ConnectionRow
 import java.time.Instant
 
 private const val PAST_SHOWN = 5
@@ -104,7 +106,7 @@ private val TWO_PANES = 840.dp
 fun FlightsHome(flights: FlightsModel, plan: PlanModel, nav: Navigator, bottomInset: Dp, modifier: Modifier = Modifier, feedAvailable: Boolean = true) {
     val state by flights.state.collectAsState()
     val now by rememberNow(60_000)
-    val home = remember(state.flights, now) { HomeList.of(state.flights, now) }
+    val home = remember(state.flights, now, state.settings.citizenship) { HomeList.of(state.flights, now, state.settings.citizenship) }
     val device = LocalDevice.current
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -231,7 +233,7 @@ private fun FlightList(
 }
 
 private fun LazyListScope.flightGroup(
-    key: String, title: String, flights: List<Flight>, now: Instant, actions: FlightActions, known: MutableSet<String>, selected: String?, connections: Map<String, Connection> = emptyMap(),
+    key: String, title: String, flights: List<Flight>, now: Instant, actions: FlightActions, known: MutableSet<String>, selected: String?, connections: Map<String, ConnectionPlan> = emptyMap(),
 ) {
     item(key = "title/$key") { SectionTitle(title, Modifier.padding(start = Space.xs, top = Space.xl, bottom = Space.s)) }
     items(flights.size, key = { flights[it].id }, contentType = { "flight" }) { i ->
@@ -240,9 +242,10 @@ private fun LazyListScope.flightGroup(
         Entrance(f.id, known) {
             Column(Modifier.clip20(i, flights.size)) {
                 FlightRow(f, now, actions, divided = i < flights.lastIndex && connection == null, selected = f.id == selected)
-                if (connection != null) ConnectionLine(
+                if (connection != null) ConnectionRow(
                     connection,
-                    Modifier.background(Keepsky.colors.card).hairline(i < flights.lastIndex, Keepsky.colors.line, start = 68.dp).padding(start = 68.dp, end = Space.l, bottom = 14.dp),
+                    Modifier.background(Keepsky.colors.card).hairline(i < flights.lastIndex, Keepsky.colors.line, start = 68.dp).padding(start = 68.dp, end = Space.l, bottom = Space.xs),
+                    onOpen = { actions.open(connection.next) },
                 )
             }
         }

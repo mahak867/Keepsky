@@ -23,6 +23,14 @@ data class Settings(
     val onboarded: Boolean = false,
     /** Overrides the address built into the app; empty uses the built-in one. */
     val serverUrl: String = "",
+    /** The country whose passport you hold, only to time passport control on a connection. */
+    val citizenship: String = "",
+    /** Minutes you want at the airport before departure, for a flight within a country and across a border. */
+    val bufferDomestic: Int = 90,
+    val bufferInternational: Int = 150,
+    /** Minutes it takes you to each airport, as you typed them, by the airport's code. */
+    val travelMinutes: Map<String, Int> = emptyMap(),
+    val leaveReminder: Boolean = true,
 )
 
 /** Where flight data comes from right now, in words for the screen. */
