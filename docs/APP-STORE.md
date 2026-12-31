@@ -291,7 +291,7 @@ Apple changed the sizes. Its page now asks for the **medium** iPhone size, and f
 | --- | --- | --- | --- |
 | iPhone, medium Dynamic Island (iPhone 17 Pro) | 1206 × 2622 | **Yes** | `ios-tests` with `store_sizes` **off** |
 | iPhone, large Dynamic Island (iPhone 17 Pro Max) | 1320 × 2868 | Yes in practice: without it Apple asks for the older 6.5-inch size | `ios-tests` with `store_sizes` **on** (1290 × 2796 if the runner has only a 15 Pro Max) |
-| iPad 13-inch | 2064 × 2752 | **Yes** | Not made yet, see below |
+| iPad 13-inch | 2064 × 2752 | **Yes** | The same run, `^ipad-` |
 
 The two iPhone sets are the same pictures from two runs: Actions › ios-tests › Run workflow, `screens_only` on, and this in `shots`:
 
@@ -318,7 +318,7 @@ The run's own log still says that App Store Connect refuses 1206 × 2622. That w
 
 Before you upload: the demo flights must be marked as they are in the app, no real airline's name or code may show, every photo in the sample feed must be yours to use, and the picture has to match the build you submit.
 
-**iPad.** The script's `ipad-` shots use an 11-inch iPad, whose size alone isn't enough. For the 13-inch set, change `"Pro 11"` to `"Pro 13"` in the iPad part of `tools/screenshots.sh` and run with `^ipad-`. Use `ipad-01-flights-portrait-dark`, `ipad-03-rights-portrait-light`, `ipad-05-connection-landscape-dark` and `ipad-06-friends-landscape-dark`. Check them by eye.
+**iPad.** With `store_sizes` on, the `ipad-` shots use the 13-inch iPad. Run with `^ipad-`. Use `ipad-01-flights-portrait-dark`, `ipad-03-rights-portrait-light`, `ipad-05-connection-landscape-dark` and `ipad-06-friends-landscape-dark`. Check them by eye.
 
 ## 8. On the day
 

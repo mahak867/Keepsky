@@ -14,6 +14,16 @@ async function signUp(page: Page, who: string): Promise<void> {
   await expect(page.getByText(who)).toBeVisible();
 }
 
+test("a phone app makes and deletes its account at this address, with the key it carries", async ({ request }) => {
+  // What the iPhone app sends: no Origin, no cookie, its own key. Without a key, or from another website, nothing gets in.
+  const key = Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join(""), headers = { authorization: `Bearer ${key}`, "user-agent": "Keepsky-iOS/1.0" }, who = name();
+  const made = await request.put("/v1/social/me", { headers, data: { displayName: who } }); expect(made.ok(), `${made.status()}`).toBe(true);
+  expect(await (await request.get("/v1/social/me", { headers })).text()).toContain(who);
+  expect((await request.put("/v1/social/me", { headers: { "user-agent": "Keepsky-iOS/1.0" }, data: { displayName: who } })).status()).toBe(403);
+  expect((await request.put("/v1/social/me", { headers: { ...headers, origin: "https://example.com" }, data: { displayName: who } })).status()).toBe(403);
+  expect((await request.delete("/v1/social/me", { headers })).ok()).toBe(true);
+});
+
 test("posts a photo and someone else likes and comments on it", async ({ page, browser }) => {
   const who = name(), words = `Sunrise over the wing ${Date.now()}`;
   await signUp(page, who);

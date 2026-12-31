@@ -52,6 +52,8 @@ export function toHtml(md) {
 
 export function page(md, path) {
   const { html, heads } = toHtml(md), title = /^# (.+)$/m.exec(md)[1], other = path === "/privacy" ? ["/support", "Support"] : ["/privacy", "Privacy policy"];
+  // The title and its date stand above the contents on a phone, and beside them on a computer.
+  const at = html.indexOf("\n<", html.indexOf("\n<") + 1);
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -69,9 +71,12 @@ export function page(md, path) {
     <a class="skip" href="#text">Skip to the text</a>
     <header><a class="name" href="/"><img src="/icons/favicon.svg" alt="" width="28" height="28" />Keepsky</a><a href="${other[0]}">${other[1]}</a></header>
     <main id="text">
+      <div class="title">
+${html.slice(0, at)}
+      </div>
       <nav aria-label="On this page"><p>On this page</p><ul>${heads.map(([id, t]) => `<li><a href="#${id}">${inline(t)}</a></li>`).join("")}</ul></nav>
       <article>
-${html}
+${html.slice(at + 1)}
       </article>
     </main>
   </body>

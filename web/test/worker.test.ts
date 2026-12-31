@@ -28,10 +28,10 @@ describe("the web Worker", () => {
   });
   it("lets the phone apps in with the key they carry, and nothing that looks like a browser or has no key", async () => {
     const w = setup(), app = { authorization: `Bearer ${"b".repeat(64)}` };
-    expect((await w.send("/v1/social/me", { method: "PUT", headers: app, body: "{}" })).status).toBe(200);
-    expect(w.seen[0]!.headers.get("authorization")).toBe(app.authorization); expect(w.seen[0]!.method).toBe("PUT"); expect(await w.seen[0]!.text()).toBe("{}");
-    for (const headers of [{ ...app, origin: "https://evil.example" }, { ...app, "sec-fetch-site": "cross-site" }, { authorization: "Bearer guess" }, { cookie: `__Host-contrail=${KEY}` }]) expect((await w.send("/v1/social/me", { method: "PUT", headers, body: "{}" })).status).toBe(403);
-    for (const p of ["/v1/mod/review", "/v1/jobs/lease", "/session", "/v1/pay/stripe"]) expect((await w.send(p, { method: "POST", headers: app, body: "{}" })).status).toBeGreaterThan(402);
+    expect((await w.send("/v1/social/me", { method: "DELETE", headers: app })).status).toBe(200);
+    expect(w.seen[0]!.headers.get("authorization")).toBe(app.authorization); expect(w.seen[0]!.method).toBe("DELETE");
+    for (const headers of [{ ...app, origin: "https://evil.example" }, { ...app, "sec-fetch-site": "cross-site" }, { authorization: "Bearer guess" }, { cookie: `__Host-contrail=${KEY}` }]) expect((await w.send("/v1/social/me", { method: "DELETE", headers })).status).toBe(403);
+    for (const p of ["/v1/mod/review", "/v1/jobs/lease", "/session", "/v1/pay/stripe"]) expect((await w.send(p, { method: "POST", headers: app })).status, p).toBeGreaterThan(402);
     expect(w.seen).toHaveLength(1);
   });
   it("keeps the moderator's, helper's and payment routes out of the browser", async () => { const w = setup(); for (const p of ["/v1/mod/queue", "/v1/jobs/lease", "/v1/pay/stripe"]) expect((await w.send(p)).status).toBe(404); expect(w.seen).toHaveLength(0); });

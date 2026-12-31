@@ -182,13 +182,15 @@ else
 fi
 
 # iPad: the split view, with the flights list and the open flight side by side, in portrait and landscape.
+# The App Store wants the 13-inch size, so STORE_SIZES=true takes these on that one.
 echo "iPad simulators on this runner:"
 xcrun simctl list devices available | grep -i "ipad" || true
 IPAD=$(xcrun simctl list devices available -j | python3 -c '
-import json, sys
+import json, os, sys
 d = json.load(sys.stdin)["devices"]
 c = [x for r, v in sorted(d.items(), reverse=True) if "iOS" in r for x in v if x["name"].startswith("iPad")]
-pick = [x for x in c if "Pro 11" in x["name"]] or [x for x in c if "Air 11" in x["name"]] or [x for x in c if "11" in x["name"]] or c
+big = [x for x in c if "Pro 13" in x["name"]] if os.environ.get("STORE_SIZES") == "true" else []
+pick = big or [x for x in c if "Pro 11" in x["name"]] or [x for x in c if "Air 11" in x["name"]] or [x for x in c if "11" in x["name"]] or c
 print(pick[0]["udid"] if pick else "")
 ')
 if [ -n "${SHOTS:-}" ] && ! [[ "ipad-" =~ $SHOTS ]]; then
