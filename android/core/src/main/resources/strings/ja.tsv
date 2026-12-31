@@ -686,10 +686,10 @@ Long Hauler	長距離派
 Long Way Round	遠回りの旅
 Long haul	長距離
 Longest flight	最長フライト
-Look	外観
 Look at what %@ asks	%@の依頼を見る
 Look it up instead	代わりに検索する
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	地図アプリで%@までの行き方を調べ、所要時間を入力してください。出発前に空港で%@過ごせるように、出発する時刻をKeepskyが計算します。
+Look##open	見る
 Looks up %@ flight for live times. Each one uses your flight-data key.	%@便のリアルタイム時刻を検索します。1便ごとにフライトデータのキーを使います。
 Looks up %@ flights for live times. Each one uses your flight-data key.	%@便のリアルタイム時刻を検索します。1便ごとにフライトデータのキーを使います。
 Lounge	ラウンジ
@@ -870,6 +870,7 @@ Post deleted.	投稿を削除しました。
 Post photo	投稿
 Post to feed	フィードに投稿
 Post your own photos from your own flights.	自分のフライトで自分が撮った写真を投稿してください。
+Post##one post	投稿
 Posting as %@. Everyone on the feed can see it.	%@として投稿します。フィードの全員が見られます。
 Posting…	投稿中…
 Posts	投稿

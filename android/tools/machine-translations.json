@@ -2113,6 +2113,14 @@
    "hi": "अपने मैप ऐप में %@ का रास्ता देखें और लिखें कि कितना समय लगता है। Keepsky बताएगा कि कब निकलना है, उड़ान से पहले हवाई अड्डे पर %@ रखते हुए।",
    "zh-Hans": "在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。"
   },
+  "Look##open": {
+   "es": "Ver",
+   "fr": "Voir",
+   "de": "Ansehen",
+   "ja": "見る",
+   "hi": "देखें",
+   "zh-Hans": "查看"
+  },
   "Looks up %@ flight for live times. Each one uses your flight-data key.": {
    "es": "Busca las horas en vivo de %@ vuelo. Cada uno usa tu clave de datos de vuelo.",
    "fr": "Recherche les horaires en direct de %@ vol. Chacun utilise votre clé de données de vol.",
@@ -2736,6 +2744,14 @@
    "ja": "フィードに投稿",
    "hi": "फ़ीड में पोस्ट करें",
    "zh-Hans": "发布到动态"
+  },
+  "Post##one post": {
+   "es": "Publicación",
+   "fr": "Publication",
+   "de": "Beitrag",
+   "ja": "投稿",
+   "hi": "पोस्ट",
+   "zh-Hans": "帖子"
   },
   "Posting as %@. Everyone on the feed can see it.": {
    "es": "Publicas como %@. Todo el feed puede verlo.",

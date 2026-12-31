@@ -1,6 +1,7 @@
 package app.keepsky.ui.travel
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,6 +26,7 @@ import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.kit.SoftButton
+import app.keepsky.ui.kit.fitWords
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
 
@@ -43,7 +45,7 @@ fun RightsCard(f: Flight, modifier: Modifier = Modifier) {
                 Text(finding.regime.title, style = MaterialTheme.typography.bodySmall, color = c.muted)
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                     Icon(if (finding.amount == null) Icons.Rounded.VerifiedUser else Icons.Rounded.Payments, null, Modifier.padding(top = 1.dp).size(22.dp), tint = if (finding.amount == null) c.sky else c.warn)
-                    Text(finding.headline, style = Keepsky.type.figure, color = if (finding.amount == null) c.ink else c.warn)
+                    BoxWithConstraints { Text(finding.headline, style = fitWords(finding.headline, Keepsky.type.figure, maxWidth), color = if (finding.amount == null) c.ink else c.warn) }
                 }
                 for (item in finding.items) Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                     Text("•", style = MaterialTheme.typography.bodyMedium, color = c.muted)

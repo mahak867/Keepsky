@@ -175,7 +175,7 @@ fun StatusPill(text: String, tint: Color, icon: ImageVector?, modifier: Modifier
         horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(14.dp), tint = shown)
-        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = shown, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = shown, maxLines = if (LocalDensity.current.fontScale >= 1.4f) 2 else 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -195,7 +195,7 @@ fun Beside(side: @Composable () -> Unit, modifier: Modifier = Modifier, lines: I
     val start = first.measure(room.copy(minWidth = 0, minHeight = 0, maxWidth = if (fits) left.coerceAtLeast(0) else room.maxWidth))
     if (fits) {
         val height = maxOf(start.height, end.height)
-        layout(room.maxWidth, height) { start.placeRelative(0, (height - start.height) / 2); end.placeRelative(room.maxWidth - end.width, (height - end.height) / 2) }
+        layout(room.maxWidth, height) { start.placeRelative(0, (height - start.height) / 2); end.placeRelative(room.maxWidth - end.width, (height - end.height + 1) / 2) }
     } else layout(room.maxWidth, start.height + gap / 2 + end.height) { start.placeRelative(0, 0); end.placeRelative(0, start.height + gap / 2) }
 }
 
@@ -209,6 +209,12 @@ fun fitWords(text: String, style: TextStyle, room: Dp, whole: Boolean = false): 
         val share = with(density) { room.toPx() } / maxOf(widest, 1)
         if (share >= 1f) style else style.copy(fontSize = style.fontSize * maxOf(share * 0.98f, 0.7f))
     }
+}
+
+/** A heading that gets smaller rather than break a word. */
+@Composable
+fun Heading(text: String, style: TextStyle, modifier: Modifier = Modifier) = BoxWithConstraints(modifier) {
+    Text(text, Modifier.semantics { heading() }, style = fitWords(text, style, maxWidth), color = Keepsky.colors.ink)
 }
 
 /** Marks everything made up. Never leave it off sample data. */

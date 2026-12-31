@@ -69,6 +69,7 @@ import app.keepsky.core.keepsake.PassFacts
 import app.keepsky.core.model.Flight
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.Glyph
+import app.keepsky.ui.kit.Heading
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.PrimaryButton
@@ -95,7 +96,7 @@ fun PassCard(f: Flight, now: Instant, onOpen: () -> Unit) {
                 Canvas(Modifier.offset(y = 14.dp).requiredSize(76.dp, 76.dp / PASS_ASPECT).graphicsLayer { rotationZ = -5f }) { drawPass(facts, letters) }
             }
             Column(Modifier.weight(1f).padding(vertical = 14.dp)) {
-                Text(tr("Keepsake pass"), style = MaterialTheme.typography.titleMedium, color = c.ink)
+                Heading(tr("Keepsake pass"), MaterialTheme.typography.titleMedium)
                 Text(
                     if (facts.stamp == null) tr("It follows this flight, and gets a stamp when you land.") else tr("Stamped on arrival. Yours to keep or share."),
                     style = MaterialTheme.typography.bodySmall, color = c.muted,

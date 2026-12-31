@@ -686,10 +686,10 @@ Long Hauler	Largo recorrido
 Long Way Round	La vuelta larga
 Long haul	Largo radio
 Longest flight	Vuelo más largo
-Look	Aspecto
 Look at what %@ asks	Mira lo que pide %@
 Look it up instead	Mejor búscalo
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Busca el camino a %@ en tu app de mapas y escribe cuánto se tarda. Keepsky calcula cuándo salir, con %@ en el aeropuerto antes de la salida.
+Look##open	Ver
 Looks up %@ flight for live times. Each one uses your flight-data key.	Busca las horas en vivo de %@ vuelo. Cada uno usa tu clave de datos de vuelo.
 Looks up %@ flights for live times. Each one uses your flight-data key.	Busca las horas en vivo de %@ vuelos. Cada uno usa tu clave de datos de vuelo.
 Lounge	Sala VIP
@@ -870,6 +870,7 @@ Post deleted.	Publicación eliminada.
 Post photo	Publicar
 Post to feed	Publicar en el feed
 Post your own photos from your own flights.	Publica tus propias fotos de tus propios vuelos.
+Post##one post	Publicación
 Posting as %@. Everyone on the feed can see it.	Publicas como %@. Todo el feed puede verlo.
 Posting…	Publicando…
 Posts	Publicaciones

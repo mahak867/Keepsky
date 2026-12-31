@@ -57,6 +57,7 @@ import app.keepsky.core.plan.PlanModel
 import app.keepsky.core.plan.PlanState
 import app.keepsky.core.plan.PlayOffer
 import app.keepsky.core.plan.PremiumFeature
+import app.keepsky.ui.kit.Heading
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.Notice
 import app.keepsky.ui.kit.PillButton
@@ -109,7 +110,7 @@ fun PremiumScreen(plan: PlanModel, nav: Navigator) {
             }
             state.answer?.takeIf { state.premium }?.let { a -> item(key = "yours") { YourPlan(a, plan) } }
             if (sells) item(key = "lead") {
-                Text(tr("See a delay coming"), Modifier.semantics { heading() }, style = Keepsky.type.title, color = c.ink)
+                Heading(tr("See a delay coming"), Keepsky.type.title)
             }
             item(key = "adds") { Adds() }
             item(key = "free") {

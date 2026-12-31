@@ -74,6 +74,13 @@ class LanguagesTest {
         assertEquals("在 DEL 2 小时", tr("%@ at %@", "2 小时", "DEL"))
     }
 
+    @Test fun `sentences end as their language ends them`() {
+        val said = listOf("A", "B!", "")
+        speak("en-US"); assertEquals("A. B!", sentences(said))
+        speak("ja-JP"); assertEquals("A。B!", sentences(said))
+        speak("hi-IN"); assertEquals("A। B!", sentences(said))
+    }
+
     @Test fun `a word with two meanings`() {
         speak("en-GB")
         assertEquals("Closed", tr("Closed##window blind"))

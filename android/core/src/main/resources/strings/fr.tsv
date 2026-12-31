@@ -686,10 +686,10 @@ Long Hauler	Long-courrier
 Long Way Round	Le grand tour
 Long haul	Long-courrier
 Longest flight	Vol le plus long
-Look	Apparence
 Look at what %@ asks	Voir ce que demande %@
 Look it up instead	Le rechercher plutôt
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Cherchez le trajet vers %@ dans votre app de cartes et saisissez sa durée. Keepsky calcule quand partir, avec %@ à l'aéroport avant le départ.
+Look##open	Voir
 Looks up %@ flight for live times. Each one uses your flight-data key.	Recherche les horaires en direct de %@ vol. Chacun utilise votre clé de données de vol.
 Looks up %@ flights for live times. Each one uses your flight-data key.	Recherche les horaires en direct de %@ vols. Chacun utilise votre clé de données de vol.
 Lounge	Salon
@@ -870,6 +870,7 @@ Post deleted.	Publication supprimée.
 Post photo	Publier
 Post to feed	Publier dans le fil
 Post your own photos from your own flights.	Publiez vos propres photos de vos propres vols.
+Post##one post	Publication
 Posting as %@. Everyone on the feed can see it.	Vous publiez en tant que %@. Tout le fil peut voir.
 Posting…	Publication…
 Posts	Publications

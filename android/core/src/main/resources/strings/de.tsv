@@ -686,10 +686,10 @@ Long Hauler	Langstreckler
 Long Way Round	Der lange Weg
 Long haul	Langstrecke
 Longest flight	Längster Flug
-Look	Aussehen
 Look at what %@ asks	Ansehen, was %@ möchte
 Look it up instead	Stattdessen suchen
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Sieh in deiner Karten-App nach dem Weg nach %@ und gib ein, wie lange er dauert. Keepsky berechnet, wann du losmusst, mit %@ am Flughafen vor dem Abflug.
+Look##open	Ansehen
 Looks up %@ flight for live times. Each one uses your flight-data key.	Sucht Live-Zeiten für %@ Flug. Jeder nutzt deinen Flugdaten-Schlüssel.
 Looks up %@ flights for live times. Each one uses your flight-data key.	Sucht Live-Zeiten für %@ Flüge. Jeder nutzt deinen Flugdaten-Schlüssel.
 Lounge	Lounge
@@ -870,6 +870,7 @@ Post deleted.	Beitrag gelöscht.
 Post photo	Posten
 Post to feed	Im Feed posten
 Post your own photos from your own flights.	Poste nur eigene Fotos von deinen eigenen Flügen.
+Post##one post	Beitrag
 Posting as %@. Everyone on the feed can see it.	Du postest als %@. Alle im Feed können es sehen.
 Posting…	Wird gepostet …
 Posts	Beiträge

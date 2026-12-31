@@ -686,10 +686,10 @@ Long Hauler	长途飞行家
 Long Way Round	远行者
 Long haul	远程
 Longest flight	最长航班
-Look	外观
 Look at what %@ asks	查看 %@ 的请求
 Look it up instead	改为查询
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。
+Look##open	查看
 Looks up %@ flight for live times. Each one uses your flight-data key.	将查询 %@ 个航班的实时时间。每次都会使用你的航班数据密钥。
 Looks up %@ flights for live times. Each one uses your flight-data key.	将查询 %@ 个航班的实时时间。每次都会使用你的航班数据密钥。
 Lounge	贵宾厅
@@ -870,6 +870,7 @@ Post deleted.	帖子已删除。
 Post photo	发照片
 Post to feed	发布到动态
 Post your own photos from your own flights.	请发布你自己在自己的航班上拍的照片。
+Post##one post	帖子
 Posting as %@. Everyone on the feed can see it.	以 %@ 的身份发布。动态中的所有人都能看到。
 Posting…	正在发布…
 Posts	帖子

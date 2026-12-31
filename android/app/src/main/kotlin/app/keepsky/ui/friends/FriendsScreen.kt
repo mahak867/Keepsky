@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -110,7 +112,7 @@ private fun FriendRow(f: Friend, nav: Navigator, onCompare: () -> Unit) {
     }
     val open = { nav.open(if (f.comparing == Comparing.On) Screen.Compare(f.id) else Screen.Friend(f.id)) }
     val button: (@Composable () -> Unit)? = when (f.comparing) {
-        Comparing.Asks -> ({ PillButton(tr("Look"), onCompare, description = tr("Look at what %@ asks", f.firstName)) })
+        Comparing.Asks -> ({ PillButton(tr("Look##open"), onCompare, description = tr("Look at what %@ asks", f.firstName)) })
         Comparing.Off -> ({ PillButton(tr("Compare"), onCompare, tint = Keepsky.colors.ink, description = tr("Compare with %@", f.firstName)) })
         else -> null
     }
@@ -125,6 +127,7 @@ private fun FriendRow(f: Friend, nav: Navigator, onCompare: () -> Unit) {
 }
 
 /** People who used your link or code. Nobody is added before you say yes. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Requests(requests: List<FriendRequest>, actions: FeedActions, modifier: Modifier = Modifier) {
     val friends = LocalFriends.current
@@ -149,7 +152,7 @@ private fun Requests(requests: List<FriendRequest>, actions: FeedActions, modifi
                 if (maxWidth >= 320.dp && !largeText) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xs)) { line(Modifier.weight(1f)); buttons() }
                 else Column {
                     line(Modifier.fillMaxWidth())
-                    Row(Modifier.padding(start = if (largeText) 0.dp else 58.dp), horizontalArrangement = Arrangement.spacedBy(Space.xs)) { buttons() }
+                    FlowRow(Modifier.padding(start = if (largeText) 0.dp else 58.dp), horizontalArrangement = Arrangement.spacedBy(Space.xs)) { buttons() }
                 }
             }
         }
