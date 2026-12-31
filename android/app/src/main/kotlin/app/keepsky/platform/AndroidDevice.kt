@@ -57,9 +57,15 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
 
     private val allowed = mutableStateOf(alerts.allowed)
     override val alertsAllowed: State<Boolean> get() = allowed
+    private val lockScreen = LockScreen(activity)
+    private val countdown = mutableStateOf(lockScreen.allowed)
+    override val countdownAllowed: State<Boolean> get() = countdown
 
     /** Notifications can be switched on or off in the phone's settings while the app is away. */
-    fun returned() { allowed.value = alerts.allowed }
+    fun returned() {
+        allowed.value = alerts.allowed
+        countdown.value = lockScreen.allowed
+    }
 
     override fun shareText(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
@@ -136,6 +142,9 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         }
     }
 
+    /** Only what is surely empty: the person may have picked an older file to write over. */
+    private fun isEmpty(uri: Uri): Boolean = runCatching { activity.contentResolver.openFileDescriptor(uri, "r")?.use { it.statSize == 0L } }.getOrNull() == true
+
     private fun save(uri: Uri?) {
         val wanted = toSave
         toSave = null
@@ -143,7 +152,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         activity.lifecycleScope.launch {
             val saved = withContext(Dispatchers.IO) {
                 // Gone when the system closed the app meanwhile. The empty file it made then is of no use to anyone.
-                if (wanted == null) false.also { runCatching { DocumentsContract.deleteDocument(activity.contentResolver, uri) } }
+                if (wanted == null) false.also { if (isEmpty(uri)) runCatching { DocumentsContract.deleteDocument(activity.contentResolver, uri) } }
                 else runCatching { checkNotNull(activity.contentResolver.openOutputStream(uri, "wt")).use { it.write(wanted.first.toByteArray()) } }.isSuccess
             }
             wanted?.second?.invoke(saved)

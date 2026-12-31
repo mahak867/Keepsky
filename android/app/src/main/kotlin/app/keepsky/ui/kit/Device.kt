@@ -41,6 +41,8 @@ interface Device {
     fun requestAlerts(onResult: (AlertsAnswer) -> Unit)
     fun openAlertSettings()
     val alertsAllowed: State<Boolean>
+    /** The countdown is a kind of its own in the phone's settings, and can be off there while alerts are on. */
+    val countdownAllowed: State<Boolean> get() = alertsAllowed
     /** What this device calls itself, for the list of linked devices. */
     val deviceName: String
     fun tap(kind: Tap = Tap.Light)

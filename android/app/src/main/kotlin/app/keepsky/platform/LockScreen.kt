@@ -59,8 +59,9 @@ class LockScreen(private val context: Context) {
             .setDeleteIntent(GlanceReceiver.gone(context, card.flightId, until))
             .setTimeoutAfter(maxOf(1_000, Duration.between(now, until).toMillis()))
             .setCategory(NotificationCompat.CATEGORY_STATUS)
-            // Gate, times and seat, as on the iPhone. Never the booking code.
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            // Gate, times and seat, as on the iPhone, and never the booking code. A phone set to hide what is private shows only the clock.
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(locked(card, to))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setAutoCancel(false)
@@ -70,6 +71,13 @@ class LockScreen(private val context: Context) {
         if (live) live(builder, card, to) else drawn(builder, card, to)
         return builder.build()
     }
+
+    /** No flight, route, gate or seat: anyone can read a locked phone. */
+    private fun locked(card: CountdownCard, to: Instant?): Notification = NotificationCompat.Builder(context, CHANNEL)
+        .setSmallIcon(R.drawable.ic_notification).setColor(context.getColor(R.color.light_route))
+        .setContentTitle(if (to != null) card.label else tr("Countdown")).setContentText(tr("Unlock your phone to see it."))
+        .apply { if (to != null) setWhen(to.toEpochMilli()).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true) else setShowWhen(false) }
+        .build()
 
     /** Needs its title, its text and the phone's own style: a Live Update may not bring its own views. */
     private fun live(builder: NotificationCompat.Builder, card: CountdownCard, to: Instant?) {
@@ -153,7 +161,6 @@ class LockScreen(private val context: Context) {
             setSound(null, null)
             enableVibration(false)
             setShowBadge(false)
-            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
     }
 }

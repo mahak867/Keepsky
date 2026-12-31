@@ -142,22 +142,25 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
         problem = null
         scope.launch {
             try {
-                val chosen = picked.sorted().map { whole(it, list[it]) }
-                val made = chosen.map { it to Import.resolve(it, flights, today, canLookUp) }
-                val ready = made.mapNotNull { it.second }
-                val one = ready.singleOrNull()?.let(flights::add)
-                if (one == null && ready.isNotEmpty()) flights.addAll(ready)
-                val missed = made.filter { it.second == null }.map { it.first }
-                if (missed.isEmpty()) {
+                // What needs no lookup goes in at once, and each looked-up flight as it comes, so leaving halfway loses none.
+                val (slow, quick) = picked.sorted().map { it to whole(it, list[it]) }.partition { Import.state(it.second, today, canLookUp) == Import.State.LookUp }
+                val done = HashSet<Int>()
+                var one: String? = null
+                val ready = quick.mapNotNull { (i, f) -> Import.resolve(f, flights, today, canLookUp)?.also { done += i } }
+                if (ready.size == 1) one = flights.add(ready[0]) else if (ready.isNotEmpty()) flights.addAll(ready)
+                for ((i, f) in slow) Import.resolve(f, flights, today, canLookUp)?.let { one = flights.add(it); done += i }
+                val missed = slow.size + quick.size - done.size
+                if (missed == 0) {
                     device.tap(Device.Tap.Success)
                     ImportInbox.item = null
-                    if (one != null) nav.replace(Screen.FlightDetail(one)) else nav.back()
+                    one?.takeIf { done.size == 1 }?.let { nav.replace(Screen.FlightDetail(it)) } ?: nav.back()
                 } else {
                     device.tap(Device.Tap.Warning)
-                    found = missed
-                    times = emptyMap()
+                    val left = list.indices.filter { it !in done }
+                    found = left.map { list[it] }
+                    times = left.withIndex().mapNotNull { (now, was) -> times[was]?.let { now to it } }.toMap()
                     picked = emptySet()
-                    problem = trCount(missed.size, "%@ flight couldn't be found. Check the number and the day, or add it by hand.", "%@ flights couldn't be found. Check the numbers and the days, or add them by hand.")
+                    problem = trCount(missed, "%@ flight couldn't be found. Check the number and the day, or add it by hand.", "%@ flights couldn't be found. Check the numbers and the days, or add them by hand.")
                 }
             } finally {
                 busy = false

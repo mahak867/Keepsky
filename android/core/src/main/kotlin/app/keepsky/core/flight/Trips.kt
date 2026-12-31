@@ -34,12 +34,16 @@ object FlightPick {
 
     /** In the air first, then the next to leave, then one that landed in the last six hours. */
     fun featured(flights: List<Flight>, now: Instant): Flight? {
-        flights.firstOrNull { val p = FlightClock.phase(it, now); p.hasDeparted && !p.isFinished }?.let { return it }
+        flights.firstOrNull { val p = FlightClock.phase(it, now); p.hasDeparted && !p.isFinished || isDivertedNow(it, now) }?.let { return it }
         flights.filter { it.arrival.best > now && it.phase != FlightPhase.Cancelled && it.phase != FlightPhase.Diverted }
             .minByOrNull { it.departure.best }?.let { return it }
         return flights.filter { it.phase != FlightPhase.Cancelled && it.arrival.best <= now && Duration.between(it.arrival.best, now) < JUST_LANDED }
             .maxByOrNull { it.arrival.best }
     }
+
+    /** On the way to another airport, or just there. That is when you look at it most. */
+    private fun isDivertedNow(f: Flight, now: Instant): Boolean =
+        f.phase == FlightPhase.Diverted && f.departure.best <= now && now < FlightClock.landing(f) + Duration.ofHours(1)
 
     /** Flights a widget can be told to follow: in the air, then the ones to come, then what landed in the last two days, newest first. */
     fun pickable(flights: List<Flight>, now: Instant): List<Flight> {
