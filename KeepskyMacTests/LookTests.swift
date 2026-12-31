@@ -41,14 +41,29 @@ import SwiftUI
         }
     }
 
-    /// The whole window in black, with the list beside an open flight.
+    /// The whole window in black, with the list beside an open flight. The glass of the list is drawn by the window
+    /// server, which a drawing of the view leaves blank, so the window stays up until the workflow has photographed the
+    /// screen (it takes the picture when "mac-hold" appears, and removes it). Without it, the test goes on after a while.
     func testTheWindowDraws() async throws {
         let store = MacStore(), flights = WidgetSample.today(now: Date())
         for f in flights { store.add(f) }
         defer { for f in flights { store.removeLocal(f.id) } }
         store.selectedID = flights[1].id
-        try show("mac-window", try await draw(MainWindowView().environmentObject(store).macLook(), CGSize(width: 1040, height: 760), dark: true))
         try show("mac-settings", try await draw(MacSettingsView().environmentObject(store).macLook(), CGSize(width: 480, height: 620), dark: true))
+        let window = NSWindow(contentRect: CGRect(x: 40, y: 60, width: 1040, height: 700), styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
+        window.title = "Keepsky"
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: MainWindowView().environmentObject(store).macLook())
+        window.level = .floating
+        window.makeKeyAndOrderFront(nil)
+        NSApplication.shared.activate()
+        defer { window.close() }
+        try await Task.sleep(nanoseconds: 3_000_000_000)
+        XCTAssertEqual(window.contentView?.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]), .darkAqua, "Black is the look nobody has to pick")
+        let hold = FileManager.default.temporaryDirectory.appendingPathComponent("mac-hold")
+        try Data().write(to: hold)
+        for _ in 0..<20 where FileManager.default.fileExists(atPath: hold.path) { try await Task.sleep(nanoseconds: 500_000_000) }
+        try? FileManager.default.removeItem(at: hold)
     }
 
     func testThePassDraws() async throws {
