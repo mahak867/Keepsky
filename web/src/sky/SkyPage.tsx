@@ -36,6 +36,8 @@ const spotOf = (a: AirportRef): Spot => ({ lat: a.lat, lon: a.lon, name: `${a.ci
 
 /** Why this device got the round chart, kept until the tab is closed so later visits go straight to it. */
 type Why = "slow" | "none";
+/** Chrome and its relatives draw 3D in a process of their own, so a slow picture leaves the page free. Elsewhere, without a graphics card, the page would stand still. */
+const drawsApart = (): boolean => /Chrome\//.test(navigator.userAgent);
 const KEPT_WHY = "keepsky.sky.chart", whyKept = (): Why | null => { try { const w = sessionStorage.getItem(KEPT_WHY); return w === "slow" || w === "none" ? w : null; } catch { return null; } }, keepWhy = (w: Why | null): void => { try { if (w) sessionStorage.setItem(KEPT_WHY, w); else sessionStorage.removeItem(KEPT_WHY); } catch { /* it is tried again next time */ } };
 
 export default function SkyPage(): ReactElement {
@@ -66,7 +68,7 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
-  const pack = useMemo(() => groundAt(spot), [spot]), [chart, setChart] = useState(whyKept), [insist, setInsist] = useState(false), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
+  const pack = useMemo(() => groundAt(spot), [spot]), [chart, setChart] = useState(() => whyKept() ?? (hasGraphicsCard() || drawsApart() ? null : "slow")), [insist, setInsist] = useState(false), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
   const scene = chart === null;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 

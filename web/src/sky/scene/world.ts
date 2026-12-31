@@ -18,7 +18,7 @@ export interface Shot { sun: { bearing: number; up: number }; kind?: "clear" | "
 export interface Seen { id: string; x: number; y: number; /** Half its size on the screen. */ r: number; behind: boolean }
 /** Kilometres from the middle to the edge of the wide land, of the sharp land, and of the clouds. */
 const HALF = 110, INNER = 26, CLOUDS = 80, DEG = Math.PI / 180;
-const pixel = (t: Texture, srgb: boolean) => { t.colorSpace = srgb ? SRGBColorSpace : LinearSRGBColorSpace; t.wrapS = t.wrapT = ClampToEdgeWrapping; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; return t; };
+const pixel = (t: Texture, srgb: boolean, fine = 8) => { t.colorSpace = srgb ? SRGBColorSpace : LinearSRGBColorSpace; t.wrapS = t.wrapT = ClampToEdgeWrapping; t.anisotropy = fine; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; return t; };
 
 /** A small picture of soft noise that repeats, made here so nothing has to be downloaded. */
 function noisePicture(n = 256): DataTexture {
@@ -59,7 +59,9 @@ export class World {
   private whole: WebGLRenderTarget | null = null; private pane: Pane;
   /** Which way is down on the glass. */ get lean() { return this.pane.lean; } set lean(to) { this.pane.lean = to; }
   constructor(canvas: HTMLCanvasElement, private pack: Pack, private calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}, /** Starts with a picture now and then, not a moving one. */ gentle = false, /** The person asked for it, however slow. */ private insist = false) {
-    this.gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    this.gl = new WebGLRenderer({ canvas, antialias: !gentle, alpha: true, powerPreference: "high-performance" });
+    // Asking whether each shader is right holds the whole page up until it is made.
+    this.gl.debug.checkShaderErrors = import.meta.env.DEV;
     this.gl.toneMapping = NeutralToneMapping; this.gl.toneMappingExposure = 1.02; this.pm = new PMREMGenerator(this.gl);
     const noise = noisePicture(), blank = new DataTexture(new Uint8Array([60, 66, 62, 255]), 1, 1); blank.needsUpdate = true; const flat0 = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); flat0.needsUpdate = true;
     this.u = {
@@ -77,7 +79,7 @@ export class World {
     const load = new TextureLoader(), get = (url: string, put: (t: Texture) => void) => load.loadAsync(url).then((t) => { put(t); this.ask(); });
     const { far, near, high, world } = pack;
     void Promise.all(world ? [cutOut(world, HALF).then((c) => { if (this.ended) return; u.far_.value = u.near_.value = pixel(new CanvasTexture(c), true); u.inner.value = 0.001; this.ask(); })]
-      : far && near && high ? [get(far, (t) => { u.far_.value = pixel(t, true); }), get(near, (t) => { u.near_.value = pixel(t, true); }), get(high, (t) => { u.high.value = pixel(t, false); })] : []).then(() => this.ready(), () => this.ready());
+      : far && near && high ? [get(far, (t) => { u.far_.value = pixel(t, true, this.rest ? 1 : 8); }), get(near, (t) => { u.near_.value = pixel(t, true, this.rest ? 1 : 8); }), get(high, (t) => { u.high.value = pixel(t, false); })] : []).then(() => this.ready(), () => this.ready());
     canvas.addEventListener("webglcontextrestored", () => this.ask());
   }
   private sheets(count = 11): BufferGeometry {
@@ -109,7 +111,7 @@ export class World {
     this.sun.position.copy(u.sunAt.value).multiplyScalar(100); this.sun.color.setRGB(...l.sun); this.sun.intensity = l.power; this.sky.color.setRGB(...l.zenith).lerp(new Color().setRGB(...l.horizon), 0.6); this.sky.groundColor.set(0x3b3a30); this.sky.intensity = l.fill * 0.9;
     const t = this.pane.u; t.tint.value.setRGB(...l.horizon).multiplyScalar(0.75).convertLinearToSRGB(); t.lean.value.set(Math.max(-0.5, Math.min(0.5, 0.08 + s.wind.kmh / 220)), 1);
     this.hang(); const key = `${Math.round(s.sun.up)}|${Math.round(s.sun.bearing / 4)}|${s.rain.toFixed(1)}|${fog}`;
-    if (key !== this.envFor) { this.envFor = key; const air = new Scene(), d = new Mesh(this.dome.geometry, this.dome.material); d.frustumCulled = false; air.add(d); this.env?.dispose(); this.env = this.pm.fromScene(air, 0.01, 0.1, 900); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill; }
+    if (key !== this.envFor) { this.envFor = key; const air = new Scene(), d = new Mesh(this.dome.geometry, this.dome.material); d.frustumCulled = false; air.add(d); this.env?.dispose(); this.env = this.pm.fromScene(air, 0.01, 0.1, 900, { size: this.rest ? 64 : 256 }); this.scene.environment = this.env.texture; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill; }
     // By night a plane still catches a little moonlight, or nobody could see it.
     const dark = 1 - Math.min(1, l.power / 0.7); this.sun.intensity += dark * 0.9; if (dark > 0) this.sun.color.lerp(new Color(0xbfd2ff), dark); this.sky.intensity += dark * 0.55; this.scene.environmentIntensity = 0.9 + 0.5 * l.fill + dark * 0.9;
     // The lights come on as the sun goes. Their picture is fetched the first time it is dark.
@@ -166,14 +168,14 @@ export class World {
   }
   /** Asks for a new picture. `hand` is for what the person does, which can't wait long. */
   ask(hand = false): void {
-    if (this.ended || this.frame) return;
+    if (this.ended || this.frame || this.waiting) return;
     const wait = this.rest?.wait(performance.now(), hand) ?? 0;
     if (hand) { clearTimeout(this.later); this.later = undefined; }
     if (wait > 0) this.later ??= setTimeout(() => { this.later = undefined; if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }, wait);
     else this.frame = requestAnimationFrame(this.now);
   }
   private rest: Rest | null = null; private later: ReturnType<typeof setTimeout> | undefined;
-  private settle(): void { this.rest = new Rest(); this.calm = true; }
+  private settle(): void { this.rest = new Rest(); this.calm = true; const all = this.clouds.geometry; this.clouds.geometry = this.sheets(5); all.dispose(); }
   wipe(x: number, y: number): void { this.pane.wet?.wipe(x, y); this.ask(true); }
   private pace = new Pace();
   /** Does what the pace asks for. True when this frame is over. */
@@ -185,7 +187,7 @@ export class World {
     return false;
   }
   private now = (): void => {
-    this.frame = 0; if (this.ended) return;
+    this.frame = 0; if (this.ended || this.waiting) return;
     const t = performance.now();
     if (!this.calm && !this.pace.starting && this.heed(this.pace.took(t - this.last), t)) return;
     const dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
@@ -198,11 +200,24 @@ export class World {
     }
     this.onDraw?.(seen);
     if (this.rest) {
-      if (this.rest.timing) { this.wholeFrame(); if (this.heed(this.rest.timed(performance.now() - t), t)) return; if (this.rest.timing) { this.rest.done(performance.now()); this.ask(); return; } }
+      if (this.rest.timing) { this.timeIt(this.rest, t); return; }
       this.rest.done(performance.now());
     }
     if (!this.calm && !document.hidden) this.ask();
   };
+  /** Waits for a picture to be really drawn without holding up the page, then asks for the next one. */
+  private timeIt(rest: Rest, from: number): void {
+    const gl = this.gl.getContext() as WebGL2RenderingContext, sign = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); this.waiting = true;
+    const look = () => {
+      if (this.ended) return;
+      if (sign && !gl.isContextLost() && gl.getSyncParameter(sign, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - from < 15_000) { this.later = setTimeout(look, 30); return; }
+      if (sign) gl.deleteSync(sign);
+      this.waiting = false; this.later = undefined; if (this.heed(rest.timed(performance.now() - from), from)) return;
+      rest.done(performance.now()); this.ask();
+    };
+    this.later = setTimeout(look, 30);
+  }
+  /** A picture is being timed, and nothing else is asked for until it is there. */ private waiting = false;
   private wholeFrame(): void { const gl = this.gl.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
   /** One picture for the list, drawn in a corner of the canvas and copied out before the sky is drawn over it. */
   private portrait(): void {

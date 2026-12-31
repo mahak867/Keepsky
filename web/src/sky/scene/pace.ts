@@ -5,7 +5,10 @@ export class Pace {
   private last: number[] = [];
   /** One of the first frames, timed until it was really drawn. */
   first(ms: number): "resize" | "rest" | null {
-    this.last.push(ms); if (this.last.length < 4) return null;
+    this.last.push(ms);
+    // Two pictures this slow say enough; nobody should wait for two more.
+    if (this.last.length === 2 && Math.min(...this.last) > 300) { this.starting = false; this.last = []; return "rest"; }
+    if (this.last.length < 4) return null;
     // The best of them, since the others may have been loading something.
     const best = Math.min(...this.last); this.starting = false; this.last = [];
     if (best > 80) return "rest";
@@ -32,7 +35,7 @@ export class Rest {
   get timing(): boolean { return this.tries.length < 2; }
   /** One of them took this long. "stop" when even one picture now and then is too much. */
   timed(ms: number): "resize" | "stop" | null {
-    this.tries.push(ms); this.cost = Math.min(...this.tries); if (this.timing) return null;
+    this.tries.push(ms); if (ms > 12_000) return "stop"; this.cost = Math.min(...this.tries); if (this.timing) return null;
     if (this.cost > 2500) return "stop";
     // Twice as sharp is four times the work. Half a second for a picture is fine, since they are seconds apart.
     this.sharp = Math.max(0.5, Math.min(1, 0.5 * Math.sqrt(500 / Math.max(1, this.cost)))); this.cost *= (this.sharp / 0.5) ** 2;
