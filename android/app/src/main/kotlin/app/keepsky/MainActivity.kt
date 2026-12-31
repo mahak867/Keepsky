@@ -29,21 +29,22 @@ import app.keepsky.core.friends.FollowLink
 import app.keepsky.platform.Alerts
 import app.keepsky.platform.AndroidDevice
 import app.keepsky.platform.FeedPhotos
-import app.keepsky.platform.SharedTextReader
 import app.keepsky.platform.PhoneTilt
+import app.keepsky.platform.SharedTextReader
 import app.keepsky.platform.windowPictures
 import app.keepsky.ui.AppShell
+import app.keepsky.ui.friends.LocalFriends
+import app.keepsky.ui.globe.LocalEarthSource
 import app.keepsky.ui.keepsake.LocalHandTilt
 import app.keepsky.ui.keepsake.LocalWindowPictures
-import app.keepsky.ui.friends.LocalFriends
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPhotos
 import app.keepsky.ui.kit.LocalPickedPhotos
 import app.keepsky.ui.nav.Screen
+import app.keepsky.ui.pick
 import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.KeepskyTheme
-import app.keepsky.ui.pick
 import app.keepsky.ui.travel.ImportInbox
 import kotlinx.coroutines.launch
 
@@ -136,10 +137,11 @@ class MainActivity : ComponentActivity() {
         val photos = remember { FeedPhotos(graph.feed, graph.photoLoader) }
         val window = remember { windowPictures(this@MainActivity) }
         val tilt = remember { PhoneTilt(this@MainActivity) }
+        val earth = remember { graph.earth }
         KeepskyTheme(dark, Nunito, reduceMotion) {
             CompositionLocalProvider(
                 LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos,
-                LocalWindowPictures provides window, LocalHandTilt provides tilt, LocalFriends provides graph.friends,
+                LocalWindowPictures provides window, LocalHandTilt provides tilt, LocalEarthSource provides earth, LocalFriends provides graph.friends,
                 LocalSharing provides graph.sharing,
             ) {
                 AppShell(

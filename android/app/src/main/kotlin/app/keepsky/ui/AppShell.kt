@@ -32,24 +32,24 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.feed.FeedAvailability
@@ -60,27 +60,27 @@ import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.plan.PlanModel
 import app.keepsky.ui.detail.FlightDetailScreen
-import app.keepsky.ui.profile.ActivityScreen
 import app.keepsky.ui.feed.FeedHome
 import app.keepsky.ui.feed.LocalNoticeDesk
-import app.keepsky.ui.feed.NoticeDesk
 import app.keepsky.ui.feed.NewPostScreen
+import app.keepsky.ui.feed.NoticeDesk
 import app.keepsky.ui.feed.PostScreen
 import app.keepsky.ui.flights.AddFlightScreen
 import app.keepsky.ui.flights.FlightsHome
-import app.keepsky.ui.keepsake.FlightOpeningOverlay
-import app.keepsky.ui.keepsake.LocalFlightOpener
-import app.keepsky.ui.keepsake.rememberFlightOpener
-import app.keepsky.ui.keepsake.PassScreen
-import app.keepsky.ui.keepsake.PrintScreen
-import app.keepsky.ui.keepsake.PrintsScreen
-import app.keepsky.ui.keepsake.YearCardScreen
-import app.keepsky.ui.keepsake.YearReviewScreen
 import app.keepsky.ui.friends.AgreeScreen
 import app.keepsky.ui.friends.CompareScreen
 import app.keepsky.ui.friends.ConnectScreen
 import app.keepsky.ui.friends.FriendScreen
 import app.keepsky.ui.friends.FriendsScreen
+import app.keepsky.ui.globe.WithEarth
+import app.keepsky.ui.keepsake.FlightOpeningOverlay
+import app.keepsky.ui.keepsake.LocalFlightOpener
+import app.keepsky.ui.keepsake.PassScreen
+import app.keepsky.ui.keepsake.PrintScreen
+import app.keepsky.ui.keepsake.PrintsScreen
+import app.keepsky.ui.keepsake.YearCardScreen
+import app.keepsky.ui.keepsake.YearReviewScreen
+import app.keepsky.ui.keepsake.rememberFlightOpener
 import app.keepsky.ui.kit.BackGuards
 import app.keepsky.ui.kit.LocalBackGuards
 import app.keepsky.ui.nav.Navigator
@@ -93,6 +93,7 @@ import app.keepsky.ui.passport.FlightSearchScreen
 import app.keepsky.ui.passport.PassportHome
 import app.keepsky.ui.passport.StatsScreen
 import app.keepsky.ui.premium.PremiumScreen
+import app.keepsky.ui.profile.ActivityScreen
 import app.keepsky.ui.profile.EditProfileScreen
 import app.keepsky.ui.profile.PeopleScreen
 import app.keepsky.ui.profile.ProfileScreen
@@ -109,18 +110,18 @@ import app.keepsky.ui.share.FriendFlightsScreen
 import app.keepsky.ui.share.LivePageScreen
 import app.keepsky.ui.share.PersonScreen
 import app.keepsky.ui.share.SyncScreen
-import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
+import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
 import app.keepsky.ui.travel.ImportScreen
 import app.keepsky.ui.travel.TripPlanningScreen
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import java.time.Instant
 
 /** From here on there is room for the tabs at the side. */
@@ -162,16 +163,17 @@ fun AppShell(
 ) {
     val loaded by flights.state.pick { it.loaded }
     val onboarded by flights.state.pick { it.settings.onboarded }
+    val satellite by flights.state.pick { it.settings.mapStyle != "standard" }
     // "Add a flight" on the last welcome page: the add screen opens once the tabs are there.
     var first by remember { mutableStateOf<Screen?>(null) }
-    Box(Modifier.fillMaxSize().background(Keepsky.colors.ground)) {
+    WithEarth(satellite) { Box(Modifier.fillMaxSize().background(Keepsky.colors.ground)) {
         when {
             // The splash screen covers this moment.
             !loaded -> Unit
             !onboarded -> OnboardingScreen(flights = flights, onDone = {}, onAddFlight = { first = Screen.AddFlight })
             else -> Tabs(flights, feed, plan, version, backHandler, first ?: asked, { if (first != null) first = null else onShown() }, onTop, start)
         }
-    }
+    } }
     if (loaded && !onboarded) LaunchedEffect(Unit) { onTop(null, false) }
 }
 

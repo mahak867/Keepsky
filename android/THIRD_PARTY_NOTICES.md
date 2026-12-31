@@ -14,6 +14,10 @@ What the Android app ships with that others made. The iPhone app and the server 
   under the ODbL.
 - **Coastlines** (`core/src/main/resources/land.txt`): made with [Natural Earth](https://www.naturalearthdata.com), in
   the public domain.
+- **The satellite Earth** (`earth_day.webp` and `earth_lamps.webp` in `app/src/main/res/drawable-nodpi`): NASA's
+  [Blue Marble](https://visibleearth.nasa.gov/collection/1484/blue-marble) and Black Marble, made smaller by
+  `tools/basemap/android.py` from the web app's copies. NASA's pictures aren't under copyright in the United States; NASA
+  asks to be named as the source, and doesn't endorse Keepsky.
 
 ## Libraries
 

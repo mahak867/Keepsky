@@ -784,6 +784,7 @@ Making your link	リンクを作成中
 Manage in Google Play	Google Playで管理
 Map	マップ
 Map of %@	%@の地図
+Map style	マップスタイル
 Meals and refreshments while you wait at the airport for the replacement flight.	空港で代替便を待つ間の食事と飲み物。
 Meals, refreshments and a way to contact people while you wait, and a hotel if you have to stay overnight.	待機中の食事と飲み物、連絡手段、宿泊が必要な場合はホテル。
 Medium confidence	信頼度：中
@@ -955,6 +956,7 @@ Pick a flight to add	追加するフライトを選択
 Pick another date	別の日付を選ぶ
 Pick your name	名前を選ぶ
 Picking them up	迎え
+Pictures of the Earth by day and its lights at night	昼の地球と夜の明かりの写真
 Places	訪問先
 Plane %@ min late	機材は%@分遅れ
 Plane spotter at Changi on weekends.	週末はチャンギで飛行機ウォッチング。
@@ -1040,6 +1042,7 @@ Sample data	サンプルデータ
 Sample data. This trip is made up, so you can look around.	サンプルデータです。この旅は、アプリを試すための架空のものです。
 Sample trips	サンプルの旅
 Sample trips are made up, so they can't have a live page.	サンプルの旅行は架空のものなので、ライブページは作れません。
+Satellite	航空写真
 Save	保存
 Save to Photos	写真に保存
 Saved to Photos.	写真に保存しました。
@@ -1128,6 +1131,7 @@ Something went wrong getting flight data. Try again in a few minutes.	フライ�
 Spam or a scam	スパムまたは詐欺
 Speak up	報告する
 Stamped on arrival. Yours to keep or share.	到着時にスタンプを押しました。保存も共有もできます。
+Standard	標準
 Starting a comparison is part of Keepsky Premium.	比較を始める機能はKeepsky Premiumに含まれます。
 Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	出発の4時間前に始まり、着陸の15分後に終わります。カウントダウン上またはフライトのページで、フライトごとに非表示にできます。
 Statistics	統計

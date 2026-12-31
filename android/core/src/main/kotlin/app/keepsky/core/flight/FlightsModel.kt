@@ -23,6 +23,8 @@ data class Settings(
     val countdown: Boolean = true,
     /** "system", "light" or "dark". */
     val appearance: String = "dark",
+    /** "satellite", or "standard" for the globe drawn from its coastlines. */
+    val mapStyle: String = "satellite",
     val sampleTrips: Boolean = false,
     val onboarded: Boolean = false,
     /** Overrides the address built into the app; empty uses the built-in one. */

@@ -125,6 +125,7 @@ fun Globe(
     val labelStyle = Keepsky.type.tiny
     val reduce = LocalReduceMotion.current
     val direction = LocalLayoutDirection.current
+    val earth = LocalEarth.current
     val density = LocalDensity.current
 
     if (idle && !reduce) {
@@ -164,7 +165,7 @@ fun Globe(
         ) {
             val view = GlobeView(state.camera, width, height, left + width / 2, top + height / 2)
             drawSky()
-            drawGlobe(view, now)
+            drawGlobe(view, now, earth)
             drawScene(view, scene, colors.mapLine, colors.sky, measurer, labelStyle)
         }
     }
@@ -194,7 +195,7 @@ private fun DrawScope.drawSky() {
     }
 }
 
-private fun DrawScope.drawGlobe(view: GlobeView, now: Instant) {
+private fun DrawScope.drawGlobe(view: GlobeView, now: Instant, earth: EarthPictures? = null) {
     val middle = Offset(view.middleX, view.middleY)
     val r = view.radius
     val whole = r < hypot(size.width, size.height)
@@ -210,6 +211,19 @@ private fun DrawScope.drawGlobe(view: GlobeView, now: Instant) {
         )
     }
     val disc = Path().apply { addOval(Rect(middle, r)) }
+    if (earth != null) {
+        drawPath(disc, Color(0xFF040A14))
+        drawSatellite(view, earth, now)
+        // Close up the picture turns soft, and the coastline keeps the shapes sharp.
+        val near = ((view.camera.zoom - 2.5) / 4).coerceIn(0.0, 1.0).toFloat()
+        if (near > 0f) drawLand(view, fill = Color.Transparent, line = shore.copy(alpha = 0.5f * near))
+        if (whole) {
+            // The air over the edge of the Earth.
+            drawPath(disc, Brush.radialGradient(0.80f to Color.Transparent, 0.95f to Color(0xFF5DB4F0).copy(alpha = 0.14f), 1f to Color(0xFF8FD3FF).copy(alpha = 0.42f), center = middle, radius = r))
+            drawCircle(Color(0xFFA6DEFF).copy(alpha = 0.45f), radius = r, center = middle, style = Stroke(1f * density))
+        }
+        return
+    }
     val sun = SunMath.subsolarPoint(now)
     val sunUnit = FloatArray(3).also { Land.unit(sun.lat, sun.lon, it, 0) }
     val sx = view.across(sunUnit[0], sunUnit[1], sunUnit[2])
@@ -255,9 +269,9 @@ private fun DrawScope.drawGraticule(view: GlobeView) {
  * Coastlines crossing the edge of the globe follow the edge until they come back round. A shore that also surrounds
  * the point straight behind the view would come out inside out, so the whole disc is added for it (even-odd fill).
  */
-internal fun DrawScope.drawLand(view: GlobeView) {
-    val fill = Path().apply { fillType = PathFillType.EvenOdd }
-    val line = Path()
+internal fun DrawScope.drawLand(view: GlobeView, fill: Color = land, line: Color = shore.copy(alpha = 0.55f)) {
+    val inside = Path().apply { fillType = PathFillType.EvenOdd }
+    val outline = Path()
     val r = view.radius
     val near = 0.7f * density
     val sight = view.sight
@@ -268,7 +282,7 @@ internal fun DrawScope.drawLand(view: GlobeView) {
         val away = kotlin.math.acos(view.depth(c[0], c[1], c[2]).coerceIn(-1f, 1f))
         if (away - ring.reach > sight || ring.reach * r < near) continue
         val crosses = away + ring.reach > limb
-        if (crosses && ring.reach > 0.3f && ring.contains(behind)) fill.addOval(Rect(Offset(view.middleX, view.middleY), r))
+        if (crosses && ring.reach > 0.3f && ring.contains(behind)) inside.addOval(Rect(Offset(view.middleX, view.middleY), r))
         var lastX = 0f; var lastY = 0f
         var started = false
         var pen = false
@@ -280,15 +294,15 @@ internal fun DrawScope.drawLand(view: GlobeView) {
             if (!facing) { val d = hypot(h, v).coerceAtLeast(1e-6f); h /= d; v /= d }
             val px = view.middleX + h * r; val py = view.middleY - v * r
             if (started && hypot(px - lastX, py - lastY) < near) continue
-            if (!started) fill.moveTo(px, py) else fill.lineTo(px, py)
-            if (facing) { if (pen) line.lineTo(px, py) else line.moveTo(px, py) }
+            if (!started) inside.moveTo(px, py) else inside.lineTo(px, py)
+            if (facing) { if (pen) outline.lineTo(px, py) else outline.moveTo(px, py) }
             pen = facing
             started = true; lastX = px; lastY = py
         }
-        if (started) fill.close()
+        if (started) inside.close()
     }
-    drawPath(fill, land)
-    drawPath(line, shore.copy(alpha = 0.55f), style = Stroke(0.8f * density, join = StrokeJoin.Round))
+    if (fill.alpha > 0f) drawPath(inside, fill)
+    drawPath(outline, line, style = Stroke(0.8f * density, join = StrokeJoin.Round))
 }
 
 /** Where the sun is more than [dip] degrees below the horizon, as seen in this view. Null when that is nowhere on it. */

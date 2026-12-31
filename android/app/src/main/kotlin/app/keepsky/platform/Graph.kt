@@ -92,6 +92,8 @@ class Graph(private val app: Context, val alerts: Alerts) {
     private val devices = DeviceSync(background, flights, files, secrets, Clock.system) { url -> HttpKeepskyServer(url, http) }
     val sharing = Sharing(livePages, devices)
 
+    /** Kept for as long as the app runs, so a turned screen doesn't load it again. */
+    val earth by lazy { PhoneEarth(app) }
     val photoLoader: ImageLoader by lazy { FeedPhotos.loader(app, http) }
 
     /** True while the app is on screen, where a badge says what a notification would. */

@@ -38,6 +38,7 @@ fun AboutScreen(version: String, nav: Navigator) {
         }
         Group(tr("Where the data comes from"), tr("Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.")) {
             LinkRow("AeroDataBox", { device.openUrl("https://aerodatabox.com") }, detail = tr("Schedules, gates and aircraft"))
+            LinkRow("NASA", { device.openUrl("https://visibleearth.nasa.gov/collection/1484/blue-marble") }, detail = tr("Pictures of the Earth by day and its lights at night"))
             LinkRow("Natural Earth", { device.openUrl("https://www.naturalearthdata.com") }, detail = tr("Coastlines on the globe, public domain"))
             LinkRow("OurAirports", { device.openUrl("https://ourairports.com/data/") }, detail = tr("Airports, public domain"))
             LinkRow("OpenFlights", { device.openUrl("https://openflights.org/data") }, detail = tr("Airport cities and time zones, Open Database License"))

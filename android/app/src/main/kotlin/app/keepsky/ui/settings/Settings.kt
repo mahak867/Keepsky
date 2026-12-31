@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.plan.PlanModel
+import app.keepsky.ui.globe.LocalEarthSource
 import app.keepsky.ui.kit.ChoiceChip
 import app.keepsky.ui.kit.LinkRow
 import app.keepsky.ui.kit.LocalDevice
@@ -104,6 +105,15 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedA
                 FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                     for ((key, name) in listOf("dark" to tr("Black"), "light" to tr("Light"), "system" to tr("Automatic"))) {
                         ChoiceChip(name, settings.appearance == key, { flights.updateSettings { it.copy(appearance = key) } })
+                    }
+                }
+            }
+            // Only where the phone can show it; the rest have the one globe.
+            if (LocalEarthSource.current?.supported == true) Column(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.l, top = Space.m)) {
+                Text(tr("Map style"), style = MaterialTheme.typography.bodyLarge, color = Keepsky.colors.ink)
+                FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+                    for ((key, name) in listOf("satellite" to tr("Satellite"), "standard" to tr("Standard"))) {
+                        ChoiceChip(name, settings.mapStyle == key, { flights.updateSettings { it.copy(mapStyle = key) } })
                     }
                 }
             }
