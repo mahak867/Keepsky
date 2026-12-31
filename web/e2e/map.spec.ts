@@ -107,8 +107,6 @@ test("satellite loads its pictures only when opened, turns, and stops when someo
   // The lights at night come too, once the Earth itself is there.
   await expect.poll(() => pictures.some((x) => x.includes("/lights."))).toBe(true);
   const map = page.getByRole("application", { name: /^Satellite globe/ });
-  // Without a graphics card, as on most test machines, it waits to be asked before it turns.
-  if (await page.evaluate(() => sessionStorage.getItem("keepsky.graphics")) === "no") await page.getByRole("button", { name: "Turn the globe slowly" }).click();
   await expect(page.getByRole("button", { name: "Stop the globe turning" })).toBeVisible();
   await map.focus(); await page.keyboard.press("ArrowLeft");
   await expect(page.getByRole("button", { name: "Turn the globe slowly" })).toBeVisible();

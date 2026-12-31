@@ -82,14 +82,11 @@ interface Live {
   pointers: Map<number, { x: number; y: number }>; travelled: number; lastTap: { t: number; x: number; y: number };
 }
 
-/** Without a graphics card a turning Earth keeps the processor busy all the time, so it waits there until someone presses play. */
-const restful = (): boolean => !hasGraphicsCard();
-
 export function RouteMap(p: Props): ReactElement {
   const root = useRef<HTMLDivElement>(null), globe = useRef<HTMLCanvasElement>(null), top = useRef<HTMLCanvasElement>(null), pulses = useRef<HTMLDivElement>(null);
   const scheme = useScheme(), calm = useCalm(), minute = useNow(120);
   const offered = p.switcher ?? p.controls !== false, chosen = useStore(settings, (x) => x.map), view: MapStyle = offered ? chosen : "globe", detailed = view === "detailed", satellite = view === "satellite";
-  const [still, setStill] = useState(restful), here = useStore(where, (x) => x), photo = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), pressed = useRef(false);
+  const [still, setStill] = useState(false), here = useStore(where, (x) => x), photo = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), pressed = useRef(false);
   const buttons = p.controls !== false || detailed || satellite;
   // On a phone the detailed map gains the zoom buttons, so routes keep clear of them.
   const insets: Insets = useMemo(() => { const i = { top: 0, right: 0, bottom: 0, left: 0, ...p.insets }; return p.controls === false && (detailed || satellite) ? { ...i, top: Math.max(i.top, 56), right: Math.max(i.right, 62) } : i; }, [detailed, satellite, p.controls, p.insets?.top, p.insets?.right, p.insets?.bottom, p.insets?.left]);
@@ -268,7 +265,7 @@ export function RouteMap(p: Props): ReactElement {
     if (old !== view) {
       const was = s.flight?.to ?? s.cam;
       before.current = view; s.flat = detailed; s.flight = null; s.moving = false; s.look = null;
-      setStill(restful()); s.slow = 33; s.faced = false;
+      setStill(false); s.slow = 33; s.faced = false;
       if (cur.current.alone) s.touched = false;
       if (s.size.w) s.cam = was && s.touched ? clamp(detailed ? flat.fromGlobe(was) : old === "detailed" ? flat.toGlobe(was) : was) : framing();
     }
@@ -294,7 +291,7 @@ export function RouteMap(p: Props): ReactElement {
     if (turning) { s.slow = 33; ask(true); } else if (satellite) ask(true);
   }, [turning, satellite, ask]);
   // Coming back to the list of flights sets the Earth turning again.
-  useEffect(() => { if (alone) setStill(restful() || Boolean(live.current.me)); }, [alone]);
+  useEffect(() => { if (alone) setStill(Boolean(live.current.me)); }, [alone]);
   // A position goes on this map wherever the answer finds it, also after a look at a flight in between.
   useEffect(() => {
     live.current.me = here.me; ask(false);
