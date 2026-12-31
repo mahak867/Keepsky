@@ -227,7 +227,7 @@ describe("the list of the app's parts", () => {
     const listed = APP_PARTS.map((p) => p.to);
     for (const p of pages) expect(listed).toContain(p);
     // Pages about one flight, post, person, friend or invite open from the ones above. A new kind of page belongs in the list or here.
-    expect([...app.matchAll(/match\("([^"]+)"/g)].map((m) => m[1])).toEqual(["/flights/:id", "/feed/:id", "/people/:id", "/f/:code", "/friends/:id"]);
+    expect([...app.matchAll(/match\("([^"]+)"/g)].map((m) => m[1]).sort()).toEqual(["/f/:code", "/feed/:id", "/flights/:id", "/friends/:id", "/people/:id"]);
   });
   it("opens each in a tab of its own", async () => {
     await open();
