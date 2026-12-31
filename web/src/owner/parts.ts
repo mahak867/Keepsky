@@ -9,6 +9,7 @@ export const APP_PARTS: { to: string; label: string; about: string; icon: IconNa
   { to: "/passport", label: "Passport", about: "Distance, hours, airports and countries", icon: "passport" },
   { to: "/feed", label: "Feed", about: "Posts, comments, trending and everyone's profiles", icon: "feed" },
   { to: "/feed?compose=1", label: "New post", about: "A photo, a caption and a flight", icon: "edit" },
+  { to: "/friends", label: "Friends", about: "Connecting with a link or a code, and comparing how far you've flown", icon: "users" },
   { to: "/activity", label: "Activity", about: "Likes, comments and new followers", icon: "bell" },
   { to: "/premium", label: "Premium", about: "What the paid plan adds", icon: "star" },
   { to: "/link", label: "Connect your phone", about: "Flights in sync, and one feed account on every device", icon: "phone" },
