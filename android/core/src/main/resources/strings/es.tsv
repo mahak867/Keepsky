@@ -1,5 +1,3 @@
-%@ a month	%@ al mes
-%@ a year	%@ al año
 %@ ago	hace %@
 %@ aircraft swapped	%@: cambio de avión
 %@ airlines	%@ aerolíneas
@@ -342,7 +340,7 @@ Clear search	Borrar búsqueda
 Cliffs and surf from the window seat.	Acantilados y olas desde la ventanilla.
 Clockwork	Como un reloj
 Close	Cerrar
-Closed	Cerrada
+Closed##window blind	Cerrada
 Clouds building all the way to London.	Nubes creciendo durante todo el camino a Londres.
 Coast to coast, window seat.	De costa a costa, junto a la ventanilla.
 Coastlines on the globe, public domain	Costas del globo, dominio público
@@ -890,8 +888,8 @@ Previous card	Tarjeta anterior
 Previous month	Mes anterior
 Privacy	Privacidad
 Privacy, data sources and version	Privacidad, fuentes de datos y versión
-Private	Privado
 Private profile	Perfil privado
+Private##profile	Privado
 Profile	Perfil
 Punctuality	Puntualidad
 Reach the gate 10 minutes or more ahead of schedule.	Llega a la puerta 10 minutos o más antes de lo previsto.
@@ -1295,6 +1293,7 @@ You two aren't comparing any more.	Ya no os estáis comparando.
 You two aren't connected any more.	Ya no estáis conectados.
 You typed this flight in, so its times don't update by themselves.	Has escrito este vuelo a mano, así que sus horas no se actualizan solas.
 You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	No verás sus publicaciones ni comentarios, y esa persona no verá los tuyos. Puedes desbloquearla en Ajustes.
+You##tab	Tú
 You'll get a reminder.	Recibirás un recordatorio.
 You're all caught up	Estás al día
 You're connected already	Ya estáis conectados
@@ -1379,6 +1378,7 @@ ask the airline about next steps	consulta a la aerolínea los siguientes pasos
 boarding %@	embarque %@
 cancelled	cancelado
 contact the airline to rebook	contacta con la aerolínea para reprogramar
+delayed	con retraso
 delayed 15+ min	retrasado 15+ min
 departing in darkness	salida de noche
 departs %@	sale %@
@@ -1391,6 +1391,7 @@ gate %@	puerta %@
 in %@	en %@
 in %@ countries	en %@ países
 in %@ country	en %@ país
+in %@##year	en %@
 international	internacional
 just now	ahora mismo
 late into %@	de retraso al llegar a %@
@@ -1399,6 +1400,7 @@ longest	más largo
 longest flight	vuelo más largo
 matching “%@”	que coinciden con “%@”
 more	más
+night	de noche
 not yet assigned	aún sin asignar
 now	ahora
 of %@ flight landed less than 15 minutes late	de %@ vuelo aterrizó con menos de 15 minutos de retraso
@@ -1407,6 +1409,7 @@ of %@ levels earned	de %@ niveles conseguidos
 of your flights landed on time	de tus vuelos aterrizaron a tiempo
 past	pasados
 shortest	más corto
+this year	este año
 to %@	a %@
 under 1%	menos del 1 %
 upcoming	próximos

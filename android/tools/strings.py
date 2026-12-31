@@ -16,6 +16,7 @@ Both are generated: never edit them, change a translation where it comes from.
 
 After a merge that brings new sentences: run it, translate what --missing prints into "sentences" of
 machine-translations.json, run it again. A sentence without a translation shows in English, so nothing breaks in between.
+When one English word needs two translations, tr("Closed##window blind") is a sentence of its own that says "Closed".
 
 --catalogs <git ref> reads the iPhone's catalogs from another branch than this one.
 """
@@ -290,13 +291,13 @@ def iphone(ref):
 
 @functools.cache
 def machine():
-    """What only Android says; the few words the iPhone uses in another sense; and what stays English on purpose."""
+    """What only Android says, and what stays English on purpose."""
     given = json.loads(MACHINE.read_text(encoding="utf-8"))
-    return given["sentences"], given["_instead"]["sentences"], set(given["_english"]["sentences"])
+    return given["sentences"], set(given["_english"]["sentences"])
 
 
 def tables(said, pairs, ref):
-    (ours, instead, english_only), theirs = machine(), iphone(ref)[0]
+    (ours, english_only), theirs = machine(), iphone(ref)[0]
     before = {l: read_table(TABLES / f"{l}.tsv") for l in LANGUAGES}
     singular = set(pairs)
     out, problems, missing, kept, made = {l: {} for l in LANGUAGES}, [], {}, [], []
@@ -308,7 +309,7 @@ def tables(said, pairs, ref):
         if english in english_only:
             continue
         for l in LANGUAGES:
-            text = instead.get(english, theirs.get(english, {})).get(l)
+            text = theirs.get(english, {}).get(l)
             if text is None and (text := ours.get(english, {}).get(l)) is not None and l == "es":
                 made.append(english)
             if text is None and (text := before[l].get(english)) is not None:
@@ -324,7 +325,7 @@ def tables(said, pairs, ref):
                 problems.append(f'{where}: [{l}] "{english}" has a tab or a backslash, which the tables can\'t hold')
                 continue
             out[l][english] = text
-    unused = [e for e in [*ours, *instead, *english_only] if e not in said and e not in resource_words()]
+    unused = [e for e in [*ours, *english_only] if e not in said and e not in resource_words()]
     double = [e for e in ours if e in said and set(LANGUAGES) <= set(theirs.get(e, {}))]
     return out, problems, missing, sorted(set(kept)), made, unused, double
 

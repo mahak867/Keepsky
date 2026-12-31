@@ -1,5 +1,3 @@
-%@ a month	%@ par mois
-%@ a year	%@ par an
 %@ ago	il y a %@
 %@ aircraft swapped	%@ : changement d'appareil
 %@ airlines	%@ compagnies
@@ -342,7 +340,7 @@ Clear search	Effacer la recherche
 Cliffs and surf from the window seat.	Falaises et vagues depuis le hublot.
 Clockwork	Réglé comme une horloge
 Close	Fermer
-Closed	Fermé
+Closed##window blind	Fermé
 Clouds building all the way to London.	Des nuages qui s’amoncellent jusqu’à Londres.
 Coast to coast, window seat.	D'une côte à l'autre, côté hublot.
 Coastlines on the globe, public domain	Côtes du globe, domaine public
@@ -890,8 +888,8 @@ Previous card	Carte précédente
 Previous month	Mois précédent
 Privacy	Confidentialité
 Privacy, data sources and version	Confidentialité, sources des données et version
-Private	Privé
 Private profile	Profil privé
+Private##profile	Privé
 Profile	Profil
 Punctuality	Ponctualité
 Reach the gate 10 minutes or more ahead of schedule.	Arrivez à la porte 10 minutes ou plus en avance.
@@ -1295,6 +1293,7 @@ You two aren't comparing any more.	Vous ne vous comparez plus.
 You two aren't connected any more.	Vous n'êtes plus connectés.
 You typed this flight in, so its times don't update by themselves.	Vous avez saisi ce vol, ses horaires ne se mettent donc pas à jour tout seuls.
 You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	Vous ne verrez plus ses publications ni ses commentaires, et cette personne ne verra plus les vôtres. Vous pouvez la débloquer dans Réglages.
+You##tab	Vous
 You'll get a reminder.	Vous recevrez un rappel.
 You're all caught up	Vous êtes à jour
 You're connected already	Vous êtes déjà connectés
@@ -1379,6 +1378,7 @@ ask the airline about next steps	demandez à la compagnie la marche à suivre
 boarding %@	embarquement %@
 cancelled	annulé
 contact the airline to rebook	contactez la compagnie pour être réacheminé
+delayed	en retard
 delayed 15+ min	retardé de 15+ min
 departing in darkness	départ de nuit
 departs %@	départ %@
@@ -1391,6 +1391,7 @@ gate %@	porte %@
 in %@	dans %@
 in %@ countries	dans %@ pays
 in %@ country	dans %@ pays
+in %@##year	en %@
 international	international
 just now	à l'instant
 late into %@	de retard à l'arrivée à %@
@@ -1399,6 +1400,7 @@ longest	le plus long
 longest flight	vol le plus long
 matching “%@”	correspondant à « %@ »
 more	plus
+night	de nuit
 not yet assigned	pas encore attribué
 now	maintenant
 of %@ flight landed less than 15 minutes late	de %@ vol atterri avec moins de 15 minutes de retard
@@ -1407,6 +1409,7 @@ of %@ levels earned	sur %@ niveaux obtenus
 of your flights landed on time	de vos vols ont atterri à l'heure
 past	passés
 shortest	le plus court
+this year	cette année
 to %@	vers %@
 under 1%	moins de 1 %
 upcoming	à venir

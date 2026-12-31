@@ -61,7 +61,7 @@ fun PeopleScreen(id: String, followers: Boolean, feed: FeedModel, nav: Navigator
                     }
                 }
                 problem != null -> Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    if (problem.kind == FeedProblem.Kind.Refused) EmptyState(Icons.Rounded.Lock, tr("Private"), problem.message) else FeedTrouble(problem, state.online, more)
+                    if (problem.kind == FeedProblem.Kind.Refused) EmptyState(Icons.Rounded.Lock, tr("Private##profile"), problem.message) else FeedTrouble(problem, state.online, more)
                 }
                 people.loaded -> Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     EmptyState(

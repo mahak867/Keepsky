@@ -42,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,14 +52,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -168,6 +174,38 @@ fun StatusPill(text: String, tint: Color, icon: ImageVector?, modifier: Modifier
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(14.dp), tint = shown)
         Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = shown, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/**
+ * [side] at the end of the line that [main] starts, or under it where [main] would have to break a word or need more than
+ * [lines] lines: some languages need twice the room that English does.
+ */
+@Composable
+fun Beside(side: @Composable () -> Unit, modifier: Modifier = Modifier, lines: Int = Int.MAX_VALUE, main: @Composable () -> Unit) = Layout(
+    { Box(propagateMinConstraints = true) { main() }; Box { side() } }, modifier,
+) { (first, last), room ->
+    val gap = Space.s.roundToPx()
+    val end = last.measure(room.copy(minWidth = 0, minHeight = 0))
+    val left = room.maxWidth - end.width - gap
+    // Words rarely fill a line to its end, so a tenth of each is counted as lost.
+    val fits = first.minIntrinsicWidth(Constraints.Infinity) <= left && first.maxIntrinsicWidth(Constraints.Infinity) <= 0.9 * left * lines || room.maxWidth == Constraints.Infinity
+    val start = first.measure(room.copy(minWidth = 0, minHeight = 0, maxWidth = if (fits) left.coerceAtLeast(0) else room.maxWidth))
+    if (fits) {
+        val height = maxOf(start.height, end.height)
+        layout(room.maxWidth, height) { start.placeRelative(0, (height - start.height) / 2); end.placeRelative(room.maxWidth - end.width, (height - end.height) / 2) }
+    } else layout(room.maxWidth, start.height + gap / 2 + end.height) { start.placeRelative(0, 0); end.placeRelative(0, start.height + gap / 2) }
+}
+
+/** [style], made smaller where the longest word of [text] is wider than [room]: German writes as one word what English writes as two. */
+@Composable
+fun fitWords(text: String, style: TextStyle, room: Dp): TextStyle {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(text, style, room, density) {
+        val widest = text.split(' ').maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
+        val share = with(density) { room.toPx() } / widest
+        if (share >= 1f) style else style.copy(fontSize = style.fontSize * maxOf(share * 0.98f, 0.7f))
     }
 }
 

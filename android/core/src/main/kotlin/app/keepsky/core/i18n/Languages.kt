@@ -1,5 +1,8 @@
 package app.keepsky.core.i18n
 
+import java.time.chrono.IsoChronology
+import java.time.format.DateTimeFormatterBuilder
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /** The languages the app speaks. [tag] is the name of its table, and of its entry in the app's `res/xml/locales.xml`. */
@@ -42,8 +45,18 @@ object Languages {
 
     private fun load(asked: Locale): Spoken {
         val language = Language.of(asked)
-        val region = asked.country.takeIf { REGION.matches(it) }.orEmpty()
-        return Spoken(asked, language ?: Language.English, if (language == null) Locale("en", region) else asked, table(language ?: Language.English))
+        return Spoken(asked, language ?: Language.English, if (language == null) english(asked) else asked, table(language ?: Language.English))
+    }
+
+    private fun english(asked: Locale): Locale {
+        val there = Locale("en", asked.country.takeIf { REGION.matches(it) }.orEmpty())
+        // English is known in only some regions, and falls back to the American order elsewhere.
+        return if (dayFirst(asked) && !dayFirst(there)) Locale.UK else there
+    }
+
+    private fun dayFirst(locale: Locale): Boolean {
+        val short = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.SHORT, null, IsoChronology.INSTANCE, locale)
+        return short.indexOf('d') < short.indexOf('M')
     }
 
     /** A line for each sentence: the English, a tab, the translation. */

@@ -235,7 +235,7 @@ object PassengerRights {
             }
             if (findings.isNotEmpty()) add("Rules that may apply: " + findings.joinToString("; ") { it.regime.source })
             add("I request the care, refund and compensation these rules provide.")
-            if (f.isSample) add(tr("Sample data"))
+            if (f.isSample) add("Sample data")
         }.joinToString("\n")
     }
 }

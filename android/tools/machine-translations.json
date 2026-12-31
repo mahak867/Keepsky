@@ -3,49 +3,12 @@
  "_english": {
   "_why": "Terms and names that stay English until someone who may write them does.",
   "sentences": [
-   "%@, paid through Google Play. It renews every month until you cancel, which you can do in Google Play at any time.",
-   "%@, paid through Google Play. It renews every year until you cancel, which you can do in Google Play at any time.",
+   "%@ a month, paid through Google Play. It renews every month until you cancel, which you can do in Google Play at any time.",
+   "%@ a year, paid through Google Play. It renews every year until you cancel, which you can do in Google Play at any time.",
    "India"
   ]
  },
- "_instead": {
-  "_why": "The iPhone's translation of these is for another meaning of the same English word: closed as an airport is, and private as a kind of plane.",
-  "sentences": {
-   "Closed": {
-    "es": "Cerrada",
-    "fr": "Fermé",
-    "de": "Geschlossen",
-    "ja": "閉",
-    "hi": "बंद",
-    "zh-Hans": "已关闭"
-   },
-   "Private": {
-    "es": "Privado",
-    "fr": "Privé",
-    "de": "Privat",
-    "ja": "非公開",
-    "hi": "निजी",
-    "zh-Hans": "私密"
-   }
-  }
- },
  "sentences": {
-  "%@ a month": {
-   "es": "%@ al mes",
-   "fr": "%@ par mois",
-   "de": "%@ pro Monat",
-   "ja": "%@/月",
-   "hi": "%@ प्रति माह",
-   "zh-Hans": "%@/月"
-  },
-  "%@ a year": {
-   "es": "%@ al año",
-   "fr": "%@ par an",
-   "de": "%@ pro Jahr",
-   "ja": "%@/年",
-   "hi": "%@ प्रति वर्ष",
-   "zh-Hans": "%@/年"
-  },
   "%@ at %@": {
    "es": "%@ en %@",
    "fr": "%@ à %@",
@@ -1014,6 +977,14 @@
    "hi": "%@ मिटाएँ",
    "zh-Hans": "清除%@"
   },
+  "Closed##window blind": {
+   "es": "Cerrada",
+   "fr": "Fermé",
+   "de": "Geschlossen",
+   "ja": "閉",
+   "hi": "बंद",
+   "zh-Hans": "已关闭"
+  },
   "Clouds building all the way to London.": {
    "es": "Nubes creciendo durante todo el camino a Londres.",
    "fr": "Des nuages qui s’amoncellent jusqu’à Londres.",
@@ -1233,7 +1204,7 @@
   "Counted from %@ you've landed, as saved on this phone.": {
    "es": "Se cuenta a partir de %@ que ya aterrizaron, guardados en este teléfono.",
    "fr": "Compté à partir de %@ déjà atterris, enregistrés sur ce téléphone.",
-   "de": "Gezählt aus %@, die gelandet und auf diesem Handy gespeichert sind.",
+   "de": "Gezählt: %@, gelandet und auf diesem Handy gespeichert.",
    "ja": "このスマートフォンに保存された、着陸済みの%@から集計しています。",
    "hi": "इस फ़ोन पर सहेजी, उतर चुकी %@ से गिना गया।",
    "zh-Hans": "根据这部手机上保存的 %@（已降落）统计。"
@@ -2910,6 +2881,14 @@
    "hi": "गोपनीयता, डेटा स्रोत और संस्करण",
    "zh-Hans": "隐私、数据来源和版本"
   },
+  "Private##profile": {
+   "es": "Privado",
+   "fr": "Privé",
+   "de": "Privat",
+   "ja": "非公開",
+   "hi": "निजी",
+   "zh-Hans": "私密"
+  },
   "Profile": {
    "es": "Perfil",
    "fr": "Profil",
@@ -4470,6 +4449,14 @@
    "hi": "आपको उनकी पोस्ट या टिप्पणियाँ नहीं दिखेंगी, और उन्हें आपकी नहीं। सेटिंग में अनब्लॉक कर सकते हैं।",
    "zh-Hans": "你将看不到对方的帖子和评论，对方也看不到你的。你可以在“设置”中解除屏蔽。"
   },
+  "You##tab": {
+   "es": "Tú",
+   "fr": "Vous",
+   "de": "Du",
+   "ja": "あなた",
+   "hi": "आप",
+   "zh-Hans": "你"
+  },
   "You'll get a reminder.": {
    "es": "Recibirás un recordatorio.",
    "fr": "Vous recevrez un rappel.",
@@ -4894,6 +4881,22 @@
    "hi": "प्रति वर्ष",
    "zh-Hans": "每年"
   },
+  "delayed": {
+   "es": "con retraso",
+   "fr": "en retard",
+   "de": "verspätet",
+   "ja": "遅延",
+   "hi": "देरी से",
+   "zh-Hans": "延误"
+  },
+  "in %@##year": {
+   "es": "en %@",
+   "fr": "en %@",
+   "de": "in %@",
+   "ja": "%@年",
+   "hi": "%@ में",
+   "zh-Hans": "%@年"
+  },
   "less than a tenth of the way round Earth": {
    "es": "menos de una décima parte de la vuelta a la Tierra",
    "fr": "moins d'un dixième du tour de la Terre",
@@ -4910,6 +4913,14 @@
    "hi": "और",
    "zh-Hans": "更多"
   },
+  "night": {
+   "es": "de noche",
+   "fr": "de nuit",
+   "de": "nachts",
+   "ja": "夜間",
+   "hi": "रात",
+   "zh-Hans": "夜间"
+  },
   "of %@ flight landed less than 15 minutes late": {
    "es": "de %@ vuelo aterrizó con menos de 15 minutos de retraso",
    "fr": "de %@ vol atterri avec moins de 15 minutes de retard",
@@ -4925,6 +4936,14 @@
    "ja": "%@便のうち、遅れが15分未満だった割合",
    "hi": "%@ उड़ानों में से, जो 15 मिनट से कम देरी से उतरीं",
    "zh-Hans": "的航班晚点不到 15 分钟降落（共 %@ 个航班）"
+  },
+  "this year": {
+   "es": "este año",
+   "fr": "cette année",
+   "de": "dieses Jahr",
+   "ja": "今年",
+   "hi": "इस साल",
+   "zh-Hans": "今年"
   },
   "under 1%": {
    "es": "menos del 1 %",

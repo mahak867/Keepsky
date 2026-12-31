@@ -54,7 +54,8 @@ object FeedText {
     private fun formatter(withYear: Boolean, locale: Locale): DateTimeFormatter {
         val full = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.MEDIUM, null, IsoChronology.INSTANCE, locale)
         if (withYear) return DateTimeFormatter.ofPattern(full, locale)
-        val short = full.replace(YEAR, "").trim(' ', ',', '/', '-', '.')
+        // The dot in the German "22.12." says "the 22nd of the 12th", so it stays without the year.
+        val short = full.replace(YEAR, "").trim(' ', ',', '/', '-', '.') + if (locale.language == "de") "." else ""
         return DateTimeFormatter.ofPattern(short, locale)
     }
 

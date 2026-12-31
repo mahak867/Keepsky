@@ -52,6 +52,7 @@ import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.ui.kit.AirlineTile
+import app.keepsky.ui.kit.Beside
 import app.keepsky.ui.kit.FlightPill
 import app.keepsky.ui.kit.LATE_MINUTES
 import app.keepsky.ui.kit.SampleBadge
@@ -97,11 +98,8 @@ fun FlightRow(f: Flight, now: Instant, actions: FlightActions, modifier: Modifie
         ) {
             AirlineTile(f.airlineIata)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalAlignment = Alignment.CenterVertically) {
-                    Text(routeName(f), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    if (!big) FlightPill(f, now)
-                }
-                if (big) FlightPill(f, now)
+                val name = @Composable { Text(routeName(f), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+                if (big) { name(); FlightPill(f, now) } else Beside({ FlightPill(f, now) }, lines = 2, main = name)
                 TimesLine(f, now)
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalAlignment = Alignment.CenterVertically) {
                     Text("${f.number} · ${nextLine(f, now)}", Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = c.muted)

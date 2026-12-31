@@ -8,8 +8,10 @@ import app.keepsky.core.flight.Fmt
  * made for one app can serve the other. A sentence with no translation shows in English. The tables are written by
  * `android/tools/strings.py`, which finds the sentences by looking for these calls: give them plain text, not a variable
  * that comes from somewhere else.
+ *
+ * One English word can need two translations. `tr("Closed##window blind")` says "Closed" and is a sentence of its own.
  */
-fun tr(english: String, vararg args: Any?): String = fill(Languages.now.table[english] ?: english, args)
+fun tr(english: String, vararg args: Any?): String = fill(Languages.now.table[english] ?: english.substringBefore("##"), args)
 
 /** "1 flight" or "3 flights". Both forms carry `%@` for the number. Which one a number takes is up to the language: 0 is "0 vol" in French. */
 fun trCount(count: Int, one: String, many: String): String =

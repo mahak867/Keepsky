@@ -1,5 +1,3 @@
-%@ a month	%@/月
-%@ a year	%@/年
 %@ ago	%@前
 %@ aircraft swapped	%@の機材変更
 %@ airlines	%@ 社の航空会社
@@ -342,7 +340,7 @@ Clear search	検索をクリア
 Cliffs and surf from the window seat.	窓側の席から見た断崖と白波。
 Clockwork	時計じかけ
 Close	閉じる
-Closed	閉
+Closed##window blind	閉
 Clouds building all the way to London.	ロンドンまでずっと、雲がわき上がっていました。
 Coast to coast, window seat.	東海岸から西海岸まで、窓側で。
 Coastlines on the globe, public domain	地球儀の海岸線（パブリックドメイン）
@@ -890,8 +888,8 @@ Previous card	前のカード
 Previous month	前の月
 Privacy	プライバシー
 Privacy, data sources and version	プライバシー、データの提供元、バージョン
-Private	非公開
 Private profile	非公開プロフィール
+Private##profile	非公開
 Profile	プロフィール
 Punctuality	定時性
 Reach the gate 10 minutes or more ahead of schedule.	予定より10分以上早くゲートに到着しましょう。
@@ -1295,6 +1293,7 @@ You two aren't comparing any more.	もう比較していません。
 You two aren't connected any more.	もうつながっていません。
 You typed this flight in, so its times don't update by themselves.	手入力のフライトのため、時刻は自動で更新されません。
 You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	相手の投稿やコメントは表示されなくなり、相手にもあなたの投稿は表示されません。ブロックは設定から解除できます。
+You##tab	あなた
 You'll get a reminder.	リマインダーが届きます。
 You're all caught up	すべて見終わりました
 You're connected already	すでにつながっています
@@ -1379,6 +1378,7 @@ ask the airline about next steps	今後の対応は航空会社に確認して�
 boarding %@	搭乗%@
 cancelled	欠航
 contact the airline to rebook	航空会社に連絡して振替を手配してください
+delayed	遅延
 delayed 15+ min	15分以上遅延
 departing in darkness	暗い中の出発
 departs %@	出発%@
@@ -1391,6 +1391,7 @@ gate %@	ゲート%@
 in %@	%@後
 in %@ countries	%@か国
 in %@ country	%@か国
+in %@##year	%@年
 international	国際線
 just now	たった今
 late into %@	%@ 到着の遅れ
@@ -1399,6 +1400,7 @@ longest	最長
 longest flight	最長フライト
 matching “%@”	「%@」に一致
 more	続きを読む
+night	夜間
 not yet assigned	未割り当て
 now	今
 of %@ flight landed less than 15 minutes late	%@便のうち、遅れが15分未満だった割合
@@ -1407,6 +1409,7 @@ of %@ levels earned	/ %@ レベル獲得
 of your flights landed on time	のフライトが定刻に着陸
 past	過去
 shortest	最短
+this year	今年
 to %@	%@行き
 under 1%	1%未満
 upcoming	今後

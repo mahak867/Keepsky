@@ -1,5 +1,3 @@
-%@ a month	%@/月
-%@ a year	%@/年
 %@ ago	%@前
 %@ aircraft swapped	%@ 已更换飞机
 %@ airlines	%@ 家航空公司
@@ -342,7 +340,7 @@ Clear search	清除搜索
 Cliffs and surf from the window seat.	靠窗座位看到的悬崖与浪花。
 Clockwork	分秒不差
 Close	关闭
-Closed	已关闭
+Closed##window blind	已关闭
 Clouds building all the way to London.	飞往伦敦的一路上，云越积越多。
 Coast to coast, window seat.	横跨东西海岸，靠窗座位。
 Coastlines on the globe, public domain	地球仪上的海岸线，公有领域
@@ -890,8 +888,8 @@ Previous card	上一张卡片
 Previous month	上个月
 Privacy	隐私
 Privacy, data sources and version	隐私、数据来源和版本
-Private	私密
 Private profile	私密资料
+Private##profile	私密
 Profile	个人资料
 Punctuality	准点率
 Reach the gate 10 minutes or more ahead of schedule.	比计划提前10分钟或更多到达登机口。
@@ -1295,6 +1293,7 @@ You two aren't comparing any more.	你们已不再比较。
 You two aren't connected any more.	你们已不再是好友。
 You typed this flight in, so its times don't update by themselves.	此航班由你手动输入，时间不会自动更新。
 You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	你将看不到对方的帖子和评论，对方也看不到你的。你可以在“设置”中解除屏蔽。
+You##tab	你
 You'll get a reminder.	届时会提醒你。
 You're all caught up	已经看完了
 You're connected already	你们已经是好友
@@ -1379,6 +1378,7 @@ ask the airline about next steps	请向航空公司询问后续安排
 boarding %@	登机 %@
 cancelled	已取消
 contact the airline to rebook	请联系航空公司改签
+delayed	延误
 delayed 15+ min	延误 15 分钟以上
 departing in darkness	夜间出发
 departs %@	出发 %@
@@ -1391,6 +1391,7 @@ gate %@	登机口%@
 in %@	%@后
 in %@ countries	在 %@ 个国家
 in %@ country	在 %@ 个国家
+in %@##year	%@年
 international	国际
 just now	刚刚
 late into %@	抵达 %@ 晚点
@@ -1399,6 +1400,7 @@ longest	最长
 longest flight	最长航班
 matching “%@”	匹配“%@”
 more	更多
+night	夜间
 not yet assigned	尚未分配
 now	现在
 of %@ flight landed less than 15 minutes late	的航班晚点不到 15 分钟降落（共 %@ 个航班）
@@ -1407,6 +1409,7 @@ of %@ levels earned	/ %@ 个等级已获得
 of your flights landed on time	的航班准点降落
 past	过往
 shortest	最短
+this year	今年
 to %@	到%@
 under 1%	不到 1%
 upcoming	即将

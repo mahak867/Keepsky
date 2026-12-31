@@ -13,7 +13,6 @@ import java.time.Duration
 import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -215,15 +214,13 @@ object Period {
         if (!hideExact) return listOf(from, to).map { Fmt.dayYear(it, zone, locale) }.distinct().joinToString(" – ")
         val a = YearMonth.from(from.atZone(zone))
         val b = YearMonth.from(to.atZone(zone))
-        val cjk = when (locale.language) { "zh", "ja" -> "yyyy年M月" to "M月"; "ko" -> "yyyy년 M월" to "M월"; else -> null }
-        fun text(m: YearMonth, pattern: String) = DateTimeFormatter.ofPattern(pattern, locale).format(m)
-        val whole = cjk?.first ?: "LLLL yyyy"
-        val short = cjk?.second ?: "LLLL"
+        val whole = Fmt.month(a, locale = locale)
         return when {
-            a == b -> text(a, whole)
-            a.year != b.year -> "${text(a, whole)} – ${text(b, whole)}"
-            cjk != null -> "${text(a, whole)} – ${text(b, short)}"
-            else -> "${text(a, short)} – ${text(b, whole)}"
+            a == b -> whole
+            a.year != b.year -> "$whole – ${Fmt.month(b, locale = locale)}"
+            // The year comes first in these, so it is the first month that carries it.
+            locale.language in setOf("zh", "ja", "ko") -> "$whole – ${Fmt.month(b, year = false, locale)}"
+            else -> "${Fmt.month(a, year = false, locale)} – ${Fmt.month(b, locale = locale)}"
         }
     }
 }

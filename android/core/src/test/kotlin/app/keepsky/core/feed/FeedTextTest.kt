@@ -34,7 +34,8 @@ class FeedTextTest {
         assertEquals("999", FeedText.count(999, Locale.US))
         assertEquals("1K", FeedText.count(1_099, Locale.US))
         assertEquals("1.2K", FeedText.count(1_299, Locale.US))
-        assertEquals("1,2K", FeedText.count(1_299, Locale.GERMANY))
+        assertEquals("1,2\u00A0k", FeedText.count(1_299, Locale.FRANCE))
+        assertEquals("1.299", FeedText.count(1_299, Locale.GERMANY))
         assertEquals("999K", FeedText.count(999_999, Locale.US))
         assertEquals("3.4M", FeedText.count(3_450_000, Locale.US))
     }

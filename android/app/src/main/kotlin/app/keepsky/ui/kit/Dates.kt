@@ -57,7 +57,6 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle as NameStyle
 import java.time.temporal.WeekFields
 
@@ -116,7 +115,7 @@ private fun MonthGrid(day: LocalDate, today: LocalDate, onPick: (LocalDate) -> U
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconTap(Icons.Rounded.KeyboardArrowLeft, tr("Previous month"), { shown = month.minusMonths(1).toString() })
             Text(
-                month.format(DateTimeFormatter.ofPattern("LLLL yyyy")), Modifier.weight(1f).semantics { heading() },
+                Fmt.month(month), Modifier.weight(1f).semantics { heading() },
                 style = MaterialTheme.typography.titleMedium, color = c.ink, textAlign = TextAlign.Center,
             )
             IconTap(Glyph.Forward, tr("Next month"), { shown = month.plusMonths(1).toString() })

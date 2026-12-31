@@ -112,15 +112,17 @@ fun FlightSearchScreen(flights: FlightsModel, nav: Navigator) {
     }
 }
 
-/** Searches that find something in this logbook. */
+/** Searches that find something in this logbook. The search reads English words, as on the iPhone, so those are what a tap types. */
 @Composable
 private fun Ideas(flights: List<Flight>, onPick: (String) -> Unit) {
     val home = remember(flights) { flights.flatMap { listOf(it.departure.airport.city, it.arrival.airport.city) }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key }
     val ideas = remember(flights) {
-        listOfNotNull("longest flight", "this year", home?.let { "to $it" }, "delayed", "night").filter { FlightSearch.run(it, flights, Instant.now()).flights.isNotEmpty() }
+        listOfNotNull(
+            "longest flight" to tr("longest flight"), "this year" to tr("this year"), home?.let { "to $it" to tr("to %@", it) }, "delayed" to tr("delayed"), "night" to tr("night"),
+        ).filter { (words, _) -> FlightSearch.run(words, flights, Instant.now()).flights.isNotEmpty() }
     }
     if (ideas.isNotEmpty()) LazyRow(Modifier.widthIn(max = Space.reading).padding(top = Space.s), contentPadding = PaddingValues(horizontal = Space.edge), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-        items(ideas.size) { i -> PillButton(ideas[i], { onPick(ideas[i]) }, quiet = true) }
+        items(ideas.size) { i -> PillButton(ideas[i].second, { onPick(ideas[i].first) }, quiet = true) }
     }
 }
 

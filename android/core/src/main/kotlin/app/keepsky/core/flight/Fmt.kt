@@ -5,6 +5,7 @@ import app.keepsky.core.i18n.tr
 import java.text.NumberFormat
 import java.time.Duration
 import java.time.Instant
+import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.chrono.IsoChronology
@@ -81,6 +82,16 @@ object Fmt {
 
     /** "1 Jun 2026". */
     fun dayYear(at: Instant, zone: ZoneId, locale: Locale = Languages.locale): String = formatter(Shape.DayYear, locale).format(at.atZone(zone))
+
+    /** "June 2026", or without the year "June". */
+    fun month(of: YearMonth, year: Boolean = true, locale: Locale = Languages.locale): String {
+        val (whole, short) = when (locale.language) {
+            "zh", "ja" -> "yyyy年M月" to "M月"
+            "ko" -> "yyyy년 M월" to "M월"
+            else -> "LLLL yyyy" to "LLLL"
+        }
+        return DateTimeFormatter.ofPattern(if (year) whole else short, locale).format(of)
+    }
 
     /** "+1" when the arrival is on a later local date than the departure, "-1" for an earlier one, null for the same day. */
     fun dayOffset(from: Instant, fromZone: ZoneId, to: Instant, toZone: ZoneId): String? {

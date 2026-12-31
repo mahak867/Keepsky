@@ -1,5 +1,3 @@
-%@ a month	%@ pro Monat
-%@ a year	%@ pro Jahr
 %@ ago	vor %@
 %@ aircraft swapped	%@: Flugzeugwechsel
 %@ airlines	%@ Airlines
@@ -342,7 +340,7 @@ Clear search	Suche löschen
 Cliffs and surf from the window seat.	Klippen und Brandung vom Fensterplatz aus.
 Clockwork	Wie ein Uhrwerk
 Close	Schließen
-Closed	Geschlossen
+Closed##window blind	Geschlossen
 Clouds building all the way to London.	Immer mehr Wolken auf dem ganzen Weg nach London.
 Coast to coast, window seat.	Von Küste zu Küste, am Fenster.
 Coastlines on the globe, public domain	Küstenlinien auf dem Globus, gemeinfrei
@@ -389,7 +387,7 @@ Couldn't save the file.	Die Datei konnte nicht gesichert werden.
 Couldn't send. %@	Senden fehlgeschlagen. %@
 Countdown	Countdown
 Countdown on your lock screen	Countdown auf dem Sperrbildschirm
-Counted from %@ you've landed, as saved on this phone.	Gezählt aus %@, die gelandet und auf diesem Handy gespeichert sind.
+Counted from %@ you've landed, as saved on this phone.	Gezählt: %@, gelandet und auf diesem Handy gespeichert.
 Countries	Länder
 Cross the international date line, at 180° longitude.	Überquere die Datumsgrenze bei 180° Länge.
 Crossed %@ times	%@-mal überquert
@@ -890,8 +888,8 @@ Previous card	Vorherige Karte
 Previous month	Vorheriger Monat
 Privacy	Datenschutz
 Privacy, data sources and version	Datenschutz, Datenquellen und Version
-Private	Privat
 Private profile	Privates Profil
+Private##profile	Privat
 Profile	Profil
 Punctuality	Pünktlichkeit
 Reach the gate 10 minutes or more ahead of schedule.	Erreiche das Gate 10 Minuten oder mehr vor Plan.
@@ -1295,6 +1293,7 @@ You two aren't comparing any more.	Ihr vergleicht euch nicht mehr.
 You two aren't connected any more.	Ihr seid nicht mehr verbunden.
 You typed this flight in, so its times don't update by themselves.	Du hast diesen Flug eingetippt, daher aktualisieren sich die Zeiten nicht von selbst.
 You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	Du siehst keine Beiträge oder Kommentare dieser Person mehr, und sie sieht deine nicht. Entsperren kannst du sie in den Einstellungen.
+You##tab	Du
 You'll get a reminder.	Du bekommst eine Erinnerung.
 You're all caught up	Du bist auf dem neuesten Stand
 You're connected already	Ihr seid schon verbunden
@@ -1379,6 +1378,7 @@ ask the airline about next steps	Airline nach dem weiteren Vorgehen fragen
 boarding %@	Boarding %@
 cancelled	annulliert
 contact the airline to rebook	Airline für Umbuchung kontaktieren
+delayed	verspätet
 delayed 15+ min	15+ Min. verspätet
 departing in darkness	Abflug in der Dunkelheit
 departs %@	Abflug %@
@@ -1391,6 +1391,7 @@ gate %@	Gate %@
 in %@	in %@
 in %@ countries	in %@ Ländern
 in %@ country	in %@ Land
+in %@##year	in %@
 international	International
 just now	gerade eben
 late into %@	Verspätung bei Ankunft in %@
@@ -1399,6 +1400,7 @@ longest	längster
 longest flight	längster Flug
 matching “%@”	passend zu „%@“
 more	mehr
+night	nachts
 not yet assigned	noch nicht zugewiesen
 now	jetzt
 of %@ flight landed less than 15 minutes late	von %@ Flug landete mit weniger als 15 Minuten Verspätung
@@ -1407,6 +1409,7 @@ of %@ levels earned	von %@ Stufen erreicht
 of your flights landed on time	Ihrer Flüge landeten pünktlich
 past	vergangene
 shortest	kürzester
+this year	dieses Jahr
 to %@	nach %@
 under 1%	unter 1 %
 upcoming	anstehende
