@@ -14,6 +14,7 @@ import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.travel.Connections
+import app.keepsky.core.travel.PassengerRights
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
 import java.time.Instant
@@ -25,6 +26,8 @@ import java.time.Instant
 fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
     val plans = Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles)
     val phase = FlightClock.phase(f, now)
+    // A cancelled or diverted flight says so first, and what you're owed right after.
+    if (!f.isTrouble && PassengerRights.assess(f).isNotEmpty()) item(key = "rights") { RightsCard(f) }
     // From the day before, setting off in time comes first.
     if (phase == FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     plans.firstOrNull { it.next.id == f.id }?.let { item(key = "arriving") { ConnectionCard(it, now, incoming = true) } }
@@ -36,6 +39,8 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     val phase = FlightClock.phase(f, now)
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
 }
+
+private val Flight.isTrouble get() = phase == FlightPhase.Cancelled || phase == FlightPhase.Diverted
 
 @Composable
 internal fun Hairline() = Box(Modifier.fillMaxWidth().height(1.dp).background(Keepsky.colors.line.copy(alpha = 0.7f)))

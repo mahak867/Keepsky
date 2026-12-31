@@ -137,7 +137,7 @@ fun ConnectionCard(plan: ConnectionPlan, now: Instant, incoming: Boolean, modifi
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.l), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
             val margin = plan.marginMinutes
             Text(
-                if (margin >= 0) tr("%@ min to spare", margin) else tr("%@ min short", -margin),
+                if (margin >= 60) tr("%@ spare", span(margin)) else if (margin >= 0) tr("%@ min to spare", margin) else tr("%@ min short", -margin),
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = if (margin < 0) c.bad else if (margin < 15 || plan.rating == ConnectionPlan.Rating.Risky) c.warn else c.ok,
             )
             Connections.doorsClose(plan, now)?.let { Text(tr("Doors close %@", Fmt.relative(it, now)), Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.bodyMedium, color = c.ink) }

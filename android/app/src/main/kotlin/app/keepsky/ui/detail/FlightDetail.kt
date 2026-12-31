@@ -65,6 +65,7 @@ import app.keepsky.ui.kit.Glyph
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.RightsCard
 import app.keepsky.ui.travel.travelFirst
 import app.keepsky.ui.travel.travelLater
 import kotlinx.coroutines.launch
@@ -152,7 +153,7 @@ fun FlightPane(
             travelFirst(f, now, state, flights, nav)
             for (card in cards(f, now)) item(key = card) {
                 when (card) {
-                    Card.Trouble -> TroubleCard(f)
+                    Card.Trouble -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { TroubleCard(f); RightsCard(f) }
                     Card.RightNow -> RightNowCard(f, now, state.settings.useMiles)
                     Card.Changes -> ChangesCard(f, now)
                     Card.Forecast -> ForecastCard(f.forecast, planState, premium)
