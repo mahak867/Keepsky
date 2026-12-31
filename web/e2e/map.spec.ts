@@ -118,7 +118,10 @@ test("zoomed in, the satellite Earth gets close-ups of what is on screen and no 
   await page.clock.setFixedTime("2026-12-28T04:57:00Z");
   const asked = new Set<string>(), failed: string[] = [];
   page.on("response", (r) => { const m = /satellite\/((?:close|lamps)\/\d+-\d+)\./.exec(r.url()); if (m) { asked.add(m[1]!); if (!r.ok()) failed.push(r.url()); } });
-  page.on("console", (m) => { if (/webgl|INVALID_/i.test(m.text()) && m.type() !== "log") failed.push(m.text()); });
+  // Without a graphics card Chrome copies each WebGL picture to the page itself, and when that is slow it says so. Only
+  // that remark of its own is left out: the app reads nothing back, and any error still counts.
+  const copying = /GL Driver Message \(OpenGL, Performance, .*GPU stall due to ReadPixels/;
+  page.on("console", (m) => { if (/webgl|INVALID_/i.test(m.text()) && m.type() !== "log" && !copying.test(m.text())) failed.push(m.text()); });
   await page.goto("/");
   await page.getByRole("link", { name: /HY 702/ }).first().click();
   await pick(page, "Satellite");

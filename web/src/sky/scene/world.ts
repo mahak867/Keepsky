@@ -97,7 +97,7 @@ export class World {
   }
   resize(w: number, h: number): void {
     if (!w || !h) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1) * this.pace.sharp; this.gl.setPixelRatio(dpr); this.gl.setSize(w, h, false); this.size.set(w, h); this.u.dpr.value = dpr;
+    const dpr = Math.min(2, window.devicePixelRatio || 1) * (this.calm ? 1 : this.pace.sharp); this.gl.setPixelRatio(dpr); this.gl.setSize(w, h, false); this.size.set(w, h); this.u.dpr.value = dpr;
     this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.whole = null; this.pane.resize(w, h); this.now();
   }
   set(shot: Shot): void {
@@ -156,28 +156,40 @@ export class World {
   ask(): void { if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }
   wipe(x: number, y: number): void { this.pane.wet?.wipe(x, y); this.ask(); }
   private pace = new Pace();
+  /** Does what the pace asks for. True when this frame is over. */
+  private heed(say: "resize" | "stop" | null, t: number): boolean {
+    // Pictures for looking at are taken on machines that crawl.
+    if (say === "stop" && !import.meta.env.DEV) { this.tooSlow(); return true; }
+    if (say === "resize") { this.last = t; this.resize(this.size.x, this.size.y); return true; }
+    return false;
+  }
   private now = (): void => {
     this.frame = 0; if (this.ended) return;
     const t = performance.now();
-    if (!this.calm) { const say = this.pace.took(t - this.last); if (say === "stop" && !import.meta.env.DEV) { this.tooSlow(); return; } if (say === "resize") { this.last = t; this.resize(this.size.x, this.size.y); return; } }
+    if (!this.calm && !this.pace.starting && this.heed(this.pace.took(t - this.last), t)) return;
     const dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
     if (!this.calm) this.u.time.value += dt;
     this.portrait(); this.look(dt); const seen = this.place(), rain = this.shot.rain > 0.02;
     if (rain) this.throughGlass(this.calm ? 0 : dt); else this.gl.render(this.scene, this.camera);
+    if (!this.calm && this.pace.starting) {
+      // Reading a dot back waits until the frame is really drawn; without it a slow device looks quick and then stands still.
+      const gl = this.gl.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (this.heed(this.pace.first(performance.now() - t), t)) return;
+    }
     this.onDraw?.(seen);
     if (!this.calm && !document.hidden) this.ask();
   };
   /** One picture for the list, drawn in a corner of the canvas and copied out before the sky is drawn over it. */
   private portrait(): void {
+    if (this.pace.starting && !this.calm) return;
     for (const [id, p] of pictures) {
       const f = this.crafts.get(id); if (!f?.loaded || !p.el.isConnected) continue;
       const c = f.spec, { key, turn, over } = pose(f.model!, c.accent, c.x, c.y, c.z, c.track); if (key === p.done) continue;
-      const w = 150, h = 88, dpr = this.gl.getPixelRatio(); if (this.size.x < w || this.size.y < h) return;
+      const w = 150, h = 88, dpr = Math.min(2, window.devicePixelRatio || 1), k = dpr / this.gl.getPixelRatio(), W = w * k, H = h * k; if (this.size.x < W || this.size.y < H) return;
       const o = f.body.children[0]!; f.body.remove(o); this.small.add(o);
       // The nose is at -x: turned so that 0 flies away from you and 90 to the right.
       const a = turn * DEG, e = Math.max(-2, Math.min(38, over)) * DEG, far = f.reach * 2.72; o.rotation.set(0, -Math.PI / 2 - a, 0);
       this.smallCam.position.set(0, -Math.sin(e) * far, Math.cos(e) * far); this.smallCam.lookAt(0, 0, 0); this.small.environment = this.scene.environment; this.small.environmentIntensity = 0.55;
-      this.gl.setClearColor(0, 0); this.gl.setViewport(0, this.size.y - h, w, h); this.gl.setScissor(0, this.size.y - h, w, h); this.gl.setScissorTest(true); this.gl.clear(); this.gl.render(this.small, this.smallCam); this.gl.setScissorTest(false); this.gl.setViewport(0, 0, this.size.x, this.size.y);
+      this.gl.setClearColor(0, 0); this.gl.setViewport(0, this.size.y - H, W, H); this.gl.setScissor(0, this.size.y - H, W, H); this.gl.setScissorTest(true); this.gl.clear(); this.gl.render(this.small, this.smallCam); this.gl.setScissorTest(false); this.gl.setViewport(0, 0, this.size.x, this.size.y);
       o.rotation.set(0, 0, 0); this.small.remove(o); f.body.add(o);
       p.el.width = w * dpr; p.el.height = h * dpr; p.el.getContext("2d")?.drawImage(this.gl.domElement, 0, 0, w * dpr, h * dpr, 0, 0, w * dpr, h * dpr); p.done = key; p.el.dataset["ready"] = "";
       if (this.calm) this.ask();

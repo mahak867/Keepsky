@@ -36,6 +36,7 @@ Durable Objects, Queues and paid add-ons aren't used.
 - **Ends by itself.** A page expires 6 hours after the flight lands (the app sends the landing time with each upload; the server refuses landing times more than 30 days ahead). After that `/s/<id>/data` answers 404 and the cron job deletes the row. **Stop sharing** in the app deletes it at once.
 - **Only its maker can change it.** The write token never leaves the device that made the page; the server stores only `SHA-256(token)`. The token isn't the sync key, so a page isn't linked to your synced data.
 - **The page itself** is one static HTML document with inline CSS and JS, allowed by hash in a strict `Content-Security-Policy` (`default-src 'none'`, `connect-src 'self'`). No external scripts, fonts or images, no cookies, no storage, no analytics, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`, and it can't be framed. It follows the reader's light or dark setting.
+- **Preview picture.** The web app also sends a small JPEG and a title (`PUT /v1/share/<id>/card`, migration `0016_share_cards.sql`), so that a chat can show the flight beside its link. These two are not encrypted, because a chat's server fetches a preview without the key. They go when the page goes. The phone app sends none.
 - **Limits.** 8 KB per sealed summary, 20 new pages an hour per IP, at most 500 live pages on one server, and the usual 120 requests a minute per IP (the page's once-a-minute reload stays far below that).
 
 Live pages need no new setup: after `git pull`, apply the migration and redeploy (steps 5 and 8 below). To look at the page without deploying anything, run `node scripts/share-page-demo.mjs` (Node 22.18 or later) and open one of the links it prints: it serves the page with made-up, encrypted flights on `localhost`.
@@ -392,8 +393,8 @@ When updating a server that already runs, apply the migrations first and deploy 
 1. **Install Node.js** 22 LTS or newer from https://nodejs.org (or `brew install node`).
 2. **Get the code and install:**
    ```sh
-   git clone https://github.com/mahak867/contrail.git
-   cd contrail/backend
+   git clone https://github.com/mahak867/Keepsky.git
+   cd Keepsky/backend
    npm ci
    ```
 3. **Sign in to Cloudflare** (opens the browser; create a free account there first if you don't have one):
