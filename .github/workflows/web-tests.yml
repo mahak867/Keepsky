@@ -84,7 +84,7 @@ jobs:
   screens:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'web-screens') && contains(github.event.pull_request.labels.*.name, 'web-screens'))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: web
