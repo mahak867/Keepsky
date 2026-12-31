@@ -6,17 +6,21 @@
 // #fragment, so the key never reaches this server. The page decrypts in the browser with WebCrypto.
 //
 //   PUT    /v1/share/<id>   create or update (Bearer <write token>; the first upload claims the id)
-//   DELETE /v1/share/<id>   stop sharing (same token)
+//   PUT    /v1/share/<id>/card  the picture a chat shows beside the link, and its title (x-card-title, percent-encoded);
+//                           optional, sent by the web app only, and not encrypted: a chat's server has no key
+//   DELETE /v1/share/<id>   stop sharing (same token); the picture goes with it
 //   GET    /s/<id>          the page: static HTML, inline CSS and JS, strict CSP, no cookies
 //   GET    /s/<id>/data     the ciphertext, until landing + 6 hours
+//   GET    /s/<id>/card     the picture, if one was sent, as long as the ciphertext
 //   GET    /s/map/land-v1.json  the coastline the page draws under its map (shareMap.ts), the same for every page
 
 import { fromBase64 } from "./crypto";
 import type { Env } from "./env";
-import { HttpError, json } from "./http";
+import { HttpError, json, readBody } from "./http";
+import { looksLike } from "./photos";
 import { check, limits } from "./ratelimit";
 import { handleMapAsset } from "./shareMap";
-import { pageHeaders, pageHTML } from "./sharePage";
+import { pageHeaders, pageHTML, pageWithCard } from "./sharePage";
 
 /** 16 random bytes, base64url without padding. */
 export const SHARE_ID = /^[A-Za-z0-9_-]{22}$/;
@@ -28,6 +32,9 @@ export const SHARE_GRACE_SECONDS = 6 * 3600;
 export const SHARE_MAX_AHEAD_SECONDS = 30 * 86400;
 /** Live pages at once on one server. Keeps a public write path from filling the database. */
 export const MAX_ACTIVE_SHARES = 500;
+/** Largest preview picture. The web app sends a 1200 by 630 JPEG of about 100 KB. */
+export const MAX_CARD_BYTES = 300_000;
+export const MAX_CARD_TITLE = 90;
 
 export const SHARE_HEADERS: Record<string, string> = { "cross-origin-resource-policy": "same-origin", "x-robots-tag": "noindex, nofollow" };
 
@@ -66,6 +73,23 @@ export async function putShare(env: Env, sid: string, owner: string, body: Recor
   return json({ id: sid, updatedAt: row.updated_at, expiresAt: row.expires_at * 1000 });
 }
 
+/** PUT /v1/share/<id>/card. Only for a page that is up, and only by the token that made it. */
+export async function putShareCard(env: Env, req: Request, sid: string, owner: string, ip: string, now: number): Promise<Response> {
+  if (!SHARE_ID.test(sid)) throw new HttpError(404, "not_found");
+  if ((req.headers.get("content-type") ?? "").toLowerCase() !== "image/jpeg") throw new HttpError(415, "jpeg_only");
+  let title = "";
+  try { title = decodeURIComponent(req.headers.get("x-card-title") ?? "").replace(/[\p{C}\s]+/gu, " ").trim(); } catch { throw new HttpError(400, "bad_title"); }
+  if (!title || title.length > MAX_CARD_TITLE) throw new HttpError(400, "bad_title");
+  const row = await env.DB.prepare("SELECT owner FROM shares WHERE sid = ?1 AND expires_at > ?2").bind(sid, now).first<{ owner: string }>();
+  if (!row) throw new HttpError(404, "share_not_found");
+  if (row.owner !== owner) throw new HttpError(403, "not_owner");
+  await check(env.DB, `sharecard:${ip}`, limits(env).sharesPerHour * 3, 3600, now);
+  const bytes = await readBody(req, MAX_CARD_BYTES);
+  if (!looksLike("image/jpeg", bytes)) throw new HttpError(400, "bad_picture");
+  await env.DB.prepare("UPDATE shares SET card = ?3, card_title = ?4 WHERE sid = ?1 AND owner = ?2").bind(sid, owner, bytes, title).run();
+  return json({ ok: true });
+}
+
 /** DELETE /v1/share/<id>. Only the token that made the page can end it. Deleting a page that is gone is fine. */
 export async function deleteShare(env: Env, sid: string, owner: string): Promise<Response> {
   if (!SHARE_ID.test(sid)) throw new HttpError(404, "not_found");
@@ -78,11 +102,18 @@ export async function handleShareRead(req: Request, env: Env, url: URL, now: num
   if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "method_not_allowed");
   const asset = handleMapAsset(req, url);
   if (asset) return asset;
-  const m = /^\/s\/([^/]+)(\/data)?\/?$/.exec(url.pathname);
+  const m = /^\/s\/([^/]+)(\/data|\/card)?\/?$/.exec(url.pathname);
   if (!m || !SHARE_ID.test(m[1])) throw new HttpError(404, "not_found");
   if (!m[2]) {
-    // The page is the same for every id and reads nothing from the database.
-    return new Response(req.method === "HEAD" ? null : pageHTML, { headers: await pageHeaders() });
+    // The page is the same for every id, but for the picture and title a chat reads from it.
+    const has = await env.DB.prepare("SELECT card_title AS title FROM shares WHERE sid = ?1 AND expires_at > ?2 AND card IS NOT NULL").bind(m[1], now).first<{ title: string }>();
+    return new Response(req.method === "HEAD" ? null : has ? pageWithCard(url.origin, m[1], has.title) : pageHTML, { headers: await pageHeaders() });
+  }
+  if (m[2] === "/card") {
+    const got = await env.DB.prepare("SELECT card FROM shares WHERE sid = ?1 AND expires_at > ?2").bind(m[1], now).first<{ card: ArrayBuffer | null }>();
+    if (!got?.card) throw new HttpError(404, "share_not_found");
+    // Not kept by anyone in between, so that it is gone as soon as it is switched off.
+    return new Response(req.method === "HEAD" ? null : new Uint8Array(got.card), { headers: { ...SHARE_HEADERS, "content-type": "image/jpeg", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
   }
   const row = await env.DB.prepare("SELECT blob, updated_at, expires_at FROM shares WHERE sid = ?1 AND expires_at > ?2")
     .bind(m[1], now)

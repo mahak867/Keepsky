@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { go, Link } from "../app/router";
 import { gateProgress, landing, nextMilestone, phase, positionEstimate, telemetry } from "../core/clock";
 import * as fmt from "../core/format";
@@ -11,7 +11,7 @@ import { settings } from "../store/settings";
 import { useStore } from "../store/store";
 import { AirlineTile, Button, Card, Countdown, cx, Dialog, Field, GateTile, Icon, IconButton, MenuButton, Notice, SampleTag, StatusPill, toast, type MenuItem } from "../ui";
 import { SunSide } from "./SunSide";
-import { connectionAfter, shareText, steps } from "./logic";
+import { connectionAfter, steps } from "./logic";
 import { Arc, ConnectionRow, Fact, Facts } from "./parts";
 
 function End({ e, side }: { e: FlightEndpoint; side: "from" | "to" }) {
@@ -25,28 +25,23 @@ function End({ e, side }: { e: FlightEndpoint; side: "from" | "to" }) {
   );
 }
 
+const ShareFlight = lazy(() => import("./share/ShareFlight"));
+
 /** `onClose` where this is a panel over the map. On a phone it is a page, with its own way back. */
 export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Flight[]; t: Secs; onClose?: () => void }) {
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(false), [sharing, setSharing] = useState(false);
   const miles = useStore(settings, (s) => s.miles), p = phase(f, t), next = nextMilestone(f, t), sample = isSample(f);
   const early = useFeature("early_warnings"), planeDay = useFeature("plane_history");
   const join = connectionAfter(f, all), before = all.map((x) => connectionAfter(x, all)).find((c) => c?.to.id === f.id);
   const ahead = !hasDeparted(p) && p !== "cancelled";
 
-  const share = async () => {
-    const text = shareText(f, fmt.time, fmt.day);
-    try {
-      if (navigator.share) await navigator.share({ text });
-      else { await navigator.clipboard.writeText(text); toast("Flight copied"); }
-    } catch (e) { if ((e as Error).name !== "AbortError") toast("Couldn't share. Try again."); }
-  };
   const remove = () => {
     const gone = removeFlight(f.id);
     if (!gone) return;
     go("/");
     toast(`${gone.number} removed`, { label: "Undo", run: () => { restoreFlight(gone); go(`/flights/${gone.id}`); } });
   };
-  const items: MenuItem[] = [{ label: "Share flight", icon: "share", onPick: () => void share() }];
+  const items: MenuItem[] = [{ label: "Share flight", icon: "share", onPick: () => setSharing(true) }];
   if (!sample) items.push({ label: "Post to the feed", icon: "camera", onPick: () => go(`/feed?compose=1&flight=${f.id}`) }, { label: "Seat, booking and notes", icon: "edit", onPick: () => setEditing(true) }, { label: "Remove flight", icon: "trash", danger: true, onPick: remove });
 
   return (
@@ -83,6 +78,7 @@ export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Fl
       {f.events.length > 0 && <Card title="What changed" icon="bell"><ul className="fl-events">{[...f.events].sort((a, b) => b.date - a.date).slice(0, 12).map((e) => <li key={e.id}><span>{e.message}</span><time className="foot muted" dateTime={new Date(e.date * 1000).toISOString()}>{fmt.ago(e.date, t)}</time></li>)}</ul></Card>}
       <Source f={f} t={t} />
       {editing && <EditDetails f={f} onClose={() => setEditing(false)} />}
+      {sharing && <Suspense fallback={null}><ShareFlight flight={f} t={t} onClose={() => setSharing(false)} /></Suspense>}
     </div>
   );
 }
