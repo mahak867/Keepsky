@@ -17,3 +17,15 @@ export async function cutOut(at: { lat: number; lon: number }, half: number): Pr
   await Promise.all(jobs);
   return c;
 }
+
+const LAMPS = { w: 21600, h: 10800, side: 675, edge: 2, across: 32, down: 16 };
+/** The lights at night round a place, from the same pictures as the globe's dark side. Black where nobody lives. */
+export async function lampsOut(at: { lat: number; lon: number }, half: number): Promise<HTMLCanvasElement> {
+  const v = windowOn(at, half), up = LAMPS.w / WHOLE.w, x = v.x * up, y = v.y * up, w = v.w * up, h = v.h * up, c = document.createElement("canvas"), g = c.getContext("2d")!, k = SIZE / w, m = SIZE / h; c.width = c.height = SIZE;
+  g.fillStyle = "#000"; g.fillRect(0, 0, SIZE, SIZE); g.imageSmoothingQuality = "high";
+  const jobs: Promise<void>[] = [], { side, edge, across, down } = LAMPS;
+  for (let i = Math.floor(x / side); i * side < x + w; i++) for (let j = Math.max(0, Math.floor(y / side)); j < down && j * side < y + h; j++)
+    jobs.push(fetch(`/data/satellite/lamps/${((i % across) + across) % across}-${j}.webp`).then(async (r) => { if (!r.ok) return; const p = await createImageBitmap(await r.blob()); g.drawImage(p, edge, edge, side, side, (i * side - x) * k, (j * side - y) * m, side * k + 1, side * m + 1); p.close(); }));
+  await Promise.all(jobs);
+  return c;
+}
