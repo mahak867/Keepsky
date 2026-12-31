@@ -16,6 +16,16 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** The loader takes its time once a visit, not on every page view. */
 const seen = () => { try { const s = sessionStorage.getItem("early.seen"); sessionStorage.setItem("early.seen", "1"); return Boolean(s); } catch { return false; } };
 
+/** Whether this device keeps up: the phone is drawn over and over behind the shade, and ten times a second is the least the
+    story can be told in. Otherwise the page opens without motion, where everything answers at once. */
+async function keepsUp(phone: Phone): Promise<boolean> {
+  try { if (sessionStorage.getItem("keepsky.graphics") === "yes") return true; } catch { /* then it is timed */ }
+  const frame = () => new Promise<boolean>((r) => { const late = setTimeout(() => r(false), 1000); phone.draw(); requestAnimationFrame(() => { clearTimeout(late); r(true); }); });
+  await frame(); await frame(); // the first ones also get things ready
+  for (let round = 0; round < 2; round++) { let n = 0; const from = performance.now(); while (performance.now() - from < 500) { await frame(); n++; } if (n >= 5) return true; }
+  return document.hidden; // a tab in the background isn't drawn at all, which says nothing about the device
+}
+
 export async function start(): Promise<void> {
   let done = 0, shown = 0; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
   let tick = began;
@@ -37,6 +47,7 @@ export async function start(): Promise<void> {
   if (!root.classList.contains("loading")) return;
   // The opening is for someone who is looking.
   while (document.hidden) await wait(200);
+  if (!(await keepsUp(phone))) { phone.gl.dispose(); throw new Error("too slow for the moving page"); }
   if (root.classList.contains("loading")) run(phone);
 }
 
