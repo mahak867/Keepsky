@@ -101,7 +101,15 @@ struct SkyWorldView: View {
             .overlay {
                 if let camera {
                     // Apple's pictures are always taken by day, so evening and night are laid over them.
-                    Color(red: 0.01, green: 0.03, blue: 0.1).opacity(0.84 * max(0, min(1, (4 - sun.elevationDeg) / 14))).allowsHitTesting(false)
+                    Color(red: 0.01, green: 0.03, blue: 0.1).opacity(0.84 * max(0, min(1, (4 - sun.elevationDeg) / 14)))
+                        .mask {
+                            // Lighter in the corner where Apple's name and its Legal link stand, which have to stay readable.
+                            Rectangle().overlay(alignment: .bottomLeading) {
+                                Capsule().frame(width: 104, height: 20).blur(radius: 7).opacity(0.55).padding(.leading, 6).padding(.bottom, 5).blendMode(.destinationOut)
+                            }
+                            .compositingGroup()
+                        }
+                        .allowsHitTesting(false)
                     SkyTrailLines(sightings: sightings, trails: trails, camera: camera, now: now, focusID: focusID, night: night, place: place).allowsHitTesting(false)
                     SkyAirScene(camera: camera, planes: sightings.map { s in
                         SkyAirScene.Craft(id: s.id, at: place(s), track: s.plane.trackDeg ?? 0, climb: Self.climb(s.plane), model: SkyPlaneModel.name(s.plane.typeCode),
@@ -419,7 +427,7 @@ struct SkyAirScene: UIViewRepresentable {
 
             var px = [UInt8](repeating: 0, count: towns.side * towns.side * 4)
             for i in 0..<(towns.side * towns.side) {
-                let a = Double(towns.glow[i]) * 0.15
+                let a = Double(towns.glow[i]) * 0.075
                 px[i * 4] = UInt8(a); px[i * 4 + 1] = UInt8(a * 0.56); px[i * 4 + 2] = UInt8(a * 0.2); px[i * 4 + 3] = UInt8(a)
             }
             let wide = CGFloat(towns.reach * 2), plane = SCNPlane(width: wide, height: wide), soft = Self.flat()
