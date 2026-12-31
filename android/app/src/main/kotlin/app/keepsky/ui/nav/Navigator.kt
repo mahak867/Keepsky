@@ -33,6 +33,9 @@ sealed class Screen(val key: String) {
     data object Server : Screen("settings/server")
     data object Premium : Screen("premium")
     data object Stats : Screen("stats")
+    /** All of them, or one [family] with its levels. */
+    data class Badges(val family: String? = null) : Screen("badges/${family.orEmpty()}")
+    data object FlightSearch : Screen("search")
 
     companion object {
         fun parse(key: String): Screen? {
@@ -61,6 +64,8 @@ sealed class Screen(val key: String) {
                 }
                 "premium" -> Premium
                 "stats" -> Stats
+                "badges" -> Badges(p.getOrNull(1)?.ifEmpty { null })
+                "search" -> FlightSearch
                 else -> null
             }
         }

@@ -70,6 +70,9 @@ import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.nav.Tab
 import app.keepsky.ui.onboarding.OnboardingScreen
+import app.keepsky.ui.passport.BadgeMoment
+import app.keepsky.ui.passport.BadgesScreen
+import app.keepsky.ui.passport.FlightSearchScreen
 import app.keepsky.ui.passport.PassportHome
 import app.keepsky.ui.passport.StatsScreen
 import app.keepsky.ui.premium.PremiumScreen
@@ -191,6 +194,7 @@ private fun Tabs(
                 Dock(place.screen == null, nav, feed, feedAvailable(feed), Modifier.align(Alignment.BottomCenter).onSizeChanged { if (it.height > 0) barHeight = with(density) { it.height.toDp() } })
                 Snackbars(snackbars, if (place.screen == null) barHeight else underBars)
             }
+            BadgeMoment(flights)
         }
     }
 }
@@ -279,6 +283,8 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Server -> ServerScreen(flights = flights, feed = feed, nav = nav)
         Screen.About -> AboutScreen(version = version, nav = nav)
         Screen.Premium -> PremiumScreen(plan = plan, nav = nav)
+        is Screen.Badges -> BadgesScreen(family = screen.family, flights = flights, nav = nav)
+        Screen.FlightSearch -> FlightSearchScreen(flights = flights, nav = nav)
         Screen.Stats -> StatsScreen(flights = flights, plan = plan, nav = nav)
     }
 }

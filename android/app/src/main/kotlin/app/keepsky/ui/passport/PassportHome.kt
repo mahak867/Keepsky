@@ -22,6 +22,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -95,7 +96,7 @@ fun PassportHome(flights: FlightsModel, plan: PlanModel, nav: Navigator, bottomI
     val years = remember(state.flights, now) { Logbook.years(state.flights, now) }
     val book = remember(state.flights, now, year) { Logbook.of(state.flights, now, year?.takeIf { it in years }) }
     val content = @Composable { PassportList(book, years, year, { year = it }, state, flights, plan, nav, bottomInset) }
-    val header = @Composable { TabTitle(tr("Passport")) { IconTap(Icons.Rounded.Settings, tr("Settings"), { nav.open(Screen.Settings) }) } }
+    val header = @Composable { TabTitle(tr("Passport")) { IconTap(Icons.Rounded.Search, tr("Find a flight"), { nav.open(Screen.FlightSearch) }); IconTap(Icons.Rounded.Settings, tr("Settings"), { nav.open(Screen.Settings) }) } }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(Keepsky.colors.sheet)) {
         if (maxWidth >= TWO_PANES) Row(Modifier.fillMaxSize()) {
@@ -152,6 +153,7 @@ private fun PassportList(
         if (book.airlines.isNotEmpty()) item(key = "airlines") {
             KeepskyCard(side) { SectionTitle(tr("Top airlines")); TopList(book.airlines) }
         }
+        item(key = "badges") { BadgesEntry(state.flights, nav, side) }
         item(key = "more") {
             RowGroup(side) {
                 val locked = !premium.unlocked(PremiumFeature.DetailedStats)

@@ -35,6 +35,9 @@ data class Settings(
     /** Your own steps at the airport take the place of the two buffers. */
     val useRoutine: Boolean = false,
     val routine: AirportRoutine = AirportRoutine(),
+    /** When badges were first looked at on this phone, and the levels that have been shown since or were there already. */
+    val badgesSince: Long? = null,
+    val badgesSeen: Set<String> = emptySet(),
 )
 
 /** Where flight data comes from right now, in words for the screen. */
