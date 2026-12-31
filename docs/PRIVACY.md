@@ -66,7 +66,7 @@ Each service has its own privacy policy. Links you tap (a ride app, an airline's
 
 The feed, friends, comparing, sync, server flight checks, email import and live pages need a Keepsky server. We run one at keepsky.mahakf.xyz, hosted on Cloudflare. The web app uses it. The iPhone and iPad app may come set to it: it then contacts the server only when you use the feed, friends, comparing, a live page or sync, and, once you have a feed account, to look for news on your posts and keep shared totals up to date. In the iPhone, iPad, Mac and Android apps you can enter the address of a server you run yourself instead; then you control that data, and this section describes what the software does. With no server address set, nothing is sent to one.
 
-**Your feed account.** Reading the feed needs no account. Your device makes a random feed key and sends it with each request; the server stores only a one-way hash of it, and only once you make an account. There is no email address, phone number or password. When you pick a display name, the server stores:
+**Your feed account.** Reading the feed needs no account. Your device makes a random feed key and sends it with each request; the server never stores the key itself, only a one-way hash of it: for about 2 days in its counters (below), and with your account once you make one. There is no email address, phone number or password. When you pick a display name, the server stores:
 
 - the name, a random account number and the date;
 - what you add to your profile: a short bio, a home airport, a picture, and whether the profile is private;
