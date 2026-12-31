@@ -111,8 +111,8 @@ test("without motion it is an ordinary page, and the page's own switch is kept",
 });
 
 test("a device that can't keep up gets the ordinary page, and the sign-up works there", async ({ page }) => {
-  // Every frame takes a fifth of a second here.
-  await page.addInitScript(() => { const real = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => window.setTimeout(() => real(f), 200); });
+  // Reading the picture back takes a tenth of a second here.
+  await page.addInitScript(() => { const read = WebGL2RenderingContext.prototype.readPixels as (...a: unknown[]) => void; WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never; });
   await page.goto("/early-access"); await expect(page.locator("html")).toHaveClass(/still/, { timeout: 30_000 });
   await expect(page.locator("#hero .still-phone")).toBeVisible(); await expect(page.getByRole("button", { name: /Turn motion/ })).toBeHidden(); expect(await sideways(page)).toBeLessThanOrEqual(0);
   await page.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await expect(page.getByLabel(/Leave your email/)).toBeFocused();
