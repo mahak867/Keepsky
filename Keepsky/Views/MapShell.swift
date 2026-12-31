@@ -45,6 +45,7 @@ struct MapShell: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
 
     @SceneStorage("shell.tab") private var tab: ShellTab = .flights
@@ -362,7 +363,7 @@ struct MapShell: View {
                                 in: RoundedRectangle(cornerRadius: 17, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous)
                         .strokeBorder(LinearGradient(colors: [.white.opacity(0.5), .white.opacity(0.1)], startPoint: .top, endPoint: .bottom), lineWidth: 1))
-                    .shadow(color: .black.opacity(0.6), radius: 10, y: 8)
+                    .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.25), radius: scheme == .dark ? 10 : 6, y: scheme == .dark ? 8 : 4)
                 Text("Post photo").font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                 Color.clear.frame(width: 16, height: 3)
             }
