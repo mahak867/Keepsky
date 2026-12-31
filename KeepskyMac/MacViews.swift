@@ -286,6 +286,7 @@ struct MainWindowView: View {
                     }
                 }
             }
+            .modifier(MacGround())
             .navigationSplitViewColumnWidth(min: 260, ideal: 300)
             .overlay {
                 if store.flights.isEmpty {
