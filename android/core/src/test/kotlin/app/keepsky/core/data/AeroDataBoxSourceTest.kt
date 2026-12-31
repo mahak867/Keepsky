@@ -1,6 +1,7 @@
 package app.keepsky.core.data
 
 import app.keepsky.core.flight.FlightProblem
+import app.keepsky.core.flight.LHR
 import app.keepsky.core.flight.at
 import app.keepsky.core.flight.flight
 import app.keepsky.core.flight.hours
@@ -164,6 +165,17 @@ class AeroDataBoxSourceTest {
         now += java.time.Duration.ofSeconds(46)
         source.flights("BA117", day)
         assertEquals(2, server.requestCount)
+    }
+
+    @Test fun `reads the departures of an airport, by its own clock`(): Unit = runBlocking {
+        answer("""{"departures":[
+            {"movement":{"airport":{"icao":"KJFK","iata":"JFK","name":"New York"},"scheduledTime":{"utc":"2026-06-01 11:30Z","local":"2026-06-01 12:30+01:00"},"revisedTime":{"utc":"2026-06-01 11:45Z","local":"2026-06-01 12:45+01:00"},"terminal":"5","gate":"B2","quality":["Basic","Live"]},
+             "number":"BA 173","status":"Expected","codeshareStatus":"IsOperator","isCargo":false,"airline":{"name":"British Airways"}},
+            {"movement":{"airport":{"name":"Nowhere"},"quality":[]},"number":"XX 1","status":"Unknown"}]}""")
+        val rows = source.departures(LHR, at("2026-06-01T09:05:00Z"), 12)
+        assertEquals("/flights/airports/iata/LHR/2026-06-01T10:05/2026-06-01T22:04", server.takeRequest().requestUrl!!.encodedPath.replace("%3A", ":"))
+        assertEquals("BA 173", rows.single().number); assertEquals("JFK", rows.single().to.code); assertEquals("B2", rows.single().gate)
+        assertEquals(at("2026-06-01T11:45:00Z"), rows.single().best)
     }
 
     @Test fun `a refresh finds the reader's own leg`(): Unit = runBlocking {
