@@ -154,6 +154,18 @@ test("sky and passport work without location or an account", async ({ page }) =>
   await expect(page.getByText(/sample/i).first()).toBeVisible();
 });
 
+test("the round sky chart says why it is there, and the 3D sky is one press away", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "the others may draw no 3D at all on a test machine");
+  await page.addInitScript(() => { if (!sessionStorage.getItem("tried")) { sessionStorage.setItem("tried", "1"); sessionStorage.setItem("keepsky.sky.chart", "slow"); } });
+  await page.goto("/sky");
+  await expect(page.getByText("The 3D sky draws slowly on this device")).toBeVisible();
+  await page.getByRole("button", { name: "Show the 3D sky" }).click();
+  await expect(page.locator(".sky3 canvas")).toBeVisible();
+  // It stays, however slow this machine is, since it was asked for.
+  await expect(page.locator(".sky3[data-ready]")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("The 3D sky draws slowly on this device")).toHaveCount(0);
+});
+
 test("on a computer the list scrolls and the page stays put", async ({ page }) => {
   test.skip(phone(page), "on a phone the page itself scrolls");
   await page.goto("/");
