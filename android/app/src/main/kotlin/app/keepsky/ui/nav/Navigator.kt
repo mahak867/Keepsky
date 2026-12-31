@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
+import java.net.URLDecoder
+import java.net.URLEncoder
 
 enum class Tab { Flights, Feed, Passport }
 
@@ -42,6 +44,14 @@ sealed class Screen(val key: String) {
     data object Prints : Screen("prints")
     data class YearReview(val year: Int) : Screen("year/$year")
     data class YearCard(val year: Int?) : Screen("year-card/${year ?: ""}")
+    /** The flight's page in the browser, for others. */
+    data class Live(val id: String) : Screen("live/$id")
+    /** A flight that came as a link, before it is followed. */
+    data class Follow(val link: String) : Screen("follow/${word(link)}")
+    /** Flights others share by link, and one of those people. */
+    data object FriendFlights : Screen("shared")
+    data class Person(val name: String) : Screen("shared/${word(name)}")
+    data object Sync : Screen("settings/sync")
     data object Friends : Screen("friends")
     data object Connect : Screen("friends/connect")
     data class Friend(val id: String) : Screen("friends/one/$id")
@@ -50,6 +60,10 @@ sealed class Screen(val key: String) {
     data class Compare(val id: String) : Screen("friends/compare/$id")
 
     companion object {
+        /** Someone else's text as one part of a key. */
+        private fun word(text: String): String = URLEncoder.encode(text, "UTF-8")
+        private fun text(word: String): String? = runCatching { URLDecoder.decode(word, "UTF-8") }.getOrNull()
+
         fun parse(key: String): Screen? {
             val p = key.split('/')
             return when (p[0]) {
@@ -72,6 +86,7 @@ sealed class Screen(val key: String) {
                     "blocked" -> Blocked
                     "about" -> About
                     "server" -> Server
+                    "sync" -> Sync
                     else -> null
                 }
                 "premium" -> Premium
@@ -83,6 +98,9 @@ sealed class Screen(val key: String) {
                 "prints" -> Prints
                 "year" -> YearReview(p.getOrNull(1)?.toIntOrNull() ?: return null)
                 "year-card" -> YearCard(p.getOrNull(1)?.toIntOrNull())
+                "live" -> Live(p.getOrNull(1) ?: return null)
+                "follow" -> Follow(text(p.getOrNull(1) ?: return null) ?: return null)
+                "shared" -> if (p.size < 2) FriendFlights else Person(text(p[1]) ?: return null)
                 "friends" -> when (p.getOrNull(1)) {
                     null -> Friends
                     "connect" -> Connect

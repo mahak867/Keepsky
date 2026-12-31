@@ -13,6 +13,8 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.keepsky.core.flight.Countdown
 import app.keepsky.core.flight.FlightsState
+import app.keepsky.core.friends.FriendAlerts
+import app.keepsky.core.friends.friendAlerts
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.graph
@@ -43,13 +45,17 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
 
         /**
          * How often your flights need a look, or null when nothing would come of it. The steps match how often the store
-         * looks a flight up. With alerts off only the widgets need that, and the countdown while its flight is near.
+         * looks a flight up. With alerts off only the widgets and a live page need that, and the countdown while its flight is near.
          */
-        fun pace(state: FlightsState, now: Instant, widgets: Boolean): Duration? {
+        fun pace(state: FlightsState, now: Instant, widgets: Boolean, pages: Set<String> = emptySet()): Duration? {
             if (!state.source.hasKey) return null
-            return state.flights.mapNotNull { f ->
-                pace(f, now)?.takeIf { state.settings.alertsOn || widgets || it == OFTEN && Countdown.wanted(f, state.settings) }
-            }.minOrNull()
+            val s = state.settings
+            // A friend's flight is only checked for its alerts: no widget and no countdown shows it.
+            val friends = state.friendFlights.filter { s.alertsOn && s.alertFriends && s.friendAlerts(it.friendName) != FriendAlerts.None }.mapNotNull { pace(it, now) }
+            val own = state.flights.mapNotNull { f ->
+                pace(f, now)?.takeIf { state.settings.alertsOn || widgets || f.id in pages || it == OFTEN && Countdown.wanted(f, state.settings) }
+            }
+            return (own + friends).minOrNull()
         }
 
         private fun pace(flight: Flight, now: Instant): Duration? {

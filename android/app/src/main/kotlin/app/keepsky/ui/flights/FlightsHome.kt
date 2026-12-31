@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -86,9 +87,11 @@ import app.keepsky.ui.kit.TabTitle
 import app.keepsky.ui.kit.flightScene
 import app.keepsky.ui.kit.rememberMapSheetState
 import app.keepsky.ui.kit.rememberNow
-import app.keepsky.ui.kit.shareText
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
+import app.keepsky.ui.share.LocalSharing
+import app.keepsky.ui.share.friendsAhead
+import app.keepsky.ui.share.shareMessage
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.Corner
@@ -109,26 +112,27 @@ fun FlightsHome(flights: FlightsModel, plan: PlanModel, nav: Navigator, bottomIn
     val now by rememberNow(60_000)
     val home = remember(state.flights, now, state.settings.citizenship) { HomeList.of(state.flights, now, state.settings.citizenship) }
     val device = LocalDevice.current
+    val pages by LocalSharing.current.pages.state.collectAsState()
     val opener = LocalFlightOpener.current
     val still = LocalReduceMotion.current
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
 
     BoxWithConstraints(modifier.fillMaxSize().background(Keepsky.colors.sheet)) {
         val wide = maxWidth >= TWO_PANES
-        val actions = remember(flights, nav, device, wide, feedAvailable, opener, still) {
+        val actions = remember(flights, nav, device, wide, feedAvailable, opener, still, pages, state.settings.displayName) {
             FlightActions(
                 open = { f ->
                     val show = { nav.open(Screen.FlightDetail(f.id)) }
                     if (wide) picked = f.id else opener?.open(f.id, still, show) ?: show()
                 },
-                share = { device.shareText(shareText(it, now)) },
+                share = { device.shareText(shareMessage(it, now, pages.page(it.id, now), state.settings.displayName)) },
                 post = if (feedAvailable) { f -> nav.open(Screen.NewPost(f.id)) } else null,
                 setAlerts = { f, level -> flights.setAlerts(f.id, level) },
                 delete = { f -> flights.remove(f.id); JustRemoved.flight = f; device.tap(Device.Tap.Warning) },
             )
         }
         if (wide) {
-            val open = state.flights.firstOrNull { it.id == picked } ?: home.featured ?: home.days.firstOrNull()?.flights?.firstOrNull() ?: home.past.firstOrNull()
+            val open = picked?.let(state::find) ?: home.featured ?: home.days.firstOrNull()?.flights?.firstOrNull() ?: home.past.firstOrNull()
             Row(Modifier.fillMaxSize()) {
                 Box(Modifier.width(400.dp).fillMaxHeight().statusBarsPadding()) {
                     val list = rememberLazyListState()
@@ -221,6 +225,7 @@ private fun FlightList(
                     second = tr("Try a sample trip"), onSecond = { flights.updateSettings { it.copy(sampleTrips = true) } },
                 )
             }
+            friends(state, now, actions, known, selected, nav)
             return@LazyColumn
         }
         val lead = home.featured
@@ -228,6 +233,7 @@ private fun FlightList(
         else if (home.days.isEmpty()) item(key = "nothing") { NothingAhead(nav) }
 
         for (day in home.days) flightGroup(day.key, day.title, day.flights, now, actions, known, selected, home.connections)
+        friends(state, now, actions, known, selected, nav)
         if (home.past.isNotEmpty()) {
             val shown = if (allPast) home.past else home.past.take(PAST_SHOWN)
             flightGroup("past", tr("Past flights"), shown, now, actions, known, selected)
@@ -238,10 +244,18 @@ private fun FlightList(
     }
 }
 
+/** What people shared with you by link, after your own and with their names on it. */
+private fun LazyListScope.friends(state: FlightsState, now: Instant, actions: FlightActions, known: MutableSet<String>, selected: String?, nav: Navigator) {
+    val ahead = state.friendsAhead(now)
+    if (ahead.isEmpty()) return
+    flightGroup("friends", tr("Friends' flights"), ahead, now, actions, known, selected) { PillButton(tr("People"), { nav.open(Screen.FriendFlights) }, quiet = true, description = tr("People whose flights you follow")) }
+}
+
 private fun LazyListScope.flightGroup(
     key: String, title: String, flights: List<Flight>, now: Instant, actions: FlightActions, known: MutableSet<String>, selected: String?, connections: Map<String, ConnectionPlan> = emptyMap(),
+    trailing: @Composable RowScope.() -> Unit = {},
 ) {
-    item(key = "title/$key") { SectionTitle(title, Modifier.padding(start = Space.xs, top = Space.xl, bottom = Space.s)) }
+    item(key = "title/$key") { SectionTitle(title, Modifier.padding(start = Space.xs, top = Space.xl, bottom = Space.s), trailing = trailing) }
     items(flights.size, key = { flights[it].id }, contentType = { "flight" }) { i ->
         val f = flights[i]
         val connection = connections[f.id]

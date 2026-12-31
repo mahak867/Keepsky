@@ -53,6 +53,7 @@ import app.keepsky.core.data.AirportDatabase
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.sameFlightKeys
+import app.keepsky.core.friends.FollowLink
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import app.keepsky.core.travel.Import
@@ -130,6 +131,8 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
     LaunchedEffect(item) {
         found = null; problem = null; times = emptyMap(); picked = emptySet()
         if (item !is ImportInbox.Item.Text) return@LaunchedEffect
+        // A message with a friend's flight in it: that one is followed, not added as yours.
+        FollowLink.find(item.shared.text)?.let { link -> ImportInbox.item = null; nav.replace(Screen.Follow(link)); return@LaunchedEffect }
         val read = withContext(Dispatchers.Default) { Import.read(item.shared, AirportDatabase.shared.value, today) }
         picked = read.indices.filterTo(HashSet()) { canAdd(it, read[it]) }
         found = read

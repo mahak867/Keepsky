@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
+import app.keepsky.core.friends.FollowLink
 import app.keepsky.platform.Alerts
 import app.keepsky.platform.AndroidDevice
 import app.keepsky.platform.FeedPhotos
@@ -39,6 +40,7 @@ import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPhotos
 import app.keepsky.ui.kit.LocalPickedPhotos
 import app.keepsky.ui.nav.Screen
+import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.KeepskyTheme
 import app.keepsky.ui.pick
@@ -108,6 +110,8 @@ class MainActivity : ComponentActivity() {
     /** Any app can start this activity with anything in it, so only the screens that notifications, widgets and icon shortcuts open are taken. */
     private fun wanted(intent: Intent?): Screen? {
         if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return null
+        // A friend's flight, tapped as a link. It is only shown: following it takes another tap.
+        if (intent.action == Intent.ACTION_VIEW) return runCatching { intent.dataString }.getOrNull()?.takeIf { it.length <= 1_000 }?.let { FollowLink.find(it) }?.let { Screen.Follow(it) }
         val key = runCatching { intent.getStringExtra(Alerts.EXTRA_OPEN) }.getOrNull()?.takeIf { it.length <= 200 } ?: return null
         return Screen.parse(key)?.takeIf { it is Screen.FlightDetail || it == Screen.Activity || it == Screen.AddFlight }
     }
@@ -136,6 +140,7 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(
                 LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos,
                 LocalWindowPictures provides window, LocalHandTilt provides tilt, LocalFriends provides graph.friends,
+                LocalSharing provides graph.sharing,
             ) {
                 AppShell(
                     flights = graph.flights, feed = graph.feed, plan = graph.plan, version = BuildConfig.VERSION_NAME,

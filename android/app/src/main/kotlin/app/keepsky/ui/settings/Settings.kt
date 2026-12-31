@@ -17,7 +17,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Notifications
@@ -43,6 +45,7 @@ import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.kit.SwitchRow
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
+import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
 
@@ -72,6 +75,7 @@ internal fun Group(title: String?, note: String? = null, modifier: Modifier = Mo
 fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAvailable: Boolean = true) {
     val state by flights.state.collectAsState()
     val premium by plan.state.collectAsState()
+    val sync by LocalSharing.current.sync.state.collectAsState()
     val device = LocalDevice.current
     val settings = state.settings
     SettingsPage(tr("Settings"), nav) {
@@ -88,6 +92,10 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedA
         }
         Group(null) {
             SwitchRow(tr("Sample trips"), settings.sampleTrips, { on -> flights.updateSettings { it.copy(sampleTrips = on) } }, detail = tr("Made-up flights to try things with. Always marked."))
+        }
+        Group(tr("Sharing")) {
+            LinkRow(tr("Friends' flights"), { nav.open(Screen.FriendFlights) }, icon = Icons.Rounded.Groups, detail = tr("Flights people share with you by link"), value = settings.friends.size.takeIf { it > 0 }?.toString())
+            if (sync.available || sync.key != null) LinkRow(tr("Your devices"), { nav.open(Screen.Sync) }, icon = Icons.Rounded.Devices, detail = tr("The same flights on your iPhone, tablet and this phone"), value = if (sync.key != null) tr("On") else tr("Off"))
         }
         if (feedAvailable) Group(tr("Feed")) { LinkRow(tr("Your feed account"), { nav.open(Screen.FeedAccount) }, icon = Icons.Rounded.Person) }
         Group(tr("Display")) {

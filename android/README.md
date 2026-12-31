@@ -8,6 +8,9 @@ is the reference for what it does, and `../backend` is the server for the feed, 
 
 - `core/`: everything that isn't Android. Flights, alerts, delay forecast, feed, plans, dates and map maths, with unit
   tests that run on any computer.
+  `server/` holds what goes through a Keepsky server for one person alone, sealed on the phone first: live pages
+  (`LivePages.kt`, `LiveSummary.kt`) and the same flights on your own devices (`DeviceSync.kt`, `SyncMerge.kt`), in the
+  iPhone's own format (`SyncWire.kt`). Flights friends send as a link are in `friends/SharedFlights.kt`.
 - `app/src/main/kotlin/app/keepsky/ui/`: the screens. They know nothing of Android itself: what they need from the
   phone goes through `ui/kit/Device.kt`. `ui/AppShell.kt` holds the tabs and the way between screens.
 - `app/src/main/kotlin/app/keepsky/platform/`: what only a phone can do.

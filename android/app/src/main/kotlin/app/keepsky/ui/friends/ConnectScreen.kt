@@ -33,12 +33,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -69,6 +66,7 @@ import app.keepsky.ui.kit.Skeleton
 import app.keepsky.ui.kit.SoftButton
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Corner
+import app.keepsky.ui.share.QrPattern
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.LocalColors
@@ -77,7 +75,6 @@ import app.keepsky.ui.theme.Space
 import app.keepsky.ui.theme.hero
 import kotlinx.coroutines.launch
 import java.time.ZoneId
-import kotlin.math.floor
 
 /** The colours of the iPhone's routes card. In the black look only the last one stays, as light in its corner. */
 internal val routesCard = listOf(Color(0xFF0D1A33), Color(0xFF16356F), Color(0xFF2A5AA8))
@@ -141,7 +138,7 @@ private fun Ticket(invite: FriendInvite) = CompositionLocalProvider(LocalColors 
     Column(Modifier.fillMaxWidth().hero(routesCard).padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.m)) {
         Text(if (qr == null) tr("Your friend types this code") else tr("Scan with a phone camera, or type"), Modifier.padding(horizontal = Space.l), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
         if (qr != null) {
-            Pattern(qr)
+            QrPattern(qr, tr("A code your friend can scan with their camera"))
             Canvas(Modifier.fillMaxWidth().height(1.dp)) {
                 drawLine(Color.White.copy(alpha = 0.3f), Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx())))
             }
@@ -153,22 +150,6 @@ private fun Ticket(invite: FriendInvite) = CompositionLocalProvider(LocalColors 
         )
         val zone = ZoneId.systemDefault()
         Text(tr("Works until %@", "${Fmt.dayYear(invite.expires, zone)}, ${Fmt.time(invite.expires, zone)}"), Modifier.padding(horizontal = Space.l), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
-    }
-}
-
-/** Dark on white in both looks, with the empty edge that cameras need, and every square a whole number of pixels. */
-@Composable
-private fun Pattern(qr: InviteQr) = Canvas(Modifier.size(184.dp).semantics { contentDescription = tr("A code your friend can scan with their camera") }) {
-    drawRoundRect(Color.White, cornerRadius = CornerRadius(14.dp.toPx()))
-    val module = floor(size.width / (qr.size + 8))
-    val edge = floor((size.width - module * qr.size) / 2)
-    for (y in 0 until qr.size) {
-        var x = 0
-        while (x < qr.size) {
-            val from = x
-            while (x < qr.size && qr.isDark(x, y)) x++
-            if (x > from) drawRect(Color.Black, Offset(edge + from * module, edge + y * module), Size((x - from) * module, module)) else x++
-        }
     }
 }
 

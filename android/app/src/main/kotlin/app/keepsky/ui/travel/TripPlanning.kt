@@ -43,7 +43,7 @@ import app.keepsky.ui.settings.SettingsPage
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
 
-/** How long you like to be at the airport, and what a change of planes needs to know about you. All of it stays on the phone. */
+/** How long you like to be at the airport, and what a change of planes needs to know about you. None of it is shared with anyone. */
 @Composable
 fun TripPlanningScreen(flights: FlightsModel, nav: Navigator) {
     val state by flights.state.collectAsState()
@@ -78,7 +78,7 @@ fun TripPlanningScreen(flights: FlightsModel, nav: Navigator) {
                 IconTap(Icons.Rounded.Close, tr("Forget your time to %@", code), { change { it.copy(travelMinutes = it.travelMinutes - code) } }, tint = Keepsky.colors.muted)
             }
         }
-        Group(tr("Connections"), tr("Citizenship helps estimate passport control on connections. It stays on this phone.")) {
+        Group(tr("Connections"), tr("Citizenship helps estimate passport control on connections. It is never shared or posted.")) {
             // Kept here while typing, so the letters don't wait for the file.
             var typed by rememberSaveable(state.loaded) { mutableStateOf(s.citizenship) }
             Column(Modifier.padding(Space.l)) {

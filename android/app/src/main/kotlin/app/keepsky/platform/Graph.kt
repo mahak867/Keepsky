@@ -25,13 +25,19 @@ import app.keepsky.core.friends.FriendsStore
 import app.keepsky.core.plan.HttpPlanApi
 import app.keepsky.core.plan.PlanStore
 import app.keepsky.core.plan.PremiumFeature
+import app.keepsky.core.server.DeviceSync
+import app.keepsky.core.server.HttpKeepskyServer
+import app.keepsky.core.server.LivePagesStore
 import app.keepsky.core.store.Clock
+import app.keepsky.ui.share.Sharing
 import coil.ImageLoader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
@@ -82,6 +88,10 @@ class Graph(private val app: Context, val alerts: Alerts) {
     /** Friends are on the feed's server, under the feed's account, so this asks for nothing until the feed is connected. */
     val friends = FriendsStore(main, feed, files, Clock.system, Dispatchers.IO) { loaded().flights }
 
+    private val livePages = LivePagesStore(background, secrets, Clock.system, { flights.state.value.settings.useMiles }) { url -> HttpKeepskyServer(url, http) }
+    private val devices = DeviceSync(background, flights, files, secrets, Clock.system) { url -> HttpKeepskyServer(url, http) }
+    val sharing = Sharing(livePages, devices)
+
     val photoLoader: ImageLoader by lazy { FeedPhotos.loader(app, http) }
 
     /** True while the app is on screen, where a badge says what a notification would. */
@@ -93,13 +103,27 @@ class Graph(private val app: Context, val alerts: Alerts) {
             whenLoaded().map { server(it.settings) }.distinctUntilChanged().collect { plan.connect(it) }
         }
         background.launch {
+            whenLoaded().map { server(it.settings) }.distinctUntilChanged().collect { url ->
+                livePages.connect(url)
+                devices.connect(url)
+                devices.syncIfDue()
+            }
+        }
+        // Whatever changed a flight, its live page hears of it, and so do your other devices.
+        background.launch {
+            whenLoaded().map { it.flights + it.friendFlights }.distinctUntilChanged().conflate().collect { livePages.syncAll(it) }
+        }
+        background.launch {
+            devices.follow(whenLoaded().map { Triple(it.flights, it.friendFlights, it.settings) }.distinctUntilChanged())
+        }
+        background.launch {
             whenLoaded().map { remindersFor(it) }.distinctUntilChanged().collect { reminders.set(it) }
         }
         background.launch {
             whenLoaded().map { listOf(WidgetFaces.digest(it.flights), it.settings.countdown, it.settings.appearance, it.settings.citizenship, it.source.canLookUp) }.distinctUntilChanged().collect { glance() }
         }
         background.launch {
-            whenLoaded().map { pace(it) to it.settings.feedAlerts }.distinctUntilChanged().collect { schedule() }
+            combine(whenLoaded(), livePages.state) { it, _ -> pace(it) to it.settings.feedAlerts }.distinctUntilChanged().collect { schedule() }
         }
         main.launch { followConnection() }
     }
@@ -223,9 +247,18 @@ class Graph(private val app: Context, val alerts: Alerts) {
         // Whether early warnings are included has to be known before one could be sent.
         if (server(state.settings) != null) withTimeoutOrNull(5_000) { plan.state.first { it.answer != null } }
         alerts.show(flights.refreshInBackground())
+        val url = server(state.settings)
+        // The process may be gone right after this, so what follows by itself while the app runs is waited for here.
+        withTimeoutOrNull(40_000) {
+            livePages.connect(url)
+            devices.connect(url)
+            devices.syncIfDue()
+            val now = loaded()
+            livePages.syncAll(now.flights + now.friendFlights)
+        }
     }
 
-    private fun pace(state: FlightsState) = RefreshWorker.pace(state, Instant.now(), outside.hasWidgets)
+    private fun pace(state: FlightsState) = RefreshWorker.pace(state, Instant.now(), outside.hasWidgets, livePages.state.value.pages.mapTo(HashSet()) { it.flightId })
 
     /** Sets how often the background check runs: as often as the next flight or the feed needs, or not at all. */
     suspend fun schedule() {
@@ -241,6 +274,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
         readClock()
         flights.refreshIfDue()
         plan.refresh()
+        background.launch { devices.syncIfDue() }
         // Notifications may have been allowed since, or the clock set to 24 hours.
         background.launch { glance() }
         main.launch {

@@ -17,6 +17,9 @@ import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.PassengerRights
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
+import app.keepsky.core.flight.AlternateFlights
+import app.keepsky.ui.share.AlternatesCard
+import app.keepsky.ui.share.PickupCard
 import java.time.Instant
 
 // What helps you make this flight and the next one. The flight's page shows [travelFirst] before its own cards and
@@ -24,10 +27,15 @@ import java.time.Instant
 
 /** What can't wait. */
 fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
+    if (f.isFriend) {
+        if (!f.isTrouble && FlightClock.phase(f, now) != FlightPhase.Arrived) item(key = "pickup") { PickupCard(f) }
+        return
+    }
     val plans = Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles)
     val phase = FlightClock.phase(f, now)
     // A cancelled or diverted flight says so first, and what you're owed right after.
     if (!f.isTrouble && PassengerRights.assess(f).isNotEmpty()) item(key = "rights") { RightsCard(f) }
+    if (!f.isTrouble && AlternateFlights.applies(f, phase)) item(key = "others") { AlternatesCard(f, now, flights) }
     // From the day before, setting off in time comes first.
     if (phase == FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     plans.firstOrNull { it.next.id == f.id }?.let { item(key = "arriving") { ConnectionCard(it, now, incoming = true) } }
@@ -36,6 +44,7 @@ fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flig
 
 /** What is there when you plan. */
 fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
+    if (f.isFriend) return
     val phase = FlightClock.phase(f, now)
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     if (phase < FlightPhase.Landed) item(key = "window side") { WindowSideCard(f) }

@@ -1,24 +1,25 @@
 package app.keepsky.core.friends
 
 /**
- * An invite's web address as a QR code (ISO/IEC 18004), so a friend's camera can read it. Only what that needs: bytes,
- * the medium error correction that a photo of a screen wants, and codes up to version 6, which hold 106 characters.
+ * An address or a key as a QR code (ISO/IEC 18004), so another phone's camera can read it. Only what that needs: bytes,
+ * the medium error correction that a photo of a screen wants, and codes up to version 6, which hold 106 characters. The
+ * long link of a live page gets the low correction there, which holds 134.
  */
 class InviteQr private constructor(val size: Int, private val dark: BooleanArray) {
     fun isDark(x: Int, y: Int): Boolean = dark[y * size + x]
 
-    private class Shape(val version: Int, val blocks: Int, val data: Int, val check: Int)
+    private class Shape(val version: Int, val blocks: Int, val data: Int, val check: Int, val low: Boolean = false)
 
     companion object {
-        /** Medium correction: how many blocks, and the data and check bytes in each. */
-        private val shapes = listOf(Shape(1, 1, 16, 10), Shape(2, 1, 28, 16), Shape(3, 1, 44, 26), Shape(4, 2, 32, 18), Shape(5, 2, 43, 24), Shape(6, 4, 27, 16))
+        /** How many blocks, and the data and check bytes in each. */
+        private val shapes = listOf(Shape(1, 1, 16, 10), Shape(2, 1, 28, 16), Shape(3, 1, 44, 26), Shape(4, 2, 32, 18), Shape(5, 2, 43, 24), Shape(6, 4, 27, 16), Shape(6, 2, 68, 18, low = true))
 
         /** Null when [text] is too long for the sizes here. */
         fun of(text: String): InviteQr? {
             val bytes = text.toByteArray(Charsets.UTF_8)
             val shape = shapes.firstOrNull { bytes.size + 2 <= it.blocks * it.data } ?: return null
             val words = interleaved(bytes, shape)
-            return (0..7).map { Drawing(shape.version, it).apply { fill(words) } }.minByOrNull { it.penalty() }?.let { InviteQr(it.size, it.dark) }
+            return (0..7).map { Drawing(shape.version, shape.low, it).apply { fill(words) } }.minByOrNull { it.penalty() }?.let { InviteQr(it.size, it.dark) }
         }
 
         private fun interleaved(bytes: ByteArray, shape: Shape): IntArray {
@@ -77,7 +78,7 @@ class InviteQr private constructor(val size: Int, private val dark: BooleanArray
     }
 
     /** One code drawn with one of the eight masks. */
-    private class Drawing(version: Int, private val mask: Int) {
+    private class Drawing(version: Int, private val low: Boolean, private val mask: Int) {
         val size = 17 + 4 * version
         val dark = BooleanArray(size * size)
         /** Part of the pattern a camera finds the code by, not data. */
@@ -105,10 +106,11 @@ class InviteQr private constructor(val size: Int, private val dark: BooleanArray
 
         /** Which correction and mask were used, twice, with a check of its own. */
         private fun format() {
-            // 00 stands for medium.
-            var rest = mask
+            // 00 stands for medium and 01 for low.
+            val kind = if (low) 8 or mask else mask
+            var rest = kind
             repeat(10) { rest = (rest shl 1) xor ((rest ushr 9) * 0x537) }
-            val bits = (mask shl 10 or rest) xor 0x5412
+            val bits = (kind shl 10 or rest) xor 0x5412
             fun on(i: Int) = bits ushr i and 1 == 1
             for (i in 0..5) fix(8, i, on(i))
             fix(8, 7, on(6))

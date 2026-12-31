@@ -41,6 +41,15 @@
                 <data android:mimeType="text/comma-separated-values" />
                 <data android:mimeType="text/calendar" />
             </intent-filter>
+            <!-- A flight a friend sends as a link. The second scheme is the app's old name, and its links still open. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="keepsky" />
+                <data android:scheme="contrail" />
+                <data android:host="flight" />
+            </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

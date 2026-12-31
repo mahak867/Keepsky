@@ -60,6 +60,7 @@ import app.keepsky.ui.kit.clock
 import app.keepsky.ui.kit.nextLine
 import app.keepsky.ui.kit.routeName
 import app.keepsky.ui.kit.spokenFlight
+import app.keepsky.ui.share.FriendName
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
 import java.time.Instant
@@ -76,7 +77,7 @@ class FlightActions(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun FlightRow(f: Flight, now: Instant, actions: FlightActions, modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(0.dp), divided: Boolean = false, selected: Boolean = false) {
+fun FlightRow(f: Flight, now: Instant, actions: FlightActions, modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(0.dp), divided: Boolean = false, selected: Boolean = false, names: Boolean = true) {
     val c = Keepsky.colors
     val big = LocalDensity.current.fontScale >= 1.4f
     var menu by remember { mutableStateOf(false) }
@@ -89,7 +90,7 @@ fun FlightRow(f: Flight, now: Instant, actions: FlightActions, modifier: Modifie
                     onClickLabel = tr("Open flight"), onLongClickLabel = tr("Flight actions"), onLongClick = { menu = true }, onClick = { actions.open(f) },
                 )
                 .semantics(mergeDescendants = true) {
-                    contentDescription = spokenFlight(f, now)
+                    contentDescription = listOfNotNull(f.friendName, spokenFlight(f, now)).joinToString(", ")
                     this.selected = selected
                 }
                 .padding(horizontal = Space.l, vertical = 14.dp),
@@ -97,6 +98,7 @@ fun FlightRow(f: Flight, now: Instant, actions: FlightActions, modifier: Modifie
         ) {
             AirlineTile(f.airlineIata)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                f.friendName?.takeIf { names }?.let { FriendName(it, Modifier.padding(bottom = 2.dp)) }
                 Row(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalAlignment = Alignment.CenterVertically) {
                     Text(routeName(f), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (!big) FlightPill(f, now)
@@ -143,8 +145,8 @@ private fun FlightMenu(open: Boolean, onClose: () -> Unit, f: Flight, actions: F
             for (level in AlertLevel.entries) item(level.words, if (f.alerts == level) Icons.Rounded.Check else null) { actions.setAlerts(f, level) }
         } else {
             item(tr("Share flight"), Icons.Rounded.Share) { actions.share(f) }
-            actions.post?.let { post -> item(tr("Post to feed"), Icons.Rounded.Edit) { post(f) } }
-            item(tr("Alerts for this flight"), Icons.Rounded.NotificationsNone, stay = true) { alerts = true }
+            actions.post?.takeIf { !f.isFriend }?.let { post -> item(tr("Post to feed"), Icons.Rounded.Edit) { post(f) } }
+            if (!f.isFriend) item(tr("Alerts for this flight"), Icons.Rounded.NotificationsNone, stay = true) { alerts = true }
             item(tr("Delete flight"), Icons.Rounded.DeleteOutline, c.bad) { actions.delete(f) }
         }
     }

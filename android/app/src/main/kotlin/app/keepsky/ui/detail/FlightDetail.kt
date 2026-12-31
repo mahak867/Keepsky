@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.keepsky.core.flight.AlternateFlights
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.FlightProblem
 import app.keepsky.core.flight.FlightsModel
@@ -76,10 +77,15 @@ import app.keepsky.ui.kit.flightScene
 import app.keepsky.ui.kit.rememberMapSheetState
 import app.keepsky.ui.kit.rememberNow
 import app.keepsky.ui.kit.routeName
-import app.keepsky.ui.kit.shareText
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.kit.Glyph
+import app.keepsky.ui.share.AlternatesCard
+import app.keepsky.ui.share.LivePageRow
+import app.keepsky.ui.share.LocalSharing
+import app.keepsky.ui.share.SharedBy
+import app.keepsky.ui.share.hasLivePage
+import app.keepsky.ui.share.shareMessage
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
@@ -94,7 +100,7 @@ fun FlightDetailScreen(id: String, flights: FlightsModel, plan: PlanModel, feedA
     val state by flights.state.collectAsState()
     // A flight just deleted stays drawn while its screen slides away.
     var last by remember(id) { mutableStateOf<Flight?>(null) }
-    val f = state.flights.firstOrNull { it.id == id } ?: last
+    val f = state.find(id) ?: last
     LaunchedEffect(f) { last = f }
     if (f != null) FlightPane(f, state, flights, plan, nav, feedAvailable, bottomInset = 0.dp, onBack = { nav.back() })
     else Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -115,13 +121,13 @@ private fun cards(f: Flight, now: Instant): List<Card> {
     // Nobody knows anything about the plane of a flight typed by hand.
     val plane = Card.Plane.takeIf { f.source != FlightSource.Manual }
     val forecast = Card.Forecast.takeIf { f.source != FlightSource.Manual && !phase.hasDeparted }
-    return when (phase) {
+    return (when (phase) {
         FlightPhase.Cancelled, FlightPhase.Diverted -> listOf(Card.Trouble, changes, Card.Yours, plane)
         FlightPhase.EnRoute -> listOf(Card.RightNow, Card.Timeline, changes, Card.Yours, plane)
         FlightPhase.Landed, FlightPhase.Arrived -> listOf(Card.Timeline, Card.Yours, plane, changes)
         FlightPhase.Boarding, FlightPhase.GateClosed, FlightPhase.TaxiOut -> listOf(Card.Yours, changes, Card.Timeline, forecast, plane)
         else -> listOf(changes, forecast, plane, Card.Yours, Card.Timeline)
-    }.filterNotNull() + listOfNotNull(Card.Alerts.takeIf { phase != FlightPhase.Arrived })
+    }.filterNotNull() + listOfNotNull(Card.Alerts.takeIf { phase != FlightPhase.Arrived })).filter { !f.isFriend || it != Card.Yours && it != Card.Alerts }
 }
 
 /** The flight's pass, and its print once it is over. */
@@ -138,6 +144,8 @@ fun FlightPane(
     val now by rememberNow(15_000)
     val planState by plan.state.collectAsState()
     val device = LocalDevice.current
+    val pages by LocalSharing.current.pages.state.collectAsState()
+    val live = hasLivePage(f, now)
     val scope = rememberCoroutineScope()
     val reduce = LocalReduceMotion.current
     val sheet = rememberMapSheetState()
@@ -171,8 +179,8 @@ fun FlightPane(
                 if (onBack != null) IconTap(Glyph.Back, tr("Back"), onBack, onMap = true)
                 Box(Modifier.weight(1f).padding(start = if (onBack == null) Space.m else 0.dp)) { if (!window) PositionBadge(f, now) }
                 if (!window) Recenter(globe, view)
-                if (feedAvailable) IconTap(Icons.Rounded.AddAPhoto, tr("Post to feed"), { nav.open(Screen.NewPost(f.id)) }, onMap = true)
-                IconTap(Icons.Rounded.Share, tr("Share flight"), { device.shareText(shareText(f, now)) }, onMap = true)
+                if (feedAvailable && !f.isFriend) IconTap(Icons.Rounded.AddAPhoto, tr("Post to feed"), { nav.open(Screen.NewPost(f.id)) }, onMap = true)
+                IconTap(Icons.Rounded.Share, tr("Share flight"), { device.shareText(shareMessage(f, now, pages.page(f.id, now), state.settings.displayName)) }, onMap = true)
             }
             if (fits) IconTap(
                 if (showsMap) Icons.Rounded.WbTwilight else Icons.Rounded.Map, tr(if (showsMap) "Show the window" else "Show the map"), { showsMap = !showsMap; device.tap() },
@@ -192,13 +200,14 @@ fun FlightPane(
             state.problem?.takeIf { !f.isSample && f.source == FlightSource.Live }?.let { p ->
                 item(key = "problem") { Notice(p.message, offline = p.kind == FlightProblem.Kind.Offline) }
             }
+            f.friendName?.let { item(key = "whose") { SharedBy(it, nav) } }
             travelFirst(f, now, state, flights, nav)
             val shown = cards(f, now)
             // What went wrong comes before the keepsakes.
             if (shown.first() != Card.Trouble) keepsakes(f, state, now, nav)
             for (card in shown) item(key = card) {
                 when (card) {
-                    Card.Trouble -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { TroubleCard(f); RightsCard(f) }
+                    Card.Trouble -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { TroubleCard(f); RightsCard(f); if (AlternateFlights.applies(f, f.phase)) AlternatesCard(f, now, flights) }
                     Card.RightNow -> RightNowCard(f, now, state.settings.useMiles)
                     Card.Changes -> ChangesCard(f, now)
                     Card.Forecast -> ForecastCard(f.forecast, planState, premium)
@@ -216,6 +225,7 @@ fun FlightPane(
             }
             travelLater(f, now, state, flights, nav)
             if (shown.first() == Card.Trouble) keepsakes(f, state, now, nav)
+            if (live) item(key = "live") { LivePageRow(f, now, nav) }
             item(key = "source") {
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {
                     { checking = true; scope.launch { try { flights.refreshOne(f.id) } finally { checking = false } } }

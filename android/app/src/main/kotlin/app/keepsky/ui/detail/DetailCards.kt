@@ -27,6 +27,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -77,6 +78,7 @@ import app.keepsky.ui.kit.SoftButton
 import app.keepsky.ui.kit.SwitchRow
 import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.premium.PremiumLock
+import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
@@ -316,7 +318,7 @@ fun YourDetailsCard(f: Flight, onSave: (seat: String, code: String, notes: Strin
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Lock, null, Modifier.size(14.dp), tint = c.muted)
-            Text(tr("Stays on this phone. Never shared or posted."), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            Text(if (LocalSharing.current.sync.state.collectAsState().value.key == null) tr("Stays on this phone. Never shared or posted.") else tr("Stays on your own devices. Never shared or posted."), style = MaterialTheme.typography.bodySmall, color = c.muted)
         }
     }
 }

@@ -104,6 +104,11 @@ import app.keepsky.ui.settings.FeedAccountScreen
 import app.keepsky.ui.settings.FlightDataScreen
 import app.keepsky.ui.settings.ServerScreen
 import app.keepsky.ui.settings.SettingsScreen
+import app.keepsky.ui.share.FollowScreen
+import app.keepsky.ui.share.FriendFlightsScreen
+import app.keepsky.ui.share.LivePageScreen
+import app.keepsky.ui.share.PersonScreen
+import app.keepsky.ui.share.SyncScreen
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
@@ -229,12 +234,12 @@ private fun Navigator.show(screen: Screen, flights: FlightsModel) {
     when (screen) {
         is Screen.FlightDetail -> {
             select(Tab.Flights)
-            val all = flights.state.value.flights
+            val now = flights.state.value
             // The icon's "Next flight" shortcut can't know which one that is.
-            val id = if (screen.id == "next") FlightPick.featured(all, Instant.now())?.id else screen.id
-            if (all.any { it.id == id }) open(Screen.FlightDetail(id.orEmpty()))
+            val id = if (screen.id == "next") FlightPick.featured(now.flights, Instant.now())?.id else screen.id
+            if (id != null && now.find(id) != null) open(Screen.FlightDetail(id))
         }
-        Screen.AddFlight, Screen.ImportFlights -> {
+        Screen.AddFlight, Screen.ImportFlights, is Screen.Follow -> {
             select(Tab.Flights)
             open(screen)
         }
@@ -321,6 +326,11 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Prints -> PrintsScreen(flights = flights, nav = nav)
         is Screen.YearReview -> YearReviewScreen(year = screen.year, flights = flights, nav = nav)
         is Screen.YearCard -> YearCardScreen(year = screen.year, flights = flights, nav = nav)
+        is Screen.Live -> LivePageScreen(id = screen.id, flights = flights, nav = nav)
+        is Screen.Follow -> FollowScreen(link = screen.link, flights = flights, nav = nav)
+        Screen.FriendFlights -> FriendFlightsScreen(flights = flights, nav = nav)
+        is Screen.Person -> PersonScreen(name = screen.name, flights = flights, nav = nav)
+        Screen.Sync -> SyncScreen(nav = nav)
         Screen.Friends -> FriendsScreen(feed = feed, plan = plan, nav = nav)
         Screen.Connect -> ConnectScreen(feed = feed, plan = plan, nav = nav)
         is Screen.Friend -> FriendScreen(id = screen.id, feed = feed, plan = plan, nav = nav)

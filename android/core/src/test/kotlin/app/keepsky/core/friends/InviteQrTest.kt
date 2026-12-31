@@ -44,7 +44,7 @@ class InviteQrTest {
     )
 
     @Test fun `grows with the address and says when it is too long`() {
-        assertEquals(listOf(21, 29, 33, 37, 41), listOf(8, 37, 62, 80, 106).map { InviteQr.of("x".repeat(it))!!.size })
-        assertNull(InviteQr.of("x".repeat(107)))
+        assertEquals(listOf(21, 29, 33, 37, 41, 41), listOf(8, 37, 62, 80, 106, 134).map { InviteQr.of("x".repeat(it))!!.size })
+        assertNull(InviteQr.of("x".repeat(135)))
     }
 }

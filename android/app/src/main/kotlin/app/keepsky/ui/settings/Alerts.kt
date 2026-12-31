@@ -65,6 +65,9 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
             // Only this kind is off there. When all are, the card at the top says so.
             if (allowed && !counts) SoftButton(tr("Allow it in your phone's settings"), device::openAlertSettings, Modifier.fillMaxWidth().padding(horizontal = Space.l, vertical = Space.s))
         }
+        if (s.friends.isNotEmpty()) Group(null) {
+            SwitchRow(tr("Friends' flights"), s.alertFriends, { v -> change { it.copy(alertFriends = v) } }, detail = tr("How much you hear about each person is on their page"), enabled = on)
+        }
         Group(tr("Reminders")) {
             SwitchRow(tr("Check-in opens"), s.checkInReminder, { v -> change { it.copy(checkInReminder = v) } }, detail = tr("A day before you leave"), enabled = on)
             SwitchRow(tr("Time to leave"), s.leaveReminder, { v -> change { it.copy(leaveReminder = v) } }, detail = tr("Once you've typed how long you need to the airport"), enabled = on)
