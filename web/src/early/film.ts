@@ -4,7 +4,7 @@
 const TALL = matchMedia("(max-width: 700px)");
 
 export function film(box: HTMLElement, calm: boolean): void {
-  const bar = box.querySelector<HTMLElement>(".film-bar")!, play = bar.querySelector("button")!;
+  const bar = box.parentElement!.querySelector<HTMLElement>(".film-bar")!, play = bar.querySelector("button")!;
   const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string; type?: string } }).connection;
   const sparing = Boolean(net && (net.saveData || net.type === "cellular" || /2g|3g/.test(net.effectiveType ?? "")));
   let video: HTMLVideoElement | null = null, asked = !calm && !sparing, seen = false;
@@ -20,7 +20,9 @@ export function film(box: HTMLElement, calm: boolean): void {
   };
   // A browser may refuse to start it by itself; the button is there for that.
   const go = () => { if (!video) make(); void video?.play().catch(() => says()); };
-  play.addEventListener("click", () => { if (video && !video.paused) { asked = false; video.pause(); } else { asked = true; go(); } });
+  // The button sits under the film, off the page's own buttons that show in it; a press on the film does the same.
+  const press = () => { if (bar.hidden) return; if (video && !video.paused) { asked = false; video.pause(); } else { asked = true; go(); } };
+  play.addEventListener("click", press); box.addEventListener("click", press);
   new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (bar.hidden) return; if (seen && asked) go(); else video?.pause(); }, { threshold: 0.45 }).observe(box);
   document.addEventListener("visibilitychange", () => { if (document.hidden) video?.pause(); else if (seen && asked && !bar.hidden) go(); });
   // Turned or resized past the line: the other version, if this one had been started.
