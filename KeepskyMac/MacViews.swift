@@ -6,6 +6,7 @@ import AppKit
 enum MacTheme {
     static let route = Color("AccentColor")
     static let sky = route
+    static let fill = Color(red: 0.18, green: 0.39, blue: 0.78)
     static let ok = Color(red: 0.24, green: 0.81, blue: 0.56)
     static let warn = Color(red: 1.0, green: 0.71, blue: 0.28)
     static let bad = Color(red: 1.0, green: 0.42, blue: 0.42)
@@ -240,6 +241,8 @@ struct EndpointColumn: View {
 struct FlightRow: View {
     let flight: Flight
     let now: Date
+    /// On the picked row the colours sit on a filled ground, so they turn white.
+    @Environment(\.backgroundProminence) private var prominence
 
     var body: some View {
         let ph = FlightClock.phase(flight, at: now)
@@ -256,9 +259,9 @@ struct FlightRow: View {
             if let friend = flight.friendName {
                 Text(verbatim: friend).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             } else if !ph.hasDeparted, !ph.isFinished, let g = flight.departure.gate, !g.isEmpty {
-                Text("Gate \(g)").font(.caption.weight(.medium)).foregroundStyle(MacTheme.route)
+                Text("Gate \(g)").font(.caption.weight(.medium)).foregroundStyle(prominence == .increased ? Color.white : MacTheme.route)
             } else {
-                Text(verbatim: ph.label).font(.caption).foregroundStyle(MacTheme.color(ph, delay: delay))
+                Text(verbatim: ph.label).font(.caption).foregroundStyle(prominence == .increased ? Color.white : MacTheme.color(ph, delay: delay))
             }
         }
         .padding(.vertical, 4)
@@ -287,6 +290,8 @@ struct MainWindowView: View {
                 }
             }
             .modifier(MacGround())
+            // Deep enough for white words on the picked row; the accent itself is light on black.
+            .tint(MacTheme.fill)
             .navigationSplitViewColumnWidth(min: 260, ideal: 300)
             .overlay {
                 if store.flights.isEmpty {
