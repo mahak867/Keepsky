@@ -220,6 +220,8 @@ private struct SkyTownScatter {
     /// Kilometres between quarters, and between the squares that streets start from.
     static let roomy = 4.5, tight = 2.0
     static let streetsEach = 24, roadShare = 1.6
+    /// The view is close enough to the land round the origin to show every street, so there are more of them there.
+    static let streetsClose = 84, closeUp = 22.0
     /// Kilometres at which lamps thin out to half, and at which half of them stand alone instead of in a street.
     static let far = 32.0, whole = 45.0
 
@@ -356,7 +358,8 @@ private struct SkyTownScatter {
     mutating func streets() {
         for start in Self.starts(origin, size: Self.tight, salt: 2, reach: reach) where near.read(start.east, start.north) > 0.02 {
             var dice = start.dice
-            for _ in 0..<Self.streetsEach {
+            let atHome = start.east * start.east + start.north * start.north < Self.closeUp * Self.closeUp
+            for _ in 0..<(atHome ? Self.streetsClose : Self.streetsEach) {
                 let x = start.east + (dice.roll() - 0.5) * Self.tight * 1.3, y = start.north + (dice.roll() - 0.5) * Self.tight * 1.3
                 // Asked for a little beside the street, so that quarters run into each other.
                 let wx = x + (dice.roll() - 0.5) * 1.2, wy = y + (dice.roll() - 0.5) * 1.2
