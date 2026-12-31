@@ -160,7 +160,8 @@ test("the round sky chart says why it is there, and the 3D sky is one press away
   await page.goto("/sky");
   await expect(page.getByText("The 3D sky draws slowly on this device")).toBeVisible();
   await page.getByRole("button", { name: "Show the 3D sky" }).click();
-  await expect(page.locator(".sky3 canvas")).toBeVisible();
+  // Says what is there instead, should it fail.
+  await expect.poll(() => page.evaluate(() => document.querySelector(".sky3 canvas") ? "the 3D sky" : (document.querySelector(".sky3") ? "still loading" : document.querySelector(".sky-left .caption")?.textContent ?? document.body.innerText.slice(0, 300))), { timeout: 30_000 }).toBe("the 3D sky");
   // It stays, however slow this machine is, since it was asked for.
   await expect(page.locator(".sky3[data-ready]")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("The 3D sky draws slowly on this device")).toHaveCount(0);
