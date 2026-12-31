@@ -1,5 +1,7 @@
 package app.keepsky.core.feed
 
+import app.keepsky.core.friends.FriendsApi
+
 /** A feed request that didn't work. [problem] is what the screen shows; [code] is the server's own word for it. */
 class FeedException(val problem: FeedProblem, val code: String? = null) : Exception(problem.message)
 
@@ -69,6 +71,9 @@ interface FeedApi {
     suspend fun claimLinkCode(code: String, deviceName: String): FeedAccount
     suspend fun devices(): List<LinkedDevice>
     suspend fun removeDevice(id: String)
+
+    /** People who follow each other, and comparing with them. Null where there are none. */
+    val friends: FriendsApi? get() = null
 
     /** True for a photo address this feed gave out itself, so nothing else is ever loaded. */
     fun ownsPhoto(url: String): Boolean

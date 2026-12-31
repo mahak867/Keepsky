@@ -1,5 +1,7 @@
 package app.keepsky.core.feed
 
+import app.keepsky.core.friends.FriendsApi
+import app.keepsky.core.friends.SampleFriendsApi
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.store.Clock
 import java.time.Duration
@@ -259,6 +261,8 @@ class SampleFeedApi(private val clock: Clock, signedIn: Boolean = true) : FeedAp
     override suspend fun claimLinkCode(code: String, deviceName: String) = locked { (me ?: world.me).also { me = it } }
     override suspend fun devices() = locked { world.devices.toList() }
     override suspend fun removeDevice(id: String) = locked { world.devices.removeAll { it.id == id && !it.current }; Unit }
+
+    override val friends: FriendsApi = SampleFriendsApi(clock, world, { people[it]?.author }, follows) { myself() }
 
     override fun ownsPhoto(url: String) = url.startsWith("sample:") || url.startsWith("local:")
     override fun localPhoto(url: String) = locked { uploads[url.removePrefix("local:")]?.jpeg }
