@@ -240,6 +240,15 @@ class PlanStoreTest {
         assertTrue(rig.state.message!!.startsWith("Your purchase is safe"))
         rig.server.down = null
         rig.play.owned = listOf(PlayPurchase("tok", listOf(monthly.productId)))
+        // Without a restart too: coming back to the app is enough, however fresh the last answer is.
+        rig.store.refresh()
+        advanceUntilIdle()
+        assertTrue(rig.state.premium)
+        val asked = rig.server.log.size
+        rig.store.refresh()
+        advanceUntilIdle()
+        assertEquals("and then it is settled", asked, rig.server.log.size)
+        rig.store.clearMessage()
         rig.launch()
         advanceUntilIdle()
         assertTrue(rig.state.premium)

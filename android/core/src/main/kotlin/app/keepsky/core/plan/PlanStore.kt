@@ -51,6 +51,8 @@ class PlanStore(
     private val recorded = HashSet<String>()
     /** Purchases Play still waits to be paid for. */
     private val unpaid = HashSet<String>()
+    /** Purchases that didn't get through to the server and are worth sending again. */
+    private val unsent = HashSet<String>()
     private val writing = Mutex()
     private val badgeLine = Mutex()
 
@@ -66,6 +68,7 @@ class PlanStore(
         acting?.cancel()
         recorded.clear()
         unpaid.clear()
+        unsent.clear()
         saved = null
         api = url?.let(serverApi)
         mutableState.value = PlanState()
@@ -82,7 +85,8 @@ class PlanStore(
         show()
         if (api == null) return
         val age = clock.now().toEpochMilli() - (saved?.at ?: 0)
-        if (!force && age in 0 until FRESH_FOR) return
+        val settled = unpaid.isEmpty() && unsent.isEmpty()
+        if (!force && settled && age in 0 until FRESH_FOR) return
         if (loading?.isActive == true) {
             // What is on its way may have been asked before the change this is about.
             if (force) again = true
@@ -110,7 +114,9 @@ class PlanStore(
     private suspend fun sendUnrecorded() {
         val purchases = billing.purchases() ?: return
         // A payment that was called off is no longer listed.
-        unpaid.retainAll(purchases.mapTo(HashSet()) { it.token })
+        val listed = purchases.mapTo(HashSet()) { it.token }
+        unpaid.retainAll(listed)
+        unsent.retainAll(listed)
         mutableState.update { it.copy(pending = unpaid.isNotEmpty()) }
         for (purchase in purchases) {
             if (purchase.token in recorded) continue
@@ -174,7 +180,13 @@ class PlanStore(
 
     /** Hands a purchase to the server. Never acknowledged here, whatever it says. */
     private suspend fun record(purchase: PlayPurchase, restore: Boolean) {
-        val answer = call { google(purchase.token, restore) }
+        val answer = try {
+            call { google(purchase.token, restore) }
+        } catch (e: PlanException) {
+            if (e.passing) unsent += purchase.token else unsent -= purchase.token
+            throw e
+        }
+        unsent -= purchase.token
         if (answer == null) unpaid += purchase.token else unpaid -= purchase.token
         mutableState.update { it.copy(pending = unpaid.isNotEmpty()) }
         if (answer == null) return

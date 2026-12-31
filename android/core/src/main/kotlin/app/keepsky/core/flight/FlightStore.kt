@@ -224,10 +224,12 @@ class FlightStore(
 
     // Your flights
 
-    override fun add(flight: Flight) {
+    override fun add(flight: Flight): String {
         val now = clock.now()
+        var kept = flight.id
         edit { data ->
             val twin = data.flights.firstOrNull { isSameFlight(it, flight) }
+            kept = twin?.id ?: flight.id
             if (twin != null) {
                 data.copy(flights = data.flights.map { if (it.id == twin.id) FlightReconciler.merge(twin, flight, now) else it })
             } else {
@@ -237,8 +239,9 @@ class FlightStore(
                 data.copy(flights = data.flights.filterNot { it.id == flight.id } + added, checkedAt = checked)
             }
         }
-        justAdded += flight.id
+        justAdded += kept
         refreshIfDue()
+        return kept
     }
 
     /** One number can fly several legs in a day, so the airport it leaves from counts too. */

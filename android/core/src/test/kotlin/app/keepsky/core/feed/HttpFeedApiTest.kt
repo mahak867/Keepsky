@@ -205,6 +205,29 @@ class HttpFeedApiTest {
         assertEquals("""{"code":"7KQ4M2XD","name":"Pixel"}""", server.takeRequest().body.readUtf8())
         answer("""{"error":"code_expired"}""", 410)
         assertTrue(problem { claimLinkCode("X", "Pixel") }.problem.message.startsWith("That code didn't work."))
+        // A server from before linking has none of these addresses.
+        val asks = listOf<suspend FeedApi.() -> Unit>({ makeLinkCode() }, { claimLinkCode("X", "Pixel") }, { devices() })
+        for (ask in asks) {
+            answer("""{"error":"not_found"}""", 404)
+            assertEquals("This Keepsky server can't link devices yet.", problem(ask).problem.message)
+        }
+    }
+
+    @Test fun `a key that can't be opened right now is never replaced`() = runBlocking {
+        var open = true
+        val kept = MemorySecretStore()
+        val secrets = object : app.keepsky.core.store.SecretStore by kept {
+            override fun read(name: String) = if (open) kept.read(name) else null
+        }
+        val first = FeedKey(secrets, "https://a.example").token()
+        open = false
+        val again = FeedKey(secrets, "https://a.example")
+        assertTrue(again.exists)
+        assertTrue(runCatching { again.token() }.exceptionOrNull() is java.io.IOException)
+        val problem = runCatching { HttpFeedApi("https://a.example", again::token, OkHttpClient()).unread() }.exceptionOrNull() as FeedException
+        assertEquals("a waiting post waits", FeedProblem.Kind.Server, problem.problem.kind)
+        open = true
+        assertEquals(first, again.token())
     }
 
     @Test fun `each server has its own key, made once and kept`() {
@@ -219,6 +242,7 @@ class HttpFeedApiTest {
         // A store that can't keep anything still gives one steady key.
         val broken = FeedKey(object : app.keepsky.core.store.SecretStore {
             override fun read(name: String): String? = null
+            override fun has(name: String) = false
             override fun write(name: String, value: String?) = Unit
         }, "https://a.example")
         assertEquals(broken.token(), broken.token())

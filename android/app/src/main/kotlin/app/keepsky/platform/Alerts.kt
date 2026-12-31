@@ -29,7 +29,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.Duration
 import java.time.Instant
 
 /** Puts notifications on the phone. What to say, and when, is decided in the core. */
@@ -178,7 +177,8 @@ class Alerts(private val context: Context) {
 
 /**
  * Check-in and boarding reminders, set with the phone's alarm clock but not to the minute: exact alarms need a
- * permission that a reminder like this doesn't justify, and the phone runs these within a few minutes even asleep.
+ * permission that a reminder like this doesn't justify. Android can be up to an hour late with these, so each one
+ * carries the moment it stops being useful and is left out after that.
  */
 class Reminders(private val context: Context) {
     private val alarms = context.getSystemService(AlarmManager::class.java)
@@ -196,7 +196,7 @@ class Reminders(private val context: Context) {
         }
         next.forEach { r ->
             val intent = intent(r.id).putExtra(FLIGHT, r.flightId).putExtra(TITLE, r.title).putExtra(BODY, r.body)
-                .putExtra(URGENCY, r.urgency.name).putExtra(AT, r.at.toEpochMilli())
+                .putExtra(URGENCY, r.urgency.name).putExtra(UNTIL, r.until.toEpochMilli())
             val sending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, r.at.toEpochMilli(), sending)
         }
@@ -211,15 +211,13 @@ class Reminders(private val context: Context) {
         private const val TITLE = "title"
         private const val BODY = "body"
         private const val URGENCY = "urgency"
-        private const val AT = "at"
+        private const val UNTIL = "until"
         /** Android allows an app 500 alarms. Later ones are set as these pass. */
         private const val MOST = 100
-        private val LATE: Duration = Duration.ofMinutes(60)
 
         /** Null when the alarm comes so late that the reminder would mislead. */
         fun read(intent: Intent, now: Instant): Alert? {
-            val at = Instant.ofEpochMilli(intent.getLongExtra(AT, 0))
-            if (Duration.between(at, now) > LATE) return null
+            if (now >= Instant.ofEpochMilli(intent.getLongExtra(UNTIL, 0))) return null
             return Alert(
                 flightId = intent.getStringExtra(FLIGHT) ?: return null,
                 title = intent.getStringExtra(TITLE) ?: return null,

@@ -58,8 +58,13 @@ class HttpPlanApi(baseUrl: String, private val token: () -> String, client: OkHt
     }
 
     private suspend fun send(method: String, path: String, body: String? = null): Pair<Int, String> {
+        val key = try {
+            token()
+        } catch (_: IOException) {
+            throw PlanException(0, null)
+        }
         val request = Request.Builder().url(base.newBuilder().addPathSegments("v1/$path").build())
-            .header("Authorization", "Bearer ${token()}")
+            .header("Authorization", "Bearer $key")
             .header("Accept", "application/json")
             .header("User-Agent", "Keepsky-Android/1.0")
             .method(method, body?.toRequestBody(JSON)).build()

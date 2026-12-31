@@ -124,6 +124,7 @@ class AlertPolicyTest {
         fun ids(f: Flight, now: Instant = T0 - hours(30), s: Settings = Settings()) = AlertPolicy.reminders(f, s, now, LHR.zone).map { it.id }
         val both = AlertPolicy.reminders(flight(gate = "B12"), Settings(), T0 - hours(30), LHR.zone)
         assertEquals(listOf(T0 - hours(24), T0 - min(35)), both.map { it.at })
+        assertEquals("said too late they'd mislead", listOf(T0, T0 - min(10)), both.map { it.until })
         assertEquals("LHR → JFK, departs 11:00.", both[0].body)
         assertEquals("Gate B12. Departs 11:00.", both[1].body)
         assertEquals(listOf("f1-boarding"), ids(flight(), T0 - hours(5)))

@@ -180,21 +180,30 @@ class HttpFeedApi(
     override suspend fun unread(): ActivityUnread = get("social/activity/unread")
     override suspend fun markSeen(upTo: Long): ActivityUnread = send("POST", "social/activity/seen") { put("upTo", upTo) }
 
-    override suspend fun makeLinkCode(): LinkCode = send("POST", "social/links") {}
+    override suspend fun makeLinkCode(): LinkCode = linking { send("POST", "social/links") {} }
 
     override suspend fun claimLinkCode(code: String, deviceName: String): FeedAccount = try {
-        send<AccountAnswer>("POST", "social/links/claim") {
-            put("code", code)
-            put("name", deviceName)
-        }.account
+        linking {
+            send<AccountAnswer>("POST", "social/links/claim") {
+                put("code", code)
+                put("name", deviceName)
+            }.account
+        }
     } catch (e: FeedException) {
         // Whatever the server calls a wrong, used or old code, the answer for the person is the same.
-        val aboutTheCode = e.code != "no_account" && (e.problem.kind == Kind.Refused || e.problem.kind == Kind.NotFound)
+        val aboutTheCode = e.code != "no_account" && e.code != NO_ROUTE && (e.problem.kind == Kind.Refused || e.problem.kind == Kind.NotFound)
         throw if (aboutTheCode) FeedException(FeedProblems.badLinkCode, e.code) else e
     }
 
-    override suspend fun devices(): List<LinkedDevice> = get<Devices>("social/links").all
+    override suspend fun devices(): List<LinkedDevice> = linking { get<Devices>("social/links").all }
     override suspend fun removeDevice(id: String) = run("DELETE", "social/links/${path(id)}")
+
+    /** A server from before linking knows none of these addresses. */
+    private inline fun <T> linking(ask: () -> T): T = try {
+        ask()
+    } catch (e: FeedException) {
+        throw if (e.code == NO_ROUTE) FeedException(FeedProblems.noLinking, NO_ROUTE) else e
+    }
 
     /** Photos come from the server's own signed addresses only. */
     override fun ownsPhoto(url: String): Boolean {
@@ -228,8 +237,14 @@ class HttpFeedApi(
 
     private fun authorized(url: HttpUrl): Request.Builder {
         check(FeedServer.sameOrigin(url, base))
+        val key = try {
+            token()
+        } catch (_: IOException) {
+            // The phone's key store is busy or locked. It passes, so waiting posts wait and nothing is given up.
+            throw FeedException(FeedProblems.keyBusy)
+        }
         return Request.Builder().url(url)
-            .header("Authorization", "Bearer ${token()}")
+            .header("Authorization", "Bearer $key")
             .header("Accept", "application/json")
             .header("User-Agent", "Keepsky-Android/1.0")
     }
@@ -297,6 +312,8 @@ class HttpFeedApi(
     }
 
     private companion object {
+        /** What a Keepsky server says to an address it doesn't have. */
+        const val NO_ROUTE = "not_found"
         val JSON = "application/json; charset=utf-8".toMediaType()
         val JPEG = "image/jpeg".toMediaType()
         val EMPTY = "{}".toRequestBody(JSON)

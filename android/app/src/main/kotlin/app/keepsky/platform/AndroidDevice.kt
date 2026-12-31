@@ -7,6 +7,7 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.activity.ComponentActivity
@@ -14,17 +15,21 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.lifecycleScope
-import app.keepsky.core.feed.PreparedPhoto
+import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.Device
+import app.keepsky.ui.kit.PickedPhoto
 import kotlinx.coroutines.launch
 
 /** What the screens ask of the phone. Make it in onCreate: Android takes the picker and the permission question only then. */
 class AndroidDevice(private val activity: ComponentActivity, private val alerts: Alerts) : Device {
     private val photos = PhotoPrep(activity.contentResolver)
-    private var onPhoto: ((PreparedPhoto?) -> Unit)? = null
+    private var onPhoto: ((PickedPhoto) -> Unit)? = null
     private var square = false
-    private var onAlerts: ((Boolean) -> Unit)? = null
+    private var onAlerts: ((AlertsAnswer) -> Unit)? = null
+    private var askedAt = 0L
+    private var couldExplain = false
 
     private val picker = activity.registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> picked(uri) }
     private val permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { answered() }
@@ -50,7 +55,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         activity.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Keepsky", text))
     }
 
-    override fun pickPhoto(square: Boolean, onResult: (PreparedPhoto?) -> Unit) {
+    override fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit) {
         this.square = square
         onPhoto = onResult
         try {
@@ -64,23 +69,30 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         // Gone when the system closed the app while the picker was open. The screen starts again then, and so does its question.
         val tell = onPhoto ?: return
         onPhoto = null
-        if (uri == null) return tell(null)
-        activity.lifecycleScope.launch { tell(photos.prepare(uri, square)) }
+        if (uri == null) return tell(PickedPhoto.Cancelled)
+        activity.lifecycleScope.launch { tell(photos.prepare(uri, square)?.let(PickedPhoto::Ready) ?: PickedPhoto.Unreadable) }
     }
 
-    override fun requestAlerts(onResult: (allowed: Boolean) -> Unit) {
+    override fun requestAlerts(onResult: (AlertsAnswer) -> Unit) {
         returned()
         // Before Android 13 there is no question to ask: notifications are on until someone turns them off.
-        if (allowed.value || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return onResult(allowed.value)
+        if (allowed.value) return onResult(AlertsAnswer.Allowed)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return onResult(AlertsAnswer.NotAsked)
         onAlerts = onResult
+        askedAt = SystemClock.elapsedRealtime()
+        couldExplain = explains()
         permission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private fun answered() {
         returned()
-        onAlerts?.invoke(allowed.value)
+        // Android doesn't say whether it showed its question. After a second no it answers for the person, at once.
+        val shown = couldExplain || explains() || SystemClock.elapsedRealtime() - askedAt > NO_ONE_THAT_FAST
+        onAlerts?.invoke(if (allowed.value) AlertsAnswer.Allowed else if (shown) AlertsAnswer.Refused else AlertsAnswer.NotAsked)
         onAlerts = null
     }
+
+    private fun explains() = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.POST_NOTIFICATIONS)
 
     override fun openAlertSettings() =
         open(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName))
@@ -110,5 +122,10 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         } catch (_: ActivityNotFoundException) {
             // Nothing on this phone can do it.
         }
+    }
+
+    private companion object {
+        /** Quicker than anyone reads and answers a question, in milliseconds. */
+        const val NO_ONE_THAT_FAST = 400L
     }
 }

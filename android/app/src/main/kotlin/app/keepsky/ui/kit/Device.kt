@@ -16,9 +16,9 @@ interface Device {
     /** Opens a page in the browser. Only for addresses written in the app. */
     fun openUrl(url: String)
     fun copy(text: String)
-    /** The phone's own photo picker, which needs no permission. Null when nothing was picked or it couldn't be read. */
-    fun pickPhoto(square: Boolean, onResult: (PreparedPhoto?) -> Unit)
-    fun requestAlerts(onResult: (allowed: Boolean) -> Unit)
+    /** The phone's own photo picker, which needs no permission. */
+    fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit)
+    fun requestAlerts(onResult: (AlertsAnswer) -> Unit)
     fun openAlertSettings()
     val alertsAllowed: State<Boolean>
     /** What this device calls itself, for the list of linked devices. */
@@ -27,6 +27,15 @@ interface Device {
 
     enum class Tap { Light, Success, Warning }
 }
+
+sealed interface PickedPhoto {
+    data object Cancelled : PickedPhoto
+    data object Unreadable : PickedPhoto
+    data class Ready(val photo: PreparedPhoto) : PickedPhoto
+}
+
+/** [NotAsked]: notifications are off and the phone no longer shows its question, so only its settings can turn them on. */
+enum class AlertsAnswer { Allowed, Refused, NotAsked }
 
 val LocalDevice = staticCompositionLocalOf<Device> { error("No device") }
 

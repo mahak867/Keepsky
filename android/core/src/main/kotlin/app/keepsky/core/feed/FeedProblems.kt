@@ -26,6 +26,9 @@ internal object FeedProblems {
     val badBio get() = refused(tr("A bio can be up to 160 characters on 4 lines."))
     val badAirport get() = refused(tr("Enter a three-letter airport code, like MAA."))
     val postGone get() = FeedProblem(Kind.NotFound, tr("That post isn't there any more."))
+    val noLinking get() = refused(tr("This Keepsky server can't link devices yet."))
+    val postsWaiting get() = refused(tr("Send or discard your waiting posts first."))
+    val keyBusy get() = FeedProblem(Kind.Server, tr("Your phone couldn't open your feed key just now. Try again in a moment."), retryAfterSeconds = 5)
     val badLinkCode get() = refused(tr("That code didn't work. Check it, or make a new one on your other device."))
     val hiddenList get() = refused(tr("This profile is private. Only people they follow see this list."))
     val notConfigured

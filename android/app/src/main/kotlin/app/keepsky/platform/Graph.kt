@@ -151,7 +151,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
     /** True when this device has an account on the server in use. */
     suspend fun hasFeedAccount(): Boolean {
         val url = server(loaded().settings) ?: return false
-        return withContext(Dispatchers.IO) { FeedKey(secrets, url).exists }
+        return withContext(Dispatchers.IO) { feed.hasSavedAccount(url) }
     }
 
     /** Sends waiting posts. False when some still wait. */
@@ -165,10 +165,11 @@ class Graph(private val app: Context, val alerts: Alerts) {
         val last = notes.getLong(ACTIVITY_AT, 0)
         val now = System.currentTimeMillis()
         if (visible || now - last in 0 until ACTIVITY_GAP.toMillis() || !loaded().settings.feedAlerts || !hasFeedAccount()) return
+        // Noted before asking, so a server that doesn't answer isn't asked again at every check.
+        notes.edit().putLong(ACTIVITY_AT, now).apply()
         useFeed()
         withTimeoutOrNull(20_000) { feed.state.first { it.account != null } } ?: return
         feed.refreshUnread()
-        notes.edit().putLong(ACTIVITY_AT, now).apply()
         if (!visible) alerts.showActivity(feed.state.value.unread)
     }
 

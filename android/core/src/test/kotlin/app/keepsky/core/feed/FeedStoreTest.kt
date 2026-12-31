@@ -803,6 +803,36 @@ class FeedStoreTest {
         assertEquals("7KQ4M2XD", rig.store.makeLinkCode().getOrThrow().code)
     }
 
+    @Test fun `joining another account leaves nothing of the old one behind`() = feed { rig ->
+        rig.launch()
+        advanceUntilIdle()
+        assertTrue(rig.store.hasSavedAccount("https://feed.example.com"))
+        assertFalse(rig.store.hasSavedAccount("https://other.example.com"))
+        val profile = rig.store.profile("sample-sam")
+        rig.store.submit(NewPost("Mine", null, null))
+        advanceUntilIdle()
+        assertTrue(rig.shown.any { it.caption == "Mine" })
+        assertNotNull(profile.value.profile)
+
+        rig.goOffline()
+        rig.store.submit(NewPost("Not sent yet", null, null))
+        advanceUntilIdle()
+        assertEquals("Send or discard your waiting posts first.", rig.store.claimLinkCode("7kq4-m2xd", "Pixel")?.message)
+        rig.store.discardPending(rig.state.pending.single().id)
+        advanceUntilIdle()
+        rig.goOnline()
+        advanceUntilIdle()
+
+        rig.server.pages = { _, _ -> FeedPage(listOf(post("theirs"))) }
+        assertNull(rig.store.claimLinkCode("7kq4-m2xd", "Pixel"))
+        advanceUntilIdle()
+        assertEquals("no post of the old account on top", listOf("theirs"), rig.shown.map { it.id })
+        assertNull("nobody looks at it, so it waits to be opened", profile.value.profile)
+        rig.store.profile("sample-sam")
+        advanceUntilIdle()
+        assertNotNull(profile.value.profile)
+    }
+
     @Test fun `leaving the screen doesn't stop what was started`() = feed { rig ->
         rig.launch()
         advanceUntilIdle()

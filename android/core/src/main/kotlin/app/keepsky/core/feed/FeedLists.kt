@@ -133,6 +133,14 @@ internal class Pager<T>(
         set(listing.copy(loading = false, loadingMore = false))
     }
 
+    /** Back to how it was before anything loaded. */
+    fun empty() {
+        refreshing?.cancel()
+        adding?.cancel()
+        next = null
+        set(Listing())
+    }
+
     fun edit(change: (List<T>) -> List<T>) = set(listing.copy(items = change(listing.items)))
 
     val isLoading: Boolean get() = refreshing?.isActive == true

@@ -32,6 +32,8 @@ data class Reminder(
     val title: String,
     val body: String,
     val urgency: Urgency,
+    /** From this moment on it would only mislead, so a phone that is late with it leaves it out. */
+    val until: Instant,
 )
 
 /** What each choice lets through, for the screen where you pick it. */
@@ -118,6 +120,7 @@ object AlertPolicy {
                     Reminder(
                         "${f.id}-checkin", f.id, FlightClock.checkInOpens(f), tr("Check-in is open for %@", f.number),
                         tr("%@, departs %@.", "${f.departure.airport.code} → ${f.arrival.airport.code}", departs), Urgency.Normal,
+                        until = f.departure.best,
                     ),
                 )
             }
@@ -126,6 +129,7 @@ object AlertPolicy {
                     Reminder(
                         "${f.id}-boarding", f.id, FlightClock.boardingStart(f), tr("Boarding soon: %@", f.number),
                         tr("Gate %@. Departs %@.", f.departure.gate ?: tr("not yet assigned"), departs), Urgency.Urgent,
+                        until = FlightClock.doorsClose(f),
                     ),
                 )
             }

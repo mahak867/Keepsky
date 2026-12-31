@@ -15,7 +15,10 @@ interface FileStore {
 
 /** The same for secrets (the feed key, the flight-data key, the plan): encrypted with a key the device keeps. */
 interface SecretStore {
+    /** The value, or null when there is none or it can't be opened right now. [has] tells the two apart. */
     fun read(name: String): String?
+    /** True while a value is kept, even one that can't be opened at the moment. */
+    fun has(name: String): Boolean
     fun write(name: String, value: String?)
 }
 
@@ -44,5 +47,6 @@ class MemoryFileStore : FileStore {
 class MemorySecretStore : SecretStore {
     private val values = java.util.concurrent.ConcurrentHashMap<String, String>()
     override fun read(name: String) = values[name]
+    override fun has(name: String) = values.containsKey(name)
     override fun write(name: String, value: String?) { if (value == null) values.remove(name) else values[name] = value }
 }

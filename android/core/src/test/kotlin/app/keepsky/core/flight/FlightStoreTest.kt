@@ -113,6 +113,13 @@ class FlightStoreTest {
         assertEquals(EventKind.Added, f.events.first().kind)
     }
 
+    @Test fun `a flight already in the list keeps its id, and add says which`() = runTest {
+        val s = store()
+        assertEquals("typed", s.add(live(id = "typed")))
+        assertEquals("typed", s.add(live(id = "looked-up")))
+        assertEquals(listOf("typed"), s.flights.map { it.id })
+    }
+
     @Test fun `what you do before the files are read is not lost, nor are they`() = runTest {
         store().add(live())
         runCurrent()

@@ -61,6 +61,12 @@ internal class FeedOutbox(
 
     val hasWaiting: Boolean get() = items.any { it.failure == null }
 
+    /** True when any post is still here, stopped ones too. */
+    suspend fun waits(): Boolean {
+        loaded.await()
+        return items.isNotEmpty()
+    }
+
     suspend fun load() {
         val saved = withContext(io) { runCatching { disk.outbox() }.getOrDefault(emptyList()) }
         items = saved + items

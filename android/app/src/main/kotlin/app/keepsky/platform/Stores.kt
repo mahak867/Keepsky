@@ -87,6 +87,8 @@ class KeystoreSecrets(context: Context) : SecretStore {
         }
     }
 
+    override fun has(name: String): Boolean = saved.contains(name)
+
     override fun write(name: String, value: String?) {
         synchronized(lock) {
             if (value == null) {
@@ -95,8 +97,8 @@ class KeystoreSecrets(context: Context) : SecretStore {
             }
             // Never fatal: a value that can't be kept is asked for again next time.
             val sealed = runCatching { patiently { seal(name, value) } }.getOrElse { e ->
-                if (!isLost(e) && e !is UnrecoverableKeyException) return
-                // The old key opens nothing any more, so a new one takes its place.
+                // A new key makes every other secret unreadable, so it is only for when the old one is truly gone.
+                if (!isLost(e)) return
                 runCatching { keys().deleteEntry(ALIAS) }
                 runCatching { seal(name, value) }.getOrNull() ?: return
             }

@@ -2,6 +2,7 @@ package app.keepsky.core.feed
 
 import app.keepsky.core.store.SecretStore
 import okio.ByteString.Companion.encodeUtf8
+import java.io.IOException
 import java.security.SecureRandom
 
 /**
@@ -13,12 +14,16 @@ class FeedKey(private val secrets: SecretStore, server: String, private val rand
     private val name = "feed.key." + server.encodeUtf8().sha256().hex().take(16)
     private var unsaved: String? = null
 
-    /** The key as 64 hex digits, the way the server takes it. */
+    /**
+     * The key as 64 hex digits, the way the server takes it. Throws an [IOException] while a kept key can't be opened:
+     * a new one in its place would cost the person their account.
+     */
     fun token(): String = synchronized(lock) {
-        stored() ?: unsaved ?: make()
+        stored() ?: unsaved ?: if (unreadable()) throw IOException("The feed key can't be opened now") else make()
     }
 
-    val exists: Boolean get() = synchronized(lock) { stored() != null }
+    /** True also while the key is there but can't be opened. */
+    val exists: Boolean get() = synchronized(lock) { stored() != null || unreadable() }
 
     /** After the account is deleted: the next account on this device starts with a new key. */
     fun forget() = synchronized(lock) {
@@ -27,6 +32,8 @@ class FeedKey(private val secrets: SecretStore, server: String, private val rand
     }
 
     private fun stored(): String? = secrets.read(name)?.takeIf { SHAPE.matches(it) }
+
+    private fun unreadable(): Boolean = secrets.read(name) == null && secrets.has(name)
 
     private fun make(): String {
         val bytes = ByteArray(32).also(random::nextBytes)

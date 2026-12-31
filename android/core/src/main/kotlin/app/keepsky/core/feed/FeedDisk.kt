@@ -55,8 +55,10 @@ internal class FeedDisk(private val files: FileStore, private val server: String
         files.delete(thumbName(id))
     }
 
+    fun clearPages() = FeedScope.entries.mapNotNull(::pageName).forEach(files::delete)
+
     fun clear() {
-        FeedScope.entries.mapNotNull(::pageName).forEach(files::delete)
+        clearPages()
         files.delete(ACCOUNT)
         load<SavedOutbox>(OUTBOX)?.items?.forEach { deletePhoto(it.id) }
         files.delete(OUTBOX)

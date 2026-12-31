@@ -262,6 +262,9 @@ class FeedStore(
 
     override suspend fun removeDevice(id: String): Outcome = act { calls.run(Limit.Account) { removeDevice(id) } }
 
+    /** True when this device was last known to have an account on the server at [url]. Reads the disk. */
+    fun hasSavedAccount(url: String): Boolean = FeedDisk(files, url).account()?.account != null
+
     // Running an action
 
     /** Runs in the session, so leaving the screen doesn't stop it and changing the server does. */
@@ -930,16 +933,44 @@ class FeedStore(
         suspend fun joinAccount(code: String, deviceName: String) {
             val clean = FeedRules.cleanLinkCode(code)
             if (clean.isEmpty()) throw FeedException(FeedProblems.badLinkCode)
+            // They were written as the account that is here now, and would go out under the other one's name.
+            if (state.value.account != null && outbox.waits()) throw FeedException(FeedProblems.postsWaiting)
             val account = calls.run(Limit.Account) { claimLinkCode(clean, deviceName.trim().take(40)) }
             accountKnown = true
+            forgetEverythingShown()
             setAccount(account)
-            // Everything on show was read as someone else: likes, follows, your own posts.
-            pagers.values.forEach { it.cancel() }
-            pagers.clear()
-            openedAt.clear()
+            reopenShown()
             scope.launch { checkAccount() }
             showCurrent()
             accountReady()
+        }
+
+        /** Everything on show was read as someone else: likes, follows, blocks, your own posts. */
+        private suspend fun forgetEverythingShown() {
+            profileJobs.values.forEach { it.cancel() }
+            profileJobs.clear()
+            for (lists in listOf(pagers, grids, commentPagers, peoplePagers)) {
+                lists.values.forEach { it.cancel() }
+                lists.clear()
+            }
+            activity.empty()
+            openedAt.clear()
+            settledLikes.clear()
+            justPosted = emptyList()
+            commentFlows.values.forEach { it.value = CommentsState() }
+            profileFlows.values.forEach { it.value = ProfileState() }
+            peopleFlows.values.forEach { it.value = Listing() }
+            activityFlow.value = ActivityState()
+            mutableState.update { it.copy(followingIds = emptySet(), unread = ActivityUnread(), suggestions = emptyList()) }
+            saving.withLock { withContext(io) { runCatching { disk.clearPages() } } }
+        }
+
+        /** Loads again what a screen is showing this moment. The rest loads when it is opened. */
+        private fun reopenShown() {
+            commentFlows.filterValues { it.subscriptionCount.value > 0 }.keys.toList().forEach(::openComments)
+            profileFlows.filterValues { it.subscriptionCount.value > 0 }.keys.toList().forEach { openProfile(it, force = false) }
+            peopleFlows.filterValues { it.subscriptionCount.value > 0 }.keys.toList().forEach { (id, kind) -> openPeople(id, kind) }
+            if (activityFlow.subscriptionCount.value > 0) openActivity()
         }
 
         /** Stops, waits for what is being written, and then removes the key and everything saved. */
