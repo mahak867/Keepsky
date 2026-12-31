@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
+<resources>
+    <string name="widget_next">次のフライト</string>
+    <string name="widget_next_small">次のフライト（小）</string>
+    <string name="widget_next_about">次のフライト、または選んだフライト：搭乗口、時刻、遅延、進行状況。</string>
+    <string name="widget_trip">今日の旅程</string>
+    <string name="widget_trip_about">旅の全区間と、乗り継ぎ時間。</string>
+    <string name="shortcut_add">フライトを追加</string>
+    <string name="shortcut_next">次のフライト</string>
+</resources>

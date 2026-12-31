@@ -4,6 +4,7 @@ import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.geo.GeoMath
 import app.keepsky.core.geo.SunMath
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Coord
@@ -94,7 +95,7 @@ data class Print(
     val spoken: String
         get() {
             val route = tr("Keepsky print number %@: %@, %@ to %@, %@.", sealNumber, number, fromCity.ifEmpty { fromCode }, toCity.ifEmpty { toCode }, Fmt.dayYear(date, zone))
-            return if (traits.isEmpty()) route else route + " " + traits.joinToString(", ") { it.title } + "."
+            return sentences(listOf(route, traits.joinToString(", ") { it.title }))
         }
 
     companion object {

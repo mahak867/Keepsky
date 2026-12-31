@@ -40,7 +40,7 @@ fun PersonRow(person: FeedPerson, actions: FeedActions, modifier: Modifier = Mod
                 if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = c.muted, maxLines = if (largeText) 2 else 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (person.isMe) Text(tr("You"), Modifier.padding(horizontal = Space.m), style = MaterialTheme.typography.labelLarge, color = c.route)
+        if (person.isMe) Text(tr("You##tab"), Modifier.padding(horizontal = Space.m), style = MaterialTheme.typography.labelLarge, color = c.route)
         else FollowPill(person.id, person.displayName, person.followedByMe, actions)
     }
 }

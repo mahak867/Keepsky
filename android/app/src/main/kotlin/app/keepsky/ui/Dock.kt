@@ -116,7 +116,7 @@ private fun stops(nav: Navigator, hasFeed: Boolean): List<Stop> {
         Stop(Tab.Feed, tr("Feed"), Icons.Outlined.PhotoLibrary, Icons.Rounded.PhotoLibrary, to(Tab.Feed)),
         Stop(Tab.Flights, tr("Flights"), Icons.Outlined.FlightTakeoff, Icons.Rounded.FlightTakeoff, to(Tab.Flights)),
         Stop(Tab.Passport, tr("Passport"), Icons.Outlined.Public, Icons.Rounded.Public, to(Tab.Passport)),
-        Stop(null, tr("You"), Icons.Outlined.AccountCircle, Icons.Outlined.AccountCircle) { onFeed(nav, hasFeed, Screen.Profile("me")) },
+        Stop(null, tr("You##tab"), Icons.Outlined.AccountCircle, Icons.Outlined.AccountCircle) { onFeed(nav, hasFeed, Screen.Profile("me")) },
     )
 }
 

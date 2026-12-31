@@ -117,7 +117,7 @@ object PassengerRights {
 
     // India
 
-    private fun rupees(amount: Int) = "₹${Fmt.number(amount.toDouble())}"
+    private fun rupees(amount: Int) = Fmt.number(amount.toDouble())
 
     private fun india(s: Situation): Finding? {
         if (s.fromCountry != "India" || s.toCountry != "India") return null
@@ -129,7 +129,7 @@ object PassengerRights {
             val notice = s.cancellationNoticeHours
             items += when {
                 // What Keepsky noticed is the latest you were told, so only a long notice is certain.
-                notice == null || notice < 24 -> tr("Compensation of up to %@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).", rupees(cap))
+                notice == null || notice < 24 -> tr("Compensation of up to ₹%@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).", rupees(cap))
                 else -> tr("No cash compensation, because the cancellation was announced at least 24 hours ahead.")
             }
             if (notice == null || notice < 24) amount = cap
@@ -143,7 +143,7 @@ object PassengerRights {
             if (items.isEmpty()) return null
             items += tr("Delays alone carry no cash compensation in India.")
         }
-        val headline = amount?.let { tr("Up to %@ compensation", rupees(it)) } ?: if (s.cancelled) tr("Refund or a new flight") else tr("Care while you wait")
+        val headline = amount?.let { tr("Up to ₹%@ compensation", rupees(it)) } ?: if (s.cancelled) tr("Refund or a new flight") else tr("Care while you wait")
         return Finding(Regime.Dgca, headline, items, amount, amount?.let { "INR" })
     }
 
@@ -235,7 +235,7 @@ object PassengerRights {
             }
             if (findings.isNotEmpty()) add("Rules that may apply: " + findings.joinToString("; ") { it.regime.source })
             add("I request the care, refund and compensation these rules provide.")
-            if (f.isSample) add(tr("Sample data"))
+            if (f.isSample) add("Sample data")
         }.joinToString("\n")
     }
 }

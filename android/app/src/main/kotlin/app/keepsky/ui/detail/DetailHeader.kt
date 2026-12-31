@@ -1,11 +1,14 @@
 package app.keepsky.ui.detail
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
@@ -36,6 +39,7 @@ import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.ui.flights.gateNow
+import app.keepsky.ui.kit.Beside
 import app.keepsky.ui.kit.SideOrUnder
 import app.keepsky.ui.kit.AirlineTile
 import app.keepsky.ui.kit.Countdown
@@ -61,14 +65,16 @@ fun FlightName(f: Flight, now: Instant, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().padding(start = Space.edge, end = Space.edge, bottom = Space.m), verticalArrangement = Arrangement.spacedBy(Space.s)) {
         Row(horizontalArrangement = Arrangement.spacedBy(Space.m), verticalAlignment = Alignment.CenterVertically) {
             AirlineTile(f.airlineIata)
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    Text(f.number, Modifier.semantics { heading() }, style = Keepsky.type.small, color = Keepsky.colors.ink, maxLines = 1)
-                    if (f.isSample) SampleBadge()
+            val name = @Composable {
+                Column {
+                    Row(Modifier.width(IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+                        Text(f.number, Modifier.semantics { heading() }, style = Keepsky.type.small, color = Keepsky.colors.ink, maxLines = 1)
+                        if (f.isSample) SampleBadge()
+                    }
+                    if (f.airlineName.isNotBlank()) Text(f.airlineName, style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                if (f.airlineName.isNotBlank()) Text(f.airlineName, style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (!big) FlightPill(f, now)
+            if (big) Box(Modifier.weight(1f)) { name() } else Beside({ FlightPill(f, now) }, Modifier.weight(1f), main = name)
         }
         if (big) FlightPill(f, now)
     }

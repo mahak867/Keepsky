@@ -72,7 +72,7 @@ private fun rememberBlind(f: Flight, now: Instant): Blind {
 
 @Composable
 private fun Modifier.pullsBlind(blind: Blind, light: WindowLight): Modifier {
-    val state = if (blind.down) tr("Closed") else tr("Open. Outside: %@", light.label)
+    val state = if (blind.down) tr("Closed##window blind") else tr("Open. Outside: %@", light.label)
     return clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = blind.toggle)
         .semantics { contentDescription = tr("Window shade"); stateDescription = state }
 }

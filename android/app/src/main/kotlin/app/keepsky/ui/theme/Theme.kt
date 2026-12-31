@@ -28,8 +28,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.keepsky.core.i18n.Language
+import app.keepsky.core.i18n.Languages
 
 /**
  * Keepsky's colours, the same ones the iPhone app and the website use (docs/DESIGN.md, "Black gloss"): black, white
@@ -201,7 +204,15 @@ fun KeepskyTheme(dark: Boolean, displayFont: FontFamily, reduceMotion: Boolean =
             error = c.bad, onError = Color.White,
         )
     }
-    val base = Typography()
+    // These have words longer than a narrow line with large text, and have to divide them. The phone knows where.
+    val divide = if (Languages.now.language in setOf(Language.German, Language.French, Language.Spanish)) Hyphens.Auto else Hyphens.None
+    val base = Typography().let {
+        it.copy(
+            titleLarge = it.titleLarge.copy(hyphens = divide), titleMedium = it.titleMedium.copy(hyphens = divide),
+            bodyLarge = it.bodyLarge.copy(hyphens = divide), bodyMedium = it.bodyMedium.copy(hyphens = divide), bodySmall = it.bodySmall.copy(hyphens = divide),
+            labelLarge = it.labelLarge.copy(hyphens = divide),
+        )
+    }
     CompositionLocalProvider(LocalColors provides c, LocalLook provides dark, LocalReduceMotion provides reduceMotion, LocalDisplayFont provides displayFont) {
         MaterialTheme(
             colorScheme = scheme,

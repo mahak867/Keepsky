@@ -14,6 +14,7 @@ import app.keepsky.core.flight.NextFace
 import app.keepsky.core.flight.Tone
 import app.keepsky.core.flight.TripFace
 import app.keepsky.core.flight.WidgetFit
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import java.time.Duration
 import java.time.Instant
@@ -146,7 +147,7 @@ class WidgetDrawing(private val context: Context, private val look: WidgetLook) 
         }
     }
 
-    fun empty(face: EmptyFace, width: Float, height: Float): RemoteViews = views(R.layout.widget_empty, "${face.title}. ${face.hint}").apply {
+    fun empty(face: EmptyFace, width: Float, height: Float): RemoteViews = views(R.layout.widget_empty, sentences(listOf(face.title, face.hint))).apply {
         tint(R.id.icon, "setColorFilter", Tone.Route)
         ink(R.id.title, face.title, Tone.Ink)
         ink(R.id.hint, face.hint.takeIf { height / fontScale >= 105 || width >= WIDE_FROM }, Tone.Muted)

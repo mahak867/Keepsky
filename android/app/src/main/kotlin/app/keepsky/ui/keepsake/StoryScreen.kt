@@ -70,6 +70,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightsModel
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.keepsake.YearStory
 import app.keepsky.ui.kit.ChoiceChip
@@ -165,7 +166,7 @@ private fun Story(pages: List<StoryPage>, lightLook: Boolean, onLook: (Boolean) 
     val under = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val unit = minOf(maxWidth / 360, (maxHeight - bars - under - TOP - FOOT) / 420).value.coerceIn(0.85f, 1.8f)
-        val spoken = tr("Card %@ of %@", at + 1, pages.size) + ". " + page.card.speech
+        val spoken = sentences(listOf(tr("Card %@ of %@", at + 1, pages.size), page.card.speech))
         Canvas(
             Modifier.fillMaxSize()
                 .pointerInput(Unit) {

@@ -54,6 +54,7 @@ import app.keepsky.core.friends.Comparing
 import app.keepsky.core.friends.FriendComparison
 import app.keepsky.core.friends.FriendRules
 import app.keepsky.core.friends.FriendTotals
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.i18n.trCount
 import app.keepsky.core.plan.PlanModel
@@ -122,7 +123,7 @@ fun CompareScreen(id: String, feed: FeedModel, flights: FlightsModel, plan: Plan
             when {
                 c != null -> {
                     if (trouble != null) Notice(tr("Couldn't refresh. %@", trouble.message), offline = trouble.kind == Kind.Offline, action = tr("Try again"), onAction = { asked++ })
-                    Sides(c, FeedAuthor(on.account?.id ?: "me", on.account?.displayName ?: tr("You")), miles)
+                    Sides(c, FeedAuthor(on.account?.id ?: "me", on.account?.displayName ?: tr("You##tab")), miles)
                 }
                 trouble?.kind == Kind.Refused -> EmptyState(Icons.Rounded.Group, tr("Not available"), trouble.message, action = tr("Go back"), onAction = { nav.back() })
                 trouble != null -> Trouble(trouble, on.online) { asked++ }
@@ -188,7 +189,7 @@ private fun Around(mine: FriendTotals, theirs: FriendTotals, me: FeedAuthor, fri
             // The one large figure, as large as two of them side by side can be.
             val style = if (maxWidth >= 340.dp) Keepsky.type.time else Keepsky.type.figure
             val both = @Composable { m: Modifier ->
-                Side(tr("You"), me, mine, c.mapLine, if (largeText) Keepsky.type.time else style, miles, m)
+                Side(tr("You##tab"), me, mine, c.mapLine, if (largeText) Keepsky.type.time else style, miles, m)
                 Side(name, friend, theirs, c.sky, if (largeText) Keepsky.type.time else style, miles, m)
             }
             if (largeText) Column(verticalArrangement = Arrangement.spacedBy(Space.l)) { both(Modifier.fillMaxWidth()) }
@@ -220,7 +221,7 @@ private fun Wings(label: String, a: Int, b: Int, name: String, show: (Int) -> St
         Text(show(a), style = style, color = c.ink, maxLines = 1)
         Text(show(b), style = style, color = c.ink, maxLines = 1)
     }
-    Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$label. " + tr("You: %@. %@: %@.", show(a), name, show(b)) }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = sentences(listOf(label, tr("You: %@. %@: %@.", show(a), name, show(b)))) }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(label, style = MaterialTheme.typography.bodySmall, color = c.muted)
             if (!largeText) Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { values() }

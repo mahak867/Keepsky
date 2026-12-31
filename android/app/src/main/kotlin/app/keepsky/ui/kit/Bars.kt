@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.Logbook
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.trCount
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
@@ -32,7 +33,6 @@ import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
 import java.time.Month
 import java.time.format.TextStyle
-import java.util.Locale
 
 /** What you flew most, each with a thin bar against the first. The number is the fact; the bar only helps the eye. */
 @Composable
@@ -76,7 +76,7 @@ fun MonthBars(counts: List<Int>, modifier: Modifier = Modifier) {
             val month = Month.of(i + 1)
             val full by animateFloatAsState(count / most.toFloat(), Motion.smooth(LocalReduceMotion.current))
             Column(
-                Modifier.weight(1f).clearAndSetSemantics { contentDescription = "${month.getDisplayName(TextStyle.FULL, Locale.getDefault())}, ${trCount(count, "%@ flight", "%@ flights")}" },
+                Modifier.weight(1f).clearAndSetSemantics { contentDescription = "${month.getDisplayName(TextStyle.FULL, Languages.locale)}, ${trCount(count, "%@ flight", "%@ flights")}" },
                 verticalArrangement = Arrangement.spacedBy(Space.xs), horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(if (count > 0) count.toString() else "", style = Keepsky.type.tiny, color = c.ink, maxLines = 1, softWrap = false)
@@ -84,7 +84,7 @@ fun MonthBars(counts: List<Int>, modifier: Modifier = Modifier) {
                     Modifier.widthIn(max = 28.dp).fillMaxWidth().height(if (count == 0) 3.dp else 8.dp + 88.dp * full)
                         .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp)).background(if (count == 0) c.line else c.sky),
                 )
-                Text(month.getDisplayName(TextStyle.NARROW, Locale.getDefault()), style = MaterialTheme.typography.labelSmall, color = c.muted, maxLines = 1)
+                Text(month.getDisplayName(TextStyle.NARROW, Languages.locale), style = MaterialTheme.typography.labelSmall, color = c.muted, maxLines = 1)
             }
         }
     }

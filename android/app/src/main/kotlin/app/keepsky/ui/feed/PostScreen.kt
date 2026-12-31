@@ -105,7 +105,7 @@ fun PostScreen(id: String, feed: FeedModel, nav: Navigator, modifier: Modifier =
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val context = PostContext(now, state.availability == FeedAvailability.Sample, photoCap(maxHeight), state.followingIds, state.account?.id)
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-                ScreenBar(tr("Post"), { nav.back() }, Modifier.widthIn(max = Space.reading))
+                ScreenBar(tr("Post##one post"), { nav.back() }, Modifier.widthIn(max = Space.reading))
                 if (post == null && problem != null) {
                     val gone = problem.kind == FeedProblem.Kind.NotFound
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {

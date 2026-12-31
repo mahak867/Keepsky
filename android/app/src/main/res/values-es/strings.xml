@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
+<resources>
+    <string name="widget_next">Próximo vuelo</string>
+    <string name="widget_next_small">Próximo vuelo, pequeño</string>
+    <string name="widget_next_about">Tu próximo vuelo o uno que elijas: puerta, horarios, retraso y progreso.</string>
+    <string name="widget_trip">Viaje de hoy</string>
+    <string name="widget_trip_about">Todos los tramos de tu viaje, con el tiempo para cambiar de avión.</string>
+    <string name="shortcut_add">Añadir un vuelo</string>
+    <string name="shortcut_next">Próximo vuelo</string>
+</resources>

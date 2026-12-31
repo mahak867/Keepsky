@@ -57,6 +57,7 @@ import app.keepsky.core.plan.PlanModel
 import app.keepsky.core.plan.PlanState
 import app.keepsky.core.plan.PlayOffer
 import app.keepsky.core.plan.PremiumFeature
+import app.keepsky.ui.kit.Heading
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.Notice
 import app.keepsky.ui.kit.PillButton
@@ -109,7 +110,7 @@ fun PremiumScreen(plan: PlanModel, nav: Navigator) {
             }
             state.answer?.takeIf { state.premium }?.let { a -> item(key = "yours") { YourPlan(a, plan) } }
             if (sells) item(key = "lead") {
-                Text(tr("See a delay coming"), Modifier.semantics { heading() }, style = Keepsky.type.title, color = c.ink)
+                Heading(tr("See a delay coming"), Keepsky.type.title)
             }
             item(key = "adds") { Adds() }
             item(key = "free") {
@@ -146,8 +147,6 @@ private fun Adds() {
     }
 }
 
-private val PlayOffer.per: String get() = if (period == PlayOffer.Period.Monthly) tr("%@ a month", price) else tr("%@ a year", price)
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Buy(state: PlanState, plan: PlanModel) {
@@ -168,8 +167,8 @@ private fun Buy(state: PlanState, plan: PlanModel) {
             else Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Space.s)) { cards(Modifier.weight(1f)) }
             PrimaryButton(tr("Subscribe"), { plan.buy(chosen) }, Modifier.fillMaxWidth(), busy = state.busy)
             Text(
-                if (chosen.period == PlayOffer.Period.Monthly) tr("%@, paid through Google Play. It renews every month until you cancel, which you can do in Google Play at any time.", chosen.per)
-                else tr("%@, paid through Google Play. It renews every year until you cancel, which you can do in Google Play at any time.", chosen.per),
+                if (chosen.period == PlayOffer.Period.Monthly) tr("%@ a month, paid through Google Play. It renews every month until you cancel, which you can do in Google Play at any time.", chosen.price)
+                else tr("%@ a year, paid through Google Play. It renews every year until you cancel, which you can do in Google Play at any time.", chosen.price),
                 style = MaterialTheme.typography.bodySmall, color = c.muted,
             )
         }

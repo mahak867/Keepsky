@@ -68,6 +68,10 @@ android {
         buildConfig = true
     }
 
+    // The words are in the app's own tables, not in Android's resources, so Google Play can't deliver them one language
+    // at a time. All of them come along, and a language picked later in the phone's settings is there at once.
+    bundle { language { enableSplit = false } }
+
     lint {
         warningsAsErrors = false
         abortOnError = true

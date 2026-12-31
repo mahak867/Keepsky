@@ -53,6 +53,7 @@ import app.keepsky.core.flight.PlaneHistory
 import app.keepsky.core.flight.Settings
 import app.keepsky.core.flight.detail
 import app.keepsky.core.geo.GeoMath
+import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Confidence
@@ -261,7 +262,7 @@ fun ForecastCard(forecast: DelayForecast?, plan: PlanState, onPremium: () -> Uni
             Confidence.Medium -> tr("Medium confidence")
             Confidence.High -> tr("High confidence")
         }
-        Text("${tr("Keepsky's own estimate, not the airline's.")} $sure.", style = MaterialTheme.typography.bodySmall, color = c.muted)
+        Text(sentences(listOf(tr("Keepsky's own estimate, not the airline's."), sure)), style = MaterialTheme.typography.bodySmall, color = c.muted)
     }
 }
 
@@ -306,7 +307,7 @@ fun YourDetailsCard(f: Flight, onSave: (seat: String, code: String, notes: Strin
             }
         } else if (empty) SoftButton(tr("Add seat and booking code"), { editing = true }, Modifier.fillMaxWidth())
         else {
-            val seat = f.seat?.let { s -> listOfNotNull(s, f.cabin).joinToString(" · ") }
+            val seat = f.seat?.let { s -> listOfNotNull(s, f.cabin?.let(::cabinName)).joinToString(" · ") }
             Row(horizontalArrangement = Arrangement.spacedBy(Space.m), verticalAlignment = Alignment.CenterVertically) {
                 if (seat != null) KeyValue(tr("Seat"), seat, Modifier.weight(1f))
                 f.bookingCode?.let {
@@ -370,4 +371,13 @@ fun SourceLine(f: Flight, now: Instant, busy: Boolean, onCheck: (() -> Unit)?, m
         Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = if (stale) c.warn else c.muted)
         if (onCheck != null) PillButton(if (busy) tr("Checking") else tr("Check now"), { if (!busy) onCheck() }, quiet = true)
     }
+}
+
+/** The classes that Keepsky names itself when it reads a boarding pass or a logbook. Any other is shown as the airline wrote it. */
+private fun cabinName(cabin: String): String = when (cabin) {
+    "First" -> tr("First")
+    "Business" -> tr("Business")
+    "Premium economy" -> tr("Premium economy")
+    "Economy" -> tr("Economy")
+    else -> cabin
 }

@@ -102,6 +102,7 @@ import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.kit.SampleBadge
 import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.kit.Skeleton
+import app.keepsky.ui.kit.fitWords
 import app.keepsky.ui.kit.rememberNow
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
@@ -263,24 +264,27 @@ private fun Earned(b: BadgeBoard) {
 private fun Grid(badges: List<Badge>, miles: Boolean, onOpen: (BadgeFamily) -> Unit) = BoxWithConstraints {
     val least = 104.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.55f)
     val across = ((maxWidth + Space.s) / (least + Space.s)).toInt().coerceIn(1, 5)
+    val room = (maxWidth + Space.s) / across - Space.s - CELL_SIDE * 2
     Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
         for (line in badges.chunked(across)) Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(Space.s)) {
-            for (b in line) Cell(b, miles, Modifier.weight(1f).fillMaxHeight()) { onOpen(b.family) }
+            for (b in line) Cell(b, miles, room, Modifier.weight(1f).fillMaxHeight()) { onOpen(b.family) }
             repeat(across - line.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }
 
+private val CELL_SIDE = 6.dp
+
 @Composable
-private fun Cell(b: Badge, miles: Boolean, modifier: Modifier, onOpen: () -> Unit) {
+private fun Cell(b: Badge, miles: Boolean, room: Dp, modifier: Modifier, onOpen: () -> Unit) {
     val c = Keepsky.colors
     Column(
         modifier.gloss(Corner.card).clickable(role = Role.Button, onClickLabel = tr("Shows how to earn it"), onClick = onOpen)
-            .clearAndSetSemantics { contentDescription = "${b.family.title}, ${b.spoken(miles)}" }.padding(horizontal = 6.dp, vertical = Space.m),
+            .clearAndSetSemantics { contentDescription = "${b.family.title}, ${b.spoken(miles)}" }.padding(horizontal = CELL_SIDE, vertical = Space.m),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.s),
     ) {
         Medallion(b.family, b.level, 76.dp, progress = b.progress.toFloat())
-        Text(b.family.title, style = MaterialTheme.typography.labelLarge, color = c.ink, textAlign = TextAlign.Center)
+        Text(b.family.title, style = fitWords(b.family.title, MaterialTheme.typography.labelLarge, room), color = c.ink, textAlign = TextAlign.Center)
         Pips(b)
         Text(b.status(miles), style = MaterialTheme.typography.bodySmall, color = c.muted, textAlign = TextAlign.Center)
     }

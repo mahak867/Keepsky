@@ -58,6 +58,7 @@ import app.keepsky.ui.globe.GlobePlane
 import app.keepsky.ui.globe.GlobeRoute
 import app.keepsky.ui.globe.GlobeScene
 import app.keepsky.ui.globe.rememberGlobeState
+import app.keepsky.ui.kit.Heading
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.PillButton
 import app.keepsky.ui.kit.PrimaryButton
@@ -105,7 +106,7 @@ fun OnboardingScreen(flights: FlightsModel, onDone: () -> Unit, onAddFlight: () 
                         Page.Alerts -> tr("Don't miss a gate change") to tr("Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.")
                         Page.Start -> tr("Which flight is next?") to tr("Add it by its number, or look around with a few made-up trips first.")
                     }
-                    Text(title, Modifier.semantics { heading() }, style = Keepsky.type.title, color = c.ink)
+                    Heading(title, Keepsky.type.title)
                     Text(text, style = MaterialTheme.typography.bodyLarge, color = c.muted)
                     when (shown) {
                         Page.Welcome -> Text(tr("Nothing to sign up for. Your list of flights is kept on this phone."), style = MaterialTheme.typography.bodyLarge, color = c.muted)

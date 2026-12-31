@@ -86,6 +86,28 @@ doesn't report a failure any other way.
 GitHub runs the unit tests, lint and builds for every change: `../.github/workflows/android-tests.yml`. The finished test
 app is under **Artifacts** on each run.
 
+## Languages
+
+English, Spanish, French, German, Japanese, Hindi and simplified Chinese, as on the iPhone. The app follows the phone's
+language, or from Android 13 on the one picked for it in the phone's settings (Apps > Keepsky > Language).
+
+Every sentence goes through `tr("English %@", value)` or `trCount(n, "%@ flight", "%@ flights")`. After adding or
+changing one, or after a merge that brought some:
+
+```
+python3 tools/strings.py              # writes the tables again, and lists what has no translation yet
+python3 tools/strings.py --missing    # the same list as JSON, to fill in
+```
+
+It takes a translation from the iPhone's `Localizable.xcstrings` when the iPhone says the same sentence, and otherwise
+from `tools/machine-translations.json`. **Those were made by a machine and no native speaker has checked them.** Correct
+them there, never in `core/src/main/resources/strings` or `res/values-*`, which are written over. Legal terms stay in
+English until someone who may write them does: they are listed under `_english` in the same file. Until a sentence has a
+translation it shows in English. A merge conflict in a table is settled by running the script again.
+
+While the iPhone's newest words are on another branch, add `--catalogs origin/<branch>`. A unit test fails when the
+tables don't match the code.
+
 ## Permissions
 
 The app itself asks for the internet, the state of the connection, notifications, and being told about a restart (alarms

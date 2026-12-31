@@ -239,6 +239,8 @@ class ReminderReceiver : BroadcastReceiver() {
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in ACTIONS) return
+        // Android 13 sends this for a language picked for this app alone too. The app may be running, so its start won't name them again.
+        if (intent.action == Intent.ACTION_LOCALE_CHANGED) Alerts(context.applicationContext).makeChannels()
         work(context) {
             it.setReminders()
             it.glance()

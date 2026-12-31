@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,17 +53,23 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
@@ -167,8 +175,46 @@ fun StatusPill(text: String, tint: Color, icon: ImageVector?, modifier: Modifier
         horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(14.dp), tint = shown)
-        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = shown, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), color = shown, maxLines = if (LocalDensity.current.fontScale >= 1.4f) 2 else 1, overflow = TextOverflow.Ellipsis)
     }
+}
+
+/**
+ * [side] at the end of the line that [main] starts, or under it where [main] would have to break a word or need more than
+ * [lines] lines: some languages need twice the room that English does.
+ */
+@Composable
+fun Beside(side: @Composable () -> Unit, modifier: Modifier = Modifier, lines: Int = Int.MAX_VALUE, main: @Composable () -> Unit) = Layout(
+    { Box(propagateMinConstraints = true) { main() }; Box { side() } }, modifier,
+) { (first, last), room ->
+    val gap = Space.s.roundToPx()
+    val end = last.measure(room.copy(minWidth = 0, minHeight = 0))
+    val left = room.maxWidth - end.width - gap
+    // Words rarely fill a line to its end, so a tenth of each is counted as lost.
+    val fits = first.minIntrinsicWidth(Constraints.Infinity) <= left && first.maxIntrinsicWidth(Constraints.Infinity) <= 0.9 * left * lines || room.maxWidth == Constraints.Infinity
+    val start = first.measure(room.copy(minWidth = 0, minHeight = 0, maxWidth = if (fits) left.coerceAtLeast(0) else room.maxWidth))
+    if (fits) {
+        val height = maxOf(start.height, end.height)
+        layout(room.maxWidth, height) { start.placeRelative(0, (height - start.height) / 2); end.placeRelative(room.maxWidth - end.width, (height - end.height + 1) / 2) }
+    } else layout(room.maxWidth, start.height + gap / 2 + end.height) { start.placeRelative(0, 0); end.placeRelative(0, start.height + gap / 2) }
+}
+
+/** [style], made smaller, down to seven tenths, where the longest word of [text] is wider than [room], or all of it when [whole]. German writes as one word what English writes as two. */
+@Composable
+fun fitWords(text: String, style: TextStyle, room: Dp, whole: Boolean = false): TextStyle {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(text, style, room, density) {
+        val widest = (if (whole) listOf(text) else text.split(' ')).maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
+        val share = with(density) { room.toPx() } / maxOf(widest, 1)
+        if (share >= 1f) style else style.copy(fontSize = style.fontSize * maxOf(share * 0.98f, 0.7f))
+    }
+}
+
+/** A heading that gets smaller rather than break a word. */
+@Composable
+fun Heading(text: String, style: TextStyle, modifier: Modifier = Modifier) = BoxWithConstraints(modifier) {
+    Text(text, Modifier.semantics { heading() }, style = fitWords(text, style, maxWidth), color = Keepsky.colors.ink)
 }
 
 /** Marks everything made up. Never leave it off sample data. */
@@ -177,7 +223,7 @@ fun SampleBadge(modifier: Modifier = Modifier) {
     val c = Keepsky.colors
     Text(
         tr("SAMPLE"), modifier.border(1.dp, c.warn, Corner.pill).padding(horizontal = 7.dp, vertical = 2.dp).semantics { contentDescription = tr("Sample data") },
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp), color = c.warn, maxLines = 1,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = if (Languages.now.language.spacesLetters) 0.8.sp else 0.sp), color = c.warn, maxLines = 1,
     )
 }
 
@@ -299,7 +345,11 @@ fun Skeleton(modifier: Modifier = Modifier, shape: Shape = Corner.inner) {
 fun ScreenBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, backIcon: ImageVector = Glyph.Back, backLabel: String = tr("Back"), actions: @Composable RowScope.() -> Unit = {}) {
     Row(modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = Space.xs), verticalAlignment = Alignment.CenterVertically) {
         IconTap(backIcon, backLabel, onBack)
-        Text(title, Modifier.weight(1f).padding(horizontal = Space.xs).semantics { heading() }, style = MaterialTheme.typography.titleLarge, color = Keepsky.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BoxWithConstraints(Modifier.weight(1f).padding(horizontal = Space.xs)) {
+            // Taken as one word, so a title shrinks a little before it is cut short.
+            val style = fitWords(title, MaterialTheme.typography.titleLarge, maxWidth, whole = true)
+            Text(title, Modifier.semantics { heading() }, style = style, color = Keepsky.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         actions()
     }
 }

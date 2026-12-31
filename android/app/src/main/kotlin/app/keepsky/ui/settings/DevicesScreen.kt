@@ -39,6 +39,7 @@ import app.keepsky.core.feed.FeedModel
 import app.keepsky.core.feed.FeedText
 import app.keepsky.core.feed.LinkCode
 import app.keepsky.core.feed.LinkedDevice
+import app.keepsky.core.i18n.Languages
 import app.keepsky.core.i18n.tr
 import app.keepsky.ui.feed.ConfirmDialog
 import app.keepsky.ui.feed.FeedActions
@@ -126,7 +127,7 @@ private fun ShownCode(code: String, left: Duration, onNew: () -> Unit) {
         val seconds = left.seconds.coerceAtLeast(0)
         val soon = seconds < 60
         Text(
-            tr("Works for %@", "%d:%02d".format(seconds / 60, seconds % 60)), Modifier.clearAndSetSemantics { contentDescription = if (soon) tr("Runs out in less than a minute") else tr("Works for %@ more minutes", seconds / 60) },
+            tr("Works for %@", "%d:%02d".format(Languages.locale, seconds / 60, seconds % 60)), Modifier.clearAndSetSemantics { contentDescription = if (soon) tr("Runs out in less than a minute") else tr("Works for %@ more minutes", seconds / 60) },
             style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum", fontWeight = if (soon) FontWeight.SemiBold else FontWeight.Normal), color = if (soon) c.warn else c.muted,
         )
         Text(tr("On the other device: Settings, Feed account, Devices, then type it in."), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
@@ -155,7 +156,7 @@ private fun Linked(feed: FeedModel, actions: FeedActions, accountId: String) {
                         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }) {
                             Text(d.name.ifEmpty { tr("Unnamed device") }, style = MaterialTheme.typography.bodyLarge, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
-                                if (d.current) tr("The one you're using") else tr("Added %@", FeedText.time(Instant.ofEpochMilli(d.createdAt.toLong()), now)),
+                                if (d.current) tr("The one you're using") else tr("Added %@##date", FeedText.time(Instant.ofEpochMilli(d.createdAt.toLong()), now)),
                                 style = MaterialTheme.typography.bodySmall, color = c.muted,
                             )
                         }

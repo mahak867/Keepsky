@@ -30,7 +30,7 @@ object FlightSearch {
         var pool = flights
         val notes = mutableListOf<String>()
         fun keep(note: String, test: (Flight) -> Boolean) { pool = pool.filter(test); notes += note }
-        fun inYear(y: Int) = keep(tr("in %@", y)) { it.departure.scheduled.atZone(it.departure.airport.zone).year == y }
+        fun inYear(y: Int) = keep(tr("in %@##year", y)) { it.departure.scheduled.atZone(it.departure.airport.zone).year == y }
         val thisYear = now.atZone(phone).year
 
         if ("this year" in q) { inYear(thisYear); q = q.replace("this year", " ") }

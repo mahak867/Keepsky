@@ -306,7 +306,7 @@ private fun Private(me: Boolean, modifier: Modifier) {
 @Composable
 private fun Tile(post: FeedGridPost, onClick: () -> Unit) {
     val c = Keepsky.colors
-    val spoken = listOfNotNull(if (post.photo != null) tr("Photo") else tr("Post"), post.flight?.let(FeedText::spokenFlight), FeedText.spokenLikes(post.likes), if (post.status == "held") tr("Held for review") else null)
+    val spoken = listOfNotNull(if (post.photo != null) tr("Photo") else tr("Post##one post"), post.flight?.let(FeedText::spokenFlight), FeedText.spokenLikes(post.likes), if (post.status == "held") tr("Held for review") else null)
     Box(
         Modifier.aspectRatio(1f).clip(Corner.tile).background(post.photo?.let(::photoTint) ?: c.raised).clickable(role = Role.Button, onClick = onClick)
             .clearAndSetSemantics { contentDescription = spoken.joinToString(", ") },
