@@ -4,6 +4,7 @@
 // while the next screen is being built. With reduced motion the page simply changes.
 import { go } from "../../app/router";
 import markPicture from "./shade.svg";
+import { hasGraphicsCard } from "../../ui/graphics";
 
 /** The list pales this far behind the mark, and the flight comes up from the same: neither is ever blank. */
 const VEIL = 0.68;
@@ -25,7 +26,7 @@ function player() {
     done() { kept.forEach((a) => a.cancel()); },
   };
 }
-const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate;
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate || !hasGraphicsCard();
 const frame = () => new Promise<void>((r) => { let over = false; const f = () => { if (!over) { over = true; r(); } }; requestAnimationFrame(f); setTimeout(f, 60); });
 async function find<T extends Element>(selector: string): Promise<T | null> {
   for (let i = 0; i < 40; i++) { const el = document.querySelector<T>(selector); if (el) return el; await frame(); }
