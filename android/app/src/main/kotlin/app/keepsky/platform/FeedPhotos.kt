@@ -2,6 +2,7 @@ package app.keepsky.platform
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.foundation.Image as Picture
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -9,13 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.painterResource
+import app.keepsky.R
 import app.keepsky.core.feed.FeedStore
 import app.keepsky.core.feed.PreparedPhoto
-import app.keepsky.ui.feed.SampleScene
 import app.keepsky.ui.kit.Photos
 import app.keepsky.ui.kit.PickedPhotos
 import app.keepsky.ui.theme.LocalReduceMotion
@@ -28,12 +26,15 @@ import okhttp3.CookieJar
 import okhttp3.OkHttpClient
 import java.nio.ByteBuffer
 
-/** Photos for the feed: the server's, the ones still waiting on the phone, and the drawn sample scenes. */
+/** Photos for the feed: the server's, the ones still waiting on the phone, and the six in the sample feed. */
 class FeedPhotos(private val feed: FeedStore, private val loader: ImageLoader) : Photos, PickedPhotos {
     @Composable
     override fun Photo(url: String, description: String?, scale: ContentScale, modifier: Modifier) {
         when {
-            url.startsWith("sample:") -> SampleScene(url.removePrefix("sample:").toIntOrNull() ?: 0, modifier.described(description))
+            url.startsWith("sample:") -> {
+                val which = SAMPLES.getOrNull(url.removePrefix("sample:").toIntOrNull() ?: 0) ?: return
+                Picture(painterResource(which), description, modifier, contentScale = scale)
+            }
             url.startsWith("pending:") || url.startsWith("local:") -> {
                 val bytes by produceState<ByteArray?>(null, url) { value = feed.localPhoto(url) }
                 Bytes(bytes, url, description, scale, modifier)
@@ -70,10 +71,8 @@ class FeedPhotos(private val feed: FeedStore, private val loader: ImageLoader) :
         )
     }
 
-    private fun Modifier.described(description: String?): Modifier =
-        if (description == null) this else semantics { contentDescription = description; role = Role.Image }
-
     companion object {
+        private val SAMPLES = listOf(R.drawable.sample_0, R.drawable.sample_1, R.drawable.sample_2, R.drawable.sample_3, R.drawable.sample_4, R.drawable.sample_5)
         private const val DISK_BYTES = 100L * 1024 * 1024
 
         /** Loads photos and nothing else about you: no key, no cookies, and no following a server to another address. */

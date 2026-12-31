@@ -127,3 +127,24 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ```
+
+## Photos in the sample feed
+
+The same six as in the iPhone app; files are in `app/src/main/res/drawable-nodpi`. The project's licence doesn't cover them.
+
+- `sample_0.jpg`: sunrise past a wing, photo by Stefan Stefancik on Pexels,
+  https://www.pexels.com/photo/aerial-view-of-white-clouds-during-sunset-91217/. Pexels licence
+  (https://www.pexels.com/license/): free for commercial use, credit not required. The airline's web address was painted
+  out, and the photo was mirrored, cropped and resized.
+- `sample_1.jpg`: Tokyo Bay and the Rainbow Bridge at night, photo by Andrea De Santis on Pexels,
+  https://www.pexels.com/photo/tokyo-skyline-and-rainbow-bridge-at-night-31100419/
+- `sample_2.jpg`: a wing over clouds, photo by Soudha J. on Pexels,
+  https://www.pexels.com/photo/clouds-seen-from-an-airplane-16381917/
+- `sample_3.jpg`: a plane parked at sunset, photo by Ahmet Yüksek on Pexels,
+  https://www.pexels.com/photo/airplane-silhouette-during-sunset-at-airport-29471328/
+- `sample_4.jpg`: the Churfirsten in the Swiss Alps, photo by Timo Niedermann on Pexels,
+  https://www.pexels.com/photo/aerial-photography-of-the-churfirsten-mountain-range-10570259/
+- `sample_5.jpg`: a rocky coast from a plane window, photo by Ricardo Oliveira on Pexels,
+  https://www.pexels.com/photo/coastline-seen-from-airplane-window-17058045/
+
+  The last five have the same licence and were cropped and resized.

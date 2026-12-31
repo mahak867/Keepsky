@@ -22,7 +22,7 @@ class SampleFeedApiTest {
         assertTrue(all.any { it.caption.length > 300 })
         // Counts match what opens behind them.
         for (p in all) assertEquals(p.id, p.comments, api.comments(p.id, null).comments.size)
-        assertTrue(all.mapNotNull { it.photo }.map { it.displayAspect }.toSet().size >= 4)
+        assertTrue(all.mapNotNull { it.photo }.map { it.displayAspect }.toSet().size >= 2)
     }
 
     @Test fun `every person, line and suggestion leads somewhere`() = runBlocking {

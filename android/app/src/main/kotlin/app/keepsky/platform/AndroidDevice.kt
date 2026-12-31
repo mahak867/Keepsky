@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
@@ -15,12 +16,18 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.app.ActivityCompat
+import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.PickedPhoto
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /** What the screens ask of the phone. Make it in onCreate: Android takes the picker and the permission question only then. */
 class AndroidDevice(private val activity: ComponentActivity, private val alerts: Alerts) : Device {
@@ -43,6 +50,23 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     override fun shareText(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         open(Intent.createChooser(send, null))
+    }
+
+    override fun shareImage(image: ImageBitmap, name: String, text: String) {
+        activity.lifecycleScope.launch {
+            val file = withContext(Dispatchers.IO) {
+                runCatching {
+                    val folder = File(activity.cacheDir, "shared").apply { mkdirs() }
+                    // Only the newest is kept: the app it went to has made its own copy by the next time.
+                    folder.listFiles()?.forEach { it.delete() }
+                    File(folder, "$name.png").also { f -> f.outputStream().use { image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) } }
+                }.getOrNull()
+            } ?: return@launch
+            val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.shared", file)
+            val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_TEXT, text)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = ClipData.newRawUri(null, uri) }
+            open(Intent.createChooser(send, null))
+        }
     }
 
     override fun openUrl(url: String) {

@@ -5,6 +5,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import app.keepsky.core.feed.PreparedPhoto
 import kotlinx.coroutines.delay
@@ -13,6 +14,8 @@ import java.time.Instant
 /** What a screen may ask of the phone. Screens hold no Android types, so they can also be drawn on a desktop. */
 interface Device {
     fun shareText(text: String)
+    /** Hands a picture made in the app to whatever the person picks: a message, a story, their photos. [name] is the file's, without an ending. */
+    fun shareImage(image: ImageBitmap, name: String, text: String)
     /** Opens a page in the browser. Only for addresses written in the app. */
     fun openUrl(url: String)
     fun copy(text: String)
@@ -41,7 +44,7 @@ val LocalDevice = staticCompositionLocalOf<Device> { error("No device") }
 
 /**
  * Draws a photo by its address: a server photo, `pending:` or `local:` for one still on the phone, `sample:<n>` for
- * the drawn sample scenes. While it loads, or when it can't, whatever is behind it shows.
+ * the photos of the sample feed. While it loads, or when it can't, whatever is behind it shows.
  */
 fun interface Photos {
     @Composable

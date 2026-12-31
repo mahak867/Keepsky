@@ -9,11 +9,11 @@ import kotlin.math.log10
 import kotlin.math.max
 
 /**
- * A made-up feed in memory, for sample mode, previews and screenshots: invented people, airlines and photos, with the
+ * A made-up feed in memory, for sample mode, previews and screenshots: invented people and airlines, with the
  * server's rules that matter on screen. The same clock always gives the same feed.
  *
- * Photos are scenes the app draws itself: `sample:0` sunrise over mountains, `1` a city at night, `2` a coast by day,
- * `3` a sunset, `4` open sky above the clouds, `5` northern lights.
+ * The six photos come with the app (THIRD_PARTY_NOTICES.md): `sample:0` sunrise past a wing, `1` Tokyo Bay at night,
+ * `2` a wing over clouds, `3` a parked plane at sunset, `4` the Swiss Alps, `5` a rocky coast.
  */
 class SampleFeedApi(private val clock: Clock, signedIn: Boolean = true) : FeedApi {
     override suspend fun checkServer() = Unit
@@ -274,7 +274,7 @@ private class SampleWorld(private val now: Instant) {
     private fun ago(hours: Double) = (now.toEpochMilli() - (hours * 3_600_000).toLong()).toDouble()
     private fun day(hours: Double) = now.minusSeconds((hours * 3600).toLong()).atZone(ZoneOffset.UTC).toLocalDate().toString()
 
-    val me = FeedAccount("sample-me", "Tara Menon", ago(24.0 * 210))
+    val me = FeedAccount("sample-me", "Meera", ago(24.0 * 210))
 
     private fun person(
         id: String, name: String, home: String, bio: String, scene: Int?, followers: Int, following: Int,
@@ -286,12 +286,12 @@ private class SampleWorld(private val now: Instant) {
 
     private val seeds = listOf(
         person("me", me.displayName, "MAA", tr("Window seat, always. Logging every flight since 2019."), null, 128, 3, 46, 21, 27, 8),
-        person("ana", "Ana Lima", "LHR", tr("Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over the Alps."), 0, 1284, 310, 212, 74, 118, 31),
+        person("ana", "Ana Lima", "LHR", tr("Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds."), 0, 1284, 310, 212, 74, 118, 31),
         person("kenji", "Kenji", "HND", tr("Night arrivals and city lights."), 1, 842, 120, 98, 40, 52, 14),
         person("mei", "Mei Tan", "SIN", tr("Plane spotter at Changi on weekends."), 2, 2210, 140, 150, 52, 80, 22),
         person("priya", "Priya S", "DEL", tr("Delays happen. Sunsets make up for them."), 3, 356, 401, 61, 25, 33, 9),
-        person("sam", "Sam Rivera", "JFK", tr("Coast to coast, window seat."), 4, 97, 88, 37, 19, 22, 3),
-        person("nora", "Nora Berg", "OSL", tr("Mostly northern lights."), 5, 89, 75, 52, 18, 24, 9, private = true),
+        person("sam", "Sam Rivera", "JFK", tr("Coast to coast, window seat."), 5, 97, 88, 37, 19, 22, 3),
+        person("nora", "Nora Berg", "OSL", tr("Mountains first, everything else after."), 4, 89, 75, 52, 18, 24, 9, private = true),
         person("luca", "Luca Bianchi", "FCO", tr("Alps, always the Alps."), 0, 512, 233, 80, 33, 41, 17),
         person("arjun", "Arjun", "MAA", tr("Chennai based. Short hops, big views."), null, 64, 70, 29, 12, 15, 4),
         person("grace", "Grace O", "LOS", tr("Cabin crew. Views from the jump seat."), 2, 1530, 410, 640, 88, 140, 35),
@@ -301,8 +301,8 @@ private class SampleWorld(private val now: Instant) {
     private data class Scene(val width: Int, val height: Int, val tint: String)
 
     private val scenes = listOf(
-        Scene(1600, 1200, "#c86a5a"), Scene(1200, 1500, "#1c1d38"), Scene(1600, 1000, "#8fc2ec"),
-        Scene(1600, 1200, "#a4434a"), Scene(1920, 960, "#5f97d0"), Scene(1200, 1600, "#1f6f63"),
+        Scene(1200, 1200, "#4c4c5e"), Scene(1600, 1000, "#3f4147"), Scene(1600, 1000, "#7d8f89"),
+        Scene(1200, 1200, "#99602a"), Scene(1600, 1000, "#6f7683"), Scene(1600, 1000, "#676166"),
     )
 
     private fun post(
@@ -336,43 +336,43 @@ private class SampleWorld(private val now: Instant) {
     )
 
     val posts: List<FeedPost> = listOf(
-        post("1", "ana", 2.0, 0, tr("Sunrise over the Alps. Worth the 5 a.m. alarm."),
+        post("1", "ana", 2.0, 0, tr("Sunrise from seat 12A. Worth the 5 a.m. alarm."),
             flight("VL 12", "Vela Airlines", "LHR", "DEL", 5.0, "Airbus A350-900", "G-VLAA"), 42, liked = true),
         post("2", "kenji", 9.0, 1, tr("Night arrival into Haneda. The whole bay lit up."),
             flight("HY 431", "Hyperion Air", "SFO", "HND", 20.0, "Boeing 787-9", "N431HY"), 18),
-        post("3", "me", 22.0, 2, tr("First time on the A321neo. Quiet cabin, great views of the coast."),
+        post("3", "me", 22.0, 5, tr("First time on the A321neo. Quiet cabin, great views of the coast."),
             flight("CB 515", "Cobalt", "MAA", "BOM", 24.0, "Airbus A321neo", "VT-CBA"), 7),
         post("4", "priya", 6.0, 3, tr("Delayed two hours but the sunset made up for it."),
             flight("VL 3", "Vela Airlines", "DEL", "NRT", 8.0, "Boeing 777-300ER"), 25),
-        post("5", "nora", 4.0, 5, tr("Northern lights off the right wing for almost an hour."),
-            flight("HY 77", "Hyperion Air", "OSL", "KEF", 7.0, "Airbus A320neo"), 133),
-        post("6", "sam", 11.0, 4, tr("Window seat, clear skies all the way across."),
+        post("5", "nora", 4.0, 4, tr("First snow on the peaks, right under the wing."),
+            flight("HY 77", "Hyperion Air", "OSL", "ZRH", 7.0, "Airbus A320neo"), 133),
+        post("6", "sam", 11.0, 2, tr("Window seat, clouds all the way across."),
             flight("HY 88", "Hyperion Air", "JFK", "LAX", 14.0, "Airbus A220-300"), 11),
         post("7", "grace", 13.0, null, tr(
             "Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off " +
                 "first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.",
         ), flight("VL 205", "Vela Airlines", "LOS", "LHR", 16.0, "Airbus A350-900"), 1240),
-        post("8", "mei", 5.0, 2, tr("Haze lifting just as we turned onto final."),
+        post("8", "mei", 5.0, 2, tr("The clouds opened just before we started down."),
             flight("VL 241", "Vela Airlines", "BOM", "DEL", 7.0, "Airbus A350-900"), 31),
-        post("9", "luca", 15.0, 0, tr(
+        post("9", "luca", 15.0, 4, tr(
             "Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after " +
                 "takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc " +
                 "almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, " +
                 "which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.",
         ), flight("CB 88", "Cobalt", "FCO", "LHR", 18.0, "Airbus A320neo"), 58),
-        post("10", "arjun", 26.0, 4, tr("Short hop, long sunset."),
+        post("10", "arjun", 26.0, 3, tr("Short hop, long sunset."),
             flight("CB 602", "Cobalt", "MAA", "BLR", 28.0, "Airbus A321neo"), 15),
-        post("11", "kenji", 30.0, 1, tr("Morning departure while the city was still asleep."),
+        post("11", "kenji", 30.0, 1, tr("Night departure. One last look at the bay."),
             flight("HY 12", "Hyperion Air", "HND", "SIN", 34.0, "Boeing 787-9"), 22),
-        post("12", "ana", 50.0, 3, tr("Fifteen hours, and every one of them worth it."),
+        post("12", "ana", 50.0, 0, tr("Fifteen hours, and every one of them worth it."),
             flight("VL 90", "Vela Airlines", "LHR", "SIN", 66.0, "Airbus A350-1000"), 19),
-        post("13", "mei", 74.0, 5, tr("Not a filter. Just a very lucky night over the Arctic."),
+        post("13", "mei", 74.0, 2, tr("Clouds building all the way to London."),
             flight("VL 77", "Vela Airlines", "SIN", "LHR", 90.0, "Airbus A350-900"), 87),
         post("14", "me", 98.0, 0, tr("Early start, good coffee, better view."),
             flight("VL 21", "Vela Airlines", "DEL", "MAA", 101.0, "Airbus A320neo"), 12),
         post("15", "me", 1.0, 3, tr("Golden hour at the gate."),
             flight("CB 207", "Cobalt", "BOM", "MAA", 3.0, "Airbus A321neo"), 0, held = true),
-        post("16", "sam", 120.0, 2, tr("Cloud tops all the way down."),
+        post("16", "sam", 120.0, 5, tr("Cliffs and surf from the window seat."),
             flight("HY 301", "Hyperion Air", "LAX", "SFO", 122.0, "Airbus A220-300"), 8),
     )
 
@@ -410,10 +410,10 @@ private class SampleWorld(private val now: Instant) {
     )
 
     val activity: List<ActivityGroup> = listOf(
-        line(90, ActivityKind.Like, 0.4, listOf("mei", "ana", "grace"), 7, "3", 2, unread = true),
-        line(80, ActivityKind.Comment, 1.2, listOf("arjun"), post = "3", scene = 2, text = tr("I was on the one after this. Same view!"), unread = true),
+        line(90, ActivityKind.Like, 0.4, listOf("mei", "ana", "grace"), 7, "3", 5, unread = true),
+        line(80, ActivityKind.Comment, 1.2, listOf("arjun"), post = "3", scene = 5, text = tr("I was on the one after this. Same view!"), unread = true),
         line(70, ActivityKind.Follow, 3.0, listOf("grace"), unread = true),
-        line(60, ActivityKind.Mention, 30.0, listOf("ana"), post = "12", scene = 3, text = tr("@TaraMenon you would love this one."), mentionIn = "comment"),
+        line(60, ActivityKind.Mention, 30.0, listOf("ana"), post = "12", scene = 0, text = tr("@Meera you would love this one."), mentionIn = "comment"),
         line(50, ActivityKind.Follow, 70.0, listOf("arjun", "priya")),
         line(40, ActivityKind.Like, 96.0, listOf("priya"), 12, "14", 0),
         line(30, ActivityKind.Comment, 24.0 * 9, listOf("mei"), post = "14", scene = 0, text = tr("That coffee looks as good as the view.")),
