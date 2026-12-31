@@ -7,6 +7,7 @@ import { delayMinutes, hasDeparted, now, PHASE_LABEL, type Flight, type FlightPh
 import { createPortal } from "react-dom";
 import { createStore, useStore } from "../store/store";
 import { Icon, type IconName } from "./icons";
+import { hasGraphicsCard } from "./graphics";
 export { Icon, type IconName } from "./icons";
 
 export const cx = (...c: (string | false | null | undefined)[]): string => c.filter(Boolean).join(" ");
@@ -31,7 +32,8 @@ export function useMedia(query: string): boolean {
   return on;
 }
 export const useWide = (): boolean => useMedia("(min-width: 1000px)");
-export const useCalm = (): boolean => useMedia("(prefers-reduced-motion: reduce)");
+/** Less motion: asked for, or needed where the processor draws every frame. */
+export const useCalm = (): boolean => useMedia("(prefers-reduced-motion: reduce)") || !hasGraphicsCard();
 export function useOnline(): boolean {
   const [on, set] = useState(() => navigator.onLine);
   useEffect(() => { const f = () => set(navigator.onLine); addEventListener("online", f); addEventListener("offline", f); return () => { removeEventListener("online", f); removeEventListener("offline", f); }; }, []);
