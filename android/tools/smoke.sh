@@ -35,8 +35,8 @@ for class in GlanceTest SmokeTest; do
     grep -v "chatty" out/logcat.txt | tail -60 || true
     ls -t out/shots | head -3; free -m; pgrep -af qemu | cut -c1-200 || true; sudo dmesg 2>/dev/null | tail -8 || true
     timeout 20 adb reconnect offline || true
-    timeout 120 adb wait-for-device || true
-    run "$class"
+    # Only if it is still there: a stopped emulator can't be waited for.
+    if timeout 60 adb wait-for-device; then run "$class"; fi
   fi
   cat "out/$class.txt" >> out/smoke.txt
 done
