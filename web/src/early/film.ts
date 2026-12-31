@@ -1,4 +1,4 @@
-// The launch film on the launch page: 13 seconds, tall for phones and wide for everything else. The page shows a still
+// The launch film on the launch page: 17 seconds at 60 frames a second, tall for phones and wide for everything else. The page shows a still
 // picture and fetches only the version it needs, once it is in view. It has no sound, stops out of view, and
 // waits for a press where less motion is asked for or data is being saved. If the film can't be had, the still stays.
 const TALL = matchMedia("(max-width: 700px)");
@@ -13,7 +13,7 @@ export function film(box: HTMLElement, calm: boolean): void {
   const make = () => {
     const v = document.createElement("video"), shape = TALL.matches ? "tall" : "wide";
     v.muted = v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
-    v.src = `/early/film-${shape}.${v.canPlayType('video/mp4; codecs="avc1.640028"') ? "mp4" : "webm"}`;
+    v.src = `/early/film-${shape}.${v.canPlayType('video/mp4; codecs="avc1.64002a"') ? "mp4" : "webm"}`;
     for (const e of ["play", "pause", "playing"]) v.addEventListener(e, () => { if (v === video) says(); });
     v.addEventListener("error", () => { if (v === video) { drop(); bar.hidden = true; } });
     video = v; box.append(v);
