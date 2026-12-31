@@ -2,7 +2,10 @@
 <!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
 <resources>
     <string name="widget_next">Prochain vol</string>
+    <string name="widget_next_small">Prochain vol, petit</string>
+    <string name="widget_next_about">Votre prochain vol ou celui de votre choix : porte, horaires, retard et progression.</string>
     <string name="widget_trip">Voyage du jour</string>
+    <string name="widget_trip_about">Chaque étape de votre voyage, avec le temps pour changer d\'avion.</string>
     <string name="shortcut_add">Ajouter un vol</string>
     <string name="shortcut_next">Prochain vol</string>
 </resources>

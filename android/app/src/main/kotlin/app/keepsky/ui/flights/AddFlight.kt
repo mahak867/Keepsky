@@ -131,7 +131,7 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
                     tr("Flight number"), number, { number = it.uppercase().take(9); changed() }, Modifier.focusRequester(start), hint = "BA 117", style = Keepsky.type.time,
                     options = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrect = false, imeAction = if (canLookUp) ImeAction.Search else ImeAction.Done),
                     actions = KeyboardActions(onSearch = { find() }, onDone = { focus.clearFocus() }),
-                    trailing = if (number.isEmpty()) null else { { IconTap(Icons.Rounded.Close, tr("Clear"), { number = ""; changed() }, tint = c.muted) } },
+                    trailing = if (number.isEmpty()) null else { { IconTap(Icons.Rounded.Close, tr("Clear %@", tr("Flight number")), { number = ""; changed() }, tint = c.muted) } },
                 )
                 val airline = remember(number, state.flights) { Airlines.name(number, state.flights) }
                 val wrong = number.count { it.isLetterOrDigit() } >= 5 && parsed == null

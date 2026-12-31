@@ -14,13 +14,14 @@ It writes
   app/src/main/res/values-<language>/strings.xml   for the few strings that are Android resources
 Both are generated: never edit them, change a translation where it comes from.
 
-After a merge that brings new sentences: run it, translate what --missing prints into machine-translations.json, run it
-again. A sentence without a translation shows in English, so nothing breaks in between.
+After a merge that brings new sentences: run it, translate what --missing prints into "sentences" of
+machine-translations.json, run it again. A sentence without a translation shows in English, so nothing breaks in between.
 
 --catalogs <git ref> reads the iPhone's catalogs from another branch than this one.
 """
 import argparse
 import collections
+import functools
 import json
 import pathlib
 import re
@@ -266,6 +267,7 @@ def catalog(ref, path):
     return json.loads(subprocess.check_output(["git", "-C", str(REPO), "show", f"{ref}:{path}"]))["strings"]
 
 
+@functools.cache
 def iphone(ref):
     """{English: {language: text}} with the plural forms as sentences of their own, as trCount keys them."""
     out, problems = {}, []
@@ -286,12 +288,15 @@ def iphone(ref):
     return out, problems
 
 
+@functools.cache
 def machine():
-    return {k: v for k, v in json.loads(MACHINE.read_text(encoding="utf-8")).items() if not k.startswith("_")} if MACHINE.exists() else {}
+    """What only Android says; the few words the iPhone uses in another sense; and what stays English on purpose."""
+    given = json.loads(MACHINE.read_text(encoding="utf-8"))
+    return given["sentences"], given["_instead"]["sentences"], set(given["_english"]["sentences"])
 
 
 def tables(said, pairs, ref):
-    ours, theirs = machine(), iphone(ref)[0]
+    (ours, instead, english_only), theirs = machine(), iphone(ref)[0]
     before = {l: read_table(TABLES / f"{l}.tsv") for l in LANGUAGES}
     singular = set(pairs)
     out, problems, missing, kept, made = {l: {} for l in LANGUAGES}, [], {}, [], []
@@ -300,8 +305,10 @@ def tables(said, pairs, ref):
         if not re.search(r"[^\W\d_]", SLOT.sub("", english)):
             if english not in theirs:
                 continue
+        if english in english_only:
+            continue
         for l in LANGUAGES:
-            text = theirs.get(english, {}).get(l)
+            text = instead.get(english, theirs.get(english, {})).get(l)
             if text is None and (text := ours.get(english, {}).get(l)) is not None and l == "es":
                 made.append(english)
             if text is None and (text := before[l].get(english)) is not None:
@@ -317,7 +324,7 @@ def tables(said, pairs, ref):
                 problems.append(f'{where}: [{l}] "{english}" has a tab or a backslash, which the tables can\'t hold')
                 continue
             out[l][english] = text
-    unused = [e for e in ours if e not in said and e not in resource_words()]
+    unused = [e for e in [*ours, *instead, *english_only] if e not in said and e not in resource_words()]
     double = [e for e in ours if e in said and set(LANGUAGES) <= set(theirs.get(e, {}))]
     return out, problems, missing, sorted(set(kept)), made, unused, double
 
@@ -357,7 +364,7 @@ def put_together(shape, say):
 
 
 def resources(ref):
-    ours, theirs = machine(), iphone(ref)[0]
+    ours, theirs = machine()[0], iphone(ref)[0]
     out, problems, missing = {}, [], {}
     before = {l: dict((n, re.sub(r"\\(.)", r"\1", t)) for n, _, t in STRING.findall(p.read_text(encoding="utf-8"))) if (p := RES / f"values-{f}/strings.xml").exists() else {} for l, f in LANGUAGES.items()}
     for l, folder in LANGUAGES.items():
