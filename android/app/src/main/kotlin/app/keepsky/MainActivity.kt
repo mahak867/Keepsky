@@ -27,7 +27,11 @@ import androidx.core.view.WindowCompat
 import app.keepsky.platform.Alerts
 import app.keepsky.platform.AndroidDevice
 import app.keepsky.platform.FeedPhotos
+import app.keepsky.platform.PhoneTilt
+import app.keepsky.platform.windowPictures
 import app.keepsky.ui.AppShell
+import app.keepsky.ui.keepsake.LocalHandTilt
+import app.keepsky.ui.keepsake.LocalWindowPictures
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPhotos
 import app.keepsky.ui.kit.LocalPickedPhotos
@@ -111,8 +115,10 @@ class MainActivity : ComponentActivity() {
             window.setBackgroundDrawable(ColorDrawable((if (dark) KeepskyColors.Dark else KeepskyColors.Light).ground.toArgb()))
         }
         val photos = remember { FeedPhotos(graph.feed, graph.photoLoader) }
+        val window = remember { windowPictures(this@MainActivity) }
+        val tilt = remember { PhoneTilt(this@MainActivity) }
         KeepskyTheme(dark, Nunito, reduceMotion) {
-            CompositionLocalProvider(LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos) {
+            CompositionLocalProvider(LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos, LocalWindowPictures provides window, LocalHandTilt provides tilt) {
                 AppShell(
                     flights = graph.flights, feed = graph.feed, plan = graph.plan, version = BuildConfig.VERSION_NAME,
                     asked = asked, onShown = { asked = null },

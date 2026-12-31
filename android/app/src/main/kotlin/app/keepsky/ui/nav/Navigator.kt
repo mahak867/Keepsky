@@ -30,6 +30,12 @@ sealed class Screen(val key: String) {
     data object Server : Screen("settings/server")
     data object Premium : Screen("premium")
     data object Stats : Screen("stats")
+    /** The keepsakes: a flight's pass, a flight's print, all prints, a year's story, and a year's card (null is all time). */
+    data class Pass(val id: String) : Screen("pass/$id")
+    data class PrintOf(val id: String) : Screen("print/$id")
+    data object Prints : Screen("prints")
+    data class YearReview(val year: Int) : Screen("year/$year")
+    data class YearCard(val year: Int?) : Screen("year-card/${year ?: ""}")
 
     companion object {
         fun parse(key: String): Screen? {
@@ -56,6 +62,11 @@ sealed class Screen(val key: String) {
                 }
                 "premium" -> Premium
                 "stats" -> Stats
+                "pass" -> Pass(p.getOrNull(1) ?: return null)
+                "print" -> PrintOf(p.getOrNull(1) ?: return null)
+                "prints" -> Prints
+                "year" -> YearReview(p.getOrNull(1)?.toIntOrNull() ?: return null)
+                "year-card" -> YearCard(p.getOrNull(1)?.toIntOrNull())
                 else -> null
             }
         }

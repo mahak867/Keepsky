@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -139,6 +140,9 @@ fun MapSheet(
     modifier: Modifier = Modifier,
     share: Float = 0.56f,
     topGap: Dp = Space.s,
+    /** For the sheet alone, and a colour over its ground. */
+    sheet: Modifier = Modifier,
+    wash: Color = Color.Transparent,
     bar: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -161,7 +165,7 @@ fun MapSheet(
                 Modifier.offset { IntOffset(0, ((1 - state.raised) * travel).roundToInt()) }
                     .widthIn(max = Space.reading).fillMaxWidth()
                     .then(if (short) Modifier.padding(bottom = gap) else Modifier).fillMaxHeight()
-                    .clip(Corner.sheet).background(Keepsky.colors.sheet).nestedScroll(scroll),
+                    .then(sheet).clip(Corner.sheet).background(Keepsky.colors.sheet).background(wash).nestedScroll(scroll),
             ) {
                 val toggle = tr(if (state.isFull) "Show map" else "Expand")
                 Column(

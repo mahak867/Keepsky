@@ -2,6 +2,8 @@ package app.keepsky.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -64,6 +66,14 @@ import app.keepsky.ui.feed.NewPostScreen
 import app.keepsky.ui.feed.PostScreen
 import app.keepsky.ui.flights.AddFlightScreen
 import app.keepsky.ui.flights.FlightsHome
+import app.keepsky.ui.keepsake.FlightOpeningOverlay
+import app.keepsky.ui.keepsake.LocalFlightOpener
+import app.keepsky.ui.keepsake.rememberFlightOpener
+import app.keepsky.ui.keepsake.PassScreen
+import app.keepsky.ui.keepsake.PrintScreen
+import app.keepsky.ui.keepsake.PrintsScreen
+import app.keepsky.ui.keepsake.YearCardScreen
+import app.keepsky.ui.keepsake.YearReviewScreen
 import app.keepsky.ui.kit.BackGuards
 import app.keepsky.ui.kit.LocalBackGuards
 import app.keepsky.ui.nav.Navigator
@@ -102,7 +112,7 @@ private val RAIL_FROM = 600.dp
 private data class Place(val tab: Tab, val depth: Int, val screen: Screen?) {
     val key: String get() = if (screen == null) "tab:${tab.name}" else "$depth:${screen.key}"
     /** Shows the night sky under the status bar. */
-    val isGlobe: Boolean get() = if (screen == null) tab != Tab.Feed else screen is Screen.FlightDetail
+    val isGlobe: Boolean get() = if (screen == null) tab != Tab.Feed else screen is Screen.FlightDetail || screen is Screen.YearReview
 }
 
 private val Navigator.place: Place get() = Place(tab, screens.size, top)
@@ -157,9 +167,10 @@ private fun Tabs(
     val guards = remember { BackGuards() }
     val snackbars = remember { SnackbarHostState() }
     val place = nav.place
+    val opener = rememberFlightOpener()
 
     // First, so that a dialog or a sheet inside a screen hears about Back before this does.
-    backHandler(nav.canGoBack) { if (!guards.handle()) nav.back() }
+    backHandler(nav.canGoBack || opener.busy) { if (!opener.cancel() && !guards.handle()) nav.back() }
 
     val tell by rememberUpdatedState(onTop)
     LaunchedEffect(place) { tell(place.screen, place.isGlobe) }
@@ -171,7 +182,7 @@ private fun Tabs(
     val desk = remember { NoticeDesk() }
     Messages(feed, plan, nav, snackbars, desk)
 
-    CompositionLocalProvider(LocalBackGuards provides guards, LocalNoticeDesk provides desk) {
+    CompositionLocalProvider(LocalBackGuards provides guards, LocalNoticeDesk provides desk, LocalFlightOpener provides opener) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val underBars = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             if (maxWidth >= RAIL_FROM) {
@@ -180,6 +191,7 @@ private fun Tabs(
                     Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))) {
                         Places(place, nav, flights, feed, plan, version, underBars)
                         Snackbars(snackbars, underBars)
+                        FlightOpeningOverlay(opener)
                     }
                 }
             } else {
@@ -188,6 +200,7 @@ private fun Tabs(
                 Places(place, nav, flights, feed, plan, version, barHeight)
                 Dock(place.screen == null, nav, feed, feedAvailable(feed), Modifier.align(Alignment.BottomCenter).onSizeChanged { if (it.height > 0) barHeight = with(density) { it.height.toDp() } })
                 Snackbars(snackbars, if (place.screen == null) barHeight else underBars)
+                FlightOpeningOverlay(opener)
             }
         }
     }
@@ -217,6 +230,7 @@ private fun Navigator.show(screen: Screen, flights: FlightsModel) {
 @Composable
 private fun Places(place: Place, nav: Navigator, flights: FlightsModel, feed: FeedModel, plan: PlanModel, version: String, bottomInset: Dp) {
     val reduce = LocalReduceMotion.current
+    val opener = LocalFlightOpener.current
     val kept = rememberSaveableStateHolder()
     // Coming back finds a screen as it was left. Once it is closed for good, opening it again starts fresh.
     var open by remember { mutableStateOf(emptySet<String>()) }
@@ -230,6 +244,8 @@ private fun Places(place: Place, nav: Navigator, flights: FlightsModel, feed: Fe
         modifier = Modifier.fillMaxSize(),
         transitionSpec = {
             when {
+                // The mark is over both, and the page takes over from it.
+                opener?.busy == true -> EnterTransition.None togetherWith ExitTransition.None
                 reduce -> fadeIn(tween(150)) togetherWith fadeOut(tween(150))
                 initialState.depth == targetState.depth && targetState.depth == 0 -> fadeIn(tween(210, delayMillis = 60)) togetherWith fadeOut(tween(90))
                 else -> along(if (nav.forward) 1 else -1)
@@ -276,6 +292,11 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.About -> AboutScreen(version = version, nav = nav)
         Screen.Premium -> PremiumScreen(plan = plan, nav = nav)
         Screen.Stats -> StatsScreen(flights = flights, plan = plan, nav = nav)
+        is Screen.Pass -> PassScreen(id = screen.id, flights = flights, nav = nav)
+        is Screen.PrintOf -> PrintScreen(id = screen.id, flights = flights, nav = nav)
+        Screen.Prints -> PrintsScreen(flights = flights, nav = nav)
+        is Screen.YearReview -> YearReviewScreen(year = screen.year, flights = flights, nav = nav)
+        is Screen.YearCard -> YearCardScreen(year = screen.year, flights = flights, nav = nav)
     }
 }
 

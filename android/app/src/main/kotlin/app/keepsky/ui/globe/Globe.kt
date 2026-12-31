@@ -170,6 +170,12 @@ fun Globe(
     }
 }
 
+/** The same Earth for a picture: [view] says where it sits on the canvas. */
+internal fun DrawScope.drawEarth(view: GlobeView, scene: GlobeScene, now: Instant, route: Color, measurer: TextMeasurer, style: TextStyle) {
+    drawGlobe(view, now)
+    drawScene(view, scene, route, route, measurer, style)
+}
+
 private val space = Color(0xFF020203)
 private val ocean = Color(0xFF0D2238)
 private val oceanDay = Color(0xFF1A5480)

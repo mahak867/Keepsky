@@ -60,6 +60,7 @@ import app.keepsky.ui.globe.GlobeMark
 import app.keepsky.ui.globe.GlobeRoute
 import app.keepsky.ui.globe.GlobeScene
 import app.keepsky.ui.globe.rememberGlobeState
+import app.keepsky.ui.keepsake.Keepsakes
 import app.keepsky.ui.kit.Bar
 import app.keepsky.ui.kit.ChoiceChip
 import app.keepsky.ui.kit.KeepskyCard
@@ -143,6 +144,7 @@ private fun PassportList(
         if (book.isSample) item(key = "sample") { SampleNotice(flights, side) }
         if (years.size > 1) item(key = "years") { YearChips(years, year, onYear) }
         item(key = "totals") { Totals(book, miles, side.padding(top = Space.xs)) }
+        if (book.count > 0) item(key = "keepsakes") { Keepsakes(state.flights, year?.takeIf { it in years }, years, nav, side) }
         book.longest?.let { f -> item(key = "longest") { Longest(f, miles, side) { nav.open(Screen.FlightDetail(f.id)) } } }
         if (book.airports.isNotEmpty()) item(key = "airports") {
             KeepskyCard(side) { SectionTitle(tr("Top airports")); TopList(book.airports, detail = { it.detail }) }

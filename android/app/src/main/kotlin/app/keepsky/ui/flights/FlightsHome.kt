@@ -68,6 +68,7 @@ import app.keepsky.ui.detail.FlightPane
 import app.keepsky.ui.globe.Globe
 import app.keepsky.ui.globe.GlobeState
 import app.keepsky.ui.globe.rememberGlobeState
+import app.keepsky.ui.keepsake.LocalFlightOpener
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.IconTap
@@ -106,13 +107,18 @@ fun FlightsHome(flights: FlightsModel, plan: PlanModel, nav: Navigator, bottomIn
     val now by rememberNow(60_000)
     val home = remember(state.flights, now) { HomeList.of(state.flights, now) }
     val device = LocalDevice.current
+    val opener = LocalFlightOpener.current
+    val still = LocalReduceMotion.current
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
 
     BoxWithConstraints(modifier.fillMaxSize().background(Keepsky.colors.sheet)) {
         val wide = maxWidth >= TWO_PANES
-        val actions = remember(flights, nav, device, wide, feedAvailable) {
+        val actions = remember(flights, nav, device, wide, feedAvailable, opener, still) {
             FlightActions(
-                open = { if (wide) picked = it.id else nav.open(Screen.FlightDetail(it.id)) },
+                open = { f ->
+                    val show = { nav.open(Screen.FlightDetail(f.id)) }
+                    if (wide) picked = f.id else opener?.open(f.id, still, show) ?: show()
+                },
                 share = { device.shareText(shareText(it, now)) },
                 post = if (feedAvailable) { f -> nav.open(Screen.NewPost(f.id)) } else null,
                 setAlerts = { f, level -> flights.setAlerts(f.id, level) },
