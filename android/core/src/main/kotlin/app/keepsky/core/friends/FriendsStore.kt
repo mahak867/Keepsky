@@ -13,12 +13,14 @@ import app.keepsky.core.store.FileStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -60,7 +62,8 @@ class FriendsStore(
 
     init {
         scope.launch {
-            feed.state.filter { it.availability != FeedAvailability.Checking || it.account != null }
+            feed.state.onEach { if (it.availability == FeedAvailability.Checking && it.account == null) mutableState.value = FriendsState() }
+                .filter { it.availability != FeedAvailability.Checking || it.account != null }
                 .map { it.account?.id to (it.availability == FeedAvailability.Sample) }
                 .distinctUntilChanged().collect { (id, made) -> open(id, made) }
         }
@@ -89,7 +92,8 @@ class FriendsStore(
             // A code is only good while the server says so, and an old one would send friends nowhere.
             mutableState.update { it.copy(list = saved.list?.copy(invite = null), stale = saved.list != null) }
         }
-        sendTotalsIfChanged()
+        // Not waited for: another account may come meanwhile.
+        becameActive()
     }
 
     /** The app came to the front: someone who compares gets the flights that landed since. */
@@ -177,12 +181,15 @@ class FriendsStore(
     /** Does one thing on the server, shows it at once, and then asks for the whole list again. */
     private suspend fun <T> change(limit: Limit, work: suspend FriendsApi.() -> T, shown: (T) -> Unit): Result<T> {
         val id = account
-        val result = feed.friends(limit, work)
-        // Also after a refusal: it often means the list here is behind.
-        if (account == id) result.fold({ changed { shown(it) } }) { e ->
-            if ((e as FeedException).code in BEHIND) refresh()
-        }
-        return result
+        // In the store's own scope: a person who leaves the screen meanwhile still finds here what the server did.
+        return scope.async {
+            val result = feed.friends(limit, work)
+            // Also after a refusal: it often means the list here is behind.
+            if (account == id) result.fold({ changed { shown(it) } }) { e ->
+                if ((e as FeedException).code in BEHIND) refresh()
+            }
+            result
+        }.await()
     }
 
     private fun changed(show: () -> Unit) {

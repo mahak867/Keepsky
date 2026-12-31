@@ -131,9 +131,9 @@ private fun cards(f: Flight, now: Instant): List<Card> {
 }
 
 /** The flight's pass, and its print once it is over. */
-private fun LazyListScope.keepsakes(f: Flight, state: FlightsState, now: Instant, nav: Navigator) {
+private fun LazyListScope.keepsakes(f: Flight, state: FlightsState, flights: FlightsModel, now: Instant, nav: Navigator) {
     item(key = "pass") { PassCard(f, now) { nav.open(Screen.Pass(f.id)) } }
-    if (Print.isReady(f, now)) item(key = "print") { PrintCard(f, state.flights, now, state.settings.useMiles) }
+    if (Print.isReady(f, now)) item(key = "print") { PrintCard(f, state.flights, now, state.settings.useMiles, state.settings.printsSeen) { id -> flights.updateSettings { it.copy(printsSeen = it.printsSeen + id) } } }
 }
 
 /** One flight over its route on the globe: a screen of its own on a phone, the right half on a tablet. */
@@ -204,7 +204,7 @@ fun FlightPane(
             travelFirst(f, now, state, flights, nav)
             val shown = cards(f, now)
             // What went wrong comes before the keepsakes.
-            if (shown.first() != Card.Trouble) keepsakes(f, state, now, nav)
+            if (shown.first() != Card.Trouble) keepsakes(f, state, flights, now, nav)
             for (card in shown) item(key = card) {
                 when (card) {
                     Card.Trouble -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) { TroubleCard(f); RightsCard(f); if (AlternateFlights.applies(f, f.phase)) AlternatesCard(f, now, flights) }
@@ -224,7 +224,7 @@ fun FlightPane(
                 }
             }
             travelLater(f, now, state, flights, nav)
-            if (shown.first() == Card.Trouble) keepsakes(f, state, now, nav)
+            if (shown.first() == Card.Trouble) keepsakes(f, state, flights, now, nav)
             if (live) item(key = "live") { LivePageRow(f, now, nav) }
             item(key = "source") {
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {

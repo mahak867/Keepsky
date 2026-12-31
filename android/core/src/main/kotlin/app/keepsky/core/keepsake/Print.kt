@@ -135,6 +135,10 @@ data class Print(
             )
         }
 
+        /** How many [all] would make, without making them. */
+        fun count(flights: List<Flight>, now: Instant): Int =
+            flights.count { !it.isSample && isReady(it, now) }.takeIf { it > 0 } ?: flights.count { it.isSample && isReady(it, now) }
+
         /** Every print in the logbook, newest first. Sample trips and your own are never numbered together. */
         fun all(flights: List<Flight>, now: Instant): List<Print> {
             val (samples, own) = flights.partition { it.isSample }

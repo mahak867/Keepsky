@@ -209,12 +209,12 @@ class YearStory private constructor(
 
 /** "March – November 2026", month and year only, or "14 Mar 2026 – 22 Nov 2026". */
 object Period {
-    fun label(first: Instant, last: Instant, hideExact: Boolean, zone: ZoneId, locale: Locale = Languages.locale): String {
-        val from = minOf(first, last)
-        val to = maxOf(first, last)
-        if (!hideExact) return listOf(from, to).map { Fmt.dayYear(it, zone, locale) }.distinct().joinToString(" – ")
-        val a = YearMonth.from(from.atZone(zone))
-        val b = YearMonth.from(to.atZone(zone))
+    /** Each end in the time of the airport it left from: [zone] and [lastZone]. */
+    fun label(first: Instant, last: Instant, hideExact: Boolean, zone: ZoneId, lastZone: ZoneId = zone, locale: Locale = Languages.locale): String {
+        val (from, to) = listOf(first.atZone(zone), last.atZone(lastZone)).sortedBy { it.toInstant() }
+        if (!hideExact) return listOf(from, to).map { Fmt.dayYear(it.toInstant(), it.zone, locale) }.distinct().joinToString(" – ")
+        val a = YearMonth.from(from)
+        val b = YearMonth.from(to)
         val whole = Fmt.month(a, locale = locale)
         return when {
             a == b -> whole

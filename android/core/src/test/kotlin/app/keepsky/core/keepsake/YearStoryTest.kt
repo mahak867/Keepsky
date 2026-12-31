@@ -172,13 +172,18 @@ class YearStoryTest {
 
     // The period on a shared card
 
-    private fun period(a: String, b: String, hide: Boolean) = Period.label(at("${a}T10:00:00Z"), at("${b}T10:00:00Z"), hide, ZoneOffset.UTC, Locale.UK)
+    @Test fun eachEndOfTheYearIsInItsOwnAirportsTime() = assertEquals(
+        "January – December 2026",
+        Period.label(at("2026-01-10T10:00:00Z"), at("2027-01-01T04:00:00Z"), true, java.time.ZoneId.of("Asia/Kolkata"), java.time.ZoneId.of("America/Los_Angeles"), Locale.UK),
+    )
+
+    private fun period(a: String, b: String, hide: Boolean) = Period.label(at("${a}T10:00:00Z"), at("${b}T10:00:00Z"), hide, ZoneOffset.UTC, locale = Locale.UK)
 
     @Test fun `hidden dates show only months and the year`() {
         assertEquals("March – November 2026", period("2026-03-14", "2026-11-22", true))
         assertEquals("March 2026", period("2026-03-14", "2026-03-22", true))
         assertEquals("March 2025 – November 2026", period("2025-03-14", "2026-11-22", true))
-        assertEquals("2026年3月 – 11月", Period.label(at("2026-03-14T10:00:00Z"), at("2026-11-22T10:00:00Z"), true, ZoneOffset.UTC, Locale.JAPAN))
+        assertEquals("2026年3月 – 11月", Period.label(at("2026-03-14T10:00:00Z"), at("2026-11-22T10:00:00Z"), true, ZoneOffset.UTC, locale = Locale.JAPAN))
     }
 
     @Test fun `exact dates show the days, in either order`() {

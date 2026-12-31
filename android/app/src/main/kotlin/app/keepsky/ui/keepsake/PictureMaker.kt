@@ -33,7 +33,9 @@ class PictureMaker internal constructor(private val scope: CoroutineScope, priva
     fun share() {
         if (sharing || saving) return
         sharing = true
-        draw({ sharing = false }) { device.shareImage(it, file(), "") }
+        draw({ sharing = false }) { device.shareImage(it, file(), "") { sent ->
+            if (!sent) { note = tr("The picture couldn't be made. Try again."); device.tap(Device.Tap.Warning) }
+        } }
     }
 
     fun save() {

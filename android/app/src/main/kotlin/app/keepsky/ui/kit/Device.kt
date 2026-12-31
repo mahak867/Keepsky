@@ -17,8 +17,8 @@ import java.time.Instant
 /** What a screen may ask of the phone. Screens hold no Android types, so they can also be drawn on a desktop. */
 interface Device {
     fun shareText(text: String)
-    /** Hands a picture made in the app to whatever the person picks: a message, a story, their photos. [name] is the file's, without an ending. */
-    fun shareImage(image: ImageBitmap, name: String, text: String)
+    /** Hands a picture made in the app to whatever the person picks: a message, a story, their photos. [name] is the file's, without an ending. Says false when that failed. */
+    fun shareImage(image: ImageBitmap, name: String, text: String, onDone: (Boolean) -> Unit = {})
     /** Whether [saveImage] works here without asking for a permission. */
     val canSaveImages: Boolean get() = false
     /** Keeps a picture made in the app among the phone's photos. */

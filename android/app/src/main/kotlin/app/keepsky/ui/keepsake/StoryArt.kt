@@ -279,21 +279,33 @@ private fun chips(p: Paper, look: PictureLook, codes: List<String>, area: Rect) 
     }
 }
 
-/** The year's paths on one projection, drawing themselves in. */
-private fun DrawScope.drawContrails(p: Paper, look: PictureLook, paths: List<List<PrintPoint>>, area: Rect, progress: Float) {
+/** The last ones made, with what they were made for. A picture to share may be drawn on another thread meanwhile. */
+@Volatile private var trails: Pair<List<Any>, List<Path>>? = null
+
+private fun contrails(p: Paper, paths: List<List<PrintPoint>>, area: Rect): List<Path> {
     val side = min(area.width, area.height * 1.5f)
     // The paths rarely fill the square they were scaled into, so they are fitted to the room again.
     val all = paths.flatten()
     val w = all.maxOf { it.x } - all.minOf { it.x }
     val h = all.maxOf { it.y } - all.minOf { it.y }
     val s = min(side / max(w, 1e-6), area.height / max(h, 1e-6))
-    for (path in paths) {
-        val line = Path().apply {
+    return paths.map { path ->
+        Path().apply {
             path.forEachIndexed { i, q ->
                 val c = p.at((area.center.x + (q.x - 0.5) * s).toFloat(), (area.center.y + (q.y - 0.5) * s).toFloat())
                 if (i == 0) moveTo(c.x, c.y) else lineTo(c.x, c.y)
             }
-        }.upTo(progress)
+        }
+    }
+}
+
+/** The year's paths on one projection, drawing themselves in. */
+private fun DrawScope.drawContrails(p: Paper, look: PictureLook, paths: List<List<PrintPoint>>, area: Rect, progress: Float) {
+    val key = listOf(System.identityHashCode(paths), area, p.at(0f, 0f), p.k)
+    // They are the same on every frame of the drawing-in, so they are made once.
+    val lines = trails?.takeIf { it.first == key }?.second ?: contrails(p, paths, area).also { trails = key to it }
+    for (whole in lines) {
+        val line = whole.upTo(progress)
         for (i in 1..4) drawPath(line, look.way, alpha = 0.085f, style = Stroke(i * 3.4f * p.k, cap = StrokeCap.Round, join = StrokeJoin.Round))
         drawPath(line, look.ink, alpha = 0.92f, style = Stroke(1.7f * p.k, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }

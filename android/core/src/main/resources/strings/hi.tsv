@@ -13,6 +13,7 @@
 %@ at %@. Connection check: %@	%1$@ %2$@ पर। कनेक्शन जाँच: %3$@
 %@ at the gate	%@ गेट पर पहुँची
 %@ bags on belt %@	%@ का सामान बेल्ट %@ पर
+%@ before yours	आपकी फ़्लाइट से %@ पहले
 %@ boarding now	%@ की बोर्डिंग शुरू
 %@ cancelled	%@ रद्द
 %@ characters left	%@ अक्षर बचे
@@ -37,8 +38,10 @@
 %@ early	%@ जल्दी
 %@ flight	%@ उड़ान
 %@ flight couldn't be found. Check the number and the day, or add it by hand.	%@ उड़ान नहीं मिली। नंबर और दिन जाँचें, या उसे हाथ से जोड़ें।
+%@ flight shared	%@ उड़ान साझा की गई
 %@ flights	%@ उड़ानें
 %@ flights couldn't be found. Check the numbers and the days, or add them by hand.	%@ उड़ानें नहीं मिलीं। नंबर और दिन जाँचें, या उन्हें हाथ से जोड़ें।
+%@ flights shared	%@ उड़ानें साझा की गईं
 %@ flown	%@ उड़ान
 %@ ft	%@ फ़ुट
 %@ gate now %@	%@ का गेट अब %@
@@ -54,6 +57,7 @@
 %@ is cancelled	%@ रद्द कर दी गई है
 %@ is one of your sample trips. It's made up, and it's in your list already.	%@ आपकी नमूना यात्राओं में से है। यह काल्पनिक है और पहले से आपकी सूची में है।
 %@ is unblocked.	%@ अनब्लॉक हो गए।
+%@ isn't told. It stays apart from your own flights and never counts as one of them.	%@ को नहीं बताया जाता। यह आपकी अपनी उड़ानों से अलग रहती है और उनमें कभी नहीं गिनी जाती।
 %@ km	%@ किमी
 %@ km/h	%@ km/घं
 %@ landed	%@ लैंड हो गई
@@ -113,6 +117,8 @@
 %@ to get there, as you typed it, then %@ at the airport before departure.	पहुँचने के लिए %@, जैसा आपने लिखा, फिर उड़ान से पहले हवाई अड्डे पर %@।
 %@ took off	%@ ने टेकऑफ़ किया
 %@ update	%@ अपडेट
+%@ visit	%@ बार
+%@ visits	%@ बार
 %@ year	%@ वर्ष
 %@ years	%@ वर्ष
 %@ · Checked %@	%@ · %@ जाँचा
@@ -122,8 +128,13 @@
 %@% less than monthly	मासिक से %@% कम
 %@, %@ minutes less	%@, %@ मिनट कम
 %@, %@ minutes more	%@, %@ मिनट ज़्यादा
+%@, %@ to %@	%@, %@ से %@
+%@, departs %@	%1$@, प्रस्थान %2$@
 %@, departs %@.	%@, %@ पर प्रस्थान।
+%@, from its speed and distance	%@, इसकी गति और दूरी से
 %@, sample	%@, नमूना
+%@: %@	%@: %@
+%@: %@ %@, you %@	%@: %@ %@, आप %@
 %@: %@ hours in the air. %@.	%@: %@ घंटे हवा में। %@।
 %@: you flew %@. %@.	%@: आपने %@ उड़ान भरी। %@।
 %@: your longest flight was %@ to %@. %@.	%@: आपकी सबसे लंबी उड़ान %@ से %@ थी। %@।
@@ -150,6 +161,7 @@ A code your friend can scan with their camera	एक कोड जिसे आ�
 A day before you leave	निकलने से एक दिन पहले
 A flight I pick	मेरी चुनी हुई फ़्लाइट
 A flight leaves later or earlier than before.	कोई उड़ान पहले से देर से या जल्दी निकल रही है।
+A friend	एक दोस्त
 A full refund if you choose not to fly, after 5 hours of delay.	5 घंटे की देरी के बाद अगर आप न उड़ना चुनें, तो पूरा रिफ़ंड।
 A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	घरेलू फ़्लाइट में 3 घंटे या ज़्यादा देरी है, इसलिए यात्रा न करने का फ़ैसला करें तो पूरा रिफ़ंड।
 A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	अंतरराष्ट्रीय फ़्लाइट में 6 घंटे या ज़्यादा देरी है, इसलिए यात्रा न करने का फ़ैसला करें तो पूरा रिफ़ंड।
@@ -157,6 +169,8 @@ A full refund to your original payment if you turn down the rebooking or travel 
 A hotel with transfers if you need one.	ज़रूरत हो तो आने-जाने के साथ होटल।
 A keepsake from Keepsky. Not valid for travel.	Keepsky की एक यादगार। यात्रा के लिए मान्य नहीं।
 A line about how you fly	आप कैसे उड़ते हैं, एक पंक्ति में
+A link to follow this flight in a browser, without the app	ऐप के बिना, ब्राउज़र में इस उड़ान को फ़ॉलो करने का लिंक
+A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	लाइव पेज और लिंक किए डिवाइस Keepsky सर्वर से होकर जाते हैं, सिर्फ़ तब जब आप उन्हें चालू करें। दोनों पहले इसी फ़ोन पर एन्क्रिप्ट होते हैं और सर्वर उन्हें पढ़ नहीं सकता। जिसके पास लाइव पेज का लिंक है, उसे उड़ान दिखती है, आपकी सीट, बुकिंग कोड या नोट्स कभी नहीं।
 A new gate or terminal for one of your flights.	आपकी किसी उड़ान का नया गेट या टर्मिनल।
 A refund or a new flight, your choice.	रिफ़ंड या नई फ़्लाइट, आपकी पसंद।
 A small mark beside your name	आपके नाम के पास एक छोटा चिह्न
@@ -181,6 +195,7 @@ Add a flight in Keepsky first, then you can pick it here.	पहले Keepsky �
 Add a flight-data API key in Settings to get live data.	लाइव डेटा पाने के लिए सेटिंग्स में फ़्लाइट-डेटा API कुंजी जोड़ें।
 Add a flight-data key	उड़ान डेटा की कुंजी जोड़ें
 Add a photo or a few words to post.	पोस्ट करने के लिए फ़ोटो या कुछ शब्द जोड़ें।
+Add another device	दूसरा डिवाइस जोड़ें
 Add flight	उड़ान जोड़ें
 Add it by hand	हाथ से जोड़ें
 Add it by its number, or look around with a few made-up trips first.	उसे नंबर से जोड़ें, या पहले कुछ काल्पनिक यात्राओं के साथ ऐप देखें।
@@ -221,10 +236,14 @@ Airport cities and time zones, Open Database License	हवाई अड्ड�
 Airport routine	हवाई अड्डे की दिनचर्या
 Airports	हवाई अड्डे
 Airports missing: will look up by number	हवाई अड्डे नहीं मिले: नंबर से खोजा जाएगा
+Airports you and the flights shared with you pass through most, and who went there most.	वे हवाई अड्डे जहाँ से आप और आपके साथ साझा की गई उड़ानें सबसे ज़्यादा गुज़रती हैं, और वहाँ सबसे ज़्यादा कौन गया।
 Airports, public domain	हवाई अड्डे, सार्वजनिक डोमेन
+Alert level sets how much you hear about each person's flights.	अलर्ट स्तर तय करता है कि हर व्यक्ति की उड़ानों के बारे में आपको कितना बताया जाए।
 Alerts	अलर्ट
 Alerts are off on this phone.	इस फ़ोन पर अलर्ट बंद हैं।
+Alerts for %@'s flights	%@ की उड़ानों के अलर्ट
 Alerts for this flight	इस उड़ान के अलर्ट
+Alerts: %@	अलर्ट: %@
 All	सभी
 All alerts	सभी अलर्ट
 All flights	सभी उड़ानें
@@ -240,7 +259,13 @@ Always free	हमेशा मुफ़्त
 An airport is missing. Add this one by hand.	एक हवाई अड्डा नहीं है। इसे हाथ से जोड़ें।
 An alternate flight or a full refund, your choice.	दूसरी फ़्लाइट या पूरा रिफ़ंड, आपकी पसंद।
 An alternate flight within 6 hours or a full refund, unless the new time was announced more than 24 hours before departure.	6 घंटे के अंदर दूसरी फ़्लाइट या पूरा रिफ़ंड, जब तक नया समय उड़ान से 24 घंटे से ज़्यादा पहले न बताया गया हो।
+Another device saved at the same time. Try again.	दूसरे डिवाइस ने उसी समय सेव किया। फिर से कोशिश करें।
+Anyone who scans this can follow the flight, so show it only to people you'd send the link to.	जो भी इसे स्कैन करेगा वह उड़ान देख सकेगा, इसलिए इसे सिर्फ़ उन्हीं को दिखाएँ जिन्हें आप लिंक भेजते।
+Anyone with the key can read and change them, so share it only between your own devices.	जिसके पास कुंजी है वह इन्हें पढ़ और बदल सकता है, इसलिए इसे सिर्फ़ अपने डिवाइस के बीच साझा करें।
+Anyone with the link can follow %@ in a web browser, without the app.	लिंक वाला कोई भी व्यक्ति ऐप के बिना ब्राउज़र में %@ को फ़ॉलो कर सकता है।
 Appearance	दिखावट
+Approaching	नज़दीक आ रहा है
+Arrival	आगमन
 Arrival is before departure	आगमन प्रस्थान से पहले है
 Arrival must be after departure	आगमन प्रस्थान के बाद होना चाहिए
 Arrive 3 hours or more behind schedule. You made it anyway.	तय समय से 3 घंटे या ज़्यादा देर से पहुँचें। फिर भी आप पहुँच गए।
@@ -273,6 +298,7 @@ Bags	सामान
 Bags belt %@	बैगेज बेल्ट %@
 Bags on belt %@	सामान बेल्ट %@ पर
 Based at %@	%@ से
+Basics	बुनियादी
 Be kind, and careful	विनम्र और सावधान रहें
 Be the first: post a photo from one of your flights.	पहले बनें: अपनी किसी उड़ान की फ़ोटो पोस्ट करें।
 Before that	उससे पहले
@@ -316,6 +342,7 @@ Cash refund if you don't fly	न उड़ने पर नकद रिफ़�
 Change from Terminal %@ to Terminal %@	टर्मिनल %1$@ से टर्मिनल %2$@ में बदलें
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	35,000 फ़ीट से सूर्योदय का पीछा।\nलंबी उड़ानों की तस्वीरें, ज़्यादातर बादलों के ऊपर से।
 Chasing the sun	सूरज का पीछा
+Check %@'s departures for the next %@ hours. Uses 1 of your monthly flight lookups.	%1$@ से अगले %2$@ घंटों की उड़ानें देखें। इसमें आपके मासिक उड़ान लुकअप में से 1 लगता है।
 Check and save	जाँचें और सहेजें
 Check for changes	बदलाव जाँचें
 Check now	अभी जाँचें
@@ -332,7 +359,7 @@ Choose another photo	दूसरी फ़ोटो चुनें
 Choose two different airports	दो अलग-अलग हवाई अड्डे चुनें
 Chosen photo	चुनी गई फ़ोटो
 Citizenship (country), for connection timing	नागरिकता (देश), कनेक्शन के समय के लिए
-Citizenship helps estimate passport control on connections. It stays on this phone.	नागरिकता से कनेक्शन पर पासपोर्ट नियंत्रण का अनुमान लगता है। यह इसी फ़ोन पर रहती है।
+Citizenship helps estimate passport control on connections. It is never shared or posted.	नागरिकता से कनेक्शन पर पासपोर्ट जाँच का अनुमान लगाने में मदद मिलती है। इसे कभी साझा या पोस्ट नहीं किया जाता।
 City, airport or code	शहर, हवाई अड्डा या कोड
 City, number or words	शहर, नंबर या शब्द
 Clear	साफ़
@@ -371,12 +398,17 @@ Continue	जारी रखें
 Copied	कॉपी हो गया
 Copy booking code	बुकिंग कोड कॉपी करें
 Copy code	कोड कॉपी करें
+Copy key	कुंजी कॉपी करें
+Copy link	लिंक कॉपी करें
+Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	अपने दूसरे डिवाइस पर कुंजी कॉपी करें और यहाँ पेस्ट करें। इस फ़ोन का कैमरा ऐप भी उसका QR कोड पढ़कर टेक्स्ट कॉपी कर सकता है।
 Copy the value called X-RapidAPI-Key.	X-RapidAPI-Key नाम का मान कॉपी करें।
+Couldn't decrypt the synced data. Check that every device uses the same sync key.	सिंक किया गया डेटा डिक्रिप्ट नहीं हो सका। जाँचें कि सभी डिवाइस एक ही सिंक कुंजी इस्तेमाल करते हैं।
 Couldn't load more activity.	और गतिविधि लोड नहीं हो सकी।
 Couldn't load more comments.	और टिप्पणियाँ लोड नहीं हो सकीं।
 Couldn't load more people.	और लोग लोड नहीं हो सके।
 Couldn't load more posts.	और पोस्ट लोड नहीं हो सकीं।
 Couldn't load the comments.	टिप्पणियाँ लोड नहीं हो सकीं।
+Couldn't load the departures board. Try again in a minute.	डिपार्चर बोर्ड लोड नहीं हो सका। एक मिनट बाद फिर कोशिश करें।
 Couldn't load the posts.	पोस्ट लोड नहीं हो सकीं।
 Couldn't load this	यह लोड नहीं हो सका
 Couldn't load your devices.	आपके डिवाइस लोड नहीं हो सके।
@@ -390,6 +422,8 @@ Countdown	काउंटडाउन
 Countdown on your lock screen	लॉक स्क्रीन पर काउंटडाउन
 Counted from %@ you've landed, as saved on this phone.	इस फ़ोन पर सहेजी, उतर चुकी %@ से गिना गया।
 Countries	देश
+Create a sync key	सिंक कुंजी बनाएँ
+Create live page	लाइव पेज बनाएँ
 Cross the international date line, at 180° longitude.	180° देशांतर पर अंतरराष्ट्रीय तिथि रेखा पार करें।
 Crossed %@ times	%@ बार पार
 Crossed once	एक बार पार
@@ -403,28 +437,35 @@ Dawn Patrol	भोर की उड़ान
 Day it leaves	निकलने का दिन
 Daylight	दिन का उजाला
 Delay forecast	देरी का पूर्वानुमान
+Delayed	देरी से
 Delayed %@ min	%@ मिनट देरी से
 Delayed two hours but the sunset made up for it.	दो घंटे की देरी, पर सूर्यास्त ने सब भुला दिया।
 Delays	देरी
 Delays alone carry no cash compensation in India.	भारत में सिर्फ़ देरी पर नकद मुआवज़ा नहीं मिलता।
 Delays happen. Sunsets make up for them.	देरी होती है। सूर्यास्त उसकी भरपाई कर देते हैं।
 Delays, aircraft and months	देरी, विमान और महीने
+Delays, cancellations, takeoff and landing	देरी, रद्दीकरण, टेकऑफ़ और लैंडिंग
 Delete	हटाएँ
 Delete %@?	%@ हटाएँ?
 Delete comment	टिप्पणी हटाएँ
+Delete everything on the server?	सर्वर पर सब कुछ हटाएँ?
 Delete feed account	फ़ीड खाता हटाएँ
 Delete flight	उड़ान हटाएँ
+Delete from server	सर्वर से हटाएँ
+Delete my data from the server	सर्वर से मेरा डेटा हटाएँ
 Delete my feed account	मेरा फ़ीड खाता हटाएँ
 Delete post	पोस्ट हटाएँ
 Delete this comment?	यह टिप्पणी हटाएँ?
 Delete this post?	यह पोस्ट हटाएँ?
 Delete waiting post	रुकी हुई पोस्ट हटाएँ
 Deleted from the server	सर्वर से हटाया जाएगा
+Departed	रवाना हुई
 Departs	प्रस्थान
 Departs %@	%@ प्रस्थान
 Departs %@ %@	%@ %@ प्रस्थान
 Departs %@ %@ %@	%@ %@ %@ प्रस्थान
 Departs in	प्रस्थान में
+Departure	प्रस्थान
 Departure gate assigned: %@	प्रस्थान गेट असाइन हुआ: %@
 Departure moved %@ min earlier, now %@	प्रस्थान %1$@ मिनट पहले हो गया, अब %2$@
 Departure moved %@ min later, now %@	प्रस्थान %1$@ मिनट देरी से हो गया, अब %2$@
@@ -432,6 +473,7 @@ Departure terminal changed to %@	प्रस्थान टर्मिनल 
 Desk %@	डेस्क %@
 Detailed statistics	विस्तृत आँकड़े
 Devices	डिवाइस
+Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	एक ही कुंजी वाले डिवाइस आपकी उड़ानें और सेटिंग्स साझा करते हैं। iPhone पर यह सेटिंग्स में सिंक और ईमेल इंपोर्ट के अंदर है।
 Directions to %@	%@ के लिए रास्ता
 Discard	छोड़ दें
 Discard this post?	यह पोस्ट छोड़ दें?
@@ -464,6 +506,8 @@ Edit how long you need to %@	%@ तक लगने वाला समय स�
 Edit profile	प्रोफ़ाइल संपादित करें
 Edit seat, booking code and notes	सीट, बुकिंग कोड और नोट्स संपादित करें
 Either of you can stop at any time, and your totals are then deleted from the server.	आप में से कोई भी कभी भी रोक सकता है, और तब आपके कुल आँकड़े सर्वर से हटा दिए जाते हैं।
+En route	रास्ते में
+Ends %@.	%@ को ख़त्म होगा।
 Enter a three-letter airport code, like MAA.	MAA जैसा तीन अक्षरों वाला हवाई अड्डा कोड दर्ज करें।
 Enter an airline code and number, like BA 117	एयरलाइन कोड और नंबर दर्ज करें, जैसे BA 117
 Enter the whole address, starting with https.	पूरा पता डालें, https से शुरू करके।
@@ -474,6 +518,7 @@ Estimated · last signal %@	अनुमानित · आख़िरी स�
 Estimated · no live signal	अनुमानित · कोई लाइव सिग्नल नहीं
 Every airport this year was one you had been to before	इस साल का हर हवाई अड्डा वह था जहाँ आप पहले जा चुके थे
 Every change and reminder you've switched on in Settings.	सेटिंग्स में चालू किया हर बदलाव और रिमाइंडर।
+Every change, including gates	हर बदलाव, गेट सहित
 Every flight you finish draws its route here and adds to your distance, airports and countries. Past flights count too: add one by hand.	हर पूरी हुई उड़ान यहाँ अपना रूट बनाती है और आपकी दूरी, हवाई अड्डों और देशों में जुड़ती है। पुरानी उड़ानें भी गिनी जाती हैं: एक हाथ से जोड़ें।
 Every flight you followed live, from gate to gate, in Keepsky on iPhone.	लाइव देखी गई हर उड़ान, गेट से गेट तक, iPhone पर Keepsky में।
 Every path you flew in %@, drawn on one sky.	%@ में उड़ा हर रास्ता, एक ही आसमान पर।
@@ -481,8 +526,11 @@ Every type you have flown on, most flown first.	हर विमान प्र
 Everyone	सभी
 Everyone on this Keepsky server's feed can see what you post.	इस Keepsky सर्वर की फ़ीड पर सभी आपकी पोस्ट देख सकते हैं।
 Everyone on this Keepsky server's feed can see your post.	इस Keepsky सर्वर की फ़ीड पर सभी आपकी पोस्ट देख सकते हैं।
+Everything	सब कुछ
+Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	सब कुछ पहले डिवाइस पर एन्क्रिप्ट होता है: सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है और कुंजी कभी नहीं देखता।
 Example	उदाहरण
 Expand	विस्तार करें
+Expected	अपेक्षित
 Export all flights (CSV)	सभी उड़ानें एक्सपोर्ट करें (CSV)
 Extras in the feed	फ़ीड में अतिरिक्त सुविधाएँ
 Feed	फ़ीड
@@ -493,6 +541,7 @@ Fifteen hours, and every one of them worth it.	पंद्रह घंटे, 
 Find a flight	उड़ान खोजें
 Find flight	उड़ान खोजें
 Find flights	उड़ानें खोजें
+Find other flights	दूसरी फ़्लाइट खोजें
 First	फ़र्स्ट
 First light	भोर
 First snow on the peaks, right under the wing.	चोटियों पर पहली बर्फ़, ठीक पंख के नीचे।
@@ -509,6 +558,7 @@ Flight actions	उड़ान क्रियाएँ
 Flight alerts	उड़ान अलर्ट
 Flight data	उड़ान डेटा
 Flight number	उड़ान संख्या
+Flight removed	उड़ान हटा दी गई
 Flight status	उड़ान की स्थिति
 Flight time of %@ h is implausibly long	%@ घंटे का उड़ान समय अविश्वसनीय रूप से लंबा है
 Flight time of %@ min is implausibly short	%@ मिनट का उड़ान समय अविश्वसनीय रूप से कम है
@@ -518,6 +568,8 @@ Flight updates	उड़ान अपडेट
 Flights	उड़ानें
 Flights by month	महीने के हिसाब से उड़ानें
 Flights by month, all years	महीने के हिसाब से उड़ानें, सभी साल
+Flights people share with you by link	लिंक से आपके साथ साझा की गई उड़ानें
+Flights shared with you	आपके साथ साझा की गई उड़ानें
 Flights you add to Keepsky show here, so a post can say which one it was.	Keepsky में जोड़ी गई उड़ानें यहाँ दिखती हैं, ताकि पोस्ट बता सके कि कौन सी थी।
 Flights, distance and hours	उड़ानें, दूरी और घंटे
 Fly farther in a single flight.	एक ही उड़ान में और दूर जाएँ।
@@ -529,8 +581,11 @@ Fly to airports on different continents.	अलग-अलग महाद्व�
 Fly with different airlines.	अलग-अलग एयरलाइनों से उड़ें।
 Follow	फ़ॉलो करें
 Follow %@	%@ को फ़ॉलो करें
+Follow %@ live	%@ को लाइव फ़ॉलो करें
 Follow back	वापस फ़ॉलो करें
 Follow every flight	हर उड़ान पर नज़र रखें
+Follow it live: 	लाइव देखें: 
+Follow this flight	इस उड़ान को फ़ॉलो करें
 Followers	फ़ॉलोअर
 Following	फ़ॉलो किए गए
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	नक्शे पर आपकी उड़ानें, गेट, बेल्ट और कनेक्शन के साथ। एयरलाइन की बताई हर देरी, गेट बदलाव और रद्द होने के अलर्ट। आपका पासपोर्ट, और फ़ीड पढ़ना व उसमें पोस्ट करना।
@@ -542,6 +597,7 @@ Free meals and refreshments, owed from %@ hours of delay on a flight of this len
 Friend	मित्र
 Friends	मित्र
 Friends need a Keepsky server. Add its address in Settings.	मित्रों के लिए Keepsky सर्वर चाहिए। उसका पता सेटिंग में जोड़ें।
+Friends' flights	मित्रों की उड़ानें
 From	से
 From 4 hours before you leave until you have landed	निकलने से 4 घंटे पहले से उतरने तक
 From another app or a spreadsheet	किसी दूसरे ऐप या स्प्रेडशीट से
@@ -582,6 +638,7 @@ Heading to %@ instead	इसके बजाय %@ जा रही है
 Heading to %@, not %@	%@ की ओर, %@ नहीं
 Held for review	समीक्षा के लिए रोका गया
 Hide	छिपाएँ
+Hide QR code	QR कोड छिपाएँ
 Hide exact dates	सटीक तारीखें छिपाएँ
 Hide key	कुंजी छिपाएँ
 High confidence	उच्च विश्वास
@@ -591,10 +648,12 @@ Home airport: %@	होम हवाई अड्डा: %@
 Hours	घंटे
 Hours in the air	हवा में घंटे
 How many countries and airports	कितने देश और हवाई अड्डे
+How much you hear about each person is on their page	हर व्यक्ति के बारे में कितना बताया जाए, यह उनके पेज पर है
 How often you landed on time, your average delay and the time you lost.	आप कितनी बार समय पर उतरे, आपकी औसत देरी और गँवाया समय।
 I agree	मैं सहमत हूँ
 I understand that all of this is deleted	मैं समझता/समझती हूँ कि यह सब हटा दिया जाएगा
 I was on the one after this. Same view!	मैं इसके बाद वाली में था। वही नज़ारा!
+I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	मैं Keepsky से अपनी उड़ानें ट्रैक करता/करती हूँ। अपनी उड़ानें भेजें, मैं भी साथ में देखूँगा/देखूँगी।
 Ignored an update that didn't add up: %@. Kept the previous times.	एक असंगत अपडेट को अनदेखा किया गया: %@। पिछले समय बरकरार रखे गए।
 Import flights	उड़ानें इम्पोर्ट करें
 Import past flights (CSV)	पिछली उड़ानें इम्पोर्ट करें (CSV)
@@ -604,19 +663,27 @@ In the air, lands %@	हवा में, %@ पर उतरेगी
 India (DGCA)	भारत (DGCA)
 Inside a polar circle	ध्रुवीय वृत्त के भीतर
 International buffer	अंतरराष्ट्रीय बफ़र
+Invite a friend	मित्र को आमंत्रित करें
 It follows this flight, and gets a stamp when you land.	यह इस उड़ान के साथ बदलता है और उतरने पर इस पर मुहर लगती है।
 It goes for everyone, and can't be brought back.	यह सबके लिए हट जाएगी और वापस नहीं लाई जा सकती।
+It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	यह अपने तय समय के साथ आपकी सूची में जाती है। लाइव बदलाव और अलर्ट के लिए सेटिंग्स में उड़ान-डेटा कुंजी चाहिए।
 It hasn't been posted. The photo stays in your phone's photos.	यह पोस्ट नहीं हुई है। फ़ोटो आपके फ़ोन की फ़ोटो में रहेगी।
 It is signed out of this feed account. Its flights stay on it.	वह इस फ़ीड खाते से साइन आउट हो जाएगा। उसकी उड़ानें उसी पर रहेंगी।
+It may have been cut short on the way. Ask for it again.	शायद यह रास्ते में कट गया। इसे दोबारा माँगें।
 It may have been deleted. Your other flights are where you left them.	शायद इसे हटा दिया गया है। आपकी बाकी उड़ानें वहीं हैं।
+It never counts as one of yours. Alerts and more about their flights	यह आपकी उड़ानों में कभी नहीं गिनी जाती। अलर्ट और उनकी उड़ानों के बारे में और जानकारी
 It won't renew. Everything stays unlocked until then.	यह रिन्यू नहीं होगा। तब तक सब कुछ अनलॉक रहेगा।
 It's here, in from %@	यह आ गया है, %@ से
 It's public	यह सार्वजनिक है
 Its author deleted it, or it was taken down.	इसे लिखने वाले ने हटा दिया, या इसे हटवा दिया गया।
+Its live page ends too.	इसका लाइव पेज भी बंद हो जाता है।
+Join	जुड़ें
 Join the feed	फ़ीड से जुड़ें
 Join the feed first	पहले फ़ीड से जुड़ें
+Join with a key from another device	दूसरे डिवाइस की कुंजी से जुड़ें
 Journeys	यात्राएँ
 Just for fun	बस मज़े के लिए
+Just landed	अभी उतरी
 Just now	अभी-अभी
 Keep editing	संपादन जारी रखें
 Keep it	रहने दें
@@ -635,6 +702,7 @@ Keepsky print	Keepsky प्रिंट
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky प्रिंट नंबर %1$@: %2$@, %3$@ से %4$@, %5$@।
 Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here.	Keepsky 10 MB तक की टेक्स्ट, CSV और कैलेंडर फ़ाइलें पढ़ता है। PDF हो तो उसे खोलें, टेक्स्ट कॉपी करें और यहाँ पेस्ट करें।
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky फ़ोटो की जगह या कैमरा की जानकारी के बिना छोटी कॉपी भेजता है।
+Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	हर रिफ़्रेश में उड़ान बदलने पर Keepsky उसे पेज पर भेजता है। अपडेट के बीच पेज विमान को उसकी आख़िरी गति से आगे बढ़ाता है और उसे अनुमानित दिखाता है।
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	देरी का Keepsky का अपना अनुमान, और विमान देर से चलने पर एक अलर्ट।
 Keepsky's own estimate, not the airline's.	Keepsky का अपना अनुमान, एयरलाइन का नहीं।
 Keepsky's own warning when your plane is running late, before the airline says so.	जब आपका विमान देर से चल रहा हो, तो एयरलाइन के बताने से पहले Keepsky की अपनी चेतावनी।
@@ -645,12 +713,15 @@ Landed %@	%@ पर उतरी
 Landed at %@	%@ पर उतरी
 Landed somewhere other than planned.	तय जगह के बजाय कहीं और उतरी।
 Landing	लैंडिंग
+Landing estimate	अनुमानित लैंडिंग
 Lands	उतरेगा
 Lands %@	%@ पर लैंडिंग
 Lands %@. Gate to gate %@.	%@ को उतरेगी। गेट से गेट तक %@।
 Lands at %@	%@ पर लैंडिंग
 Lands in	लैंडिंग में
 Last checked %@	आख़िरी जाँच %@
+Last sent	आख़िरी बार भेजा
+Last synced %@	आख़िरी सिंक: %@
 Last updated %@ ago, may be out of date	%@ पहले अपडेट हुआ, पुराना हो सकता है
 Leave at %@	%@ पर निकलें
 Leave between 4 and 7 am local time.	स्थानीय समय से सुबह 4 से 7 बजे के बीच निकलें।
@@ -674,6 +745,13 @@ Likely ~%@ min late	संभावित देरी ~%@ मिनट
 Likes, comments and followers	लाइक, टिप्पणियाँ और फ़ॉलोअर
 Line Crosser	भूमध्य रेखा पार
 Link this phone	यह फ़ोन लिंक करें
+Link to the live page	लाइव पेज का लिंक
+Live changes need a flight-data key in Settings.	लाइव बदलावों के लिए सेटिंग्स में उड़ान-डेटा कुंजी चाहिए।
+Live now	अभी लाइव
+Live page	लाइव पेज
+Live page on	लाइव पेज चालू है
+Live pages need a Keepsky server.	लाइव पेज के लिए Keepsky सर्वर चाहिए।
+Live position on the route	रास्ते पर लाइव स्थिति
 Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you.	लाइव समय और गेट AeroDataBox से आते हैं, और इनके लिए आपकी अपनी कुंजी चाहिए। उसके बिना, टिकट से उड़ान लिखें और Keepsky काउंटडाउन करेगा और याद दिलाएगा।
 Live times need a key	लाइव समय के लिए कुंजी चाहिए
 Live · %@	लाइव · %@
@@ -704,10 +782,12 @@ Make a new code	नया कोड बनाएँ
 Make a new link to stop this one	इसे बंद करने के लिए नया लिंक बनाएँ
 Making your link	आपका लिंक बन रहा है
 Manage in Google Play	Google Play में मैनेज करें
+Map	नक्शा
 Map of %@	%@ का नक्शा
 Meals and refreshments while you wait at the airport for the replacement flight.	दूसरी फ़्लाइट के लिए एयरपोर्ट पर इंतज़ार के दौरान भोजन और जलपान।
 Meals, refreshments and a way to contact people while you wait, and a hotel if you have to stay overnight.	इंतज़ार के दौरान भोजन, जलपान और लोगों से संपर्क का साधन, और रात रुकना पड़े तो होटल।
 Medium confidence	मध्यम विश्वास
+Meet around %@ at %@	%@ के आसपास %@ पर मिलें
 Miles instead of kilometres	किलोमीटर की जगह मील
 Minimum %@ min	न्यूनतम %@ मिनट
 Monthly	मासिक
@@ -722,6 +802,7 @@ More statistics	और आँकड़े
 More than 99 new	99 से ज़्यादा नए
 Most delayed	सबसे ज़्यादा देरी
 Most-flown route	सबसे ज़्यादा उड़ान वाला रूट
+Most: %@ (%@)	सबसे ज़्यादा: %@ (%@)
 Mountains first, everything else after.	पहले पहाड़, बाकी सब बाद में।
 Moves on to the one after it by itself	अपने आप अगली उड़ान पर चला जाता है
 My flights	मेरी उड़ानें
@@ -746,6 +827,7 @@ Night arrival into Haneda. The whole bay lit up.	हानेदा पर र�
 Night arrivals and city lights.	रात की लैंडिंग और शहर की रोशनी।
 Night departure. One last look at the bay.	रात की उड़ान। खाड़ी की एक आख़िरी झलक।
 No activity yet	अभी कोई गतिविधि नहीं
+No alerts	कोई अलर्ट नहीं
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	कोई नकद मुआवज़ा नहीं, क्योंकि रद्द होने की सूचना कम से कम 24 घंटे पहले दी गई थी।
 No comments yet	अभी कोई टिप्पणी नहीं
 No compensation, because the cancellation was announced at least 14 days ahead.	कोई मुआवज़ा नहीं, क्योंकि रद्द होने की सूचना कम से कम 14 दिन पहले दी गई थी।
@@ -757,10 +839,15 @@ No flight	कोई उड़ान नहीं
 No flight found for that number and date.	उस संख्या और तारीख़ के लिए कोई उड़ान नहीं मिली।
 No flights found	कोई उड़ान नहीं मिली
 No flights match.	कोई उड़ान मेल नहीं खाती।
+No flights shared yet	अभी कोई उड़ान साझा नहीं की गई
 No flights this year yet.	इस साल अभी कोई उड़ान नहीं।
 No flights yet	अभी कोई उड़ान नहीं
 No followers yet.	अभी कोई फ़ॉलोअर नहीं।
+No friends' flights yet	अभी कोई मित्र की उड़ान नहीं
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	नफ़रत, उत्पीड़न, धमकी, नग्नता, हिंसा या स्पैम नहीं, और दूसरों की निजी जानकारी, बोर्डिंग पास या बुकिंग कोड भी नहीं।
+No map: an airport's location is unknown	नक्शा नहीं: किसी हवाई अड्डे की जगह पता नहीं है
+No nonstop flight from %@ to %@ leaves before yours now does.	%1$@ से %2$@ की कोई नॉनस्टॉप फ़्लाइट अब आपकी फ़्लाइट से पहले नहीं जाती।
+No other nonstop flights from %@ to %@ in the next %@ hours.	अगले %3$@ घंटों में %1$@ से %2$@ की कोई दूसरी नॉनस्टॉप फ़्लाइट नहीं है।
 No posts yet	अभी कोई पोस्ट नहीं
 No posts yet.	अभी कोई पोस्ट नहीं।
 No prints yet	अभी कोई प्रिंट नहीं
@@ -770,10 +857,12 @@ No upcoming flights	कोई आगामी उड़ान नहीं
 No warning signs: your plane is due in with time to spare.	कोई चेतावनी संकेत नहीं: आपका विमान समय रहते पहुँचने वाला है।
 Nobody followed yet	अभी किसी को फ़ॉलो नहीं किया
 Nobody posted about %@ lately.	हाल में किसी ने %@ के बारे में पोस्ट नहीं किया।
+None	कोई नहीं
 Normal	सामान्य
 Normal connection	सामान्य कनेक्शन
 Not a time	यह समय नहीं है
 Not available	उपलब्ध नहीं
+Not available yet	अभी उपलब्ध नहीं
 Not comparing yet	अभी तुलना नहीं हो रही
 Not earned yet	अभी हासिल नहीं
 Not following anyone yet.	अभी किसी को फ़ॉलो नहीं करते।
@@ -783,13 +872,16 @@ Not liked	लाइक नहीं किया
 Not now	अभी नहीं
 Not now, %@	अभी नहीं, %@
 Not set up. Live times and gates need a key.	सेट अप नहीं है। लाइव समय और गेट के लिए कुंजी चाहिए।
+Not synced yet	अभी तक सिंक नहीं हुआ
 Notes	नोट्स
 Nothing for you yet	अभी आपके लिए कुछ नहीं है
 Nothing on your routes yet	आपके रूट पर अभी कुछ नहीं
+Nothing shared yet.	अभी कुछ साझा नहीं किया गया है।
 Nothing to count yet	अभी गिनने को कुछ नहीं
 Nothing to sign up for. Your list of flights is kept on this phone.	कोई साइन-अप नहीं। आपकी उड़ानों की सूची इसी फ़ोन पर रहती है।
 Now %@, was %@	अब %@, पहले %@
 Now going to	अब जा रही है
+Number %@: %@, %@, %@ visits, most by %@, %@ times	नंबर %@: %@, %@, %@ विज़िट, सबसे ज़्यादा %@ द्वारा, %@ बार
 OK	ठीक है
 Off	बंद
 Off. Turn it on to compare with %@.	बंद है। %@ से तुलना करने के लिए इसे चालू करें।
@@ -800,6 +892,7 @@ On the other device: Settings, Feed account, Devices, then type it in.	दूस
 On this account	इस खाते पर
 On time	समय पर
 On your lock screen	लॉक स्क्रीन पर
+Once a flight %@ shared with you has landed, you can compare it with your own here.	%@ द्वारा आपके साथ साझा की गई उड़ान के उतरने के बाद, आप उसकी तुलना यहाँ अपनी उड़ान से कर सकते हैं।
 Once around the Earth	पृथ्वी का एक चक्कर
 Once you've typed how long you need to the airport	जब आप लिख दें कि हवाई अड्डे तक कितना समय लगता है
 One long layover	एक लंबा ठहराव
@@ -810,6 +903,7 @@ Only cancellations and diversions.	सिर्फ़ रद्द और डा
 Only people you follow see your followers, who you follow, your routes and your travel counts. Your posts stay in the public feed.	आपके फ़ॉलोअर, आप किसे फ़ॉलो करते हैं, आपके रूट और यात्रा के आँकड़े सिर्फ़ उन लोगों को दिखते हैं जिन्हें आप फ़ॉलो करते हैं। आपकी पोस्ट सार्वजनिक फ़ीड में रहती हैं।
 Only the person who asks needs it. If a friend asks you, saying yes is free.	इसकी ज़रूरत सिर्फ़ पूछने वाले को है। अगर कोई मित्र आपसे पूछे, तो हाँ कहना मुफ़्त है।
 Only urgent changes	सिर्फ़ ज़रूरी बदलाव
+Only when they land	केवल उतरने पर
 Only you can see this post until it's checked.	जाँच होने तक यह पोस्ट सिर्फ़ आपको दिखेगी।
 Open	खोलें
 Open AeroDataBox	AeroDataBox खोलें
@@ -826,6 +920,7 @@ Opened your link	आपका लिंक खोला
 Opens the next flight	अगली उड़ान खोलता है
 Operated as %@	%@ के रूप में संचालित
 Or a calendar invite, a boarding pass's text or a CSV file	या कैलेंडर निमंत्रण, बोर्डिंग पास का टेक्स्ट या CSV फ़ाइल
+Other nonstop flights	दूसरी नॉनस्टॉप फ़्लाइट
 Over 12,000 km.	12,000 किमी से ज़्यादा।
 Over 6,000 km.	6,000 किमी से ज़्यादा।
 PM	PM
@@ -844,9 +939,11 @@ Paste text	टेक्स्ट पेस्ट करें
 Paste the whole email including the flight number, or add the flight by its number.	उड़ान नंबर समेत पूरा ई-मेल पेस्ट करें, या उड़ान को नंबर से जोड़ें।
 Pasted text	पेस्ट किया गया टेक्स्ट
 Pause	रोकें
+People	लोग
 People this account follows show here.	यह खाता जिन्हें फ़ॉलो करता है वे यहाँ दिखते हैं।
 People to follow	फ़ॉलो करने लायक लोग
 People who follow this account show here.	इस खाते को फ़ॉलो करने वाले यहाँ दिखते हैं।
+People whose flights you follow	जिनकी उड़ानें आप फ़ॉलो करते हैं
 Photo	फ़ोटो
 Photo from %@	%@ की फ़ोटो
 Photos in your phone's gallery	आपके फ़ोन की गैलरी की फ़ोटो
@@ -857,6 +954,7 @@ Pick a flight	कोई उड़ान चुनें
 Pick a flight to add	जोड़ने के लिए उड़ान चुनें
 Pick another date	दूसरी तारीख़ चुनें
 Pick your name	अपना नाम चुनें
+Picking them up	उन्हें लेने जाना
 Places	जगहें
 Plane %@ min late	विमान %@ मिनट देरी से
 Plane spotter at Changi on weekends.	सप्ताहांत में चांगी पर विमान देखती हूँ।
@@ -897,6 +995,9 @@ Private profile	निजी प्रोफ़ाइल
 Private##profile	निजी
 Profile	प्रोफ़ाइल
 Punctuality	समय की पाबंदी
+QR code	QR कोड
+QR code of the live page link	लाइव पेज लिंक का QR कोड
+QR code of your sync key	आपकी सिंक कुंजी का QR कोड
 Reach the gate 10 minutes or more ahead of schedule.	तय समय से 10 मिनट या ज़्यादा पहले गेट पर पहुँचें।
 Read on this phone only. Nothing is added until you tap Add.	सिर्फ़ इसी फ़ोन पर पढ़ा जाता है। जब तक आप जोड़ें पर टैप न करें, कुछ नहीं जुड़ता।
 Reading the text on this device	इस डिवाइस पर टेक्स्ट पढ़ा जा रहा है
@@ -912,6 +1013,7 @@ Reminders	रिमाइंडर
 Remove	हटाएँ
 Remove %@	%@ को हटाएँ
 Remove %@?	%@ को हटाएँ?
+Remove and delete their flights	हटाएँ और उनकी उड़ानें भी हटा दें
 Remove home airport	होम एयरपोर्ट हटाएँ
 Remove key	कुंजी हटाएँ
 Remove photo	फ़ोटो हटाएँ
@@ -928,19 +1030,23 @@ Risky	जोखिम भरा
 Risky connection	जोखिम भरा कनेक्शन
 Routes	रूट
 Runs out in less than a minute	एक मिनट से कम में ख़त्म होगा
+Runway regulars	नियमित साथी
 Rush hour. The way there can take longer; check a map before you go.	भीड़ का समय। रास्ते में ज़्यादा समय लग सकता है; निकलने से पहले नक्शा देख लें।
 SAMPLE	नमूना
 SAMPLE TRIPS	नमूना यात्राएँ
+Same airline	वही एयरलाइन
 Sample	नमूना
 Sample data	नमूना डेटा
 Sample data. This trip is made up, so you can look around.	नमूना डेटा। यह यात्रा काल्पनिक है, ताकि आप ऐप देख सकें।
 Sample trips	नमूना यात्राएँ
+Sample trips are made up, so they can't have a live page.	नमूना यात्राएँ काल्पनिक हैं, इसलिए उनका लाइव पेज नहीं बन सकता।
 Save	सहेजें
 Save to Photos	फ़ोटो में सहेजें
 Saved to Photos.	फ़ोटो में सहेजा गया।
 Saved. It holds your seats and notes too, so keep it to yourself.	सहेजा गया। इसमें आपकी सीटें और नोट्स भी हैं, इसलिए इसे अपने पास ही रखें।
 Say something about the flight	उड़ान के बारे में कुछ लिखें
 Say something nice.	कुछ अच्छा कहें।
+Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	इसे iPhone पर Keepsky से स्कैन करें, या कुंजी कॉपी करके दूसरे डिवाइस पर पेस्ट करें।
 Scan with a phone camera, or type	फ़ोन के कैमरे से स्कैन करें, या लिखें
 Scheduled	निर्धारित
 Scheduled time moved by more than 36 h, likely a different day's flight	निर्धारित समय 36 घंटे से अधिक खिसक गया, संभवतः यह किसी और दिन की उड़ान है
@@ -969,28 +1075,42 @@ Select none	कोई न चुनें
 Send	भेजें
 Send a link, and compare how far you've both flown. First, pick the name your friends will see.	लिंक भेजें, और देखें कि आप दोनों ने कितना उड़ान भरी है। पहले वह नाम चुनें जो आपके मित्रों को दिखेगा।
 Send or discard your waiting posts first.	पहले अपनी रुकी हुई पोस्ट भेजें या हटा दें।
+Send the link again, or stop it	लिंक दोबारा भेजें या बंद करें
+Send update now	अभी अपडेट भेजें
 Send your link	अपना लिंक भेजें
 Send your link or show the code. Once you're connected, you can compare how far you've both flown.	अपना लिंक भेजें या कोड दिखाएँ। जुड़ने के बाद आप तुलना कर सकते हैं कि दोनों ने कितना उड़ान भरी है।
 Sending…	भेजा जा रहा है…
+Sent by %@	%@ ने भेजा
 Server	सर्वर
 Server address	सर्वर का पता
 Set up	सेट अप करें
 Settings	सेटिंग्स
 Share	साझा करें
 Share a claim summary	दावे का सारांश शेयर करें
+Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	उड़ान को उसके अपने पेज से साझा करें। लिंक में सिर्फ़ उड़ान और समय होते हैं, आपकी सीट या बुकिंग कोड कभी नहीं। जिनके पास ऐप नहीं है, उन्हें भी संदेश में पढ़ने लायक स्थिति मिलती है।
 Share card	कार्ड शेयर करें
 Share flight	उड़ान साझा करें
+Share link	लिंक साझा करें
+Share live page	लाइव पेज साझा करें
 Share my totals	मेरे कुल आँकड़े साझा करें
 Share picture	तस्वीर शेयर करें
 Share year card	साल का कार्ड शेयर करें
+Share your flights	अपनी उड़ानें साझा करें
+Shared air time	साझा हवाई समय
+Shared by %@	%@ द्वारा साझा
+Shared link	साझा लिंक
+Sharing	साझा करना
+Sharing your flights between your own devices needs a Keepsky server, and none is set up in this app. Your flights are kept on this phone.	अपने डिवाइस के बीच उड़ानें साझा करने के लिए Keepsky सर्वर चाहिए, और इस ऐप में कोई सेट नहीं है। आपकी उड़ानें इसी फ़ोन पर रहती हैं।
 Sheet	शीट
 Short hop, long sunset.	छोटी उड़ान, लंबा सूर्यास्त।
 Show a code	कोड दिखाएँ
 Show all %@	सभी %@ दिखाएँ
 Show every post	सभी पोस्ट दिखाएँ
+Show flight	उड़ान दिखाएँ
 Show key	कुंजी दिखाएँ
 Show less	कम दिखाएँ
 Show map	मानचित्र दिखाएँ
+Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	दूसरी फ़्लाइट माँगते समय इनमें से एक एयरलाइन को दिखाएँ। खाली सीटें यहाँ नहीं दिखतीं, इसलिए उनसे पूछ लें।
 Show the map	नक्शा दिखाएँ
 Show the whole caption	पूरा कैप्शन दिखाएँ
 Show the whole route	पूरा रूट दिखाएँ
@@ -1011,11 +1131,17 @@ Stamped on arrival. Yours to keep or share.	पहुँचने पर मु�
 Starting a comparison is part of Keepsky Premium.	तुलना शुरू करना Keepsky Premium का हिस्सा है।
 Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	निकलने से 4 घंटे पहले शुरू होता है और उतरने के 15 मिनट बाद हट जाता है। किसी एक उड़ान के लिए इसे काउंटडाउन पर ही या उड़ान के पेज पर छिपा सकते हैं।
 Statistics	आँकड़े
+Status	स्थिति
 Stay with the crew's instructions. The airline arranges how you get to %@.	क्रू के निर्देश मानें। आप %@ कैसे पहुँचेंगे, इसका इंतज़ाम एयरलाइन करती है।
 Stays as it is	जैसा है वैसा रहेगा
 Stays on this phone. Never shared or posted.	इसी फ़ोन पर रहता है। कभी साझा या पोस्ट नहीं होता।
+Stays on your own devices. Never shared or posted.	सिर्फ़ आपके अपने डिवाइस पर रहता है। कभी साझा या पोस्ट नहीं होता।
 Stop comparing	तुलना बंद करें
 Stop comparing with %@?	%@ से तुलना बंद करें?
+Stop sharing	साझा करना बंद करें
+Stop syncing	सिंक बंद करें
+Stop syncing on this device	इस डिवाइस पर सिंक बंद करें
+Stop syncing on this device?	इस डिवाइस पर सिंक बंद करें?
 Subscribe	सदस्यता लें
 Sun mostly on the left side	धूप ज़्यादातर बाईं ओर
 Sun mostly on the right side	धूप ज़्यादातर दाईं ओर
@@ -1033,6 +1159,9 @@ Sunset about %@ after takeoff	टेकऑफ़ के लगभग %@ बा�
 Sunset about %@ after takeoff, on the left	टेकऑफ़ के लगभग %@ बाद बाईं ओर सूर्यास्त
 Sunset about %@ after takeoff, on the right	टेकऑफ़ के लगभग %@ बाद दाईं ओर सूर्यास्त
 Sunset flight	सूर्यास्त उड़ान
+Sync key	सिंक कुंजी
+Sync now	अभी सिंक करें
+Syncing…	सिंक हो रहा है…
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	रात की उड़ान लें: स्थानीय समय से रात 9 से सुबह 3 बजे के बीच निकलें और 4 घंटे से ज़्यादा हवा में रहें।
 Take flights. Every landing counts.	उड़ान भरें। हर लैंडिंग गिनी जाती है।
 Take it back	वापस लें
@@ -1057,6 +1186,10 @@ Thanks. Comments reported by several people are hidden until they're checked.	�
 Thanks. Posts reported by several people are hidden until they're checked.	धन्यवाद। कई लोगों की रिपोर्ट वाली पोस्ट जाँच होने तक छिपी रहती हैं।
 Thanks. We'll take a look.	धन्यवाद। हम इसे देखेंगे।
 That account is on as many devices as it can be. Remove one there first.	वह खाता पहले से अधिकतम डिवाइस पर है। पहले वहाँ से एक हटाएँ।
+That allows time to reach the gate and collect bags from belt %@.	इससे गेट तक पहुँचने और बेल्ट %@ से सामान लेने का समय मिल जाता है।
+That allows time to reach the gate and collect bags.	इससे गेट तक पहुँचने और सामान लेने का समय मिल जाता है।
+That allows time to reach the gate, clear passport control and collect bags from belt %@.	इससे गेट तक पहुँचने, पासपोर्ट नियंत्रण पार करने और बेल्ट %@ से सामान लेने का समय मिल जाता है।
+That allows time to reach the gate, clear passport control and collect bags.	इससे गेट तक पहुँचने, पासपोर्ट नियंत्रण पार करने और सामान लेने का समय मिल जाता है।
 That code didn't work. Check it, or make a new one on your other device.	वह कोड काम नहीं आया। उसे जाँचें, या अपने दूसरे डिवाइस पर नया बनाएँ।
 That code doesn't work any more. Ask your friend for a new one.	वह कोड अब काम नहीं करता। अपने मित्र से नया माँगें।
 That code has run out. Make a new one.	वह कोड ख़त्म हो गया। नया बनाएँ।
@@ -1064,6 +1197,7 @@ That coffee looks as good as the view.	वह कॉफ़ी नज़ारे
 That didn't go through. Try again when you're connected.	यह नहीं हो सका। कनेक्ट होने पर फिर कोशिश करें।
 That doesn't look like a flight number. It's an airline code and a number, like BA 117.	यह उड़ान नंबर नहीं लगता। यह एयरलाइन कोड और एक नंबर होता है, जैसे BA 117।
 That is more than 24 hours in the air. Check the dates and times.	यह हवा में 24 घंटे से ज़्यादा है। तारीख़ें और समय जाँचें।
+That isn't a Keepsky sync key. Copy it again from the other device.	यह Keepsky सिंक कुंजी नहीं है। दूसरे डिवाइस से इसे फिर से कॉपी करें।
 That light! Which side of the plane?	क्या रोशनी है! विमान की किस तरफ़?
 That name can't be used. Try another.	यह नाम इस्तेमाल नहीं हो सकता। कोई और आज़माएँ।
 That photo can't be used. Pick another.	यह फ़ोटो इस्तेमाल नहीं हो सकती। कोई और चुनें।
@@ -1093,6 +1227,7 @@ The feed's server is having trouble. Try again in a few minutes.	फ़ीड �
 The feed, linked devices and Premium live on a Keepsky server. Leave this alone unless someone gave you an address for another one.	फ़ीड, लिंक किए डिवाइस और Premium एक Keepsky सर्वर पर रहते हैं। जब तक किसी ने आपको दूसरे सर्वर का पता न दिया हो, इसे न छेड़ें।
 The file needs From and To columns.	फ़ाइल में From और To कॉलम होने चाहिए।
 The flight feed isn't turned on.	फ़्लाइट फ़ीड चालू नहीं है।
+The flight is encrypted on this device. The server stores only ciphertext; the key is part of the link.	उड़ान इसी डिवाइस पर एन्क्रिप्ट होती है। सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है; कुंजी लिंक का हिस्सा है।
 The flight number is missing. Add this one by hand.	उड़ान नंबर नहीं है। इसे हाथ से जोड़ें।
 The flight number, route, aircraft and day go with the post. Your seat, booking code and notes never do.	उड़ान नंबर, रूट, विमान और दिन पोस्ट के साथ जाते हैं। आपकी सीट, बुकिंग कोड और नोट्स कभी नहीं।
 The flight-data service isn't answering right now. Keepsky will try again shortly.	फ़्लाइट-डेटा सेवा अभी जवाब नहीं दे रही है। Keepsky जल्द ही फिर कोशिश करेगा।
@@ -1105,13 +1240,18 @@ The names of countries you've both flown to	उन देशों के ना
 The one this widget followed is gone from your list.	यह विजेट जिस उड़ान पर था, वह आपकी सूची में नहीं है।
 The one you're using	जो आप इस्तेमाल कर रहे हैं
 The ones you keep going back to.	वे जिन पर आप बार-बार लौटते हैं।
+The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.	पेज पर नक्शे पर मार्ग, स्थिति, गेट, देरी और उतरने का समय दिखता है, और वह अपने आप अपडेट होता है। विमान तब तक दिखता है जब तक उसकी जगह पता हो।
+The page updates when Keepsky refreshes and ends 6 hours after landing. Seat, booking code and notes are never included.	Keepsky के रीफ़्रेश होने पर पेज अपडेट होता है और उतरने के 6 घंटे बाद ख़त्म हो जाता है। सीट, बुकिंग कोड और नोट्स कभी शामिल नहीं होते।
 The photo and words here aren't saved.	यहाँ की फ़ोटो और शब्द सहेजे नहीं गए हैं।
 The photo, likes and comments go too.	फ़ोटो, लाइक और टिप्पणियाँ भी हट जाएँगी।
 The picture couldn't be made. Try again.	तस्वीर नहीं बन सकी। फिर कोशिश करें।
 The picture couldn't be saved. Try again, or share it.	तस्वीर सहेजी नहीं जा सकी। फिर कोशिश करें, या साझा करें।
+The planned route	तय रास्ता
+The same flights on your iPhone, tablet and this phone	आपके iPhone, टैबलेट और इस फ़ोन पर वही उड़ानें
 The server answered %@ (%@).	सर्वर ने %1$@ (%2$@) जवाब दिया।
 The server asked for a pause after a lot of activity.	बहुत ज़्यादा गतिविधि के बाद सर्वर ने थोड़ा रुकने को कहा।
 The server couldn't confirm this purchase with Google Play.	सर्वर Google Play से इस ख़रीदारी की पुष्टि नहीं कर सका।
+The server has too many live pages right now. Try again later.	सर्वर पर अभी बहुत ज़्यादा लाइव पेज हैं। बाद में फिर कोशिश करें।
 The server is busy. Try again in a minute.	सर्वर व्यस्त है। एक मिनट बाद फिर कोशिश करें।
 The server is still working on the last try.	सर्वर अभी पिछली कोशिश पर काम कर रहा है।
 The server took too long to answer. Check your connection and try again.	सर्वर ने जवाब देने में बहुत देर लगाई। अपना कनेक्शन जाँचें और फिर कोशिश करें।
@@ -1126,10 +1266,12 @@ The times you typed on a flight's page.	वे समय जो आपने क
 The typeface for codes and times, SIL Open Font License	कोड और समय का टाइपफ़ेस, SIL Open Font License
 The words are %@ characters too long.	शब्द %@ अक्षर ज़्यादा लंबे हैं।
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	इनके फ़ॉलोअर, रूट और यात्रा के आँकड़े सिर्फ़ उन लोगों को दिखते हैं जिन्हें ये फ़ॉलो करते हैं। इनकी पोस्ट सार्वजनिक हैं।
+Their shared flights are deleted from this device too. They come back if they share them again.	उनकी साझा की गई उड़ानें भी इस डिवाइस से हट जाती हैं। वे फिर से साझा करें तो वापस आ जाती हैं।
 Then you carry on where you were.	फिर आप वहीं से आगे बढ़ेंगे जहाँ थे।
 Then your posts, followers and routes show here.	फिर आपकी पोस्ट, फ़ॉलोअर और रूट यहाँ दिखेंगे।
 There and Back	आना-जाना
 There is no Keepsky server at this address.	इस पते पर कोई Keepsky सर्वर नहीं है।
+There is no Keepsky server set up in this app now, so nothing is being synced.	इस ऐप में अभी कोई Keepsky सर्वर सेट नहीं है, इसलिए कुछ भी सिंक नहीं हो रहा।
 There is no subscription to restore on this Google account.	इस Google खाते पर बहाल करने के लिए कोई सदस्यता नहीं है।
 There is no text on the clipboard.	क्लिपबोर्ड पर कोई टेक्स्ट नहीं है।
 They say yes, then you follow each other	वे हाँ कहते हैं, फिर आप एक-दूसरे को फ़ॉलो करते हैं
@@ -1146,19 +1288,26 @@ This fills in once Keepsky has followed one of your flights live. Flights typed 
 This flight	यह उड़ान
 This flight is going to another airport	यह उड़ान किसी दूसरे हवाई अड्डे जा रही है
 This flight isn't in your list	यह उड़ान आपकी सूची में नहीं है
+This flight landed more than 6 hours ago, so its live page has ended.	यह फ़्लाइट 6 घंटे से ज़्यादा पहले उतर चुकी है, इसलिए इसका लाइव पेज ख़त्म हो गया है।
 This flight won't fly	यह उड़ान नहीं जाएगी
+This link doesn't hold a flight	इस लिंक में कोई उड़ान नहीं है
 This now lands after your next flight leaves %@	अब यह %@ से आपकी अगली उड़ान के निकलने के बाद उतरेगी
+This only covers flights %@ shared with you, so their real totals are probably higher. Yours counts all of your completed flights.	यह केवल उन उड़ानों को गिनता है जो %@ ने आपके साथ साझा कीं, इसलिए उनके असली कुल शायद अधिक हैं। आपके आँकड़ों में आपकी सभी पूरी हुई उड़ानें गिनी जाती हैं।
 This phone	यह फ़ोन
 This phone already has a feed account. Delete it first under Feed account, then enter the code.	इस फ़ोन पर पहले से एक फ़ीड खाता है। पहले उसे फ़ीड खाता में जाकर हटाएँ, फिर कोड डालें।
 This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.	इस फ़ोन पर पहले से एक फ़ीड खाता है। दूसरे डिवाइस का खाता यहाँ इस्तेमाल करने के लिए पहले इसे फ़ीड खाता में जाकर हटाएँ।
+This phone can't open its saved keys right now. Try again in a moment.	यह फ़ोन अभी अपनी सहेजी हुई कुंजियाँ नहीं खोल पा रहा। थोड़ी देर में फिर कोशिश करें।
 This phone has no landed flights of yours, so your side starts at zero.	इस फ़ोन पर आपकी कोई उतर चुकी उड़ान नहीं है, इसलिए आपकी तरफ़ शून्य से शुरू होगी।
 This phone is linked.	यह फ़ोन लिंक हो गया।
+This phone is syncing	यह फ़ोन सिंक हो रहा है
 This phone then uses the other device's feed account.	फिर यह फ़ोन दूसरे डिवाइस का फ़ीड खाता इस्तेमाल करेगा।
 This plan came with your Keepsky account from another device. Manage it where you started it.	यह प्लान किसी दूसरे डिवाइस से आपके Keepsky खाते के साथ आया है। इसे वहीं मैनेज करें जहाँ से शुरू किया था।
 This plan wasn't bought through Google Play. You can manage it where you started it.	यह प्लान Google Play से नहीं ख़रीदा गया। इसे वहीं मैनेज करें जहाँ से शुरू किया था।
 This post is gone	यह पोस्ट अब नहीं है
 This profile is private. Only people they follow see this list.	यह प्रोफ़ाइल निजी है। यह सूची सिर्फ़ वही देख सकते हैं जिन्हें ये फ़ॉलो करते हैं।
 This profile isn't available.	यह प्रोफ़ाइल उपलब्ध नहीं है।
+This removes the synced flights, checked flights and waiting emails for this key. Flights on your devices stay.	इससे इस कुंजी की सिंक की गई उड़ानें, जाँची जा रही उड़ानें और प्रतीक्षारत ईमेल हट जाएँगे। आपके डिवाइस की उड़ानें बनी रहेंगी।
+This server can't make live pages yet. It needs an update.	यह सर्वर अभी लाइव पेज नहीं बना सकता। इसे अपडेट चाहिए।
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	यह सदस्यता किसी दूसरे Keepsky खाते की है। इसे इस खाते पर लाने के लिए बहाल करें पर टैप करें।
 This week	इस हफ़्ते
 Tight	तंग
@@ -1187,6 +1336,7 @@ Top airports	प्रमुख हवाई अड्डे
 Top route	प्रमुख रूट
 Top routes	सबसे ज़्यादा उड़े रास्ते
 Total at the airport	हवाई अड्डे पर कुल
+Track it in Keepsky: 	Keepsky में ट्रैक करें: 
 Tracked with Keepsky	Keepsky से ट्रैक किया गया
 Transfer security screening	ट्रांज़िट सुरक्षा जाँच
 Travel to %@ (%@) and check in again	%@ (%@) जाएँ और दोबारा चेक-इन करें
@@ -1244,6 +1394,8 @@ Was %@ to %@	%@ पर %@ के लिए थी
 Web addresses can't be posted, to keep spam out.	स्पैम रोकने के लिए वेब पते पोस्ट नहीं किए जा सकते।
 Welcome to %@	%@ में आपका स्वागत है
 What changed	क्या बदला
+What the page shows now	पेज अभी क्या दिखा रहा है
+What the page will show	पेज क्या दिखाएगा
 What's wrong with this account?	इस खाते में क्या ग़लत है?
 What's wrong with this comment?	इस टिप्पणी में क्या ग़लत है?
 What's wrong with this post?	इस पोस्ट में क्या ग़लत है?
@@ -1251,6 +1403,7 @@ Wheels Up	पहिए ऊपर
 When in the year you fly most.	साल में आप कब सबसे ज़्यादा उड़ते हैं।
 When on, the total below replaces the domestic and international buffers in When to Leave.	चालू होने पर, नीचे का कुल निकलने का समय में घरेलू और अंतरराष्ट्रीय बफ़र की जगह ले लेता है।
 When people like or comment on your posts, follow you or mention you, it shows here.	जब कोई आपकी पोस्ट पसंद करे या उस पर टिप्पणी करे, आपको फ़ॉलो करे या आपका ज़िक्र करे, तो वह यहाँ दिखेगा।
+When someone shares a Keepsky flight link with you, open it and the flight lands here, with alerts and a pickup plan.	जब कोई आपके साथ Keepsky उड़ान लिंक साझा करे, उसे खोलें और उड़ान अलर्ट और पिकअप योजना के साथ यहाँ आ जाएगी।
 When the plane coming for you is running late. Keepsky's own estimate.	जब आपके लिए आ रहा विमान देर से चल रहा हो। Keepsky का अपना अनुमान।
 When to leave	कब निकलें
 When to leave, and time to change planes	कब निकलना है, और विमान बदलने का समय
@@ -1263,6 +1416,7 @@ Window seat, always. Logging every flight since 2019.	हमेशा खिड�
 Window seat, clouds all the way across.	खिड़की वाली सीट, पूरे रास्ते बादल।
 Window shade	खिड़की का शेड
 Window side	खिड़की की ओर
+With a flight-data key in Settings, Keepsky can look through %@'s departures for you.	सेटिंग्स में उड़ान-डेटा कुंजी होने पर Keepsky आपके लिए %@ के प्रस्थान देख सकता है।
 With the gate, when boarding usually starts	गेट के साथ, जब बोर्डिंग आम तौर पर शुरू होती है
 With your seats and notes	आपकी सीटों और नोट्स के साथ
 Work out my leave time	मेरे निकलने का समय निकालें
@@ -1285,6 +1439,7 @@ You and %@ are connected.	आप और %@ जुड़ गए हैं।
 You blocked %@. You don't see each other's posts or comments.	आपने %@ को ब्लॉक किया है। आप एक-दूसरे की पोस्ट या टिप्पणियाँ नहीं देखते।
 You both see	आप दोनों को दिखेगा
 You can look around without one. A display name is all it takes to post, comment and follow people.	आप इसके बिना भी देख सकते हैं। पोस्ट, टिप्पणी और फ़ॉलो करने के लिए बस एक डिस्प्ले नाम चाहिए।
+You can make a live page up to 30 days before the flight lands.	आप फ़्लाइट उतरने से 30 दिन पहले तक लाइव पेज बना सकते हैं।
 You can't follow this person.	आप इस व्यक्ति को फ़ॉलो नहीं कर सकते।
 You can't report your own posts.	आप अपनी ही पोस्ट की रिपोर्ट नहीं कर सकते।
 You follow as many people as the feed allows.	आप उतने लोगों को फ़ॉलो कर रहे हैं जितने की फ़ीड अनुमति देती है।
@@ -1300,6 +1455,7 @@ You typed this flight in, so its times don't update by themselves.	यह उड
 You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	आपको उनकी पोस्ट या टिप्पणियाँ नहीं दिखेंगी, और उन्हें आपकी नहीं। सेटिंग में अनब्लॉक कर सकते हैं।
 You##tab	आप
 You'll get a reminder.	आपको याद दिलाया जाएगा।
+You'll hear when it's late, cancelled, off the ground or landed. You choose how much on %@'s page.	देरी, रद्द होने, उड़ान भरने या उतरने पर आपको पता चलेगा। कितना, यह %@ के पेज पर चुनें।
 You're all caught up	आपने सब देख लिया
 You're connected already	आप पहले से जुड़े हैं
 You're offline	आप ऑफ़लाइन हैं
@@ -1308,6 +1464,9 @@ You're offline. Keepsky will update your flights when you're back online.	आप
 You're offline. These are saved posts.	आप ऑफ़लाइन हैं। ये सहेजी गई पोस्ट हैं।
 You're offline. This may be out of date.	आप ऑफ़लाइन हैं। यह पुराना हो सकता है।
 You've blocked as many people as the feed allows.	आप उतने लोगों को ब्लॉक कर चुके हैं जितने की फ़ीड अनुमति देती है।
+You've both flown in %@ countries: %@	आप दोनों %@ देशों में उड़ चुके हैं: %@
+You've both flown in %@ country: %@	आप दोनों %@ देश में उड़ चुके हैं: %@
+You: %@	आप: %@
 You: %@. %@: %@.	आप: %@। %@: %@।
 Your Keepsky server can't connect friends yet. Update it to the latest version.	आपका Keepsky सर्वर अभी मित्रों को नहीं जोड़ सकता। उसे नवीनतम संस्करण पर अपडेट करें।
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	आपका Keepsky सर्वर मौजूद है, पर उसकी फ़ीड चालू नहीं है। आपकी उड़ानें पहले की तरह काम करती हैं।
@@ -1316,6 +1475,7 @@ Your data	आपका डेटा
 Your delays, aircraft and busiest months show here after your first finished flight.	पहली उड़ान पूरी होने के बाद आपकी देरी, विमान और सबसे व्यस्त महीने यहाँ दिखेंगे।
 Your delays, on-time share, aircraft and busiest months.	आपकी देरी, समय पर उतरने का हिस्सा, विमान और सबसे व्यस्त महीने।
 Your details	आपका विवरण
+Your devices	आपके डिवाइस
 Your feed account	आपका फ़ीड खाता
 Your feed account is deleted.	आपका फ़ीड खाता हटा दिया गया।
 Your first dawn departure	आपकी पहली भोर की उड़ान
@@ -1325,6 +1485,7 @@ Your flight on the lock screen: gate, time left and progress. Makes no sound.	�
 Your flight, step by step	आपकी उड़ान, कदम दर कदम
 Your flight-data key wasn't accepted. Check it in Settings > Flight data.	आपकी फ़्लाइट-डेटा कुंजी स्वीकार नहीं हुई। सेटिंग्स > उड़ान डेटा में इसे जाँचें।
 Your flights show up here once you add them.	उड़ानें जोड़ने पर वे यहाँ दिखेंगी।
+Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	आपकी उड़ानें इस डिवाइस पर रहेंगी और आपके दूसरे डिवाइस सिंक करते रहेंगे। फिर से जुड़ने के लिए कुंजी स्कैन या पेस्ट करें।
 Your flights stay, but their times and gates stop updating.	आपकी उड़ानें रहेंगी, पर उनके समय और गेट अपडेट होना बंद हो जाएँगे।
 Your flights, dates or seats	आपकी उड़ानें, तारीख़ें या सीटें
 Your flights, passport and settings on this phone	इस फ़ोन पर आपकी उड़ानें, पासपोर्ट और सेटिंग
@@ -1338,9 +1499,10 @@ Your last payment didn't go through	आपका पिछला भुगता
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	आपका पिछला भुगतान पूरा नहीं हुआ और अब भी लिया जा सकता है। जहाँ से यह प्लान शुरू किया था, वहीं भुगतान का तरीका अपडेट करें या रद्द करें।
 Your like counts right after.	इसके ठीक बाद आपका लाइक गिना जाएगा।
 Your likes and comments on other people's posts	दूसरों की पोस्ट पर आपके लाइक और टिप्पणियाँ
-Your list of flights, your seats, booking codes and notes are kept on this phone only. There are no ads and no analytics.	आपकी उड़ानों की सूची, सीटें, बुकिंग कोड और नोट्स सिर्फ़ इसी फ़ोन पर रहते हैं। न विज्ञापन हैं, न एनालिटिक्स।
+Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics.	आपकी उड़ानों की सूची, सीटें, बुकिंग कोड और नोट्स इसी फ़ोन पर रहते हैं, और सिंक कुंजी से लिंक करने पर आपके दूसरे डिवाइस पर भी। कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं।
 Your longest flight's distance	आपकी सबसे लंबी उड़ान की दूरी
 Your map starts empty	आपका नक्शा अभी ख़ाली है
+Your name on shared flights	साझा उड़ानों पर आपका नाम
 Your name on the feed	फ़ीड पर आपका नाम
 Your name, photo, bio and home airport	आपका नाम, फ़ोटो, परिचय और होम एयरपोर्ट
 Your name, picture, profile and posts in the feed	आपका नाम, तस्वीर, प्रोफ़ाइल और फ़ीड की पोस्ट

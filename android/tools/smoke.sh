@@ -15,17 +15,25 @@ adb install -r -g "$tests"
 mkdir -p out/shots
 : > out/smoke.txt
 adb logcat -c
+# What the phone said until its last moment, should the emulator stop.
+adb logcat -v time > out/logcat.txt 2>/dev/null &
 
 # One class at a time, each with its pictures fetched at once: an emulator that drops off later can't take them along.
 # It sometimes does, for reasons of its own, and then the class gets one more try after a restart.
 run() {
+  # Pictures are also fetched while the test runs: when the emulator stops, the last one shows where.
+  ( while timeout 20 adb shell true 2>/dev/null; do timeout 20 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots >/dev/null 2>&1; sleep 4; done ) &
+  local fetching=$!
   timeout 420 adb shell am instrument -w -e class "app.keepsky.$1" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee "out/$1.txt" || true
+  kill "$fetching" 2>/dev/null || true
   timeout 60 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots || true
 }
-for class in SmokeTest GlanceTest; do
+for class in GlanceTest SmokeTest; do
   run "$class"
   if ! timeout 20 adb shell true; then
-    echo "The emulator went offline during $class; trying once more."
+    echo "The emulator went offline during $class; trying once more. Its last words:"
+    grep -v "chatty" out/logcat.txt | tail -60 || true
+    ls -t out/shots | head -3; free -m; pgrep -af qemu | cut -c1-200 || true; sudo dmesg 2>/dev/null | tail -8 || true
     timeout 20 adb reconnect offline || true
     timeout 120 adb wait-for-device || true
     run "$class"

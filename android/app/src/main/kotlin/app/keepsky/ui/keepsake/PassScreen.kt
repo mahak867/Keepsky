@@ -49,8 +49,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -81,6 +81,7 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import java.time.Instant
 
@@ -161,7 +162,8 @@ private fun PassInHand(facts: PassFacts, seat: String?, width: Dp, modifier: Mod
     val tilt = LocalHandTilt.current
     LaunchedEffect(Unit) { up.animateTo(1f, if (reduce) tween(200) else spring(0.82f, 103f)) }
     if (tilt != null && !reduce) LaunchedEffect(tilt) {
-        tilt.lean().collectLatest { t -> if (!held) lean.animateTo(Offset((rest.x + t.x).coerceIn(-1f, 1f), (rest.y + t.y).coerceIn(-1f, 1f)), spring(stiffness = Spring.StiffnessMedium)) }
+        // A phone on a table still trembles a little on the sensor, and that isn't worth drawing the pass again for.
+        tilt.lean().distinctUntilChanged { a, b -> (a - b).getDistance() < 0.015f }.collectLatest { t -> if (!held) lean.animateTo(Offset((rest.x + t.x).coerceIn(-1f, 1f), (rest.y + t.y).coerceIn(-1f, 1f)), spring(stiffness = Spring.StiffnessMedium)) }
     }
     val spoken = sentences(listOfNotNull(facts.spoken, seat?.let { tr("Seat %@", it) }))
     Canvas(

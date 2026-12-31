@@ -71,7 +71,7 @@ import java.time.Instant
 fun Keepsakes(flights: List<Flight>, year: Int?, years: List<Int>, nav: Navigator, modifier: Modifier = Modifier) {
     val now by rememberNow(60_000)
     val story = year ?: years.firstOrNull() ?: return
-    val prints = remember(flights, now) { Print.all(flights, now).size }
+    val prints = remember(flights, now) { Print.count(flights, now) }
     RowGroup(modifier) {
         LinkRow(tr("Year in review"), { nav.open(Screen.YearReview(story)) }, icon = Icons.Rounded.AutoAwesome, detail = tr("Your year in the air"), value = story.toString())
         LinkRow(tr("Year card"), { nav.open(Screen.YearCard(year)) }, icon = Icons.Rounded.CropPortrait, detail = tr("One picture to keep or share"))
@@ -87,7 +87,7 @@ private fun factsOf(year: Int?, flights: List<Flight>, now: Instant, miles: Bool
     val last = book.flights.maxBy { it.departure.scheduled }
     return YearCardFacts(
         title = year?.toString() ?: tr("All time"), flights = book.flights, recap = recap, count = trCount(book.count, "%@ flight", "%@ flights"),
-        period = Period.label(first.departure.scheduled, last.departure.scheduled, hideDates, first.departure.airport.zone), sample = book.isSample,
+        period = Period.label(first.departure.scheduled, last.departure.scheduled, hideDates, first.departure.airport.zone, last.departure.airport.zone), sample = book.isSample,
     )
 }
 

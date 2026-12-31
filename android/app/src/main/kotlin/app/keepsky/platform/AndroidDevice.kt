@@ -72,7 +72,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         open(Intent.createChooser(send, null))
     }
 
-    override fun shareImage(image: ImageBitmap, name: String, text: String) {
+    override fun shareImage(image: ImageBitmap, name: String, text: String, onDone: (Boolean) -> Unit) {
         activity.lifecycleScope.launch {
             val file = withContext(Dispatchers.IO) {
                 runCatching {
@@ -81,12 +81,13 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
                     folder.listFiles()?.forEach { it.delete() }
                     File(folder, "$name.png").also { f -> f.outputStream().use { image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) } }
                 }.getOrNull()
-            } ?: return@launch
+            } ?: return@launch onDone(false)
             val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.shared", file)
             val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = ClipData.newRawUri(null, uri) }
             if (text.isNotEmpty()) send.putExtra(Intent.EXTRA_TEXT, text)
             open(Intent.createChooser(send, null))
+            onDone(true)
         }
     }
 

@@ -177,6 +177,14 @@
    "hi": "%@ अनब्लॉक हो गए।",
    "zh-Hans": "已解除屏蔽 %@。"
   },
+  "%@ isn't told. It stays apart from your own flights and never counts as one of them.": {
+   "es": "No se avisa a %@. Queda aparte de tus propios vuelos y nunca cuenta como uno de ellos.",
+   "fr": "%@ n'en est pas informé. Le vol reste à part des vôtres et ne compte jamais comme l'un d'eux.",
+   "de": "%@ erfährt davon nichts. Der Flug bleibt getrennt von deinen eigenen und zählt nie dazu.",
+   "ja": "%@さんには知らされません。自分のフライトとは別に置かれ、数に入ることはありません。",
+   "hi": "%@ को नहीं बताया जाता। यह आपकी अपनी उड़ानों से अलग रहती है और उनमें कभी नहीं गिनी जाती।",
+   "zh-Hans": "%@不会收到通知。它与你自己的航班分开，绝不会计入其中。"
+  },
   "%@ km": {
    "es": "%@ km",
    "fr": "%@ km",
@@ -465,6 +473,22 @@
    "hi": "आप कैसे उड़ते हैं, एक पंक्ति में",
    "zh-Hans": "用一句话说说你怎么飞"
   },
+  "A link to follow this flight in a browser, without the app": {
+   "es": "Un enlace para seguir este vuelo en un navegador, sin la app",
+   "fr": "Un lien pour suivre ce vol dans un navigateur, sans l'app",
+   "de": "Ein Link, um diesem Flug im Browser zu folgen, ohne die App",
+   "ja": "アプリなしで、ブラウザでこのフライトを追えるリンク",
+   "hi": "ऐप के बिना, ब्राउज़र में इस उड़ान को फ़ॉलो करने का लिंक",
+   "zh-Hans": "无需 App，即可在浏览器中关注此航班的链接"
+  },
+  "A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.": {
+   "es": "Una página en vivo y los dispositivos vinculados pasan por un servidor de Keepsky, solo cuando los activas. Todo se cifra antes en este teléfono y el servidor no puede leerlo. Quien tenga el enlace de una página en vivo ve el vuelo, nunca tu asiento, código de reserva ni notas.",
+   "fr": "Une page en direct et les appareils reliés passent par un serveur Keepsky, uniquement une fois que vous les activez. Tout est d'abord chiffré sur ce téléphone, et le serveur ne peut pas le lire. Toute personne qui a le lien d'une page en direct voit le vol, jamais votre siège, votre code de réservation ni vos notes.",
+   "de": "Eine Live-Seite und verbundene Geräte laufen über einen Keepsky-Server, aber erst, wenn du sie einschaltest. Beides wird vorher auf diesem Handy verschlüsselt, und der Server kann es nicht lesen. Wer den Link zu einer Live-Seite hat, sieht den Flug, aber nie deinen Sitz, Buchungscode oder deine Notizen.",
+   "ja": "ライブページとリンクしたデバイスは、あなたがオンにしたときだけKeepskyサーバを通ります。どちらも先にこの端末で暗号化され、サーバは読めません。ライブページのリンクを持つ人にはフライトが見えますが、座席、予約番号、メモは見えません。",
+   "hi": "लाइव पेज और लिंक किए डिवाइस Keepsky सर्वर से होकर जाते हैं, सिर्फ़ तब जब आप उन्हें चालू करें। दोनों पहले इसी फ़ोन पर एन्क्रिप्ट होते हैं और सर्वर उन्हें पढ़ नहीं सकता। जिसके पास लाइव पेज का लिंक है, उसे उड़ान दिखती है, आपकी सीट, बुकिंग कोड या नोट्स कभी नहीं।",
+   "zh-Hans": "实时页面和关联的设备会经过 Keepsky 服务器，且仅在你开启之后。两者都会先在此手机上加密，服务器无法读取。拥有实时页面链接的人能看到航班，但绝不会看到你的座位、预订编号或备注。"
+  },
   "A new gate or terminal for one of your flights.": {
    "es": "Una puerta o terminal nueva para uno de tus vuelos.",
    "fr": "Une nouvelle porte ou un nouveau terminal pour l'un de vos vols.",
@@ -577,6 +601,14 @@
    "hi": "पोस्ट करने के लिए फ़ोटो या कुछ शब्द जोड़ें।",
    "zh-Hans": "添加照片或几句话即可发布。"
   },
+  "Add another device": {
+   "es": "Añadir otro dispositivo",
+   "fr": "Ajouter un autre appareil",
+   "de": "Weiteres Gerät hinzufügen",
+   "ja": "デバイスを追加",
+   "hi": "दूसरा डिवाइस जोड़ें",
+   "zh-Hans": "添加另一台设备"
+  },
   "Add it by hand": {
    "es": "Añadirlo a mano",
    "fr": "L'ajouter à la main",
@@ -681,6 +713,14 @@
    "hi": "हवाई अड्डे, सार्वजनिक डोमेन",
    "zh-Hans": "机场，公有领域"
   },
+  "Alert level sets how much you hear about each person's flights.": {
+   "es": "El nivel de avisos decide cuánto te contamos de los vuelos de cada persona.",
+   "fr": "Le niveau d'alerte règle ce que vous recevez sur les vols de chaque personne.",
+   "de": "Die Hinweisstufe legt fest, wie viel du über die Flüge jeder Person hörst.",
+   "ja": "通知レベルで、人ごとのフライトのお知らせの多さが決まります。",
+   "hi": "अलर्ट स्तर तय करता है कि हर व्यक्ति की उड़ानों के बारे में आपको कितना बताया जाए।",
+   "zh-Hans": "提醒级别决定你会收到多少关于每个人航班的消息。"
+  },
   "Alerts are off on this phone.": {
    "es": "Las alertas están desactivadas en este teléfono.",
    "fr": "Les alertes sont désactivées sur ce téléphone.",
@@ -688,6 +728,22 @@
    "ja": "このスマートフォンでは通知がオフになっています。",
    "hi": "इस फ़ोन पर अलर्ट बंद हैं।",
    "zh-Hans": "这部手机上的提醒已关闭。"
+  },
+  "Alerts for %@'s flights": {
+   "es": "Avisos de los vuelos de %@",
+   "fr": "Alertes pour les vols de %@",
+   "de": "Hinweise zu den Flügen von %@",
+   "ja": "%@さんのフライトの通知",
+   "hi": "%@ की उड़ानों के अलर्ट",
+   "zh-Hans": "%@的航班提醒"
+  },
+  "Alerts: %@": {
+   "es": "Avisos: %@",
+   "fr": "Alertes : %@",
+   "de": "Hinweise: %@",
+   "ja": "通知: %@",
+   "hi": "अलर्ट: %@",
+   "zh-Hans": "提醒：%@"
   },
   "Allow alerts": {
    "es": "Permitir alertas",
@@ -720,6 +776,14 @@
    "ja": "空港がありません。手動で追加してください。",
    "hi": "एक हवाई अड्डा नहीं है। इसे हाथ से जोड़ें।",
    "zh-Hans": "缺少机场。请手动添加。"
+  },
+  "Anyone with the key can read and change them, so share it only between your own devices.": {
+   "es": "Cualquiera que tenga la clave puede leerlos y cambiarlos, así que compártela solo entre tus propios dispositivos.",
+   "fr": "Toute personne qui a la clé peut les lire et les modifier : ne la partagez qu'entre vos propres appareils.",
+   "de": "Wer den Schlüssel hat, kann sie lesen und ändern. Gib ihn also nur an deine eigenen Geräte weiter.",
+   "ja": "キーを持つ人は誰でも読んだり変更したりできます。自分のデバイス間だけで共有してください。",
+   "hi": "जिसके पास कुंजी है वह इन्हें पढ़ और बदल सकता है, इसलिए इसे सिर्फ़ अपने डिवाइस के बीच साझा करें।",
+   "zh-Hans": "任何拥有密钥的人都能读取和更改这些内容，因此请只在你自己的设备之间共享。"
   },
   "Arrives %@": {
    "es": "Llega %@",
@@ -945,13 +1009,13 @@
    "hi": "जाँच रहा है",
    "zh-Hans": "正在检查"
   },
-  "Citizenship helps estimate passport control on connections. It stays on this phone.": {
-   "es": "La ciudadanía ayuda a calcular el control de pasaportes en las conexiones. Se queda en este teléfono.",
-   "fr": "La citoyenneté aide à estimer le contrôle des passeports lors des correspondances. Elle reste sur ce téléphone.",
-   "de": "Die Staatsangehörigkeit hilft, die Passkontrolle beim Umsteigen einzuschätzen. Sie bleibt auf diesem Handy.",
-   "ja": "国籍は、乗り継ぎ時の入国審査の所要時間を見積もるために使います。このスマートフォンにだけ保存されます。",
-   "hi": "नागरिकता से कनेक्शन पर पासपोर्ट नियंत्रण का अनुमान लगता है। यह इसी फ़ोन पर रहती है।",
-   "zh-Hans": "国籍用于估算转机时护照检查所需的时间。仅保存在这部手机上。"
+  "Citizenship helps estimate passport control on connections. It is never shared or posted.": {
+   "es": "La nacionalidad ayuda a calcular el control de pasaportes en las conexiones. Nunca se comparte ni se publica.",
+   "fr": "La nationalité aide à estimer le contrôle des passeports lors des correspondances. Elle n'est jamais partagée ni publiée.",
+   "de": "Die Staatsangehörigkeit hilft, die Passkontrolle beim Umsteigen einzuschätzen. Sie wird nie geteilt oder gepostet.",
+   "ja": "国籍は、乗り継ぎでの入国審査の時間を見積もるために使います。共有も投稿もされません。",
+   "hi": "नागरिकता से कनेक्शन पर पासपोर्ट जाँच का अनुमान लगाने में मदद मिलती है। इसे कभी साझा या पोस्ट नहीं किया जाता।",
+   "zh-Hans": "国籍有助于估算转机时的护照检查时间，绝不会共享或发布。"
   },
   "City, number or words": {
    "es": "Ciudad, número o palabras",
@@ -1096,6 +1160,14 @@
    "ja": "コードをコピー",
    "hi": "कोड कॉपी करें",
    "zh-Hans": "拷贝代码"
+  },
+  "Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.": {
+   "es": "Copia la clave en tu otro dispositivo y pégala aquí. La cámara de este teléfono también puede leer su código QR y luego copiar el texto.",
+   "fr": "Copiez la clé sur votre autre appareil et collez-la ici. L'appareil photo de ce téléphone peut aussi lire son code QR, puis copier le texte.",
+   "de": "Kopiere den Schlüssel auf deinem anderen Gerät und füge ihn hier ein. Die Kamera-App dieses Handys kann auch seinen QR-Code lesen und den Text dann kopieren.",
+   "ja": "ほかのデバイスでキーをコピーして、ここに貼り付けてください。この端末のカメラアプリでQRコードを読み取り、テキストをコピーすることもできます。",
+   "hi": "अपने दूसरे डिवाइस पर कुंजी कॉपी करें और यहाँ पेस्ट करें। इस फ़ोन का कैमरा ऐप भी उसका QR कोड पढ़कर टेक्स्ट कॉपी कर सकता है।",
+   "zh-Hans": "在你的另一台设备上拷贝密钥并粘贴到这里。此手机的相机 App 也可以读取其二维码，然后拷贝文本。"
   },
   "Copy the value called X-RapidAPI-Key.": {
    "es": "Copia el valor llamado X-RapidAPI-Key.",
@@ -1256,6 +1328,14 @@
    "ja": "デバイス",
    "hi": "डिवाइस",
    "zh-Hans": "设备"
+  },
+  "Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.": {
+   "es": "Los dispositivos con la misma clave comparten tus vuelos y ajustes. En el iPhone está en Ajustes, Sincronización e importación de correos.",
+   "fr": "Les appareils avec la même clé partagent vos vols et réglages. Sur iPhone, c'est dans Réglages, Synchronisation et import d'e-mails.",
+   "de": "Geräte mit demselben Schlüssel teilen deine Flüge und Einstellungen. Auf dem iPhone findest du das unter Einstellungen, Sync und E-Mail-Import.",
+   "ja": "同じキーを持つデバイスは、フライトと設定を共有します。iPhoneでは、設定の「同期とメールの読み込み」にあります。",
+   "hi": "एक ही कुंजी वाले डिवाइस आपकी उड़ानें और सेटिंग्स साझा करते हैं। iPhone पर यह सेटिंग्स में सिंक और ईमेल इंपोर्ट के अंदर है।",
+   "zh-Hans": "使用相同密钥的设备会共享你的航班和设置。在 iPhone 上，可在“设置”的“同步与邮件导入”中找到。"
   },
   "Discard": {
    "es": "Descartar",
@@ -1441,6 +1521,14 @@
    "hi": "इस Keepsky सर्वर की फ़ीड पर सभी आपकी पोस्ट देख सकते हैं।",
    "zh-Hans": "这个 Keepsky 服务器动态中的所有人都能看到你发布的内容。"
   },
+  "Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.": {
+   "es": "Todo se cifra antes en el dispositivo: el servidor solo guarda datos cifrados y nunca ve la clave.",
+   "fr": "Tout est d'abord chiffré sur l'appareil : le serveur ne stocke que des données chiffrées et ne voit jamais la clé.",
+   "de": "Alles wird zuerst auf dem Gerät verschlüsselt: Der Server speichert nur verschlüsselte Daten und sieht den Schlüssel nie.",
+   "ja": "すべて先にデバイスで暗号化されます。サーバには暗号化されたデータだけが保存され、キーは見えません。",
+   "hi": "सब कुछ पहले डिवाइस पर एन्क्रिप्ट होता है: सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है और कुंजी कभी नहीं देखता।",
+   "zh-Hans": "所有内容都会先在设备上加密：服务器只存储密文，绝不会看到密钥。"
+  },
   "Example": {
    "es": "Ejemplo",
    "fr": "Exemple",
@@ -1528,6 +1616,14 @@
    "ja": "月別フライト数（全期間）",
    "hi": "महीने के हिसाब से उड़ानें, सभी साल",
    "zh-Hans": "各月航班数，所有年份"
+  },
+  "Flights people share with you by link": {
+   "es": "Vuelos que otras personas comparten contigo por enlace",
+   "fr": "Les vols que l'on partage avec vous par lien",
+   "de": "Flüge, die andere mit dir per Link teilen",
+   "ja": "ほかの人がリンクで共有したフライト",
+   "hi": "लिंक से आपके साथ साझा की गई उड़ानें",
+   "zh-Hans": "别人通过链接与你共享的航班"
   },
   "Flights you add to Keepsky show here, so a post can say which one it was.": {
    "es": "Aquí aparecen los vuelos que añades a Keepsky, para que la publicación diga cuál fue.",
@@ -1753,6 +1849,14 @@
    "hi": "छिपाएँ",
    "zh-Hans": "隐藏"
   },
+  "Hide QR code": {
+   "es": "Ocultar código QR",
+   "fr": "Masquer le code QR",
+   "de": "QR-Code ausblenden",
+   "ja": "QRコードを隠す",
+   "hi": "QR कोड छिपाएँ",
+   "zh-Hans": "隐藏二维码"
+  },
   "Hide key": {
    "es": "Ocultar clave",
    "fr": "Masquer la clé",
@@ -1776,6 +1880,14 @@
    "ja": "国と空港の数",
    "hi": "कितने देश और हवाई अड्डे",
    "zh-Hans": "国家数和机场数"
+  },
+  "How much you hear about each person is on their page": {
+   "es": "Cuánto te avisamos de cada persona se elige en su página",
+   "fr": "Ce que vous recevez pour chaque personne se règle sur sa page",
+   "de": "Wie viel du über jede Person hörst, steht auf ihrer Seite",
+   "ja": "人ごとの通知の多さは、その人のページで選べます",
+   "hi": "हर व्यक्ति के बारे में कितना बताया जाए, यह उनके पेज पर है",
+   "zh-Hans": "每个人的提醒多少，可在其页面上选择"
   },
   "How often you landed on time, your average delay and the time you lost.": {
    "es": "Con qué frecuencia aterrizaste a tiempo, tu retraso medio y el tiempo que perdiste.",
@@ -1825,6 +1937,14 @@
    "hi": "यह सबके लिए हट जाएगी और वापस नहीं लाई जा सकती।",
    "zh-Hans": "所有人都将看不到它，且无法恢复。"
   },
+  "It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.": {
+   "es": "Entra en tu lista con sus horarios previstos. Los cambios en vivo y los avisos necesitan una clave de datos de vuelos en Ajustes.",
+   "fr": "Il entre dans votre liste avec ses horaires prévus. Les changements en direct et les alertes demandent une clé de données de vol dans Réglages.",
+   "de": "Er kommt mit den geplanten Zeiten in deine Liste. Live-Änderungen und Hinweise brauchen einen Flugdaten-Schlüssel in den Einstellungen.",
+   "ja": "予定時刻のまま一覧に入ります。ライブの変更と通知には、設定でフライトデータキーが必要です。",
+   "hi": "यह अपने तय समय के साथ आपकी सूची में जाती है। लाइव बदलाव और अलर्ट के लिए सेटिंग्स में उड़ान-डेटा कुंजी चाहिए।",
+   "zh-Hans": "它会以计划时间加入你的列表。实时变动和提醒需要在“设置”中添加航班数据密钥。"
+  },
   "It hasn't been posted. The photo stays in your phone's photos.": {
    "es": "No se ha publicado. La foto sigue en las fotos de tu teléfono.",
    "fr": "Elle n'a pas été publiée. La photo reste dans les photos de votre téléphone.",
@@ -1841,6 +1961,14 @@
    "hi": "वह इस फ़ीड खाते से साइन आउट हो जाएगा। उसकी उड़ानें उसी पर रहेंगी।",
    "zh-Hans": "该设备会退出此动态账号，其中的航班仍保留在设备上。"
   },
+  "It may have been cut short on the way. Ask for it again.": {
+   "es": "Puede que se cortara por el camino. Pídelo otra vez.",
+   "fr": "Il a peut-être été coupé en route. Redemandez-le.",
+   "de": "Vielleicht wurde er unterwegs abgeschnitten. Bitte noch einmal darum.",
+   "ja": "途中で切れたのかもしれません。もう一度送ってもらってください。",
+   "hi": "शायद यह रास्ते में कट गया। इसे दोबारा माँगें।",
+   "zh-Hans": "可能在发送途中被截断了。请对方再发一次。"
+  },
   "It may have been deleted. Your other flights are where you left them.": {
    "es": "Puede que se haya eliminado. Tus demás vuelos siguen donde los dejaste.",
    "fr": "Il a peut-être été supprimé. Vos autres vols sont là où vous les avez laissés.",
@@ -1848,6 +1976,14 @@
    "ja": "削除された可能性があります。ほかのフライトはそのままです。",
    "hi": "शायद इसे हटा दिया गया है। आपकी बाकी उड़ानें वहीं हैं।",
    "zh-Hans": "它可能已被删除。你的其他航班都还在。"
+  },
+  "It never counts as one of yours. Alerts and more about their flights": {
+   "es": "Nunca cuenta como uno de los tuyos. Avisos y más sobre sus vuelos",
+   "fr": "Il ne compte jamais parmi les vôtres. Alertes et plus sur les vols de cette personne",
+   "de": "Er zählt nie als einer von deinen. Hinweise und mehr zu den Flügen dieser Person",
+   "ja": "自分のフライトには数えません。通知など、この人のフライトの詳細",
+   "hi": "यह आपकी उड़ानों में कभी नहीं गिनी जाती। अलर्ट और उनकी उड़ानों के बारे में और जानकारी",
+   "zh-Hans": "它绝不会计为你的航班。提醒以及对方航班的更多信息"
   },
   "It won't renew. Everything stays unlocked until then.": {
    "es": "No se renovará. Todo sigue desbloqueado hasta entonces.",
@@ -1880,6 +2016,14 @@
    "ja": "投稿者が削除したか、取り下げられました。",
    "hi": "इसे लिखने वाले ने हटा दिया, या इसे हटवा दिया गया।",
    "zh-Hans": "作者已将其删除，或已被撤下。"
+  },
+  "Its live page ends too.": {
+   "es": "Su página en vivo también termina.",
+   "fr": "Sa page en direct prend fin aussi.",
+   "de": "Die Live-Seite dazu endet auch.",
+   "ja": "ライブページも終了します。",
+   "hi": "इसका लाइव पेज भी बंद हो जाता है।",
+   "zh-Hans": "其实时页面也会结束。"
   },
   "Join the feed": {
    "es": "Unirse al feed",
@@ -2048,6 +2192,22 @@
    "ja": "このスマートフォンをリンク",
    "hi": "यह फ़ोन लिंक करें",
    "zh-Hans": "关联这部手机"
+  },
+  "Live changes need a flight-data key in Settings.": {
+   "es": "Los cambios en vivo necesitan una clave de datos de vuelos en Ajustes.",
+   "fr": "Les changements en direct demandent une clé de données de vol dans Réglages.",
+   "de": "Live-Änderungen brauchen einen Flugdaten-Schlüssel in den Einstellungen.",
+   "ja": "ライブの変更には、設定でフライトデータキーが必要です。",
+   "hi": "लाइव बदलावों के लिए सेटिंग्स में उड़ान-डेटा कुंजी चाहिए।",
+   "zh-Hans": "实时变动需要在“设置”中添加航班数据密钥。"
+  },
+  "Live pages need a Keepsky server.": {
+   "es": "Las páginas en vivo necesitan un servidor de Keepsky.",
+   "fr": "Les pages en direct ont besoin d'un serveur Keepsky.",
+   "de": "Live-Seiten brauchen einen Keepsky-Server.",
+   "ja": "ライブページにはKeepskyサーバが必要です。",
+   "hi": "लाइव पेज के लिए Keepsky सर्वर चाहिए।",
+   "zh-Hans": "实时页面需要 Keepsky 服务器。"
   },
   "Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you.": {
    "es": "Las horas y puertas en vivo vienen de AeroDataBox y necesitan tu propia clave. Sin ella, escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará.",
@@ -2401,6 +2561,14 @@
    "hi": "यह समय नहीं है",
    "zh-Hans": "时间无效"
   },
+  "Not available yet": {
+   "es": "Aún no disponible",
+   "fr": "Pas encore disponible",
+   "de": "Noch nicht verfügbar",
+   "ja": "まだ利用できません",
+   "hi": "अभी उपलब्ध नहीं",
+   "zh-Hans": "尚不可用"
+  },
   "Not comparing yet": {
    "es": "Aún sin comparar",
    "fr": "Pas encore de comparaison",
@@ -2440,6 +2608,14 @@
    "ja": "未設定。リアルタイムの時刻と搭乗口にはキーが必要です。",
    "hi": "सेट अप नहीं है। लाइव समय और गेट के लिए कुंजी चाहिए।",
    "zh-Hans": "尚未设置。实时时间和登机口需要密钥。"
+  },
+  "Not synced yet": {
+   "es": "Aún sin sincronizar",
+   "fr": "Pas encore synchronisé",
+   "de": "Noch nicht synchronisiert",
+   "ja": "まだ同期していません",
+   "hi": "अभी तक सिंक नहीं हुआ",
+   "zh-Hans": "尚未同步"
   },
   "Nothing to count yet": {
    "es": "Aún no hay nada que contar",
@@ -2688,6 +2864,14 @@
    "ja": "このアカウントをフォローしている人がここに表示されます。",
    "hi": "इस खाते को फ़ॉलो करने वाले यहाँ दिखते हैं।",
    "zh-Hans": "关注此账号的人会显示在这里。"
+  },
+  "People whose flights you follow": {
+   "es": "Personas cuyos vuelos sigues",
+   "fr": "Personnes dont vous suivez les vols",
+   "de": "Personen, deren Flügen du folgst",
+   "ja": "フライトをフォローしている人",
+   "hi": "जिनकी उड़ानें आप फ़ॉलो करते हैं",
+   "zh-Hans": "你关注其航班的人"
   },
   "Photo from %@": {
    "es": "Foto de %@",
@@ -3025,6 +3209,14 @@
    "hi": "नमूना यात्राएँ",
    "zh-Hans": "示例行程"
   },
+  "Sample trips are made up, so they can't have a live page.": {
+   "es": "Los viajes de muestra son inventados, así que no pueden tener una página en vivo.",
+   "fr": "Les voyages d'exemple sont inventés et ne peuvent donc pas avoir de page en direct.",
+   "de": "Beispielreisen sind erfunden und können deshalb keine Live-Seite haben.",
+   "ja": "サンプルの旅行は架空のものなので、ライブページは作れません。",
+   "hi": "नमूना यात्राएँ काल्पनिक हैं, इसलिए उनका लाइव पेज नहीं बन सकता।",
+   "zh-Hans": "示例行程是虚构的，因此无法创建实时页面。"
+  },
   "Saved. It holds your seats and notes too, so keep it to yourself.": {
    "es": "Guardado. También contiene tus asientos y notas, así que no lo compartas.",
    "fr": "Enregistré. Il contient aussi vos sièges et vos notes, gardez-le pour vous.",
@@ -3032,6 +3224,14 @@
    "ja": "保存しました。座席とメモも含まれるため、他の人に渡さないでください。",
    "hi": "सहेजा गया। इसमें आपकी सीटें और नोट्स भी हैं, इसलिए इसे अपने पास ही रखें।",
    "zh-Hans": "已存储。其中也包含你的座位和备注，请自行妥善保管。"
+  },
+  "Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.": {
+   "es": "Escanéalo desde Keepsky en un iPhone, o copia la clave y pégala en el otro dispositivo.",
+   "fr": "Scannez-le depuis Keepsky sur un iPhone, ou copiez la clé et collez-la sur l'autre appareil.",
+   "de": "Scanne ihn mit Keepsky auf einem iPhone, oder kopiere den Schlüssel und füge ihn auf dem anderen Gerät ein.",
+   "ja": "iPhoneのKeepskyで読み取るか、キーをコピーしてほかのデバイスに貼り付けてください。",
+   "hi": "इसे iPhone पर Keepsky से स्कैन करें, या कुंजी कॉपी करके दूसरे डिवाइस पर पेस्ट करें।",
+   "zh-Hans": "在 iPhone 上用 Keepsky 扫描，或拷贝密钥并粘贴到另一台设备上。"
   },
   "Scan with a phone camera, or type": {
    "es": "Escanéalo con la cámara o escríbelo",
@@ -3129,6 +3329,14 @@
    "hi": "पहले अपनी रुकी हुई पोस्ट भेजें या हटा दें।",
    "zh-Hans": "请先发送或放弃等待中的帖子。"
   },
+  "Send the link again, or stop it": {
+   "es": "Envía el enlace otra vez o detenlo",
+   "fr": "Renvoyer le lien, ou l'arrêter",
+   "de": "Link noch einmal senden oder beenden",
+   "ja": "リンクをもう一度送る、または停止する",
+   "hi": "लिंक दोबारा भेजें या बंद करें",
+   "zh-Hans": "再次发送链接，或停止共享"
+  },
   "Send your link": {
    "es": "Envía tu enlace",
    "fr": "Envoyer votre lien",
@@ -3161,6 +3369,14 @@
    "hi": "सेट अप करें",
    "zh-Hans": "设置"
   },
+  "Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.": {
+   "es": "Comparte un vuelo desde su propia página. Los enlaces solo incluyen el vuelo y los horarios, nunca tu asiento ni tu código de reserva. Quien no tenga la app recibe igualmente un estado legible en el mensaje.",
+   "fr": "Partagez un vol depuis sa propre page. Les liens contiennent seulement le vol et les horaires, jamais votre siège ni votre code de réservation. Sans l'app, on reçoit quand même un statut lisible dans le message.",
+   "de": "Teile einen Flug von seiner eigenen Seite aus. Links enthalten nur Flug und Zeiten, nie deinen Sitz oder Buchungscode. Wer die App nicht hat, bekommt trotzdem einen lesbaren Status in der Nachricht.",
+   "ja": "フライトはそのページから共有できます。リンクに含まれるのはフライトと時刻だけで、座席や予約番号は含まれません。アプリがない人にも、メッセージで状況が読めます。",
+   "hi": "उड़ान को उसके अपने पेज से साझा करें। लिंक में सिर्फ़ उड़ान और समय होते हैं, आपकी सीट या बुकिंग कोड कभी नहीं। जिनके पास ऐप नहीं है, उन्हें भी संदेश में पढ़ने लायक स्थिति मिलती है।",
+   "zh-Hans": "从航班自己的页面共享航班。链接只包含航班和时间，绝不包含你的座位或预订编号。没有该 App 的人也能在信息中看到可读的状态。"
+  },
   "Share my totals": {
    "es": "Compartir mis totales",
    "fr": "Partager mes totaux",
@@ -3168,6 +3384,30 @@
    "ja": "自分の合計を共有",
    "hi": "मेरे कुल आँकड़े साझा करें",
    "zh-Hans": "分享我的总计"
+  },
+  "Shared link": {
+   "es": "Enlace compartido",
+   "fr": "Lien partagé",
+   "de": "Geteilter Link",
+   "ja": "共有リンク",
+   "hi": "साझा लिंक",
+   "zh-Hans": "共享链接"
+  },
+  "Sharing": {
+   "es": "Compartir",
+   "fr": "Partage",
+   "de": "Teilen",
+   "ja": "共有",
+   "hi": "साझा करना",
+   "zh-Hans": "共享"
+  },
+  "Sharing your flights between your own devices needs a Keepsky server, and none is set up in this app. Your flights are kept on this phone.": {
+   "es": "Compartir tus vuelos entre tus propios dispositivos necesita un servidor de Keepsky, y en esta app no hay ninguno configurado. Tus vuelos se guardan en este teléfono.",
+   "fr": "Partager vos vols entre vos propres appareils demande un serveur Keepsky, et aucun n'est configuré dans cette app. Vos vols restent sur ce téléphone.",
+   "de": "Um deine Flüge zwischen deinen eigenen Geräten zu teilen, braucht es einen Keepsky-Server, und in dieser App ist keiner eingerichtet. Deine Flüge bleiben auf diesem Handy.",
+   "ja": "自分のデバイス間でフライトを共有するにはKeepskyサーバが必要ですが、このアプリには設定されていません。フライトはこの端末に保存されています。",
+   "hi": "अपने डिवाइस के बीच उड़ानें साझा करने के लिए Keepsky सर्वर चाहिए, और इस ऐप में कोई सेट नहीं है। आपकी उड़ानें इसी फ़ोन पर रहती हैं।",
+   "zh-Hans": "在你自己的设备之间共享航班需要 Keepsky 服务器，而此 App 中尚未设置。你的航班保存在此手机上。"
   },
   "Sheet": {
    "es": "Panel",
@@ -3288,6 +3528,14 @@
    "ja": "このスマートフォンにだけ保存されます。共有も投稿もされません。",
    "hi": "इसी फ़ोन पर रहता है। कभी साझा या पोस्ट नहीं होता।",
    "zh-Hans": "仅保存在这部手机上。绝不分享或发布。"
+  },
+  "Stays on your own devices. Never shared or posted.": {
+   "es": "Se queda en tus propios dispositivos. Nunca se comparte ni se publica.",
+   "fr": "Reste sur vos propres appareils. Jamais partagé ni publié.",
+   "de": "Bleibt auf deinen eigenen Geräten. Wird nie geteilt oder gepostet.",
+   "ja": "あなたのデバイスにだけ残ります。共有も投稿もされません。",
+   "hi": "सिर्फ़ आपके अपने डिवाइस पर रहता है। कभी साझा या पोस्ट नहीं होता।",
+   "zh-Hans": "只保留在你自己的设备上，绝不共享或发布。"
   },
   "Stop comparing": {
    "es": "Dejar de comparar",
@@ -3529,6 +3777,14 @@
    "hi": "फ़्लाइट फ़ीड चालू नहीं है।",
    "zh-Hans": "航班动态尚未开启。"
   },
+  "The flight is encrypted on this device. The server stores only ciphertext; the key is part of the link.": {
+   "es": "El vuelo se cifra en este dispositivo. El servidor solo guarda datos cifrados; la clave forma parte del enlace.",
+   "fr": "Le vol est chiffré sur cet appareil. Le serveur ne stocke que des données chiffrées ; la clé fait partie du lien.",
+   "de": "Der Flug wird auf diesem Gerät verschlüsselt. Der Server speichert nur verschlüsselte Daten; der Schlüssel steckt im Link.",
+   "ja": "フライトはこのデバイスで暗号化されます。サーバには暗号化されたデータだけが保存され、キーはリンクに含まれます。",
+   "hi": "उड़ान इसी डिवाइस पर एन्क्रिप्ट होती है। सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है; कुंजी लिंक का हिस्सा है।",
+   "zh-Hans": "航班在此设备上加密。服务器只存储密文；密钥是链接的一部分。"
+  },
   "The flight number is missing. Add this one by hand.": {
    "es": "Falta el número de vuelo. Añade este a mano.",
    "fr": "Le numéro de vol manque. Ajoutez celui-ci à la main.",
@@ -3585,6 +3841,14 @@
    "hi": "वे जिन पर आप बार-बार लौटते हैं।",
    "zh-Hans": "你一飞再飞的那些航线。"
   },
+  "The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.": {
+   "es": "La página muestra la ruta en un mapa, el estado, las puertas, los retrasos y cuándo aterriza, y se actualiza sola. El avión aparece mientras se conozca su posición.",
+   "fr": "La page montre l'itinéraire sur une carte, le statut, les portes, les retards et l'heure d'atterrissage, et se met à jour toute seule. L'avion y figure tant que sa position est connue.",
+   "de": "Die Seite zeigt die Route auf einer Karte, den Status, Gates, Verspätungen und die Landung und aktualisiert sich selbst. Das Flugzeug ist zu sehen, solange seine Position bekannt ist.",
+   "ja": "ページには地図上の路線、運航状況、ゲート、遅延、着陸時刻が表示され、自動で更新されます。位置がわかる間は飛行機も表示されます。",
+   "hi": "पेज पर नक्शे पर मार्ग, स्थिति, गेट, देरी और उतरने का समय दिखता है, और वह अपने आप अपडेट होता है। विमान तब तक दिखता है जब तक उसकी जगह पता हो।",
+   "zh-Hans": "页面会在地图上显示航线、状态、登机口、延误和降落时间，并自动更新。只要位置已知，就会显示飞机。"
+  },
   "The photo and words here aren't saved.": {
    "es": "La foto y el texto no se guardan.",
    "fr": "La photo et le texte ne sont pas enregistrés.",
@@ -3609,6 +3873,14 @@
    "hi": "तस्वीर सहेजी नहीं जा सकी। फिर कोशिश करें, या साझा करें।",
    "zh-Hans": "无法存储图片。请重试或直接分享。"
   },
+  "The same flights on your iPhone, tablet and this phone": {
+   "es": "Los mismos vuelos en tu iPhone, tu tableta y este teléfono",
+   "fr": "Les mêmes vols sur votre iPhone, votre tablette et ce téléphone",
+   "de": "Dieselben Flüge auf deinem iPhone, Tablet und diesem Handy",
+   "ja": "iPhone、タブレット、この端末で同じフライト",
+   "hi": "आपके iPhone, टैबलेट और इस फ़ोन पर वही उड़ानें",
+   "zh-Hans": "在你的 iPhone、平板电脑和此手机上显示相同的航班"
+  },
   "The server couldn't confirm this purchase with Google Play.": {
    "es": "El servidor no pudo confirmar esta compra con Google Play.",
    "fr": "Le serveur n'a pas pu confirmer cet achat auprès de Google Play.",
@@ -3616,6 +3888,14 @@
    "ja": "サーバはこの購入をGoogle Playで確認できませんでした。",
    "hi": "सर्वर Google Play से इस ख़रीदारी की पुष्टि नहीं कर सका।",
    "zh-Hans": "服务器无法向 Google Play 确认这笔购买。"
+  },
+  "The server has too many live pages right now. Try again later.": {
+   "es": "El servidor tiene demasiadas páginas en vivo ahora mismo. Vuelve a intentarlo más tarde.",
+   "fr": "Le serveur a trop de pages en direct pour le moment. Réessayez plus tard.",
+   "de": "Der Server hat gerade zu viele Live-Seiten. Versuch es später noch einmal.",
+   "ja": "今はサーバのライブページが多すぎます。あとでもう一度お試しください。",
+   "hi": "सर्वर पर अभी बहुत ज़्यादा लाइव पेज हैं। बाद में फिर कोशिश करें।",
+   "zh-Hans": "服务器上的实时页面目前过多。请稍后再试。"
   },
   "The server is still working on the last try.": {
    "es": "El servidor sigue con el último intento.",
@@ -3680,6 +3960,14 @@
    "ja": "このアドレスにKeepskyサーバはありません。",
    "hi": "इस पते पर कोई Keepsky सर्वर नहीं है।",
    "zh-Hans": "这个地址没有 Keepsky 服务器。"
+  },
+  "There is no Keepsky server set up in this app now, so nothing is being synced.": {
+   "es": "Ahora no hay ningún servidor de Keepsky configurado en esta app, así que no se sincroniza nada.",
+   "fr": "Aucun serveur Keepsky n'est configuré dans cette app pour le moment, rien n'est donc synchronisé.",
+   "de": "In dieser App ist jetzt kein Keepsky-Server eingerichtet, daher wird nichts synchronisiert.",
+   "ja": "今このアプリにはKeepskyサーバが設定されていないため、何も同期されていません。",
+   "hi": "इस ऐप में अभी कोई Keepsky सर्वर सेट नहीं है, इसलिए कुछ भी सिंक नहीं हो रहा।",
+   "zh-Hans": "此 App 中目前没有设置 Keepsky 服务器，因此没有同步任何内容。"
   },
   "There is no subscription to restore on this Google account.": {
    "es": "No hay ninguna suscripción que restaurar en esta cuenta de Google.",
@@ -3793,6 +4081,14 @@
    "hi": "यह उड़ान नहीं जाएगी",
    "zh-Hans": "此航班不会起飞"
   },
+  "This link doesn't hold a flight": {
+   "es": "Este enlace no contiene ningún vuelo",
+   "fr": "Ce lien ne contient pas de vol",
+   "de": "Dieser Link enthält keinen Flug",
+   "ja": "このリンクにはフライトが入っていません",
+   "hi": "इस लिंक में कोई उड़ान नहीं है",
+   "zh-Hans": "此链接不包含航班"
+  },
   "This now lands after your next flight leaves %@": {
    "es": "Ahora aterriza después de que salga tu siguiente vuelo de %@",
    "fr": "Il atterrit désormais après le départ de votre prochain vol de %@",
@@ -3825,6 +4121,14 @@
    "hi": "इस फ़ोन पर पहले से एक फ़ीड खाता है। दूसरे डिवाइस का खाता यहाँ इस्तेमाल करने के लिए पहले इसे फ़ीड खाता में जाकर हटाएँ।",
    "zh-Hans": "这部手机已有动态账号。要在这里使用另一台设备的账号，请先在“动态账号”中删除当前账号。"
   },
+  "This phone can't open its saved keys right now. Try again in a moment.": {
+   "es": "Este teléfono no puede abrir sus claves guardadas ahora mismo. Vuelve a intentarlo en un momento.",
+   "fr": "Ce téléphone ne peut pas ouvrir ses clés enregistrées pour le moment. Réessayez dans un instant.",
+   "de": "Dieses Handy kann seine gespeicherten Schlüssel gerade nicht öffnen. Versuch es gleich noch einmal.",
+   "ja": "この端末は今、保存済みのキーを開けません。少ししてからもう一度お試しください。",
+   "hi": "यह फ़ोन अभी अपनी सहेजी हुई कुंजियाँ नहीं खोल पा रहा। थोड़ी देर में फिर कोशिश करें।",
+   "zh-Hans": "此手机目前无法打开已保存的密钥。请稍后再试。"
+  },
   "This phone has no landed flights of yours, so your side starts at zero.": {
    "es": "Este teléfono no tiene vuelos tuyos aterrizados, así que empiezas de cero.",
    "fr": "Ce téléphone n'a aucun de vos vols atterris, votre côté part donc de zéro.",
@@ -3840,6 +4144,14 @@
    "ja": "このスマートフォンをリンクしました。",
    "hi": "यह फ़ोन लिंक हो गया।",
    "zh-Hans": "这部手机已关联。"
+  },
+  "This phone is syncing": {
+   "es": "Este teléfono está sincronizando",
+   "fr": "Ce téléphone se synchronise",
+   "de": "Dieses Handy synchronisiert",
+   "ja": "この端末は同期しています",
+   "hi": "यह फ़ोन सिंक हो रहा है",
+   "zh-Hans": "此手机正在同步"
   },
   "This phone then uses the other device's feed account.": {
    "es": "Este teléfono usará entonces la cuenta del feed del otro dispositivo.",
@@ -3872,6 +4184,14 @@
    "ja": "この投稿はもうありません",
    "hi": "यह पोस्ट अब नहीं है",
    "zh-Hans": "这条帖子已不存在"
+  },
+  "This server can't make live pages yet. It needs an update.": {
+   "es": "Este servidor todavía no puede crear páginas en vivo. Necesita una actualización.",
+   "fr": "Ce serveur ne peut pas encore créer de pages en direct. Il a besoin d'une mise à jour.",
+   "de": "Dieser Server kann noch keine Live-Seiten erstellen. Er braucht ein Update.",
+   "ja": "このサーバではまだライブページを作れません。更新が必要です。",
+   "hi": "यह सर्वर अभी लाइव पेज नहीं बना सकता। इसे अपडेट चाहिए।",
+   "zh-Hans": "此服务器还不能创建实时页面，需要更新。"
   },
   "This subscription belongs to another Keepsky account. Tap Restore to move it to this one.": {
    "es": "Esta suscripción pertenece a otra cuenta de Keepsky. Toca Restaurar para pasarla a esta.",
@@ -4225,6 +4545,14 @@
    "hi": "आप किसे फ़ॉलो करते हैं, कौन आपको फ़ॉलो करता है और आपने किसे ब्लॉक किया",
    "zh-Hans": "你关注的人、关注你的人和你屏蔽的人"
   },
+  "With a flight-data key in Settings, Keepsky can look through %@'s departures for you.": {
+   "es": "Con una clave de datos de vuelos en Ajustes, Keepsky puede buscar entre las salidas de %@ por ti.",
+   "fr": "Avec une clé de données de vol dans Réglages, Keepsky peut parcourir les départs de %@ pour vous.",
+   "de": "Mit einem Flugdaten-Schlüssel in den Einstellungen kann Keepsky die Abflüge von %@ für dich durchsuchen.",
+   "ja": "設定でフライトデータキーを入れると、Keepskyが%@の出発便を探せます。",
+   "hi": "सेटिंग्स में उड़ान-डेटा कुंजी होने पर Keepsky आपके लिए %@ के प्रस्थान देख सकता है।",
+   "zh-Hans": "在“设置”中添加航班数据密钥后，Keepsky 可以为你查看%@的出发航班。"
+  },
   "With the gate, when boarding usually starts": {
    "es": "Con la puerta, cuando suele empezar el embarque",
    "fr": "Avec la porte, quand l'embarquement commence d'habitude",
@@ -4440,6 +4768,14 @@
    "ja": "リマインダーが届きます。",
    "hi": "आपको याद दिलाया जाएगा।",
    "zh-Hans": "届时会提醒你。"
+  },
+  "You'll hear when it's late, cancelled, off the ground or landed. You choose how much on %@'s page.": {
+   "es": "Te avisaremos cuando se retrase, se cancele, despegue o aterrice. Tú eliges cuánto en la página de %@.",
+   "fr": "Vous saurez quand il est en retard, annulé, décollé ou posé. Vous choisissez le niveau sur la page de %@.",
+   "de": "Du erfährst, wenn er verspätet ist, ausfällt, abhebt oder landet. Wie viel, wählst du auf der Seite von %@.",
+   "ja": "遅延、欠航、離陸、着陸をお知らせします。通知の多さは%@さんのページで選べます。",
+   "hi": "देरी, रद्द होने, उड़ान भरने या उतरने पर आपको पता चलेगा। कितना, यह %@ के पेज पर चुनें।",
+   "zh-Hans": "延误、取消、起飞或降落时你会收到通知。提醒多少可在%@的页面上选择。"
   },
   "You're connected already": {
    "es": "Ya estáis conectados",
@@ -4673,13 +5009,13 @@
    "hi": "दूसरों की पोस्ट पर आपके लाइक और टिप्पणियाँ",
    "zh-Hans": "你对他人帖子的点赞和评论"
   },
-  "Your list of flights, your seats, booking codes and notes are kept on this phone only. There are no ads and no analytics.": {
-   "es": "Tu lista de vuelos, tus asientos, códigos de reserva y notas se guardan solo en este teléfono. No hay anuncios ni análisis.",
-   "fr": "Votre liste de vols, vos sièges, codes de réservation et notes sont conservés uniquement sur ce téléphone. Il n'y a ni publicité ni analyse.",
-   "de": "Deine Flugliste, Sitze, Buchungscodes und Notizen bleiben nur auf diesem Handy. Es gibt keine Werbung und keine Analyse.",
-   "ja": "フライトのリスト、座席、予約番号、メモは、このスマートフォンにだけ保存されます。広告も分析もありません。",
-   "hi": "आपकी उड़ानों की सूची, सीटें, बुकिंग कोड और नोट्स सिर्फ़ इसी फ़ोन पर रहते हैं। न विज्ञापन हैं, न एनालिटिक्स।",
-   "zh-Hans": "你的航班列表、座位、预订代码和备注只保存在这部手机上。没有广告，也没有分析统计。"
+  "Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics.": {
+   "es": "Tu lista de vuelos, tus asientos, códigos de reserva y notas se guardan en este teléfono, y en tus otros dispositivos si los vinculas con una clave de sincronización. No hay anuncios ni analíticas.",
+   "fr": "Votre liste de vols, vos sièges, codes de réservation et notes sont conservés sur ce téléphone, et sur vos autres appareils si vous les reliez avec une clé de synchronisation. Il n'y a ni publicité ni mesure d'audience.",
+   "de": "Deine Flugliste, deine Sitze, Buchungscodes und Notizen bleiben auf diesem Handy und auf deinen anderen Geräten, wenn du sie mit einem Sync-Schlüssel verbindest. Es gibt keine Werbung und keine Analyse.",
+   "ja": "フライトの一覧、座席、予約番号、メモはこの端末に保存されます。同期キーでリンクした場合は、ほかのデバイスにも保存されます。広告も分析もありません。",
+   "hi": "आपकी उड़ानों की सूची, सीटें, बुकिंग कोड और नोट्स इसी फ़ोन पर रहते हैं, और सिंक कुंजी से लिंक करने पर आपके दूसरे डिवाइस पर भी। कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं।",
+   "zh-Hans": "你的航班列表、座位、预订编号和备注保存在此手机上；如果用同步密钥关联其他设备，也会保存在那些设备上。没有广告，也没有分析。"
   },
   "Your longest flight's distance": {
    "es": "La distancia de tu vuelo más largo",

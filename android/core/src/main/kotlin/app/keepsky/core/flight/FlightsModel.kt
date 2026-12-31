@@ -41,6 +41,8 @@ data class Settings(
     /** When badges were first looked at on this phone, and the levels that have been shown since or were there already. */
     val badgesSince: Long? = null,
     val badgesSeen: Set<String> = emptySet(),
+    /** Flights whose print has drawn itself. It does that once. */
+    val printsSeen: Set<String> = emptySet(),
     /** Your name on the flights you share by link. Empty says "A friend". */
     val displayName: String = "",
     val alertFriends: Boolean = true,

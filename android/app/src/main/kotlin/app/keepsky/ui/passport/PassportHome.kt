@@ -1,5 +1,6 @@
 package app.keepsky.ui.passport
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.selection.selectableGroup
@@ -64,9 +64,9 @@ import app.keepsky.ui.globe.rememberGlobeState
 import app.keepsky.ui.keepsake.Keepsakes
 import app.keepsky.ui.kit.Bar
 import app.keepsky.ui.kit.ChoiceChip
-import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.IconTap
+import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LinkRow
 import app.keepsky.ui.kit.MapSheet
 import app.keepsky.ui.kit.RowGroup
@@ -79,11 +79,12 @@ import app.keepsky.ui.kit.rememberNow
 import app.keepsky.ui.kit.routeName
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.nav.Screen
-import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
+import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
 import app.keepsky.ui.travel.LogbookFile
+import kotlin.math.roundToInt
 import java.time.Instant
 
 private val TWO_PANES = 840.dp
@@ -183,7 +184,7 @@ private fun Totals(book: Logbook, miles: Boolean, modifier: Modifier) {
             Text(Fmt.distance(book.distanceKm, miles), style = Keepsky.type.hero, color = c.ink)
             val laps = book.earthLaps
             Text(
-                if (laps >= 1) tr("That's %@ times around the Earth", Fmt.number(laps, 1)) else tr("That's %@% of the way around the Earth", (laps * 100).toInt()),
+                if (laps >= 1) tr("That's %@ times around the Earth", Fmt.number(laps, 1)) else tr("That's %@% of the way around the Earth", (laps * 100).roundToInt()),
                 style = MaterialTheme.typography.bodyMedium, color = c.muted,
             )
             Spacer(Modifier.height(Space.s))

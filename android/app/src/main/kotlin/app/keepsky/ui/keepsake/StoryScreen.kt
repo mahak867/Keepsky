@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -88,8 +89,10 @@ import app.keepsky.ui.theme.LocalDisplayFont
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
-import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val SECONDS_PER_PAGE = 6f
 private val easeOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
@@ -103,16 +106,19 @@ fun YearReviewScreen(year: Int, flights: FlightsModel, nav: Navigator) {
     val state by flights.state.collectAsState()
     val clock = LocalClock.current
     val miles = state.settings.useMiles
-    val pages = remember(state.flights, year, miles) {
-        val story = YearStory.of(year, state.flights, clock())
-        story.cards(miles).map { StoryPage(it, year, story.book.isSample, story.book.flights) }
+    val made by produceState<List<StoryPage>?>(null, state.flights, year, miles) {
+        value = withContext(Dispatchers.Default) {
+            val story = YearStory.of(year, state.flights, clock())
+            story.cards(miles).map { StoryPage(it, year, story.book.isSample, story.book.flights) }
+        }
     }
+    val pages = made.orEmpty()
     var lightLook by rememberSaveable { mutableStateOf(false) }
     // The bars follow the picture's look, whatever the app's own is.
     KeepskyTheme(!lightLook, LocalDisplayFont.current, LocalReduceMotion.current) {
         Box(Modifier.fillMaxSize().background(Keepsky.colors.ground)) {
             if (pages.isEmpty()) {
-                if (state.loaded) Column(Modifier.statusBarsPadding()) {
+                if (state.loaded && made != null) Column(Modifier.statusBarsPadding()) {
                     ScreenBar(tr("Year in review"), { nav.back() })
                     EmptyState(Icons.Rounded.AutoAwesome, tr("No flights this year yet."), tr("Your year fills in as your flights land."))
                 }
@@ -220,7 +226,10 @@ private fun Story(pages: List<StoryPage>, lightLook: Boolean, onLook: (Boolean) 
             horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             Progress(pages.size, at, { if (byItself) share else 1f }, look, Modifier.weight(1f).padding(end = Space.s))
-            if (byItself) IconTap(if (paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, tr(if (paused) "Play" else "Pause"), { paused = !paused; if (!paused) engaged = false })
+            if (byItself) IconTap(
+                if (paused || engaged) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, if (paused || engaged) tr("Play") else tr("Pause"),
+                { paused = !(paused || engaged); engaged = false },
+            )
             IconTap(Icons.Rounded.Close, tr("Close"), onClose)
         }
         ShareBar(page, look, letters, pictures, lightLook, { engaged = true; onLook(it) }, { engaged = true }, compact = maxWidth < 380.dp || density.fontScale > 1.25f, Modifier.align(Alignment.BottomCenter))

@@ -112,6 +112,7 @@ class SmokeTest {
     }
 
     private fun shot(name: String) {
+        android.util.Log.i("KeepskyWalk", "at $name")
         compose.waitForIdle()
         // Photos and the globe are drawn off the main thread.
         SystemClock.sleep(700)

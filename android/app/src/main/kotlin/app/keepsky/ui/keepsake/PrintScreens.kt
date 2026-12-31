@@ -51,6 +51,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -84,6 +85,8 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.time.Duration
 import java.time.Instant
 
@@ -114,20 +117,19 @@ private fun PrintFace(print: Print, format: PrintFormat, miles: Boolean, modifie
     }
 }
 
-/** Prints whose trail has drawn itself while the app was open. */
-private val revealed = mutableSetOf<String>()
-
 /** The print on a flight that is over. For a day after landing its trail draws itself in, once. */
 @Composable
-fun PrintCard(f: Flight, flights: List<Flight>, now: Instant, miles: Boolean) {
+fun PrintCard(f: Flight, flights: List<Flight>, now: Instant, miles: Boolean, seen: Set<String>, onSeen: (String) -> Unit) {
     val print = remember(f, flights) { printOf(f, flights) }
     val reduce = LocalReduceMotion.current
-    val isNew = remember(f.id) { f.id !in revealed && Duration.between(f.arrival.best, now) < Duration.ofHours(24) }
+    val isNew = remember(f.id) { f.id !in seen && Duration.between(f.arrival.best, now) < Duration.ofHours(24) }
     val trail = remember(f.id) { Animatable(if (isNew && !reduce) 0f else 1f) }
     val seal = remember(f.id) { Animatable(if (isNew && !reduce) 0f else 1f) }
     val device = LocalDevice.current
     LaunchedEffect(f.id) {
-        if (!revealed.add(f.id) || trail.value == 1f) return@LaunchedEffect
+        if (!isNew) return@LaunchedEffect
+        onSeen(f.id)
+        if (trail.value == 1f) return@LaunchedEffect
         trail.animateTo(1f, tween(1200, easing = FastOutSlowInEasing))
         seal.animateTo(1f, Motion.bouncy(false))
         device.tap()
@@ -168,13 +170,15 @@ private fun PrintButtons(print: Print, miles: Boolean) {
 fun PrintsScreen(flights: FlightsModel, nav: Navigator) {
     val state by flights.state.collectAsState()
     val now by rememberNow(60_000)
-    val prints = remember(state.flights, now) { Print.all(state.flights, now) }
+    // A long logbook takes a moment, since every print is numbered against all of it.
+    val made by produceState<List<Print>?>(null, state.flights, now) { value = withContext(Dispatchers.Default) { Print.all(state.flights, now) } }
+    val prints = made.orEmpty()
     val traits = remember(prints) { Print.traits(prints) }
     var picked by rememberSaveable { mutableStateOf<PrintTrait?>(null) }
     val shown = picked?.takeIf { it in traits }?.let { t -> prints.filter { t in it.traits } } ?: prints
     Column(Modifier.fillMaxSize().background(Keepsky.colors.sheet).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         ScreenBar(tr("Keepsky Prints"), { nav.back() }, Modifier.widthIn(max = Space.reading))
-        if (state.loaded && prints.isEmpty()) {
+        if (state.loaded && made?.isEmpty() == true) {
             EmptyState(Icons.Rounded.Gesture, tr("No prints yet"), tr("After each of your flights lands, Keepsky draws its print from the real path and the sky outside."))
             return@Column
         }
