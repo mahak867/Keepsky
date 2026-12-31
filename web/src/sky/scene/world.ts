@@ -2,7 +2,7 @@
 // lit by the real sun. Drawn only when something changes.
 import { Pace } from "./pace";
 import {
-  AdditiveBlending, CanvasTexture, MeshStandardMaterial, Points, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
+  AdditiveBlending, CanvasTexture, Points, NeutralToneMapping, AmbientLight, BufferAttribute, BufferGeometry, ClampToEdgeWrapping, Color, DataTexture, DirectionalLight, DoubleSide, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter,
   LinearSRGBColorSpace, Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, RGBAFormat, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D, type Texture,
 } from "three";
 import { cloud, curtain, dome, lamp, land, ribbon, shadow } from "./glsl";
@@ -117,12 +117,10 @@ export class World {
     if (this.dark > 0) { this.sky.color.lerp(new Color(0xb9c9ea), this.dark * 0.85); this.sky.groundColor.lerp(new Color(0x8a6a48), this.dark * 0.7); this.sun.intensity += this.dark * 1.3; this.sky.intensity += this.dark * 1.2; }
     const { lat, lon } = this.pack.world ?? this.pack;
     if (this.dark > 0 && !this.lit && lat !== undefined && lon !== undefined) { this.lit = true; void lampsOut({ lat, lon }, HALF).then((c) => { if (this.ended) return; u.lamps.value = pixel(new CanvasTexture(c), false); this.ask(); }, () => { this.lit = false; }); }
-    for (const f of this.crafts.values()) this.windows(f);
     this.ask();
   }
   /** 0 by day, 1 by night. */ private dark = 0; private lit = false;
   private shine = { size: { value: 20 }, strength: { value: 0 }, time: { value: 0 } };
-  private windows(f: Flying): void { f.body.traverse((x) => { if (x instanceof Mesh) { const m = x.material as MeshStandardMaterial; if (m.name === "dark") m.emissiveIntensity = this.dark * 0.85; } }); }
   private lampsOn(m: Model): Points {
     const g = new BufferGeometry(); g.setAttribute("position", new BufferAttribute(new Float32Array(m.lamps.flat()), 3)); g.setAttribute("which", new BufferAttribute(new Float32Array([0, 1, 2, 3]), 1));
     const p = new Points(g, new ShaderMaterial({ vertexShader: lamp.vertex, fragmentShader: lamp.fragment, uniforms: { ...this.shine, size: { value: 20 } }, transparent: true, depthWrite: false, blending: AdditiveBlending })); p.frustumCulled = false; p.renderOrder = 7; return p;
@@ -148,7 +146,7 @@ export class World {
       f.spec = c;
       if (c.model && f.model !== c.model) {
         const mine = f; mine.model = c.model;
-        void loadModel(c.model).then((m) => { if (mine.model !== c.model || this.ended) return; const o = paintedCopy(m, c.accent); mine.body.clear(); mine.lamps = this.lampsOn(m); mine.body.add(o, mine.lamps); this.windows(mine); mine.length = m.length; mine.reach = m.reach; mine.loaded = true; mine.shadeMat.uniforms["shape"]!.value = this.shapeOf(c.model!, m.root); this.ask(); }, () => undefined);
+        void loadModel(c.model).then((m) => { if (mine.model !== c.model || this.ended) return; const o = paintedCopy(m, c.accent); mine.body.clear(); mine.lamps = this.lampsOn(m); mine.body.add(o, mine.lamps); mine.length = m.length; mine.reach = m.reach; mine.loaded = true; mine.shadeMat.uniforms["shape"]!.value = this.shapeOf(c.model!, m.root); this.ask(); }, () => undefined);
       }
       f.body.rotation.set(0, 0, 0); f.body.rotation.order = "YXZ"; const a = (c.track ?? 0) * DEG; f.body.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); f.body.rotation.z = -c.pitch * DEG;
       this.draw(f.trail, [...c.trail.map(([x, y, z]): [number, number, number] => [x, y, -z]), [c.x, c.y, -c.z]], (t) => t * t * 0.9);

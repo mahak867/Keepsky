@@ -39,8 +39,6 @@ export function paintedCopy(m: Model, accent: number): Object3D {
     if (!(x instanceof Mesh)) return;
     const mat = x.material as MeshStandardMaterial;
     if (mat.name === "livery") { const own = mat.clone(); own.color.setHex(accent); x.material = own; }
-    // Its windows light up on their own.
-    if (mat.name === "dark") { const own = mat.clone(); own.emissive.setHex(0xffd7a1); own.emissiveIntensity = 0; x.material = own; }
   });
   return o;
 }
