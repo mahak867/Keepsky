@@ -46,6 +46,7 @@ shot look-03-pass light -keepsky.shot.tab flights -keepsky.shot.flight "CB 907" 
 shot look-04-pass-in-the-air dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.pass YES
 shot look-05-plane light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
 shot look-06-plane-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent full -keepsky.shot.card aircraft
+WAIT=25 shot map-rain-01 dark -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent collapsed -keepsky.shot.look map
 shot look-08-window-side light -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
 shot look-09-window-side-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 88" -keepsky.shot.detent full -keepsky.shot.card windowSide
 shot look-07-map light -keepsky.shot.tab flights -keepsky.shot.flight "VL 12" -keepsky.shot.detent half -keepsky.shot.look map
@@ -100,6 +101,12 @@ shot follow-02-airdropped-flight-light light -keepsky.shot.tab flights -keepsky.
 # "What's that plane?": the planes over you on the sky chart and the list, with made-up planes over San Francisco.
 shot sky-01-whats-that-plane dark -keepsky.shot.tab flights -keepsky.shot.sky YES
 shot sky-02-whats-that-plane-light light -keepsky.shot.tab flights -keepsky.shot.sky YES
+shot sky-08-day light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES
+shot sky-08-near light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyfar 45000
+WAIT=40 shot sky-10-glass light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail VLA12
+shot sky-10-glass-heli light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skydetail CTLIF
+shot sky-11-list light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skylist YES
+shot sky-09-rain light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skyday YES -keepsky.shot.skyrain 0.8
 # A plane's details from the sky view (the camera view needs a real camera and motion sensors, so it isn't shot here).
 shot sky-03-plane-details dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail VLA12
 shot sky-04-plane-details-light light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail VLA12
@@ -110,8 +117,8 @@ shot sky-07-list dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.s
 # The details on a known route (the whole route framed, its progress and times) scrolled to height and speed seen this
 # session, then a plane on an unknown route (its path while you watched and a heading arrow) at the top and scrolled.
 shot sky-detail-map-01-known-route-history dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail VLA12 -keepsky.shot.skydetailpart history
-shot sky-detail-map-02-unknown-route dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail DAL481
-shot sky-detail-map-03-unknown-route-history light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail DAL481 -keepsky.shot.skydetailpart history
+shot sky-detail-map-02-unknown-route dark -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail HLN481
+shot sky-detail-map-03-unknown-route-history light -keepsky.shot.tab flights -keepsky.shot.sky YES -keepsky.shot.skydetail HLN481 -keepsky.shot.skydetailpart history
 # Live page, year recap and Siri: the Live page sheet for the flight in the air with a made-up page (nothing is sent),
 # the Year in review story on its last card (the year on one card), and what Siri says and shows for the demo trip.
 shot share-01-live-page-sheet dark -keepsky.shot.tab flights -keepsky.shot.livepage YES
@@ -145,6 +152,12 @@ shot social-activity-01 dark -keepsky.shot.tab friends -keepsky.shot.feed activi
 shot social-profile-01 dark -keepsky.shot.tab friends -keepsky.shot.feed profile
 # Someone else's profile with "Report this person?" open: the same reasons as posts, for their photo, name or bio.
 shot social-profile-02-report light -keepsky.shot.tab friends -keepsky.shot.feed profile-report
+# Friends (made-up people): the list, a comparison, the Connect sheet and what comparing shares.
+shot friends-01-list dark -keepsky.shot.tab friends -keepsky.shot.friends list
+shot friends-02-compare dark -keepsky.shot.tab friends -keepsky.shot.friends compare
+shot friends-03-compare-light light -keepsky.shot.tab friends -keepsky.shot.friends compare
+shot friends-04-connect light -keepsky.shot.tab friends -keepsky.shot.friends connect
+shot friends-05-agree dark -keepsky.shot.tab friends -keepsky.shot.friends agree
 # First run: the welcome, What's new and an empty My Flights (the demo flights come back on the next launch).
 shot 18-onboard-welcome dark -keepsky.shot.launch welcome
 shot 19-onboard-whats-new light -keepsky.shot.launch whatsNew
@@ -204,6 +217,6 @@ else
 fi
 ls -l "$OUT"
 # The launch page's close-ups (web/public/early/close-*.webp): one connection, all three cards dark.
-shot close-1-weather dark -contrail.shot.tab flights -contrail.shot.flight "HY 431" -contrail.shot.detent full -contrail.shot.card outlook -contrail.shot.weather YES
-shot close-2-plane-day dark -contrail.shot.tab flights -contrail.shot.flight "HY 431" -contrail.shot.detent full -contrail.shot.card inbound
-shot close-3-guide dark -contrail.shot.tab flights -contrail.shot.flight "HY 431" -contrail.shot.detent full -contrail.shot.card airportGuide -contrail.shot.guide YES
+shot close-1-weather dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card outlook -keepsky.shot.weather YES
+shot close-2-plane-day dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card inbound
+shot close-3-guide dark -keepsky.shot.tab flights -keepsky.shot.flight "HY 431" -keepsky.shot.detent full -keepsky.shot.card airportGuide -keepsky.shot.guide YES

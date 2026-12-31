@@ -17,6 +17,7 @@
 //   pos: lat, lon, alt (ft), kt, hdg, at (ms)      ldg: best-known landing time (ms)
 //   trk: [[lat, lon], ...] the recorded track, thinned   eta: { at (ms), km } landing worked out from speed and distance
 //   div: the code of the airport it diverted to
+//   saved: true for a page the sharer's browser made once and doesn't keep up to date; it says when it was saved
 
 const CSS = String.raw`
 :root{--route:#C2187A;--sky:#0B7DA3;--ok:#1A7F4B;--warn:#9A5B00;--bad:#C62F2F;--card:#FFFFFF;--ground:#EEF1F5;--line:#D5DBE3;--muted:#5A6678;--ink:#0B1220;--tile:#0B1220;--tileInk:#FFFFFF;--sea:#DCE6F1;--land:#F8FAFC;--coast:#B4C1D1}
@@ -35,6 +36,8 @@ main{max-width:560px;margin:0 auto;padding:20px 16px 32px}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.3}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.shot{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:22px;border:1px solid var(--line)}
+.live.saved{color:var(--muted)}.live.saved::before{display:none}
 .head{display:flex;align-items:center;gap:12px}
 .badge{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--tile);color:var(--tileInk);font-size:16px;font-weight:800}
 .title{flex:1;min-width:0}
@@ -297,7 +300,7 @@ const JS = String.raw`
     $("lgEst").hidden = !(plane && !plane.live);
     var note;
     if (s.status === "cancelled") note = "The planned route. This flight is cancelled.";
-    else if (!departed(s)) note = "The planned route. The plane shows here once it takes off.";
+    else if (!departed(s)) note = s.saved ? "The planned route." : "The planned route. The plane shows here once it takes off.";
     else if (s.status === "diverted") note = s.div ? "The flight was diverted to " + s.div + "." : "The flight was diverted to another airport.";
     else if (done) note = trk.length > 1 ? "The path the plane flew." : "The route it flew.";
     else if (!plane) note = "The planned route. No position yet.";
@@ -483,6 +486,7 @@ const JS = String.raw`
     $("stale").hidden = true;
     $("updated").hidden = true;
     $("ends").hidden = true;
+    if ($("shot")) $("shot").hidden = true;
     message(s, isError);
   }
 
@@ -558,6 +562,8 @@ const JS = String.raw`
       else { text(d, lead + " " + duration(delay) + " early"); d.className = "delay ok"; }
     }
     var c = countdown(s, now);
+    // A saved page doesn't hear that the flight left or landed, so it stops counting instead of saying "now" for hours.
+    if (s.saved && / now$/.test(c)) c = "";
     text($("count"), c);
     $("count").hidden = !c;
 
@@ -597,11 +603,14 @@ const JS = String.raw`
     drawMap();
 
     var updated = num(s.updated) ? s.updated : meta.updatedAt;
-    text($("updated"), (failed ? "Couldn't refresh just now. " : "") + "Updated " + ago(updated));
+    text($("kind"), s.saved ? "Shared flight" : "Live flight");
+    $("kind").className = s.saved ? "live saved" : "live";
+    $("checks").hidden = !!s.saved;
+    text($("updated"), (failed ? "Couldn't refresh just now. " : "") + (s.saved ? "Saved " + fmt(updated, null, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + ". Times may have changed since." : "Updated " + ago(updated)));
     $("updated").className = failed ? "err" : "";
     $("updated").hidden = false;
     var quiet = meta && num(meta.updatedAt) ? now - meta.updatedAt : 0;
-    if (quiet > 30 * 60000 && !landed(s) && s.status !== "cancelled") {
+    if (!s.saved && quiet > 30 * 60000 && !landed(s) && s.status !== "cancelled") {
       text($("stale"), "No news from the sharer's phone for " + duration(quiet / 60000) + ". Times may have changed since.");
       $("stale").hidden = false;
     } else {
@@ -682,6 +691,8 @@ function sideHTML(id: string, title: string, belt: boolean): string {
   return `<div class="side" id="${id}"><h2>${title}</h2><div class="kind" data-f="kind"></div><div class="big" data-f="time"></div><div class="was" data-f="was" hidden></div><div class="muted" data-f="date"></div><dl><div><dt>Terminal</dt><dd data-f="terminal"></dd></div><div><dt>Gate</dt><dd data-f="gate"></dd></div>${beltHTML}</dl></div>`;
 }
 
+const SEALED = `<p class="muted">Encrypted on the sharer's device. The server that hosts this page can't read it.</p>`;
+
 export const pageHTML = `<!doctype html>
 <html lang="en">
 <head>
@@ -698,7 +709,7 @@ export const pageHTML = `<!doctype html>
 </head>
 <body>
 <main>
-<header class="top"><span class="mark">keepsky</span><span class="live">Live flight</span></header>
+<header class="top"><span class="mark">keepsky</span><span class="live" id="kind">Live flight</span></header>
 <section class="card msg" id="msg"><p id="msgText">Loading the flight…</p></section>
 <section class="card" id="flight" hidden>
 <div class="head"><span class="badge" id="code" aria-hidden="true"></span><div class="title"><h1 id="number"></h1><p class="muted" id="airline"></p></div><span class="pill" id="status"></span></div>
@@ -718,9 +729,9 @@ export const pageHTML = `<!doctype html>
 <p class="stale err" id="stale" hidden></p>
 <footer>
 <p id="updated" hidden></p>
-<p class="muted">This page checks for news every minute.</p>
+<p class="muted" id="checks">This page checks for news every minute.</p>
 <p class="muted" id="ends" hidden></p>
-<p class="muted">Encrypted on the sharer's device. The server that hosts this page can't read it.</p>
+${SEALED}
 <p class="muted">Map: Natural Earth.</p>
 </footer>
 </main>
@@ -728,6 +739,18 @@ export const pageHTML = `<!doctype html>
 </body>
 </html>
 `;
+
+const escaped = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+/** The same page for a share that sent a picture: on the page, and where a chat looks for a link's preview. */
+export function pageWithCard(origin: string, id: string, title: string): string {
+  const t = escaped(title), src = `/s/${id}/card`;
+  const put = (html: string, from: string, to: string) => html.replace(from, () => to);
+  let html = put(pageHTML, "<title>Live flight · Keepsky</title>", `<title>${t} · Keepsky</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Keepsky"><meta property="og:title" content="${t}"><meta property="og:description" content="Open it for the flight's times, gate and map.">
+<meta property="og:image" content="${escaped(origin)}${src}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t}"><meta name="twitter:card" content="summary_large_image">`);
+  html = put(html, '<section class="card" id="flight" hidden>', `<img class="shot" id="shot" src="${src}" width="1200" height="630" alt="${t}">\n<section class="card" id="flight" hidden>`);
+  return put(html, SEALED, `<p class="muted">The picture and its title are on the server, so that chats can show them. The other details are encrypted on the sharer's device, and the server can't read them.</p>`);
+}
 
 async function sha256Base64(text: string): Promise<string> {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
@@ -746,7 +769,7 @@ export function contentSecurityPolicy(): Promise<string> {
       `script-src 'sha256-${await sha256Base64(JS)}'`,
       `style-src 'sha256-${await sha256Base64(CSS)}'`,
       "connect-src 'self'",
-      "img-src data:",
+      "img-src 'self' data:",
       "base-uri 'none'",
       "form-action 'none'",
       "frame-ancestors 'none'",

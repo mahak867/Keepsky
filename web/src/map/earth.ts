@@ -11,7 +11,7 @@ const BASE = 2048, SHARP = { w: 5400, h: 2700, side: 1350, across: 4, down: 2 };
 /** The close-ups: the Earth 21600 points round, in squares with `edge` more points on each side so that they join. */
 const CLOSE = { w: 21_600, side: 675, edge: 2, across: 32, down: 16 }, FULL = CLOSE.side + 2 * CLOSE.edge;
 /** The pictures' edition, so that a browser never mixes ones it kept from an older one with these. */
-const EDITION = 2;
+export const EDITION = 2;
 /** How far off, in Earth's radii, the viewer stands for the sun to come out from behind the edge: it does when the middle
  *  of the night is about 15 degrees from the middle of the view. */
 const AWAY = Math.sqrt(4 * 4 - 1);

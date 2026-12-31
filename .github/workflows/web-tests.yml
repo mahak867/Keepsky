@@ -63,7 +63,7 @@ jobs:
   browsers:
     if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: web

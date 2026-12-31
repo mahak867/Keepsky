@@ -19,6 +19,8 @@ export interface Env {
   LIVE_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
   /** Where live positions come from: unset (off) or "adsbfi". Needs the source's permission for a public app. */
   PLANE_SOURCE?: string;
+  /** Where airport weather reports come from: unset (off) or "noaa", the US government's, free for any use. */
+  WEATHER_SOURCE?: string;
 }
 
 const YEAR = 400 * 86400;

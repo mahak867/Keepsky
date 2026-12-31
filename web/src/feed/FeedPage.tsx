@@ -23,7 +23,7 @@ import "./feed.css";
 const MAIN: Scope[] = ["foryou", "following", "all"];
 export default function FeedPage() {
   useScreen("Feed");
-  const me = useStore(account, (s) => s.me), off = useStore(account, (s) => s.status === "off"), unread = useStore(account, (s) => s.unread);
+  const me = useStore(account, (s) => s.me), off = useStore(account, (s) => s.status === "off"), asking = useStore(account, (s) => s.status === "unknown"), unread = useStore(account, (s) => s.unread);
   const scope = useStore(feed, (s) => s.scope), topic = useStore(feed, (s) => s.topic), l = useList(listKey(scope, topic));
   const own = useStore(flights, (s) => s.own), online = useOnline(), aside = useMedia("(min-width: 1240px)"), query = useQuery(), wants = query.get("compose"), flight = query.get("flight");
 
@@ -39,11 +39,12 @@ export default function FeedPage() {
   }, []);
   // /feed?compose=1&flight=<id> opens the composer, from a flight's own page.
   useEffect(() => {
-    if (wants !== "1") return;
+    // Until it is known who this is, a member would be asked to pick a name again.
+    if (wants !== "1" || asking) return;
     go("/feed", true);
     if (flight && !draft.get().sending) write({ flightId: flight });
     compose();
-  }, [wants, flight]);
+  }, [wants, flight, asking]);
 
   // The tabs stay in reach while scrolling, so another list starts at its own top.
   const show = (id: Scope) => { pickScope(id); scrollTo(0, 0); };
@@ -73,6 +74,7 @@ export default function FeedPage() {
               <Link to="/" className="brand phone-only"><img src="/icons/icon-180.png" alt="" width={30} height={30} />Keepsky</Link>
               <h1>Feed</h1>
               {!shut && <div className="row">
+                <span className="phone-only"><IconButton icon="users" label="Friends" size={24} onClick={() => go("/friends")} /></span>
                 <span className="feed-bell"><IconButton icon="bell" label={unread ? `Activity, ${unread > 99 ? "more than 99" : unread} new` : "Activity"} size={23} onClick={() => go("/activity")} />{unread > 0 && <span className="badge" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</span>
                 <MenuButton label={me ? `Feed account, ${me.displayName}` : "Feed account"} icon="user" items={menu} />
               </div>}
