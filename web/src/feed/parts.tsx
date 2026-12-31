@@ -104,8 +104,8 @@ export function FailureLine({ problem: p, retry, before }: { problem: Problem; r
 
 export const PostSkeleton = ({ ratio = 0.8 }: { ratio?: number }) => (
   <div className="feed-card" aria-hidden="true">
-    <div className="skeleton feed-skeleton-photo" style={{ aspectRatio: String(ratio) }} />
     <div className="feed-head"><Skeleton h={40} w={40} r="50%" /><div className="feed-skeleton-lines"><Skeleton h={12} w={132} /><Skeleton h={10} w={88} /></div></div>
+    <div className="skeleton feed-skeleton-photo" style={{ aspectRatio: String(ratio) }} />
     <div className="feed-body"><Skeleton h={12} w="80%" /><Skeleton h={12} w="46%" /></div>
   </div>
 );
@@ -127,6 +127,8 @@ export function More({ onMore, busy, problem: p, label = "Load more" }: { onMore
   return <div ref={ref} className="feed-more">{p ? <FailureLine problem={p} retry={onMore} before="More couldn't be loaded." /> : <Button kind="quiet" busy={busy} onClick={onMore}>{busy ? "Loading" : label}</Button>}</div>;
 }
 
+/** Someone's words, with their #tags in the accent colour. */
+export const Tagged = ({ text }: { text: string }) => <>{text.split(/((?<![\p{L}\p{N}_#])#[\p{L}\p{N}_]+)/u).map((x, i) => (i % 2 ? <span key={i} className="feed-tag">{x}</span> : x))}</>;
 /** At most `lines` lines, with a More button only when there is more. */
 export function Clamp({ text, lines = 4, className }: { text: string; lines?: number; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null), [open, setOpen] = useState(false), [cut, setCut] = useState(false);
@@ -142,7 +144,7 @@ export function Clamp({ text, lines = 4, className }: { text: string; lines?: nu
   }, [text, open]);
   return (
     <div className={className}>
-      <p ref={ref} className={cx("feed-caption", !open && "cut")} style={{ WebkitLineClamp: open ? undefined : lines }}>{/* Empty lines wait until it's open: a cut-off post never ends on one. */ open ? text : text.replace(/\n\s*\n/g, "\n")}</p>
+      <p ref={ref} className={cx("feed-caption", !open && "cut")} style={{ WebkitLineClamp: open ? undefined : lines }}>{/* Empty lines wait until it's open: a cut-off post never ends on one. */}<Tagged text={open ? text : text.replace(/\n\s*\n/g, "\n")} /></p>
       {(cut || open) && <button type="button" className="feed-text-btn muted" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Less" : "More"}</button>}
     </div>
   );

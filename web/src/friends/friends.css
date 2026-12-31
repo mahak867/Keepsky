@@ -1,15 +1,15 @@
-/* Friends. You are always the route colour and your friend the sky colour, as names, trails and bars. */
-.friends { --fr-me: var(--route); --fr-them: var(--sky); }
-.friends .on-dark { --fr-me: #ff4fb8; --fr-them: #4fd2ff; }
-.fr-wide { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); height: 100dvh; }
-.fr-wide > .page { height: 100dvh; overflow-y: auto; }
+/* Friends. You are always the magenta of the map's routes and your friend its cyan, as names, trails and bars. */
+.friends { --fr-me: light-dark(#a8126a, #ff7cc8); --fr-them: light-dark(#0b6484, #4fd2ff); }
+.friends .on-dark { --fr-me: #ff7cc8; --fr-them: #4fd2ff; }
+.fr-wide { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); height: calc(100dvh - var(--top)); }
+.fr-wide > .page { height: calc(100dvh - var(--top)); overflow-y: auto; }
 .fr-list { border-right: 1px solid var(--hairline); }
 .fr-title { gap: var(--s3); min-width: 0; }
 .fr-title h1 { overflow-wrap: anywhere; }
 
 .fr-group { display: grid; gap: var(--s2); }
 .fr-group > h2, .fr-both > h2 { font: 650 var(--t-body)/1.3 var(--font); }
-.fr-group > ul { display: grid; border-radius: var(--r-card); background: var(--card); border: 1px solid var(--hairline); overflow: clip; }
+.fr-group > ul { display: grid; border-radius: 22px; background: var(--gloss); border: 1px solid light-dark(transparent, #ffffff14); box-shadow: var(--gloss-edge), var(--shadow); overflow: clip; }
 .fr-group li + li { border-top: 1px solid var(--hairline); }
 .fr-friend { display: flex; align-items: center; gap: var(--s3); min-height: 72px; padding: 0 14px; color: var(--ink); text-decoration: none; min-width: 0; }
 .fr-friend > svg { flex: none; color: var(--muted); }
@@ -20,7 +20,7 @@
 .fr-text b { font-weight: 650; }
 .fr-text span { font-size: var(--t-foot); color: var(--muted); }
 .open .fr-text span { color: color-mix(in oklab, var(--muted) 60%, var(--ink)); }
-.fr-now { background: var(--route-fill); color: #fff; }
+.fr-now { background: var(--route-fill); color: var(--on-fill); }
 .fr-ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding: 14px; }
 .fr-ask-act { display: flex; gap: var(--s2); flex: 1 1 100%; }
 .fr-ask-act > * { flex: 1; }
@@ -42,7 +42,7 @@
 .fr-quiet svg { flex: none; margin-top: 1px; }
 .fr-code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); align-items: end; padding-top: var(--s4); border-top: 1px solid var(--hairline); }
 
-.fr-hero { display: grid; padding: var(--s3) var(--s5) var(--s5); border-radius: 24px; background: var(--hero-routes); overflow: clip; }
+.fr-hero { display: grid; padding: var(--s3) var(--s5) var(--s5); border-radius: 24px; background: var(--hero-routes); box-shadow: inset 0 1px 0 #ffffff38, inset 0 0 0 1px #ffffff14; overflow: clip; }
 .fr-around { position: relative; display: grid; align-items: center; aspect-ratio: 640 / 330; margin-inline: calc(var(--s5) * -1); }
 .fr-orbits { display: block; width: 100%; height: auto; padding-inline: var(--s5); transition: opacity 0.6s; }
 .fr-around.solid .fr-orbits { opacity: 0; }
@@ -69,7 +69,7 @@
 .fr-wing { display: flex; height: 12px; }
 .fr-wing i { display: block; min-width: 3px; }
 .fr-wing.fr-me { justify-content: flex-end; }
-.fr-wing.fr-me i { background: var(--route-fill); border-radius: 6px 0 0 6px; }
+.fr-wing.fr-me i { background: var(--fr-me); border-radius: 6px 0 0 6px; }
 .fr-wing.fr-them i { background: var(--fr-them); border-radius: 0 6px 6px 0; }
 .fr-both { display: grid; gap: var(--s1); }
 .fr-both p { color: color-mix(in oklab, var(--muted) 60%, var(--ink)); }

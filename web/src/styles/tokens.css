@@ -1,40 +1,54 @@
-/* Keepsky's palette and scale (docs/DESIGN.md): a navigation display. The active route is magenta, live data is
-   cyan, cautions are amber and red, everything else is quiet. In light, words are a shade deeper than the fills so
-   they read at 4.5:1 on their own tint. */
+/* Keepsky's palette and scale (docs/DESIGN.md). One accent, the blue of the mark, for what you can press and where you
+   are. Everything else is ink, grey and white, and the colour on a screen comes from what it shows: the sky in the
+   window, a photo, the Earth. Amber, green and red only ever mean something. The map and the sky chart keep their own
+   magenta and cyan (map.css, sky.css). */
 :root {
   color-scheme: light dark;
-  --route: light-dark(#b5166f, #ff4fb8);
-  --route-fill: light-dark(#c2187a, #d81b7f);
-  --route-soft: light-dark(#c2187a14, #ff4fb81f);
-  --sky: light-dark(#096a8b, #4fd2ff);
-  --sky-soft: light-dark(#0b7da31a, #4fd2ff24);
-  --ok: light-dark(#156c40, #3ccf8e);
+  --route: light-dark(#1a4ca8, #8bb7f0);
+  --route-fill: light-dark(#1a4ca8, #f3f5f8);
+  --on-fill: light-dark(#ffffff, #0a0a0c);
+  --route-soft: light-dark(#1a4ca812, #8bb7f01f);
+  --sky: light-dark(#1a4ca8, #8bb7f0);
+  --sky-soft: light-dark(#1a4ca814, #8bb7f024);
+  --like: light-dark(#c3224f, #ff7a96);
+  --sunrise: #f7dcbe;
+  --ok: light-dark(#17683f, #66cf99);
   --ok-soft: light-dark(#1a7f4b1a, #3ccf8e24);
-  --warn: light-dark(#8c5200, #ffb547);
+  --warn: light-dark(#94480a, #f1b27a);
   --warn-soft: light-dark(#9a5b001a, #ffb54724);
   --bad: light-dark(#b82a2a, #ff6b6b);
   --bad-soft: light-dark(#c62f2f1a, #ff6b6b24);
   --violet: light-dark(#6a4fc4, #a996ff);
-  --ground: light-dark(#eef1f5, #070b12);
-  --sheet: light-dark(#f5f7fa, #0b111b);
-  --card: light-dark(#ffffff, #111a27);
-  --raised: light-dark(#ffffff, #182333);
-  --line: light-dark(#d5dbe3, #223044);
-  --hairline: light-dark(#dce2ea, #1c2635);
-  --ink: light-dark(#0b1220, #f4f6fa);
-  --muted: light-dark(#5a6678, #8b98ab);
-  --gate-tile: light-dark(#0b1220, #1b2738);
-  --gate-edge: light-dark(transparent, #4fd2ff59);
-  --glass: light-dark(#ffffffd9, #111a27d1);
-  --shadow: 0 1px 2px light-dark(#0b122012, #0006), 0 8px 28px light-dark(#0b122014, #0007);
-  --lift: 0 2px 6px light-dark(#0b12201f, #0008), 0 18px 48px light-dark(#0b122026, #000a);
+  --ground: light-dark(#eef1f5, #050506);
+  --sheet: light-dark(#f4f6f8, #0a0a0c);
+  --card: light-dark(#ffffff, #141417);
+  --raised: light-dark(#ffffff, #1e1e22);
+  --line: light-dark(#d3d9e1, #35353b);
+  --hairline: light-dark(#e1e6ec, #26262b);
+  --ink: light-dark(#0c0d0f, #f3f5f8);
+  --muted: light-dark(#566070, #a9aeb8);
+  --gate-tile: light-dark(#0c0d0f, #1f2228);
+  --gate-edge: light-dark(transparent, #30353d);
+  --glass: light-dark(#ffffffe0, #16181cdb);
+  --shadow: 0 1px 2px light-dark(#141c2d0f, #00000080), 0 6px 18px light-dark(#141c2d12, #00000059);
+  --lift: 0 2px 5px light-dark(#141c2d14, #0000008c), 0 18px 44px light-dark(#141c2d24, #0000008c);
+  /* Black gloss: polished glass over black, lit along its top edge. For cards and the dock, never one inside another. */
+  --gloss: linear-gradient(180deg, light-dark(var(--card), #1c1c20c7), light-dark(var(--card), #0a0a0ceb));
+  --gloss-line: light-dark(#d9dfe7, #ffffff14);
+  --gloss-edge: inset 0 1px 0 light-dark(#ffffff, #ffffff38), inset 0 -1px 0 light-dark(#0b12200a, #000000d9);
+  --gloss-drop: 0 20px 40px -10px light-dark(#141c2d33, #000000d9);
+  /* What sits on a pane of gloss: a tint, not a second pane. */
+  --chip: light-dark(#0b12200d, #ffffff12);
+  --chip-line: light-dark(#0b122014, #ffffff1f);
+  /* A pressable surface catches light along its top edge. */
+  --edge: inset 0 1px 0 light-dark(#ffffff3d, #ffffff29);
 
-  /* Hero cards keep their own dark colours in both appearances. */
-  --hero-logbook: radial-gradient(120% 140% at 100% 100%, #0e5a66 0%, #0a3442 46%, #041422 100%);
-  --hero-delays: radial-gradient(120% 140% at 100% 100%, #b8530f 0%, #7a2a08 44%, #2b0b04 100%);
-  --hero-aircraft: radial-gradient(120% 140% at 100% 100%, #8e1f6a 0%, #4e1648 46%, #1a0820 100%);
-  --hero-routes: radial-gradient(120% 140% at 100% 100%, #23407a 0%, #13254a 46%, #05101f 100%);
-  --hero-airports: radial-gradient(120% 140% at 100% 100%, #17613e 0%, #0d3a25 46%, #06180f 100%);
+  /* Hero cards are black gloss in both appearances, each with its own light in one corner. */
+  --hero-logbook: radial-gradient(90% 80% at 92% 0%, #3f7bc466, transparent 70%), linear-gradient(180deg, #1d1f26, #0a0a0c);
+  --hero-delays: radial-gradient(90% 80% at 92% 0%, #c8703a59, transparent 70%), linear-gradient(180deg, #201d1c, #0a0a0c);
+  --hero-aircraft: radial-gradient(90% 80% at 92% 0%, #7f97c44d, transparent 70%), linear-gradient(180deg, #1d1e23, #0a0a0c);
+  --hero-routes: radial-gradient(90% 80% at 92% 0%, #2a5aa866, transparent 70%), linear-gradient(180deg, #1c1e26, #0a0a0c);
+  --hero-airports: radial-gradient(90% 80% at 92% 0%, #33705a66, transparent 70%), linear-gradient(180deg, #1b201f, #0a0a0c);
   --hero-ink: #ffffff;
   --hero-ink-2: #ffffffc2;
 
@@ -42,19 +56,24 @@
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
   --r-card: 18px; --r-ctl: 12px;
   --font: -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --round: ui-rounded, "SF Pro Rounded", "Nunito Variable", var(--font);
+  /* The mark's own letters, for names, codes and figures. */
+  --round: "Hanken Grotesk", var(--font);
   --t-caption: 0.75rem; --t-foot: 0.8125rem; --t-body: 0.9375rem; --t-title: 1.125rem; --t-page: 1.75rem;
 
   --snappy: 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
   --smooth: 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --tabbar: calc(76px + env(safe-area-inset-bottom));
-  --rail: 232px;
+  /* A light spring, for things that lift. */
+  --spring: 520ms linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  /* What the dock covers at the foot of a page, and the bar along the top of a computer's. */
+  --dock: calc(104px + env(safe-area-inset-bottom));
+  --top: 0px;
 }
+@media (min-width: 1000px) { :root { --top: 64px; } }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-contrast: more) {
   :root {
-    --route-fill: light-dark(#a3126a, #c2187a);
+    --route: light-dark(#123a86, #b4d1f8); --sky: light-dark(#123a86, #b4d1f8); --route-fill: light-dark(#123a86, #b4d1f8);
     --line: light-dark(#9aa5b4, #4a5d78); --hairline: light-dark(#9aa5b4, #4a5d78);
     --muted: light-dark(#38424f, #c3ccd8);
   }

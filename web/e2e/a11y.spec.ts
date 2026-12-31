@@ -17,3 +17,29 @@ for (const scheme of ["light", "dark"] as const) for (const [name, path] of PAGE
     expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`)).toEqual([]);
   });
 }
+
+for (const scheme of ["light", "dark"] as const) test(`an open flight and its pass, ${scheme}`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("link", { name: /VL 12/ }).first().click();
+  for (const step of ["flight", "pass"]) {
+    if (step === "pass") await page.getByRole("button", { name: /^Keepsake pass/ }).click();
+    await page.waitForTimeout(900);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
+    expect(violations.map((v) => `${step}, ${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`)).toEqual([]);
+  }
+});
+
+// The page takes the colour of the sky outside, so its words are checked under each one.
+for (const scheme of ["light", "dark"] as const) test(`an open flight by day, sunrise, dusk and night, ${scheme}`, async ({ page }) => {
+  await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+  for (const time of ["14:40", "11:20", "10:00", "04:00"]) {
+    await page.clock.setFixedTime(`2026-12-25T${time}:00Z`);
+    await page.goto("/");
+    await page.getByRole("link", { name: /VL 12/ }).first().click();
+    await expect(page.locator(".open-sky")).toBeAttached();
+    await page.waitForTimeout(600);
+    const { violations } = await new AxeBuilder({ page }).include("[data-flight]").withRules(["color-contrast"]).analyze();
+    expect(violations.flatMap((v) => v.nodes.slice(0, 6).map((n) => `${time} ${n.target.join(" ")} ${n.any[0]?.message ?? ""}`))).toEqual([]);
+  }
+});

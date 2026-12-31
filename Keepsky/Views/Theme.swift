@@ -1,8 +1,9 @@
 import SwiftUI
 import UIKit
 
-/// Visual language: an airliner's navigation display. The active route is drawn in the magenta
-/// that flight-management systems use for it; everything else stays quiet and legible.
+/// Visual language: the view from a window seat. One accent, the blue of the Keepsky mark, for what you can press and
+/// where you are; everything else is ink, grey and white, and colour comes from what a screen shows. Amber, green and
+/// red only ever mean something. Routes on a map keep the magenta that flight-management systems use for them.
 enum Theme {
     static func dyn(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
@@ -17,23 +18,24 @@ enum Theme {
         })
     }
 
-    static let route = dyn(0xC2187A, 0xFF4FB8)      // FMS magenta
-    /// Magenta for filled buttons and badges that carry white text. Bright `route` stays for lines, icons and text;
-    /// white on it is only 3.0:1 in dark mode. White on this: light 5.7:1, dark 4.8:1 (Increase Contrast 7.4:1, 5.7:1).
-    static let routeFill = dyn(0xC2187A, 0xD81B7F, highContrast: 0xA3126A, 0xC2187A)
-    static let sky = dyn(0x0B7DA3, 0x4FD2FF)        // altitude / live data cyan
-    static let ok = dyn(0x1A7F4B, 0x3CCF8E)
-    static let warn = dyn(0x9A5B00, 0xFFB547)  // light: 5.4:1 on white, 4.8:1 on ground (WCAG AA for small text)
-    static let bad = dyn(0xC62F2F, 0xFF6B6B)
-    static let card = dyn(0xFFFFFF, 0x111A27)
-    static let ground = dyn(0xEEF1F5, 0x070B12)
+    static let route = dyn(0x1A4CA8, 0x8BB7F0, highContrast: 0x123A86, 0xB4D1F8)
+    /// The line of a route on a map: FMS magenta, which no map colour comes near.
+    static let mapLine = dyn(0xC2187A, 0xFF4FB8)
+    /// The accent for filled buttons and badges that carry white text. The dark `route` is too light for that.
+    /// White on this: light 8.1:1, dark 5.6:1.
+    static let routeFill = dyn(0x1A4CA8, 0x2E63C6, highContrast: 0x123A86, 0x24509F)
+    static let sky = route                          // altitude and live data
+    static let ok = dyn(0x17683F, 0x66CF99)
+    static let warn = dyn(0x94480A, 0xF1B27A)
+    static let bad = dyn(0xB82A2A, 0xFF6B6B)
+    static let card = dyn(0xFFFFFF, 0x141417)
+    static let ground = dyn(0xEEF1F5, 0x050506)
     // Increase Contrast: darker (light mode) or brighter (dark mode) secondary text and dividers.
-    static let line = dyn(0xD5DBE3, 0x223044, highContrast: 0x9AA5B4, 0x4A5D78)
-    static let muted = dyn(0x5A6678, 0x8B98AB, highContrast: 0x38424F, 0xC3CCD8)
-    /// Gate tile: near-black on light; in dark mode a raised navy tile with a cyan edge (`GateBadge`), so it stands
-    /// apart from the cards without the glare of a white block at night.
-    /// Contrast of `gateInk` on `gateTile`: light 0xFFFFFF on 0x0B1220 = 18.8:1; dark 0xFFFFFF on 0x1B2738 = 15.1:1.
-    static let gateTile = dyn(0x0B1220, 0x1B2738)
+    static let line = dyn(0xD3D9E1, 0x35353B, highContrast: 0x9AA5B4, 0x5D6878)
+    static let muted = dyn(0x566070, 0xA9AEB8, highContrast: 0x38424F, 0xC3CCD8)
+    /// Gate tile: near-black on light; in dark mode a raised tile with a pale edge (`GateBadge`), so it stands apart
+    /// from the cards without the glare of a white block at night. White on it is over 14:1 in both.
+    static let gateTile = dyn(0x0C0D0F, 0x262A31)
     static let gateInk = dyn(0xFFFFFF, 0xFFFFFF)
 
     static func color(for phase: FlightPhase, delay: Int) -> Color {
@@ -55,6 +57,64 @@ extension UIColor {
     convenience init(hex: UInt32) {
         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
     }
+}
+
+// MARK: - Black gloss
+
+/// Black unless someone picks light, or asks to follow the iPhone. The same choice as on the website.
+enum Appearance: String, CaseIterable, Identifiable {
+    case black, light, automatic
+    static let key = "look.appearance"
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .black: return String(localized: "Black")
+        case .light: return String(localized: "Light")
+        case .automatic: return String(localized: "Automatic")
+        }
+    }
+    /// Screenshot runs pick light or dark on the simulator, so they aren't overridden.
+    var scheme: ColorScheme? {
+        guard !ScreenshotScenario.isActive else { return nil }
+        switch self {
+        case .black: return .dark
+        case .light: return .light
+        case .automatic: return nil
+        }
+    }
+}
+
+/// One pane of polished black glass: lit along its top edge, darker at the foot. For cards and the dock only, and
+/// never one inside another; what sits on it is a tint. In light it is a plain white card.
+private struct GlossPane: ViewModifier {
+    var corner: CGFloat
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: corner, style: .continuous)
+        content
+            .background {
+                if scheme == .dark {
+                    shape.fill(LinearGradient(colors: [Color(UIColor(hex: 0x1C1C20)), Color(UIColor(hex: 0x0A0A0C))], startPoint: .top, endPoint: .bottom))
+                } else {
+                    shape.fill(Theme.card)
+                }
+            }
+            .overlay {
+                if scheme == .dark {
+                    shape.strokeBorder(LinearGradient(stops: [.init(color: .white.opacity(contrast == .increased ? 0.6 : 0.3), location: 0),
+                                                              .init(color: .white.opacity(contrast == .increased ? 0.4 : 0.1), location: 0.12),
+                                                              .init(color: .white.opacity(contrast == .increased ? 0.4 : 0.07), location: 1)],
+                                                      startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+}
+
+extension View {
+    func gloss(_ corner: CGFloat) -> some View { modifier(GlossPane(corner: corner)) }
 }
 
 // MARK: - Components
@@ -80,7 +140,7 @@ struct Card<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .gloss(22)
     }
 }
 

@@ -48,6 +48,7 @@ struct FlightFeedView: View {
     /// The profile pushed from a post's author or the account menu (FeedProfileView.swift).
     @State private var profileFor: FeedAuthor?
     @Environment(\.openURL) private var openURL
+    @Environment(\.shell) private var shell
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// What to do once a display name is set (a like or a follow tapped before there was an account).
     @State private var afterName: (() -> Void)?
@@ -127,8 +128,16 @@ struct FlightFeedView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if isAvailable { FeedActivityButton { showsActivity = true } }
                 }
+                if shell.isShell {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { shell.openFriends() } label: { Image(systemName: "person.2") }
+                            .accessibilityLabel(Text("Friends"))
+                            .accessibilityIdentifier("tab.friends")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
-                    if isAvailable {
+                    // In the shell the dock's + does this.
+                    if isAvailable && !shell.isShell {
                         Button { composing = true } label: {
                             Image(systemName: "plus.circle.fill").font(.title3).foregroundStyle(Theme.route)
                         }
@@ -485,9 +494,8 @@ struct FeedPostCard: View {
                 .padding(.bottom, 4)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Self.corner, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: Self.corner, style: .continuous).strokeBorder(Theme.hairline, lineWidth: 0.5))
+        .gloss(Self.corner)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("feed.post.\(post.id)")
     }
@@ -859,7 +867,7 @@ enum FeedTime {
 // MARK: - Photos
 
 /// One post's photo: the server's feed copy or full photo (FeedRemoteImage), a photo just posted in local mode, or a
-/// drawn sample for screenshots.
+/// sample picture for screenshots.
 struct FeedPhotoView: View {
     let photo: FeedPhoto
     let postID: String
@@ -1110,9 +1118,9 @@ struct FeedComposer: View {
         }
     }
 
-    /// The composer's screenshot: a drawn photo, the newest flight and a caption, as if just filled in.
+    /// The composer's screenshot: a sample photo, the newest flight and a caption, as if just filled in.
     @MainActor private func fillForScreenshot() {
-        let renderer = ImageRenderer(content: SampleFlightArt(index: 3).frame(width: 800, height: 600))
+        let renderer = ImageRenderer(content: SampleFlightArt(index: 0).frame(width: 800, height: 600))
         renderer.scale = 1
         if let image = renderer.cgImage { try? upload.use(cgImage: image) }
         caption = String(localized: "Golden hour somewhere over the Bay of Bengal.")

@@ -8,9 +8,9 @@ import UIKit
 /// Original to Keepsky; see docs/DESIGN.md.
 extension Theme {
     /// Sheet surface that sits over the full-screen map.
-    static let sheet = dyn(0xF5F7FA, 0x0B111B)
+    static let sheet = dyn(0xF4F6F8, 0x070708)
     /// Hairline separators on the sheet.
-    static let hairline = dyn(0xDCE2EA, 0x1C2635)
+    static let hairline = dyn(0xE1E6EC, 0x26262B)
     /// Premium accent for small labels and highlights.
     static let gold = dyn(0x8A6414, 0xE8C27A)
     /// Big secondary numerals (countdown gutter).
@@ -23,22 +23,22 @@ extension Theme {
 
         var colors: [Color] {
             switch self {
-            case .logbook:  return [Color(hex: 0x041422), Color(hex: 0x0A3442), Color(hex: 0x0E5A66)]
-            case .delays:   return [Color(hex: 0x2B0B04), Color(hex: 0x7A2A08), Color(hex: 0xB8530F)]
-            case .aircraft: return [Color(hex: 0x1A0820), Color(hex: 0x4E1648), Color(hex: 0x8E1F6A)]
-            case .sky:      return [Color(hex: 0xE4ECF6), Color(hex: 0xEDE6F4), Color(hex: 0xF7E9EF)]
-            case .routes:   return [Color(hex: 0x05101F), Color(hex: 0x13254A), Color(hex: 0x23407A)]
-            case .airports: return [Color(hex: 0x06180F), Color(hex: 0x0D3A25), Color(hex: 0x17613E)]
+            case .logbook:  return [Color(hex: 0x133B86), Color(hex: 0x1A4CA8), Color(hex: 0x3F7BC4)]
+            case .delays:   return [Color(hex: 0x2B2F3A), Color(hex: 0x5B3A33), Color(hex: 0xA85F36)]
+            case .aircraft: return [Color(hex: 0x0F1420), Color(hex: 0x1D2B47), Color(hex: 0x33507F)]
+            case .sky:      return [Color(hex: 0xDCE8F6), Color(hex: 0xE9EFF6), Color(hex: 0xF8E9D9)]
+            case .routes:   return [Color(hex: 0x0D1A33), Color(hex: 0x16356F), Color(hex: 0x2A5AA8)]
+            case .airports: return [Color(hex: 0x10231D), Color(hex: 0x1C4637), Color(hex: 0x33705A)]
             }
         }
 
         /// Accent used for the glow corner and the button tint.
         var glow: Color {
             switch self {
-            case .logbook:  return Color(hex: 0x4FD2FF)
+            case .logbook:  return Color(hex: 0xBFD8F8)
             case .delays:   return Color(hex: 0xFFB547)
-            case .aircraft: return Color(hex: 0xFF4FB8)
-            case .sky:      return Color(hex: 0xC2187A)
+            case .aircraft: return Color(hex: 0x8BB7F0)
+            case .sky:      return Color(hex: 0x1A4CA8)
             case .routes:   return Color(hex: 0x8FB4FF)
             case .airports: return Color(hex: 0x3CCF8E)
             }
@@ -89,7 +89,7 @@ struct HeroCard<Content: View>: View {
         .background { HeroBackground(style: style) }
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
-            .strokeBorder(style.isLight ? Color.black.opacity(0.06) : Color.white.opacity(0.10), lineWidth: 1))
+            .strokeBorder(style.isLight ? Color.black.opacity(0.06) : Color.white.opacity(0.14), lineWidth: 1))
         .sheet(item: $shareImage) { item in
             ActivitySheet(items: [item.image, item.title]).presentationDetents([.medium, .large])
         }
@@ -131,22 +131,31 @@ struct ShareableImage: Identifiable {
 /// diagonal "contrail" streak. MeshGradient on iOS 18+.
 struct HeroBackground: View {
     var style: Theme.Hero
+    @Environment(\.colorScheme) private var scheme
+
+    /// In black the card is black glass, and its own colour stays only as light in the top corner.
+    private var black: Bool { scheme == .dark && !style.isLight }
 
     var body: some View {
         let c = style.colors
         ZStack {
-            if #available(iOS 18.0, *) {
-                MeshGradient(width: 3, height: 3, points: [
-                    [0, 0], [0.5, 0], [1, 0],
-                    [0, 0.5], [0.62, 0.45], [1, 0.5],
-                    [0, 1], [0.5, 1], [1, 1]
-                ], colors: [c[0], c[0], c[1], c[0], c[1], c[2], c[1], c[2], c[2]])
+            if black {
+                LinearGradient(colors: [Color(hex: 0x1D1F26), Color(hex: 0x0A0A0C)], startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [c[2].opacity(0.5), .clear], center: .topTrailing, startRadius: 0, endRadius: 300)
             } else {
-                LinearGradient(colors: c, startPoint: .topLeading, endPoint: .bottomTrailing)
+                if #available(iOS 18.0, *) {
+                    MeshGradient(width: 3, height: 3, points: [
+                        [0, 0], [0.5, 0], [1, 0],
+                        [0, 0.5], [0.62, 0.45], [1, 0.5],
+                        [0, 1], [0.5, 1], [1, 1]
+                    ], colors: [c[0], c[0], c[1], c[0], c[1], c[2], c[1], c[2], c[2]])
+                } else {
+                    LinearGradient(colors: c, startPoint: .topLeading, endPoint: .bottomTrailing)
+                }
+                RadialGradient(colors: [style.glow.opacity(style.isLight ? 0.18 : 0.32), .clear],
+                               center: .topTrailing, startRadius: 0, endRadius: 260)
             }
-            RadialGradient(colors: [style.glow.opacity(style.isLight ? 0.18 : 0.32), .clear],
-                           center: .topTrailing, startRadius: 0, endRadius: 260)
-            ContrailStreak().stroke(style.glow.opacity(style.isLight ? 0.10 : 0.14), lineWidth: 1.2)
+            ContrailStreak().stroke(style.glow.opacity(style.isLight || black ? 0.10 : 0.14), lineWidth: 1.2)
         }
         .accessibilityHidden(true)
     }
@@ -369,6 +378,8 @@ struct CountdownGutterView: View {
 struct SheetHeader: View {
     var title: String
     var subtitle: String?
+    /// Search for a flight and add it.
+    var onAdd: (() -> Void)?
     var onShare: (() -> Void)?
     var onProfile: (() -> Void)?
 
@@ -383,6 +394,16 @@ struct SheetHeader: View {
             Spacer(minLength: 8)
             KeepskyGlassGroup(spacing: 10) {
                 HStack(spacing: 10) {
+                    if let onAdd {
+                        Button(action: onAdd) {
+                            Image(systemName: "plus").font(.title3.weight(.medium)).frame(width: 48, height: 48)
+                        }
+                        .buttonStyle(.plain)
+                        .keepskyGlass(in: Circle(), interactive: true)
+                        .accessibilityLabel("Search and add a flight")
+                        .accessibilityIdentifier("shell.search")
+                        .accessibilityShowsLargeContentViewer { Label("Search and add a flight", systemImage: "plus") }
+                    }
                     if let onShare {
                         Button(action: onShare) {
                             Image(systemName: "square.and.arrow.up").font(.title3.weight(.medium)).frame(width: 48, height: 48)
@@ -428,6 +449,9 @@ extension EnvironmentValues {
 struct ShellActions {
     var openSettings: () -> Void = {}
     var openSearch: () -> Void = {}
+    /// Friends, one tap from the feed.
+    var openFriends: () -> Void = {}
+    var openFlights: () -> Void = {}
     /// Flights the backdrop map should draw for the current section.
     var showOnMap: ([Flight]) -> Void = { _ in }
     /// True when the screen is hosted in the map-first shell (iPhone); false in the iPad split view.

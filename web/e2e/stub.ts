@@ -23,6 +23,7 @@ export async function stubFeed(page: Page, signedIn: boolean, plan?: object): Pr
 
 /** The test computers have no graphics chip, where the app leaves its 3D out. This asks for it all the same. */
 export const with3D = (page: Page) => page.addInitScript(() => {
+  try { sessionStorage.setItem("keepsky.graphics", "yes"); } catch { /* a page of its own */ }
   const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, how?: object) => RenderingContext | null;
   HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, how?: object) {
     const gl = real.call(this, kind, how && { ...how, failIfMajorPerformanceCaveat: false });

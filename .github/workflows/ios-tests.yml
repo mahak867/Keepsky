@@ -158,13 +158,19 @@ jobs:
       - name: Build and test KeepskyMac
         run: |
           python3 tools/gen_xcodeproj.py --with-mac
+          # LookTests holds the app's window up for a picture of the real screen (see testTheWindowDraws).
+          ( while sleep 1; do find "$HOME/Library/Containers" "${TMPDIR:-/tmp}" -name mac-hold 2>/dev/null | while read -r f; do screencapture -x -t jpg "${TMPDIR:-/tmp}/mac-screen.jpg"; rm -f "$f"; done || true; done ) &
+          camera=$!
           status=0
           xcodebuild test \
             -project Keepsky.xcodeproj \
             -scheme KeepskyMac \
             -destination 'platform=macOS,arch=arm64' \
             CODE_SIGNING_ALLOWED=NO > mac.log 2>&1 || status=$?
+          kill "$camera" 2>/dev/null || true
           grep -E 'error:|Test Case .* failed|Executed [0-9]+ test|TEST (SUCCEEDED|FAILED)|BUILD (SUCCEEDED|FAILED)' mac.log || tail -n 50 mac.log
+          # The pictures the tests drew (KeepskyMacTests/LookTests.swift), for tools that can read logs only.
+          find "$HOME/Library/Containers" "${TMPDIR:-/tmp}" -name 'mac-*.jpg' 2>/dev/null | while read -r f; do echo "=====BEGIN $(basename "$f")====="; base64 -i "$f" | fold -w 20000; echo "=====END $(basename "$f")====="; done || true
           echo "Mac test cases passed: $(grep -cE "Test [Cc]ase .*(passed|succeeded)" mac.log || true)"
           if [ $status -ne 0 ]; then
             echo "---- failing tests ----"
