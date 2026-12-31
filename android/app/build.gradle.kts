@@ -9,19 +9,19 @@ plugins {
 fun prop(name: String): String = providers.gradleProperty(name).orNull.orEmpty()
 
 android {
-    namespace = "app.contrail"
+    namespace = "app.keepsky"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = prop("contrail.applicationId")
+        applicationId = prop("keepsky.applicationId")
         minSdk = 26
         targetSdk = 36
-        versionCode = prop("contrail.versionCode").toInt()
-        versionName = prop("contrail.versionName")
+        versionCode = prop("keepsky.versionCode").toInt()
+        versionName = prop("keepsky.versionName")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "SERVER_URL", "\"${prop("contrail.serverUrl")}\"")
-        buildConfigField("String", "PRODUCT_MONTHLY", "\"${prop("contrail.productMonthly")}\"")
-        buildConfigField("String", "PRODUCT_YEARLY", "\"${prop("contrail.productYearly")}\"")
+        buildConfigField("String", "SERVER_URL", "\"${prop("keepsky.serverUrl")}\"")
+        buildConfigField("String", "PRODUCT_MONTHLY", "\"${prop("keepsky.productMonthly")}\"")
+        buildConfigField("String", "PRODUCT_YEARLY", "\"${prop("keepsky.productYearly")}\"")
     }
 
     signingConfigs {
@@ -34,13 +34,13 @@ android {
             keyPassword = "android"
         }
         // The Play upload key stays with the owner (see RELEASE.md). Nothing about it is in the repository.
-        val upload = System.getenv("CONTRAIL_UPLOAD_STORE")
+        val upload = System.getenv("KEEPSKY_UPLOAD_STORE")
         if (!upload.isNullOrBlank()) {
             create("upload") {
                 storeFile = file(upload)
-                storePassword = System.getenv("CONTRAIL_UPLOAD_STORE_PASSWORD")
-                keyAlias = System.getenv("CONTRAIL_UPLOAD_KEY_ALIAS")
-                keyPassword = System.getenv("CONTRAIL_UPLOAD_KEY_PASSWORD")
+                storePassword = System.getenv("KEEPSKY_UPLOAD_STORE_PASSWORD")
+                keyAlias = System.getenv("KEEPSKY_UPLOAD_KEY_ALIAS")
+                keyPassword = System.getenv("KEEPSKY_UPLOAD_KEY_PASSWORD")
             }
         }
     }

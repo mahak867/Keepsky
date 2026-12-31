@@ -1,16 +1,16 @@
-# Contrail for Android
+# Keepsky for Android
 
-The Android version of Contrail: your flights on a globe, alerts, a passport of where you have been, and the flight feed.
-It is written in Kotlin with Jetpack Compose and runs on Android 8.0 (API 26) and newer. The iPhone app in `../Contrail`
+The Android version of Keepsky: your flights on a globe, alerts, a passport of where you have been, and the flight feed.
+It is written in Kotlin with Jetpack Compose and runs on Android 8.0 (API 26) and newer. The iPhone app in `../Keepsky`
 is the reference for what it does, and `../backend` is the server for the feed and Premium.
 
 ## What is where
 
 - `core/`: everything that isn't Android. Flights, alerts, delay forecast, feed, plans, dates and map maths, with unit
   tests that run on any computer.
-- `app/src/main/kotlin/app/contrail/ui/`: the screens. They know nothing of Android itself: what they need from the
+- `app/src/main/kotlin/app/keepsky/ui/`: the screens. They know nothing of Android itself: what they need from the
   phone goes through `ui/kit/Device.kt`. `ui/AppShell.kt` holds the tabs and the way between screens.
-- `app/src/main/kotlin/app/contrail/platform/`: what only a phone can do.
+- `app/src/main/kotlin/app/keepsky/platform/`: what only a phone can do.
   - `Graph.kt` builds the stores and connects them.
   - `Stores.kt`: files, secrets (encrypted with a key in the phone's key store) and the connection.
   - `Alerts.kt`: notifications, and reminders set with the alarm clock.
@@ -50,16 +50,16 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 .\gradlew.bat :app:lintDebug
 ```
 
-The debug app is called `xyz.mahakf.contrail.debug`, so it installs beside the one from Google Play.
+The debug app is called `xyz.mahakf.keepsky.debug`, so it installs beside the one from Google Play.
 
 ## See it working without any key
 
-Open Contrail and pick the sample trip on the first pages, or turn on sample trips in Settings. Without a server address
+Open Keepsky and pick the sample trip on the first pages, or turn on sample trips in Settings. Without a server address
 the feed then shows invented posts too. Everything made up is marked as a sample.
 
 - **Real flights** need a flight-data key: Settings > Flight data. It is kept encrypted on the phone.
-- **The real feed and Premium** need a Contrail server. Put its address in `gradle.properties` as `contrail.serverUrl`,
-  pass it for one build with `-Pcontrail.serverUrl=https://...`, or type it in Settings.
+- **The real feed and Premium** need a Keepsky server. Put its address in `gradle.properties` as `keepsky.serverUrl`,
+  pass it for one build with `-Pkeepsky.serverUrl=https://...`, or type it in Settings.
 
 Debug builds also ask adsb.fi where a plane is. Its data is for personal, non-commercial use, so release builds don't.
 
@@ -70,8 +70,8 @@ removes the app afterwards, and the pictures with it, so to keep them run it by 
 
 ```powershell
 .\gradlew.bat :app:installDebug :app:installDebugAndroidTest
-adb shell am instrument -w xyz.mahakf.contrail.debug.test/androidx.test.runner.AndroidJUnitRunner
-adb pull /sdcard/Android/data/xyz.mahakf.contrail.debug/files/shots
+adb shell am instrument -w xyz.mahakf.keepsky.debug.test/androidx.test.runner.AndroidJUnitRunner
+adb pull /sdcard/Android/data/xyz.mahakf.keepsky.debug/files/shots
 ```
 
 `adb` is in `%LOCALAPPDATA%\Android\Sdk\platform-tools`. The run worked when it ends with `OK`; the command itself

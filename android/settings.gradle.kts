@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "contrail-android"
+rootProject.name = "keepsky-android"
 include(":core", ":app")

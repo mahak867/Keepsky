@@ -1,4 +1,4 @@
-# Putting Contrail on Google Play
+# Putting Keepsky on Google Play
 
 This is for the owner of the app. Everything here that needs a password, a payment or a yes is yours to do.
 
@@ -29,7 +29,7 @@ Google keeps the key the app is really signed with ("Play App Signing", on by de
 second key, the upload key. Make it once, on your own computer:
 
 ```powershell
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "$HOME\contrail-upload.jks" -alias upload -keyalg RSA -keysize 4096 -validity 10000
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "$HOME\keepsky-upload.jks" -alias upload -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 It asks for a password and a name. Choose a long password and put it in your password manager.
@@ -41,16 +41,16 @@ It asks for a password and a name. Choose a long password and put it in your pas
 
 ## 3. Build the file for Google
 
-Raise the version in `gradle.properties` first. `contrail.versionCode` has to be higher than every one uploaded before
-(1, 2, 3 ...). `contrail.versionName` is what people see. Also set `contrail.serverUrl` to your server's address.
+Raise the version in `gradle.properties` first. `keepsky.versionCode` has to be higher than every one uploaded before
+(1, 2, 3 ...). `keepsky.versionName` is what people see. Also set `keepsky.serverUrl` to your server's address.
 
-The first upload fixes `contrail.applicationId` (`xyz.mahakf.contrail`) **for good**. Change it before that or never.
+The first upload fixes `keepsky.applicationId` (`xyz.mahakf.keepsky`) **for good**. Change it before that or never.
 
 ```powershell
-$env:CONTRAIL_UPLOAD_STORE = "$HOME\contrail-upload.jks"
-$env:CONTRAIL_UPLOAD_KEY_ALIAS = "upload"
-$env:CONTRAIL_UPLOAD_STORE_PASSWORD = Read-Host "Password"
-$env:CONTRAIL_UPLOAD_KEY_PASSWORD = $env:CONTRAIL_UPLOAD_STORE_PASSWORD
+$env:KEEPSKY_UPLOAD_STORE = "$HOME\keepsky-upload.jks"
+$env:KEEPSKY_UPLOAD_KEY_ALIAS = "upload"
+$env:KEEPSKY_UPLOAD_STORE_PASSWORD = Read-Host "Password"
+$env:KEEPSKY_UPLOAD_KEY_PASSWORD = $env:KEEPSKY_UPLOAD_STORE_PASSWORD
 .\gradlew.bat :app:bundleRelease
 ```
 
@@ -62,23 +62,23 @@ add these under Settings > Secrets and variables > Actions, typed by you:
 
 | Secret | What goes in |
 | --- | --- |
-| `CONTRAIL_UPLOAD_STORE_BASE64` | The `.jks` file as text: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\contrail-upload.jks"))` |
-| `CONTRAIL_UPLOAD_STORE_PASSWORD` | The password |
-| `CONTRAIL_UPLOAD_KEY_ALIAS` | `upload` |
-| `CONTRAIL_UPLOAD_KEY_PASSWORD` | The same password, unless you chose another for the key |
+| `KEEPSKY_UPLOAD_STORE_BASE64` | The `.jks` file as text: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\keepsky-upload.jks"))` |
+| `KEEPSKY_UPLOAD_STORE_PASSWORD` | The password |
+| `KEEPSKY_UPLOAD_KEY_ALIAS` | `upload` |
+| `KEEPSKY_UPLOAD_KEY_PASSWORD` | The same password, unless you chose another for the key |
 
-A release workflow then has to write the first one to a file and set `CONTRAIL_UPLOAD_STORE` to that file's path. There
+A release workflow then has to write the first one to a file and set `KEEPSKY_UPLOAD_STORE` to that file's path. There
 is no such workflow yet.
 
 ## 4. In the Play Console
 
-1. **Create app**: name Contrail, type App. Choose **Free**: the subscriptions are inside it, and a paid app can't be changed
+1. **Create app**: name Keepsky, type App. Choose **Free**: the subscriptions are inside it, and a paid app can't be changed
    back.
 2. **Subscriptions** (Monetize with Play > Products > Subscriptions): make `premium_monthly` with one monthly base plan and
    `premium_yearly` with one yearly base plan, both renewing by themselves, and set the prices. The names have to match
    `gradle.properties` and the server's `GOOGLE_PRODUCT_MONTHLY` and `GOOGLE_PRODUCT_YEARLY`. You may have to upload a
    first file before Google lets you add them.
-3. **The server** needs `GOOGLE_PACKAGE` set to `xyz.mahakf.contrail` and a Google service account that may read and
+3. **The server** needs `GOOGLE_PACKAGE` set to `xyz.mahakf.keepsky` and a Google service account that may read and
    acknowledge purchases, stored as the secret `GOOGLE_SERVICE_ACCOUNT`. The app never acknowledges a purchase itself.
    Google refunds one that the server hasn't acknowledged within three days, so buy one as a tester and look before you
    launch.

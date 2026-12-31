@@ -48,7 +48,7 @@ jobs:
         run: ./gradlew :app:bundleRelease --console=plain
       - uses: actions/upload-artifact@v4
         with:
-          name: contrail-android
+          name: keepsky-android
           path: |
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/outputs/apk/androidTest/debug/*.apk
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: contrail-android
+          name: keepsky-android
           path: android/out
       - name: Let the emulator use the processor's virtualization
         run: |
@@ -82,7 +82,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: contrail-android-screens
+          name: keepsky-android-screens
           path: android/out/shots
           if-no-files-found: ignore
 
@@ -105,8 +105,8 @@ jobs:
           path: out
       - name: Replace the builds/android branch with this build
         run: |
-          mkdir -p site && cp "$(find out -name '*-debug.apk' ! -name '*androidTest*' | head -1)" site/contrail-test.apk
-          [ -d out/contrail-android-screens ] && cp -r out/contrail-android-screens site/screens
+          mkdir -p site && cp "$(find out -name '*-debug.apk' ! -name '*androidTest*' | head -1)" site/keepsky-test.apk
+          [ -d out/keepsky-android-screens ] && cp -r out/keepsky-android-screens site/screens
           echo "Test build of the Android app from commit $GITHUB_SHA." > site/README.md
           cd site
           git init -q -b builds/android
