@@ -159,8 +159,8 @@ class Alerts(private val context: Context) {
         private const val FEED = "feed"
         private const val TOLD = "activity_told"
         private const val SUMMARY = 100
-        /** KeepskyColors' magenta on a light ground; the system adjusts it for a dark one. */
-        private const val ROUTE = 0xFFC2187A.toInt()
+        /** The mark's blue, as KeepskyColors has it on a light ground; the system adjusts it for a dark one. */
+        private const val ROUTE = 0xFF1A4CA8.toInt()
 
         private fun group(flightId: String) = "flight:$flightId"
 

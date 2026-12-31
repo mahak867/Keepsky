@@ -68,10 +68,12 @@ import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.wash
+import app.keepsky.ui.theme.gloss
 
 // The pieces every screen is built from. A screen that needs a new one adds it here, so the app stays one app.
 
-/** The one main action on a screen: magenta, full width unless told otherwise. */
+/** The one main action on a screen: blue, full width unless told otherwise. */
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true, busy: Boolean = false) {
     val c = Keepsky.colors
@@ -103,7 +105,7 @@ private fun ButtonShape(text: String, onClick: () -> Unit, modifier: Modifier, i
 
 /** A small pill button inside a row, such as Follow. */
 @Composable
-fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, tint: Color = Keepsky.colors.route, quiet: Boolean = false, description: String? = null) {
+fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, tint: Color = Keepsky.colors.route, quiet: Boolean = false, solid: Boolean = false, description: String? = null) {
     val c = Keepsky.colors
     Box(
         modifier.heightIn(min = Space.touch).clip(Corner.pill).clickable(role = Role.Button, onClick = onClick)
@@ -111,7 +113,7 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
         contentAlignment = Alignment.Center,
     ) {
         Row(
-            Modifier.clip(Corner.pill).background(if (quiet) c.raised else tint.copy(alpha = 0.14f)).padding(horizontal = 14.dp, vertical = 7.dp),
+            Modifier.clip(Corner.pill).background(if (quiet) c.raised else if (solid) c.card else c.wash(tint)).padding(horizontal = 14.dp, vertical = 7.dp),
             horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) Icon(icon, null, Modifier.size(15.dp), tint = if (quiet) c.muted else tint)
@@ -122,11 +124,11 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
 
 /** An icon that can be tapped. [description] is what TalkBack says, so it is required. */
 @Composable
-fun IconTap(icon: ImageVector, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = Keepsky.colors.ink, enabled: Boolean = true, onMap: Boolean = false) {
+fun IconTap(icon: ImageVector, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = Keepsky.colors.ink, enabled: Boolean = true, onMap: Boolean = false, filled: Boolean = false) {
     val c = Keepsky.colors
     IconButton(onClick, modifier.size(Space.touch), enabled = enabled) {
         Box(
-            if (onMap) Modifier.size(42.dp).clip(CircleShape).background(Color(0xCC0F1826)).border(1.dp, Color(0x33FFFFFF), CircleShape) else Modifier,
+            if (onMap) Modifier.size(42.dp).clip(CircleShape).background(Color(0xD9141417)).border(1.dp, Color(0x33FFFFFF), CircleShape) else if (filled) Modifier.size(42.dp).background(c.raised, CircleShape) else Modifier,
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, description, Modifier.size(24.dp), tint = if (!enabled) c.muted.copy(alpha = 0.5f) else if (onMap) Color.White else tint)
@@ -138,7 +140,7 @@ fun IconTap(icon: ImageVector, description: String, onClick: () -> Unit, modifie
 fun KeepskyCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, shape: Shape = Corner.card, padding: PaddingValues = PaddingValues(Space.l), content: @Composable ColumnScope.() -> Unit) {
     val c = Keepsky.colors
     Column(
-        modifier.fillMaxWidth().clip(shape).background(c.card).border(1.dp, c.line.copy(alpha = if (c.isDark) 0.7f else 1f), shape)
+        modifier.fillMaxWidth().gloss(shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(padding),
         verticalArrangement = Arrangement.spacedBy(Space.m),
         content = content,
@@ -158,9 +160,10 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier, icon: ImageVector?
 /** The word a status is said in, always with its symbol, so colour is never the only sign. */
 @Composable
 fun StatusPill(text: String, tint: Color, icon: ImageVector?, modifier: Modifier = Modifier, spoken: String = text) {
+    val c = Keepsky.colors
     val shown by animateColorAsState(tint, Motion.snappy(LocalReduceMotion.current))
     Row(
-        modifier.clip(Corner.pill).background(shown.copy(alpha = 0.15f)).padding(horizontal = 10.dp, vertical = 5.dp).clearAndSetSemantics { contentDescription = spoken },
+        modifier.clip(Corner.pill).background(c.wash(shown)).padding(horizontal = 10.dp, vertical = 5.dp).clearAndSetSemantics { contentDescription = spoken },
         horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(14.dp), tint = shown)
@@ -197,7 +200,7 @@ fun AirlineTile(code: String, modifier: Modifier = Modifier, size: Dp = 40.dp) {
 fun GateTile(gate: String, terminal: String?, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
     Row(
-        modifier.clip(Corner.inner).background(c.gateTile).then(if (c.isDark) Modifier.border(1.dp, c.sky.copy(alpha = 0.55f), Corner.inner) else Modifier)
+        modifier.clip(Corner.inner).background(c.gateTile).then(if (c.isDark) Modifier.border(1.dp, Color.White.copy(alpha = 0.22f), Corner.inner) else Modifier)
             .padding(horizontal = 14.dp, vertical = Space.s)
             .clearAndSetSemantics { contentDescription = if (terminal != null) tr("Terminal %@, gate %@", terminal, gate) else tr("Gate %@", gate) },
         horizontalArrangement = Arrangement.spacedBy(Space.m), verticalAlignment = Alignment.Bottom,
@@ -269,12 +272,12 @@ fun EmptyState(icon: ImageVector, title: String, text: String, modifier: Modifie
 @Composable
 fun Notice(text: String, modifier: Modifier = Modifier, offline: Boolean = false, tint: Color = Keepsky.colors.warn, action: String? = null, onAction: () -> Unit = {}) {
     Row(
-        modifier.fillMaxWidth().clip(Corner.inner).background(tint.copy(alpha = 0.12f)).padding(start = 14.dp, end = Space.xs).heightIn(min = Space.touch),
+        modifier.fillMaxWidth().clip(Corner.inner).background(Keepsky.colors.wash(tint)).padding(start = 14.dp, end = Space.xs).heightIn(min = Space.touch),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(if (offline) Icons.Rounded.CloudOff else Icons.Rounded.ErrorOutline, null, Modifier.size(20.dp), tint = tint)
         Text(text, Modifier.weight(1f).padding(vertical = 10.dp), style = MaterialTheme.typography.bodyMedium, color = Keepsky.colors.ink)
-        if (action != null) PillButton(action, onAction, tint = tint)
+        if (action != null) PillButton(action, onAction, tint = tint, solid = true)
     }
 }
 
@@ -301,11 +304,12 @@ fun ScreenBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, 
     }
 }
 
-/** The large title a tab opens with. */
+/** The large title a tab opens with. The feed carries the [logo] in its place. */
 @Composable
-fun TabTitle(title: String, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
+fun TabTitle(title: String, modifier: Modifier = Modifier, logo: Boolean = false, actions: @Composable RowScope.() -> Unit = {}) {
     Row(modifier.fillMaxWidth().padding(start = Space.edge, end = Space.xs).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f).semantics { heading() }, style = Keepsky.type.title, color = Keepsky.colors.ink)
+        if (logo) Box(Modifier.weight(1f).clearAndSetSemantics { heading(); contentDescription = title }) { Wordmark(height = 28.dp) }
+        else Text(title, Modifier.weight(1f).semantics { heading() }, style = Keepsky.type.title, color = Keepsky.colors.ink)
         actions()
     }
 }

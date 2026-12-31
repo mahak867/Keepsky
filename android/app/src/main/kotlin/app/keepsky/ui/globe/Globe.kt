@@ -165,12 +165,12 @@ fun Globe(
             val view = GlobeView(state.camera, width, height, left + width / 2, top + height / 2)
             drawSky()
             drawGlobe(view, now)
-            drawScene(view, scene, colors.route, colors.sky, measurer, labelStyle)
+            drawScene(view, scene, colors.mapLine, colors.sky, measurer, labelStyle)
         }
     }
 }
 
-private val space = Color(0xFF04070D)
+private val space = Color(0xFF020203)
 private val ocean = Color(0xFF0D2238)
 private val oceanDay = Color(0xFF1A5480)
 private val land = Color(0xFF3B556F)
@@ -218,7 +218,7 @@ private fun DrawScope.drawGlobe(view: GlobeView, now: Instant) {
 
     clipPath(disc) {
         // Night, in small steps from dusk to dark, so the edge is soft.
-        for (step in 0..8) nightPath(view, sun, dip = step * 2.0)?.let { drawPath(it, Color(0xFF02050B).copy(alpha = 0.115f)) }
+        for (step in 0..17) nightPath(view, sun, dip = step.toDouble())?.let { drawPath(it, Color(0xFF020306).copy(alpha = 0.06f)) }
         if (whole) {
             drawPath(disc, Brush.radialGradient(0.72f to Color.Transparent, 1f to Color(0xFF02050B).copy(alpha = 0.55f), center = middle, radius = r))
         }

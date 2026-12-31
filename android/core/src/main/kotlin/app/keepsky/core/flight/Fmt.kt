@@ -137,10 +137,10 @@ object Fmt {
         return if (abs(left.seconds) < 60) tr("now") else if (left.isNegative) tr("%@ ago", duration(left)) else tr("in %@", duration(left))
     }
 
-    /** "just now" or "4m ago", for "as of" labels. */
+    /** "just now", "4m ago" or, from two days on, "5 days ago". */
     fun ago(at: Instant, now: Instant): String {
         val age = Duration.between(at, now)
-        return if (age.seconds < 60) tr("just now") else tr("%@ ago", duration(age))
+        return if (age.seconds < 60) tr("just now") else if (age.toDays() >= 2) tr("%@ days ago", age.toDays()) else tr("%@ ago", duration(age))
     }
 
     /** "25m late", "10m early", or "On time" within five minutes. */

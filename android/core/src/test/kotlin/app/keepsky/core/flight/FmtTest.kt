@@ -72,6 +72,7 @@ class FmtTest {
         assertEquals("now", Fmt.relative(T0.plusSeconds(30), T0))
         assertEquals("just now", Fmt.ago(T0.minusSeconds(30), T0))
         assertEquals("4m ago", Fmt.ago(T0 - min(4), T0))
+        assertEquals("3 days ago", Fmt.ago(T0 - hours(80), T0))
         assertEquals("25m late", Fmt.delay(25))
         assertEquals("10m early", Fmt.delay(-10))
         assertEquals("On time", Fmt.delay(4))

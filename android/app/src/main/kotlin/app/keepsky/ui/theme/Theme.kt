@@ -4,6 +4,8 @@ import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -14,7 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -22,18 +32,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Keepsky's colours, the same ones the iPhone app uses (docs/DESIGN.md): an airliner's navigation display at night,
- * with the active route in magenta and live data in cyan. Everything else stays quiet.
+ * Keepsky's colours, the same ones the iPhone app and the website use (docs/DESIGN.md, "Black gloss"): black, white
+ * and grey, with the blue of the mark for what can be pressed. Colour otherwise comes from what a screen shows.
  */
 @Immutable
 data class KeepskyColors(
     val isDark: Boolean,
     /** The route, your own flight, the one main action. */
     val route: Color,
-    /** Magenta under white text. */
+    /** The blue under white text. */
     val routeFill: Color,
     /** Live data, altitude, links between things. */
     val sky: Color,
+    /** A route on the globe: magenta, which no map colour comes near. */
+    val mapLine: Color,
     val ok: Color,
     val warn: Color,
     val bad: Color,
@@ -51,19 +63,19 @@ data class KeepskyColors(
     companion object {
         val Dark = KeepskyColors(
             isDark = true,
-            route = Color(0xFFFF4FB8), routeFill = Color(0xFFD81B7F), sky = Color(0xFF4FD2FF),
-            ok = Color(0xFF3CCF8E), warn = Color(0xFFFFB547), bad = Color(0xFFFF6B6B),
-            ground = Color(0xFF070B12), sheet = Color(0xFF0A111B), card = Color(0xFF111A27), raised = Color(0xFF1A2636),
-            line = Color(0xFF223044), ink = Color(0xFFF2F6FB), muted = Color(0xFF94A1B4),
-            gateTile = Color(0xFF1B2738), gateInk = Color.White,
+            route = Color(0xFF8BB7F0), routeFill = Color(0xFF2E63C6), sky = Color(0xFF8BB7F0), mapLine = Color(0xFFFF4FB8),
+            ok = Color(0xFF66CF99), warn = Color(0xFFF1B27A), bad = Color(0xFFFF6B6B),
+            ground = Color(0xFF050506), sheet = Color(0xFF070708), card = Color(0xFF141417), raised = Color(0xFF232328),
+            line = Color(0xFF35353B), ink = Color(0xFFF7F7F9), muted = Color(0xFFA9AEB8),
+            gateTile = Color(0xFF262A31), gateInk = Color.White,
         )
         val Light = KeepskyColors(
             isDark = false,
-            route = Color(0xFFC2187A), routeFill = Color(0xFFC2187A), sky = Color(0xFF0A7396),
-            ok = Color(0xFF1A7F4B), warn = Color(0xFF9A5B00), bad = Color(0xFFC62F2F),
-            ground = Color(0xFFEEF1F5), sheet = Color(0xFFF5F7FA), card = Color.White, raised = Color(0xFFE9EDF3),
-            line = Color(0xFFD5DBE3), ink = Color(0xFF0B1220), muted = Color(0xFF5A6678),
-            gateTile = Color(0xFF0B1220), gateInk = Color.White,
+            route = Color(0xFF1A4CA8), routeFill = Color(0xFF1A4CA8), sky = Color(0xFF1A4CA8), mapLine = Color(0xFFC2187A),
+            ok = Color(0xFF17683F), warn = Color(0xFF94480A), bad = Color(0xFFB82A2A),
+            ground = Color(0xFFEEF1F5), sheet = Color(0xFFF4F6F8), card = Color.White, raised = Color(0xFFE3E8EF),
+            line = Color(0xFFD3D9E1), ink = Color(0xFF0B1220), muted = Color(0xFF566070),
+            gateTile = Color(0xFF0C0D0F), gateInk = Color.White,
         )
     }
 }
@@ -112,7 +124,9 @@ object Space {
 }
 
 object Corner {
-    val card = RoundedCornerShape(20.dp)
+    val card = RoundedCornerShape(22.dp)
+    /** The one rich card on a screen: the next flight, the totals. */
+    val big = RoundedCornerShape(26.dp)
     val inner = RoundedCornerShape(14.dp)
     val tile = RoundedCornerShape(10.dp)
     val pill = RoundedCornerShape(50)
@@ -127,6 +141,45 @@ object Motion {
     /** A flight added, a landing, a like. */
     fun <T> bouncy(reduce: Boolean): AnimationSpec<T> = if (reduce) tween(150) else spring(dampingRatio = 0.6f, stiffness = 420f)
 }
+
+/** A tint behind words of the same colour. Fainter in light, where the words would sink into it. */
+fun KeepskyColors.wash(tint: Color): Color = tint.copy(alpha = if (isDark) 0.15f else 0.10f)
+
+private val pane = Brush.verticalGradient(listOf(Color(0xFF1C1C20), Color(0xFF0A0A0C)))
+private val paneEdge = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.30f), 0.12f to Color.White.copy(alpha = 0.10f), 1f to Color.White.copy(alpha = 0.07f))
+
+/**
+ * One pane of polished black glass: lit along its top edge, darker at the foot. For cards and the dock only, and never
+ * one on another; what sits on it is a tint. In light it is a plain white card.
+ */
+@Composable
+fun Modifier.gloss(shape: Shape = Corner.card): Modifier =
+    if (Keepsky.colors.isDark) clip(shape).background(pane).border(1.dp, paneEdge, shape) else clip(shape).background(Keepsky.colors.card)
+
+/**
+ * The ground of the one rich card on a screen. In black its [colours] stay only as light in the top corner; in light
+ * the card keeps them whole. Two faint trails cross it.
+ */
+@Composable
+fun Modifier.hero(colours: List<Color>, shape: Shape = Corner.big): Modifier {
+    val dark = LocalLook.current
+    return clip(shape).drawBehind {
+        if (dark) {
+            drawRect(Brush.verticalGradient(listOf(Color(0xFF1D1F26), Color(0xFF0A0A0C))))
+            drawRect(Brush.radialGradient(listOf(colours.last().copy(alpha = 0.5f), Color.Transparent), Offset(size.width, 0f), 300.dp.toPx()))
+        } else drawRect(Brush.linearGradient(colours, Offset.Zero, Offset(size.width, size.height)))
+        for (off in listOf(0f, 7.dp.toPx())) {
+            val trail = Path().apply {
+                moveTo(-10f, size.height * 0.92f + off)
+                quadraticBezierTo(size.width * 0.55f, size.height * 0.55f + off, size.width + 10f, size.height * 0.18f + off)
+            }
+            drawPath(trail, Color.White.copy(alpha = 0.10f), style = Stroke(1.2.dp.toPx()))
+        }
+    }.border(1.dp, Color.White.copy(alpha = 0.14f), shape)
+}
+
+/** Whether the app is in black, also inside a card that keeps the dark palette in light. */
+val LocalLook = staticCompositionLocalOf { true }
 
 @Composable
 fun KeepskyTheme(dark: Boolean, displayFont: FontFamily, reduceMotion: Boolean = false, content: @Composable () -> Unit) {
@@ -149,7 +202,7 @@ fun KeepskyTheme(dark: Boolean, displayFont: FontFamily, reduceMotion: Boolean =
         )
     }
     val base = Typography()
-    CompositionLocalProvider(LocalColors provides c, LocalReduceMotion provides reduceMotion, LocalDisplayFont provides displayFont) {
+    CompositionLocalProvider(LocalColors provides c, LocalLook provides dark, LocalReduceMotion provides reduceMotion, LocalDisplayFont provides displayFont) {
         MaterialTheme(
             colorScheme = scheme,
             shapes = Shapes(small = Corner.tile, medium = Corner.inner, large = Corner.card),

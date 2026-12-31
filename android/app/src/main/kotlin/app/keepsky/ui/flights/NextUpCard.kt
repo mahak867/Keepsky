@@ -47,19 +47,25 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalColors
+import app.keepsky.ui.theme.LocalLook
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.hero
 import java.time.Instant
 
-private val night = Brush.linearGradient(listOf(Color(0xFF12243A), Color(0xFF0F3A4F)), Offset.Zero, Offset.Infinite)
+/** Keeps the status readable where the card's light is brightest. */
+private val backed = Modifier.clip(Corner.pill).background(Color.Black.copy(alpha = 0.35f))
+private val night = listOf(Color(0xFF10294F), Color(0xFF1A3F8A), Color(0xFF2E5CB8))
+/** On the whole blue of the light look, grey and pale blue words need to be paler. */
+private val onBlue = KeepskyColors.Dark.copy(muted = Color(0xFFD5DEEC), route = Color(0xFFCFE1FB), sky = Color(0xFFCFE1FB), warn = Color(0xFFFFD6AC), ok = Color(0xFFA9EBC8), bad = Color(0xFFFFC2C2))
 
-/** The flight that matters now, readable from across the gate: where, how long, which gate. Night-coloured in both themes. */
+/** The flight that matters now, readable from across the gate: where, how long, which gate. White on dark in both themes. */
 @Composable
 fun NextUpCard(f: Flight, now: Instant, onOpen: () -> Unit, modifier: Modifier = Modifier, connection: Connection? = null) {
-    CompositionLocalProvider(LocalColors provides KeepskyColors.Dark) {
+    CompositionLocalProvider(LocalColors provides if (LocalLook.current) KeepskyColors.Dark else onBlue) {
         val c = Keepsky.colors
-        val big = LocalDensity.current.fontScale >= 1.4f
+        val big = LocalDensity.current.fontScale >= 1.25f
         Column(
-            modifier.fillMaxWidth().clip(Corner.card).background(night).border(1.dp, Color.White.copy(alpha = 0.10f), Corner.card)
+            modifier.fillMaxWidth().hero(night)
                 .clickable(role = Role.Button, onClickLabel = tr("Open flight"), onClick = onOpen)
                 .semantics(mergeDescendants = true) { contentDescription = spokenFlight(f, now) }
                 .padding(Space.l),
@@ -67,10 +73,10 @@ fun NextUpCard(f: Flight, now: Instant, onOpen: () -> Unit, modifier: Modifier =
         ) {
             if (big) {
                 Heading(f)
-                FlightPill(f, now)
+                FlightPill(f, now, backed)
             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                 Heading(f, Modifier.weight(1f))
-                FlightPill(f, now)
+                FlightPill(f, now, backed)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.m)) {

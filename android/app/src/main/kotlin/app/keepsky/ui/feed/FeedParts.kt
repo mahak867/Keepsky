@@ -129,10 +129,10 @@ private fun FlightWords(tag: FeedFlightTag, number: Color, route: Color) {
 @Composable
 fun FlightChip(tag: FeedFlightTag, modifier: Modifier = Modifier) {
     Row(
-        modifier.clip(Corner.pill).background(Color(0xD10B1320)).border(1.dp, Color(0x2EFFFFFF), Corner.pill)
+        modifier.clip(Corner.pill).background(Color(0xD9141417)).border(1.dp, Color(0x2EFFFFFF), Corner.pill)
             .padding(horizontal = 13.dp, vertical = 7.dp).clearAndSetSemantics { contentDescription = FeedText.spokenFlight(tag) },
         horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically,
-    ) { FlightWords(tag, Color(0xFF6FDBFF), Color.White) }
+    ) { FlightWords(tag, Color(0xFF8BB7F0), Color.White) }
 }
 
 /** In a post with words only, or below the photo at large text. */

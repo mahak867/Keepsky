@@ -31,7 +31,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Add
@@ -49,22 +48,20 @@ import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -125,7 +122,7 @@ fun FeedHome(feed: FeedModel, flights: FlightsModel, nav: Navigator, bottomInset
     val sample = state.availability == FeedAvailability.Sample
     LaunchedEffect(mine.flights, sample) { feed.setMyRoutes(FeedRules.routes(mine.flights, sampleFeed = sample)) }
 
-    FeedFrame(feed, nav, modifier, bottom = bottomInset + 76.dp, covered = bottomInset) { actions ->
+    FeedFrame(feed, nav, modifier, bottom = bottomInset, covered = bottomInset) { actions ->
         when (state.availability) {
             FeedAvailability.NotConfigured -> Unavailable(
                 Icons.Rounded.Dns, tr("No feed yet"), tr("The feed needs a Keepsky server. Add its address in Settings."),
@@ -142,7 +139,7 @@ fun FeedHome(feed: FeedModel, flights: FlightsModel, nav: Navigator, bottomInset
 
 @Composable
 private fun Unavailable(icon: ImageVector, title: String, text: String, action: String, onAction: () -> Unit, bottomInset: Dp) = Column(Modifier.fillMaxSize()) {
-    TabTitle(tr("Feed"), Modifier.padding(top = Space.s))
+    TabTitle(tr("Feed"), Modifier.padding(top = Space.s), logo = true)
     Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = bottomInset), contentAlignment = Alignment.Center) { EmptyState(icon, title, text, action = action, onAction = onAction) }
 }
 
@@ -176,7 +173,7 @@ private fun Posts(state: FeedState, actions: FeedActions, bottomInset: Dp) = Box
     Box(Modifier.fillMaxSize().nestedScroll(title)) {
         PostList(
             state, actions, cap, list,
-            PaddingValues(top = with(density) { headerHeight.toDp() } + Space.xs, bottom = bottomInset + 96.dp),
+            PaddingValues(top = with(density) { headerHeight.toDp() } + Space.xs, bottom = bottomInset + Space.xl),
         )
     }
     Column(
@@ -190,13 +187,12 @@ private fun Posts(state: FeedState, actions: FeedActions, bottomInset: Dp) = Box
             ScopeTabs(state.scope, actions.feed::setScope)
         }
     }
-    NewPostButton({ actions.nav.open(Screen.NewPost()) }, Modifier.align(Alignment.BottomCenter).widthIn(max = Space.reading).fillMaxWidth().padding(end = Space.edge, bottom = bottomInset + Space.l))
 }
 
 private fun Modifier.offsetY(y: () -> Float) = offset { IntOffset(0, y().roundToInt()) }
 
 @Composable
-private fun FeedTitle(state: FeedState, nav: Navigator) = TabTitle(tr("Feed"), Modifier.padding(top = Space.xs)) {
+private fun FeedTitle(state: FeedState, nav: Navigator) = TabTitle(tr("Feed"), Modifier.padding(top = Space.xs), logo = true) {
     if (state.availability == FeedAvailability.Sample) SampleBadge(Modifier.padding(end = Space.xs))
     Box {
         val badge = FeedText.badge(state.unread)
@@ -244,15 +240,6 @@ private fun ScopeTab(text: String, selected: Boolean, onClick: () -> Unit) {
         Text(text, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold), color = if (selected) c.ink else c.muted, maxLines = 1)
         Box(Modifier.padding(top = Space.xs).width(bar).height(3.dp).background(c.ink, Corner.pill))
     }
-}
-
-@Composable
-private fun NewPostButton(onClick: () -> Unit, modifier: Modifier) = Box(modifier, contentAlignment = Alignment.BottomEnd) {
-    val shape = RoundedCornerShape(18.dp)
-    Box(
-        Modifier.shadow(10.dp, shape).size(58.dp).clip(shape).background(Keepsky.colors.routeFill).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = tr("New post") },
-        contentAlignment = Alignment.Center,
-    ) { Icon(Icons.Rounded.Add, null, Modifier.size(28.dp), tint = Color.White) }
 }
 
 @Composable

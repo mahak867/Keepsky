@@ -80,6 +80,7 @@ import app.keepsky.ui.nav.Tab
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.gloss
 
 /** A photo, a few words and the flight they belong to. Nothing leaves the phone before Post. */
 @Composable
@@ -179,7 +180,7 @@ private fun PhotoPicker(photo: PreparedPhoto?, busy: Boolean, cap: Dp, onPick: (
     val c = Keepsky.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
         if (photo == null) Column(
-            Modifier.fillMaxWidth().heightIn(min = 176.dp).clip(Corner.card).background(c.card).border(1.dp, c.line, Corner.card).clickable(enabled = !busy, role = Role.Button, onClick = onPick).padding(Space.xl),
+            Modifier.fillMaxWidth().heightIn(min = 176.dp).gloss(Corner.card).clickable(enabled = !busy, role = Role.Button, onClick = onPick).padding(Space.xl),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.m, Alignment.CenterVertically),
         ) {
             Box(Modifier.size(60.dp).background(c.sky.copy(alpha = 0.14f), CircleShape), contentAlignment = Alignment.Center) {
@@ -208,7 +209,7 @@ private fun PhotoPicker(photo: PreparedPhoto?, busy: Boolean, cap: Dp, onPick: (
 fun GlassButton(icon: ImageVector, description: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
     modifier.size(Space.touch).clip(CircleShape).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = description }, contentAlignment = Alignment.Center,
 ) {
-    Box(Modifier.size(38.dp).background(Color(0xD10B1320), CircleShape).border(1.dp, Color(0x2EFFFFFF), CircleShape), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(38.dp).background(Color(0xD9141417), CircleShape).border(1.dp, Color(0x2EFFFFFF), CircleShape), contentAlignment = Alignment.Center) {
         Icon(icon, null, Modifier.size(20.dp), tint = Color.White)
     }
 }
@@ -227,7 +228,7 @@ private fun FlightPicker(choices: List<Flight>, picked: Flight?, onPick: (Flight
         val near = choices.take(SHOWN)
         // The one that is picked never hides behind "Show all".
         val first = if (picked == null || picked in near) near else listOf(picked) + near.dropLast(1)
-        Column(Modifier.fillMaxWidth().clip(Corner.card).background(c.card).border(1.dp, c.line.copy(alpha = if (c.isDark) 0.7f else 1f), Corner.card).selectableGroup()) {
+        Column(Modifier.fillMaxWidth().gloss(Corner.card).selectableGroup()) {
             FlightChoice(null, picked == null) { onPick(null) }
             (if (all) choices else first).forEach { f -> FlightChoice(f, f.id == picked?.id) { onPick(f) } }
             AnimatedVisibility(!all && choices.size > SHOWN) {

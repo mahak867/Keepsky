@@ -6,11 +6,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import app.keepsky.core.i18n.tr
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LinkRow
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.SectionTitle
+import app.keepsky.ui.kit.Wordmark
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
@@ -21,7 +23,7 @@ fun AboutScreen(version: String, nav: Navigator) {
     val device = LocalDevice.current
     SettingsPage(tr("About"), nav) {
         Column(Modifier.padding(horizontal = Space.xs)) {
-            Text(tr("Keepsky"), style = Keepsky.type.title, color = c.ink)
+            Wordmark(Modifier.padding(bottom = Space.s), 34.dp)
             Text(tr("Version %@", version), style = MaterialTheme.typography.bodyMedium, color = c.muted)
         }
         KeepskyCard {

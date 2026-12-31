@@ -99,6 +99,7 @@ import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.gloss
 
 private val WIDE = 600.dp
 
@@ -273,7 +274,7 @@ private fun Travel(counts: List<Pair<String, Int>>, modifier: Modifier) {
     val c = Keepsky.colors
     val rows = if (largeText) counts.chunked(2) else listOf(counts)
     Column(
-        modifier.fillMaxWidth().clip(Corner.inner).background(c.card).border(1.dp, c.line.copy(alpha = if (c.isDark) 0.6f else 1f), Corner.inner).padding(horizontal = Space.xs, vertical = Space.m),
+        modifier.fillMaxWidth().gloss(Corner.inner).padding(horizontal = Space.xs, vertical = Space.m),
         verticalArrangement = Arrangement.spacedBy(Space.m),
     ) {
         rows.forEach { row ->
@@ -312,7 +313,7 @@ private fun Tile(post: FeedGridPost, onClick: () -> Unit) {
     ) {
         val photo = post.photo
         if (photo != null) LocalPhotos.current.Photo(photo.feedURL, null, ContentScale.Crop, Modifier.fillMaxSize()) else RouteTile(post)
-        if (post.status == "held") Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).background(Color(0xD10B1320), CircleShape), contentAlignment = Alignment.Center) {
+        if (post.status == "held") Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).background(Color(0xD9141417), CircleShape), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.HourglassEmpty, null, Modifier.size(15.dp), tint = Color(0xFFFFB547))
         }
         if (post.likes > 0) {

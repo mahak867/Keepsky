@@ -79,6 +79,7 @@ import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.gloss
 import kotlinx.coroutines.launch
 
 private enum class Page { Account, Rules, Delete }
@@ -136,7 +137,7 @@ internal fun SettingsPage(title: String, onBack: () -> Unit, sample: Boolean = f
 private fun Identity(account: FeedAccount, avatar: FeedImage?, bio: String, onEdit: () -> Unit) {
     val c = Keepsky.colors
     Row(
-        Modifier.fillMaxWidth().clip(Corner.card).background(c.card).border(1.dp, c.line.copy(alpha = if (c.isDark) 0.7f else 1f), Corner.card).clickable(onClickLabel = tr("Edit profile"), role = Role.Button, onClick = onEdit)
+        Modifier.fillMaxWidth().gloss(Corner.card).clickable(onClickLabel = tr("Edit profile"), role = Role.Button, onClick = onEdit)
             .padding(Space.l),
         horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically,
     ) {

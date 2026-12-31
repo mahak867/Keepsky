@@ -18,7 +18,7 @@ data class Settings(
     val earlyWarnings: Boolean = true,
     val feedAlerts: Boolean = true,
     /** "system", "light" or "dark". */
-    val appearance: String = "system",
+    val appearance: String = "dark",
     val sampleTrips: Boolean = false,
     val onboarded: Boolean = false,
     /** Overrides the address built into the app; empty uses the built-in one. */

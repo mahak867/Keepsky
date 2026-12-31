@@ -154,10 +154,10 @@ fun PositionBadge(f: Flight, now: Instant, modifier: Modifier = Modifier) {
         else -> tr("Estimated · no live signal")
     }
     Row(
-        modifier.clip(Corner.pill).background(Color(0xCC0F1826)).border(1.dp, Color(0x33FFFFFF), Corner.pill).padding(horizontal = 12.dp, vertical = 7.dp),
+        modifier.clip(Corner.pill).background(Color(0xD9141417)).border(1.dp, Color(0x33FFFFFF), Corner.pill).padding(horizontal = 12.dp, vertical = 7.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (spot.isLive) Icons.Rounded.Sensors else Icons.Rounded.CloudOff, null, Modifier.size(15.dp), tint = if (spot.isLive) Color(0xFF4FD2FF) else Color(0xFFB8C4D6))
+        Icon(if (spot.isLive) Icons.Rounded.Sensors else Icons.Rounded.CloudOff, null, Modifier.size(15.dp), tint = if (spot.isLive) Color(0xFF8BB7F0) else Color(0xFFA9AEB8))
         Text(text, style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1)
     }
 }

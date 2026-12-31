@@ -92,7 +92,7 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedA
             Column(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.l, top = Space.m)) {
                 Text(tr("Appearance"), style = MaterialTheme.typography.bodyLarge, color = Keepsky.colors.ink)
                 FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
-                    for ((key, name) in listOf("system" to tr("Same as phone"), "light" to tr("Light"), "dark" to tr("Dark"))) {
+                    for ((key, name) in listOf("dark" to tr("Black"), "light" to tr("Light"), "system" to tr("Automatic"))) {
                         ChoiceChip(name, settings.appearance == key, { flights.updateSettings { it.copy(appearance = key) } })
                     }
                 }

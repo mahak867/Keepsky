@@ -55,6 +55,7 @@ import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.gloss
 import java.time.Instant
 
 /** What the list knows about a post that the post itself doesn't say. */
@@ -64,7 +65,7 @@ class PostContext(val now: Instant, val sample: Boolean, val photoCap: Dp, val f
 @Composable
 fun PostCard(post: FeedPost, context: PostContext, actions: FeedActions, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
-    Column(modifier.fillMaxWidth().clip(Corner.card).background(c.card).border(1.dp, c.line.copy(alpha = if (c.isDark) 0.55f else 0.9f), Corner.card)) {
+    Column(modifier.fillMaxWidth().gloss(Corner.card)) {
         PostBody(post, context, actions, onOpen = { actions.openPost(post.id) })
     }
 }
@@ -172,7 +173,7 @@ private fun Held(modifier: Modifier) = Column(modifier, verticalArrangement = Ar
 @Composable
 fun PostSkeleton(photoCap: Dp, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
-    Column(modifier.fillMaxWidth().clip(Corner.card).background(c.card).border(1.dp, c.line.copy(alpha = 0.55f), Corner.card)) {
+    Column(modifier.fillMaxWidth().gloss(Corner.card)) {
         Row(Modifier.padding(horizontal = Space.l, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(Space.m), verticalAlignment = Alignment.CenterVertically) {
             Skeleton(Modifier.size(40.dp), Corner.pill)
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {

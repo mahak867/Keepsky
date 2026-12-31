@@ -69,6 +69,7 @@ import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.theme.gloss
 
 private enum class Page { Welcome, Alerts, Start }
 
@@ -157,7 +158,7 @@ private fun ExampleAlert() {
     val c = Keepsky.colors
     val words = tr("Gate %@ → %@", "B12", "C3")
     Row(
-        Modifier.fillMaxWidth().clip(Corner.inner).background(c.card).border(1.dp, c.line, Corner.inner).padding(14.dp).clearAndSetSemantics { contentDescription = "${tr("Example")}: $words" },
+        Modifier.fillMaxWidth().gloss(Corner.inner).padding(14.dp).clearAndSetSemantics { contentDescription = "${tr("Example")}: $words" },
         horizontalArrangement = Arrangement.spacedBy(Space.m), verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(36.dp).clip(Corner.tile).background(KeepskyColors.Dark.routeFill), Alignment.Center) { Icon(Icons.Rounded.NotificationsActive, null, Modifier.size(20.dp), tint = Color.White) }
