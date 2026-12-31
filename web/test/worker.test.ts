@@ -26,6 +26,14 @@ describe("the web Worker", () => {
     for (const [path, init] of [["/v1/social/me", { headers: { origin: "https://evil.example" } }], ["/v1/social/me", { headers: { "sec-fetch-site": "cross-site" } }], ["/v1/social/me", { method: "DELETE" }], ["/session", { method: "POST", headers: { origin: "null" } }]] as const) expect((await w.send(path, init as never)).status).toBe(403);
     expect(w.seen).toHaveLength(0);
   });
+  it("lets the phone apps in with the key they carry, and nothing that looks like a browser or has no key", async () => {
+    const w = setup(), app = { authorization: `Bearer ${"b".repeat(64)}` };
+    expect((await w.send("/v1/social/me", { method: "PUT", headers: app, body: "{}" })).status).toBe(200);
+    expect(w.seen[0]!.headers.get("authorization")).toBe(app.authorization); expect(w.seen[0]!.method).toBe("PUT"); expect(await w.seen[0]!.text()).toBe("{}");
+    for (const headers of [{ ...app, origin: "https://evil.example" }, { ...app, "sec-fetch-site": "cross-site" }, { authorization: "Bearer guess" }, { cookie: `__Host-contrail=${KEY}` }]) expect((await w.send("/v1/social/me", { method: "PUT", headers, body: "{}" })).status).toBe(403);
+    for (const p of ["/v1/mod/review", "/v1/jobs/lease", "/session", "/v1/pay/stripe"]) expect((await w.send(p, { method: "POST", headers: app, body: "{}" })).status).toBeGreaterThan(402);
+    expect(w.seen).toHaveLength(1);
+  });
   it("keeps the moderator's, helper's and payment routes out of the browser", async () => { const w = setup(); for (const p of ["/v1/mod/queue", "/v1/jobs/lease", "/v1/pay/stripe"]) expect((await w.send(p)).status).toBe(404); expect(w.seen).toHaveLength(0); });
   it("makes one key, in a cookie scripts can't read, and keeps it", async () => {
     const w = setup(), first = await w.send("/session", { method: "POST", headers: ours }), c = first.headers.get("set-cookie")!;
