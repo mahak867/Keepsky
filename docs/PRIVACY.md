@@ -42,7 +42,7 @@ Each service has its own privacy policy. Links you tap (for example a ride app o
 
 ## 3. The Keepsky server (optional)
 
-Sync, server flight checks, email import, live pages and the flight feed need a Keepsky server. Nothing is sent to one until you enter its address in Settings › Sync and email import. The server we run is at [SERVER ADDRESS], hosted on Cloudflare Workers. If you run your own server, you control that data and this section describes what the software does.
+The flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the server we run, keepsky.mahakf.xyz, hosted on Cloudflare Workers. It contacts that server only when you open the flight feed or Friends, compare with a friend, or share a live page. Your flights are not synced, and server flight checks and email import stay off, until you turn sync on in Settings › Sync and email import. There you can also use your own server instead, or none. If you run your own server, you control that data and this section describes what the software does.
 
 **Sync.** Your flights and settings are encrypted on the device before upload. The server stores only the encrypted copy and cannot read it. It is filed under a one-way hash of a token made from your sync key.
 

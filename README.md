@@ -1,6 +1,6 @@
 # Keepsky
 
-Keepsky is a free, original flight tracker for iPhone, iPad and Apple Watch. There is no account, no sign-up and no server of ours: it works on any device you own. It is inspired by the category of premium flight trackers, but has its own name and design.
+Keepsky is a free, original flight tracker for iPhone, iPad and Apple Watch. There is no sign-up: your flights stay on your device, and only the flight feed, friends and live pages use a Keepsky server. It is inspired by the category of premium flight trackers, but has its own name and design.
 
 ## Features
 
@@ -184,7 +184,7 @@ The script downloads `airports.csv` and `countries.csv`, keeps airports with an 
 
 ## Privacy
 
-Everything stays on your device. Shared links strip seat and PNR. If you deploy the optional sync server to your own Cloudflare account, flights and settings are encrypted on the device first; the server stores only ciphertext and sees flight numbers and dates only for the flights you ask it to check. A live page is encrypted the same way, with the key in the link's #fragment, which never reaches the server.
+Your flights stay on your device. The flight feed, friends and live pages use the Keepsky server when you open or share them; you can pick your own server, or none, in Settings. Shared links strip seat and PNR. If you turn sync on, flights and settings are encrypted on the device first; the server stores only ciphertext and sees flight numbers and dates only for the flights you ask it to check. A live page is encrypted the same way, with the key in the link's #fragment, which never reaches the server.
 
 ## Licence and AI use
 

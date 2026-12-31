@@ -9,6 +9,11 @@ enum AppLinks {
     static let privacyPolicy: URL = URL(string: "https://mahakf.xyz/keepsky/privacy")!
     /// The support page: contact details and the feed server's address.
     static let support: URL = URL(string: "https://mahakf.xyz/keepsky/support")!
+    /// The Keepsky server a new install uses for the flight feed, friends and live pages: the web app's own address, so
+    /// the app and keepsky.mahakf.xyz share one feed. Its Worker passes `/v1`, `/ph` and `/s` on to the server
+    /// (web/worker/index.ts, backend/). This is the only place the address is written; empty means no server until
+    /// someone enters one. Never contacted by screenshot runs or tests (`ServerChoice`).
+    static let publicServer = "https://keepsky.mahakf.xyz"
     /// Where questions, deletion requests and feed problems go.
     static let contactEmail = "keepsky@mahakf.xyz"
 

@@ -9,7 +9,7 @@ A native macOS companion (macOS 14 Sonoma or newer):
 
 ## Where the flights come from
 
-1. **Your own sync server** (the free Cloudflare Worker in [backend/README.md](../backend/README.md)). Open **Keepsky › Settings…**, paste the server address and the sync key from your iPhone (**Settings › Sync and email import**, copy the key that starts with `CS1-`) and click **Connect**. The Mac decrypts the list on the Mac with the same key and the same AES-GCM encryption as the iPhone; the server still only sees ciphertext. It checks every 5 minutes, and also applies the statuses the server's own flight checks fetched.
+1. **The Keepsky server your iPhone syncs with** (the public one, already filled in, or your own from [backend/README.md](../backend/README.md)). Open **Keepsky › Settings…**, check the server address, paste the sync key from your iPhone (**Settings › Sync and email import**, copy the key that starts with `CS1-`) and click **Connect**. The Mac decrypts the list on the Mac with the same key and the same AES-GCM encryption as the iPhone; the server still only sees ciphertext. It checks every 5 minutes, and also applies the statuses the server's own flight checks fetched.
    The Mac only **reads** the synced list. It never writes it back, so it can't undo or overwrite a change made on a phone. Add, edit and delete flights on the iPhone or iPad.
 2. **A lookup on this Mac** with your own free AeroDataBox key (RapidAPI), the same source and parser the iPhone uses. Flights added this way stay on this Mac. To spare the free monthly quota, the Mac looks them up again only within 12 hours of departure and while in the air: every 15 minutes, every 5 in the last hour and in the air.
 

@@ -662,6 +662,17 @@ struct SettingsView: View {
         return "\(v) (\(b))"
     }
 
+    /// Where this device's data goes, by what is switched on.
+    private var dataFooter: String {
+        if backend.isConfigured {
+            return String(localized: "No sign-in. Flights live on this device (and your Apple Watch) and, encrypted, on the Keepsky server you sync with. Requests go only to the services listed in Flight data and that server.")
+        }
+        if backend.baseURL != nil {
+            return String(localized: "No sign-in. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data and, when you use the flight feed, friends or live pages, to your Keepsky server.")
+        }
+        return String(localized: "No account. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data.")
+    }
+
     private func refreshAuthorization() async {
         let s = await UNUserNotificationCenter.current().notificationSettings()
         notificationsDenied = s.authorizationStatus == .denied
@@ -774,7 +785,7 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings.sync")
             } header: { Text("Your devices").accessibilityAddTraits(.isHeader) } footer: {
-                Text("Optional: your own free Cloudflare server keeps your iPhone and iPad in step, checks flights on a schedule and reads booking emails you forward to it.")
+                Text("Optional: turn on sync to keep your iPhone and iPad in step through a Keepsky server, ours or your own. It can also check flights on a schedule and read booking emails you forward to it.")
             }
 
             Section {
@@ -799,7 +810,7 @@ struct SettingsView: View {
                 }
                 NavigationLink("What's new") { WhatsNewView() }
             } header: { Text("Data").accessibilityAddTraits(.isHeader) } footer: {
-                Text(backend.isConfigured ? String(localized: "No account. Flights live on this device (and your Apple Watch) and, encrypted, on your own sync server. Requests go only to the services listed in Flight data and that server.") : String(localized: "No account. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data."))
+                Text(dataFooter)
             }
 
             Section {

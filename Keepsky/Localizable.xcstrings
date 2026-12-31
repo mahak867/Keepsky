@@ -13051,42 +13051,42 @@
         }
       }
     },
-    "Add your Keepsky server in Settings › Sync and email import first." : {
+    "Choose a Keepsky server in Settings › Sync and email import first." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primero añade tu servidor de Keepsky en Ajustes › Sincronización e importación por correo."
+            "value" : "Primero elige un servidor de Keepsky en Ajustes › Sincronización e importación por correo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez d'abord votre serveur Keepsky dans Réglages › Synchronisation et import par e-mail."
+            "value" : "Choisissez d'abord un serveur Keepsky dans Réglages › Synchronisation et import par e-mail."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge zuerst deinen Keepsky-Server unter Einstellungen › Sync und E-Mail-Import hinzu."
+            "value" : "Wähle zuerst einen Keepsky-Server unter Einstellungen › Sync und E-Mail-Import."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先に「設定」›「同期とメール取り込み」でKeepskyサーバを追加してください。"
+            "value" : "先に「設定」›「同期とメール取り込み」でKeepskyサーバーを選んでください。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पहले सेटिंग्स › सिंक और ईमेल इम्पोर्ट में अपना Keepsky सर्वर जोड़ें।"
+            "value" : "पहले सेटिंग्स › सिंक और ईमेल इम्पोर्ट में कोई Keepsky सर्वर चुनें।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请先在“设置 › 同步和邮件导入”中添加你的 Keepsky 服务器。"
+            "value" : "请先在“设置 › 同步和邮件导入”中选择一个 Keepsky 服务器。"
           }
         }
       }
@@ -58839,42 +58839,42 @@
         }
       }
     },
-    "Optional. Deploy the free Keepsky server to your own Cloudflare account (the steps are in backend/README.md), then paste its address. Without a server, Keepsky works exactly as before and nothing leaves your phone except flight-data requests." : {
+    "Keepsky comes with its own server for the flight feed, friends and live pages. The app contacts it only when you use one of those, and your flights aren't synced until you turn sync on below. You can paste the address of your own server instead (the steps are in backend/README.md), or disconnect and use none." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional. Despliega el servidor gratuito de Keepsky en tu propia cuenta de Cloudflare (los pasos están en backend/README.md) y pega su dirección. Sin servidor, Keepsky funciona igual que siempre y solo salen de tu teléfono las consultas de datos de vuelo."
+            "value" : "Keepsky trae su propio servidor para el feed de vuelos, los amigos y las páginas en directo. La app solo se comunica con él cuando usas algo de eso, y tus vuelos no se sincronizan hasta que actives la sincronización más abajo. También puedes pegar la dirección de tu propio servidor (los pasos están en backend/README.md) o desconectarte y no usar ninguno."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Facultatif. Déployez le serveur Keepsky gratuit sur votre propre compte Cloudflare (les étapes sont dans backend/README.md), puis collez son adresse. Sans serveur, Keepsky fonctionne comme avant et seules les requêtes de données de vol quittent votre téléphone."
+            "value" : "Keepsky est fourni avec son propre serveur pour le fil des vols, les amis et les pages en direct. L’app ne le contacte que lorsque vous utilisez l’un d’eux, et vos vols ne sont pas synchronisés tant que vous n’activez pas la synchronisation ci-dessous. Vous pouvez aussi coller l’adresse de votre propre serveur (les étapes sont dans backend/README.md), ou vous déconnecter et n’en utiliser aucun."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Stelle den kostenlosen Keepsky-Server in deinem eigenen Cloudflare-Konto bereit (die Schritte stehen in backend/README.md) und füge seine Adresse ein. Ohne Server funktioniert Keepsky wie bisher, und nur Flugdatenabfragen verlassen dein Telefon."
+            "value" : "Keepsky bringt einen eigenen Server für Flug-Feed, Freunde und Live-Seiten mit. Die App kontaktiert ihn nur, wenn du etwas davon nutzt, und deine Flüge werden erst synchronisiert, wenn du Sync unten einschaltest. Du kannst stattdessen die Adresse deines eigenen Servers einfügen (die Schritte stehen in backend/README.md) oder die Verbindung trennen und keinen nutzen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意。無料の Keepsky サーバーをご自身の Cloudflare アカウントにデプロイし(手順は backend/README.md)、そのアドレスを貼り付けてください。サーバーがなくても Keepsky はこれまでどおり動作し、端末から出るのはフライトデータの問い合わせだけです。"
+            "value" : "Keepsky には、フライトフィード、友だち、ライブページ用のサーバーが最初から用意されています。アプリが通信するのはこれらを使うときだけで、下で同期をオンにするまでフライトは同期されません。代わりにご自身のサーバーのアドレスを貼り付けることも(手順は backend/README.md)、接続を解除してサーバーを使わないこともできます。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "वैकल्पिक। मुफ़्त Keepsky सर्वर को अपने Cloudflare खाते में डिप्लॉय करें (चरण backend/README.md में हैं), फिर उसका पता पेस्ट करें। सर्वर के बिना Keepsky पहले जैसा ही काम करता है और फ़ोन से केवल उड़ान-डेटा अनुरोध बाहर जाते हैं।"
+            "value" : "Keepsky में फ़्लाइट फ़ीड, मित्रों और लाइव पेज के लिए अपना सर्वर पहले से है। ऐप उससे तभी संपर्क करता है जब आप इनमें से कुछ इस्तेमाल करते हैं, और जब तक आप नीचे सिंक चालू नहीं करते, आपकी उड़ानें सिंक नहीं होतीं। चाहें तो अपने सर्वर का पता पेस्ट करें (चरण backend/README.md में हैं), या डिस्कनेक्ट करके कोई सर्वर इस्तेमाल न करें।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可选。将免费的 Keepsky 服务器部署到你自己的 Cloudflare 账户(步骤见 backend/README.md),然后粘贴其地址。没有服务器时,Keepsky 照常运行,除航班数据请求外不会有任何内容离开你的手机。"
+            "value" : "Keepsky 自带服务器，用于航班动态、好友和实时页面。只有在你使用这些功能时，App 才会联系它；在你于下方开启同步之前，航班不会被同步。你也可以粘贴自己服务器的地址（步骤见 backend/README.md），或断开连接、不使用任何服务器。"
           }
         }
       }
@@ -58919,42 +58919,42 @@
         }
       }
     },
-    "Optional: your own free Cloudflare server keeps your iPhone and iPad in step, checks flights on a schedule and reads booking emails you forward to it." : {
+    "Optional: turn on sync to keep your iPhone and iPad in step through a Keepsky server, ours or your own. It can also check flights on a schedule and read booking emails you forward to it." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional: tu propio servidor gratuito de Cloudflare mantiene sincronizados tu iPhone y tu iPad, comprueba vuelos periódicamente y lee los correos de reserva que le reenvíes."
+            "value" : "Opcional: activa la sincronización para mantener al día tu iPhone y tu iPad mediante un servidor de Keepsky, el nuestro o el tuyo. También puede comprobar vuelos periódicamente y leer los correos de reserva que le reenvíes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Facultatif : votre propre serveur Cloudflare gratuit synchronise votre iPhone et votre iPad, vérifie les vols régulièrement et lit les e-mails de réservation que vous lui transférez."
+            "value" : "Facultatif : activez la synchronisation pour garder votre iPhone et votre iPad à jour via un serveur Keepsky, le nôtre ou le vôtre. Il peut aussi vérifier les vols régulièrement et lire les e-mails de réservation que vous lui transférez."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional: Dein eigener kostenloser Cloudflare-Server hält iPhone und iPad im Gleichschritt, prüft Flüge nach Zeitplan und liest Buchungs-E-Mails, die du ihm weiterleitest."
+            "value" : "Optional: Schalte Sync ein, um iPhone und iPad über einen Keepsky-Server, unseren oder deinen eigenen, im Gleichschritt zu halten. Er kann auch Flüge nach Zeitplan prüfen und Buchungs-E-Mails lesen, die du ihm weiterleitest."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意: ご自身の無料 Cloudflare サーバーが iPhone と iPad を同期し、定期的にフライトを確認し、転送された予約メールを読み取ります。"
+            "value" : "任意: 同期をオンにすると、Keepsky サーバー（こちらで用意したもの、またはご自身のもの）を通じて iPhone と iPad を同じ状態に保てます。定期的なフライトの確認や、転送された予約メールの読み取りもできます。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "वैकल्पिक: आपका अपना मुफ़्त Cloudflare सर्वर आपके iPhone और iPad को एक जैसा रखता है, तय समय पर उड़ानें जाँचता है और उसे फ़ॉरवर्ड किए गए बुकिंग ईमेल पढ़ता है।"
+            "value" : "वैकल्पिक: सिंक चालू करें और Keepsky सर्वर (हमारे या अपने) के ज़रिए iPhone और iPad को एक जैसा रखें। यह तय समय पर उड़ानें भी जाँच सकता है और फ़ॉरवर्ड किए गए बुकिंग ईमेल भी पढ़ सकता है।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可选:你自己的免费 Cloudflare 服务器让 iPhone 和 iPad 保持同步、按计划检查航班,并读取你转发给它的预订邮件。"
+            "value" : "可选：开启同步，通过 Keepsky 服务器（我们的或你自己的）让 iPhone 和 iPad 保持一致。它还可以按计划检查航班，并读取你转发给它的预订邮件。"
           }
         }
       }
@@ -88075,42 +88075,42 @@
         }
       }
     },
-    "Your server" : {
+    "Server" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu servidor"
+            "value" : "Servidor"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre serveur"
+            "value" : "Serveur"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Server"
+            "value" : "Server"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あなたのサーバー"
+            "value" : "サーバー"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपका सर्वर"
+            "value" : "सर्वर"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的服务器"
+            "value" : "服务器"
           }
         }
       }
@@ -98461,42 +98461,42 @@
         }
       }
     },
-    "The flight feed runs on your own Keepsky server. Add its address in Settings › Sync and email import." : {
+    "The flight feed needs a Keepsky server. Choose one in Settings › Sync and email import." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El feed de vuelos funciona en tu propio servidor de Keepsky. Añade su dirección en Ajustes › Sincronización e importación por correo."
+            "value" : "El feed de vuelos necesita un servidor de Keepsky. Elige uno en Ajustes › Sincronización e importación por correo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fil des vols fonctionne sur votre propre serveur Keepsky. Ajoutez son adresse dans Réglages › Synchronisation et import par e-mail."
+            "value" : "Le fil des vols nécessite un serveur Keepsky. Choisissez-en un dans Réglages › Synchronisation et import par e-mail."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Flug-Feed läuft auf deinem eigenen Keepsky-Server. Füge seine Adresse unter Einstellungen › Sync und E-Mail-Import hinzu."
+            "value" : "Der Flug-Feed braucht einen Keepsky-Server. Wähle einen unter Einstellungen › Sync und E-Mail-Import."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フライトフィードはあなた自身のKeepskyサーバで動きます。「設定」›「同期とメール取り込み」でアドレスを追加してください。"
+            "value" : "フライトフィードにはKeepskyサーバーが必要です。「設定」›「同期とメール取り込み」で選んでください。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फ़्लाइट फ़ीड आपके अपने Keepsky सर्वर पर चलती है। सेटिंग्स › सिंक और ईमेल इम्पोर्ट में उसका पता जोड़ें।"
+            "value" : "फ़्लाइट फ़ीड के लिए Keepsky सर्वर चाहिए। सेटिंग्स › सिंक और ईमेल इम्पोर्ट में एक चुनें।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "航班动态运行在你自己的 Keepsky 服务器上。请在“设置 › 同步和邮件导入”中添加它的地址。"
+            "value" : "航班动态需要 Keepsky 服务器。请在“设置 › 同步和邮件导入”中选择一个。"
           }
         }
       }
@@ -104181,42 +104181,42 @@
         }
       }
     },
-    "Sync, server flight checks, email import, live pages and the flight feed need a Keepsky server. Nothing is sent to one until you enter its address in Settings." : {
+    "The flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you open the flight feed or Friends, compare with a friend, or share a live page." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sincronización, las comprobaciones de vuelos en el servidor, la importación por correo, las páginas en vivo y el feed de vuelos necesitan un servidor de Keepsky. No se envía nada a ninguno hasta que introduces su dirección en Ajustes."
+            "value" : "El feed de vuelos, los amigos, las páginas en directo, la sincronización, las comprobaciones de vuelos en el servidor y la importación por correo necesitan un servidor de Keepsky. La app viene configurada con el servidor del desarrollador, %@. Solo se comunica con él cuando abres el feed de vuelos o Amigos, te comparas con un amigo o compartes una página en directo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La synchronisation, les vérifications de vols par le serveur, l'import par e-mail, les pages en direct et le fil des vols nécessitent un serveur Keepsky. Rien n'y est envoyé tant que vous n'avez pas saisi son adresse dans Réglages."
+            "value" : "Le fil des vols, les amis, les pages en direct, la synchronisation, les vérifications de vols par le serveur et l'import par e-mail nécessitent un serveur Keepsky. L'app est réglée au départ sur le serveur du développeur, %@. Elle ne le contacte que lorsque vous ouvrez le fil des vols ou Amis, que vous vous comparez à un ami ou que vous partagez une page en direct."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sync, Flugprüfungen auf dem Server, E-Mail-Import, Live-Seiten und der Flug-Feed brauchen einen Keepsky-Server. Es wird nichts an einen Server gesendet, bis du seine Adresse in den Einstellungen eingibst."
+            "value" : "Flug-Feed, Freunde, Live-Seiten, Sync, Flugprüfungen auf dem Server und E-Mail-Import brauchen einen Keepsky-Server. Voreingestellt ist der Server des Entwicklers, %@. Die App kontaktiert ihn nur, wenn du den Flug-Feed oder Freunde öffnest, dich mit jemandem vergleichst oder eine Live-Seite teilst."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同期、サーバーでのフライト確認、メール取り込み、ライブページ、フライトフィードにはKeepskyサーバーが必要です。設定でサーバーのアドレスを入力するまで、何も送信されません。"
+            "value" : "フライトフィード、友だち、ライブページ、同期、サーバーでのフライト確認、メール取り込みにはKeepskyサーバーが必要です。最初は開発者のサーバー %@ に設定されています。アプリがこのサーバーと通信するのは、フライトフィードや「友だち」を開くとき、友だちと比べるとき、ライブページを共有するときだけです。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सिंक, सर्वर पर फ़्लाइट जाँच, ईमेल इम्पोर्ट, लाइव पेज और फ़्लाइट फ़ीड के लिए Keepsky सर्वर चाहिए। जब तक आप सेटिंग्स में उसका पता नहीं डालते, उसे कुछ नहीं भेजा जाता।"
+            "value" : "फ़्लाइट फ़ीड, मित्र, लाइव पेज, सिंक, सर्वर पर फ़्लाइट जाँच और ईमेल इम्पोर्ट के लिए Keepsky सर्वर चाहिए। ऐप में शुरू से डेवलपर का सर्वर %@ चुना होता है। ऐप उससे तभी संपर्क करता है जब आप फ़्लाइट फ़ीड या मित्र खोलते हैं, किसी मित्र से तुलना करते हैं या लाइव पेज साझा करते हैं।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同步、服务器航班检查、邮件导入、实时页面和航班动态都需要 Keepsky 服务器。在你于设置中输入服务器地址之前，不会向任何服务器发送数据。"
+            "value" : "航班动态、好友、实时页面、同步、服务器航班检查和邮件导入都需要 Keepsky 服务器。App 默认使用开发者的服务器 %@。只有在你打开航班动态或好友、与好友比较，或分享实时页面时，App 才会联系它。"
           }
         }
       }
@@ -114414,42 +114414,42 @@
         }
       }
     },
-    "No account. Flights live on this device (and your Apple Watch) and, encrypted, on your own sync server. Requests go only to the services listed in Flight data and that server." : {
+    "No sign-in. Flights live on this device (and your Apple Watch) and, encrypted, on the Keepsky server you sync with. Requests go only to the services listed in Flight data and that server." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin cuenta. Los vuelos se guardan en este dispositivo (y en tu Apple Watch) y, cifrados, en tu propio servidor de sincronización. Las solicitudes solo van a los servicios de Datos del vuelo y a ese servidor."
+            "value" : "Sin iniciar sesión. Los vuelos se guardan en este dispositivo (y en tu Apple Watch) y, cifrados, en el servidor de Keepsky con el que sincronizas. Las solicitudes solo van a los servicios de Datos del vuelo y a ese servidor."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun compte. Les vols restent sur cet appareil (et votre Apple Watch) et, chiffrés, sur votre propre serveur de synchronisation. Les requêtes ne vont qu'aux services listés dans Données du vol et à ce serveur."
+            "value" : "Aucune connexion à un compte. Les vols restent sur cet appareil (et votre Apple Watch) et, chiffrés, sur le serveur Keepsky avec lequel vous synchronisez. Les requêtes ne vont qu'aux services listés dans Données du vol et à ce serveur."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Konto. Flüge bleiben auf diesem Gerät (und Ihrer Apple Watch) und verschlüsselt auf Ihrem eigenen Sync-Server. Anfragen gehen nur an die unter Flugdaten aufgeführten Dienste und diesen Server."
+            "value" : "Keine Anmeldung. Flüge bleiben auf diesem Gerät (und deiner Apple Watch) und verschlüsselt auf dem Keepsky-Server, mit dem du synchronisierst. Anfragen gehen nur an die unter Flugdaten aufgeführten Dienste und diesen Server."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アカウントは不要です。フライトはこのデバイス（と Apple Watch）、そして暗号化されてあなた自身の同期サーバーに保存されます。通信先はフライトデータに記載のサービスとそのサーバーだけです。"
+            "value" : "サインインは不要です。フライトはこのデバイス（と Apple Watch）、そして暗号化されて同期先の Keepsky サーバーに保存されます。通信先はフライトデータに記載のサービスとそのサーバーだけです。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कोई खाता नहीं। उड़ानें इस डिवाइस (और आपकी Apple Watch) पर और, एन्क्रिप्ट होकर, आपके अपने सिंक सर्वर पर रहती हैं। अनुरोध केवल उड़ान डेटा में सूचीबद्ध सेवाओं और उसी सर्वर तक जाते हैं।"
+            "value" : "साइन-इन की ज़रूरत नहीं। उड़ानें इस डिवाइस (और आपकी Apple Watch) पर और, एन्क्रिप्ट होकर, उस Keepsky सर्वर पर रहती हैं जिससे आप सिंक करते हैं। अनुरोध केवल उड़ान डेटा में सूचीबद्ध सेवाओं और उसी सर्वर तक जाते हैं।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需账户。航班保存在此设备（及你的 Apple Watch）上，并加密保存在你自己的同步服务器上。请求只发送到“航班数据”中列出的服务和该服务器。"
+            "value" : "无需登录。航班保存在此设备（及你的 Apple Watch）上，并加密保存在你用于同步的 Keepsky 服务器上。请求只发送到“航班数据”中列出的服务和该服务器。"
           }
         }
       }
@@ -117574,6 +117574,206 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "外观"
+          }
+        }
+      }
+    },
+    "Your flights are not synced, and server flight checks and email import stay off, until you turn sync on in Settings. There you can also use your own server instead, or none." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus vuelos no se sincronizan, y las comprobaciones en el servidor y la importación por correo siguen desactivadas, hasta que actives la sincronización en Ajustes. Allí también puedes usar tu propio servidor, o ninguno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos vols ne sont pas synchronisés, et les vérifications par le serveur et l'import par e-mail restent désactivés, tant que vous n'activez pas la synchronisation dans Réglages. Vous pouvez aussi y choisir votre propre serveur, ou aucun."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Flüge werden erst synchronisiert, und Flugprüfungen auf dem Server und E-Mail-Import bleiben aus, bis du Sync in den Einstellungen einschaltest. Dort kannst du auch deinen eigenen Server oder gar keinen nutzen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定で同期をオンにするまで、フライトは同期されず、サーバーでのフライト確認とメール取り込みもオフのままです。設定では、ご自身のサーバーを使うことも、サーバーを使わないこともできます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब तक आप सेटिंग्स में सिंक चालू नहीं करते, आपकी उड़ानें सिंक नहीं होतीं और सर्वर पर फ़्लाइट जाँच व ईमेल इम्पोर्ट बंद रहते हैं। वहीं आप अपना सर्वर भी चुन सकते हैं, या कोई नहीं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你于设置中开启同步之前，航班不会同步，服务器航班检查和邮件导入也保持关闭。你还可以在那里改用自己的服务器，或不使用任何服务器。"
+          }
+        }
+      }
+    },
+    "No sign-in. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data and, when you use the flight feed, friends or live pages, to your Keepsky server." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin iniciar sesión. Los vuelos se guardan en este dispositivo (y en tu Apple Watch). Las solicitudes solo van a los servicios de Datos del vuelo y, cuando usas el feed de vuelos, los amigos o las páginas en directo, a tu servidor de Keepsky."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune connexion à un compte. Les vols restent sur cet appareil (et votre Apple Watch). Les requêtes ne vont qu'aux services listés dans Données du vol et, quand vous utilisez le fil des vols, les amis ou les pages en direct, à votre serveur Keepsky."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Anmeldung. Flüge bleiben auf diesem Gerät (und deiner Apple Watch). Anfragen gehen nur an die unter Flugdaten aufgeführten Dienste und, wenn du Flug-Feed, Freunde oder Live-Seiten nutzt, an deinen Keepsky-Server."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインインは不要です。フライトはこのデバイス（と Apple Watch）に保存されます。通信先はフライトデータに記載のサービスと、フライトフィード、友だち、ライブページを使うときの Keepsky サーバーだけです。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइन-इन की ज़रूरत नहीं। उड़ानें इस डिवाइस (और आपकी Apple Watch) पर रहती हैं। अनुरोध केवल उड़ान डेटा में सूचीबद्ध सेवाओं तक और, जब आप फ़्लाइट फ़ीड, मित्र या लाइव पेज इस्तेमाल करते हैं, आपके Keepsky सर्वर तक जाते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无需登录。航班保存在此设备（及你的 Apple Watch）上。请求只发送到“航班数据”中列出的服务，以及在你使用航班动态、好友或实时页面时发送到你的 Keepsky 服务器。"
+          }
+        }
+      }
+    },
+    "Keepsky's own server" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor propio de Keepsky"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur de Keepsky"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepskys eigener Server"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky のサーバー"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky का अपना सर्वर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky 自带的服务器"
+          }
+        }
+      }
+    },
+    "Use Keepsky's own server" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar el servidor de Keepsky"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le serveur de Keepsky"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepskys eigenen Server nutzen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky のサーバーを使う"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky का अपना सर्वर इस्तेमाल करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Keepsky 自带的服务器"
+          }
+        }
+      }
+    },
+    "Sync with the key saved on this device" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizar con la clave guardada en este dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniser avec la clé enregistrée sur cet appareil"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem auf diesem Gerät gespeicherten Schlüssel synchronisieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスに保存されているキーで同期"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर सहेजी गई कुंजी से सिंक करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用此设备上保存的密钥同步"
           }
         }
       }

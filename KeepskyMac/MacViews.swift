@@ -506,7 +506,7 @@ struct MacSettingsView: View {
                     ForEach(MacAppearance.allCases) { Text($0.title).tag($0) }
                 }
             }
-            Section("Your server") {
+            Section("Server") {
                 TextField("Server address", text: $server, prompt: Text(verbatim: "https://keepsky.example.workers.dev"))
                 SecureField("Sync key", text: $syncKey, prompt: Text(verbatim: "CS1-…"))
                 Text("Copy the sync key from Keepsky on your iPhone, in Settings › Sync and email import. This Mac only reads your flights; it never changes them.")
@@ -552,6 +552,7 @@ struct MacSettingsView: View {
         }
         .formStyle(.grouped)
         .frame(width: 480)
-        .onAppear { server = store.serverAddress }
+        // Prefilled only: nothing is stored or contacted until a sync key is entered and Connect is clicked.
+        .onAppear { server = store.serverAddress.isEmpty ? AppLinks.publicServer : store.serverAddress }
     }
 }

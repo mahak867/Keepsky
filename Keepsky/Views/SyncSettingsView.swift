@@ -2,7 +2,8 @@ import SwiftUI
 import UIKit
 import CoreImage.CIFilterBuiltins
 
-/// Settings › Sync and email import: the optional server you deploy yourself (backend/README.md).
+/// Settings › Sync and email import: which Keepsky server this device uses (the one the app comes with, your own from
+/// backend/README.md, or none), and personal sync, which is off until you turn it on here.
 struct SyncSettingsView: View {
     @EnvironmentObject var model: AppModel
     @ObservedObject private var sync = BackendSync.shared
@@ -39,6 +40,11 @@ struct SyncSettingsView: View {
 
     private var serverSection: some View {
         Section {
+            if sync.usesPublicServer {
+                Label("Keepsky's own server", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(Theme.ok)
+                    .accessibilityIdentifier("sync.publicServer")
+            }
             TextField("https://keepsky.example.workers.dev" as String, text: $urlText)
                 .keyboardType(.URL)
                 .textContentType(.URL)
@@ -62,14 +68,21 @@ struct SyncSettingsView: View {
                     .foregroundStyle(Theme.warn)
                     .accessibilityAddTraits(.updatesFrequently)
             }
+            if !sync.usesPublicServer && !AppLinks.publicServer.isEmpty {
+                Button("Use Keepsky's own server") {
+                    sync.usePublicServer()
+                    urlText = sync.serverURL
+                }
+                .accessibilityIdentifier("sync.usePublicServer")
+            }
             if !sync.serverURL.isEmpty {
                 Button("Disconnect this device", role: .destructive) {
                     sync.disconnect()
                     urlText = ""
                 }
             }
-        } header: { Text("Your server").accessibilityAddTraits(.isHeader) } footer: {
-            Text("Optional. Deploy the free Keepsky server to your own Cloudflare account (the steps are in backend/README.md), then paste its address. Without a server, Keepsky works exactly as before and nothing leaves your phone except flight-data requests.")
+        } header: { Text("Server").accessibilityAddTraits(.isHeader) } footer: {
+            Text("Keepsky comes with its own server for the flight feed, friends and live pages. The app contacts it only when you use one of those, and your flights aren't synced until you turn sync on below. You can paste the address of your own server instead (the steps are in backend/README.md), or disconnect and use none.")
         }
     }
 
@@ -94,7 +107,7 @@ struct SyncSettingsView: View {
 
     @ViewBuilder private var keySection: some View {
         Section {
-            if let id = sync.identity {
+            if let id = sync.identity, sync.syncOn {
                 if let qr = QRCode.image(for: id.exportString) {
                     Image(uiImage: qr)
                         .interpolation(.none)
@@ -135,10 +148,20 @@ struct SyncSettingsView: View {
                         Button("Delete from server", role: .destructive) { Task { _ = await sync.deleteServerData() } }
                     } message: { Text("This removes the synced flights, checked flights and waiting emails for this key. Flights on your devices stay.") }
             } else {
-                Button {
-                    sync.createKey()
-                    Task { await sync.syncIfConfigured(model: model, force: true) }
-                } label: { Label("Create a sync key", systemImage: "key.fill") }
+                // A key left in the Keychain (from another server, or from before the app was deleted) is offered, not
+                // used by itself, and never written over without asking.
+                if sync.identity != nil {
+                    Button {
+                        sync.useSavedKey()
+                        Task { await sync.syncIfConfigured(model: model, force: true) }
+                    } label: { Label("Sync with the key saved on this device", systemImage: "key.fill") }
+                    .accessibilityIdentifier("sync.useSavedKey")
+                } else {
+                    Button {
+                        sync.createKey()
+                        Task { await sync.syncIfConfigured(model: model, force: true) }
+                    } label: { Label("Create a sync key", systemImage: "key.fill") }
+                }
                 Button {
                     joining.toggle()
                 } label: { Label("Join with a key from another device", systemImage: "iphone.and.arrow.forward") }

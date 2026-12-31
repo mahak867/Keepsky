@@ -12,7 +12,9 @@ These would most likely get the app rejected, or are needed for the public feed 
 - [x] **(code) Contact details for the feed.** Guideline 1.2 requires "published contact information so users can easily reach you" in apps with user posts. Settings › About has Contact the developer and Support website; the feed's account menu has Contact or report a problem (a new mail).
 - [x] **(code) Feed rules people agree to.** Before a first post, comment or display name, the feed shows its rules (section 9) with an I agree button. The agreed version is kept per device (`FeedAgreement.rulesVersion`; bump it when the rules change and everyone is asked again). The rules can be read again from the feed's account menu.
 - [ ] **Fill in `Keepsky/App/AppLinks.swift`.** The privacy policy URL, support URL and contact address the app shows. Publish PRIVACY.md (placeholders filled in) and a support page at those addresses, and use the same URLs in App Store Connect.
-- [ ] **A public feed server.** The app has no built-in server: the feed, sync and live pages work only after someone types a server address in Settings › Sync and email import. For a public release, deploy one Worker for everyone ([backend/README.md](../backend/README.md)), set `FEED_SECRET` and `MOD_TOKEN`, and either **(code)** fill its address in by default or tell people the address in the description and support page. A free D1 database holds roughly 1,500 feed photos; bind an R2 bucket before launch if you expect more.
+- [x] **(code) A server from the first start.** A new install uses `AppLinks.publicServer` (`https://keepsky.mahakf.xyz`, the web app's address) for the flight feed, friends and live pages. Personal sync stays off until someone turns it on in Settings › Sync and email import, where they can also pick their own server or none.
+- [ ] **Let the app through on that address.** `web/worker/index.ts` answers 403 to every request that changes something without a browser's `Origin` header, and the app sends none, so today the app can read the feed there but not make an account, post, like, connect with friends or start a live page. Allow `/v1/` requests that carry no `Origin`, no `Sec-Fetch-Site` and no session cookie (nothing a website could forge), and test one post from the app. Or set `AppLinks.publicServer` to the backend Worker's own address.
+- [ ] **Run the public feed server.** Set `FEED_SECRET` and `MOD_TOKEN` on it ([backend/README.md](../backend/README.md)). A free D1 database holds roughly 1,500 feed photos; bind an R2 bucket before launch if you expect more.
 - [ ] **Answer reports quickly.** Guideline 1.2 asks for "timely responses". Check `GET /v1/mod/queue` at least daily (Apple reviewers commonly expect action within 24 hours) and suspend accounts that post abuse.
 - [ ] **Permission to use the data feeds (guideline 5.2.2).** adsb.fi open data and OpenSky allow personal, non-commercial use; adsb.lol's terms for apps aren't confirmed (it is off by default). Keep Keepsky free with no ads or purchases, keep the credits and links, and ideally get a short written OK from adsb.fi and OpenSky that a free App Store app is fine. AeroDataBox and the FAA NOTAM API use each person's own key, so their terms apply to that person.
 - [ ] **App name.** Names are unique on the App Store. Check "Keepsky" is free when you create the app record; have a fallback ready, such as "Keepsky Flight Tracker".
@@ -102,7 +104,7 @@ Either way, create the app record first: App Store Connect › Apps › + › Ne
 | Primary category | Travel |
 | Secondary category | Navigation |
 | Privacy policy URL | [PRIVACY POLICY URL], your hosted copy of PRIVACY.md (for example on your Cloudflare portfolio site) |
-| Support URL | [SUPPORT URL], a page with your contact email and the feed server address |
+| Support URL | [SUPPORT URL], a page with your contact email |
 | Marketing URL (optional) | [MARKETING URL] |
 | Price | Free |
 | Copyright | 2026 [DEVELOPER NAME] |
@@ -203,7 +205,7 @@ This must match `Keepsky/PrivacyInfo.xcprivacy`. "Collected" means sent off the 
 >
 > Live schedules need the person's own free AeroDataBox key (Settings › Flight data); this is optional. Live aircraft positions and "What's that plane?" (the nearby traffic button on a flight's map) come from community ADS-B networks (adsb.fi, and OpenSky for tracked flights) and work without a key. Please allow location to see planes overhead.
 >
-> Flight feed (user posts): Settings › Sync and email import, enter [SERVER ADDRESS] and tap Connect, then open Friends › Flight feed. The first post, comment or display name shows the feed rules with I agree; then pick a display name to post. Every post (its ••• menu) and every comment (touch and hold) has Report and Block; the account menu has Delete my feed account, which removes everything the account posted. Posts are filtered for slurs on the server, hidden automatically after 3 reports, and reviewed by us within 24 hours. Contact: [CONTACT EMAIL].
+> Flight feed (user posts): open Friends › Flight feed; no setup is needed. The first post, comment or display name shows the feed rules with I agree; then pick a display name to post. Every post (its ••• menu) and every comment (touch and hold) has Report and Block; the account menu has Delete my feed account, which removes everything the account posted. Posts are filtered for slurs on the server, hidden automatically after 3 reports, and reviewed by us within 24 hours. Contact: [CONTACT EMAIL].
 >
 > Airlines appear as two-letter code tiles; the app includes no airline logos.
 
@@ -235,7 +237,7 @@ Apple scales the largest set down for smaller devices, so one 6.9" set and one 1
 - [ ] The App Privacy answers match the manifest (section 6).
 - [ ] Privacy policy and support pages are live, with the placeholders in PRIVACY.md filled in.
 - [ ] The feed server is deployed, `FEED_SECRET` and `MOD_TOKEN` are set, and you can open the moderation queue.
-- [ ] Demo mode works on a fresh install with no key and no server.
+- [ ] Demo mode works on a fresh install with no key, and after Disconnect in Settings › Sync and email import (no server).
 - [ ] Build number is higher than the last upload.
 - [ ] Release option: "Manually release this version" for the first launch, so you can check the store page first.
 
