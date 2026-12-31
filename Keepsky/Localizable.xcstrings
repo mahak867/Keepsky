@@ -109535,42 +109535,42 @@
         }
       }
     },
-    "@Roshini you'd love this route. Left side for the Alps." : {
+    "@Meera you'd love this route. Left side for the Alps." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "@Roshini te encantaría esta ruta. Lado izquierdo para ver los Alpes."
+            "value" : "@Meera te encantaría esta ruta. Lado izquierdo para ver los Alpes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "@Roshini cette route vous plairait. Côté gauche pour les Alpes."
+            "value" : "@Meera cette route vous plairait. Côté gauche pour les Alpes."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "@Roshini diese Strecke würde dir gefallen. Links sitzen für die Alpen."
+            "value" : "@Meera diese Strecke würde dir gefallen. Links sitzen für die Alpen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "@Roshini このルート、きっと気に入るよ。アルプスは左側から。"
+            "value" : "@Meera このルート、きっと気に入るよ。アルプスは左側から。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "@Roshini आपको यह रूट बहुत पसंद आएगा। आल्प्स के लिए बाईं तरफ़ बैठें।"
+            "value" : "@Meera आपको यह रूट बहुत पसंद आएगा। आल्प्स के लिए बाईं तरफ़ बैठें।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "@Roshini 你一定会喜欢这条航线。看阿尔卑斯山要坐左侧。"
+            "value" : "@Meera 你一定会喜欢这条航线。看阿尔卑斯山要坐左侧。"
           }
         }
       }
@@ -109615,42 +109615,42 @@
         }
       }
     },
-    "Spotted @Roshini's A321neo at Chennai this morning." : {
+    "Spotted @Meera's A321neo at Chennai this morning." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi el A321neo de @Roshini en Chennai esta mañana."
+            "value" : "Vi el A321neo de @Meera en Chennai esta mañana."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aperçu l'A321neo de @Roshini à Chennai ce matin."
+            "value" : "Aperçu l'A321neo de @Meera à Chennai ce matin."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heute Morgen den A321neo von @Roshini in Chennai gesehen."
+            "value" : "Heute Morgen den A321neo von @Meera in Chennai gesehen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今朝チェンナイで@RoshiniさんのA321neoを見かけました。"
+            "value" : "今朝チェンナイで@MeeraさんのA321neoを見かけました。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आज सुबह चेन्नई में @Roshini का A321neo देखा।"
+            "value" : "आज सुबह चेन्नई में @Meera का A321neo देखा।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今天早上在金奈看到了 @Roshini 的 A321neo。"
+            "value" : "今天早上在金奈看到了 @Meera 的 A321neo。"
           }
         }
       }

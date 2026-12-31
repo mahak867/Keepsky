@@ -272,7 +272,7 @@ enum FlightFeedSamples {
             f.dateFormat = "yyyy-MM-dd"
             return f.string(from: now.addingTimeInterval(-hoursAgo * 3600))
         }
-        let me = FeedAccount(id: meID, displayName: "Roshini", createdAt: ms(24 * 30))
+        let me = FeedAccount(id: meID, displayName: "Meera", createdAt: ms(24 * 30))
         let ana = FeedAuthor(id: "localana00000000000000", displayName: "Ana Lima", avatar: FeedAvatarPhoto(url: "sample:0", thumbURL: nil))
         let kenji = FeedAuthor(id: "localkenji000000000000", displayName: "Kenji", avatar: FeedAvatarPhoto(url: "sample:1", thumbURL: nil))
         let priya = FeedAuthor(id: "localpriya000000000000", displayName: "Priya S")

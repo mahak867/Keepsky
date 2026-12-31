@@ -255,7 +255,7 @@ struct LocalProfileBook {
         func avatar(_ n: Int) -> FeedAvatarPhoto { FeedAvatarPhoto(url: "sample:\(n)", thumbURL: nil) }
         var book = LocalProfileBook()
         let people: [LocalProfileSeed] = [
-            LocalProfileSeed(author: FeedAuthor(id: meID, displayName: "Roshini"),
+            LocalProfileSeed(author: FeedAuthor(id: meID, displayName: "Meera"),
                              bio: String(localized: "Window seat, always. Logging every flight since 2019."), homeAirport: "MAA",
                              followers: 128, flights: 46, airports: 21, routes: 27, countries: 8, joinedAt: ms(daysAgo: 30)),
             LocalProfileSeed(author: FeedAuthor(id: ana, displayName: "Ana Lima"),

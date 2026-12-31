@@ -237,7 +237,7 @@ final class PhoneFlowUITests: KeepskyUITestCase {
         tap(element("feed.activity.needsName.button"), "Pick a display name on Activity")
         let field = element("feed.name.field")
         tap(field, "the display name field")
-        field.typeText("Roshini")
+        field.typeText("Meera")
         tap(element("feed.name.save"), "Save the display name")
         waitFor(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "liked your post")).firstMatch,
                 "a grouped like on Activity")
