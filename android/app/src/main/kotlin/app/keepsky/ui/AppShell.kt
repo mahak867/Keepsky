@@ -64,6 +64,7 @@ import app.keepsky.ui.feed.NewPostScreen
 import app.keepsky.ui.feed.PostScreen
 import app.keepsky.ui.flights.AddFlightScreen
 import app.keepsky.ui.flights.FlightsHome
+import app.keepsky.ui.flights.HomeList
 import app.keepsky.ui.kit.BackGuards
 import app.keepsky.ui.kit.LocalBackGuards
 import app.keepsky.ui.nav.Navigator
@@ -99,6 +100,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
+import java.time.Instant
 
 /** From here on there is room for the tabs at the side. */
 private val RAIL_FROM = 600.dp
@@ -205,7 +207,10 @@ private fun Navigator.show(screen: Screen, flights: FlightsModel) {
     when (screen) {
         is Screen.FlightDetail -> {
             select(Tab.Flights)
-            if (flights.state.value.flights.any { it.id == screen.id }) open(screen)
+            val all = flights.state.value.flights
+            // The icon's "Next flight" shortcut can't know which one that is.
+            val id = if (screen.id == "next") HomeList.featured(all, Instant.now())?.id else screen.id
+            if (all.any { it.id == id }) open(Screen.FlightDetail(id.orEmpty()))
         }
         Screen.AddFlight, Screen.ImportFlights -> {
             select(Tab.Flights)

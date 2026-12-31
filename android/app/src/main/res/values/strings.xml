@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Keepsky</string>
+    <string name="shortcut_add">Add a flight</string>
+    <string name="shortcut_next">Next flight</string>
 </resources>
