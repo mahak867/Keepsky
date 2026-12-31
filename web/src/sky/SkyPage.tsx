@@ -34,11 +34,11 @@ const KEY = "contrail.sky.airport";
 const FIRST: Spot = { lat: 51.4706, lon: -0.4619, name: "London Heathrow" };
 const spotOf = (a: AirportRef): Spot => ({ lat: a.lat, lon: a.lon, name: `${a.city || a.name} (${code(a)})` });
 
-/** Why this device got the round chart, kept until the tab is closed so later visits go straight to it. */
+/** Why this device got the round chart. "slow" is kept until the tab is closed; "none" is not, since graphics acceleration may be on by the next visit. */
 type Why = "slow" | "none";
 /** Chrome and its relatives draw 3D in a process of their own, so a slow picture leaves the page free. Elsewhere, without a graphics card, the page would stand still. */
 const drawsApart = (): boolean => /Chrome\//.test(navigator.userAgent);
-const KEPT_WHY = "keepsky.sky.chart", whyKept = (): Why | null => { try { const w = sessionStorage.getItem(KEPT_WHY); return w === "slow" || w === "none" ? w : null; } catch { return null; } }, keepWhy = (w: Why | null): void => { try { if (w) sessionStorage.setItem(KEPT_WHY, w); else sessionStorage.removeItem(KEPT_WHY); } catch { /* it is tried again next time */ } };
+const KEPT_WHY = "keepsky.sky.chart", whyKept = (): Why | null => { try { const w = sessionStorage.getItem(KEPT_WHY); return w === "slow" ? w : null; } catch { return null; } }, keepWhy = (w: Why | null): void => { try { if (w) sessionStorage.setItem(KEPT_WHY, w); else sessionStorage.removeItem(KEPT_WHY); } catch { /* it is tried again next time */ } };
 
 export default function SkyPage(): ReactElement {
   useScreen("Sky");
@@ -129,7 +129,7 @@ export default function SkyPage(): ReactElement {
   if (ready && scene) return (
     <div className={cx("page sky sky-full", open && "close")}>
       <Suspense fallback={<div className="sky3" aria-busy="true" />}>
-        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} gentle={insist || !hasGraphicsCard()} insist={insist} onTrouble={(w) => { keepWhy(w); setChart(w); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
+        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} gentle={insist || !hasGraphicsCard()} insist={insist} onTrouble={(w) => { if (w === "slow") keepWhy(w); setChart(w); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
       </Suspense>
       <div className="page-inner">
         <div className="sky-front">

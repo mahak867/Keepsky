@@ -39,7 +39,11 @@ export class Rest {
   get timing(): boolean { return this.tries.length < 2 || (this.tries.length < 6 && Math.min(...this.tries) > (this.mayMove ? QUICK : 1500)); }
   /** One of them took this long. "stop" when even one picture now and then is too much. */
   timed(ms: number): "resize" | "move" | "stop" | null {
-    this.tries.push(ms); if (ms > 12_000) return "stop"; this.cost = Math.min(...this.tries); if (this.timing) return null;
+    if (!this.timing) { this.cost = Math.min(ms, 4000); return null; }
+    this.tries.push(ms);
+    // Once may be a laptop that was put to sleep.
+    if (this.tries.filter((m) => m > 12_000).length > 1) return "stop";
+    this.cost = Math.min(...this.tries); if (this.timing) return null;
     if (this.mayMove && this.cost <= QUICK) return "move";
     if (this.cost > 2500) return "stop";
     // Twice as sharp is four times the work. Half a second for a picture is fine, since they are seconds apart.

@@ -21,5 +21,5 @@ describe("the 3D sky on a weak laptop", () => {
     const slow = new Rest(true); expect([900, 400, 380, 390, 385, 395].map((m) => slow.timed(m)).at(-1)).toBe("resize"); expect(slow.timing).toBe(false);
     expect(tried(33, 33).said).toEqual(["resize"]);
   });
-  it("gives the round chart only where one picture takes far too long", () => { expect(tried(9000, 3000, 3200, 2900, 3000, 2800).said).toEqual(["stop"]); expect(tried(13_000).said).toEqual(["stop"]); });
+  it("gives the round chart only where one picture takes far too long", () => { expect(tried(9000, 3000, 3200, 2900, 3000, 2800).said).toEqual(["stop"]); expect(tried(13_000, 14_000).said).toEqual(["stop"]); /* asleep once */ expect(tried(13_000, 700, 700).said).toEqual([]); });
 });

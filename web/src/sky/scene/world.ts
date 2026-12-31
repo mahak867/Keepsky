@@ -100,7 +100,7 @@ export class World {
   resize(w: number, h: number): void {
     if (!w || !h) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1) * (this.rest ? this.rest.sharp : this.calm ? 1 : this.pace.sharp); this.gl.setPixelRatio(dpr); this.gl.setSize(w, h, false); this.size.set(w, h); this.u.dpr.value = dpr;
-    this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.whole = null; this.pane.resize(w, h); this.now();
+    this.camera.aspect = w / h; this.camera.fov = w < h ? 46 : 34; this.whole?.dispose(); this.whole = null; this.pane.resize(w, h); if (this.waiting) this.missed = "blank"; else this.now();
   }
   set(shot: Shot): void {
     const s = this.shot = shot, a = s.sun.bearing * DEG, e = Math.max(s.sun.up, 1.5) * DEG, fog = s.kind === "fog" ? 1 : 0, l = lightFor(s.sun.up, Math.max(s.rain, fog * 0.45)), u = this.u; u.fog.value = fog; this.pane.u.flakes.value = s.kind === "snow" ? 1 : 0;
@@ -168,7 +168,8 @@ export class World {
   }
   /** Asks for a new picture. `hand` is for what the person does, which can't wait long. */
   ask(hand = false): void {
-    if (this.ended || this.frame || this.waiting) return;
+    if (this.ended || this.frame) return;
+    if (this.waiting) { if (this.missed !== "blank") this.missed = hand || this.missed === "hand" ? "hand" : "ask"; return; }
     const wait = this.rest?.wait(performance.now(), hand) ?? 0;
     if (hand) { clearTimeout(this.later); this.later = undefined; }
     if (wait > 0) this.later ??= setTimeout(() => { this.later = undefined; if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }, wait);
@@ -184,12 +185,12 @@ export class World {
     // Pictures for looking at are taken on machines that crawl.
     if (say === "stop") { if (this.insist || import.meta.env.DEV) return false; this.tooSlow(); return true; }
     if (say === "rest") { if (import.meta.env.DEV) return false; this.settle(!this.again); this.again = true; this.pane.u.still.value = 1; this.resize(this.size.x, this.size.y); return true; }
-    if (say === "move") { this.rest = null; this.calm = false; this.pace = new Pace(); const few = this.clouds.geometry; this.clouds.geometry = this.sheets(); few.dispose(); this.pane.u.still.value = 0; this.last = performance.now(); this.resize(this.size.x, this.size.y); this.ask(); return true; }
+    if (say === "move") { this.rest = null; this.calm = false; this.pace = new Pace(); const few = this.clouds.geometry; this.clouds.geometry = this.sheets(); few.dispose(); for (const t of [this.u.far_.value, this.u.near_.value] as Texture[]) { t.anisotropy = 8; t.needsUpdate = true; } this.pane.u.still.value = 0; this.last = performance.now(); this.resize(this.size.x, this.size.y); this.ask(); return true; }
     if (say === "resize") { this.last = t; this.resize(this.size.x, this.size.y); return true; }
     return false;
   }
   private now = (): void => {
-    this.frame = 0; if (this.ended || this.waiting) return;
+    cancelAnimationFrame(this.frame); this.frame = 0; if (this.ended || this.waiting) return;
     const t = performance.now();
     if (!this.calm && !this.pace.starting && this.heed(this.pace.took(t - this.last), t)) return;
     const dt = Math.min(0.06, (t - this.last) / 1000 || 0); this.last = t;
@@ -201,25 +202,27 @@ export class World {
       this.wholeFrame(); if (this.heed(this.pace.first(performance.now() - t), t)) return;
     }
     this.onDraw?.(seen);
-    if (this.rest) {
-      if (this.rest.timing) { this.timeIt(this.rest, t); return; }
-      this.rest.done(performance.now());
-    }
+    if (this.rest) { this.timeIt(this.rest, t); return; }
     if (!this.calm && !document.hidden) this.ask();
   };
   /** Waits for a picture to be really drawn without holding up the page, then asks for the next one. */
   private timeIt(rest: Rest, from: number): void {
-    const gl = this.gl.getContext() as WebGL2RenderingContext, sign = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); this.waiting = true;
+    const gl = this.gl.getContext() as WebGL2RenderingContext, sign = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); const timing = rest.timing; this.waiting = true; this.missed = null;
     const look = () => {
       if (this.ended) return;
       if (sign && !gl.isContextLost() && gl.getSyncParameter(sign, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - from < 15_000) { this.later = setTimeout(look, 30); return; }
       if (sign) gl.deleteSync(sign);
-      this.waiting = false; this.later = undefined; if (this.heed(rest.timed(performance.now() - from), from)) return;
-      rest.done(performance.now()); this.ask();
+      this.waiting = false; this.later = undefined; const missed = this.missed; this.missed = null;
+      // A lost picture says nothing about speed. When it is back, a new one is asked for.
+      if (gl.isContextLost()) return;
+      if (this.heed(rest.timed(performance.now() - from), from)) return;
+      rest.done(performance.now());
+      // A new size empties the canvas, so that can't wait.
+      if (missed === "blank") this.now(); else if (timing || missed) this.ask(missed === "hand");
     };
     this.later = setTimeout(look, 30);
   }
-  /** A picture is being timed, and nothing else is asked for until it is there. */ private waiting = false;
+  /** A picture is being timed, and nothing else is asked for until it is there. */ private waiting = false; /** What came up meanwhile. */ private missed: "ask" | "hand" | "blank" | null = null;
   private wholeFrame(): void { const gl = this.gl.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
   /** One picture for the list, drawn in a corner of the canvas and copied out before the sky is drawn over it. */
   private portrait(): void {
@@ -271,7 +274,7 @@ export class World {
   spot(x: number, north: number, up = 0): { x: number; y: number } | null { const v = new Vector3(x, up, -north).project(this.camera); return v.z > 1 ? null : { x: (v.x * 0.5 + 0.5) * this.size.x, y: (0.5 - v.y * 0.5) * this.size.y }; }
   private throughGlass(dt: number): void {
     const { x: w, y: h } = this.size, dpr = this.gl.getPixelRatio();
-    if (!this.whole) { this.whole = new WebGLRenderTarget(w * dpr, h * dpr, { samples: 4 }); this.whole.texture.colorSpace = SRGBColorSpace; }
+    if (!this.whole) { this.whole = new WebGLRenderTarget(w * dpr, h * dpr, { samples: this.rest ? 0 : 4 }); this.whole.texture.colorSpace = SRGBColorSpace; }
     this.gl.setRenderTarget(this.whole); this.gl.render(this.scene, this.camera);
     this.pane.draw(this.whole.texture, dt, this.shot.kind === "snow" ? 0 : this.shot.rain);
   }
