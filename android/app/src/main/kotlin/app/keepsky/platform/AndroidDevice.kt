@@ -76,6 +76,8 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     override fun requestAlerts(onResult: (AlertsAnswer) -> Unit) {
         returned()
         // Before Android 13 there is no question to ask: notifications are on until someone turns them off.
+        // A second tap while the question is up.
+        if (onAlerts != null) return
         if (allowed.value) return onResult(AlertsAnswer.Allowed)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return onResult(AlertsAnswer.NotAsked)
         onAlerts = onResult
@@ -88,8 +90,9 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         returned()
         // Android doesn't say whether it showed its question. After a second no it answers for the person, at once.
         val shown = couldExplain || explains() || SystemClock.elapsedRealtime() - askedAt > NO_ONE_THAT_FAST
-        onAlerts?.invoke(if (allowed.value) AlertsAnswer.Allowed else if (shown) AlertsAnswer.Refused else AlertsAnswer.NotAsked)
+        val tell = onAlerts
         onAlerts = null
+        tell?.invoke(if (allowed.value) AlertsAnswer.Allowed else if (shown) AlertsAnswer.Refused else AlertsAnswer.NotAsked)
     }
 
     private fun explains() = ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.POST_NOTIFICATIONS)
@@ -126,6 +129,6 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
 
     private companion object {
         /** Quicker than anyone reads and answers a question, in milliseconds. */
-        const val NO_ONE_THAT_FAST = 400L
+        const val NO_ONE_THAT_FAST = 1000L
     }
 }

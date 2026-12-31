@@ -204,7 +204,7 @@ class HttpFeedApi(
         }
     } catch (e: FeedException) {
         // Whatever the server calls a wrong, used or old code, the answer for the person is the same.
-        val aboutTheCode = e.code != "no_account" && e.code != NO_ROUTE && (e.problem.kind == Kind.Refused || e.problem.kind == Kind.NotFound)
+        val aboutTheCode = e.code !in OWN_WORDS && (e.problem.kind == Kind.Refused || e.problem.kind == Kind.NotFound)
         throw if (aboutTheCode) FeedException(FeedProblems.badLinkCode, e.code) else e
     }
 
@@ -328,6 +328,8 @@ class HttpFeedApi(
     private companion object {
         /** What a Keepsky server says to an address it doesn't have. */
         const val NO_ROUTE = "not_found"
+        /** Refusals of a link code that aren't about the code. */
+        val OWN_WORDS = setOf("no_account", "already_has_account", "too_many_devices", NO_ROUTE)
         val JSON = "application/json; charset=utf-8".toMediaType()
         val JPEG = "image/jpeg".toMediaType()
         val EMPTY = "{}".toRequestBody(JSON)

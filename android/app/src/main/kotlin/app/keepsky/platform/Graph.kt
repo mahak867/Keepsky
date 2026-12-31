@@ -151,7 +151,8 @@ class Graph(private val app: Context, val alerts: Alerts) {
     /** True when this device has an account on the server in use. */
     suspend fun hasFeedAccount(): Boolean {
         val url = server(loaded().settings) ?: return false
-        return withContext(Dispatchers.IO) { feed.hasSavedAccount(url) }
+        // The account is on screen a moment before it is on disk.
+        return feed.state.value.let { it.availability == FeedAvailability.Ready && it.account != null } || withContext(Dispatchers.IO) { feed.hasSavedAccount(url) }
     }
 
     /** Sends waiting posts. False when some still wait. */

@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,7 +27,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -98,21 +108,27 @@ private val PLUS = RoundedCornerShape(17.dp)
 private class Stop(val tab: Tab?, val title: String, val icon: ImageVector, val chosen: ImageVector, val go: () -> Unit)
 
 @Composable
-private fun stops(nav: Navigator): List<Stop> {
+private fun stops(nav: Navigator, hasFeed: Boolean): List<Stop> {
     val device = LocalDevice.current
     fun to(tab: Tab) = { if (nav.tab != tab) device.tap(Device.Tap.Light); nav.select(tab) }
     return listOf(
         Stop(Tab.Feed, tr("Feed"), Icons.Outlined.PhotoLibrary, Icons.Rounded.PhotoLibrary, to(Tab.Feed)),
         Stop(Tab.Flights, tr("Flights"), Icons.Outlined.FlightTakeoff, Icons.Rounded.FlightTakeoff, to(Tab.Flights)),
         Stop(Tab.Passport, tr("Passport"), Icons.Outlined.Public, Icons.Rounded.Public, to(Tab.Passport)),
-        Stop(null, tr("You"), Icons.Outlined.AccountCircle, Icons.Outlined.AccountCircle) { nav.open(Screen.Profile("me")) },
+        Stop(null, tr("You"), Icons.Outlined.AccountCircle, Icons.Outlined.AccountCircle) { onFeed(nav, hasFeed, Screen.Profile("me")) },
     )
 }
 
-/** On the feed, so the new post is there when it closes. Without a feed that is where the reason stands. */
-private fun compose(nav: Navigator, canPost: Boolean) {
-    nav.select(Tab.Feed)
-    if (canPost) nav.open(Screen.NewPost())
+/** On the feed, so a new post is there when it closes. Without a feed that is where the reason stands, and then its address. */
+private fun compose(nav: Navigator, hasFeed: Boolean) {
+    if (hasFeed) nav.select(Tab.Feed)
+    onFeed(nav, hasFeed, Screen.NewPost())
+}
+
+private fun onFeed(nav: Navigator, hasFeed: Boolean, screen: Screen) = when {
+    hasFeed -> nav.open(screen)
+    nav.tab == Tab.Feed -> nav.open(Screen.Server)
+    else -> nav.select(Tab.Feed)
 }
 
 @Composable
@@ -133,8 +149,8 @@ internal fun Dock(visible: Boolean, nav: Navigator, feed: FeedModel, canPost: Bo
                 // Longer names than there is room for are worse than slightly smaller ones.
                 val largest = (maxWidth / 294.dp).coerceIn(1f, LARGEST_LABEL)
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(HEIGHT).shadow(18.dp, PANE).glass())
-                val all = stops(nav)
-                Row(Modifier.fillMaxWidth().fillMaxHeight().padding(horizontal = 6.dp), verticalAlignment = Alignment.Bottom) {
+                val all = stops(nav, canPost)
+                Row(Modifier.fillMaxWidth().fillMaxHeight().selectableGroup().padding(horizontal = 6.dp), verticalAlignment = Alignment.Bottom) {
                     all.take(2).forEach { Item(it, nav, feed, largest) }
                     Plus(largest) { compose(nav, canPost) }
                     all.drop(2).forEach { Item(it, nav, feed, largest) }
@@ -205,7 +221,10 @@ private fun PlusTile() = Box(
 private fun Modifier.lift(touch: MutableInteractionSource): Modifier {
     val pressed by touch.collectIsPressedAsState()
     val up by animateFloatAsState(if (pressed && !LocalReduceMotion.current) 1f else 0f, spring(dampingRatio = 0.55f, stiffness = 385f))
-    return graphicsLayer {
+    // For a keyboard or a remote, which has no thumb to show where it is.
+    val focused by touch.collectIsFocusedAsState()
+    val ring = if (focused) Modifier.border(2.dp, Keepsky.colors.route, PLUS) else Modifier
+    return then(ring).graphicsLayer {
         translationY = -6.dp.toPx() * up
         scaleX = 1f + 0.08f * up
         scaleY = scaleX
@@ -239,9 +258,12 @@ internal fun Rail(nav: Navigator, feed: FeedModel, canPost: Boolean) {
     val touch = remember { MutableInteractionSource() }
     Row(Modifier.fillMaxHeight()) {
         Column(
-            Modifier.fillMaxHeight().background(c.sheet).safeDrawingPadding().width(88.dp), verticalArrangement = Arrangement.spacedBy(Space.m, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
+            Modifier.fillMaxHeight().background(c.sheet)
+                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
+                .width(88.dp).verticalScroll(rememberScrollState()).padding(vertical = Space.s).selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(Space.m, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val all = stops(nav)
+            val all = stops(nav, canPost)
             all.take(2).forEach { Row { Item(it, nav, feed) } }
             Column(
                 Modifier.clickable(touch, null, role = Role.Button) { compose(nav, canPost) }.lift(touch).clearAndSetSemantics { contentDescription = tr("Post a photo") },

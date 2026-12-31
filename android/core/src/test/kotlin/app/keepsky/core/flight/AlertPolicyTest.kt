@@ -127,12 +127,13 @@ class AlertPolicyTest {
         assertEquals("said too late they'd mislead", listOf(T0, T0 - min(10)), both.map { it.until })
         assertEquals("LHR → JFK, departs 11:00.", both[0].body)
         assertEquals("Gate B12. Departs 11:00.", both[1].body)
-        assertEquals(listOf("f1-boarding"), ids(flight(), T0 - hours(5)))
+        assertEquals("late, check-in is still of use", listOf("f1-checkin", "f1-boarding"), ids(flight(), T0 - hours(5)))
+        assertEquals(listOf("f1-checkin"), ids(flight(), T0 - min(10)))
         assertEquals(listOf("f1-boarding"), ids(flight().copy(alerts = AlertLevel.Important)))
         assertEquals(listOf("f1-checkin"), ids(flight(), s = Settings(boardingReminder = false)))
         listOf(flight().copy(alerts = AlertLevel.Off), flight(source = FlightSource.Sample), flight().reported(FlightPhase.Cancelled)).forEach { assertTrue(ids(it).isEmpty()) }
         assertTrue(ids(flight(), s = Settings(alertsOn = false)).isEmpty())
-        assertEquals("a delay moves boarding", T0 + min(5), AlertPolicy.reminders(flight(delay = 40), Settings(), now, LHR.zone).single().at)
+        assertEquals("a delay moves boarding", T0 + min(5), AlertPolicy.reminders(flight(delay = 40), Settings(), now, LHR.zone).single { it.id == "f1-boarding" }.at)
     }
 
     @Test fun `each choice says what it lets through`() {

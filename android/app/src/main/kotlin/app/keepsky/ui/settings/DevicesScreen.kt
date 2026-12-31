@@ -179,10 +179,10 @@ private fun Linked(feed: FeedModel, actions: FeedActions, accountId: String) {
 private fun EnterCode(feed: FeedModel, actions: FeedActions, hasAccount: Boolean) = Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
     Heading(tr("Have a code from another device?"))
     Text(
-        if (hasAccount) tr("This phone then switches to the other device's feed account and leaves the one it has now.") else tr("This phone then uses the other device's feed account."),
+        if (hasAccount) tr("This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.") else tr("This phone then uses the other device's feed account."),
         style = MaterialTheme.typography.bodyMedium, color = Keepsky.colors.muted,
     )
-    LinkCodeEntry(feed, Modifier.padding(top = Space.xs)) { actions.say(tr("This phone is linked.")) }
+    if (!hasAccount) LinkCodeEntry(feed, Modifier.padding(top = Space.xs)) { actions.say(tr("This phone is linked.")) }
 }
 
 @Composable

@@ -1,6 +1,7 @@
 package app.keepsky.ui.kit
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -44,5 +45,5 @@ fun Wordmark(modifier: Modifier = Modifier, height: Dp = 26.dp) {
             }
         }.build()
     }
-    Image(rememberVectorPainter(logo), "Keepsky", modifier.height(height))
+    Image(rememberVectorPainter(logo), "Keepsky", modifier.height(height).aspectRatio(4678.6f / 1061.3f))
 }

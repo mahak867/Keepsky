@@ -84,7 +84,7 @@ fun ServerScreen(flights: FlightsModel, feed: FeedModel, nav: Navigator) {
                 trailing = if (url.isEmpty()) null else { { IconTap(Icons.Rounded.Close, tr("Clear"), { url = ""; problem = null }, tint = c.muted) } },
             )
             PrimaryButton(tr("Check and save"), ::save, Modifier.fillMaxWidth(), enabled = url.isNotBlank(), busy = busy)
-            if (kept.isNotBlank()) SoftButton(tr("Use the app's own server"), { flights.updateSettings { it.copy(serverUrl = "") }; nav.back() }, Modifier.fillMaxWidth())
+            if (kept.isNotBlank()) SoftButton(tr("Remove this address"), { flights.updateSettings { it.copy(serverUrl = "") }; nav.back() }, Modifier.fillMaxWidth())
             Text(
                 tr("Each server has its own accounts. Your flights stay on this phone when you change it."),
                 Modifier.padding(horizontal = Space.xs), style = MaterialTheme.typography.bodySmall, color = c.muted,

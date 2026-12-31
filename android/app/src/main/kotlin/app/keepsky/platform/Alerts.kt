@@ -194,7 +194,8 @@ class Reminders(private val context: Context) {
             val old = PendingIntent.getBroadcast(context, 0, intent(id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_NO_CREATE)
             if (old != null) alarms.cancel(old)
         }
-        next.forEach { r ->
+        // One whose time has come was shown already, or is late and comes by itself. Set again, it would come twice.
+        next.filter { it.at > Instant.now() }.forEach { r ->
             val intent = intent(r.id).putExtra(FLIGHT, r.flightId).putExtra(TITLE, r.title).putExtra(BODY, r.body)
                 .putExtra(URGENCY, r.urgency.name).putExtra(UNTIL, r.until.toEpochMilli())
             val sending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

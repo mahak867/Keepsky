@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.offset
 fun SideOrUnder(side: (@Composable () -> Unit)?, modifier: Modifier = Modifier, gap: Dp = 12.dp, main: @Composable () -> Unit) {
     if (side == null) return Layout(main, modifier) { all, room ->
         val placed = all.map { it.measure(room.copy(minHeight = 0)) }
-        layout(room.maxWidth, placed.maxOfOrNull { it.height } ?: 0) { placed.forEach { it.place(0, 0) } }
+        layout(room.maxWidth, placed.maxOfOrNull { it.height } ?: 0) { placed.forEach { it.placeRelative(0, 0) } }
     }
     Layout(listOf(main, side), modifier) { (mains, sides), room ->
         val space = gap.roundToPx()

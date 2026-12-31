@@ -31,6 +31,7 @@ internal object FeedProblems {
     val noLinking get() = refused(tr("This Keepsky server can't link devices yet."))
     val postsWaiting get() = refused(tr("Send or discard your waiting posts first."))
     val keyBusy get() = FeedProblem(Kind.Server, tr("Your phone couldn't open your feed key just now. Try again in a moment."), retryAfterSeconds = 5)
+    val hasAccount get() = refused(tr("This phone already has a feed account. Delete it first under Feed account, then enter the code."))
     val badLinkCode get() = refused(tr("That code didn't work. Check it, or make a new one on your other device."))
     val hiddenList get() = refused(tr("This profile is private. Only people they follow see this list."))
     val notConfigured
@@ -51,6 +52,8 @@ internal object FeedProblems {
         "not_an_image", "bad_type", "wrong_type", "dimensions_mismatch", "bad_dimensions", "bad_photo" -> badPhoto
         "odd_shape" -> oddShape
         "bad_bio" -> badBio
+        "already_has_account" -> hasAccount
+        "too_many_devices" -> refused(tr("That account is on as many devices as it can be. Remove one there first."))
         "bad_airport" -> badAirport
         "bad_avatar" -> refused(tr("That photo can't be used. Pick another."))
         "profile_not_found", "account_not_found" -> FeedProblem(Kind.NotFound, tr("This profile isn't available."))

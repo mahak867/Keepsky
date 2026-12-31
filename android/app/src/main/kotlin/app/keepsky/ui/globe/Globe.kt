@@ -218,7 +218,7 @@ private fun DrawScope.drawGlobe(view: GlobeView, now: Instant) {
 
     clipPath(disc) {
         // Night, in small steps from dusk to dark, so the edge is soft.
-        for (step in 0..17) nightPath(view, sun, dip = step.toDouble())?.let { drawPath(it, Color(0xFF020306).copy(alpha = 0.06f)) }
+        for (step in 0..11) nightPath(view, sun, dip = step * 1.5)?.let { drawPath(it, Color(0xFF020306).copy(alpha = 0.088f)) }
         if (whole) {
             drawPath(disc, Brush.radialGradient(0.72f to Color.Transparent, 1f to Color(0xFF02050B).copy(alpha = 0.55f), center = middle, radius = r))
         }

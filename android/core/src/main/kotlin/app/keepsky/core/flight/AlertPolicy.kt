@@ -110,7 +110,7 @@ object AlertPolicy {
         }
     }
 
-    /** Check-in and boarding, for as long as they are still ahead. */
+    /** Check-in and boarding, for as long as they are of use. One whose time has come may still be on its way: Android can be late. */
     fun reminders(f: Flight, settings: Settings, now: Instant, device: ZoneId = ZoneId.systemDefault()): List<Reminder> {
         if (f.isSample || !settings.alertsOn || f.alerts == AlertLevel.Off || FlightClock.phase(f, now).let { it.isFinished || it.hasDeparted }) return emptyList()
         val departs = timeText(f.departure.best, f, device)
@@ -133,7 +133,7 @@ object AlertPolicy {
                     ),
                 )
             }
-        }.filter { it.at > now }
+        }.filter { it.until > now }
     }
 
     // Once per fact
