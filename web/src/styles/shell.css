@@ -52,3 +52,9 @@
 @media (min-width: 1000px) and (hover: hover) { .top-link:hover { color: var(--ink); background: var(--chip); } }
 @media (min-width: 1000px) { .phone-only { display: none; } }
 @media (max-width: 999.98px) { .wide-only { display: none; } }
+
+/* No graphics card (see ui/graphics.ts): solid panels instead of glass. */
+[data-plain] { --glass: var(--card); }
+[data-plain] *, [data-plain] ::before, [data-plain] ::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+[data-plain] .dock { background: var(--raised); }
+[data-plain] .feed-top { background: var(--ground); }
