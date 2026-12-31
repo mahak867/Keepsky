@@ -24,6 +24,24 @@ The choices live in `AdaptiveLayout` (pure and unit-tested); the views only meas
 - **Reading width.** Passport, Friends, Settings and the airport and friend screens stop at 720 points and centre on wide windows.
 - **Keyboard and pointer.** Command-N adds a flight, Command-F finds in your flights (opens search in the iPhone shell), Command-R refreshes everything; they show in the Command-hold overlay and the Mac menu bar. Rows highlight under the pointer, and every flight row (past ones too) has the long-press menu: share, copy number, open either airport in Maps, add to Calendar, delete. The split view's list also has a refresh button, since pull to refresh is awkward with a pointer.
 
+## The window (web first, December 2026)
+
+The app's accent is the blue of the mark. Magenta and cyan stay on the map and the sky chart. Colour comes from content, controls stay quiet, and one thing on a screen may be rich.
+
+- **The window.** An open flight is seen through a cabin window with the mark's own shape. Its sky is worked out from the sun at the plane's place and time (`web/src/flights/window/light.ts`). The surround, skies and sunlight are small pictures rendered from our own 3D models.
+- **Opening.** The mark comes in from the row, grows into the window and its face lifts like a shade, in about a second. Any press ends it. Going back on a phone reverses it. Reduced motion changes the page plainly.
+- **Letters.** Names, codes and figures use Hanken Grotesk, the letters of the Keepsky name.
+
+## Black gloss (web, December 2026)
+
+The web app opens black in every browser; Light and Automatic are choices in Settings.
+
+- **Gloss is for cards and the dock.** `--gloss`, `--gloss-edge` and `--gloss-drop` make one pane: lit along its top edge, darker at the foot, with a shadow on the black. What sits on a pane is a tint (`--chip`), never a second pane. The Earth, the sky, photos and the plane window keep their own colour, and nothing else competes with them.
+- **One dock, at every size.** Feed, Flights, Post photo, Sky, Passport. An icon lifts under the pointer or thumb, and a small light sits under the one you're on. Pages leave `--dock` free at their foot. On a computer, Friends, Connect your phone, Add a flight and Settings are along the top (`--top`); on a phone, Friends is at the head of the feed.
+- **A post** is who and when, the flight as a tint, the photo, then like, comment and share, their words, and the day and distance. Nothing the server doesn't know is shown: no altitude, speed, share counts or bookmarks.
+- Main buttons are near-white on black. Blue is for links, tags and progress.
+- Glass falls back to a solid colour with reduced transparency, more contrast, or a browser that can't blur.
+
 ## Night Sector palette
 
 Hero surfaces turn the navigation-display accents into deep gradients (`Theme.Hero`), each readable with white text at 4.5:1 or better:

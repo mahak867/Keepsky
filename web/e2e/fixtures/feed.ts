@@ -22,8 +22,8 @@ export function feedData(now: number) {
     flight: flight && { number: flight[0], airline: flight[1], from: flight[2], to: flight[3], date: day(now - ago), aircraft: flight[4], registration: flight[5] },
   });
   const posts: Post[] = [
-    post("post-sunrise", ANA, 2 * H, "sunriseWing", ["VL 12", "Velair", "LHR", "DEL", "Airbus A350-900", "G-VLRA"], "Sunrise from seat 32A, somewhere past the Caspian. Worth the 5 a.m. alarm.", 42, 3, true),
-    post("post-city", MEI, 4 * H, "nightCity", ["NQ 847", "Norquay", "SIN", "NRT", "Boeing 787-9", "9V-NQC"], "Ten minutes of city lights before the clouds closed.", 118, 9),
+    post("post-sunrise", ANA, 2 * H, "sunriseWing", ["VL 12", "Velair", "LHR", "DEL", "Airbus A350-900", "G-VLRA"], "Sunrise from seat 32A, somewhere past the Caspian. Worth the 5 a.m. alarm. #windowseat #sunrise", 42, 3, true),
+    post("post-city", MEI, 4 * H, "nightCity", ["NQ 847", "Norquay", "SIN", "NRT", "Boeing 787-9", "9V-NQC"], "Ten minutes of city lights before the clouds closed. #nightflight", 118, 9),
     post("post-peaks", JONAS, 7 * H, "snowPeaks", ["HL 305", "Halden", "OSL", "GVA", "Airbus A220-300", "LN-HLD"], "The captain dipped the wing so both sides got a look at the Alps. The whole cabin went quiet, then everyone reached for a phone at once.\n\nLeft side going south, right side coming home. Ask for a row behind the wing if you can, the morning flight has the best light, and in winter the valley fog sits below the peaks until about ten.", 76, 5),
     post("post-tail", PRIYA, 11 * H, "tailAtGate", ["SB 210", "Sundial", "BOM", "DXB", "Airbus A321neo", "VT-SBL"], "Delayed an hour, but look at that sky.", 31, 2),
     post("post-coast", OMAR, 26 * H, "coastline", ["CQ 88", "Coastline", "MAA", "CMB", "ATR 72-600", "4R-CQA"], "Low and slow along the coast. Propellers are underrated.", 54, 4),

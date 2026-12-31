@@ -58,6 +58,8 @@ struct DetailPanel<Strip: View, Content: View>: View {
     var detent: DetailDetent
     var metrics: DetailPanelMetrics
     var sidebar = false
+    /// The light outside this flight's window, which the panel takes on.
+    var light: WindowLight?
     var onDetent: (DetailDetent) -> Void
     var onStripHeight: (CGFloat) -> Void
     /// When set, the content scrolls to the view with this id once the panel is open (used for screenshots).
@@ -114,7 +116,7 @@ struct DetailPanel<Strip: View, Content: View>: View {
                 if !scrolls { strip }
             }
             .background(GeometryReader { g in Color.clear.preference(key: StripHeightKey.self, value: g.size.height) })
-            .background(Theme.sheet)
+            .background(page)
             .contentShape(Rectangle())
             .simultaneousGesture(panelDrag(fromContent: false))
             .onChange(of: gestureActive) { _, active in
@@ -170,6 +172,7 @@ struct DetailPanel<Strip: View, Content: View>: View {
         .clipShape(shape)
         .background(alignment: .top) {
             shape.fill(Theme.sheet)
+                .overlay { if let light { DayWash(light: light).clipShape(shape) } }
                 .shadow(color: .black.opacity(0.16), radius: 14, y: -3)
                 .padding(.bottom, -120)
         }
@@ -179,10 +182,18 @@ struct DetailPanel<Strip: View, Content: View>: View {
 
     /// Cards scrolling up fade into the pinned header instead of butting against its edge.
     private var edgeFade: some View {
-        LinearGradient(colors: [Theme.sheet, Theme.sheet.opacity(0)], startPoint: .top, endPoint: .bottom)
+        page.mask { LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom) }
             .frame(height: 12)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
+    }
+
+    /// The panel's own ground, in the light of this flight.
+    private var page: some View {
+        ZStack {
+            Theme.sheet
+            if let light { DayWash(light: light) }
+        }
     }
 
     private var grabber: some View {
@@ -262,7 +273,7 @@ struct DetailPanel<Strip: View, Content: View>: View {
         return VStack(spacing: 0) {
             if !scrolls {
                 // The strip has no grabber above it here, so it gets its own top margin.
-                strip.padding(.top, 14).background(Theme.sheet)
+                strip.padding(.top, 14).background(page)
                 Rectangle().fill(Theme.hairline).frame(height: 1)
             }
             ScrollViewReader { proxy in
@@ -282,7 +293,7 @@ struct DetailPanel<Strip: View, Content: View>: View {
         }
         .frame(width: 380)
         .frame(maxHeight: .infinity)
-        .background(Theme.sheet)
+        .background(page)
         .clipShape(card)
         .shadow(color: .black.opacity(0.18), radius: 16, y: 4)
     }

@@ -1,9 +1,10 @@
 // An interactive map with routes on it: a drawn globe, a flat map with borders, towns and roads, or a globe of satellite
 // pictures. All are made here from public-domain data served with the app: no map service.
+import { hasGraphicsCard } from "../ui/graphics";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { greatCircle, type Coord } from "../core/geo";
 import { code, now, type AirportRef } from "../core/models";
-import { Button, cx, IconButton, Segmented, toast, useCalm, useNow, useScheme } from "../ui";
+import { Button, cx, Icon, IconButton, Segmented, toast, useCalm, useNow, useScheme } from "../ui";
 import { airports } from "../core/airports";
 import { changeSettings, settings, type MapStyle } from "../store/settings";
 import { useStore } from "../store/store";
@@ -12,6 +13,8 @@ import { CLOSEST_PLAIN, Earth } from "./earth";
 import * as flat from "./flat";
 import { land, loadLand } from "./land";
 import * as round from "./logic";
+import type { Plane3D } from "./plane3d";
+import type { Falling, MapRain } from "./rain";
 import { distanceToLine, ease, frame, moveTime, routeWords, type Camera, type Insets, type Size } from "./logic";
 import "./map.css";
 import { measureAgain } from "./names";
@@ -23,11 +26,13 @@ export interface MapRoute {
   id: string; from: AirportRef; to: AirportRef; style: "active" | "planned" | "flown" | "quiet";
   /** 0..1 already flown along the great circle; solid behind, dashed ahead. */
   progress?: number;
-  plane?: { at: Coord; track: number; live: boolean };
+  plane?: { at: Coord; track: number; live: boolean; /** Type code, and the colour for its tail. */ type?: string; accent?: number };
   /** The route's name in the list screen readers get; the two cities when left out. */
   label?: string;
 }
 export type MapInsets = Insets;
+/** Weather to show over the map, and what to say about it. */
+export interface MapWeather { falling: Falling; /** "Light rain in New York". */ words: string; /** When it was reported. */ note: string; sample: boolean }
 interface Props {
   routes: MapRoute[];
   /** Framed; all routes when absent. */
@@ -47,6 +52,7 @@ interface Props {
   /** The map behind the list of flights: in satellite it shows the whole Earth, turns slowly while nothing is picked,
    *  and offers to show where the person is. */
   home?: boolean;
+  weather?: MapWeather;
 }
 const VIEWS = [{ id: "globe", label: "Globe" }, { id: "detailed", label: "Map" }, { id: "satellite", label: "Satellite" }] as const;
 /** Degrees a second: a full turn takes four minutes. */
@@ -68,10 +74,11 @@ interface Live {
   frame: number; globeStale: boolean; moving: boolean; settle: ReturnType<typeof setTimeout> | undefined;
   flight: { from: Camera; to: Camera; start: number; time: number } | null;
   /** The person has moved the map, so new data no longer moves it. */
-  touched: boolean; framedFor: string; focus: string | undefined; flat: boolean; earth: Earth | null; me: Me | null;
+  touched: boolean; framedFor: string; focus: string | undefined; flat: boolean; earth: Earth | null; me: Me | null; /** The outlines have come, or won't. */ tried: boolean;
   /** Turning by itself: when it last moved, and how long the last frames took. */
   spin: boolean; spunAt: number; slow: number; /** It has faced its first side, so it stays where it has turned to. */ faced: boolean;
   /** Draw now, however soon after the last frame. */ now: boolean; wait: ReturnType<typeof setTimeout> | undefined; /** How often the person has taken hold of the map. */ holds: number;
+  /** The flight's own plane as a small solid model, for the route in focus. */ solid: Plane3D | null; solidFor: string | undefined; rain: MapRain | null; rainAt: number;
   pointers: Map<number, { x: number; y: number }>; travelled: number; lastTap: { t: number; x: number; y: number };
 }
 
@@ -88,7 +95,7 @@ export function RouteMap(p: Props): ReactElement {
   cur.current = { p, insets, scheme, calm, detailed, satellite, alone };
   const live = useRef<Live>({
     cam: null, size: { w: 0, h: 0 }, look: null, painted: { lines: [], planes: [] }, frame: 0, globeStale: true, moving: false, settle: undefined, flight: null,
-    touched: false, framedFor: "", focus: undefined, flat: detailed, earth: null, me: where.get().me, spin: false, spunAt: 0, slow: 0, faced: false, now: false, wait: undefined, holds: 0, pointers: new Map(), travelled: 0, lastTap: { t: 0, x: 0, y: 0 },
+    touched: false, framedFor: "", focus: undefined, flat: detailed, earth: null, me: where.get().me, tried: false, spin: false, spunAt: 0, slow: 0, faced: false, now: false, wait: undefined, holds: 0, solid: null, solidFor: undefined, rain: null, rainAt: 0, pointers: new Map(), travelled: 0, lastTap: { t: 0, x: 0, y: 0 },
   });
 
   const middle = useCallback(() => { const f = frame(live.current.size, cur.current.insets); return { x: f.x + f.w / 2, y: f.y + f.h / 2 }; }, []);
@@ -106,7 +113,9 @@ export function RouteMap(p: Props): ReactElement {
       s.cam = by().between(f.from, f.to, ease(t)); s.globeStale = true;
       if (t >= 1) { s.flight = null; s.moving = false; }
     }
-    if (s.spin && !s.flight) {
+    // It keeps still while a flight opens over it (flights/window/opening.ts).
+    if (s.spin && document.documentElement.hasAttribute("data-opening")) { s.spunAt = 0; s.frame = requestAnimationFrame(paint); if (!s.globeStale) return; }
+    else if (s.spin && !s.flight) {
       const t = performance.now(), gone = t - s.spunAt;
       // About 30 frames a second is smooth at this pace, and half the work.
       if (gone < 30 && !s.now) { s.frame = requestAnimationFrame(paint); return; }
@@ -122,6 +131,7 @@ export function RouteMap(p: Props): ReactElement {
     s.now = false;
     s.look ??= readColours(el);
     const m = middle(), v: View = { size: s.size, cx: m.x, cy: m.y, cam: s.cam, colours: s.look.colours, font: s.look.font, dark: cur.current.scheme === "dark" || cur.current.satellite, flat: s.flat, me: cur.current.satellite && cur.current.p.home ? s.me : null };
+    const redrawn = s.globeStale;
     if (s.globeStale) {
       s.globeStale = false;
       if (s.flat) paintFlat(under, v, cur.current.p.routes, now(), () => { s.globeStale = true; s.frame ||= requestAnimationFrame(paint); });
@@ -131,7 +141,16 @@ export function RouteMap(p: Props): ReactElement {
         paintOver(under, v, busy ? (land.low ?? land.high) : (land.high ?? land.low), land.names, cur.current.p.routes, !busy);
       } else { paintGlobe(under, v, s.moving ? (land.low ?? land.high) : (land.high ?? land.low), now()); if (land.names && cur.current.p.controls !== false) nameGlobe(under, v, land.names, cur.current.p.routes); }
     }
-    s.painted = paintRoutes(over, v, cur.current.p.routes, cur.current.p.focus);
+    // Nobody sees an Earth without its land: it fades in once there is something on it.
+    el.toggleAttribute("data-wait", !(s.flat || (cur.current.satellite ? s.earth?.ready : land.low || land.high || s.tried)));
+    s.painted = paintRoutes(over, v, cur.current.p.routes, cur.current.p.focus, s.solid?.loaded ? s.solidFor : undefined);
+    const own = s.solid && cur.current.p.routes.find((r) => r.id === s.solidFor), spot = s.painted.solid;
+    if (s.solid && own?.plane?.type) {
+      const small = Math.min(s.size.w, s.size.h) < 500;
+      s.solid.show({ x: spot?.x ?? -999, y: spot?.y ?? -999, turn: spot?.turn ?? 0, track: own.plane.track, at: own.plane.at, type: own.plane.type, accent: own.plane.accent ?? 0x12408f, px: small ? 76 : 98, secs: now() });
+    }
+    // The drops bend a copy of the map, taken now because a picture from the graphics card can't be read later.
+    if (s.rain && redrawn && (!(s.moving || s.spin || s.flight) || performance.now() - s.rainAt > 120)) { s.rainAt = performance.now(); s.rain.look([photo.current, globe.current, top.current], s.look.colours["rmap-space"]); }
     for (const ring of pulses.current?.children ?? []) {
       const at = s.painted.planes.find((x) => x.id === (ring as HTMLElement).dataset.id);
       (ring as HTMLElement).hidden = !at;
@@ -208,7 +227,7 @@ export function RouteMap(p: Props): ReactElement {
         if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
         if (c !== photo.current) c.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      s.size = { w, h };
+      s.size = { w, h }; s.rain?.resize(w, h);
       if (!s.cam || !s.touched) { s.cam = framing(); s.flight = null; s.moving = false; } else s.cam = clamp(s.cam);
       // Painted now, not next frame, because sizing a canvas clears it.
       s.globeStale = true; s.now = true; cancelAnimationFrame(s.frame); paint();
@@ -238,7 +257,11 @@ export function RouteMap(p: Props): ReactElement {
     const s = live.current, old = before.current;
     let on = true;
     const again = () => { if (on) ask(true); };
-    const back = (why: string) => { if (on) { changeSettings({ map: "globe" }); toast(why); } };
+    const back = (why: string) => {
+      if (!on) return;
+      // Someone who never chose satellite only gets the drawn globe, with no word about what they didn't ask for.
+      if (settings.get().mapPicked) { changeSettings({ map: "globe" }); toast(why); } else settings.set({ map: "globe" });
+    };
     if (old !== view) {
       const was = s.flight?.to ?? s.cam;
       before.current = view; s.flat = detailed; s.flight = null; s.moving = false; s.look = null;
@@ -257,7 +280,7 @@ export function RouteMap(p: Props): ReactElement {
       s.globeStale = true; s.now = true; cancelAnimationFrame(s.frame); paint();
       if (!cur.current.calm) globe.current?.animate?.([{ opacity: 0.2 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
     }
-    if (!detailed) void loadLand(again);
+    if (!detailed) void loadLand(again).then(() => { live.current.tried = true; again(); });
     else startMap(again).catch(() => back("The detailed map couldn't load. Try again when you're online."));
     return () => { on = false; s.earth?.end(); s.earth = null; };
   }, [view, detailed, satellite, ask, clamp, framing, paint]);
@@ -291,6 +314,36 @@ export function RouteMap(p: Props): ReactElement {
   }, [key, p.focus, framing, moveTo]);
   useEffect(() => { ask(false); }, [p.routes, p.focus, ask]);
 
+  // The solid plane, once a flight in the air is picked and its type has a model. The drawn one stays until then, and wherever 3D can't run.
+  const model = useRef<HTMLCanvasElement>(null), flying = p.routes.find((r) => r.id === p.focus && r.plane?.type), solid = flying?.id;
+  useEffect(() => {
+    if (!solid || !model.current || !hasGraphicsCard()) return;
+    let on = true; const s = live.current, c = model.current;
+    void import("./plane3d").then(({ Plane3D, hasModel }) => {
+      if (!on || !hasModel(cur.current.p.routes.find((r) => r.id === solid)?.plane?.type)) return;
+      try { s.solid = new Plane3D(c, () => { ask(false); }); s.solidFor = solid; ask(false); } catch { /* the drawn plane stays */ }
+    }, () => undefined);
+    return () => { on = false; s.solid?.end(); s.solid = null; s.solidFor = undefined; };
+  }, [solid, ask]);
+
+  // Rain, snow or mist over the map, for the airport the flight is at or on its way to.
+  const glass = useRef<HTMLCanvasElement>(null), [dry, setDry] = useState(false), falls = !dry && p.weather ? p.weather.falling : undefined, falling = falls && `${falls.kind} ${falls.amount}`, wet = Boolean(falls);
+  useEffect(() => {
+    if (!wet || !glass.current || !hasGraphicsCard()) return;
+    let on = true; const s = live.current, c = glass.current;
+    void import("./rain").then(({ MapRain }) => {
+      if (!on) return;
+      try { s.rain = new MapRain(c, calm); if (s.size.w) s.rain.resize(s.size.w, s.size.h); c.dataset["on"] = ""; setPouring((n) => n + 1); } catch { /* the words stay */ }
+    }, () => undefined);
+    return () => { on = false; s.rain?.end(); s.rain = null; };
+  }, [wet, calm]);
+  const [pouring, setPouring] = useState(0);
+  useEffect(() => {
+    if (!falling) return;
+    const [kind, amount] = falling.split(" ") as [Falling["kind"], string];
+    live.current.rain?.set({ kind, amount: Number(amount) }, scheme === "dark" || satellite); ask(true);
+  }, [falling, pouring, scheme, satellite, ask]);
+
   const local = (e: { clientX: number; clientY: number }) => { const b = root.current!.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const routeAt = (at: { x: number; y: number }, reach: number): string | undefined => {
     let best: string | undefined, near = reach;
@@ -315,7 +368,7 @@ export function RouteMap(p: Props): ReactElement {
     if (!s.cam) return;
     s.travelled += Math.hypot(at.x - was.x, at.y - was.y);
     const other = [...s.pointers].find(([id]) => id !== e.pointerId)?.[1];
-    s.pointers.set(e.pointerId, at);
+    s.pointers.set(e.pointerId, at); s.rain?.wipe(at.x, at.y);
     if (s.travelled < 5) return;
     if (!other) { nudge(by().drag(s.cam, at.x - was.x, at.y - was.y)); return; }
     const m = middle(), before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(at.x - other.x, at.y - other.y);
@@ -334,7 +387,7 @@ export function RouteMap(p: Props): ReactElement {
   const zoom = (times: number) => {
     const s = live.current, from = s.flight?.to ?? s.cam;
     if (!from) return;
-    if (satellite && times > 1 && from.k > (s.earth?.closest ?? CLOSEST_PLAIN) * 0.98) { toast("The satellite pictures blur any closer. The map goes on.", { label: "Open the map", run: () => changeSettings({ map: "detailed" }) }); return; }
+    if (satellite && times > 1 && from.k > (s.earth?.closest ?? CLOSEST_PLAIN) * 0.98) { toast("The satellite pictures blur any closer. The map goes on.", { label: "Open the map", run: () => changeSettings({ map: "detailed", mapPicked: true }) }); return; }
     hold(); s.touched = true; moveTo(by().zoomAt(from, times, 0, 0, s.size));
   };
   const keys = (e: KeyboardEvent) => {
@@ -351,12 +404,14 @@ export function RouteMap(p: Props): ReactElement {
 
   const said = here.trouble ? TROUBLE[here.trouble] : here.finding ? "Finding you" : here.me ? (here.place ?? "This is where you are") : "";
   return (
-    <div ref={root} className={cx("rmap", (p.controls || ((detailed || satellite) && p.controls === false)) && "rmap-free", p.controls === false && "rmap-phone", satellite && "rmap-sat", p.className)} role="group" aria-label={p.label}>
+    <div ref={root} className={cx("rmap", (p.controls || ((detailed || satellite) && p.controls === false)) && "rmap-free", p.controls === false && "rmap-phone", satellite && "rmap-sat", p.className)} role="group" aria-label={p.label} data-wait="">
       {satellite && <canvas ref={photo} aria-hidden="true" />}
       <canvas ref={globe} aria-hidden="true" />
       <div ref={pulses} aria-hidden="true">{p.routes.filter((r) => r.plane?.live).map((r) => <span key={r.id} data-id={r.id} className="rmap-pulse" hidden />)}</div>
       <canvas ref={top} className="rmap-top" role="application" aria-label={`${detailed ? "Detailed map. Arrow keys move it" : satellite ? "Satellite globe. Arrow keys turn it" : "Globe. Arrow keys turn it"}, plus and minus zoom, zero shows the whole route.`} tabIndex={0}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={keys} />
+      {solid && <canvas key={solid} ref={model} className="rmap-solid" width={1} height={1} aria-hidden="true" />}
+      {wet && <canvas key={`${calm}`} ref={glass} className="rmap-rain" aria-hidden="true" />}
       <ul className="vh">{p.routes.map((r) => <li key={r.id}>{routeWords(r)}</li>)}</ul>
       {buttons && (
         <div className={cx("rmap-buttons", p.controls === false && "rmap-corner")} style={p.controls === false ? undefined : { top: insets.top + 12, right: insets.right + 12 }}>
@@ -366,7 +421,14 @@ export function RouteMap(p: Props): ReactElement {
           {alone && !calm && <IconButton icon={turning ? "pause" : "play"} label={turning ? "Stop the globe turning" : "Turn the globe slowly"} look="glass" size={20} onClick={() => { if (turning) setStill(true); else { live.current.touched = false; moveTo(framing()); setStill(false); } }} />}
         </div>
       )}
-      {offered && <div className={cx("rmap-views", p.controls !== false && "rmap-under")} style={p.controls === false ? undefined : middled(insets, 0)}><Segmented label="Kind of map" options={VIEWS} value={view} onChange={(map) => changeSettings({ map })} /></div>}
+      {offered && <div className={cx("rmap-views", p.controls !== false && "rmap-under")} style={p.controls === false ? undefined : middled(insets, 0)}><Segmented label="Kind of map" options={VIEWS} value={view} onChange={(map) => changeSettings({ map, mapPicked: true })} /></div>}
+      {p.weather && (
+        <div className="rmap-weather" style={p.controls === false ? { left: insets.left + 12, bottom: insets.bottom + 10 } : { left: insets.left + 12, top: insets.top + 12 }}>
+          <Icon name="rain" size={18} />
+          <p><b>{p.weather.words}</b><span>{p.weather.sample ? "Sample" : p.weather.note}</span></p>
+          <IconButton icon={dry ? "play" : "pause"} label={dry ? "Show the weather on the map" : "Take the weather off the map"} size={18} onClick={() => setDry(!dry)} />
+        </div>
+      )}
       {satellite && p.home && (
         <div ref={box} className="rmap-here rmap-under" style={middled(insets, p.controls === false ? 0 : 60)}>
           <div className={here.me ? "rmap-found" : undefined}>
