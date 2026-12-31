@@ -1,5 +1,6 @@
 package app.keepsky.core.friends
 
+import app.keepsky.core.feed.FeedException
 import app.keepsky.core.feed.FeedProblem
 import app.keepsky.core.feed.Outcome
 import kotlinx.coroutines.flow.StateFlow
@@ -38,3 +39,6 @@ interface FriendsModel {
     /** What a yes would send. */
     suspend fun myCard(): CompareCard
 }
+
+/** True when the server said no because only Premium starts a comparison. */
+val Throwable.needsPremium: Boolean get() = this is FeedException && code == FriendProblems.PREMIUM

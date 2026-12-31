@@ -64,6 +64,11 @@ import app.keepsky.ui.feed.NewPostScreen
 import app.keepsky.ui.feed.PostScreen
 import app.keepsky.ui.flights.AddFlightScreen
 import app.keepsky.ui.flights.FlightsHome
+import app.keepsky.ui.friends.AgreeScreen
+import app.keepsky.ui.friends.CompareScreen
+import app.keepsky.ui.friends.ConnectScreen
+import app.keepsky.ui.friends.FriendScreen
+import app.keepsky.ui.friends.FriendsScreen
 import app.keepsky.ui.kit.BackGuards
 import app.keepsky.ui.kit.LocalBackGuards
 import app.keepsky.ui.nav.Navigator
@@ -276,6 +281,11 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.About -> AboutScreen(version = version, nav = nav)
         Screen.Premium -> PremiumScreen(plan = plan, nav = nav)
         Screen.Stats -> StatsScreen(flights = flights, plan = plan, nav = nav)
+        Screen.Friends -> FriendsScreen(feed = feed, plan = plan, nav = nav)
+        Screen.Connect -> ConnectScreen(feed = feed, plan = plan, nav = nav)
+        is Screen.Friend -> FriendScreen(id = screen.id, feed = feed, plan = plan, nav = nav)
+        is Screen.Agree -> AgreeScreen(id = screen.id, feed = feed, plan = plan, nav = nav)
+        is Screen.Compare -> CompareScreen(id = screen.id, feed = feed, flights = flights, plan = plan, nav = nav)
     }
 }
 

@@ -19,6 +19,7 @@ import app.keepsky.core.flight.FlightStore
 import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.flight.Settings
+import app.keepsky.core.friends.FriendsStore
 import app.keepsky.core.plan.HttpPlanApi
 import app.keepsky.core.plan.PlanStore
 import app.keepsky.core.plan.PremiumFeature
@@ -74,6 +75,9 @@ class Graph(private val app: Context, val alerts: Alerts) {
     )
 
     val feed = FeedStore(main, files, secrets, Clock.system, connectivity, Dispatchers.IO) { url, key -> HttpFeedApi(url, key::token, http) }
+
+    /** Friends are on the feed's server, under the feed's account, so this asks for nothing until the feed is connected. */
+    val friends = FriendsStore(main, feed, files, Clock.system, Dispatchers.IO) { loaded().flights }
 
     val photoLoader: ImageLoader by lazy { FeedPhotos.loader(app, http) }
 
@@ -210,6 +214,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
             useFeed()
             feed.connectivityChanged()
             feed.refreshUnread()
+            friends.becameActive()
         }
     }
 

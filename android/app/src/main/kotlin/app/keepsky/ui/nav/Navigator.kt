@@ -30,6 +30,12 @@ sealed class Screen(val key: String) {
     data object Server : Screen("settings/server")
     data object Premium : Screen("premium")
     data object Stats : Screen("stats")
+    data object Friends : Screen("friends")
+    data object Connect : Screen("friends/connect")
+    data class Friend(val id: String) : Screen("friends/one/$id")
+    /** What comparing shares, before saying yes to it. */
+    data class Agree(val id: String) : Screen("friends/agree/$id")
+    data class Compare(val id: String) : Screen("friends/compare/$id")
 
     companion object {
         fun parse(key: String): Screen? {
@@ -56,6 +62,14 @@ sealed class Screen(val key: String) {
                 }
                 "premium" -> Premium
                 "stats" -> Stats
+                "friends" -> when (p.getOrNull(1)) {
+                    null -> Friends
+                    "connect" -> Connect
+                    "one" -> Friend(p.getOrNull(2) ?: return null)
+                    "agree" -> Agree(p.getOrNull(2) ?: return null)
+                    "compare" -> Compare(p.getOrNull(2) ?: return null)
+                    else -> null
+                }
                 else -> null
             }
         }

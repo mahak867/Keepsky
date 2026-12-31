@@ -28,6 +28,7 @@ import app.keepsky.platform.Alerts
 import app.keepsky.platform.AndroidDevice
 import app.keepsky.platform.FeedPhotos
 import app.keepsky.ui.AppShell
+import app.keepsky.ui.friends.LocalFriends
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.LocalPhotos
 import app.keepsky.ui.kit.LocalPickedPhotos
@@ -112,7 +113,7 @@ class MainActivity : ComponentActivity() {
         }
         val photos = remember { FeedPhotos(graph.feed, graph.photoLoader) }
         KeepskyTheme(dark, Nunito, reduceMotion) {
-            CompositionLocalProvider(LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos) {
+            CompositionLocalProvider(LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos, LocalFriends provides graph.friends) {
                 AppShell(
                     flights = graph.flights, feed = graph.feed, plan = graph.plan, version = BuildConfig.VERSION_NAME,
                     asked = asked, onShown = { asked = null },

@@ -306,8 +306,8 @@ fun ScreenBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, 
 
 /** The large title a tab opens with. The feed carries the [logo] in its place. */
 @Composable
-fun TabTitle(title: String, modifier: Modifier = Modifier, logo: Boolean = false, actions: @Composable RowScope.() -> Unit = {}) {
-    Row(modifier.fillMaxWidth().padding(start = Space.edge, end = Space.xs).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
+fun TabTitle(title: String, modifier: Modifier = Modifier, logo: Boolean = false, start: Dp = Space.edge, actions: @Composable RowScope.() -> Unit = {}) {
+    Row(modifier.fillMaxWidth().padding(start = start, end = Space.xs).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
         if (logo) Box(Modifier.weight(1f).clearAndSetSemantics { heading(); contentDescription = title }) { Wordmark(height = 28.dp) }
         else Text(title, Modifier.weight(1f).semantics { heading() }, style = Keepsky.type.title, color = Keepsky.colors.ink)
         actions()
