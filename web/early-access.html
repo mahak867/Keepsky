@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" class="still" data-sky="sunrise" data-now="sunrise">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/address.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{name}}: get early access</title>
+    <meta name="description" content="A flight tracker and logbook for people who pick the window. It isn't finished yet. Join early for free, or for {{off}} off your first year of Premium." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <!--share-->
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/early/host-grotesk.woff2" crossorigin />
+    <script src="/early/start.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#steps">Skip to the page</a>
+
+    <div class="loader" id="loader">
+      <p class="tag" id="load-tag" aria-hidden="true">Every flight,<br />worth remembering.</p>
+      <!-- The window seat. Its shade goes up as the page loads; then the window comes closer until the sky is all there is. -->
+      <div class="wall" id="wall"></div>
+      <div class="window" id="window" aria-hidden="true"><div class="pane"><i class="shade" id="shade"></i><i class="glare"></i></div><img src="/early/window-rim.webp" alt="" width="750" height="920" /></div>
+      <p class="word" aria-hidden="true">{{name}}</p>
+      <p class="pct" id="load-pct" aria-hidden="true">0%</p>
+      <button type="button" class="chip" id="load-skip">Open the page now</button>
+    </div>
+
+    <!-- The symbol, drawn once here and used by every #glyph below. The loader above has its colour version. -->
+    <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+      <symbol id="glyph" viewBox="172 70 680 884"><path fill="currentColor" d="M842 512C842 519.1 842 526.3 842 533.7C842.4 640.4 842.8 778.4 779.5 862.2C716.3 944.2 616.6 944.1 522.4 944C518.9 944 515.4 944 512 944C508.6 944 505.1 944 501.6 944C407.4 944.1 307.7 944.2 244.5 862.2C242.7 859.8 241 857.4 239.3 854.9C331.4 811.3 413.2 753.5 490.1 682C603.9 575.7 697.3 447.6 776.7 314.1L735.3 285.9C645.7 401.3 540.8 510.9 418.4 591.7C347.6 638.2 270.1 675.5 188 695.5C181.6 640.6 181.8 583.7 182 533.7C182 526.3 182 519.1 182 512C182 504.9 182 497.7 182 490.3C181.6 383.6 181.2 245.6 244.5 161.8C307.7 79.8 407.4 79.9 501.6 80C505.1 80 508.6 80 512 80C515.4 80 518.9 80 522.4 80C616.6 79.9 716.3 79.8 779.5 161.8C842.8 245.6 842.4 383.6 842 490.3C842 497.7 842 504.9 842 512Z"/></symbol>
+      <symbol id="go" viewBox="0 0 24 24"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </defs></svg>
+
+    <header class="head" id="head">
+      <a class="chip logo" href="#top" aria-label="{{name}}, back to the top"><svg aria-hidden="true"><use href="#glyph" /></svg></a>
+      <details class="menu" id="menu"><summary class="chip"><i></i>Menu</summary><nav aria-label="Page"><a href="#steps">How it works</a><a href="#inside">Inside the app</a><a href="#everything">Everything it does</a><a href="#questions">Questions</a><a href="/">Try the preview</a></nav></details>
+      <p class="note"><b>*</b>Sample flights, not real ones</p>
+      <button class="cta" type="button" data-join>Early access</button>
+    </header>
+    <nav class="marks" id="marks" aria-label="Scenes"><button type="button" aria-label="The opening"></button><button type="button" aria-label="Step 1, add your flight"></button><button type="button" aria-label="Step 2, follow it gate to gate"></button><button type="button" aria-label="Step 3, keep all of it"></button><button type="button" aria-label="Early access"></button></nav>
+
+    <main id="top">
+      <div class="dark" id="dark">
+        <div class="stage" id="stage">
+          <div class="air" id="air" aria-hidden="true"><picture data-sky="sunrise"><source media="(max-aspect-ratio: 4/5)" srcset="/early/sky-sunrise-tall.webp" /><img src="/early/sky-sunrise.webp" srcset="/early/sky-sunrise-small.webp 1440w, /early/sky-sunrise.webp 2560w" sizes="max(100vw, 150vh)" alt="" loading="lazy" /></picture><picture data-sky="day"><source media="(max-aspect-ratio: 4/5)" srcset="/early/sky-day-tall.webp" /><img src="/early/sky-day.webp" srcset="/early/sky-day-small.webp 1440w, /early/sky-day.webp 2560w" sizes="max(100vw, 150vh)" alt="" loading="lazy" /></picture><picture data-sky="night"><source media="(max-aspect-ratio: 4/5)" srcset="/early/sky-night-tall.webp" /><img src="/early/sky-night.webp" srcset="/early/sky-night-small.webp 1440w, /early/sky-night.webp 2560w" sizes="max(100vw, 150vh)" alt="" loading="lazy" /></picture></div>
+          <canvas id="phone" aria-hidden="true"></canvas>
+
+          <section class="hero" id="hero">
+            <div class="lines">
+              <p class="tag" id="tag">Every flight,<br />worth remembering.</p>
+              <p class="sub">A flight tracker and logbook<br />for people who pick the window.</p>
+            </div>
+            <div class="name"><h1><span class="sr">{{name}}</span><svg class="lettering" viewBox="71 -697 3624 901" aria-hidden="true"><path d="M71 0V-697H186.6V-385.5L482.6 -697H637.8L371.8 -426.5L639.8 0H503.6L288.3 -341.6L186.6 -238.2V0Z" /><path d="M887.8 9.2Q825.8 9.2 780.5 -11.1Q735.2 -31.4 706.1 -67Q677 -102.6 662.9 -148.1Q648.8 -193.6 648.8 -243.4Q648.8 -292.4 662.6 -338.7Q676.4 -385 704.3 -421.8Q732.2 -458.6 776 -480.4Q819.8 -502.2 879.8 -502.2Q937.2 -502.2 979.7 -482.7Q1022.2 -463.2 1049.9 -428.8Q1077.6 -394.4 1091.4 -350Q1105.2 -305.6 1105.2 -255.8Q1105.2 -249.4 1104.7 -236.3Q1104.2 -223.2 1102.2 -210.2H759.6Q763.8 -151 799.8 -119.8Q835.8 -88.6 892.4 -88.6Q932.6 -88.6 967 -102Q1001.4 -115.4 1029.4 -142.8L1090.4 -69.2Q1058.6 -41.4 1027.8 -24.1Q997 -6.8 963.5 1.2Q930 9.2 887.8 9.2ZM999.3 -292.4Q999.4 -295 999.4 -297.6Q999.4 -319.6 991.5 -339.8Q983.6 -360 968.7 -375.7Q953.8 -391.4 932.1 -400.5Q910.4 -409.6 882.2 -409.6Q843.2 -409.6 816.4 -392.8Q789.6 -376 775.4 -349.4Q761.2 -322.8 758.2 -292.4H999.3Z" /><path d="M1408.8 9.2Q1346.8 9.2 1301.5 -11.1Q1256.2 -31.4 1227.1 -67Q1198 -102.6 1183.9 -148.1Q1169.8 -193.6 1169.8 -243.4Q1169.8 -292.4 1183.6 -338.7Q1197.4 -385 1225.3 -421.8Q1253.2 -458.6 1297 -480.4Q1340.8 -502.2 1400.8 -502.2Q1458.2 -502.2 1500.7 -482.7Q1543.2 -463.2 1570.9 -428.8Q1598.6 -394.4 1612.4 -350Q1626.2 -305.6 1626.2 -255.8Q1626.2 -249.4 1625.7 -236.3Q1625.2 -223.2 1623.2 -210.2H1280.6Q1284.8 -151 1320.8 -119.8Q1356.8 -88.6 1413.4 -88.6Q1453.6 -88.6 1488 -102Q1522.4 -115.4 1550.4 -142.8L1611.4 -69.2Q1579.6 -41.4 1548.8 -24.1Q1518 -6.8 1484.5 1.2Q1451 9.2 1408.8 9.2ZM1520.3 -292.4Q1520.4 -295 1520.4 -297.6Q1520.4 -319.6 1512.5 -339.8Q1504.6 -360 1489.7 -375.7Q1474.8 -391.4 1453.1 -400.5Q1431.4 -409.6 1403.2 -409.6Q1364.2 -409.6 1337.4 -392.8Q1310.6 -376 1296.4 -349.4Q1282.2 -322.8 1279.2 -292.4H1520.3Z" /><path d="M1713.8 204V-493H1824.2V-426.9Q1829.1 -434.6 1834.5 -441.3Q1860.4 -473.4 1895.6 -487.8Q1930.8 -502.2 1971 -502.2Q2036.8 -502.2 2085.1 -468.7Q2133.4 -435.2 2159.6 -377.3Q2185.8 -319.4 2185.8 -246Q2185.8 -167 2157 -109.5Q2128.2 -52 2079.4 -21.4Q2030.6 9.2 1971 9.2Q1929.2 9.2 1893.6 -7Q1858 -23.2 1833.4 -55Q1828.5 -61.3 1824.2 -68.2V204ZM1943.8 -92.2Q1983.2 -92.2 2012.5 -111.3Q2041.8 -130.4 2058.1 -165.2Q2074.4 -200 2074.4 -246Q2074.4 -292.4 2058.1 -327.2Q2041.8 -362 2012.5 -381.1Q1983.2 -400.2 1943.8 -400.2Q1904.8 -400.2 1875.6 -380.9Q1846.4 -361.6 1830.4 -327Q1814.4 -292.4 1814.4 -246Q1814.4 -200 1830.4 -165.4Q1846.4 -130.8 1875.6 -111.5Q1904.8 -92.2 1943.8 -92.2Z" /><path d="M2441 9.2Q2387.8 9.2 2347 -6.4Q2306.2 -22 2277.9 -46.2Q2249.6 -70.4 2232.2 -94.4L2308.4 -160.4Q2326.6 -129.2 2360.1 -105.3Q2393.6 -81.4 2442 -81.4Q2482.2 -81.4 2505.4 -98Q2528.6 -114.6 2528.6 -140.2Q2528.6 -161.8 2514 -174.6Q2499.4 -187.4 2475.4 -196Q2451.4 -204.6 2422.4 -211.8Q2394.4 -219.2 2365.1 -229.4Q2335.8 -239.6 2311.4 -255.6Q2287 -271.6 2272 -296.8Q2257 -322 2257 -359.4Q2257 -423.6 2306.9 -462.9Q2356.8 -502.2 2438.2 -502.2Q2496.2 -502.2 2543.9 -478.9Q2591.6 -455.6 2618.8 -410.2L2549.6 -356.6Q2530.4 -387.2 2500.1 -402.1Q2469.8 -417 2434.8 -417Q2402.6 -417 2381.4 -404.2Q2360.2 -391.4 2360.2 -369.8Q2360.2 -354 2370 -343.8Q2379.8 -333.6 2400.7 -326Q2421.6 -318.4 2454 -310.4Q2484.2 -303.4 2516.2 -293.4Q2548.2 -283.4 2575.8 -266.8Q2603.4 -250.2 2620.5 -222.7Q2637.6 -195.2 2637.6 -152.4Q2637.6 -104.4 2613.2 -67.8Q2588.8 -31.2 2544.6 -11Q2500.4 9.2 2441 9.2Z" /><path d="M3058.2 0 2908.6 -234.8 2835.2 -153.9V0H2723.8V-697H2835.2V-293.5L3026.2 -493H3168L2989.8 -309.4L3190.4 0Z" /><path d="M3206.8 -493H3328.6L3464.9 -113.1C3535.1 -249.6 3584.5 -387.3 3613 -493H3695C3629 -262 3519 20 3411 203.4H3249C3307.7 140.5 3359.9 68.5 3405.6 -6.8Z" /></svg></h1><div class="acts"><button class="pill" type="button" data-join>Early access<svg aria-hidden="true"><use href="#go" /></svg></button><a class="pill try" href="/">Try it</a></div></div>
+            <img class="still-phone" src="/early/flights.webp" alt="The My Flights screen on an iPhone, with a sample flight from London to New York" width="780" height="1695" />
+          </section>
+
+          <section class="steps" id="steps" aria-label="How it works">
+            <ol class="pills" id="pills" aria-hidden="true"><li><b>Step </b>01<i></i></li><li><b>Step </b>02<i></i></li><li><b>Step </b>03<i></i></li></ol>
+            <article class="step"><h2 data-split>Add your flight.</h2><p>Type it in by hand on the web today. The apps, and finding it by its number, come later.</p><img class="still-phone" src="/early/flights.webp" alt="A flight from London to New York, with the time left until it lands" width="780" height="1695" loading="lazy" /></article>
+            <article class="step"><h2 data-split>Follow it gate to gate.</h2><p>Weather at both ends, your gate, and the walk to the next one. Built in the iPhone app.</p><img class="still-phone" src="/early/guide.webp" alt="The airport guide for a connection in Chicago: 18 minutes from gate C18 to gate M11" width="780" height="1695" loading="lazy" /></article>
+            <article class="step"><h2 data-split>Keep all of it.</h2><p>Each flight adds its line to your globe and its page to your logbook.</p><img class="still-phone" src="/early/passport.webp" alt="The Passport screen: a globe with nine sample routes, and the logbook's totals" width="780" height="1695" loading="lazy" /></article>
+            <p class="aside" id="aside" data-split>Then look back<br />at the year.</p>
+          </section>
+        </div>
+        <div class="band" id="band"><span class="badge"><svg aria-hidden="true"><use href="#glyph" /></svg></span><p data-split>Your seat by the window is open.</p><button class="pill" type="button" data-join>Get early access<svg aria-hidden="true"><use href="#go" /></svg></button></div>
+      </div>
+
+      <div class="light" id="light">
+        <section class="claims rule">
+          <div class="claim"><h2 data-split>A flight is over<br />in a few hours.</h2></div>
+          <div class="claim"><h2 data-split>{{name}} keeps<br />the route, the seat<br />and the view.</h2><p class="foot" data-lines>* Sample flights, not real ones.<br />The globe, logbook and feed work<br />in the web preview today.</p></div>
+          <div class="panel"><p class="note"><b>*</b>Sample flights, not real ones</p><div class="flat"><img src="/early/light.webp" alt="My Flights in the light theme" width="780" height="1695" loading="lazy" /></div><img class="lift" id="lift" src="/early/card.webp" alt="A closer look at the airport conditions card: fog and a ground delay in San Francisco, good visibility in Chicago" width="1224" height="732" loading="lazy" /></div>
+        </section>
+
+        <section class="inside" id="inside">
+          <p class="label" data-lines>Inside the app</p>
+          <h2 data-split>Every part of the trip,<br />up close.</h2>
+          <div class="cards" id="cards" tabindex="0" role="region" aria-label="Screens of the app">
+          <article class="card"><div class="reelbox"><img src="/early/weather.webp" alt="Airport conditions and the weather outlook for a flight from San Francisco to Chicago" width="780" height="1695" loading="lazy" /></div><button class="play" type="button" aria-label="Pause: Weather at both ends"></button><div class="side"><h3>Weather at both ends</h3><p>Each airport's own forecast, on one timeline.</p><dl><div><dt>Dense fog in San Francisco</dt><dd>4:25 to 7:25 PM</dd></div><div><dt>You take off</dt><dd>5:45 PM</dd></div><div><dt>You land in Chicago</dt><dd>11:46 PM</dd></div></dl><small>Built in the iPhone app. Airport delays need live flight data</small></div></article>
+          <article class="card"><div class="reelbox"><img src="/early/guide.webp" alt="The airport guide for Chicago O'Hare, with a map of the way between two gates" width="780" height="1695" loading="lazy" /></div><button class="play" type="button" aria-label="Pause: The walk between gates"></button><div class="side"><h3>The walk between gates</h3><p>And what is close to the next one.</p><dl><div><dt>From C18 to M11</dt><dd>About 18 min</dd></div><div><dt>Close to the gate</dt><dd>1 lounge, 3 to eat</dd></div><div><dt>Phone charging</dt><dd>2 min away</dd></div></dl><small>Built in the iPhone app</small></div></article>
+          <article class="card"><div class="reelbox"><img src="/early/passport.webp" alt="The Passport screen with a globe of sample routes and the logbook's totals" width="780" height="1695" loading="lazy" /></div><button class="play" type="button" aria-label="Pause: A globe of your own"></button><div class="side"><h3>A globe of your own</h3><p>Every line on it is a flight you took.</p><dl><div><dt>Flights</dt><dd>9</dd></div><div><dt>Distance</dt><dd>36,081 km</dd></div><div><dt>Airports</dt><dd>13</dd></div></dl><small>Works in the web preview today</small></div></article>
+          <article class="card"><div class="reelbox"><img src="/early/radar.webp" alt="A chart of the sky over San Francisco with nine sample planes on it" width="780" height="1695" loading="lazy" /></div><button class="play" type="button" aria-label="Pause: What's that plane?"></button><div class="side"><h3>What's that plane?</h3><p>The planes around you, by height and size.</p><dl><div><dt>In this sample</dt><dd>9 planes</dd></div><div><dt>Within</dt><dd>46 km</dd></div><div><dt>Colour shows</dt><dd>Height</dd></div></dl><small>Needs live flight data, which isn't on yet</small></div></article>
+          <article class="card"><div class="reelbox"><img src="/early/recap.webp" alt="The year in review: nine flights, 36,081 km, 13 airports and 10 countries" width="780" height="1695" loading="lazy" /></div><button class="play" type="button" aria-label="Pause: Your year in the air"></button><div class="side"><h3>Your year in the air</h3><p>One card to keep, or to send to a friend.</p><dl><div><dt>Hours</dt><dd>46</dd></div><div><dt>Countries</dt><dd>10</dd></div><div><dt>Longest flight</dt><dd>LHR to SFO</dd></div></dl><small>Built in the iPhone app</small></div></article>
+          </div>
+          <div class="pager"><button type="button" id="prev" aria-label="Previous screen"><svg class="flip" aria-hidden="true"><use href="#go" /></svg></button><span id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button type="button" id="next" aria-label="Next screen"><svg aria-hidden="true"><use href="#go" /></svg></button></div>
+        </section>
+
+        <section class="figures rule">
+          <div><p class="label" data-lines>Airports it knows</p><strong data-count="5460">5,460</strong></div>
+          <div><p class="label" data-lines>Countries and territories</p><strong data-count="236">236</strong></div>
+          <div><p class="label" data-lines>Versions, the web one open today</p><strong data-count="3">3</strong></div>
+        </section>
+
+        <section class="views rule">
+          <p class="label" data-lines>Worth the window seat</p>
+          <div class="reel" id="reel"><div data-twice>
+          <h3>Himalaya,</h3><img src="/early/himalaya.webp" alt="" width="352" height="284" loading="lazy" />
+          <h3>Nile delta,</h3><img src="/early/nile.webp" alt="" width="352" height="284" loading="lazy" />
+          <h3>Andes,</h3><img src="/early/andes.webp" alt="" width="352" height="284" loading="lazy" />
+          <h3>Red Sea,</h3><img src="/early/redsea.webp" alt="" width="352" height="284" loading="lazy" />
+          <h3>Alps,</h3><img src="/early/alps.webp" alt="" width="352" height="284" loading="lazy" />
+          <h3>Bahamas,</h3><img src="/early/bahamas.webp" alt="" width="352" height="284" loading="lazy" />
+          </div></div>
+          <p class="lead">{{name}} works out which side of the plane gets the sun, from your route, the date and your seat. It's built in the iPhone app.</p>
+          <a class="pill" href="/">Try the preview<svg aria-hidden="true"><use href="#go" /></svg></a>
+        </section>
+
+        <section class="everything rule" id="everything">
+          <div class="top"><h2 data-split>Everything it does.</h2>
+          <div class="filter" id="filter" role="group" aria-label="Show what works on" hidden><button type="button" data-only="all">Everything</button><button type="button" data-only="web">Web</button><button type="button" data-only="iphone">iPhone</button><button type="button" data-only="android">Android</button><span id="shown" role="status"></span></div></div>
+          <div class="index">
+          <section><h3>Your trips</h3><ul>
+            <li data-on="web iphone android"><span>Add a flight by hand</span><small>Web, iPhone, Android</small></li>
+            <li data-on="web iphone android"><span>A globe with every route</span><small>Web, iPhone, Android</small></li>
+            <li data-on="web"><span>A detailed map and a satellite view</span><small>Web</small></li>
+            <li data-on="web iphone android"><span>Countdowns and a step by step timeline</span><small>Web, iPhone, Android</small></li>
+            <li data-on="web iphone android"><span>Gate, terminal and belt tiles</span><small>Web, iPhone, Android</small></li>
+            <li data-on="iphone"><span>Boarding pass scan, email and calendar import</span><small>iPhone</small></li>
+            <li class="live" data-on="web iphone android"><span>Find a flight by its number</span><small>Web, iPhone, Android <i>· needs live flight data</i></small></li>
+            <li class="live" data-on="web iphone android"><span>Live position on the map</span><small>Web, iPhone, Android <i>· needs live flight data</i></small></li>
+          </ul></section>
+          <section><h3>Before you fly</h3><ul>
+            <li class="live" data-on="iphone android"><span>Delay forecast with reasons</span><small>iPhone, Android <i>· needs live flight data</i></small></li>
+            <li class="live" data-on="iphone android"><span>Alerts for gates, delays and boarding</span><small>iPhone, Android <i>· needs live flight data</i></small></li>
+            <li data-on="iphone"><span>When to leave for the airport</span><small>iPhone</small></li>
+            <li class="live" data-on="iphone android"><span>Where your plane is coming from</span><small>iPhone, Android <i>· needs live flight data</i></small></li>
+            <li data-on="iphone"><span>Which side of the plane gets the sun</span><small>iPhone</small></li>
+            <li data-on="iphone"><span>Weather outlook for both airports</span><small>iPhone</small></li>
+            <li data-on="iphone"><span>Turbulence and hazard map</span><small>iPhone</small></li>
+          </ul></section>
+          <section><h3>At the airport</h3><ul>
+            <li data-on="iphone"><span>Walk times, lounges and food near your gate</span><small>iPhone</small></li>
+            <li class="live" data-on="iphone"><span>Tight connection helper</span><small>iPhone <i>· needs live flight data</i></small></li>
+            <li class="live" data-on="iphone"><span>Passenger rights when things go wrong</span><small>iPhone <i>· needs live flight data</i></small></li>
+            <li class="live" data-on="iphone"><span>Airport boards and delays at a glance</span><small>iPhone <i>· needs live flight data</i></small></li>
+          </ul></section>
+          <section><h3>Passport</h3><ul>
+            <li data-on="web iphone android"><span>Distance, hours, airports and countries</span><small>Web, iPhone, Android</small></li>
+            <li data-on="iphone"><span>Year in review to share</span><small>iPhone</small></li>
+            <li data-on="iphone"><span>Badges</span><small>iPhone</small></li>
+            <li data-on="iphone"><span>{{name}} Prints, a picture made from your flight</span><small>iPhone</small></li>
+            <li class="live" data-on="iphone"><span>Flight replay</span><small>iPhone <i>· needs live flight data</i></small></li>
+          </ul></section>
+          <section><h3>Together</h3><ul>
+            <li data-on="web iphone android"><span>A feed of views, tagged with their flights</span><small>Web, iPhone, Android</small></li>
+            <li data-on="web iphone android"><span>Profiles, comments and likes</span><small>Web, iPhone, Android</small></li>
+            <li data-on="iphone"><span>Friends' flights without an account</span><small>iPhone</small></li>
+            <li data-on="web iphone"><span>Friends: connect with a link or code</span><small>Web, iPhone</small></li>
+            <li class="live" data-on="iphone"><span>A live page anyone can open to follow you</span><small>iPhone <i>· needs live flight data</i></small></li>
+            <li class="live" data-on="web iphone"><span>What's that plane?</span><small>Web, iPhone <i>· needs live flight data</i></small></li>
+          </ul></section>
+          <section><h3>Around you</h3><ul>
+            <li data-on="iphone"><span>Home Screen and Lock Screen widgets</span><small>iPhone</small></li>
+            <li class="live" data-on="iphone"><span>Live Activities</span><small>iPhone <i>· needs live flight data</i></small></li>
+            <li data-on="iphone"><span>Siri and Shortcuts</span><small>iPhone</small></li>
+            <li data-on="iphone"><span>Apple Watch, iPad and Mac</span><small>iPhone</small></li>
+            <li data-on="iphone"><span>Arrival phrasebook</span><small>iPhone</small></li>
+            <li data-on="web iphone"><span>Private, encrypted sync between devices</span><small>Web, iPhone</small></li>
+            <li data-on="web iphone android"><span>Works offline</span><small>Web, iPhone, Android</small></li>
+          </ul></section>
+          </div>
+        </section>
+
+        <section class="soon rule" id="coming-soon">
+          <h2 data-split>Coming soon.</h2>
+          <p class="lead">None of this is on yet, and we'd rather give no dates than wrong ones. The more people join, the sooner we can pay for what it needs.</p>
+          <div class="two">
+          <section><h3>In the free version</h3><ul>
+            <li><span>Live planes on the map</span><small><i>Needs live flight data</i>. The ones in the sky view today are samples</small></li>
+            <li><span>Find a flight by its number</span><small><i>Needs live flight data</i>. For now you type the times yourself</small></li>
+            <li><span>Alerts for gates, delays and boarding</span><small><i>Needs live flight data</i></small></li>
+            <li><span>iPhone, iPad, Mac and Android apps in their stores</span><small>Built or in testing, not in a store yet</small></li>
+            <li><span>A boarding pass for each flight, and one in Apple Wallet</span><small>Being designed</small></li>
+          </ul></section>
+          <section><h3>In Premium</h3><ul>
+            <li><span>Early delay warnings, with the reasons</span><small><i>Needs live flight data</i></small></li>
+            <li><span>Your plane's earlier flights that day</span><small><i>Needs live flight data</i>, with how often your flight is on time</small></li>
+            <li><span>Replay every flight you recorded</span><small><i>Needs live flight data</i>. Your latest one stays free</small></li>
+            <li><span>Every statistic, with monthly charts</span><small>Totals, badges and the year in review stay free</small></li>
+            <li><span>Compare your flying with a friend</span><small>On the web and iPhone now, free until Premium starts</small></li>
+            <li><span>A Premium mark, and more posts a day</span><small>You can hide the mark</small></li>
+          </ul></section>
+          </div>
+          <div class="offer"><p><b>{{off}} off your first year of Premium.</b> For everyone on the early Premium list. The standard price isn't set yet: you'd pay {{off}} less than it for one year, then the standard price. You pay nothing now, and only when Premium opens, if you still want it.</p><button class="pill" type="button" data-join="premium">Join early Premium<svg aria-hidden="true"><use href="#go" /></svg></button></div>
+        </section>
+
+        <section class="faq rule" id="questions">
+          <h2 data-split>Good questions.</h2>
+          <div><p class="count">Short answers, and what happens to your email</p><div id="faqs">
+          <details name="faq"><summary>What works today?</summary><p>The web preview: flights you add by hand, the globe and map, the logbook, the feed and linked devices. The iPhone app is built and the Android app runs in testing, but neither is in a store yet.</p></details>
+          <details name="faq"><summary>Can it follow my flight live?</summary><p>Not yet. Live positions and finding a flight by its number need a paid flight data source, and it isn't switched on. Check with your airline before you travel.</p></details>
+          <details name="faq"><summary>What does it cost?</summary><p>The web preview is free, and there will always be a free version. A Premium plan is planned. Nothing is on sale yet and no price is set. People on the early Premium list get {{off}} off the standard price for their first year, then pay the standard price. Joining costs nothing.</p></details>
+          <details name="faq"><summary>Can I switch from Free to Premium?</summary><p>Yes, any time before Premium opens, and you still get {{off}} off your first year. Sign up again here with the same email and pick Premium. You only pay once Premium opens, if you still want it.</p></details>
+          <details name="faq"><summary>What happens to my email?</summary><p>We only write about early access and Premium. It goes no further than the person who makes {{name}}, and you can <a href="#your-email">remove it on this page</a> at any time.</p></details>
+          <details name="faq"><summary>Who makes {{name}}?</summary><p>One student. This page has no ads and no trackers.</p></details>
+          </div></div>
+        </section>
+
+        <section class="mail rule" id="your-email">
+          <h2 data-split>Your email.</h2>
+          <div>
+            <p>We use it to tell you when {{name}} and Premium are ready and to give you your {{off}} off. We keep it with the version you picked and your answer to the price question, if you gave one.</p>
+            <p>Only the person who makes {{name}} can read the list. We don't share or sell it. It's stored on our server at Cloudflare and deleted after a year at the latest, or as soon as you ask here.</p>
+            <form id="remove-form" novalidate>
+              <label for="remove-email">Remove my email</label>
+              <div class="join-row"><input class="input" id="remove-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" maxlength="254" required aria-describedby="remove-error" /><button class="send quiet" type="submit" disabled>Remove it</button></div>
+              <p class="error-text" id="remove-error" role="alert"></p>
+              <p class="done-text" id="remove-done" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section class="end" id="end" aria-label="Early access">
+        <div class="hold"><div class="scene">
+          <div class="sky"><img src="/early/sunrise.webp" alt="Sunrise over cloud and dark land, with the wing in view" width="2200" height="1469" loading="lazy" /></div>
+          <div class="closing"><h2 data-split>The next good view<br />is on your next flight.</h2><button class="pill" type="button" data-join>Get early access<svg aria-hidden="true"><use href="#go" /></svg></button></div>
+          <div class="column" aria-hidden="true"><div id="column" data-twice>
+          <img src="/early/flights.webp" alt="" width="780" height="1695" loading="lazy" />
+          <img src="/early/guide.webp" alt="" width="780" height="1695" loading="lazy" />
+          <img src="/early/recap.webp" alt="" width="780" height="1695" loading="lazy" />
+          <img src="/early/passport.webp" alt="" width="780" height="1695" loading="lazy" />
+          <img src="/early/weather.webp" alt="" width="780" height="1695" loading="lazy" />
+          <img src="/early/radar.webp" alt="" width="780" height="1695" loading="lazy" />
+          </div></div>
+        </div></div>
+      </section>
+    </main>
+    <footer>
+      <div><h3>{{name}}</h3><a href="#steps">How it works</a><a href="#inside">Inside the app</a><a href="#everything">Everything it does</a><a href="#coming-soon">Coming soon</a><a href="#questions">Questions</a></div>
+      <div><h3>Try it</h3><a href="/">Try the preview</a><button type="button" data-join>Early access</button><a href="#your-email">Remove my email</a><a href="mailto:{{email}}">Write to us</a><button type="button" data-motion hidden>Turn motion off</button></div>
+      <div class="wide"><h3>Pictures</h3><p>Sunrise by Stefan Stefancik, Pexels. Earth views from NASA, which doesn't endorse {{name}}. Maps in the app by Apple.</p></div>
+      <p class="sign"><svg aria-hidden="true"><use href="#glyph" /></svg>{{name}}</p>
+      <p class="small">{{name}} is made by a student and isn't finished. The web preview works for flights added by hand. The iPhone app is built and the Android app runs in testing; neither is in a store. Live positions, finding a flight by its number and Premium aren't on yet.</p>
+    </footer>
+
+    <dialog id="join" aria-labelledby="join-title">
+      <button type="button" class="x" id="join-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button>
+      <form id="join-form" novalidate>
+        <h2 id="join-title">Early access to {{name}}</h2>
+        <label for="email">It isn't finished yet. Leave your email to be first in.</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" maxlength="254" required aria-describedby="join-hint join-error" />
+        <fieldset class="plans">
+          <legend>Which version?</legend>
+          <label><input type="radio" name="plan" value="free" checked /><span><b>Free</b>First in when it's ready. You can switch to Premium later.</span></label>
+          <label><input type="radio" name="plan" value="premium" /><span><b>Premium, {{off}} off the first year</b>Everything in Free, and the Premium features. Nothing to pay now.</span></label>
+        </fieldset>
+        <div class="trap" aria-hidden="true"><label>Leave this empty<input name="zq" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <p class="error-text" id="join-error" role="alert"></p>
+        <button class="send" type="submit" disabled>I want early access</button>
+        <p class="hint" id="join-hint">You pay only when Premium opens, if you still want it. Its standard price isn't set yet. We only write about early access, and <a href="#your-email">you can remove your email any time</a>.</p>
+      </form>
+      <div class="joined" id="joined" hidden>
+        <h2 id="joined-title" tabindex="-1">You're on the list</h2>
+        <p id="joined-text">We'll email you when {{name}} is ready.</p>
+        <div class="switch" id="switch"><p class="hint">Want {{off}} off your first year of Premium? You pay nothing now, and only when it opens, if you still want it.</p><button class="send quiet" type="button" id="go-premium">Switch to early Premium</button><p class="error-text" id="switch-error" role="alert"></p></div>
+        <form id="price-form">
+          <fieldset>
+            <legend>One question, if you have a moment. What would you pay a month for Premium?</legend>
+            <p class="hint">There will always be a free version. Premium would add early delay warnings, a replay of every flight, every statistic and comparing with friends. No price is set yet.</p>
+            <div class="currency" role="group" aria-label="Currency"><button type="button" data-currency="INR" aria-pressed="true">Rupees</button><button type="button" data-currency="USD" aria-pressed="false">Dollars</button></div>
+            <div class="prices" id="prices"></div>
+          </fieldset>
+          <button class="send" type="submit">Send my answer</button>
+          <p class="error-text" id="price-error" role="alert"></p>
+        </form>
+        <p id="price-thanks" class="thanks" tabindex="-1" hidden>Thank you, that helps. While you wait, <a href="/">have a look round the preview</a>.</p>
+      </div>
+    </dialog>
+    <noscript><p class="noscript">Signing up needs JavaScript. Please turn it on for this page.</p></noscript>
+    <script type="module" src="/src/early/page.ts"></script>
+  </body>
+</html>

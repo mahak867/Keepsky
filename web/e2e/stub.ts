@@ -1,0 +1,32 @@
+// Answers the feed's requests with made-up people and drawn pictures, for the accessibility checks and pictures.
+import type { Page } from "@playwright/test";
+import { ANA, answer, feedData, pictureFor } from "./fixtures/feed";
+import { friendsAnswer } from "./fixtures/friends";
+
+export async function stubFeed(page: Page, signedIn: boolean, plan?: object): Promise<{ profile: string; post: string }> {
+  const data = feedData(Date.now());
+  // Photo addresses in the made-up posts point at another host, which the page's own rules allow for pictures only.
+  await page.route(/\/ph\//, (r) => { const svg = pictureFor(new URL(r.request().url()).pathname); return svg ? r.fulfill({ contentType: "image/svg+xml", body: svg }) : r.fulfill({ status: 404 }); });
+  await page.route("**/v1/social/**", (r) => {
+    const q = r.request(), u = new URL(q.url()), text = q.postData();
+    const a = answer(data, q.method(), u.pathname + u.search, text ? JSON.parse(text) : undefined, signedIn);
+    return r.fulfill({ status: a?.status ?? 404, contentType: "application/json", body: JSON.stringify(a?.body ?? { error: "not_found" }) });
+  });
+  await page.route("**/v1/social/links", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(r.request().method() === "POST" ? { code: "K7QM-3XVD", expiresAt: Date.now() + 292_000 } : { devices: [{ id: "a", name: "First device", kind: "device", createdAt: Date.now() - 5e9, current: false }, { id: "b", name: "Safari on Mac", kind: "linked", createdAt: Date.now() - 6e7, current: true }] }) }));
+  await page.route(/\/v1\/social\/friends(\/|\?|$)/, (r) => { const q = r.request(); return r.fulfill({ status: signedIn ? 200 : 403, contentType: "application/json", body: JSON.stringify(signedIn ? friendsAnswer(new URL(q.url()).pathname, Date.now(), q.method()) : { error: "no_account" }) }); });
+  if (plan) {
+    await page.route("**/v1/plan", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(plan) }));
+    await page.route("**/v1/plan/offers", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ offers: [{ provider: "razorpay", period: "yearly", amount: 99900, currency: "INR" }, { provider: "razorpay", period: "monthly", amount: 9900, currency: "INR" }] }) }));
+  }
+  return { profile: ANA.id, post: data.posts[0]!.id };
+}
+
+/** The test computers have no graphics chip, where the app leaves its 3D out. This asks for it all the same. */
+export const with3D = (page: Page) => page.addInitScript(() => {
+  const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, how?: object) => RenderingContext | null;
+  HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, how?: object) {
+    const gl = real.call(this, kind, how && { ...how, failIfMajorPerformanceCaveat: false });
+    if (gl && how && "failIfMajorPerformanceCaveat" in how && how.failIfMajorPerformanceCaveat) { const more = (gl as WebGL2RenderingContext).getExtension.bind(gl) as (n: string) => unknown; Object.defineProperty(gl, "getExtension", { value: (n: string) => (n === "WEBGL_debug_renderer_info" ? null : more(n)) }); }
+    return gl;
+  } as typeof HTMLCanvasElement.prototype.getContext;
+});

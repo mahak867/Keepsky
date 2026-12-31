@@ -12,7 +12,7 @@ import { toHex } from "./crypto";
 
 /**
  * Largest photo accepted. The app sends a JPEG at most 2048 pixels on its long side and under about 900 KB
- * (Contrail/Services/FeedMediaPipeline.swift). Without R2 the bytes sit in one D1 row, and D1 caps a row (and a
+ * (Keepsky/Services/FeedMediaPipeline.swift). Without R2 the bytes sit in one D1 row, and D1 caps a row (and a
  * BLOB) at 2 MB, so this stays well under that.
  */
 export const MAX_PHOTO_BYTES = 1_500_000;
@@ -107,6 +107,15 @@ export async function getBytes(env: Env, storage: string, photoId: string, varia
   const row = await env.DB.prepare("SELECT data FROM photo_blobs WHERE photo_id = ?1 AND variant = ?2").bind(photoId, variant).first<{ data: ArrayBuffer | number[] }>();
   if (!row) return null;
   return row.data instanceof ArrayBuffer ? new Uint8Array(row.data) : new Uint8Array(row.data);
+}
+
+/**
+ * Drops a photo's copies from this location's edge cache (GET /ph keeps one per variant for PHOTO_EDGE_SECONDS), so
+ * a held or deleted photo stops showing here at once. Other locations keep theirs until they expire.
+ */
+export async function forgetCachedPhoto(origin: string, photoId: string): Promise<void> {
+  if (typeof caches === "undefined") return;
+  await Promise.all((["full", "thumb"] as const).map((v) => caches.default.delete(new Request(`${origin}/ph-cache/${photoId}/${v}`)).catch(() => false)));
 }
 
 /** Deletes a photo's bytes (both variants) and its row. */

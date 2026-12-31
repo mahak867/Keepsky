@@ -26,6 +26,12 @@ export interface Env {
   JOBS_TOKEN?: string;
   /** Secret. Bearer token for the moderation routes (/v1/mod/...). Unset: only the automatic rules run. */
   MOD_TOKEN?: string;
+  /** Secret, 32 characters or more. Opens the early access list (src/early.ts). Unset: people can join, nobody can read it here. */
+  EARLY_LIST_KEY?: string;
+  /** Premium: unset or "off" (everything open to everyone), "test" or "live". Only friends.ts reads it here. */
+  PLAN_MODE?: string;
+  /** Where the web app is, for the links friends send each other from the iPhone app. Unset: it shows the code alone. */
+  WEB_APP_URL?: string;
   /** Distinct reports that hide a post or comment until it is reviewed. Default 3. */
   REPORT_HIDE_THRESHOLD?: string;
   /** Seconds the first page of the public "Everyone" feed is kept in the edge cache. Default 30, "0" turns it off. */
@@ -40,6 +46,7 @@ export interface Env {
   /** Photo reads per minute per IP (edge-cache misses only). */
   PHOTO_LIMITER?: RateLimit;
 
-  // Every limit in src/ratelimit.ts (LIMITS) and src/social.ts (SOCIAL_LIMITS) can be overridden with a variable
-  // named RATE_<NAME>, e.g. RATE_POSTS_PER_HOUR = "20". They are read by name, so they aren't listed here.
+  // Every limit in src/ratelimit.ts (LIMITS), src/social.ts (SOCIAL_LIMITS), src/links.ts (LINK_LIMITS) and src/early.ts (EARLY_LIMITS) can be
+  // overridden with a variable named RATE_<NAME>, e.g. RATE_POSTS_PER_HOUR = "20". They are read by name, so they
+  // aren't listed here.
 }

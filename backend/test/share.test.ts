@@ -8,7 +8,7 @@ import { MAX_ACTIVE_SHARES, MAX_SHARE_BLOB } from "../src/share";
 import { LAND_PATH } from "../src/shareMap";
 import { contentSecurityPolicy, pageHTML } from "../src/sharePage";
 
-const BASE = "https://contrail.example.workers.dev";
+const BASE = "https://keepsky.example.workers.dev";
 const WRITE = "d".repeat(64);
 const OTHER = "e".repeat(64);
 const SID = "AAECAwQFBgcICQoLDA0ODw";
@@ -158,7 +158,7 @@ describe("the page", () => {
     expect(policy).toBe(await contentSecurityPolicy());
     const html = await r.text();
     expect(html).toBe(pageHTML);
-    // Same page for any id, and no database read: an unknown id still gets it.
+    // Same page for any id: an unknown one still gets it, and says so once it has asked for the flight.
     expect((await call("GET", `/s/${"Z".repeat(22)}`)).status).toBe(200);
   });
 
@@ -256,8 +256,57 @@ describe("the live page's map", () => {
   });
 });
 
+describe("the picture a chat shows", () => {
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array(200).fill(7)]);
+  const send = (token = WRITE, title = "HY 702, Amsterdam to Barcelona", bytes: Uint8Array = jpeg, type = "image/jpeg") =>
+    handleFetch(new Request(`${BASE}/v1/share/${SID}/card`, { method: "PUT", headers: { authorization: `Bearer ${token}`, "content-type": type, "x-card-title": encodeURIComponent(title), "cf-connecting-ip": "10.9.9.9" }, body: bytes }), env as Env);
+  const arrival = () => nowS() + 7200;
+
+  it("is shown on the page and to chats, and goes when sharing stops", async () => {
+    expect((await send()).status).toBe(404);
+    await put(SID, { blob, arrival: arrival() });
+    expect((await call("GET", `/s/${SID}/card`)).status).toBe(404);
+    expect((await send()).status).toBe(200);
+    const html = await (await call("GET", `/s/${SID}`)).text();
+    expect(html).toContain(`<meta property="og:image" content="${BASE}/s/${SID}/card">`);
+    expect(html).toContain('<meta property="og:title" content="HY 702, Amsterdam to Barcelona">');
+    expect(html).toContain('content="noindex, nofollow"');
+    expect(html).not.toContain("can't read it.</p>");
+    // The one script and style are the ones the policy allows.
+    expect(/<script>([\s\S]*)<\/script>/.exec(html)![1]).toBe(/<script>([\s\S]*)<\/script>/.exec(pageHTML)![1]);
+    const got = await call("GET", `/s/${SID}/card`);
+    expect(got.headers.get("content-type")).toBe("image/jpeg"); expect(got.headers.get("cache-control")).toBe("no-store"); expect(got.headers.get("x-robots-tag")).toContain("noindex");
+    expect(new Uint8Array(await got.arrayBuffer())).toEqual(jpeg);
+    // New details leave the picture as it is.
+    await put(SID, { blob, arrival: arrival() });
+    expect((await call("GET", `/s/${SID}/card`)).status).toBe(200);
+    await call("DELETE", `/v1/share/${SID}`, { token: WRITE });
+    expect((await call("GET", `/s/${SID}/card`)).status).toBe(404);
+    expect(await (await call("GET", `/s/${SID}`)).text()).toBe(pageHTML);
+  });
+
+  it("takes only a JPEG with a short title, from the one who shares", async () => {
+    await put(SID, { blob, arrival: arrival() });
+    expect((await send(OTHER)).status).toBe(403);
+    expect((await send(WRITE, "")).status).toBe(400);
+    expect((await send(WRITE, "x".repeat(91))).status).toBe(400);
+    expect((await send(WRITE, "ok", new Uint8Array([1, 2, 3, 4]))).status).toBe(400);
+    expect((await send(WRITE, "ok", jpeg, "image/svg+xml")).status).toBe(415);
+    expect((await send(WRITE, "ok", new Uint8Array(300_001))).status).toBe(413);
+    expect((await call("GET", `/v1/share/${SID}/card`, { token: WRITE })).status).toBe(405);
+  });
+
+  it("can't put markup on the page with its title", async () => {
+    await put(SID, { blob, arrival: arrival() });
+    expect((await send(WRITE, `"><script>alert(1)</script> $& & 'x'`)).status).toBe(200);
+    const html = await (await call("GET", `/s/${SID}`)).text();
+    expect(html.match(/<script/g)).toHaveLength(1);
+    expect(html).toContain("&#34;&#62;&#60;script&#62;alert(1)");
+  });
+});
+
 describe("encryption format shared with the app", () => {
-  // The same vector is asserted in ContrailTests/LiveShareTests.swift (CryptoKit). Key bytes 0...31,
+  // The same vector is asserted in KeepskyTests/LiveShareTests.swift (CryptoKit). Key bytes 0...31,
   // nonce a0...ab, share id = base64url of bytes 0...15, additional data "contrail-share-v1:<id>".
   const key = Uint8Array.from({ length: 32 }, (_, i) => i);
   const nonce = Uint8Array.from({ length: 12 }, (_, i) => 0xa0 + i);

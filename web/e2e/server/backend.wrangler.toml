@@ -1,0 +1,28 @@
+# The real Keepsky server, run beside the web app for the browser tests with a throwaway local database. Never deployed.
+name = "contrail-backend"
+main = "../../../backend/src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "contrail"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../../../backend/migrations"
+
+# Email import isn't part of the web app, so its parser isn't needed here.
+[alias]
+"postal-mime" = "./no-mail.ts"
+
+[vars]
+FEED_SECRET = "browser-tests-only"
+MOD_TOKEN = "browser-tests-only"
+EARLY_LIST_KEY = "browser-tests-only-browser-tests-only"
+RATE_EARLY_JOINS_PER_HOUR_PER_IP = "10000"
+RATE_EARLY_JOINS_PER_DAY_PER_IP = "10000"
+RATE_EARLY_REMOVES_PER_HOUR_PER_IP = "10000"
+FEED_CACHE_SECONDS = "0"
+RATE_ACCOUNTS_PER_HOUR = "10000"
+RATE_IP_PER_MINUTE = "100000"
+RATE_KEY_PER_MINUTE = "100000"
+RATE_LINK_TRIES_PER_HOUR_PER_IP = "10000"
+RATE_LINK_CODES_PER_HOUR_PER_IP = "10000"

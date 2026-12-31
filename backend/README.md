@@ -1,4 +1,4 @@
-# Contrail server (optional)
+# Keepsky server (optional)
 
 A small Cloudflare Worker you can run on your own free Cloudflare account. The app works without it. When you paste its address into **Settings > Sync and email import**, it adds these:
 
@@ -6,7 +6,7 @@ A small Cloudflare Worker you can run on your own free Cloudflare account. The a
 2. **Server flight checks.** Devices tell the server which flights to check (flight number and date only, no seat or booking code). A Cron Trigger calls AeroDataBox for due flights and keeps one fresh copy that every device reads, so an update doesn't wait for iOS to wake each phone.
 3. **Email import.** Forward a booking confirmation to `trips+<code>@your-domain`. The Worker reads the flights out of it, encrypts them to your devices' public key, throws the email away and keeps only the sealed result until a device picks it up. The flights then show up in the app's existing import sheet.
 4. **Live pages.** Share one flight as a web page anyone can open in a browser, without the app: open a flight, then **⋯ > Share live page**. The page lives at `https://<your-worker>/s/<id>#<key>` (see [Live pages](#live-pages) below). Only the server address is needed, not a sync key.
-5. **Flight feed (optional).** A public feed of flight photos with captions, likes and comments, each post tied to a Contrail flight (route, aircraft and date filled in from the flight). Off until you set `FEED_SECRET`. See [Flight feed](#flight-feed) below.
+5. **Flight feed (optional).** A public feed of flight photos with captions, likes and comments, each post tied to a Keepsky flight (route, aircraft and date filled in from the flight). Off until you set `FEED_SECRET`. See [Flight feed](#flight-feed) below.
 
 ## What it is not
 
@@ -36,6 +36,7 @@ Durable Objects, Queues and paid add-ons aren't used.
 - **Ends by itself.** A page expires 6 hours after the flight lands (the app sends the landing time with each upload; the server refuses landing times more than 30 days ahead). After that `/s/<id>/data` answers 404 and the cron job deletes the row. **Stop sharing** in the app deletes it at once.
 - **Only its maker can change it.** The write token never leaves the device that made the page; the server stores only `SHA-256(token)`. The token isn't the sync key, so a page isn't linked to your synced data.
 - **The page itself** is one static HTML document with inline CSS and JS, allowed by hash in a strict `Content-Security-Policy` (`default-src 'none'`, `connect-src 'self'`). No external scripts, fonts or images, no cookies, no storage, no analytics, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`, and it can't be framed. It follows the reader's light or dark setting.
+- **Preview picture.** The web app also sends a small JPEG and a title (`PUT /v1/share/<id>/card`, migration `0016_share_cards.sql`), so that a chat can show the flight beside its link. These two are not encrypted, because a chat's server fetches a preview without the key. They go when the page goes. The phone app sends none.
 - **Limits.** 8 KB per sealed summary, 20 new pages an hour per IP, at most 500 live pages on one server, and the usual 120 requests a minute per IP (the page's once-a-minute reload stays far below that).
 
 Live pages need no new setup: after `git pull`, apply the migration and redeploy (steps 5 and 8 below). To look at the page without deploying anything, run `node scripts/share-page-demo.mjs` (Node 22.18 or later) and open one of the links it prints: it serves the page with made-up, encrypted flights on `localhost`.
@@ -51,14 +52,30 @@ Sign in with Apple needs the paid Apple Developer Program, so it isn't used yet.
 - Each device makes its own random 256-bit **feed key** and keeps it in the Keychain. The app sends it as `Authorization: Bearer <64 hex>`, like sync and live pages; the server stores only `SHA-256` of it.
 - The person picks a **display name** (2 to 30 characters). That is all anyone else sees.
 - The feed key is **not** the sync key, so a public post can't be linked to anyone's synced flights.
-- What this means: an account belongs to one device. Deleting the app (or the Keychain item) loses access to it, and a second device makes a second account. **Delete my feed account** in the app removes the account with every post, photo, comment and like.
+- What this means: an account belongs to the devices that hold a key to it. A new device starts without an account; to use the one you have, link it with a code ([Linked devices](#linked-devices)). Deleting the app (or the Keychain item) loses that device's key, and with the last key goes the way back in, so a second linked device is also a spare. **Delete my feed account** in the app removes the account with every post, photo, comment and like, on every linked device.
 - Ready for later: accounts live in `accounts`, and the keys that open them in `account_keys` with a `kind` column. Adding Sign in with Apple is a new route that verifies Apple's identity token and adds a row with `kind = 'apple'` to the same account; posts, likes and follows don't change.
+
+### Linked devices
+
+A browser, an Android phone or another iPhone can join the feed account you already have (`src/links.ts`, `migrations/0011_links.sql`; apply the migration before deploying the version with this, because deleting an account reads its table).
+
+1. On a device that is signed in: feed menu → **Linked devices** → **Link a browser or phone**. The server answers with a code like `K7QM-3XVD`.
+2. On the new device, type the code. The device makes its own random key as every device does, and the server adds that key to the account. No key ever travels between devices, and a signed-out device's key opens nothing.
+
+- **The code** is 8 characters from 31 (no 0, O, 1, I or L), works once and for 5 minutes, and there is one per account: a new one replaces the last. Case, spaces and dashes don't matter when typing it. The server stores only a SHA-256 of it that `FEED_SECRET` goes into, so reading the database doesn't give it away.
+- **Guessing is hopeless.** 10 tries an hour per key and per network (an IPv6 /64 counts as one), and 1,000 failed tries an hour from everyone together, against 8.5 × 10¹¹ codes; the sum is at the top of `src/links.ts`. Someone with many networks could use that ceiling up and keep others from linking until the hour ends, and nothing else. A wrong, used, expired or malformed code gets the same answer.
+- **The first device signs others out.** A linked device can post, link and delete the account, but only the device that made the account (`kind = 'device'`) can sign other devices out, so a leaked code can't lock the owner out. Any device can sign itself out; when the first one does, the oldest device left takes its place. A code still gives posting access for its five minutes: never give one to anyone. At most 10 devices per account.
+- **Signing out** another device (`DELETE /v1/social/links/<id>`) works at once and also drops a code it may have made. A device leaves by itself with `DELETE /v1/social/links/current`; its own `<id>` gets 400 `use_sign_out`, so a tap on the wrong row can't lock anyone out, and the last device gets 409 `last_device`, because nobody could reach the account's posts any more. For that there is `DELETE /v1/social/me`.
+- **Names** are what each device called itself, up to 40 characters, seen only by the account's own devices. A device without one shows as "First device" or "Linked device".
+- **Limits** can be changed like the others: `RATE_LINK_CODES_PER_HOUR` (10 per account), `RATE_LINK_CODES_PER_HOUR_PER_IP` (30), `RATE_LINK_TRIES_PER_HOUR` (10), `RATE_LINK_TRIES_PER_HOUR_PER_IP` (10), `RATE_LINK_FAILURES_PER_HOUR` (1,000, for the whole server).
 
 ### What is stored, and where
 
 | Data | Where |
 | --- | --- |
 | Accounts, posts, comments, likes, follows, blocks, reports | D1 (`migrations/0003_social.sql`, indexes in `0004_feed_scale.sql`, each photo's placeholder colour in `0008_media.sql`) |
+| Friends' codes and requests, who compares with whom, and the totals of people who compare (never their flights; deleted when they stop) | D1 (`migrations/0014_friends.sql`) |
+| Linked devices' names, and codes waiting to be typed in (hashed, gone once used or within 10 minutes of expiring) | D1 (`migrations/0011_links.sql`) |
 | Photos | R2 bucket `PHOTOS` if you bind one, otherwise D1 (see [Photo storage: D1 or R2](#photo-storage-d1-or-r2)). The app sends a JPEG at most 2,048 pixels on the long side, upright, with no location or camera details, usually 300-900 KB (1.5 MB cap, under D1's 2 MB per row). R2's free tier is 10 GB, but Cloudflare may ask for a payment method before it turns R2 on, so D1 is the default. A free D1 database is capped in size (500 MB when this was written; check developers.cloudflare.com), which is roughly 600 feed photos with their feed-sized copies next to everything else. |
 | Thumbnails | Sent by the app with the photo (a feed-sized copy, 1,080 pixels on the long side, usually 80-180 KB, 250 KB cap), stored next to the photo as its `thumb`. For photos from older apps, the optional background helper (`../oracle/`) makes one; without either the app shows the full photo. |
 
@@ -82,11 +99,12 @@ Deleting a post, an account or a stale upload removes the bytes from wherever th
 
 - **Word filter.** Common swear words are masked (`f***`); slurs are refused (they are stored as SHA-256 hashes in `src/moderation.ts`, not spelled out). Web addresses are refused in posts and comments to keep spam out. Display names can't contain any of these.
 - **Reports.** Report a post or comment as spam, offensive, unsafe or other. Once `REPORT_HIDE_THRESHOLD` different people (default 3) have reported it, it is **held**: hidden from everyone but its author until you review it.
+- **Account reports.** An account can be reported the same way (`kind: "account"`), for what its profile shows next to everything it posts: the avatar and the bio. The first report puts it in the moderation queue; at the threshold its avatar is **held** (no longer served, so the app shows the initial) until you approve it or clear it.
 - **Blocks.** Blocking someone hides their posts and comments from you and yours from them, and ends following both ways.
 - **Rate limits** (per account): 10 posts an hour and 30 a day, 20 uploads an hour, 60 comments an hour, 300 likes or unlikes an hour, 20 reports a day, 60 follows, blocks or undoing either an hour. Per IP, so one network can't get round them with many accounts: 60 posts, 120 uploads, 300 comments, 1,500 likes and 300 follows an hour, 100 reports a day, 5 new accounts an hour, and 600 photo reads a minute that miss the edge cache. Every one can be changed with a `RATE_*` variable (see [Scaling the flight feed](#scaling-the-flight-feed)); an answer of 429 carries `Retry-After` with the seconds left in the window. A refused request is counted nowhere and writes nothing, so a client that keeps knocking can't use up the day's D1 writes.
 - **Caps.** 1,000 follows and 1,000 blocks per account, 10 uploads not yet posted, 50 posts per page, 40 routes per "Your routes" request, and 200,000 D1 rows a day per account for the dearest "Following" pages (below).
 - **Repeats.** A new post, comment or upload ticket sent with an `Idempotency-Key` header (up to 64 letters, digits and dashes; the app sends its outbox item's id) is done once: a repeat with the same key within 24 hours gets the first answer back, with `Idempotent-Replayed: true`. A repeat while the first is still running gets 409 `request_in_progress`; the same key used for something else gets 422 `idempotency_key_reused`.
-- **Background checks (optional).** With the helper running, each new post is checked too, and a flagged one is held for review. A check never deletes anything.
+- **Background checks (optional).** With the helper running, each new post is checked too, and a flagged one is held for review. Every image people see gets its own check: a post's photo and, when the app sent one, its thumbnail (the image small feed cards and the profile grid show), and a new avatar with its thumbnail, together with the bio. A flagged avatar is held and the account goes to the queue with a report from the check. A check never deletes anything. The app's own thumbnail is taken only until its photo is put on a post or an avatar (after that, 409 `photo_attached`), so nothing can swap it once the check is queued.
 
 ### Moderating
 
@@ -96,14 +114,16 @@ Set a moderator key and call the routes with curl (there is no web page for this
 openssl rand -hex 32            # keep this somewhere safe
 npx wrangler secret put MOD_TOKEN
 
-curl -H "Authorization: Bearer $MOD_TOKEN" "https://<your-worker>/v1/mod/queue?limit=50"   # then &postsAfter=<nextPosts>, &commentsAfter=<nextComments>
+curl -H "Authorization: Bearer $MOD_TOKEN" "https://<your-worker>/v1/mod/queue?limit=50"   # then &postsAfter=<nextPosts>, &commentsAfter=<nextComments>, &accountsAfter=<nextAccounts>
 curl -H "Authorization: Bearer $MOD_TOKEN" -H "content-type: application/json" \
   -d '{"kind":"post","id":"<post id>","action":"approve"}' https://<your-worker>/v1/mod/review     # or "remove"
+curl -H "Authorization: Bearer $MOD_TOKEN" -H "content-type: application/json" \
+  -d '{"kind":"account","id":"<account id>","action":"clear"}' https://<your-worker>/v1/mod/review  # or "approve"
 curl -H "Authorization: Bearer $MOD_TOKEN" -H "content-type: application/json" \
   -d '{"accountId":"<account id>","suspended":true}' https://<your-worker>/v1/mod/suspend
 ```
 
-`remove` deletes the photo at once and the post's row after 30 days. `suspended` hides everything an account posted and stops it posting; `false` undoes it.
+`remove` deletes the photo at once and the post's row after 30 days. For an account (listed under `accounts` in the queue, with its bio, whether it has an avatar and whether that is held), `approve` keeps the profile as it is and serves a held avatar again, and `clear` deletes the avatar with its bytes and empties the bio; both resolve its reports. `suspended` hides everything an account posted and stops it posting; `false` undoes it.
 
 ### Turning it on
 
@@ -125,9 +145,20 @@ All need the device's `Authorization: Bearer <64 hex>` except `/ph/`.
 | Route | What it does |
 | --- | --- |
 | `PUT /v1/social/me`, `GET`, `DELETE` | Make or rename this device's account (`displayName`), read it, delete it and everything it posted. |
+| `POST /v1/social/links` | `{code, expiresAt}`: a code for another device to join this account with, `expiresAt` in milliseconds. 409 `too_many_devices` at 10. |
+| `POST /v1/social/links/claim` | `{code, name}` with the new device's own key → `{account}`, as `GET /v1/social/me` gives it. 404 `link_code_invalid` (wrong, used or expired), 409 `already_has_account` (this key has one), 409 `too_many_devices`. |
+| `GET /v1/social/friends` | `{friends: [{id, displayName, avatar, comparing: on\|asked\|asks\|off, totals}], requests, invite, mayAsk, sharing}`. A friend is someone you follow who follows you. `totals` only while `comparing` is `on`. |
+| `POST /v1/social/friends/invite` | `{invite: {code, expiresAt, url}}`: a code friends can ask to connect with for 7 days. The one before stops working. `url` opens it in the web app and is there only when `WEB_APP_URL` is set. |
+| `GET /v1/social/friends/invites/<code>` | `{person, friends}`: whose code it is. 404 `invite_invalid` for a wrong, expired or replaced code, and when either of you blocked the other. |
+| `POST /v1/social/friends/requests` | `{code, via: link\|code}` → `{state: asked\|friends}`. `PUT` or `DELETE /v1/social/friends/requests/<account>` accepts or declines; accepting makes you follow each other. |
+| `PUT`, `DELETE /v1/social/friends/<account>/compare` | `{card}` asks a friend to compare totals, or says yes to being asked → `{comparing: asked\|on}`; `DELETE` says no or stops. Starting one gets 402 `premium_needed` without Premium once plans are on; answering never does. |
+| `GET /v1/social/friends/<account>/compare` | `{friend, year, me, them, bothBeenTo}`. 404 `not_comparing` until both said yes. |
+| `PUT /v1/social/friends/card` | `{card}`: new totals after a flight → `{saved}`. Kept only while you compare with someone, and only from the device whose flights they are. |
+| `GET /v1/social/links` | `{devices: [{id, name, kind: device\|linked, createdAt, current}]}`, oldest first. |
+| `DELETE /v1/social/links/<id>`, `/v1/social/links/current` | Sign another device out, or this one → `{signedOut: true}`. 404 `device_not_found`, 400 `use_sign_out`, 409 `last_device`. |
 | `POST /v1/social/uploads` | `{type, bytes, width, height, tint?}` → `uploadURL` and `thumbUploadURL`, both signed. Takes `Idempotency-Key`: a repeat gets the same photo with fresh URLs until its bytes are in. Sides 16 to 4,096 pixels, at most 4,096 × 3,072 pixels in all. `tint` is the photo's main colour as `#rrggbb`, shown while it loads. |
 | `PUT /v1/social/uploads/<id>?exp&sig` | The photo's bytes (`image/jpeg` or `image/webp`, at most 1.5 MB; a larger `Content-Length` is refused with 413 before anything is read). |
-| `PUT /v1/social/uploads/<id>/thumb?exp&sig` | The app's feed-sized thumbnail (`image/jpeg`, at most 250 KB and 1,080 pixels on the long side, the same shape as the photo). One per photo: a second gets 409. Closes the helper's thumbnail job for that photo. Code in `src/media.ts`. |
+| `PUT /v1/social/uploads/<id>/thumb?exp&sig` | The app's feed-sized thumbnail (`image/jpeg`, at most 250 KB and 1,080 pixels on the long side, the same shape as the photo). One per photo: a second gets 409, and so does one sent after the photo is on a post or avatar (`photo_attached`). Closes the helper's thumbnail job for that photo. Code in `src/media.ts`. |
 | `GET /v1/social/posts` | `scope=all\|following\|mine`, `author=<id>`, `routes=LHR-DEL,…` (either direction), `before=<cursor>`, `limit` (up to 50). Newest first; `next` is the cursor for the next page. |
 | `GET /v1/social/posts?scope=foryou` | Ranked for the reader ("For you"): `airport=DEL` or `aircraft=A350` narrows it, `before=<cursor>`, `limit`. See [For you and trending](#for-you-and-trending). |
 | `GET /v1/social/trending` | `{airports, aircraft, hours, computedAt}`: the last day's top airports and aircraft families, recounted by the cron. |
@@ -136,16 +167,19 @@ All need the device's `Authorization: Bearer <64 hex>` except `/ph/`.
 | `PUT`, `DELETE /v1/social/posts/<id>/like` | Like and unlike. |
 | `GET`, `POST /v1/social/posts/<id>/comments` | Comments, oldest first (`after=<cursor>`); add one (`{text}`, up to 300 characters; takes `Idempotency-Key`). |
 | `DELETE /v1/social/comments/<id>` | Your comment, or any comment on your post. |
-| `POST /v1/social/reports` | `{kind: post\|comment, id, reason: spam\|offensive\|unsafe\|other, note?}`. |
+| `POST /v1/social/reports` | `{kind: post\|comment\|account, id, reason: spam\|offensive\|unsafe\|other, note?}`. An account report is about its avatar and bio. |
 | `PUT`, `DELETE /v1/social/follows/<account>`, `GET /v1/social/follows` | Follow, stop, list. |
 | `PUT`, `DELETE /v1/social/blocks/<account>`, `GET /v1/social/blocks` | Block, unblock, list. |
-| `GET /v1/social/profiles/<account>` | A profile: name, bio, home airport, avatar photo URLs, `isPrivate`, counts (posts, followers, following, flights, airports, routes, countries) and `viewer` (`isMe`, `following`, `followsMe`, `blockedByMe`, `canSeeDetails`). |
+| `GET /v1/social/profiles/<account>` | A profile: name, bio, home airport, avatar photo URLs, `isPrivate`, counts (posts, followers, following, flights, airports, routes, countries) and `viewer` (`isMe`, `following`, `followsMe`, `blockedByMe`, `canSeeDetails`). Without `canSeeDetails` the travel counts and the home airport are `null`. |
 | `PUT /v1/social/me/profile` | `{displayName?, bio?, homeAirport?, avatarPhotoId?, isPrivate?}`; only the fields sent change, `null` clears one. Bio up to 160 characters and 4 lines, no links. The avatar is a photo from `POST /v1/social/uploads` that isn't in a post. |
 | `GET /v1/social/profiles/<account>/posts` | The photo grid: `before=<cursor>`, `limit` (24, up to 48). |
 | `GET /v1/social/profiles/<account>/followers`, `/following` | Newest first: `after=<cursor>`, `limit` (30, up to 50). |
 | `GET /v1/social/profiles/<account>/places` | Airports and routes in the account's flight posts, for the routes map (300 of each at most). |
 | `GET /v1/social/profiles/suggested` | Up to 12 accounts to follow, each with `reason` (`home`, `airport`, `route`, `popular`) and `reasonCode`: active people based at your home airport, active people posting from it, people on your routes, then the most followed. |
 | `GET /ph/<photo>/<full\|thumb>?exp&sig` | A photo, by the signed URL in a post. |
+| `POST /v1/early` | Joins the early access list: `{email, plan?, price?, currency?}`; `plan` is `free` (the default) or `premium` at the early price, and only goes up. Nobody pays here. No key needed. |
+| `POST /v1/early/remove` | Takes an email off it: `{email}`. Always the same answer, on the list or not. |
+| `GET /v1/early/list` | The count, how many chose free and Premium, the price answers and the newest 5,000 emails, for the owner (`EARLY_LIST_KEY`). |
 | `/v1/mod/...` | Moderation (`MOD_TOKEN`), above. |
 | `/v1/jobs/...` | The background helper (`JOBS_TOKEN`), see `../oracle/README.md`. |
 
@@ -184,9 +218,10 @@ Checked against developers.cloudflare.com in December 2026; check again before r
 - **Photo limits.** `image/jpeg` and `image/webp` only (checked against the file's first bytes), 1.5 MB at most (D1 caps a row at 2 MB), sides 16 to 4,096 pixels, at most 4,096 × 3,072 in all and no longer than 8:1 (`odd_shape`), a JPEG's own frame header matching the size it was declared at (`dimensions_mismatch`; either orientation), thumbnails 300 KB from the helper and 250 KB from the app (JPEG only, at most 1,080 pixels, checked against the JPEG's own frame header and the photo's shape). An upload whose `Content-Length` is too big or whose type is wrong is refused before D1 is touched, and the body is never read past 1.5 MB whatever the header says.
 - **Rate limits per account and per IP** for posts, uploads, comments, likes, follows and blocks, reports and new accounts, counted in one D1 batch per action, all or nothing: a refused request is counted in no bucket and writes no row (it reads about 11). A request's per-minute IP and key limits are counted together the same way, and a request without a valid token is refused before D1 is touched. Every limit can be changed with a variable `RATE_<NAME>` (for example `RATE_POSTS_PER_HOUR = "20"`, `RATE_LIKES_PER_HOUR_PER_IP = "3000"`, `RATE_IP_PER_MINUTE = "200"`); the names and defaults are `LIMITS` in `src/ratelimit.ts` and `SOCIAL_LIMITS` in `src/social.ts`. Optional Workers Rate Limiting bindings (`IP_LIMITER`, `KEY_LIMITER`, `PHOTO_LIMITER`, commented out in `wrangler.toml`) take the per-minute limits off D1.
 - **A daily budget for the dearest page.** "Following" for someone who follows hundreds of accounts that rarely post is the one page whose cost grows with the reader's own choices (about two rows per followed account when the walk of the newest posts falls short, so 2,000 to 6,000 rows a page at the 1,000 cap). The rows those pages read are added to a per-account counter for the day (`RATE_FEED_ROWS_PER_DAY`, default 200,000, 4% of the free plan's reads): about 35 to 80 such pages at the worst case and hundreds for most people, far more than anyone reads by hand. Past it, "Following" answers 429 `feed_budget` until midnight UTC; every other tab keeps working. Pages the walk answers, and readers who follow fewer than 20 accounts, are never counted and cost no extra write. A lower follow cap was the other option, but it would take something away from everyone to guard against a few, and the budget bounds the cost whatever the cap.
-- **Idempotency keys** (`src/idempotency.ts`, `migrations/0009_idempotency.sql`). A claim is one row written, marking it done one more in the same batch as the post, comment or upload it guards (so a key is never marked done for a write that didn't happen), and the hourly clean-up deletes it after 24 hours, up to 5,000 a run. A repeat costs a couple of reads and no write. Likes take no key: `PUT` and `DELETE` on a like already set its state, so a repeat changes nothing, and a key would add writes to the most common write in the app.
-- **Bounded clean-ups.** Each cron run deletes at most 50 stale uploads of each kind, 50 long-removed posts, and 500 old jobs and removed comments, through indexes, in a handful of D1 round trips. Rate-limit rows and idempotency keys (at most 5,000 of each a run) and the other slow tables are cleaned once an hour instead of every ten minutes, because those deletes read their whole table and an index on them would cost a write on every request.
-- **Moderation queue pages.** `GET /v1/mod/queue?limit=&postsAfter=&commentsAfter=` returns held items oldest first with `nextPosts` and `nextComments`, and their reports in one query per page instead of one per item.
+- **Idempotency keys** (`src/idempotency.ts`, `migrations/0009_idempotency.sql`). A claim is one row written, marking it done one more in the same batch as the post, comment or upload it guards (so a key is never marked done for a write that didn't happen), and the hourly clean-up deletes it after 24 hours, up to 5,000 a run. A repeat costs a couple of reads and no write. The claim's time is its token: if a request was so slow that a repeat took its claim over (after 60 seconds), the slow one's write fails as a whole and it answers 409 `request_in_progress`, so the two can't both post. Deleting an account deletes its keys with it, since a stored answer can hold its comments and name. Likes take no key: `PUT` and `DELETE` on a like already set its state, so a repeat changes nothing, and a key would add writes to the most common write in the app.
+- **Bounded clean-ups.** Each feed clean-up deletes at most 50 stale uploads of each kind, 50 long-removed posts, and 500 old jobs and removed comments, through indexes, in a handful of D1 round trips. Rate-limit rows and idempotency keys (at most 5,000 of each a run) and the other slow tables are cleaned once an hour instead of every ten minutes, because those deletes read their whole table and an index on them would cost a write on every request. The idempotency delete runs on its own after the rest, so a database without its table (the Worker deployed before `0009`) skips only that step.
+- **Cron CPU.** A cron run gets 10 ms of CPU on the free plan, and a run that hits it stops before its later steps. Waiting on D1, R2 or AeroDataBox doesn't count; parsing their answers and counting in JavaScript does. Measured on Node, first call in a fresh process (closest to a cold isolate; Cloudflare's machines differ, so take these as a guide): the trending recount (2,000 posts parsed and tallied) about 6.5 ms, eight 95 KB flight answers about 5.5 ms (a usual answer is a few KB, well under 1 ms for eight), the clean-ups well under 1 ms. In Miniflare a whole run took 6 ms of wall time with the clean-ups and 10 to 12 ms with the recount, D1 included. So every run does the flight poll and the light clean-up and at most one heavier feed step, by its ten-minute slot (`src/cron.ts`): the hourly clean-up and the feed and activity clean-ups at xx:00, the trending recount at xx:10 and xx:40, the feed and activity clean-ups (with the push drain) at xx:20, xx:30 and xx:50. A run whose flight answers came to more than 150 KB leaves the recount to a later run, which makes it up once the count is 45 minutes old. If the dashboard still shows cron runs near 10 ms, lower `TRENDING_POSTS_READ` in `src/ranking.ts`.
+- **Moderation queue pages.** `GET /v1/mod/queue?limit=&postsAfter=&commentsAfter=&accountsAfter=` returns held items oldest first with `nextPosts` and `nextComments`, reported accounts by id with `nextAccounts` (through the reports primary key), and their reports in one query per list instead of one per item.
 
 ### For you and trending
 
@@ -208,7 +243,7 @@ Apply `migrations/0007_ranking.sql` first. It adds one generated column and one 
 - **Paging.** The cursor carries the snapshot time, the cache bucket and the (score, id) of the last post, so later
   pages are slices of the same order. Past the candidates the feed carries on down `posts_hot` with a plain
   `(hot_score, id)` keyset cursor, one page's worth of rows at a time, so it never ends early and never scans.
-- **Trending.** Every 30 minutes the cron reads the last day's newest 2,000 visible posts through `posts_feed`, counts
+- **Trending.** Every 30 minutes (the xx:10 and xx:40 cron runs) the cron reads the last day's newest 2,000 visible posts through `posts_feed`, counts
   them per airport and per aircraft family, ranks by how many different people posted (so one account can't make
   something trend), and rewrites the 16-row `trending` table. `GET /v1/social/trending` reads that table, edge-cached
   for 5 minutes.
@@ -223,14 +258,17 @@ moves by one in the same statement as the follow, unfollow, block, post, delete,
 deletion it counts, whichever code path made it. A profile view is one round trip of primary-key reads (about 7
 rows); no page view counts with `COUNT(*)`. Countries are worked out from the account's airports only after they changed.
 Someone who blocked you is not found to you, profile and lists alike; someone you blocked shows only their header.
-A private profile keeps its followers and following lists, routes map and travel counts to itself and the people it
-follows, and is never suggested; its posts stay in the public feed, so its grid does too.
+A private profile keeps its followers and following lists, routes map, travel counts and home airport to itself and the
+people it follows (a list row leaves a private account's home airport out for everyone but itself), and is never
+suggested. Its posts stay in the public feed with their flights, so its grid and `?author=` feed show the same posts
+with the same flight number and airports a feed card shows, and no more.
 Followers and following page newest first on `follows_followee_time` and `follows_follower_time`, the grid on
 `posts_author_feed`, all with `(created_at, id)` cursors. Suggested accounts read one seek on `profiles_home` (active people based at your
 home airport, by `last_post_at`), at most 100 `profile_places` rows at that airport, a few per route and the top of
 `profiles_popular`; the candidates stay in the edge cache for 10 minutes per reader and home airport (5
 for the most-followed list), and who you follow, blocked or went private is checked fresh on every call. An avatar is
-an uploaded photo marked `attached`, so the clean-up keeps it; the one it replaces is deleted at once. Profile edits are limited to 20 an
+an uploaded photo marked `attached`, so the clean-up keeps it; the one it replaces is deleted at once. A new avatar
+queues the helper's check of it and its thumbnail, with the bio (a bio edit queues one too). Profile edits are limited to 20 an
 hour per account and 120 per IP (`RATE_PROFILE_EDITS_PER_HOUR`, `RATE_PROFILE_EDITS_PER_HOUR_PER_IP`). A follow
 costs about 15 rows written with the rate counters (the triggers add two profile rows and one index entry).
 `test/profiles.test.ts` checks the counts against a full recount, the query plans and these costs.
@@ -350,11 +388,13 @@ GitHub Actions runs the same on every pull request that changes `backend/` (`.gi
 
 Everything below runs on your own machine and uses only the free plan. Nothing in this repository deploys by itself.
 
+When updating a server that already runs, apply the migrations first and deploy straight after, in the same sitting: `npx wrangler d1 migrations apply contrail --remote`, then `npx wrangler deploy`. A Worker deployed onto a database without its migrations answers 500 on the feed.
+
 1. **Install Node.js** 22 LTS or newer from https://nodejs.org (or `brew install node`).
 2. **Get the code and install:**
    ```sh
-   git clone https://github.com/mahak867/contrail.git
-   cd contrail/backend
+   git clone https://github.com/mahak867/Keepsky.git
+   cd Keepsky/backend
    npm ci
    ```
 3. **Sign in to Cloudflare** (opens the browser; create a free account there first if you don't have one):
@@ -388,7 +428,7 @@ Everything below runs on your own machine and uses only the free plan. Nothing i
    1. Turn on Email Routing and let it add the DNS records it suggests.
    2. In **Settings**, turn on **Subaddressing**, so `trips+code@` reaches the `trips@` rule.
    3. In **Routing rules**, create a custom address `trips` with the action **Send to a Worker** and choose `contrail-backend`.
-10. **Connect the app:** in Contrail, open **Settings > Sync and email import**, paste the Worker address and tap **Connect**. Tap **Create a sync key** on the first device and **Join** (scan or paste) on the others. The import address shows after the next sync.
+10. **Connect the app:** in Keepsky, open **Settings > Sync and email import**, paste the Worker address and tap **Connect**. Tap **Create a sync key** on the first device and **Join** (scan or paste) on the others. The import address shows after the next sync.
 
 To update later: `git pull`, then steps 5 and 8 again. To remove everything: `npx wrangler delete` and `npx wrangler d1 delete contrail`.
 
@@ -425,15 +465,17 @@ Only if you want a button in GitHub instead of running step 8 yourself. You crea
 
 ## Files
 
-- `src/index.ts`: the Worker's `fetch`, `scheduled` and `email` handlers.
+- `src/index.ts`, `src/cron.ts`: the Worker's `fetch`, `scheduled` and `email` handlers, and what each cron run does.
 - `src/api.ts`, `src/http.ts`, `src/ratelimit.ts`: the HTTP API, caps and limits.
-- `src/crypto.ts`: HKDF, AES-GCM, X25519 sealing and key wrapping. The fixed test vectors match `ContrailTests/BackendClientTests.swift`.
+- `src/crypto.ts`: HKDF, AES-GCM, X25519 sealing and key wrapping. The fixed test vectors match `KeepskyTests/BackendClientTests.swift`.
 - `src/poller.ts`, `src/schedule.ts`: when to check each flight, and the AeroDataBox calls.
-- `src/share.ts`, `src/sharePage.ts`: live pages, and the page itself. The fixed test vector matches `ContrailTests/LiveShareTests.swift`.
+- `src/share.ts`, `src/sharePage.ts`: live pages, and the page itself. The fixed test vector matches `KeepskyTests/LiveShareTests.swift`.
 - `src/shareMap.ts`, `src/shareLand.ts`: the map's coastline, generated from Natural Earth 1:50m land (public domain) by `scripts/gen-land.mjs`.
 - `scripts/share-page-demo.mjs`: serves the live page on your computer with made-up flights, for a look or screenshots.
 - `src/email.ts`, `src/importParser.ts`: email decoding (postal-mime) and a TypeScript port of the app's `ImportParser.swift`.
 - `src/airports.ts`: IATA codes from OpenFlights (ODbL), generated by `npm run airports`.
 - `src/social.ts`, `src/photos.ts`, `src/moderation.ts`, `src/modqueue.ts`, `src/jobs.ts`, `src/idempotency.ts`: the flight feed, its photos, word filter, moderation queue, background jobs and idempotency keys.
+- `src/links.ts`: linked devices and their codes.
+- `src/friends.ts`: friends, and comparing totals. Apply `migrations/0014_friends.sql` before deploying the version with it.
 - `src/profiles.ts`, `src/airportCountries.ts`: profiles, followers and following, the post grid and suggested accounts; airport countries generated by `scripts/gen-airport-countries.mjs`.
 - `migrations/`: the D1 schema. Once a migration is applied on a live server it is never edited; changes go in a new, additive file.
