@@ -1,5 +1,6 @@
 package app.keepsky.core.data
 
+import app.keepsky.core.feed.FeedServer
 import app.keepsky.core.flight.BoardRow
 import app.keepsky.core.flight.FlightNumber
 import app.keepsky.core.flight.FlightProblem
@@ -16,7 +17,9 @@ import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
 import app.keepsky.core.model.Inbound
 import app.keepsky.core.model.LivePosition
+import app.keepsky.core.net.HttpAnswer
 import app.keepsky.core.net.answer
+import app.keepsky.core.net.flag
 import app.keepsky.core.net.list
 import app.keepsky.core.net.num
 import app.keepsky.core.net.obj
@@ -28,8 +31,6 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import okhttp3.HttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
@@ -42,66 +43,84 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * AeroDataBox through RapidAPI, with the reader's own key. The key goes to that one host in a header and nowhere else:
- * not into a message, a log or an address.
+ * AeroDataBox, asked through Keepsky's own server (backend/src/lookup.ts). That holds the key, shares answers between
+ * people and keeps the month's plan whole. So an answer can be a little old: each comes with the time it was fetched,
+ * and that time is what the app shows. [token] is a random key made for lookups only, so that they can't be matched to
+ * a feed account or to synced flights.
  */
 class AeroDataBoxSource(
-    private val key: String,
+    baseUrl: String,
+    private val token: () -> String,
     private val airports: Lazy<AirportDatabase> = AirportDatabase.shared,
     client: OkHttpClient = OkHttpClient(),
-    private val baseUrl: HttpUrl = "https://aerodatabox.p.rapidapi.com/".toHttpUrl(),
     private val clock: Clock = Clock.system,
 ) : FlightDataSource {
     override val name = "AeroDataBox"
     override val isSample = false
+
+    private val base = requireNotNull(FeedServer.parse(baseUrl)) { "Not a server address" }
 
     // A redirect would carry the key to another host.
     private val client = client.newBuilder().followRedirects(false).callTimeout(Duration.ofSeconds(25)).build()
 
     // Requests
 
-    private class Kept(val until: Instant, val json: JsonElement)
+    /** [data] is as AeroDataBox sent it, when Keepsky's server asked at [fetchedAt]. */
+    private class Answer(val data: JsonElement, val fetchedAt: Instant, val until: Instant)
 
-    /** Answers asked for again within moments (a lookup, then adding that flight) don't spend another request. */
-    private val kept = object : LinkedHashMap<HttpUrl, Kept>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<HttpUrl, Kept>) = size > 24
+    /** An answer is used again until the server would ask for a new one, and for a moment after a lookup in any case. */
+    private val kept = object : LinkedHashMap<String, Answer>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Answer>) = size > 24
     }
 
-    private suspend fun get(path: List<String>, query: Map<String, String> = emptyMap(), keep: Duration): JsonElement {
-        // OkHttp quotes a header it refuses in its error, which would put the key in a log.
-        if (key.isBlank() || key.any { it !in '!'..'~' }) fail(Problems.badKey())
-        val url = baseUrl.newBuilder().apply {
-            path.forEach(::addPathSegment)
-            query.forEach(::addQueryParameter)
-        }.build()
-        synchronized(kept) { kept[url] }?.takeIf { it.until > clock.now() }?.let { return it.json }
+    /** One question, such as "flights/BA117/2027-02-03". */
+    private suspend fun ask(vararg question: String): Answer {
+        val path = question.joinToString("/")
+        synchronized(kept) { kept[path] }?.takeIf { it.until > clock.now() }?.let { return it }
+        val got = send("lookup", *question)
+        val json = runCatching { Json.parseToJsonElement(got.body) as? JsonObject }.getOrNull()
+        if (got.code !in 200..299) fail(refusal(got.code, json))
+        val data = json?.get("data")?.takeUnless { it is JsonPrimitive } ?: fail(Problems.unreadable())
+        val now = clock.now()
+        // A phone whose clock is behind must not show an answer from the future.
+        val fetchedAt = minOf(json.num("fetchedAt")?.toLong()?.let(Instant::ofEpochSecond) ?: fail(Problems.unreadable()), now)
+        val freshUntil = json.num("freshUntil")?.toLong()?.let(Instant::ofEpochSecond) ?: now
+        val answer = Answer(data, fetchedAt, freshUntil.coerceIn(now + Duration.ofSeconds(45), now + Duration.ofHours(1)))
+        synchronized(kept) { kept[path] = answer }
+        return answer
+    }
 
-        val request = Request.Builder().url(url).header("X-RapidAPI-Key", key).header("X-RapidAPI-Host", "aerodatabox.p.rapidapi.com")
-            .header("User-Agent", "Keepsky-Android/1.0").build()
-        val answer = try {
+    private suspend fun send(vararg path: String): HttpAnswer {
+        val url = base.newBuilder().addPathSegment("v1").apply { path.forEach(::addPathSegment) }.build()
+        val request = Request.Builder().url(url).header("Accept", "application/json").header("User-Agent", "Keepsky-Android/1.0")
+            .apply { if (path[0] != "info") header("Authorization", "Bearer ${token()}") }.build()
+        return try {
             client.newCall(request).answer()
         } catch (e: IOException) {
             fail(if (e is InterruptedIOException) Problems.timedOut() else Problems.unreachable())
         }
-        when (answer.code) {
-            in 200..299 -> Unit
-            401, 403 -> fail(Problems.badKey())
-            // 400 is a number or a date it has nothing for, such as a day two years ahead.
-            400, 404 -> fail(Problems.notFound())
-            429 -> fail(Problems.overLimit())
-            else -> fail(Problems.server())
+    }
+
+    private fun refusal(code: Int, json: JsonObject?): FlightProblem {
+        val back = clock.now() + Duration.ofSeconds(json.num("retryAfter")?.toLong() ?: 86_400)
+        return when (json.str("error")) {
+            "lookup_off" -> Problems.off()
+            "lookup_month_limit" -> Problems.usedUp(back)
+            "lookup_person_limit" -> Problems.shareUsed(back)
+            // A number or a date it has nothing for, such as a day two years ahead.
+            "not_found", "bad_lookup" -> Problems.notFound()
+            // A server from before lookups doesn't know the address.
+            else -> if (code == 404) Problems.off() else if (code == 429) Problems.overLimit() else Problems.server()
         }
-        // An empty answer is how this service says "none".
-        if (answer.body.isBlank()) fail(Problems.notFound())
-        val json = runCatching { Json.parseToJsonElement(answer.body) }.getOrNull()?.takeUnless { it is JsonPrimitive } ?: fail(Problems.unreadable())
-        synchronized(kept) { kept[url] = Kept(clock.now() + keep, json) }
-        return json
     }
 
     private fun fail(problem: FlightProblem): Nothing = throw FlightDataException(problem)
 
-    override suspend fun check() {
-        get(listOf("airports", "iata", "LHR"), keep = Duration.ZERO)
+    override suspend fun isOn(): Boolean {
+        val got = send("info")
+        if (got.code !in 200..299) fail(Problems.server())
+        val info = runCatching { Json.parseToJsonElement(got.body) as? JsonObject }.getOrNull() ?: fail(Problems.unreadable())
+        return info.obj("features").flag("lookup")
     }
 
     // Flights
@@ -113,12 +132,9 @@ class AeroDataBoxSource(
 
     private suspend fun listings(number: String, day: LocalDate): List<Listing> {
         val code = FlightNumber.parse(number)?.let { it.airline + it.number } ?: fail(Problems.badNumber())
-        val json = get(
-            listOf("flights", "number", code, day.toString()),
-            mapOf("withAircraftImage" to "false", "withLocation" to "true", "dateLocalRole" to "Departure"), keep = Duration.ofSeconds(45),
-        )
+        val answer = ask("flights", code, day.toString())
         // The same leg can be listed twice; the operating airline's own listing knows best.
-        val legs = items(json).mapNotNull(::parse).sortedWith(compareBy({ it.isCodeshare == true }, { it.flight.departure.scheduled }))
+        val legs = items(answer.data).mapNotNull { parse(it, answer.fetchedAt) }.sortedWith(compareBy({ it.isCodeshare == true }, { it.flight.departure.scheduled }))
             .fold(emptyList<Listing>()) { legs, next -> if (legs.any { isSameLeg(it.flight, next.flight) }) legs else legs + next }
             .sortedBy { it.flight.departure.scheduled }
         if (legs.isEmpty()) fail(Problems.notFound())
@@ -179,8 +195,8 @@ class AeroDataBoxSource(
         // The plane usually arrives the same day; an early departure's plane came in the evening before.
         for (day in listOf(localDay(flight), localDay(flight).minusDays(1))) {
             try {
-                val query = mapOf("withAircraftImage" to "false", "withLocation" to "false")
-                legs += items(get(listOf("flights", "reg", registration, day.toString()), query, keep = Duration.ofMinutes(5))).mapNotNull(::parse).map { it.flight }
+                val answer = ask("plane", registration, day.toString())
+                legs += items(answer.data).mapNotNull { parse(it, answer.fetchedAt) }.map { it.flight }
             } catch (e: FlightDataException) {
                 if (e.problem.kind != FlightProblem.Kind.NotFound) throw e
             }
@@ -191,16 +207,11 @@ class AeroDataBoxSource(
     }
 
     override suspend fun departures(airport: Airport, from: Instant, hours: Int): List<BoardRow> {
-        // The service takes the airport's own clock and at most twelve hours.
-        val minute = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm", Locale.US).withZone(airport.zone)
-        val until = from + Duration.ofHours(minOf(hours, 12).toLong()) - Duration.ofMinutes(1)
-        val query = mapOf(
-            "withLeg" to "false", "direction" to "Departure", "withCancelled" to "true", "withCodeshared" to "false",
-            "withCargo" to "false", "withPrivate" to "false", "withLocation" to "false",
-        )
-        val (kind, code) = if (airport.iata.isNotEmpty()) "iata" to airport.iata else "icao" to airport.icao
-        val json = get(listOf("flights", "airports", kind, code, minute.format(from), minute.format(until)), query, keep = Duration.ofSeconds(60))
-        return json.list("departures").mapNotNull(::boardRow)
+        if (airport.iata.length != 3) fail(Problems.notFound())
+        // Twelve hours from a whole local hour: the same answer for everyone who looks in that hour.
+        val hour = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH", Locale.US).withZone(airport.zone).format(from)
+        val until = from + Duration.ofHours(hours.toLong())
+        return ask("board", airport.iata, hour).data.list("departures").mapNotNull(::boardRow).filter { it.best >= from && it.scheduled < until }
     }
 
     private fun boardRow(j: JsonElement): BoardRow? {
@@ -222,7 +233,7 @@ class AeroDataBoxSource(
 
     // Reading an answer
 
-    private fun parse(j: JsonElement): Listing? {
+    private fun parse(j: JsonElement, fetchedAt: Instant): Listing? {
         val d = j.obj("departure") ?: return null
         val a = j.obj("arrival") ?: return null
         val number = FlightNumber.display(j.str("number") ?: return null)
@@ -245,7 +256,7 @@ class AeroDataBoxSource(
             position = position(j.obj("location")),
             source = FlightSource.Live,
             sourceName = name,
-            lastUpdated = clock.now(),
+            lastUpdated = fetchedAt,
             operatingNumber = operator,
         )
         val codeshare = when (j.str("codeshareStatus")?.lowercase()) {

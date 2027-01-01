@@ -67,6 +67,7 @@ def tap(words, exact=False, tries=20, must=True):
 
 
 def fail(why):
+    if "emulator" not in adb("devices").split("attached")[-1]: sys.exit(f"NOT PROVEN: the emulator itself stopped. {why}")
     shot("failed")
     print("On screen:", [t for t, _, _ in screen() if t][:60])
     print(sh("logcat -d -t 300 '*:W'")[-6000:])
@@ -137,7 +138,7 @@ tap("Skip", exact=True); tap("Skip", exact=True, tries=3, must=False)
 sh("am start -n " + f"{APP}/app.keepsky.MainActivity" + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20'")
 time.sleep(3); shot("sharing")
 tap("Add 1 flight")
-time.sleep(2)
+time.sleep(4); shot("added")
 if not find("BA 117"): fail("the flight wasn't added")
 start()
 tap("Settings", exact=True)

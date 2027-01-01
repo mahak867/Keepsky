@@ -34,6 +34,15 @@ data class Telemetry(val altitudeFt: Double, val speedKt: Double, val isEstimate
 object FlightClock {
     private val typicalTaxiOut: Duration = Duration.ofMinutes(16)
     private val typicalTaxiIn: Duration = Duration.ofMinutes(8)
+    /**
+     * How old an answer about this flight may be before its times may be wrong. The server asks again less often while the
+     * flight is far away, when nothing changes, so an old answer is no worse then.
+     */
+    fun goodFor(f: Flight, now: Instant): Duration {
+        val days = Duration.between(now, f.departure.best).toHours() / 24
+        return when { days >= 14 -> Duration.ofDays(4); days >= 3 -> Duration.ofDays(3); days >= 1 -> Duration.ofHours(18); else -> Duration.ofHours(4) }
+    }
+
     private val freshReport: Duration = Duration.ofMinutes(20)
     private val liveFix: Duration = Duration.ofMinutes(5)
     private val progressFix: Duration = Duration.ofMinutes(15)

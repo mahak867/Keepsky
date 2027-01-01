@@ -94,7 +94,7 @@ class SharedFlightsTest {
         assertEquals(theirs, KeepskyJson.decodeFromString(Flight.serializer(), KeepskyJson.encodeToString(Flight.serializer(), theirs)))
     }
 
-    private fun store() = FlightStore(CoroutineScope(Dispatchers.Unconfined), MemoryFileStore(), MemorySecretStore(), Clock { T0 - hours(2) }, { true }, AirportDatabase.shared, { null }, io = Dispatchers.Unconfined)
+    private fun store() = FlightStore(CoroutineScope(Dispatchers.Unconfined), MemoryFileStore(), MemorySecretStore(), Clock { T0 - hours(2) }, { true }, AirportDatabase.shared, { null }, { error("no server") }, io = Dispatchers.Unconfined)
         .also { s -> runBlocking { s.state.first { it.loaded } } }
 
     @Test fun `followed apart from yours, even when it is the same flight`() {
@@ -176,7 +176,7 @@ class SharedFlightsTest {
 
     // Other flights
 
-    @Test fun `other flights are asked for with your key, and an empty board is an answer`() = runBlocking {
+    @Test fun `other flights are asked for once lookups are on, and an empty board is an answer`() = runBlocking {
         val source = object : FlightDataSource {
             override val name = "Test"; override val isSample = false
             override suspend fun flights(number: String, day: LocalDate) = throw FlightDataException(FlightProblem(FlightProblem.Kind.NotFound, "x"))
@@ -185,9 +185,9 @@ class SharedFlightsTest {
         }
         val f = flight(source = FlightSource.Manual).copy(phase = FlightPhase.Cancelled)
         val bare = store().also { it.add(f) }
-        assertEquals(FlightProblem.Kind.NoKey, (bare.alternates("f1") as app.keepsky.core.flight.AlternateFlights.Answer.Failed).problem.kind)
-        val s = FlightStore(CoroutineScope(Dispatchers.Unconfined), MemoryFileStore(), MemorySecretStore().apply { write("flight_data_key", "k") }, Clock { T0 }, { true }, AirportDatabase.shared, { source }, io = Dispatchers.Unconfined)
-        s.state.first { it.loaded }; s.add(f)
+        assertEquals(FlightProblem.Kind.Off, (bare.alternates("f1") as app.keepsky.core.flight.AlternateFlights.Answer.Failed).problem.kind)
+        val s = FlightStore(CoroutineScope(Dispatchers.Unconfined), MemoryFileStore(), MemorySecretStore(), Clock { T0 }, { true }, AirportDatabase.shared, { "https://x.example" }, { source }, io = Dispatchers.Unconfined)
+        s.state.first { it.source.canLookUp }; s.add(f)
         assertTrue((s.alternates("f1") as app.keepsky.core.flight.AlternateFlights.Answer.Found).options.isEmpty())
     }
 }

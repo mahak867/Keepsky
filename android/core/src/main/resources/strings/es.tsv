@@ -193,8 +193,6 @@ Add a flight	Añadir un vuelo
 Add a flight and Keepsky follows it for you: the gate, delays, where the plane is and when it lands.	Añade un vuelo y Keepsky lo sigue por ti: la puerta, los retrasos, dónde está el avión y cuándo aterriza.
 Add a flight in Keepsky and every leg of the trip shows here.	Añade un vuelo en Keepsky y aquí verás todos los tramos del viaje.
 Add a flight in Keepsky first, then you can pick it here.	Añade primero un vuelo en Keepsky y luego podrás elegirlo aquí.
-Add a flight-data API key in Settings to get live data.	Añade una clave de API de datos de vuelo en Ajustes para obtener datos en vivo.
-Add a flight-data key	Añadir una clave de datos de vuelo
 Add a photo or a few words to post.	Añade una foto o unas palabras para publicar.
 Add another device	Añadir otro dispositivo
 Add flight	Añadir vuelo
@@ -210,8 +208,6 @@ Add up the distance of every flight you take.	Suma la distancia de cada vuelo qu
 Added %@##date	Añadido el %@
 Added to your flights	Añadido a tus vuelos
 Adding this route to my list.	Añado esta ruta a mi lista.
-AeroDataBox API key	Clave de API de AeroDataBox
-AeroDataBox didn't accept this key. Copy it again, and check that your plan is active.	AeroDataBox no aceptó esta clave. Cópiala de nuevo y comprueba que tu plan esté activo.
 After each of your flights lands, Keepsky draws its print from the real path and the sky outside.	Cuando aterriza cada uno de tus vuelos, Keepsky dibuja su lámina con la ruta real y el cielo exterior.
 Age	Antigüedad
 Agree to the feed rules first.	Acepta antes las normas del feed.
@@ -343,7 +339,7 @@ Cash refund if you don't fly	Reembolso en efectivo si no vuelas
 Change from Terminal %@ to Terminal %@	Cambio de la terminal %1$@ a la terminal %2$@
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	Persiguiendo amaneceres a 35.000 pies.\nFotos de largo radio, sobre todo por encima de las nubes.
 Chasing the sun	Persiguiendo el sol
-Check %@'s departures for the next %@ hours. Uses 1 of your monthly flight lookups.	Consulta las salidas de %1$@ de las próximas %2$@ horas. Usa 1 de tus consultas de vuelos mensuales.
+Check %@'s departures for the next %@ hours.	Consulta las salidas de %@ de las próximas %@ horas.
 Check and save	Comprobar y guardar
 Check for changes	Buscar cambios
 Check now	Comprobar ahora
@@ -402,7 +398,6 @@ Copy code	Copiar código
 Copy key	Copiar clave
 Copy link	Copiar enlace
 Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	Copia la clave en tu otro dispositivo y pégala aquí. La cámara de este teléfono también puede leer su código QR y luego copiar el texto.
-Copy the value called X-RapidAPI-Key.	Copia el valor llamado X-RapidAPI-Key.
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	No se pudieron descifrar los datos sincronizados. Comprueba que todos los dispositivos usan la misma clave.
 Couldn't load more activity.	No se pudo cargar más actividad.
 Couldn't load more comments.	No se pudieron cargar más comentarios.
@@ -560,6 +555,8 @@ Flight %@, %@ to %@, %@	Vuelo %1$@, de %2$@ a %3$@, %4$@
 Flight actions	Acciones del vuelo
 Flight alerts	Alertas de vuelos
 Flight data	Datos del vuelo
+Flight lookups are on	La búsqueda de vuelos está activada
+Flight lookups aren't on yet	La búsqueda de vuelos aún no está activada
 Flight number	Número de vuelo
 Flight removed	Vuelo eliminado
 Flight status	Estado del vuelo
@@ -643,7 +640,6 @@ Held for review	Retenido para revisión
 Hide	Ocultar
 Hide QR code	Ocultar código QR
 Hide exact dates	Ocultar fechas exactas
-Hide key	Ocultar clave
 High confidence	Confianza alta
 Holding pattern	Circuito de espera
 Home airport	Aeropuerto de casa
@@ -670,7 +666,7 @@ Invite a friend	Invitar a un amigo
 It comes from the internet. Check your connection, then try again.	Viene de internet. Comprueba tu conexión e inténtalo de nuevo.
 It follows this flight, and gets a stamp when you land.	Sigue este vuelo y recibe un sello al aterrizar.
 It goes for everyone, and can't be brought back.	Desaparece para todos y no se puede recuperar.
-It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	Entra en tu lista con sus horarios previstos. Los cambios en vivo y los avisos necesitan una clave de datos de vuelos en Ajustes.
+It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	Se añade a tu lista con sus horarios previstos. Los cambios en vivo y los avisos llegarán cuando la búsqueda de vuelos esté activada.
 It hasn't been posted. The photo stays in your phone's photos.	No se ha publicado. La foto sigue en las fotos de tu teléfono.
 It is signed out of this feed account. Its flights stay on it.	Se cierra la sesión de esta cuenta del feed en él. Sus vuelos se quedan ahí.
 It may have been cut short on the way. Ask for it again.	Puede que se cortara por el camino. Pídelo otra vez.
@@ -690,17 +686,16 @@ Just for fun	Por diversión
 Just landed	Acaba de aterrizar
 Just now	Ahora mismo
 Keep editing	Seguir editando
-Keep it	Conservarla
 Keep writing	Seguir escribiendo
 Keep your booking code ready, and keep receipts for food and a hotel.	Ten a mano tu código de reserva y guarda los recibos de comida y hotel.
 Keepsake pass	Tarjeta de recuerdo
 Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	Tarjeta de recuerdo del %1$@, de %2$@ a %3$@. Sale a las %4$@, llega a las %5$@.
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Láminas Keepsky
-Keepsky can't look flights up yet	Keepsky aún no puede buscar vuelos
+Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky no puede buscar vuelos ahora mismo. Puedes escribir los horarios de tu billete.
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	Keepsky no puede avisarte de retrasos, cambios de puerta ni del embarque hasta que permitas las notificaciones.
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky no pudo conectar con el servicio de datos de vuelos. Revisa tu conexión e inténtalo de nuevo.
-Keepsky gets schedules, gates and delays from AeroDataBox. It gives each person their own key, and has a free plan for light use.	Keepsky obtiene horarios, puertas y retrasos de AeroDataBox. Da a cada persona su propia clave y tiene un plan gratuito para poco uso.
+Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky ha agotado las búsquedas de vuelos de este mes. Vuelven el %@. Hasta entonces, escribe los horarios de tu billete.
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky no está afiliado a ninguna aerolínea ni proveedor de datos. Para todo lo importante, sigue a tu aerolínea.
 Keepsky print	Lámina Keepsky
 Keepsky print number %@: %@, %@ to %@, %@.	Lámina Keepsky número %1$@: %2$@, de %3$@ a %4$@, %5$@.
@@ -710,7 +705,6 @@ Keepsky sends the page the flight after each refresh in which it changed. Betwee
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	La estimación propia de Keepsky de un retraso y una alerta cuando tu avión va con retraso.
 Keepsky's own estimate, not the airline's.	Estimación propia de Keepsky, no de la aerolínea.
 Keepsky's own warning when your plane is running late, before the airline says so.	El aviso propio de Keepsky cuando tu avión va con retraso, antes de que lo diga la aerolínea.
-Kept encrypted on this phone and sent only to AeroDataBox.	Se guarda cifrada en este teléfono y solo se envía a AeroDataBox.
 Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	Aterriza a tiempo (como mucho 15 minutos tarde) vuelo tras vuelo. Se guarda tu mejor racha, así que un retraso nunca te quita una insignia.
 Landed	Aterrizó
 Landed %@	Aterrizó %@
@@ -752,14 +746,13 @@ Likes, comments and followers	Me gusta, comentarios y seguidores
 Line Crosser	Cruzador del ecuador
 Link this phone	Vincular este teléfono
 Link to the live page	Enlace a la página en directo
-Live changes need a flight-data key in Settings.	Los cambios en vivo necesitan una clave de datos de vuelos en Ajustes.
+Live changes come once flight lookups are on.	Los cambios en vivo llegarán cuando la búsqueda de vuelos esté activada.
 Live now	En directo
 Live page	Página en directo
 Live page on	Página en directo activa
 Live pages need a Keepsky server.	Las páginas en vivo necesitan un servidor de Keepsky.
 Live position on the route	Posición en directo en la ruta
-Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you.	Las horas y puertas en vivo vienen de AeroDataBox y necesitan tu propia clave. Sin ella, escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará.
-Live times need a key	Las horas en vivo necesitan una clave
+Live times and gates	Horarios y puertas en vivo
 Live · %@	En vivo · %@
 Loading	Cargando
 Loading activity	Cargando actividad
@@ -775,8 +768,8 @@ Look at what %@ asks	Mira lo que pide %@
 Look it up instead	Mejor búscalo
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Busca el camino a %@ en tu app de mapas y escribe cuánto se tarda. Keepsky calcula cuándo salir, con %@ en el aeropuerto antes de la salida.
 Look##open	Ver
-Looks up %@ flight for live times. Each one uses your flight-data key.	Busca las horas en vivo de %@ vuelo. Cada uno usa tu clave de datos de vuelo.
-Looks up %@ flights for live times. Each one uses your flight-data key.	Busca las horas en vivo de %@ vuelos. Cada uno usa tu clave de datos de vuelo.
+Looks up %@ flight for live times.	Busca las horas en vivo de %@ vuelo.
+Looks up %@ flights for live times.	Busca las horas en vivo de %@ vuelos.
 Lounge	Sala VIP
 Lounge or food	Sala VIP o comida
 Low confidence	Confianza baja
@@ -879,7 +872,6 @@ Not going to %@	No irá a %@
 Not liked	Sin me gusta
 Not now	Ahora no
 Not now, %@	Ahora no, %@
-Not set up. Live times and gates need a key.	Sin configurar. Las horas y puertas en vivo necesitan una clave.
 Not synced yet	Aún sin sincronizar
 Notes	Notas
 Nothing for you yet	Aún no hay nada para ti
@@ -902,6 +894,7 @@ On time	A tiempo
 On your lock screen	En la pantalla bloqueada
 Once a flight %@ shared with you has landed, you can compare it with your own here.	Cuando un vuelo que %@ compartió contigo haya aterrizado, podrás compararlo aquí con el tuyo.
 Once around the Earth	Una vuelta a la Tierra
+Once flight lookups are on, Keepsky can look through %@'s departures for you.	Cuando la búsqueda de vuelos esté activada, Keepsky podrá buscar entre las salidas de %@ por ti.
 Once you've typed how long you need to the airport	Cuando indiques cuánto tardas en llegar al aeropuerto
 One long layover	Una escala larga
 One picture to keep or share	Una imagen para guardar o compartir
@@ -915,7 +908,6 @@ Only when they land	Solo cuando aterricen
 Only you can see this post until it's checked.	Solo tú puedes ver esta publicación hasta que se compruebe.
 Open	Abrir
 Open AeroDataBox	Abrir AeroDataBox
-Open AeroDataBox on RapidAPI, sign up there and pick a plan.	Abre AeroDataBox en RapidAPI, regístrate allí y elige un plan.
 Open Google Play	Abrir Google Play
 Open a file	Abrir un archivo
 Open another file	Abrir otro archivo
@@ -942,7 +934,6 @@ Past flights	Vuelos pasados
 Paste	Pegar
 Paste a confirmation email, itinerary or message	Pega un correo de confirmación, un itinerario o un mensaje
 Paste confirmation email	Pegar correo de confirmación
-Paste it below.	Pégalo abajo.
 Paste text	Pegar texto
 Paste the whole email including the flight number, or add the flight by its number.	Pega el correo entero con el número de vuelo, o añade el vuelo por su número.
 Pasted text	Texto pegado
@@ -1024,7 +1015,6 @@ Remove %@	Quitar a %@
 Remove %@?	¿Quitar a %@?
 Remove and delete their flights	Quitar y eliminar sus vuelos
 Remove home airport	Quitar el aeropuerto de casa
-Remove key	Quitar clave
 Remove photo	Quitar foto
 Remove this address	Quitar esta dirección
 Renews on %@.	Se renueva el %@.
@@ -1118,7 +1108,6 @@ Show a code	Mostrar un código
 Show all %@	Mostrar los %@
 Show every post	Mostrar todas las publicaciones
 Show flight	Ver vuelo
-Show key	Mostrar clave
 Show less	Mostrar menos
 Show map	Mostrar mapa
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	Muestra uno de estos a la aerolínea cuando pidas un cambio. No se muestran los asientos libres, así que confírmalo con ellos.
@@ -1335,10 +1324,11 @@ Time to leave	Hora de salir
 Time to leave for %@	Hora de salir hacia %@
 Timekeeping	Puntualidad
 Times shown here may be out of date until the airline publishes new ones.	Las horas que ves aquí pueden no estar al día hasta que la aerolínea publique otras.
+Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.	Los horarios, las puertas y los retrasos vienen de AeroDataBox a través del servidor de Keepsky. Todos los que siguen el mismo vuelo comparten una respuesta, así que puede tener algo de antigüedad. Cada vuelo muestra cuánta.
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	Consejo de la tripulación: si tu conexión es de menos de una hora, dínoslo antes de aterrizar. Muchas veces podemos dejarte bajar primero, y el personal de la puerta suele saberlo ya.\n\nY bebe agua. Más de la que crees.
 To	Hasta
-To check a flight, Keepsky sends its number and date to AeroDataBox with your own key.	Para comprobar un vuelo, Keepsky envía su número y fecha a AeroDataBox con tu propia clave.
 To come	Por anunciar
+To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	Para buscar un vuelo, Keepsky envía su número y fecha, un código de aeropuerto o la matrícula de un avión a su propio servidor, con una clave aleatoria creada solo para esto. El servidor pregunta a AeroDataBox, que no sabe quién ha preguntado.
 To the Moon and back	A la Luna y de vuelta
 Today	Hoy
 Today's trip	Viaje de hoy
@@ -1371,6 +1361,7 @@ Turn right	Girar a la derecha
 Twilight	Crepúsculo
 Type a number of minutes, such as 45.	Escribe un número de minutos, como 45.
 Type both times as printed. Each is local to its airport.	Escribe ambas horas como aparecen impresas. Cada una es la local de su aeropuerto.
+Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	Escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará según esos horarios.
 Typed your code	Escribió tu código
 UK rules (UK261)	Normas del Reino Unido (UK261)
 US refund rules (DOT)	Normas de reembolso de EE. UU. (DOT)
@@ -1388,7 +1379,6 @@ Unsafe or private information	Peligroso o con datos privados
 Up to %@%@ compensation	Hasta %1$@%2$@ de compensación
 Up to ₹%@ compensation	Hasta ₹%@ de compensación
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	Usa %@ también en otro teléfono o tableta. Tus vuelos se quedan en cada dispositivo; solo se comparte el feed.
-Use another key	Usar otra clave
 Use my airport routine	Usar mi rutina de aeropuerto
 Use the account from another device	Usar la cuenta de otro dispositivo
 Use this account on another phone or tablet	Usar esta cuenta en otro teléfono o tableta
@@ -1413,6 +1403,7 @@ Welcome to %@	Bienvenido a %@
 What changed	Qué ha cambiado
 What the page shows now	Lo que muestra la página ahora
 What the page will show	Lo que mostrará la página
+What the server learns	Qué sabe el servidor
 What's wrong with this account?	¿Qué pasa con esta cuenta?
 What's wrong with this comment?	¿Qué pasa con este comentario?
 What's wrong with this post?	¿Qué pasa con esta publicación?
@@ -1433,7 +1424,6 @@ Window seat, always. Logging every flight since 2019.	Ventanilla, siempre. Regis
 Window seat, clouds all the way across.	Asiento de ventanilla y nubes durante todo el trayecto.
 Window shade	Persiana de la ventanilla
 Window side	Lado de la ventanilla
-With a flight-data key in Settings, Keepsky can look through %@'s departures for you.	Con una clave de datos de vuelos en Ajustes, Keepsky puede buscar entre las salidas de %@ por ti.
 With the gate, when boarding usually starts	Con la puerta, cuando suele empezar el embarque
 With your seats and notes	Con tus asientos y notas
 Work out my leave time	Calcular mi hora de salida
@@ -1457,6 +1447,7 @@ You blocked %@. You don't see each other's posts or comments.	Bloqueaste a %@. N
 You both see	Lo que veis los dos
 You can look around without one. A display name is all it takes to post, comment and follow people.	Puedes mirar sin cuenta. Basta un nombre visible para publicar, comentar y seguir a gente.
 You can make a live page up to 30 days before the flight lands.	Puedes crear una página en directo hasta 30 días antes de que aterrice el vuelo.
+You can still add flights by hand. Keepsky counts down and reminds you by the times you type in.	Puedes seguir añadiendo vuelos a mano. Keepsky hace la cuenta atrás y te avisa según los horarios que escribas.
 You can't follow this person.	No puedes seguir a esta persona.
 You can't report your own posts.	No puedes denunciar tus propias publicaciones.
 You follow as many people as the feed allows.	Ya sigues a todas las personas que permite el feed.
@@ -1483,6 +1474,7 @@ You're offline. This may be out of date.	No tienes conexión. Puede que esto no 
 You've blocked as many people as the feed allows.	Ya has bloqueado a todas las personas que permite el feed.
 You've both flown in %@ countries: %@	Los dos habéis volado en %@ países: %@
 You've both flown in %@ country: %@	Los dos habéis volado en %@ país: %@
+You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket.	Has llegado a tu cupo de búsquedas de vuelos. Podrás volver a buscar a partir del %@. Hasta entonces, escribe los horarios de tu billete.
 You: %@	Tú: %@
 You: %@. %@: %@.	Tú: %@. %@: %@.
 Your Keepsky server can't connect friends yet. Update it to the latest version.	Tu servidor de Keepsky aún no puede conectar amigos. Actualízalo a la última versión.
@@ -1501,18 +1493,14 @@ Your first flight	Tu primer vuelo
 Your first red-eye	Tu primer vuelo nocturno
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	Tu vuelo en la pantalla bloqueada: puerta, tiempo restante y progreso. Sin sonido.
 Your flight, step by step	Tu vuelo, paso a paso
-Your flight-data key wasn't accepted. Check it in Settings > Flight data.	Tu clave de datos de vuelos no fue aceptada. Revísala en Ajustes > Datos del vuelo.
 Your flights show up here once you add them.	Tus vuelos aparecen aquí cuando los añades.
 Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	Tus vuelos se quedan en este dispositivo y los demás siguen sincronizando. Para volver a unirte, escanea o pega la clave.
-Your flights stay, but their times and gates stop updating.	Tus vuelos se quedan, pero sus horas y puertas dejan de actualizarse.
 Your flights, dates or seats	Tus vuelos, fechas o asientos
 Your flights, passport and settings on this phone	Tus vuelos, tu pasaporte y tus ajustes en este teléfono
 Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	Tu amigo ve tu nombre y tu foto. Tú aceptas antes de que se añada, y luego os seguís mutuamente en el feed.
 Your friend types this code	Tu amigo escribe este código
 Your friend's code	Código de tu amigo
 Your friends	Tus amigos
-Your key isn't accepted any more	Tu clave ya no es válida
-Your key works	Tu clave funciona
 Your last payment didn't go through	Tu último pago no se completó
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	Tu último pago no se completó y puede que aún se cobre. Actualiza tu forma de pago, o cancela, donde empezaste este plan.
 Your like counts right after.	Tu me gusta cuenta justo después.

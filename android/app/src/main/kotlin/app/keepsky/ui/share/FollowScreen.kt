@@ -69,7 +69,7 @@ fun FollowScreen(link: String, flights: FlightsModel, nav: Navigator) {
             Point(
                 Icons.Rounded.Notifications, c.sky,
                 if (state.source.canLookUp) tr("You'll hear when it's late, cancelled, off the ground or landed. You choose how much on %@'s page.", name)
-                else tr("It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings."),
+                else tr("It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on."),
             )
             Point(Icons.Rounded.Lock, c.muted, tr("%@ isn't told. It stays apart from your own flights and never counts as one of them.", name))
         }

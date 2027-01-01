@@ -10,8 +10,9 @@ list. For the Android app:
 - **adsb.fi** (live positions) is free for personal, non-commercial use only. It is built into debug versions and left out
   of release versions, where a plane's place is then always shown as an estimate. Turning it on for a release needs their
   written permission or another source.
-- **AeroDataBox** (times, gates, delays) is used with each person's own key. Check that their plan allows use inside an app
-  you sell. A key of your own must never be put in the app: anyone can take it out again.
+- **AeroDataBox** (times, gates, delays) is asked by Keepsky's server with your one plan (`../backend/src/lookup.ts`). The key
+  stays there and is never in the app. Until the server has it, the app says that flight lookups aren't on yet. Get their
+  word that one plan may serve everyone who uses the app.
 - **OpenSky** isn't used by the Android app. Its free access is not for an app that takes payments.
 
 ## 1. Your account
@@ -120,15 +121,15 @@ read each one before you send it.
 | Purchase history (the subscription and its Google purchase number) | Yes | Yes | App functionality | Your server |
 | Other info (up to 40 airport pairs from the person's own flights, for "Your routes" and people to follow; no dates) | Yes | Yes | App functionality, personalization | Your server |
 | Other info (the phone's model name, when devices are linked) | Yes | Yes | App functionality | Your server, shown to that person only |
-| Other actions (the flight numbers and dates looked up) | Yes | Yes | App functionality | AeroDataBox, with the person's own key |
+| Other actions (the flight numbers and dates, airport codes and plane registrations looked up) | Yes | Yes | App functionality | Your server, which asks AeroDataBox without saying who asked |
 
 Answer **No** to the rest: location, email, phone number, address, contacts, calendar, messages, health, web history, app
 activity beyond the last row, advertising or device IDs, crash logs and diagnostics. The app has no ads, no analytics and no
 crash reporting.
 
-- **Shared** with other companies: **No** for all but the last row. The last row goes straight to AeroDataBox, because the person
-  asked for that flight with a key of their own, which Google's rules don't count as sharing.
-- **Not collected, because it stays on the phone**: the list of flights with its times, seats, booking codes, notes, settings and the flight-data key.
+- **Shared** with other companies: **No**. AeroDataBox gets a flight's number and date from your server, and nothing about the
+  person.
+- **Not collected, because it stays on the phone**: the list of flights with its times, seats, booking codes, notes and settings.
   Backup is off, so they aren't copied to Google either. Deleting the app deletes them.
 - The server counts requests by internet address to stop abuse and forgets the counts within two days. Your privacy policy
   has to say so. `../docs/PRIVACY.md` does, but is written for the iPhone app: it needs a part about Android and Google Play

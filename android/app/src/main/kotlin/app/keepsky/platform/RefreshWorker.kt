@@ -48,7 +48,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
          * looks a flight up. With alerts off only the widgets and a live page need that, and the countdown while its flight is near.
          */
         fun pace(state: FlightsState, now: Instant, widgets: Boolean, pages: Set<String> = emptySet(), followed: Set<String> = emptySet()): Duration? {
-            if (!state.source.hasKey) return null
+            if (!state.source.canLookUp || state.source.isSample) return null
             val s = state.settings
             // A friend's flight is checked for its alerts, or for the widget that was told to follow it. No countdown shows it.
             val friends = state.friendFlights.filter { it.id in followed || s.alertsOn && s.alertFriends && s.friendAlerts(it.friendName) != FriendAlerts.None }.mapNotNull { pace(it, now) }
