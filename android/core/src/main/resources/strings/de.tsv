@@ -167,6 +167,7 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Ein Keepsky-Premium-Abo von Google Play gehört nicht dazu. Es verlängert sich weiter, bis du es in Google Play unter „Zahlungen und Abos“ kündigst.
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	Ein Premium-Zeichen neben deinem Namen, wenn du es möchtest, und bis zu 100 Beiträge am Tag statt 30.
 A bio can be up to 160 characters on 4 lines.	Eine Bio darf bis zu 160 Zeichen in 4 Zeilen haben.
+A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	Eine fotografierte Bordkarte, eine geöffnete Datei und dein Kalender werden auf diesem Handy gelesen, nur wenn du darauf tippst. Nichts davon wird behalten oder gesendet.
 A code your friend can scan with their camera	Ein Code, den dein Freund mit der Kamera scannen kann
 A day before you leave	Einen Tag vor dem Abflug
 A flight I pick	Ein Flug meiner Wahl
@@ -438,6 +439,7 @@ Couldn't load your devices.	Deine Geräte konnten nicht geladen werden.
 Couldn't post	Posten fehlgeschlagen
 Couldn't reach the server.	Der Server war nicht erreichbar.
 Couldn't read that file.	Die Datei konnte nicht gelesen werden.
+Couldn't read the calendar on this phone.	Der Kalender auf diesem Handy konnte nicht gelesen werden.
 Couldn't read the forecast for %@.	Die Vorhersage für %@ konnte nicht gelesen werden.
 Couldn't refresh. %@	Aktualisierung fehlgeschlagen. %@
 Couldn't save the file.	Die Datei konnte nicht gesichert werden.
@@ -569,6 +571,7 @@ Everyone on this Keepsky server's feed can see what you post.	Alle im Feed diese
 Everyone on this Keepsky server's feed can see your post.	Alle im Feed dieses Keepsky-Servers können deinen Beitrag sehen.
 Everything	Alles
 Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	Alles wird zuerst auf dem Gerät verschlüsselt: Der Server speichert nur verschlüsselte Daten und sieht den Schlüssel nie.
+Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.	Alles wird nur auf diesem Handy gelesen. Funktioniert mit Mails von Airlines und Reisebüros, Kalendereinladungen und Chats.
 Example	Beispiel
 Expand	Erweitern
 Expect about %@ day to adjust.	Rechnen Sie mit etwa %@ Tag zur Anpassung.
@@ -586,6 +589,7 @@ Find a flight	Flug finden
 Find flight	Flug finden
 Find flights	Flüge finden
 Find other flights	Andere Flüge finden
+Finds flights airlines and mail apps put there	Findet Flüge, die Airlines und Mail-Apps dort eintragen
 First	First
 First light	Morgendämmerung
 First snow on the peaks, right under the wing.	Erster Schnee auf den Gipfeln, direkt unter dem Flügel.
@@ -736,6 +740,7 @@ It won't renew. Everything stays unlocked until then.	Es verlängert sich nicht.
 It's here, in from %@	Es ist da, angekommen aus %@
 It's public	Es ist öffentlich
 Its author deleted it, or it was taken down.	Er wurde vom Autor gelöscht oder entfernt.
+Its barcode has the flight, the day and your seat	Der Barcode enthält Flug, Tag und deinen Sitz
 Its live page ends too.	Die Live-Seite dazu endet auch.
 Jet lag	Jetlag
 Join	Beitreten
@@ -755,13 +760,14 @@ Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	Erinnerungskarte für %1$
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Keepsky-Prints
 Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky kann gerade keine Flüge nachschlagen. Du kannst die Zeiten von deinem Ticket eingeben.
+Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky kann deinen Kalender nicht sehen. Du kannst es in den Handy-Einstellungen unter Berechtigungen erlauben.
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	Keepsky kann dich erst vor Verspätungen, Gate-Wechseln oder dem Boarding warnen, wenn du Benachrichtigungen erlaubst.
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky konnte den Flugdatendienst nicht erreichen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky hat die Flugabfragen für diesen Monat aufgebraucht. Ab %@ gibt es wieder welche. Gib bis dahin die Zeiten von deinem Ticket ein.
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky ist nicht mit einer Airline oder einem Datenanbieter verbunden. Richte dich bei allem Wichtigen nach deiner Airline.
 Keepsky print	Keepsky-Print
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky-Print Nummer %1$@: %2$@, %3$@ nach %4$@, %5$@.
-Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here.	Keepsky liest Text-, CSV- und Kalenderdateien bis 10 MB. Bei einem PDF öffne es, kopiere den Text und füge ihn hier ein.
+Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky liest Text, Bilder, PDFs, CSV- und Kalenderdateien bis 10 MB. Ein PDF mit Passwort musst du woanders öffnen; kopiere den Text und füge ihn hier ein.
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky sendet eine kleinere Kopie ohne Aufnahmeort und Kameradaten.
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	Keepsky sendet den Flug nach jeder Aktualisierung, in der er sich geändert hat, an die Seite. Dazwischen bewegt die Seite das Flugzeug mit seiner letzten Geschwindigkeit weiter und kennzeichnet es als geschätzt.
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	Keepskys eigene Schätzung einer Verspätung und eine Meldung, wenn dein Flugzeug verspätet ist.
@@ -831,6 +837,7 @@ Long Way Round	Der lange Weg
 Long haul	Langstrecke
 Longest flight	Längster Flug
 Look at what %@ asks	Ansehen, was %@ möchte
+Look in your calendar	Im Kalender suchen
 Look it up instead	Stattdessen suchen
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Sieh in deiner Karten-App nach dem Weg nach %@ und gib ein, wie lange er dauert. Keepsky berechnet, wann du losmusst, mit %@ am Flughafen vor dem Abflug.
 Look##open	Ansehen
@@ -907,6 +914,7 @@ No comments yet	Noch keine Kommentare
 No compensation, because the cancellation was announced at least 14 days ahead.	Keine Entschädigung, weil die Annullierung mindestens 14 Tage vorher angekündigt wurde.
 No date	Kein Datum
 No e-mail and no password: this phone gets its own feed account, and others see only this name.	Keine E-Mail, kein Passwort: Dieses Handy bekommt ein eigenes Feed-Konto, und andere sehen nur diesen Namen.
+No event in your calendar from last month to a year ahead has a flight number and a date.	Kein Termin in deinem Kalender vom letzten Monat bis in einem Jahr hat eine Flugnummer und ein Datum.
 No feed account yet	Noch kein Feed-Konto
 No feed yet	Noch kein Feed
 No flight	Kein Flug
@@ -989,7 +997,7 @@ Only you can see this post until it's checked.	Bis zur Prüfung siehst nur du di
 Open	Öffnen
 Open AeroDataBox	AeroDataBox öffnen
 Open Google Play	Google Play öffnen
-Open a file	Datei öffnen
+Open a file or picture	Datei oder Bild öffnen
 Open another file	Andere Datei öffnen
 Open flight	Flug öffnen
 Open terminal map	Terminalplan öffnen
@@ -1004,6 +1012,7 @@ Original weather report	Originaler Wetterbericht
 Other nonstop flights	Andere Direktflüge
 Over 12,000 km.	Über 12.000 km.
 Over 6,000 km.	Über 6.000 km.
+PDF, screenshot, calendar file or CSV	PDF, Screenshot, Kalenderdatei oder CSV
 PM	PM
 Page %@ of %@	Seite %@ von %@
 Parking	Parkplatz
@@ -1027,6 +1036,7 @@ People who follow this account show here.	Hier stehen Personen, die diesem Konto
 People whose flights you follow	Personen, deren Flügen du folgst
 Photo	Foto
 Photo from %@	Foto von %@
+Photograph a boarding pass	Bordkarte fotografieren
 Photos in your phone's gallery	Fotos in der Galerie deines Handys
 Pick a display name	Anzeigenamen wählen
 Pick a display name first.	Wähle zuerst einen Anzeigenamen.
@@ -1281,7 +1291,6 @@ Terminal %@, gate %@	Terminal %@, Gate %@
 Terminal Tourist	Terminal-Tourist
 Test mode. Nothing here costs real money.	Testmodus. Hier kostet nichts echtes Geld.
 Test purchases don't work with this server.	Testkäufe funktionieren mit diesem Server nicht.
-Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	Der Text wird nur auf diesem Gerät gelesen. Funktioniert mit E-Mails von Airlines und Reisebüros, Kalendereinladungen und Chats.
 Thank you for keeping Keepsky going.	Danke, dass du Keepsky am Laufen hältst.
 Thanks. Comments reported by several people are hidden until they're checked.	Danke. Kommentare, die mehrere Leute melden, werden bis zur Prüfung ausgeblendet.
 Thanks. Posts reported by several people are hidden until they're checked.	Danke. Beiträge, die mehrere Leute melden, werden bis zur Prüfung ausgeblendet.
@@ -1375,6 +1384,7 @@ Then your posts, followers and routes show here.	Dann stehen hier deine Beiträg
 There and Back	Hin und zurück
 There is no Keepsky server at this address.	Unter dieser Adresse gibt es keinen Keepsky-Server.
 There is no Keepsky server set up in this app now, so nothing is being synced.	In dieser App ist jetzt kein Keepsky-Server eingerichtet, daher wird nichts synchronisiert.
+There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.	Darin ist kein lesbarer Bordkarten-Barcode. Halte das Handy flach über den ganzen Code, bei gutem Licht und ohne Spiegelung.
 There is no subscription to restore on this Google account.	Auf diesem Google-Konto gibt es kein Abo zum Wiederherstellen.
 There is no text on the clipboard.	In der Zwischenablage ist kein Text.
 They say yes, then you follow each other	Nach der Zusage folgt ihr euch gegenseitig
@@ -1454,6 +1464,7 @@ Trips you have coming up	Deine geplanten Reisen
 Try a sample trip	Beispielreise ausprobieren
 Try again	Erneut versuchen
 Try again in %@ min	Erneut versuchen in %@ Min.
+Try another photo	Anderes Foto versuchen
 Try “longest flight this year” or “to Tokyo”	Versuchen Sie „longest flight this year“ oder „to Tokyo“
 Turn left	Nach links drehen
 Turn off	Ausschalten

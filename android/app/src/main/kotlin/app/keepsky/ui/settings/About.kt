@@ -30,6 +30,7 @@ fun AboutScreen(version: String, nav: Navigator) {
             SectionTitle(tr("Privacy"))
             for (line in listOf(
                 tr("Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics."),
+                tr("A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent."),
                 tr("To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked."),
                 tr("For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are."),
                 tr("A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes."),

@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ContentValues
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -29,6 +30,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import app.keepsky.core.i18n.tr
@@ -37,12 +39,14 @@ import app.keepsky.core.plane.Paint
 import app.keepsky.core.travel.CalendarEvent
 import app.keepsky.core.travel.SharedText
 import app.keepsky.ui.kit.AlertsAnswer
+import app.keepsky.ui.kit.CalendarAnswer
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.PickedPhoto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.Instant
 import java.time.LocalTime
 import java.util.Locale
 
@@ -59,6 +63,11 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     private val saver = activity.registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> save(uri) }
     private val opener = activity.registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> opened(uri) }
     private var onText: ((SharedText?) -> Unit)? = null
+    private val camera = activity.registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> photographed(taken) }
+    private var onPass: ((SharedText?) -> Unit)? = null
+    private val passPhoto get() = File(activity.cacheDir, "shared/pass.jpg")
+    private val calendarPermission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { calendarAnswered(it) }
+    private var onCalendar: ((CalendarAnswer) -> Unit)? = null
     private var toSave: Pair<String, (Boolean) -> Unit>? = null
     private val permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { answered() }
 
@@ -170,11 +179,49 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     override fun openText(onResult: (SharedText?) -> Unit) {
         onText = onResult
         try {
-            opener.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/ics", "application/octet-stream"))
+            opener.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/ics", "application/octet-stream", "application/pdf", "image/*"))
         } catch (_: ActivityNotFoundException) {
             onText = null
             onResult(null)
         }
+    }
+
+    override fun photographPass(onResult: (SharedText?) -> Unit) {
+        try {
+            val photo = passPhoto.apply { parentFile?.mkdirs(); delete() }
+            onPass = onResult
+            camera.launch(FileProvider.getUriForFile(activity, "${activity.packageName}.shared", photo))
+        } catch (_: ActivityNotFoundException) {
+            onPass = null
+            onResult(null)
+        } catch (_: SecurityException) {
+            onPass = null
+            onResult(null)
+        }
+    }
+
+    private fun photographed(taken: Boolean) {
+        val tell = onPass
+        onPass = null
+        activity.lifecycleScope.launch {
+            val read = withContext(Dispatchers.IO) {
+                // It may show a name and a booking, so it goes as soon as it is read.
+                try { if (taken && tell != null) runCatching { PassFiles(activity.applicationContext).picture(passPhoto.readBytes(), null) }.getOrNull() else null } finally { passPhoto.delete() }
+            }
+            if (taken) tell?.invoke(read)
+        }
+    }
+
+    override fun readCalendar(onResult: (CalendarAnswer) -> Unit) {
+        onCalendar = onResult
+        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED) calendarAnswered(true) else calendarPermission.launch(Manifest.permission.READ_CALENDAR)
+    }
+
+    private fun calendarAnswered(allowed: Boolean) {
+        val tell = onCalendar ?: return
+        onCalendar = null
+        if (!allowed) return tell(CalendarAnswer.Refused)
+        activity.lifecycleScope.launch { tell(PhoneCalendar(activity.applicationContext).read(Instant.now())?.let(CalendarAnswer::Read) ?: CalendarAnswer.Unreadable) }
     }
 
     private fun opened(uri: Uri?) {

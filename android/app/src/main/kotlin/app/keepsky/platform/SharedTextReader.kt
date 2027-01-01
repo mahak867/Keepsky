@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Reads text another app hands over, or a file the person picked. Any app can send anything, so only what a content
- * provider gives is read, never a path on the phone, never more than a set size, and never this app's own files.
+ * provider gives is read, never a path on the phone, never more than a set size, and never this app's own files. Pictures and PDFs are looked through for boarding passes.
  */
 class SharedTextReader(private val context: Context) {
     /** True for a share that this app says it takes, in the manifest. */
@@ -38,13 +38,23 @@ class SharedTextReader(private val context: Context) {
                 while (true) {
                     val count = input.read(part)
                     if (count < 0) break
-                    if (kept.size() + count > SharedText.MAX_BYTES) return@withContext null
+                    if (kept.size() + count > if (type.orEmpty().startsWith("image/")) MAX_PICTURE else SharedText.MAX_BYTES) return@withContext null
                     kept.write(part, 0, count)
                 }
                 kept.toByteArray()
             }
-            SharedText.decode(bytes)?.let { SharedText(it, name(uri), type ?: context.contentResolver.getType(uri)) }
+            val kind = type ?: context.contentResolver.getType(uri)
+            when {
+                PassFiles.isPdf(bytes) -> PassFiles(context).pdf(bytes, name(uri))
+                kind.orEmpty().startsWith("image/") -> PassFiles(context).picture(bytes, name(uri))
+                else -> SharedText.decode(bytes)?.let { SharedText(it, name(uri), kind) }
+            }
         }.getOrNull()
+    }
+
+    private companion object {
+        /** What a phone's own camera makes at most. */
+        const val MAX_PICTURE = 40_000_000
     }
 
     private fun name(uri: Uri): String? = runCatching {

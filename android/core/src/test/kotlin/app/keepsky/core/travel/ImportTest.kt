@@ -1,5 +1,6 @@
 package app.keepsky.core.travel
 
+import java.time.Instant
 import app.keepsky.core.data.AirportDatabase
 import app.keepsky.core.flight.at
 import app.keepsky.core.flight.flight
@@ -59,6 +60,23 @@ class ImportTest {
         listOf("BA 117 LHR-JFK 2027-03-14", "BA 178 JFK-LHR 2027-03-21"),
         parser.text("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20\nBA 178 JFK to LHR Sun 21 Mar 2027, 08:00 Arrives 19:55").map { it.route() },
     )
+
+    /** The phone's own calendar goes through the same reader as a calendar file. */
+    @Test fun eventsOfThePhonesCalendarAreRead() {
+        val leaves = Instant.parse("2027-03-14T11:25:00Z")
+        val text = CalendarText.of(listOf(
+            CalendarText.Event("Flight to New York (BA 117)", "London; Heathrow, T5", "LHR to JFK\r\nBooking reference: ABC123", leaves, leaves.plusSeconds(8 * 3600), false),
+            CalendarText.Event("AI 2805 BLR DEL", "", "", Instant.parse("2027-04-03T00:00:00Z"), Instant.parse("2027-04-04T00:00:00Z"), true),
+            CalendarText.Event("Dentist\nEND:VEVENT\nSUMMARY:XX 99 LHR JFK", "", "", leaves, leaves, false),
+            CalendarText.Event("Lunch at 10", "", "", leaves, leaves, false),
+        ))
+        assertEquals(SharedText.Kind.Calendar, SharedText(text).kind)
+        val found = parser.calendar(text)
+        assertEquals(listOf("BA 117 LHR-JFK 2027-03-14", "AI 2805 BLR-DEL 2027-04-03"), found.take(2).map { it.route() })
+        assertEquals(leaves, found[0].departs)
+        assertNull("a whole day has no time", found[1].departs)
+        assertEquals("ABC123", found[0].bookingCode)
+    }
 
     @Test fun flightsUnderEachOtherDoNotTradeDetails() {
         val under = parser.text("BA 117   LHR to JFK\nMon 15 March 2027\nSeat 31K\n\nFlight UA 841 departs SFO on 2 April 2027\nAI 2805 BLR DEL 3 Dec 2026 06:10")

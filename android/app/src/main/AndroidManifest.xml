@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Lets the countdown be a Live Update on Android 16. The phone doesn't ask about it. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Asked only when someone taps "From your calendar". Events are read once, for flights, and not kept or sent. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
     <!-- Reminders have to be set again after a restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -35,7 +37,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- A mail's text, a calendar invite or a logbook shared from another app. It is read, and added only on a tap. -->
+            <!-- A mail's text, a boarding pass, a calendar invite or a logbook shared from another app. It is read, and added only on a tap. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -43,6 +45,8 @@
                 <data android:mimeType="text/csv" />
                 <data android:mimeType="text/comma-separated-values" />
                 <data android:mimeType="text/calendar" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
             </intent-filter>
             <!-- A flight a friend sends as a link. The second scheme is the app's old name, and its links still open. -->
             <intent-filter>

@@ -167,6 +167,7 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Google PlayのKeepsky Premium定期購入は対象外です。Google Playの「お支払いと定期購入」で解約するまで更新が続きます。
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	希望すれば名前の横にPremiumマーク。投稿は1日30件から100件まで。
 A bio can be up to 160 characters on 4 lines.	自己紹介は4行・160文字までです。
+A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	撮影した搭乗券、開いたファイル、カレンダーは、タップしたときだけこの端末で読み取ります。保存も送信もしません。
 A code your friend can scan with their camera	友だちがカメラで読み取れるコード
 A day before you leave	出発の前日
 A flight I pick	選んだフライト
@@ -438,6 +439,7 @@ Couldn't load your devices.	デバイスを読み込めませんでした。
 Couldn't post	投稿できませんでした
 Couldn't reach the server.	サーバーに接続できませんでした。
 Couldn't read that file.	そのファイルを読み込めませんでした。
+Couldn't read the calendar on this phone.	この端末のカレンダーを読み取れませんでした。
 Couldn't read the forecast for %@.	%@の予報を読み取れませんでした。
 Couldn't refresh. %@	更新できませんでした。%@
 Couldn't save the file.	ファイルを保存できませんでした。
@@ -569,6 +571,7 @@ Everyone on this Keepsky server's feed can see what you post.	このKeepskyサ�
 Everyone on this Keepsky server's feed can see your post.	このKeepskyサーバのフィードにいる全員があなたの投稿を見られます。
 Everything	すべて
 Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	すべて先にデバイスで暗号化されます。サーバには暗号化されたデータだけが保存され、キーは見えません。
+Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.	すべてこの端末でのみ読み取ります。航空会社や旅行会社のメール、カレンダーの招待、チャットに対応しています。
 Example	例
 Expand	展開
 Expect about %@ day to adjust.	慣れるまでに約%@日かかります。
@@ -586,6 +589,7 @@ Find a flight	フライトを探す
 Find flight	フライトを探す
 Find flights	フライトを探す
 Find other flights	ほかの便を探す
+Finds flights airlines and mail apps put there	航空会社やメールアプリが追加した便を見つけます
 First	ファースト
 First light	夜明け
 First snow on the peaks, right under the wing.	山頂に初雪、ちょうど翼の下に。
@@ -736,6 +740,7 @@ It won't renew. Everything stays unlocked until then.	更新はされません�
 It's here, in from %@	%@から到着しています
 It's public	公開されます
 Its author deleted it, or it was taken down.	投稿者が削除したか、取り下げられました。
+Its barcode has the flight, the day and your seat	バーコードに便、日付、座席が入っています
 Its live page ends too.	ライブページも終了します。
 Jet lag	時差ぼけ
 Join	参加
@@ -755,13 +760,14 @@ Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@の記念パス、%2$
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Keepsky プリント
 Keepsky can't look flights up right now. You can enter the times from your ticket.	今はフライトを検索できません。航空券の時刻を入力できます。
+Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepskyはカレンダーを見られません。端末の設定の「権限」で許可できます。
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	通知を許可するまで、Keepskyは遅延やゲート変更、搭乗をお知らせできません。
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky がフライトデータサービスに接続できませんでした。接続を確認してもう一度お試しください。
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	今月のフライト検索をすべて使い切りました。%@に再開します。それまでは航空券の時刻を入力してください。
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepskyは、いかなる航空会社やデータ提供元とも提携していません。大切なことは、航空会社の情報に従ってください。
 Keepsky print	Keepsky プリント
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky プリント No.%1$@：%2$@、%3$@ から %4$@、%5$@。
-Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here.	10 MBまでのテキスト、CSV、カレンダーのファイルを読み込めます。PDFの場合は、開いてテキストをコピーし、ここにペーストしてください。
+Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepskyは10 MBまでのテキスト、画像、PDF、CSV、カレンダーファイルを読み取ります。パスワード付きPDFは別のアプリで開き、テキストをコピーしてここに貼り付けてください。
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepskyは撮影場所やカメラ情報を除いた縮小版を送ります。
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	Keepskyはフライトに変化があった更新のたびにページへ送信します。更新の合間は、ページが最後の速度で機体を進め、推定として表示します。
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	Keepsky独自の遅延予測と、機体が遅れているときの通知。
@@ -831,6 +837,7 @@ Long Way Round	遠回りの旅
 Long haul	長距離
 Longest flight	最長フライト
 Look at what %@ asks	%@の依頼を見る
+Look in your calendar	カレンダーを探す
 Look it up instead	代わりに検索する
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	地図アプリで%@までの行き方を調べ、所要時間を入力してください。出発前に空港で%@過ごせるように、出発する時刻をKeepskyが計算します。
 Look##open	見る
@@ -907,6 +914,7 @@ No comments yet	まだコメントはありません
 No compensation, because the cancellation was announced at least 14 days ahead.	欠航が14日以上前に通知されたため、補償はありません。
 No date	日付なし
 No e-mail and no password: this phone gets its own feed account, and others see only this name.	メールもパスワードも不要：このスマートフォン専用のフィードアカウントが作られ、ほかの人にはこの名前だけが表示されます。
+No event in your calendar from last month to a year ahead has a flight number and a date.	先月から1年先までのカレンダーに、便名と日付のある予定はありません。
 No feed account yet	フィードアカウントはまだありません
 No feed yet	フィードはまだありません
 No flight	フライトなし
@@ -989,7 +997,7 @@ Only you can see this post until it's checked.	確認が終わるまで、この
 Open	開く
 Open AeroDataBox	AeroDataBoxを開く
 Open Google Play	Google Playを開く
-Open a file	ファイルを開く
+Open a file or picture	ファイルまたは画像を開く
 Open another file	別のファイルを開く
 Open flight	フライトを開く
 Open terminal map	ターミナルマップを開く
@@ -1004,6 +1012,7 @@ Original weather report	元の気象通報
 Other nonstop flights	ほかの直行便
 Over 12,000 km.	12,000 km 以上。
 Over 6,000 km.	6,000 km 以上。
+PDF, screenshot, calendar file or CSV	PDF、スクリーンショット、カレンダーファイル、CSV
 PM	午後
 Page %@ of %@	ページ %@/%@
 Parking	駐車場
@@ -1027,6 +1036,7 @@ People who follow this account show here.	このアカウントをフォロー�
 People whose flights you follow	フライトをフォローしている人
 Photo	写真
 Photo from %@	%@の写真
+Photograph a boarding pass	搭乗券を撮影
 Photos in your phone's gallery	スマートフォンのギャラリーの写真
 Pick a display name	表示名を決める
 Pick a display name first.	先に表示名を決めてください。
@@ -1281,7 +1291,6 @@ Terminal %@, gate %@	ターミナル%@、ゲート%@
 Terminal Tourist	ターミナル観光
 Test mode. Nothing here costs real money.	テストモードです。実際の料金はかかりません。
 Test purchases don't work with this server.	このサーバではテスト購入を利用できません。
-Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	テキストはこのデバイス上でのみ読み取られます。航空会社や旅行代理店のメール、カレンダーの招待状、チャットに対応しています。
 Thank you for keeping Keepsky going.	Keepskyを支えてくださり、ありがとうございます。
 Thanks. Comments reported by several people are hidden until they're checked.	ありがとうございます。複数の人から報告されたコメントは、確認されるまで非表示になります。
 Thanks. Posts reported by several people are hidden until they're checked.	ありがとうございます。複数の人から報告された投稿は、確認されるまで非表示になります。
@@ -1375,6 +1384,7 @@ Then your posts, followers and routes show here.	参加すると、投稿、フ�
 There and Back	行って帰って
 There is no Keepsky server at this address.	このアドレスにKeepskyサーバはありません。
 There is no Keepsky server set up in this app now, so nothing is being synced.	今このアプリにはKeepskyサーバが設定されていないため、何も同期されていません。
+There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.	読み取れる搭乗券のバーコードがありません。明るく反射のない場所で、コード全体の真上に端末を水平に構えてください。
 There is no subscription to restore on this Google account.	このGoogleアカウントに復元できる定期購入はありません。
 There is no text on the clipboard.	クリップボードにテキストがありません。
 They say yes, then you follow each other	相手が承認すると、お互いをフォローします
@@ -1454,6 +1464,7 @@ Trips you have coming up	これからの旅の予定
 Try a sample trip	サンプルの旅を試す
 Try again	もう一度試す
 Try again in %@ min	%@分後にもう一度お試しください
+Try another photo	別の写真で試す
 Try “longest flight this year” or “to Tokyo”	「longest flight this year」や「to Tokyo」を試してみてください
 Turn left	左に回す
 Turn off	オフにする

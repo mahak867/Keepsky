@@ -441,6 +441,14 @@
    "hi": "चाहें तो आपके नाम के पास Premium चिह्न, और दिन में 30 की जगह 100 पोस्ट तक।",
    "zh-Hans": "可选择在名字旁显示 Premium 标记，每天最多可发 100 条帖子，而不是 30 条。"
   },
+  "A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.": {
+   "es": "La tarjeta de embarque que fotografías, el archivo que abres y tu calendario se leen en este teléfono, solo cuando lo tocas. Nada de eso se guarda ni se envía.",
+   "fr": "La carte d'embarquement que vous photographiez, le fichier que vous ouvrez et votre calendrier sont lus sur ce téléphone, seulement quand vous le demandez. Rien n'est conservé ni envoyé.",
+   "de": "Eine fotografierte Bordkarte, eine geöffnete Datei und dein Kalender werden auf diesem Handy gelesen, nur wenn du darauf tippst. Nichts davon wird behalten oder gesendet.",
+   "ja": "撮影した搭乗券、開いたファイル、カレンダーは、タップしたときだけこの端末で読み取ります。保存も送信もしません。",
+   "hi": "आपके खींचे बोर्डिंग पास की फ़ोटो, खोली गई फ़ाइल और आपका कैलेंडर इसी फ़ोन पर पढ़े जाते हैं, केवल आपके टैप करने पर। इनमें से कुछ भी रखा या भेजा नहीं जाता।",
+   "zh-Hans": "您拍摄的登机牌、打开的文件和您的日历只在您点按时在本机读取，不会保存或发送。"
+  },
   "A code your friend can scan with their camera": {
    "es": "Un código que tu amigo puede escanear con su cámara",
    "fr": "Un code que votre ami peut scanner avec son appareil photo",
@@ -1225,6 +1233,14 @@
    "hi": "आपके डिवाइस लोड नहीं हो सके।",
    "zh-Hans": "无法加载你的设备。"
   },
+  "Couldn't read the calendar on this phone.": {
+   "es": "No se pudo leer el calendario de este teléfono.",
+   "fr": "Impossible de lire le calendrier de ce téléphone.",
+   "de": "Der Kalender auf diesem Handy konnte nicht gelesen werden.",
+   "ja": "この端末のカレンダーを読み取れませんでした。",
+   "hi": "इस फ़ोन का कैलेंडर नहीं पढ़ा जा सका।",
+   "zh-Hans": "无法读取本机的日历。"
+  },
   "Couldn't refresh. %@": {
    "es": "No se pudo actualizar. %@",
    "fr": "Actualisation impossible. %@",
@@ -1545,6 +1561,14 @@
    "hi": "सब कुछ पहले डिवाइस पर एन्क्रिप्ट होता है: सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है और कुंजी कभी नहीं देखता।",
    "zh-Hans": "所有内容都会先在设备上加密：服务器只存储密文，绝不会看到密钥。"
   },
+  "Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.": {
+   "es": "Todo se lee solo en este teléfono. Funciona con correos de aerolíneas y agencias, invitaciones de calendario y chats.",
+   "fr": "Tout est lu sur ce téléphone uniquement. Fonctionne avec les e-mails de compagnies et d'agences, les invitations de calendrier et les discussions.",
+   "de": "Alles wird nur auf diesem Handy gelesen. Funktioniert mit Mails von Airlines und Reisebüros, Kalendereinladungen und Chats.",
+   "ja": "すべてこの端末でのみ読み取ります。航空会社や旅行会社のメール、カレンダーの招待、チャットに対応しています。",
+   "hi": "सब कुछ केवल इसी फ़ोन पर पढ़ा जाता है। एयरलाइन और ट्रैवल एजेंसी के ईमेल, कैलेंडर निमंत्रण और चैट के साथ काम करता है।",
+   "zh-Hans": "所有内容仅在本机读取。支持航空公司和旅行社邮件、日历邀请和聊天记录。"
+  },
   "Example": {
    "es": "Ejemplo",
    "fr": "Exemple",
@@ -1584,6 +1608,14 @@
    "ja": "フライトを探す",
    "hi": "उड़ान खोजें",
    "zh-Hans": "查找航班"
+  },
+  "Finds flights airlines and mail apps put there": {
+   "es": "Encuentra los vuelos que aerolíneas y apps de correo pusieron ahí",
+   "fr": "Trouve les vols ajoutés par les compagnies et les applis de messagerie",
+   "de": "Findet Flüge, die Airlines und Mail-Apps dort eintragen",
+   "ja": "航空会社やメールアプリが追加した便を見つけます",
+   "hi": "एयरलाइन और मेल ऐप की डाली हुई उड़ानें ढूँढता है",
+   "zh-Hans": "查找航空公司和邮件应用添加的航班"
   },
   "First snow on the peaks, right under the wing.": {
    "es": "Primera nieve en las cumbres, justo bajo el ala.",
@@ -2073,6 +2105,14 @@
    "hi": "इसे लिखने वाले ने हटा दिया, या इसे हटवा दिया गया।",
    "zh-Hans": "作者已将其删除，或已被撤下。"
   },
+  "Its barcode has the flight, the day and your seat": {
+   "es": "Su código tiene el vuelo, el día y tu asiento",
+   "fr": "Son code-barres contient le vol, le jour et votre siège",
+   "de": "Der Barcode enthält Flug, Tag und deinen Sitz",
+   "ja": "バーコードに便、日付、座席が入っています",
+   "hi": "इसके बारकोड में उड़ान, दिन और आपकी सीट होती है",
+   "zh-Hans": "条码中包含航班、日期和您的座位"
+  },
   "Its live page ends too.": {
    "es": "Su página en vivo también termina.",
    "fr": "Sa page en direct prend fin aussi.",
@@ -2145,6 +2185,14 @@
    "hi": "Keepsky अभी उड़ानें नहीं खोज सकता। आप अपने टिकट से समय लिख सकते हैं।",
    "zh-Hans": "Keepsky 现在无法查询航班。你可以输入机票上的时间。"
   },
+  "Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.": {
+   "es": "Keepsky no puede ver tu calendario. Puedes permitirlo en los ajustes del teléfono, en Permisos.",
+   "fr": "Keepsky ne peut pas voir votre calendrier. Vous pouvez l'autoriser dans les réglages du téléphone, sous Autorisations.",
+   "de": "Keepsky kann deinen Kalender nicht sehen. Du kannst es in den Handy-Einstellungen unter Berechtigungen erlauben.",
+   "ja": "Keepskyはカレンダーを見られません。端末の設定の「権限」で許可できます。",
+   "hi": "Keepsky आपका कैलेंडर नहीं देख सकता। आप फ़ोन की सेटिंग में अनुमतियाँ के तहत इसकी अनुमति दे सकते हैं।",
+   "zh-Hans": "Keepsky无法查看您的日历。您可以在手机设置的“权限”中允许。"
+  },
   "Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.": {
    "es": "Keepsky no puede avisarte de retrasos, cambios de puerta ni del embarque hasta que permitas las notificaciones.",
    "fr": "Keepsky ne peut pas vous prévenir des retards, changements de porte ou de l'embarquement tant que vous n'autorisez pas les notifications.",
@@ -2176,6 +2224,14 @@
    "ja": "10 MBまでのテキスト、CSV、カレンダーのファイルを読み込めます。PDFの場合は、開いてテキストをコピーし、ここにペーストしてください。",
    "hi": "Keepsky 10 MB तक की टेक्स्ट, CSV और कैलेंडर फ़ाइलें पढ़ता है। PDF हो तो उसे खोलें, टेक्स्ट कॉपी करें और यहाँ पेस्ट करें।",
    "zh-Hans": "Keepsky 可读取不超过 10 MB 的文本、CSV 和日历文件。如果是 PDF，请打开并拷贝其中的文字，然后粘贴到这里。"
+  },
+  "Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.": {
+   "es": "Keepsky lee texto, imágenes, PDF, CSV y archivos de calendario de hasta 10 MB. Un PDF con contraseña hay que abrirlo en otra app; copia su texto y pégalo aquí.",
+   "fr": "Keepsky lit les textes, images, PDF, CSV et fichiers de calendrier jusqu'à 10 Mo. Un PDF protégé par mot de passe doit être ouvert ailleurs : copiez son texte et collez-le ici.",
+   "de": "Keepsky liest Text, Bilder, PDFs, CSV- und Kalenderdateien bis 10 MB. Ein PDF mit Passwort musst du woanders öffnen; kopiere den Text und füge ihn hier ein.",
+   "ja": "Keepskyは10 MBまでのテキスト、画像、PDF、CSV、カレンダーファイルを読み取ります。パスワード付きPDFは別のアプリで開き、テキストをコピーしてここに貼り付けてください。",
+   "hi": "Keepsky 10 MB तक के टेक्स्ट, तस्वीरें, PDF, CSV और कैलेंडर फ़ाइलें पढ़ता है। पासवर्ड वाली PDF को कहीं और खोलें; उसका टेक्स्ट कॉपी करके यहाँ पेस्ट करें।",
+   "zh-Hans": "Keepsky可读取10 MB以内的文本、图片、PDF、CSV和日历文件。有密码的PDF需用其他应用打开，再复制文字粘贴到这里。"
   },
   "Keepsky's own estimate of a delay, and an alert when your plane is running late.": {
    "es": "La estimación propia de Keepsky de un retraso y una alerta cuando tu avión va con retraso.",
@@ -2320,6 +2376,14 @@
    "ja": "%@の依頼を見る",
    "hi": "देखें %@ क्या पूछ रहे हैं",
    "zh-Hans": "查看 %@ 的请求"
+  },
+  "Look in your calendar": {
+   "es": "Buscar en tu calendario",
+   "fr": "Chercher dans votre calendrier",
+   "de": "Im Kalender suchen",
+   "ja": "カレンダーを探す",
+   "hi": "अपने कैलेंडर में खोजें",
+   "zh-Hans": "在日历中查找"
   },
   "Look it up instead": {
    "es": "Mejor búscalo",
@@ -2576,6 +2640,14 @@
    "ja": "メールもパスワードも不要：このスマートフォン専用のフィードアカウントが作られ、ほかの人にはこの名前だけが表示されます。",
    "hi": "न ई-मेल, न पासवर्ड: इस फ़ोन का अपना फ़ीड खाता बनता है, और दूसरों को सिर्फ़ यह नाम दिखता है।",
    "zh-Hans": "无需邮箱和密码：这部手机会有自己的动态账号，别人只能看到这个名称。"
+  },
+  "No event in your calendar from last month to a year ahead has a flight number and a date.": {
+   "es": "Ningún evento de tu calendario, desde el mes pasado hasta dentro de un año, tiene número de vuelo y fecha.",
+   "fr": "Aucun événement de votre calendrier, du mois dernier à dans un an, ne contient de numéro de vol et de date.",
+   "de": "Kein Termin in deinem Kalender vom letzten Monat bis in einem Jahr hat eine Flugnummer und ein Datum.",
+   "ja": "先月から1年先までのカレンダーに、便名と日付のある予定はありません。",
+   "hi": "पिछले महीने से एक साल आगे तक आपके कैलेंडर के किसी इवेंट में उड़ान संख्या और तारीख नहीं है।",
+   "zh-Hans": "您的日历中，从上个月到未来一年，没有包含航班号和日期的日程。"
   },
   "No feed account yet": {
    "es": "Aún no hay cuenta del feed",
@@ -2857,6 +2929,14 @@
    "hi": "फ़ाइल खोलें",
    "zh-Hans": "打开文件"
   },
+  "Open a file or picture": {
+   "es": "Abrir un archivo o imagen",
+   "fr": "Ouvrir un fichier ou une image",
+   "de": "Datei oder Bild öffnen",
+   "ja": "ファイルまたは画像を開く",
+   "hi": "फ़ाइल या तस्वीर खोलें",
+   "zh-Hans": "打开文件或图片"
+  },
   "Open another file": {
    "es": "Abrir otro archivo",
    "fr": "Ouvrir un autre fichier",
@@ -2896,6 +2976,14 @@
    "ja": "またはカレンダーの招待、搭乗券のテキスト、CSVファイル",
    "hi": "या कैलेंडर निमंत्रण, बोर्डिंग पास का टेक्स्ट या CSV फ़ाइल",
    "zh-Hans": "或日历邀请、登机牌文字或 CSV 文件"
+  },
+  "PDF, screenshot, calendar file or CSV": {
+   "es": "PDF, captura de pantalla, archivo de calendario o CSV",
+   "fr": "PDF, capture d'écran, fichier de calendrier ou CSV",
+   "de": "PDF, Screenshot, Kalenderdatei oder CSV",
+   "ja": "PDF、スクリーンショット、カレンダーファイル、CSV",
+   "hi": "PDF, स्क्रीनशॉट, कैलेंडर फ़ाइल या CSV",
+   "zh-Hans": "PDF、截图、日历文件或CSV"
   },
   "PM": {
    "es": "PM",
@@ -2960,6 +3048,14 @@
    "ja": "%@の写真",
    "hi": "%@ की फ़ोटो",
    "zh-Hans": "%@ 的照片"
+  },
+  "Photograph a boarding pass": {
+   "es": "Fotografiar una tarjeta de embarque",
+   "fr": "Photographier une carte d'embarquement",
+   "de": "Bordkarte fotografieren",
+   "ja": "搭乗券を撮影",
+   "hi": "बोर्डिंग पास की फ़ोटो लें",
+   "zh-Hans": "拍摄登机牌"
   },
   "Photos in your phone's gallery": {
    "es": "Las fotos de la galería de tu teléfono",
@@ -4073,6 +4169,14 @@
    "hi": "इस ऐप में अभी कोई Keepsky सर्वर सेट नहीं है, इसलिए कुछ भी सिंक नहीं हो रहा।",
    "zh-Hans": "此 App 中目前没有设置 Keepsky 服务器，因此没有同步任何内容。"
   },
+  "There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.": {
+   "es": "No hay ningún código de tarjeta de embarque que leer. Sostén el teléfono plano sobre todo el código, con buena luz y sin reflejos.",
+   "fr": "Aucun code-barres de carte d'embarquement lisible. Tenez le téléphone à plat au-dessus du code entier, avec une bonne lumière et sans reflet.",
+   "de": "Darin ist kein lesbarer Bordkarten-Barcode. Halte das Handy flach über den ganzen Code, bei gutem Licht und ohne Spiegelung.",
+   "ja": "読み取れる搭乗券のバーコードがありません。明るく反射のない場所で、コード全体の真上に端末を水平に構えてください。",
+   "hi": "इसमें पढ़ने लायक बोर्डिंग पास बारकोड नहीं है। अच्छी रोशनी में, बिना चमक के, फ़ोन को पूरे कोड के ऊपर सीधा रखें।",
+   "zh-Hans": "其中没有可读取的登机牌条码。请在光线充足、无反光处，将手机平放在整个条码上方拍摄。"
+  },
   "There is no subscription to restore on this Google account.": {
    "es": "No hay ninguna suscripción que restaurar en esta cuenta de Google.",
    "fr": "Il n'y a aucun abonnement à restaurer sur ce compte Google.",
@@ -4424,6 +4528,14 @@
    "ja": "サンプルの旅を試す",
    "hi": "नमूना यात्रा आज़माएँ",
    "zh-Hans": "试试示例行程"
+  },
+  "Try another photo": {
+   "es": "Probar con otra foto",
+   "fr": "Essayer une autre photo",
+   "de": "Anderes Foto versuchen",
+   "ja": "別の写真で試す",
+   "hi": "दूसरी फ़ोटो आज़माएँ",
+   "zh-Hans": "换一张照片"
   },
   "Turn left": {
    "es": "Girar a la izquierda",

@@ -167,6 +167,7 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Google Play 的 Keepsky Premium 订阅不包含在内。它会持续续订，直到你在 Google Play 的“付款和订阅”中取消。
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	可选择在名字旁显示 Premium 标记，每天最多可发 100 条帖子，而不是 30 条。
 A bio can be up to 160 characters on 4 lines.	简介最多 4 行、160 个字符。
+A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	您拍摄的登机牌、打开的文件和您的日历只在您点按时在本机读取，不会保存或发送。
 A code your friend can scan with their camera	好友可用相机扫描的代码
 A day before you leave	出发前一天
 A flight I pick	我选择的航班
@@ -438,6 +439,7 @@ Couldn't load your devices.	无法加载你的设备。
 Couldn't post	无法发布
 Couldn't reach the server.	无法连接到服务器。
 Couldn't read that file.	无法读取该文件。
+Couldn't read the calendar on this phone.	无法读取本机的日历。
 Couldn't read the forecast for %@.	无法读取 %@ 的预报。
 Couldn't refresh. %@	无法刷新。%@
 Couldn't save the file.	无法存储文件。
@@ -569,6 +571,7 @@ Everyone on this Keepsky server's feed can see what you post.	这个 Keepsky 服
 Everyone on this Keepsky server's feed can see your post.	这个 Keepsky 服务器动态中的所有人都能看到你的帖子。
 Everything	全部
 Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	所有内容都会先在设备上加密：服务器只存储密文，绝不会看到密钥。
+Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.	所有内容仅在本机读取。支持航空公司和旅行社邮件、日历邀请和聊天记录。
 Example	示例
 Expand	展开
 Expect about %@ day to adjust.	大约需要 %@ 天来适应。
@@ -586,6 +589,7 @@ Find a flight	查找航班
 Find flight	查找航班
 Find flights	查找航班
 Find other flights	查找其他航班
+Finds flights airlines and mail apps put there	查找航空公司和邮件应用添加的航班
 First	头等舱
 First light	破晓
 First snow on the peaks, right under the wing.	山顶初雪，就在机翼下方。
@@ -736,6 +740,7 @@ It won't renew. Everything stays unlocked until then.	不会续订。在此之�
 It's here, in from %@	已从%@到达
 It's public	内容是公开的
 Its author deleted it, or it was taken down.	作者已将其删除，或已被撤下。
+Its barcode has the flight, the day and your seat	条码中包含航班、日期和您的座位
 Its live page ends too.	其实时页面也会结束。
 Jet lag	时差反应
 Join	加入
@@ -755,13 +760,14 @@ Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@ 纪念票，%2$@ 至
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Keepsky 印记
 Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky 现在无法查询航班。你可以输入机票上的时间。
+Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky无法查看您的日历。您可以在手机设置的“权限”中允许。
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	在你允许通知之前，Keepsky 无法就延误、登机口变更或登机向你发出提醒。
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky 无法连接航班数据服务。请检查网络连接后重试。
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky 本月的航班查询次数已用完，将于 %@ 恢复。在此之前，请输入机票上的时间。
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky 与任何航空公司或数据提供方均无关联。重要事项请以航空公司的信息为准。
 Keepsky print	Keepsky 印记
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky 印记第 %1$@ 号：%2$@，%3$@ 至 %4$@，%5$@。
-Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here.	Keepsky 可读取不超过 10 MB 的文本、CSV 和日历文件。如果是 PDF，请打开并拷贝其中的文字，然后粘贴到这里。
+Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky可读取10 MB以内的文本、图片、PDF、CSV和日历文件。有密码的PDF需用其他应用打开，再复制文字粘贴到这里。
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky 会发送一份较小的副本，不含拍摄位置和相机信息。
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	每次刷新后航班有变化时，Keepsky 都会把它发送到页面。两次更新之间，页面会按最后的速度推进飞机位置，并标为估计。
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	Keepsky 自己的延误估计，以及飞机晚点时的提醒。
@@ -831,6 +837,7 @@ Long Way Round	远行者
 Long haul	远程
 Longest flight	最长航班
 Look at what %@ asks	查看 %@ 的请求
+Look in your calendar	在日历中查找
 Look it up instead	改为查询
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。
 Look##open	查看
@@ -907,6 +914,7 @@ No comments yet	还没有评论
 No compensation, because the cancellation was announced at least 14 days ahead.	由于取消至少提前14天通知，因此没有赔偿。
 No date	无日期
 No e-mail and no password: this phone gets its own feed account, and others see only this name.	无需邮箱和密码：这部手机会有自己的动态账号，别人只能看到这个名称。
+No event in your calendar from last month to a year ahead has a flight number and a date.	您的日历中，从上个月到未来一年，没有包含航班号和日期的日程。
 No feed account yet	还没有动态账号
 No feed yet	还没有动态
 No flight	不关联航班
@@ -989,7 +997,7 @@ Only you can see this post until it's checked.	审核完成前只有你能看到
 Open	打开
 Open AeroDataBox	打开 AeroDataBox
 Open Google Play	打开 Google Play
-Open a file	打开文件
+Open a file or picture	打开文件或图片
 Open another file	打开其他文件
 Open flight	打开航班
 Open terminal map	打开航站楼地图
@@ -1004,6 +1012,7 @@ Original weather report	原始天气报告
 Other nonstop flights	其他直飞航班
 Over 12,000 km.	超过 12,000 公里。
 Over 6,000 km.	超过 6,000 公里。
+PDF, screenshot, calendar file or CSV	PDF、截图、日历文件或CSV
 PM	下午
 Page %@ of %@	第 %@ 页，共 %@ 页
 Parking	停车
@@ -1027,6 +1036,7 @@ People who follow this account show here.	关注此账号的人会显示在这�
 People whose flights you follow	你关注其航班的人
 Photo	照片
 Photo from %@	%@ 的照片
+Photograph a boarding pass	拍摄登机牌
 Photos in your phone's gallery	手机相册中的照片
 Pick a display name	设置显示名称
 Pick a display name first.	请先设置一个显示名称。
@@ -1281,7 +1291,6 @@ Terminal %@, gate %@	航站楼 %@，登机口 %@
 Terminal Tourist	航站楼游客
 Test mode. Nothing here costs real money.	测试模式。这里不会产生真实费用。
 Test purchases don't work with this server.	此服务器不支持测试购买。
-Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	文本仅在此设备上读取。适用于航空公司和旅行社的邮件、日历邀请和聊天消息。
 Thank you for keeping Keepsky going.	感谢你支持 Keepsky 继续前行。
 Thanks. Comments reported by several people are hidden until they're checked.	谢谢。被多人举报的评论会在审核前隐藏。
 Thanks. Posts reported by several people are hidden until they're checked.	谢谢。被多人举报的帖子会在审核前隐藏。
@@ -1375,6 +1384,7 @@ Then your posts, followers and routes show here.	之后，你的帖子、粉丝�
 There and Back	往返之旅
 There is no Keepsky server at this address.	这个地址没有 Keepsky 服务器。
 There is no Keepsky server set up in this app now, so nothing is being synced.	此 App 中目前没有设置 Keepsky 服务器，因此没有同步任何内容。
+There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.	其中没有可读取的登机牌条码。请在光线充足、无反光处，将手机平放在整个条码上方拍摄。
 There is no subscription to restore on this Google account.	此 Google 账号没有可恢复的订阅。
 There is no text on the clipboard.	剪贴板上没有文字。
 They say yes, then you follow each other	对方同意后，你们会互相关注
@@ -1454,6 +1464,7 @@ Trips you have coming up	你即将进行的行程
 Try a sample trip	试试示例行程
 Try again	重试
 Try again in %@ min	%@ 分钟后重试
+Try another photo	换一张照片
 Try “longest flight this year” or “to Tokyo”	试试“longest flight this year”或“to Tokyo”
 Turn left	向左转
 Turn off	关闭

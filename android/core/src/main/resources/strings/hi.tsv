@@ -167,6 +167,7 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Google Play की Keepsky Premium सदस्यता इसमें शामिल नहीं है। वह तब तक रिन्यू होती रहेगी जब तक आप उसे Google Play में, भुगतान और सदस्यताएँ के तहत, रद्द नहीं करते।
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	चाहें तो आपके नाम के पास Premium चिह्न, और दिन में 30 की जगह 100 पोस्ट तक।
 A bio can be up to 160 characters on 4 lines.	बायो में 4 पंक्तियों में अधिकतम 160 अक्षर हो सकते हैं।
+A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	आपके खींचे बोर्डिंग पास की फ़ोटो, खोली गई फ़ाइल और आपका कैलेंडर इसी फ़ोन पर पढ़े जाते हैं, केवल आपके टैप करने पर। इनमें से कुछ भी रखा या भेजा नहीं जाता।
 A code your friend can scan with their camera	एक कोड जिसे आपका मित्र अपने कैमरे से स्कैन कर सकता है
 A day before you leave	निकलने से एक दिन पहले
 A flight I pick	मेरी चुनी हुई फ़्लाइट
@@ -438,6 +439,7 @@ Couldn't load your devices.	आपके डिवाइस लोड नही�
 Couldn't post	पोस्ट नहीं हो सका
 Couldn't reach the server.	सर्वर तक नहीं पहुँच सके।
 Couldn't read that file.	वह फ़ाइल पढ़ी नहीं जा सकी।
+Couldn't read the calendar on this phone.	इस फ़ोन का कैलेंडर नहीं पढ़ा जा सका।
 Couldn't read the forecast for %@.	%@ का पूर्वानुमान पढ़ा नहीं जा सका।
 Couldn't refresh. %@	रीफ़्रेश नहीं हो सका। %@
 Couldn't save the file.	फ़ाइल सहेजी नहीं जा सकी।
@@ -569,6 +571,7 @@ Everyone on this Keepsky server's feed can see what you post.	इस Keepsky स
 Everyone on this Keepsky server's feed can see your post.	इस Keepsky सर्वर की फ़ीड पर सभी आपकी पोस्ट देख सकते हैं।
 Everything	सब कुछ
 Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	सब कुछ पहले डिवाइस पर एन्क्रिप्ट होता है: सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है और कुंजी कभी नहीं देखता।
+Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.	सब कुछ केवल इसी फ़ोन पर पढ़ा जाता है। एयरलाइन और ट्रैवल एजेंसी के ईमेल, कैलेंडर निमंत्रण और चैट के साथ काम करता है।
 Example	उदाहरण
 Expand	विस्तार करें
 Expect about %@ day to adjust.	आदत डालने में लगभग %@ दिन लगेंगे।
@@ -586,6 +589,7 @@ Find a flight	उड़ान खोजें
 Find flight	उड़ान खोजें
 Find flights	उड़ानें खोजें
 Find other flights	दूसरी फ़्लाइट खोजें
+Finds flights airlines and mail apps put there	एयरलाइन और मेल ऐप की डाली हुई उड़ानें ढूँढता है
 First	फ़र्स्ट
 First light	भोर
 First snow on the peaks, right under the wing.	चोटियों पर पहली बर्फ़, ठीक पंख के नीचे।
@@ -736,6 +740,7 @@ It won't renew. Everything stays unlocked until then.	यह रिन्यू 
 It's here, in from %@	यह आ गया है, %@ से
 It's public	यह सार्वजनिक है
 Its author deleted it, or it was taken down.	इसे लिखने वाले ने हटा दिया, या इसे हटवा दिया गया।
+Its barcode has the flight, the day and your seat	इसके बारकोड में उड़ान, दिन और आपकी सीट होती है
 Its live page ends too.	इसका लाइव पेज भी बंद हो जाता है।
 Jet lag	जेट लैग
 Join	जुड़ें
@@ -755,13 +760,14 @@ Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@ का यादग�
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Keepsky प्रिंट्स
 Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky अभी उड़ानें नहीं खोज सकता। आप अपने टिकट से समय लिख सकते हैं।
+Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky आपका कैलेंडर नहीं देख सकता। आप फ़ोन की सेटिंग में अनुमतियाँ के तहत इसकी अनुमति दे सकते हैं।
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	जब तक आप सूचनाओं की अनुमति नहीं देते, Keepsky आपको देरी, गेट बदलने या बोर्डिंग के बारे में चेतावनी नहीं दे सकता।
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky फ़्लाइट-डेटा सेवा तक नहीं पहुँच सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky ने इस महीने की उड़ान खोजें पूरी कर ली हैं। वे %@ को फिर से शुरू होंगी। तब तक अपने टिकट से समय लिखें।
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky किसी एयरलाइन या डेटा प्रदाता से संबद्ध नहीं है। हर ज़रूरी बात के लिए अपनी एयरलाइन की मानें।
 Keepsky print	Keepsky प्रिंट
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky प्रिंट नंबर %1$@: %2$@, %3$@ से %4$@, %5$@।
-Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here.	Keepsky 10 MB तक की टेक्स्ट, CSV और कैलेंडर फ़ाइलें पढ़ता है। PDF हो तो उसे खोलें, टेक्स्ट कॉपी करें और यहाँ पेस्ट करें।
+Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky 10 MB तक के टेक्स्ट, तस्वीरें, PDF, CSV और कैलेंडर फ़ाइलें पढ़ता है। पासवर्ड वाली PDF को कहीं और खोलें; उसका टेक्स्ट कॉपी करके यहाँ पेस्ट करें।
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky फ़ोटो की जगह या कैमरा की जानकारी के बिना छोटी कॉपी भेजता है।
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	हर रिफ़्रेश में उड़ान बदलने पर Keepsky उसे पेज पर भेजता है। अपडेट के बीच पेज विमान को उसकी आख़िरी गति से आगे बढ़ाता है और उसे अनुमानित दिखाता है।
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	देरी का Keepsky का अपना अनुमान, और विमान देर से चलने पर एक अलर्ट।
@@ -831,6 +837,7 @@ Long Way Round	लंबा चक्कर
 Long haul	लंबी दूरी
 Longest flight	सबसे लंबी उड़ान
 Look at what %@ asks	देखें %@ क्या पूछ रहे हैं
+Look in your calendar	अपने कैलेंडर में खोजें
 Look it up instead	इसके बजाय खोजें
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	अपने मैप ऐप में %@ का रास्ता देखें और लिखें कि कितना समय लगता है। Keepsky बताएगा कि कब निकलना है, उड़ान से पहले हवाई अड्डे पर %@ रखते हुए।
 Look##open	देखें
@@ -907,6 +914,7 @@ No comments yet	अभी कोई टिप्पणी नहीं
 No compensation, because the cancellation was announced at least 14 days ahead.	कोई मुआवज़ा नहीं, क्योंकि रद्द होने की सूचना कम से कम 14 दिन पहले दी गई थी।
 No date	कोई तारीख़ नहीं
 No e-mail and no password: this phone gets its own feed account, and others see only this name.	न ई-मेल, न पासवर्ड: इस फ़ोन का अपना फ़ीड खाता बनता है, और दूसरों को सिर्फ़ यह नाम दिखता है।
+No event in your calendar from last month to a year ahead has a flight number and a date.	पिछले महीने से एक साल आगे तक आपके कैलेंडर के किसी इवेंट में उड़ान संख्या और तारीख नहीं है।
 No feed account yet	अभी कोई फ़ीड खाता नहीं
 No feed yet	अभी कोई फ़ीड नहीं
 No flight	कोई उड़ान नहीं
@@ -989,7 +997,7 @@ Only you can see this post until it's checked.	जाँच होने तक 
 Open	खोलें
 Open AeroDataBox	AeroDataBox खोलें
 Open Google Play	Google Play खोलें
-Open a file	फ़ाइल खोलें
+Open a file or picture	फ़ाइल या तस्वीर खोलें
 Open another file	दूसरी फ़ाइल खोलें
 Open flight	उड़ान खोलें
 Open terminal map	टर्मिनल का नक्शा खोलें
@@ -1004,6 +1012,7 @@ Original weather report	मूल मौसम रिपोर्ट
 Other nonstop flights	दूसरी नॉनस्टॉप फ़्लाइट
 Over 12,000 km.	12,000 किमी से ज़्यादा।
 Over 6,000 km.	6,000 किमी से ज़्यादा।
+PDF, screenshot, calendar file or CSV	PDF, स्क्रीनशॉट, कैलेंडर फ़ाइल या CSV
 PM	PM
 Page %@ of %@	पेज %@ / %@
 Parking	पार्किंग
@@ -1027,6 +1036,7 @@ People who follow this account show here.	इस खाते को फ़ॉ�
 People whose flights you follow	जिनकी उड़ानें आप फ़ॉलो करते हैं
 Photo	फ़ोटो
 Photo from %@	%@ की फ़ोटो
+Photograph a boarding pass	बोर्डिंग पास की फ़ोटो लें
 Photos in your phone's gallery	आपके फ़ोन की गैलरी की फ़ोटो
 Pick a display name	डिस्प्ले नाम चुनें
 Pick a display name first.	पहले एक डिस्प्ले नाम चुनें।
@@ -1281,7 +1291,6 @@ Terminal %@, gate %@	टर्मिनल %@, गेट %@
 Terminal Tourist	टर्मिनल पर्यटक
 Test mode. Nothing here costs real money.	टेस्ट मोड। यहाँ किसी चीज़ में असली पैसे नहीं लगते।
 Test purchases don't work with this server.	इस सर्वर पर टेस्ट ख़रीदारी काम नहीं करती।
-Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	टेक्स्ट केवल इसी डिवाइस पर पढ़ा जाता है। एयरलाइन और ट्रैवल एजेंसी के ईमेल, कैलेंडर आमंत्रण और चैट के साथ काम करता है।
 Thank you for keeping Keepsky going.	Keepsky को चलाए रखने के लिए धन्यवाद।
 Thanks. Comments reported by several people are hidden until they're checked.	धन्यवाद। कई लोगों की रिपोर्ट वाली टिप्पणियाँ जाँच होने तक छिपी रहती हैं।
 Thanks. Posts reported by several people are hidden until they're checked.	धन्यवाद। कई लोगों की रिपोर्ट वाली पोस्ट जाँच होने तक छिपी रहती हैं।
@@ -1375,6 +1384,7 @@ Then your posts, followers and routes show here.	फिर आपकी पो�
 There and Back	आना-जाना
 There is no Keepsky server at this address.	इस पते पर कोई Keepsky सर्वर नहीं है।
 There is no Keepsky server set up in this app now, so nothing is being synced.	इस ऐप में अभी कोई Keepsky सर्वर सेट नहीं है, इसलिए कुछ भी सिंक नहीं हो रहा।
+There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.	इसमें पढ़ने लायक बोर्डिंग पास बारकोड नहीं है। अच्छी रोशनी में, बिना चमक के, फ़ोन को पूरे कोड के ऊपर सीधा रखें।
 There is no subscription to restore on this Google account.	इस Google खाते पर बहाल करने के लिए कोई सदस्यता नहीं है।
 There is no text on the clipboard.	क्लिपबोर्ड पर कोई टेक्स्ट नहीं है।
 They say yes, then you follow each other	वे हाँ कहते हैं, फिर आप एक-दूसरे को फ़ॉलो करते हैं
@@ -1454,6 +1464,7 @@ Trips you have coming up	आपकी आने वाली यात्रा�
 Try a sample trip	नमूना यात्रा आज़माएँ
 Try again	फिर से कोशिश करें
 Try again in %@ min	%@ मिनट बाद फिर कोशिश करें
+Try another photo	दूसरी फ़ोटो आज़माएँ
 Try “longest flight this year” or “to Tokyo”	“longest flight this year” या “to Tokyo” आज़माएँ
 Turn left	बाईं ओर घुमाएँ
 Turn off	बंद करें

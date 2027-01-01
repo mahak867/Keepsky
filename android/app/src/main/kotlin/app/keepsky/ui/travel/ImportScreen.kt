@@ -21,8 +21,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.FileOpen
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -61,18 +63,20 @@ import app.keepsky.core.travel.ImportCandidate
 import app.keepsky.core.travel.SharedText
 import app.keepsky.ui.flights.clip20
 import app.keepsky.ui.flights.hairline
+import app.keepsky.ui.kit.CalendarAnswer
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.Field
+import app.keepsky.ui.kit.LinkRow
 import app.keepsky.ui.kit.LocalClock
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.Notice
 import app.keepsky.ui.kit.PillButton
 import app.keepsky.ui.kit.PrimaryButton
+import app.keepsky.ui.kit.RowGroup
 import app.keepsky.ui.kit.ScreenBar
 import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.kit.Skeleton
-import app.keepsky.ui.kit.SoftButton
 import app.keepsky.ui.kit.TimeField
 import app.keepsky.ui.kit.TypedTime
 import app.keepsky.ui.nav.Navigator
@@ -121,6 +125,7 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
     var times by remember { mutableStateOf(emptyMap<Int, TypedTime>()) }
     var busy by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
+    var fromCalendar by remember { mutableStateOf(false) }
 
     val mine = remember(state.flights) { state.flights.filter { !it.isSample }.flatMapTo(HashSet(), ::sameFlightKeys) }
     fun known(f: ImportCandidate) = Import.key(f) in mine
@@ -176,24 +181,38 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
         val list = found
         LazyColumn(Modifier.widthIn(max = Space.reading).weight(1f).fillMaxWidth(), contentPadding = PaddingValues(start = Space.edge, end = Space.edge, top = Space.s, bottom = Space.xl)) {
             if (item == null) item(key = "paste") {
-                PasteBox(typed, { typed = it.take(MOST_TYPED) }, onFind = { ImportInbox.put(SharedText(typed)) }, onPaste = {
+                PasteBox(typed, { typed = it.take(MOST_TYPED) }, onFind = { fromCalendar = false; ImportInbox.put(SharedText(typed)) }, onPaste = {
                     val text = clipboard.getText()?.text?.take(MOST_TYPED)
                     if (text.isNullOrBlank()) problem = tr("There is no text on the clipboard.") else { typed = text; ImportInbox.put(SharedText(text)) }
-                }, onFile = { device.openText(ImportInbox::put) }, problem = problem)
+                }, onFile = { device.openText(ImportInbox::put) }, onPhoto = { device.photographPass(ImportInbox::put) }, onCalendar = {
+                    device.readCalendar { answer ->
+                        when (answer) {
+                            is CalendarAnswer.Read -> { fromCalendar = true; ImportInbox.put(answer.shared) }
+                            CalendarAnswer.Refused -> problem = tr("Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.")
+                            CalendarAnswer.Unreadable -> problem = tr("Couldn't read the calendar on this phone.")
+                        }
+                    }
+                }, problem = problem)
             }
             if (item is ImportInbox.Item.Unreadable) item(key = "unreadable") {
                 EmptyState(
-                    Icons.Rounded.SearchOff, tr("Couldn't read that file."), tr("Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here."),
+                    Icons.Rounded.SearchOff, tr("Couldn't read that file."), tr("Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here."),
                     action = tr("Paste text"), onAction = { ImportInbox.item = null }, second = tr("Open another file"), onSecond = { device.openText(ImportInbox::put) },
                 )
             }
             if (item is ImportInbox.Item.Text && list == null) item(key = "reading") { Reading() }
             if (list != null && list.isEmpty()) item(key = "none") {
-                val csv = (item as? ImportInbox.Item.Text)?.shared?.kind == SharedText.Kind.Csv
+                val shared = (item as? ImportInbox.Item.Text)?.shared
+                val csv = shared?.kind == SharedText.Kind.Csv
+                // A picture or a scanned PDF, where only the barcode can be read.
+                val picture = shared != null && shared.text.isBlank()
                 EmptyState(
                     Icons.Rounded.SearchOff, tr("No flights found"),
-                    if (csv) tr("The file needs From and To columns.") else tr("Paste the whole email including the flight number, or add the flight by its number."),
-                    action = tr("Paste text"), onAction = { ImportInbox.item = null }, second = tr("Add a flight"), onSecond = { ImportInbox.item = null; nav.replace(Screen.AddFlight) },
+                    if (fromCalendar) tr("No event in your calendar from last month to a year ahead has a flight number and a date.")
+                    else if (picture) tr("There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.")
+                    else if (csv) tr("The file needs From and To columns.") else tr("Paste the whole email including the flight number, or add the flight by its number."),
+                    action = if (picture && !fromCalendar) tr("Try another photo") else tr("Paste text"),
+                    onAction = { ImportInbox.item = null; if (picture && !fromCalendar) device.photographPass(ImportInbox::put); fromCalendar = false }, second = tr("Add a flight"), onSecond = { ImportInbox.item = null; nav.replace(Screen.AddFlight) },
                 )
             }
             if (!list.isNullOrEmpty()) {
@@ -227,7 +246,7 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
 }
 
 @Composable
-private fun PasteBox(typed: String, onType: (String) -> Unit, onFind: () -> Unit, onPaste: () -> Unit, onFile: () -> Unit, problem: String?) {
+private fun PasteBox(typed: String, onType: (String) -> Unit, onFind: () -> Unit, onPaste: () -> Unit, onFile: () -> Unit, onPhoto: () -> Unit, onCalendar: () -> Unit, problem: String?) {
     val c = Keepsky.colors
     Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
         Field(
@@ -236,10 +255,14 @@ private fun PasteBox(typed: String, onType: (String) -> Unit, onFind: () -> Unit
         )
         if (typed.isBlank()) PrimaryButton(tr("Paste"), onPaste, Modifier.fillMaxWidth(), Icons.Rounded.ContentPaste)
         else PrimaryButton(tr("Find flights"), onFind, Modifier.fillMaxWidth())
-        SoftButton(tr("Open a file"), onFile, Modifier.fillMaxWidth(), Icons.Rounded.FileOpen)
         problem?.let { Notice(it) }
+        RowGroup {
+            LinkRow(tr("Photograph a boarding pass"), onPhoto, icon = Icons.Rounded.PhotoCamera, detail = tr("Its barcode has the flight, the day and your seat"))
+            LinkRow(tr("Open a file or picture"), onFile, icon = Icons.Rounded.FileOpen, detail = tr("PDF, screenshot, calendar file or CSV"))
+            LinkRow(tr("Look in your calendar"), onCalendar, icon = Icons.Rounded.CalendarMonth, detail = tr("Finds flights airlines and mail apps put there"))
+        }
         Text(
-            tr("Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats."), Modifier.padding(horizontal = Space.xs),
+            tr("Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats."), Modifier.padding(horizontal = Space.xs),
             style = MaterialTheme.typography.bodySmall, color = c.muted,
         )
         Text(

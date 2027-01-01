@@ -16,8 +16,11 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalTime
 
-/** Text someone pasted, opened or shared to the app. [name] and [type] are what the sender says about it, and only a hint. */
-data class SharedText(val text: String, val name: String? = null, val type: String? = null) {
+/**
+ * Text someone pasted, opened or shared to the app. [name] and [type] are what the sender says about it, and only a hint.
+ * [passes] is what the barcodes of boarding passes in a picture or a PDF say.
+ */
+data class SharedText(val text: String, val name: String? = null, val type: String? = null, val passes: List<String> = emptyList()) {
     enum class Kind { BoardingPass, Calendar, Csv, Text }
 
     val kind: Kind
@@ -67,6 +70,7 @@ object Import {
     /** Slow for a long logbook, so call it away from the screen's thread. */
     fun read(shared: SharedText, airports: AirportDatabase, today: LocalDate): List<ImportCandidate> {
         val parser = ImportParser(airports, today)
+        runCatching { shared.passes.flatMap(parser::boardingPass) }.getOrDefault(emptyList()).ifEmpty { null }?.let { return it }
         return runCatching {
             when (shared.kind) {
                 SharedText.Kind.BoardingPass -> parser.boardingPass(shared.text.trim('\uFEFF', '\r', '\n', '\t'))
