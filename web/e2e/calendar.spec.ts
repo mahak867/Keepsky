@@ -28,7 +28,7 @@ test("a flight goes into a calendar as a file or through Google, and nothing is 
   await page.keyboard.press("Escape"); await expect(box).toHaveCount(0);
 });
 
-test("the flight says when its times have moved since, and a cancelled one can't be added", async ({ page }) => {
+test("the flight says when its times have moved since", async ({ page }) => {
   const box = await add(page, /HY 702/);
   await Promise.all([page.waitForEvent("download"), box.getByRole("button", { name: "Apple, Outlook and others" }).click()]);
   await page.keyboard.press("Escape");
@@ -40,6 +40,9 @@ test("the flight says when its times have moved since, and a cancelled one can't
   await page.getByRole("button", { name: "Add it again" }).click();
   await expect(box.getByRole("note")).toContainText("take it off first");
   await page.keyboard.press("Escape"); await page.getByRole("button", { name: "Leave it" }).click(); await expect(moved).toHaveCount(0);
+});
+
+test("a cancelled flight can't be added to a calendar", async ({ page }) => {
   await page.goto("/"); await page.getByRole("link", { name: /CB 515/ }).first().click(); await page.getByRole("button", { name: "More for this flight" }).click();
   await expect(page.getByRole("menuitem", { name: "Share flight" })).toBeVisible(); await expect(page.getByRole("menuitem", { name: "Add to calendar" })).toHaveCount(0);
 });
