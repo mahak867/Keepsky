@@ -59,3 +59,6 @@
 [data-plain] *, [data-plain] ::before, [data-plain] ::after { box-shadow: none !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 [data-plain] .dock { background: var(--raised); }
 [data-plain] .feed-top { background: var(--ground); }
+/* Inside Keepsky's Android app (app/inApp.ts), which has its own bars. */
+:root[data-in-app] { --top: 0px; --dock: var(--in-bottom); }
+[data-in-app] .page { padding-top: calc(var(--s4) + var(--in-top)); }
