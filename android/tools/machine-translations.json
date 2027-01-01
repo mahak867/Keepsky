@@ -1985,6 +1985,14 @@
    "hi": "गेट बदलाव, देरी, स्थिति और रिमाइंडर की अपनी-अपनी आवाज़ और वॉल्यूम फ़ोन की सेटिंग में है, और वहाँ उन्हें एक-एक करके बंद किया जा सकता है।",
    "zh-Hans": "登机口变更、延误、状态和提醒在手机设置中各有声音和音量，并可在那里逐项关闭。"
   },
+  "Gates and places inside airports, Open Database License": {
+   "es": "Puertas y lugares dentro de los aeropuertos, Open Database License",
+   "fr": "Portes et lieux dans les aéroports, Open Database License",
+   "de": "Gates und Orte in Flughäfen, Open Database License",
+   "ja": "空港内のゲートと場所、Open Database License",
+   "hi": "हवाई अड्डों के भीतर गेट और जगहें, Open Database License",
+   "zh-Hans": "机场内的登机口和场所，Open Database License"
+  },
   "Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.": {
    "es": "Las puertas y las horas cambian mientras vas de camino al aeropuerto. Keepsky sigue comprobando y te avisa, incluso con la app cerrada.",
    "fr": "Les portes et les horaires changent pendant que vous allez à l'aéroport. Keepsky continue de vérifier et vous prévient, même quand l'app est fermée.",
@@ -3329,6 +3337,14 @@
    "hi": "दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें",
    "zh-Hans": "白天的地球与夜间灯光的图像"
   },
+  "Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.": {
+   "es": "Lugares © colaboradores de OpenStreetMap. Los tiempos a pie son una estimación de Keepsky.",
+   "fr": "Lieux © contributeurs OpenStreetMap. Les temps de marche sont une estimation de Keepsky.",
+   "de": "Orte © OpenStreetMap-Mitwirkende. Die Gehzeiten schätzt Keepsky selbst.",
+   "ja": "場所 © OpenStreetMap協力者。徒歩時間はKeepskyの推定です。",
+   "hi": "जगहें © OpenStreetMap योगदानकर्ता। पैदल समय Keepsky का अपना अनुमान है।",
+   "zh-Hans": "场所 © OpenStreetMap 贡献者。步行时间为 Keepsky 自行估算。"
+  },
   "Planes by registration": {
    "es": "Aviones por matrícula",
    "fr": "Avions par immatriculation",
@@ -3760,6 +3776,14 @@
    "ja": "みんなの投稿を見る",
    "hi": "सबकी पोस्ट देखें",
    "zh-Hans": "查看所有人的帖子"
+  },
+  "See everything near your gate": {
+   "es": "Ver todo cerca de tu puerta",
+   "fr": "Tout voir près de votre porte",
+   "de": "Alles in der Nähe deines Gates",
+   "ja": "ゲート近くのすべてを見る",
+   "hi": "अपने गेट के पास सब कुछ देखें",
+   "zh-Hans": "查看登机口附近的所有场所"
   },
   "See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.": {
    "es": "Mira tu distancia, vuelos, países y aeropuertos junto a los de un amigo. Tu amigo no necesita Premium para aceptar.",
@@ -4928,6 +4952,14 @@
    "ja": "フライトの検索や追跡のため、アプリは便名と日付、空港コード、または機体の登録記号を、この目的だけのランダムなキーとともにKeepskyサーバーに送ります。サーバーはAeroDataBoxに問い合わせますが、誰が尋ねたかは伝わりません。同じ内容を尋ねる人のために回答を最長7日間保存し、誰が尋ねたかは記録しません。キーとIPアドレスごとに利用量を数え、日ごとの記録は約2日後、月ごとの記録は月末に削除します。",
    "hi": "कोई फ़्लाइट खोजने या फ़ॉलो करने के लिए ऐप उसका नंबर और तारीख, एयरपोर्ट कोड या विमान का रजिस्ट्रेशन Keepsky सर्वर को भेजता है, सिर्फ़ इसी काम के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा। वही बात पूछने वाले दूसरों के लिए वह जवाब ज़्यादा से ज़्यादा 7 दिन रखता है, बिना यह दर्ज किए कि किसने पूछा। वह गिनता है कि हर कुंजी और IP पता कितना पूछता है: रोज़ की गिनती लगभग 2 दिन बाद और महीने की गिनती महीना ख़त्म होने पर मिटती है।",
    "zh-Hans": "为查询或关注航班，App 会把航班号和日期、机场代码或飞机注册号发送给 Keepsky 服务器，并附上仅用于此目的的随机密钥。服务器会向 AeroDataBox 查询，对方不知道是谁在查询。服务器最多保留答案 7 天，供查询相同内容的其他人使用，不记录是谁查询的。它会统计每个密钥和 IP 地址的查询量：每日计数约 2 天后删除，每月计数在月底删除。"
+  },
+  "To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays.": {
+   "es": "Para mostrar datos en vivo, Keepsky llama a estos servicios directamente desde tu dispositivo: NOAA y la FAA para meteorología y retrasos en EE. UU.; Open-Meteo para el tiempo a tu llegada; servidores de OpenStreetMap para puertas y lugares del aeropuerto; y Nager.Date para los días festivos.",
+   "fr": "Pour afficher des données en direct, Keepsky appelle ces services directement depuis votre appareil : la NOAA et la FAA pour la météo et les retards aux États-Unis ; Open-Meteo pour la météo à l'arrivée ; des serveurs OpenStreetMap pour les portes et les lieux de l'aéroport ; et Nager.Date pour les jours fériés.",
+   "de": "Für Live-Daten fragt Keepsky diese Dienste direkt von deinem Gerät aus: NOAA und FAA für Wetter und Verspätungen in den USA, Open-Meteo für das Wetter bei der Landung, OpenStreetMap-Server für Gates und Orte am Flughafen und Nager.Date für Feiertage.",
+   "ja": "ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。天気と米国の遅延情報にはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。",
+   "hi": "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: मौसम और अमेरिकी देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।",
+   "zh-Hans": "为显示实时数据，Keepsky 会从你的设备直接连接以下服务：NOAA 和 FAA（天气和美国延误）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。"
   },
   "To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.": {
    "es": "Para mostrar datos en vivo, Keepsky consulta estos servicios directamente desde tu dispositivo: NOAA y la FAA para el tiempo y los retrasos en EE. UU.; Open-Meteo para el tiempo al aterrizar; y Nager.Date para los festivos.",

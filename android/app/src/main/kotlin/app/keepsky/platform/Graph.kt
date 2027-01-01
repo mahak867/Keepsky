@@ -29,6 +29,8 @@ import app.keepsky.core.server.DeviceSync
 import app.keepsky.core.server.HttpKeepskyServer
 import app.keepsky.core.server.LivePagesStore
 import app.keepsky.core.store.Clock
+import app.keepsky.core.travel.AirportMap
+import app.keepsky.core.travel.OpenAirportMap
 import app.keepsky.core.weather.Skies
 import app.keepsky.core.weather.WebSkies
 import app.keepsky.core.travel.WakePlan
@@ -85,6 +87,8 @@ class Graph(private val app: Context, val alerts: Alerts) {
 
     /** Open-Meteo is free only while the app sells nothing, so a build with a plan to sell goes without its hours. */
     val skies: Skies = WebSkies(http, landingHours = BuildConfig.PRODUCT_MONTHLY.isBlank() && BuildConfig.PRODUCT_YEARLY.isBlank())
+
+    val airportMap: AirportMap = OpenAirportMap(http, files)
 
     val flights = FlightStore(
         scope = background, files = files, secrets = secrets, clock = Clock.system, connectivity = connectivity, airports = AirportDatabase.shared,

@@ -201,6 +201,11 @@ AM	AM
 About	जानकारी
 About %@ days aloft	लगभग %@ दिन हवा में
 About %@ late	लगभग %@ की देरी
+About %@ min from gate %@ to gate %@, changing terminals	गेट %2$@ से गेट %3$@ तक लगभग %1$@ मिनट, टर्मिनल बदलकर
+About %@ min from gate %@ to gate %@, likely by train or walkway	गेट %2$@ से गेट %3$@ तक लगभग %1$@ मिनट, शायद ट्रेन या वॉकवे से
+About %@ min from security to gate %@, likely by train or walkway	सुरक्षा जाँच से गेट %2$@ तक लगभग %1$@ मिनट, शायद ट्रेन या वॉकवे से
+About %@ min walk from gate %@ to gate %@	गेट %2$@ से गेट %3$@ तक पैदल लगभग %1$@ मिनट
+About %@ min walk from security to gate %@	सुरक्षा जाँच से गेट %2$@ तक पैदल लगभग %1$@ मिनट
 About Keepsky	Keepsky के बारे में
 Accept	स्वीकार करें
 Accept %@	%@ को स्वीकार करें
@@ -257,6 +262,7 @@ Airport %@, %@ posts in the last day	हवाई अड्डा %@, पिछ�
 Airport cities and time zones, Open Database License	हवाई अड्डों के शहर और समय क्षेत्र, Open Database License
 Airport closure	हवाई अड्डा बंद
 Airport conditions	हवाई अड्डे की स्थिति
+Airport guide	हवाई अड्डा गाइड
 Airport routine	हवाई अड्डे की दिनचर्या
 Airports	हवाई अड्डे
 Airports missing: will look up by number	हवाई अड्डे नहीं मिले: नंबर से खोजा जाएगा
@@ -314,6 +320,7 @@ Arrives %@ later than booked	बुकिंग से %@ देर से आ�
 Arrives %@ min early	%@ मिनट पहले पहुँचेगी
 Arrives %@ min late	%@ मिनट देरी से पहुँचेगी
 Arrives on time	समय पर पहुँचेगी
+Arriving at %@	%@ पर आगमन
 Arriving from %@	%@ से आ रही है
 As on the phone	फ़ोन जैसा
 Ask %@	%@ से पूछें
@@ -342,6 +349,7 @@ Be kind, and careful	विनम्र और सावधान रहें
 Be the first: post a photo from one of your flights.	पहले बनें: अपनी किसी उड़ान की फ़ोटो पोस्ट करें।
 Because %@ is delayed.	क्योंकि %@ देर से है।
 Because %@ now leaves earlier.	क्योंकि %@ अब पहले जाएगी।
+Before security	सुरक्षा जाँच से पहले
 Before that	उससे पहले
 Before the airline says so	एयरलाइन के बताने से पहले
 Before you fly	उड़ान से पहले
@@ -386,6 +394,7 @@ Care while you wait	इंतज़ार के दौरान देखभा
 Cash refund if you don't fly	न उड़ने पर नकद रिफ़ंड
 Change from Terminal %@ to Terminal %@	टर्मिनल %1$@ से टर्मिनल %2$@ में बदलें
 Changes to this policy	इस नीति में बदलाव
+Charging	चार्जिंग
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	35,000 फ़ीट से सूर्योदय का पीछा।\nलंबी उड़ानों की तस्वीरें, ज़्यादातर बादलों के ऊपर से।
 Chasing the sun	सूरज का पीछा
 Check %@'s departures for the next %@ hours.	%1$@ से अगले %2$@ घंटों के प्रस्थान देखें।
@@ -444,6 +453,7 @@ Complete a flight and you can share a sticker of your routes.	एक उड़�
 Connect	कनेक्ट करें
 Connect to see your friends.	अपने मित्रों को देखने के लिए इंटरनेट से कनेक्ट करें।
 Connect with your friends	अपने मित्रों से जुड़ें
+Connecting at %@	%@ पर कनेक्शन
 Connection at %@	%@ पर कनेक्शन
 Connections	कनेक्शन
 Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	कनेक्शन एन्क्रिप्टेड होते हैं, और ऐप की अपनी कुंजियाँ फ़ोन के सुरक्षित स्टोरेज में रखी जाती हैं।
@@ -468,6 +478,7 @@ Couldn't load the posts.	पोस्ट लोड नहीं हो सकी
 Couldn't load this	यह लोड नहीं हो सका
 Couldn't load your devices.	आपके डिवाइस लोड नहीं हो सके।
 Couldn't post	पोस्ट नहीं हो सका
+Couldn't reach OpenStreetMap for %@. Keepsky tries again later.	%@ के लिए OpenStreetMap से संपर्क नहीं हो सका। Keepsky बाद में फिर कोशिश करेगा।
 Couldn't reach the server.	सर्वर तक नहीं पहुँच सके।
 Couldn't read that file.	वह फ़ाइल पढ़ी नहीं जा सकी।
 Couldn't read the calendar on this phone.	इस फ़ोन का कैलेंडर नहीं पढ़ा जा सका।
@@ -689,6 +700,7 @@ Followers	फ़ॉलोअर
 Following	फ़ॉलो किए गए
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	नक्शे पर आपकी उड़ानें, गेट, बेल्ट और कनेक्शन के साथ। एयरलाइन की बताई हर देरी, गेट बदलाव और रद्द होने के अलर्ट। आपका पासपोर्ट, और फ़ीड पढ़ना व उसमें पोस्ट करना।
 Follows you	आपको फ़ॉलो करते हैं
+Food and drink	खाना-पीना
 For 3 days before, go to bed and wake up 1 hour earlier each day.	पहले के 3 दिनों तक रोज़ 1 घंटा जल्दी सोएँ और जल्दी उठें।
 For 3 days before, go to bed and wake up 1 hour later each day.	पहले के 3 दिनों तक रोज़ 1 घंटा देर से सोएँ और देर से उठें।
 For You	आपके लिए
@@ -712,6 +724,8 @@ Full flight replays	उड़ानों के पूरे रीप्ले
 Gate	गेट
 Gate %@	गेट %@
 Gate %@ assigned	गेट %@ असाइन हुआ
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the airport.	गेट %@ OpenStreetMap पर नहीं है, इसलिए दूरी हवाई अड्डे के बीच से मापी गई है।
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the terminal.	गेट %@ OpenStreetMap पर नहीं है, इसलिए दूरी टर्मिनल के बीच से मापी गई है।
 Gate %@ → %@	गेट %@ → %@
 Gate %@. Departs %@.	गेट %@। %@ प्रस्थान।
 Gate Hopper	गेट हॉपर
@@ -721,8 +735,10 @@ Gate changes near departure, boarding, big delays, cancellations and diversions.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	आपकी सूची की हर उड़ान के गेट बदलाव, देरी, रद्द होना और उतरना। किसी एक उड़ान के अलर्ट उसके पेज पर कम कर सकते हैं।
 Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	गेट बदलाव, देरी, स्थिति और रिमाइंडर की अपनी-अपनी आवाज़ और वॉल्यूम फ़ोन की सेटिंग में है, और वहाँ उन्हें एक-एक करके बंद किया जा सकता है।
 Gate closed	गेट बंद
+Gate not published yet	गेट अभी प्रकाशित नहीं हुआ
 Gate, countdown and changes until you land.	उतरने तक गेट, काउंटडाउन और बदलाव।
 Gates	गेट
+Gates and places inside airports, Open Database License	हवाई अड्डों के भीतर गेट और जगहें, Open Database License
 Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	हवाई अड्डे के रास्ते में भी गेट और समय बदलते रहते हैं। ऐप बंद होने पर भी Keepsky जाँचता रहता है और आपको बताता है।
 Get ready to set off at %@ for %@.	%2$@ के लिए %1$@ बजे निकलने की तैयारी करें।
 Globe	ग्लोब
@@ -776,6 +792,7 @@ If you buy Premium, Google Play handles the payment. Keepsky never sees your car
 Ignored an update that didn't add up: %@. Kept the previous times.	एक असंगत अपडेट को अनदेखा किया गया: %@। पिछले समय बरकरार रखे गए।
 Import flights	उड़ानें इम्पोर्ट करें
 Import past flights (CSV)	पिछली उड़ानें इम्पोर्ट करें (CSV)
+In Terminal %@	टर्मिनल %@ में
 In short	संक्षेप में
 In the air	हवा में
 In the air now	अभी हवा में
@@ -867,10 +884,12 @@ Leave the aircraft	विमान से बाहर निकलें
 Leaves	प्रस्थान
 Leaves %@	%@ पर रवाना होगा
 Leaves the gate	गेट से निकलता है
+Leaving from %@	%@ से प्रस्थान
 Left an hour or more late.	एक घंटे या उससे ज़्यादा देर से रवाना हुई।
 Left late at night and flew more than 4 hours.	देर रात रवाना हुई और 4 घंटे से ज़्यादा उड़ी।
 Left side, heading east.	बाईं तरफ़, पूर्व की ओर जाते हुए।
 Left the gate	गेट से निकली
+Level %@	लेवल %@
 Level %@ of %@	स्तर %2$@ में से %1$@
 Levels	स्तर
 Light	हल्का
@@ -909,10 +928,12 @@ Look in your calendar	अपने कैलेंडर में खोजे�
 Look it up instead	इसके बजाय खोजें
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	अपने मैप ऐप में %@ का रास्ता देखें और लिखें कि कितना समय लगता है। Keepsky बताएगा कि कब निकलना है, उड़ान से पहले हवाई अड्डे पर %@ रखते हुए।
 Look##open	देखें
+Looking up %@ on OpenStreetMap…	OpenStreetMap पर %@ खोजा जा रहा है…
 Looks up %@ flight for live times.	%@ उड़ान का लाइव समय खोजता है।
 Looks up %@ flights for live times.	%@ उड़ानों का लाइव समय खोजता है।
 Lounge	लाउंज
 Lounge or food	लाउंज या खाना
+Lounges	लाउंज
 Low cloud	नीचे बादल
 Low cloud or poor visibility	नीचे बादल या कम दृश्यता
 Low confidence	कम विश्वास
@@ -1075,6 +1096,7 @@ Only urgent changes	सिर्फ़ ज़रूरी बदलाव
 Only when they land	केवल उतरने पर
 Only you can see this post until it's checked.	जाँच होने तक यह पोस्ट सिर्फ़ आपको दिखेगी।
 Open	खोलें
+Open 24 hours	24 घंटे खुला
 Open AeroDataBox	AeroDataBox खोलें
 Open Google Play	Google Play खोलें
 Open a file or picture	फ़ाइल या तस्वीर खोलें
@@ -1086,6 +1108,7 @@ Open terminal map	टर्मिनल का नक्शा खोलें
 Open the post	पोस्ट खोलें
 Open the profile	प्रोफ़ाइल खोलें
 Open. Outside: %@	खुला है। बाहर: %@
+OpenStreetMap has no lounges, food or other places mapped near the gates at %@ yet.	OpenStreetMap पर %@ के गेटों के पास अभी कोई लाउंज, खाना या अन्य जगह दर्ज नहीं है।
 Opened your link	आपका लिंक खोला
 Opens the next flight	अगली उड़ान खोलता है
 Operated as %@	%@ के रूप में संचालित
@@ -1117,6 +1140,9 @@ People to follow	फ़ॉलो करने लायक लोग
 People who follow this account show here.	इस खाते को फ़ॉलो करने वाले यहाँ दिखते हैं।
 People whose flights you follow	जिनकी उड़ानें आप फ़ॉलो करते हैं
 Personal	निजी
+Pharmacies	फ़ार्मेसी
+Pharmacy	फ़ार्मेसी
+Phone charging	फ़ोन चार्जिंग
 Photo	फ़ोटो
 Photo from %@	%@ की फ़ोटो
 Photograph a boarding pass	बोर्डिंग पास की फ़ोटो लें
@@ -1131,6 +1157,7 @@ Pick your name	अपना नाम चुनें
 Picking them up	उन्हें लेने जाना
 Pictures of the Earth by day and its lights at night	दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें
 Places	जगहें
+Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	जगहें © OpenStreetMap योगदानकर्ता। पैदल समय Keepsky का अपना अनुमान है।
 Plane %@ min late	विमान %@ मिनट देरी से
 Plane spotter at Changi on weekends.	सप्ताहांत में चांगी पर विमान देखती हूँ।
 Planes by registration	रजिस्ट्रेशन के अनुसार विमान
@@ -1154,6 +1181,7 @@ Posts from %@	%@ से पोस्ट करते हैं
 Posts from people who flew the routes in your Passport show here.	आपके पासपोर्ट के रूट पर उड़ान भरने वालों की पोस्ट यहाँ दिखती हैं।
 Posts from your airport	आपके हवाई अड्डे से पोस्ट करते हैं
 Posts you've seen before show here once they've loaded. Connect to see what's new.	पहले देखी गई पोस्ट लोड होने के बाद यहाँ दिखती हैं। नया देखने के लिए कनेक्ट करें।
+Prayer or quiet room	प्रार्थना या शांत कक्ष
 Premium	Premium
 Premium economy	प्रीमियम इकोनॉमी
 Premium is on	Premium चालू है
@@ -1180,6 +1208,7 @@ QR code	QR कोड
 QR code of the live page link	लाइव पेज लिंक का QR कोड
 QR code of your sync key	आपकी सिंक कुंजी का QR कोड
 Questions and deletion requests go to the developer at this address.	सवाल और डेटा हटाने के अनुरोध इस पते पर डेवलपर को भेजें।
+Quiet rooms	शांत कमरे
 Rain	बारिश
 Reach the gate 10 minutes or more ahead of schedule.	तय समय से 10 मिनट या ज़्यादा पहले गेट पर पहुँचें।
 Read on this phone only. Nothing is added until you tap Add.	सिर्फ़ इसी फ़ोन पर पढ़ा जाता है। जब तक आप जोड़ें पर टैप न करें, कुछ नहीं जुड़ता।
@@ -1263,6 +1292,7 @@ See %@'s profile	%@ की प्रोफ़ाइल देखें
 See Premium	Premium देखें
 See a delay coming	देरी पहले ही जानें
 See everyone's posts	सबकी पोस्ट देखें
+See everything near your gate	अपने गेट के पास सब कुछ देखें
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	अपनी दूरी, उड़ानें, देश और हवाई अड्डे मित्र के साथ देखें। हाँ कहने के लिए मित्र को Premium नहीं चाहिए।
 Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	प्रस्थान से %@ दिन पहले देखा गया। नया समय बुक किए गए समय के इतना करीब है कि कोई मुआवज़ा देय नहीं है।
 Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	प्रस्थान से %@ दिन पहले दिखा। 14 या ज़्यादा दिन पहले सूचना मिलने पर मुआवज़ा नहीं बनता।
@@ -1566,7 +1596,7 @@ To come	बाद में
 To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	फ़ीड को सुरक्षित रखने के लिए नई पोस्ट स्पैम और आपत्तिजनक शब्दों के लिए अपने-आप जाँची जा सकती हैं, रिपोर्ट की गई पोस्ट डेवलपर देखता है, और एक वैकल्पिक हेल्पर किराए के क्लाउड सर्वर पर नई फ़ोटो के थंबनेल बना सकता है। दुरुपयोग रोकने के लिए सर्वर हर IP पते और डिवाइस कुंजी से आए अनुरोध गिनता है और यह गिनती लगभग 2 दिन रखता है। सर्वर Cloudflare पर होस्ट है।
 To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	उड़ान खोजने के लिए Keepsky उसका नंबर और तारीख, हवाई अड्डे का कोड या विमान का पंजीकरण अपने सर्वर को भेजता है, सिर्फ़ इसी के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा।
 To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	कोई फ़्लाइट खोजने या फ़ॉलो करने के लिए ऐप उसका नंबर और तारीख, एयरपोर्ट कोड या विमान का रजिस्ट्रेशन Keepsky सर्वर को भेजता है, सिर्फ़ इसी काम के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा। वही बात पूछने वाले दूसरों के लिए वह जवाब ज़्यादा से ज़्यादा 7 दिन रखता है, बिना यह दर्ज किए कि किसने पूछा। वह गिनता है कि हर कुंजी और IP पता कितना पूछता है: रोज़ की गिनती लगभग 2 दिन बाद और महीने की गिनती महीना ख़त्म होने पर मिटती है।
-To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.	लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से पूछता है: मौसम और अमेरिका की देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; और सार्वजनिक छुट्टियों के लिए Nager.Date।
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays.	लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: मौसम और अमेरिकी देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।
 To the Moon and back	चाँद तक जाकर वापस
 Today	आज
 Today's trip	आज की यात्रा
@@ -1583,6 +1613,7 @@ Total at the airport	हवाई अड्डे पर कुल
 Touch and hold a flight	किसी उड़ान को दबाकर रखें
 Track it in Keepsky: 	Keepsky में ट्रैक करें: 
 Tracked with Keepsky	Keepsky से ट्रैक किया गया
+Train or walkway to gate %@	गेट %@ तक ट्रेन या चलता रास्ता
 Transfer security screening	ट्रांज़िट सुरक्षा जाँच
 Travel reason	यात्रा का कारण
 Travel to %@ (%@) and check in again	%@ (%@) जाएँ और दोबारा चेक-इन करें

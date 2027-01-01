@@ -28,6 +28,8 @@ sealed class Screen(val key: String) {
     data object EditProfile : Screen("edit-profile")
     data object Activity : Screen("activity")
     data object Airports : Screen("airports")
+    /** What is near your gates on this flight. */
+    data class Guide(val id: String) : Screen("guide/$id")
     data class AirportPage(val code: String) : Screen("airport/$code")
     data object Settings : Screen("settings")
     data object FlightData : Screen("settings/data")
@@ -79,6 +81,7 @@ sealed class Screen(val key: String) {
                 "trip" -> Trip(p.getOrNull(1) ?: return null)
                 "add" -> AddFlight
                 "airports" -> Airports
+                "guide" -> Guide(p.getOrNull(1) ?: return null)
                 "airport" -> AirportPage(p.getOrNull(1) ?: return null)
                 "import" -> ImportFlights
                 "post" -> Post(p.getOrNull(1) ?: return null)

@@ -122,6 +122,7 @@ import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.travel.GuideScreen
 import app.keepsky.ui.travel.ImportScreen
 import app.keepsky.ui.travel.TripPlanningScreen
 import kotlinx.coroutines.flow.StateFlow
@@ -333,6 +334,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Devices -> DevicesScreen(feed = feed, nav = nav)
         Screen.Blocked -> BlockedScreen(feed = feed, nav = nav)
         Screen.Server -> ServerScreen(flights = flights, feed = feed, nav = nav)
+        is Screen.Guide -> GuideScreen(screen.id, flights, nav)
         Screen.Airports -> AirportsScreen(flights, nav)
         is Screen.AirportPage -> AirportScreen(screen.code, flights, nav)
         Screen.About -> AboutScreen(version = version, nav = nav)

@@ -28,7 +28,7 @@ fun privacyPolicy(host: String = "keepsky.mahakf.xyz"): List<PolicyPart> = listO
         tr("Directions and events open in the map and calendar apps you have, under those apps' own policies."),
     )),
     PolicyPart(tr("Public services the app contacts"), listOf(
-        tr("To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays."),
+        tr("To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays."),
         tr("Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy."),
     )),
     PolicyPart(tr("The Keepsky server"), listOf(

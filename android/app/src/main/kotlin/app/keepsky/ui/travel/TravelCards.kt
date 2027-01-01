@@ -14,6 +14,7 @@ import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.flight.Trip
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.travel.AirportStop
 import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.PassengerRights
 import app.keepsky.core.travel.Phrasebook
@@ -67,6 +68,10 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
         if (!f.isSample && Duration.between(now, f.departure.best) < WEATHER_AHEAD) {
             item(key = "conditions") { ConditionsCard(f, now) }
             item(key = "outlook") { OutlookCard(f, now) }
+        }
+        if (!f.isSample && AirportStop.isNear(f, now)) item(key = "guide") {
+            val stops = stopsOf(f, Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles))
+            GuideCard(f, if (phase.hasDeparted) stops.drop(1) else stops, nav)
         }
         item(key = "arrival forecast") { ArrivalForecastCard(f, now) }
         item(key = "window side") { WindowSideCard(f) }

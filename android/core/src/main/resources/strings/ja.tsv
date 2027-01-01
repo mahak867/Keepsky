@@ -201,6 +201,11 @@ AM	午前
 About	情報
 About %@ days aloft	空の上で約%@日
 About %@ late	約%@遅れ
+About %@ min from gate %@ to gate %@, changing terminals	ゲート%2$@からゲート%3$@まで約%1$@分（ターミナル移動あり）
+About %@ min from gate %@ to gate %@, likely by train or walkway	ゲート%2$@からゲート%3$@まで約%1$@分（シャトルや動く歩道を使う見込み）
+About %@ min from security to gate %@, likely by train or walkway	保安検査場からゲート%2$@まで約%1$@分（シャトルや動く歩道を使う見込み）
+About %@ min walk from gate %@ to gate %@	ゲート%2$@からゲート%3$@まで徒歩約%1$@分
+About %@ min walk from security to gate %@	保安検査場からゲート%2$@まで徒歩約%1$@分
 About Keepsky	Keepskyについて
 Accept	承認
 Accept %@	%@を承認
@@ -257,6 +262,7 @@ Airport %@, %@ posts in the last day	空港 %@、過去1日の投稿%@件
 Airport cities and time zones, Open Database License	空港の都市名とタイムゾーン（Open Database License）
 Airport closure	空港閉鎖
 Airport conditions	空港の状況
+Airport guide	空港ガイド
 Airport routine	空港での流れ
 Airports	空港
 Airports missing: will look up by number	空港が不足しています：便名で検索します
@@ -314,6 +320,7 @@ Arrives %@ later than booked	予約より%@遅く到着
 Arrives %@ min early	%@分早く到着
 Arrives %@ min late	%@分遅れて到着
 Arrives on time	定刻に到着予定
+Arriving at %@	%@に到着
 Arriving from %@	%@から到着
 As on the phone	端末と同じ
 Ask %@	%@に依頼
@@ -342,6 +349,7 @@ Be kind, and careful	思いやりと注意を
 Be the first: post a photo from one of your flights.	最初の投稿をしよう：フライトの写真を投稿。
 Because %@ is delayed.	%@が遅れているためです。
 Because %@ now leaves earlier.	%@の出発が早まったためです。
+Before security	保安検査前
 Before that	その前
 Before the airline says so	航空会社の発表より先に
 Before you fly	出発の前に
@@ -386,6 +394,7 @@ Care while you wait	待機中のケア
 Cash refund if you don't fly	搭乗しない場合は現金で払い戻し
 Change from Terminal %@ to Terminal %@	ターミナル%1$@からターミナル%2$@へ移動
 Changes to this policy	このポリシーの変更
+Charging	充電
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	高度3万5000フィートで朝日を追いかけて。\n長距離便の写真、主に雲の上から。
 Chasing the sun	太陽を追いかけて
 Check %@'s departures for the next %@ hours.	%1$@の今後%2$@時間の出発便を確認します。
@@ -444,6 +453,7 @@ Complete a flight and you can share a sticker of your routes.	便を終えると
 Connect	接続
 Connect to see your friends.	友だちを表示するにはインターネットに接続してください。
 Connect with your friends	友だちとつながろう
+Connecting at %@	%@で乗り継ぎ
 Connection at %@	%@での乗り継ぎ
 Connections	乗り継ぎ
 Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	通信は暗号化され、アプリの鍵は端末の保護された領域に保存されます。
@@ -468,6 +478,7 @@ Couldn't load the posts.	投稿を読み込めませんでした。
 Couldn't load this	読み込めませんでした
 Couldn't load your devices.	デバイスを読み込めませんでした。
 Couldn't post	投稿できませんでした
+Couldn't reach OpenStreetMap for %@. Keepsky tries again later.	%@についてOpenStreetMapに接続できませんでした。後でもう一度試します。
 Couldn't reach the server.	サーバーに接続できませんでした。
 Couldn't read that file.	そのファイルを読み込めませんでした。
 Couldn't read the calendar on this phone.	この端末のカレンダーを読み取れませんでした。
@@ -689,6 +700,7 @@ Followers	フォロワー
 Following	フォロー中
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	搭乗口、ターンテーブル、乗り継ぎを含む、地図でのフライト追跡。航空会社が発表する遅延、ゲート変更、欠航の通知。パスポート、そしてフィードの閲覧と投稿。
 Follows you	フォローされています
+Food and drink	飲食
 For 3 days before, go to bed and wake up 1 hour earlier each day.	出発前の3日間は、毎日1時間ずつ早く寝て早く起きましょう。
 For 3 days before, go to bed and wake up 1 hour later each day.	出発前の3日間は、毎日1時間ずつ遅く寝て遅く起きましょう。
 For You	おすすめ
@@ -712,6 +724,8 @@ Full flight replays	フライトの完全なリプレイ
 Gate	ゲート
 Gate %@	ゲート%@
 Gate %@ assigned	ゲート%@に決定
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the airport.	ゲート%@はOpenStreetMapにないため、空港の中央から測っています。
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the terminal.	ゲート%@はOpenStreetMapにないため、ターミナルの中央から測っています。
 Gate %@ → %@	ゲート%@ → %@
 Gate %@. Departs %@.	ゲート%@。%@出発。
 Gate Hopper	ゲートホッパー
@@ -721,8 +735,10 @@ Gate changes near departure, boarding, big delays, cancellations and diversions.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	リストにある全フライトのゲート変更、遅延、欠航、着陸。フライトごとのページで個別に減らせます。
 Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	搭乗口の変更、遅延、運航状況、リマインダーは、端末の設定でそれぞれ音と音量を選べ、個別にオフにできます。
 Gate closed	ゲートクローズ
+Gate not published yet	ゲートはまだ公開されていません
 Gate, countdown and changes until you land.	着陸までゲート、カウントダウン、変更を表示します。
 Gates	ゲート
+Gates and places inside airports, Open Database License	空港内のゲートと場所、Open Database License
 Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	空港へ向かう間にも、搭乗口や時刻は変わります。アプリを閉じていてもKeepskyが確認を続け、お知らせします。
 Get ready to set off at %@ for %@.	%2$@に向けて%1$@に出発する準備を。
 Globe	地球儀
@@ -776,6 +792,7 @@ If you buy Premium, Google Play handles the payment. Keepsky never sees your car
 Ignored an update that didn't add up: %@. Kept the previous times.	辻褄の合わない更新を無視しました：%@。以前の時刻を維持しています。
 Import flights	フライトを取り込む
 Import past flights (CSV)	過去のフライトを取り込む（CSV）
+In Terminal %@	ターミナル%@内
 In short	概要
 In the air	上空
 In the air now	現在飛行中
@@ -867,10 +884,12 @@ Leave the aircraft	機体を降りる
 Leaves	出発
 Leaves %@	%@ 出発予定
 Leaves the gate	ゲートを出発
+Leaving from %@	%@から出発
 Left an hour or more late.	1時間以上遅れて出発しました。
 Left late at night and flew more than 4 hours.	深夜に出発し、4時間以上飛びました。
 Left side, heading east.	左側、東向きです。
 Left the gate	ゲートを出ました
+Level %@	%@階
 Level %@ of %@	レベル %1$@ / %2$@
 Levels	レベル
 Light	ライト
@@ -909,10 +928,12 @@ Look in your calendar	カレンダーを探す
 Look it up instead	代わりに検索する
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	地図アプリで%@までの行き方を調べ、所要時間を入力してください。出発前に空港で%@過ごせるように、出発する時刻をKeepskyが計算します。
 Look##open	見る
+Looking up %@ on OpenStreetMap…	OpenStreetMapで%@を検索中…
 Looks up %@ flight for live times.	%@便のリアルタイム時刻を検索します。
 Looks up %@ flights for live times.	%@便のリアルタイム時刻を検索します。
 Lounge	ラウンジ
 Lounge or food	ラウンジまたは食事
+Lounges	ラウンジ
 Low cloud	低い雲
 Low cloud or poor visibility	低い雲または視界不良
 Low confidence	信頼度：低
@@ -1075,6 +1096,7 @@ Only urgent changes	緊急の変更のみ
 Only when they land	着陸時のみ
 Only you can see this post until it's checked.	確認が終わるまで、この投稿はあなたにしか見えません。
 Open	開く
+Open 24 hours	24時間営業
 Open AeroDataBox	AeroDataBoxを開く
 Open Google Play	Google Playを開く
 Open a file or picture	ファイルまたは画像を開く
@@ -1086,6 +1108,7 @@ Open terminal map	ターミナルマップを開く
 Open the post	投稿を開く
 Open the profile	プロフィールを開く
 Open. Outside: %@	開いています。外：%@
+OpenStreetMap has no lounges, food or other places mapped near the gates at %@ yet.	OpenStreetMapには、%@のゲート付近のラウンジや飲食店などがまだ登録されていません。
 Opened your link	リンクを開きました
 Opens the next flight	次のフライトを開きます
 Operated as %@	%@として運航
@@ -1117,6 +1140,9 @@ People to follow	おすすめのユーザー
 People who follow this account show here.	このアカウントをフォローしている人がここに表示されます。
 People whose flights you follow	フライトをフォローしている人
 Personal	個人
+Pharmacies	薬局
+Pharmacy	薬局
+Phone charging	スマホ充電
 Photo	写真
 Photo from %@	%@の写真
 Photograph a boarding pass	搭乗券を撮影
@@ -1131,6 +1157,7 @@ Pick your name	名前を選ぶ
 Picking them up	迎え
 Pictures of the Earth by day and its lights at night	昼の地球と夜の明かりの写真
 Places	訪問先
+Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	場所 © OpenStreetMap協力者。徒歩時間はKeepskyの推定です。
 Plane %@ min late	機材は%@分遅れ
 Plane spotter at Changi on weekends.	週末はチャンギで飛行機ウォッチング。
 Planes by registration	機体記号別の飛行機
@@ -1154,6 +1181,7 @@ Posts from %@	%@ から投稿
 Posts from people who flew the routes in your Passport show here.	パスポートの路線を飛んだ人の投稿がここに表示されます。
 Posts from your airport	あなたの空港から投稿
 Posts you've seen before show here once they've loaded. Connect to see what's new.	一度読み込んだ投稿はここに表示されます。新しい投稿を見るには接続してください。
+Prayer or quiet room	礼拝室・静かな部屋
 Premium	Premium
 Premium economy	プレミアムエコノミー
 Premium is on	Premiumは有効です
@@ -1180,6 +1208,7 @@ QR code	QRコード
 QR code of the live page link	ライブページのリンクのQRコード
 QR code of your sync key	同期キーの QR コード
 Questions and deletion requests go to the developer at this address.	ご質問や削除のご依頼は、このアドレスで開発者にお送りください。
+Quiet rooms	静かな部屋
 Rain	雨
 Reach the gate 10 minutes or more ahead of schedule.	予定より10分以上早くゲートに到着しましょう。
 Read on this phone only. Nothing is added until you tap Add.	読み取りはこのスマートフォン上でのみ行われます。追加をタップするまで何も追加されません。
@@ -1263,6 +1292,7 @@ See %@'s profile	%@のプロフィールを見る
 See Premium	Premiumを見る
 See a delay coming	遅延を先読み
 See everyone's posts	みんなの投稿を見る
+See everything near your gate	ゲート近くのすべてを見る
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	距離、フライト数、国、空港を友だちと並べて見られます。友だちが承認するのにPremiumは不要です。
 Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	出発の%@日前に確認しました。新しい時刻は予約時刻に近いため、補償の対象になりません。
 Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	出発の%@日前に確認。14日以上前の通知なら補償はありません。
@@ -1566,7 +1596,7 @@ To come	未定
 To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	フィードを安全に保つため、新しい投稿はスパムや不快な言葉がないか自動でチェックされることがあり、報告された投稿は開発者が確認します。また、任意の補助プログラムがレンタルのクラウドサーバー上で新しい写真のサムネイルを作ることがあります。不正利用を防ぐため、サーバーはIPアドレスとデバイスのキーごとにリクエスト数を数え、その記録は約2日間保存します。サーバーはCloudflare上で運用されています。
 To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	フライトを検索するとき、Keepskyは便名と日付、空港コード、または機体番号を、このためだけに作ったランダムなキーとともに自社サーバーへ送ります。サーバーがAeroDataBoxに問い合わせ、誰が尋ねたかは伝わりません。
 To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	フライトの検索や追跡のため、アプリは便名と日付、空港コード、または機体の登録記号を、この目的だけのランダムなキーとともにKeepskyサーバーに送ります。サーバーはAeroDataBoxに問い合わせますが、誰が尋ねたかは伝わりません。同じ内容を尋ねる人のために回答を最長7日間保存し、誰が尋ねたかは記録しません。キーとIPアドレスごとに利用量を数え、日ごとの記録は約2日後、月ごとの記録は月末に削除します。
-To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.	ライブデータを表示するため、Keepskyは端末から直接次のサービスに問い合わせます。天気と米国の遅延はNOAAとFAA、着陸時の天気はOpen-Meteo、祝日はNager.Dateです。
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays.	ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。天気と米国の遅延情報にはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。
 To the Moon and back	月まで往復
 Today	今日
 Today's trip	今日の旅程
@@ -1583,6 +1613,7 @@ Total at the airport	空港での合計
 Touch and hold a flight	フライトを長押し
 Track it in Keepsky: 	Keepskyで追跡：
 Tracked with Keepsky	Keepskyで追跡中
+Train or walkway to gate %@	%@番ゲートまで電車または動く歩道
 Transfer security screening	乗り継ぎ保安検査
 Travel reason	旅行の目的
 Travel to %@ (%@) and check in again	%@（%@）へ移動し、再度チェックインしてください

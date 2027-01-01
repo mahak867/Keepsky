@@ -201,6 +201,11 @@ AM	上午
 About	关于
 About %@ days aloft	在空中约 %@ 天
 About %@ late	约延误%@
+About %@ min from gate %@ to gate %@, changing terminals	从%2$@号登机口到%3$@号登机口约%1$@分钟，需换航站楼
+About %@ min from gate %@ to gate %@, likely by train or walkway	从%2$@号登机口到%3$@号登机口约%1$@分钟，可能需乘捷运或自动步道
+About %@ min from security to gate %@, likely by train or walkway	从安检到%2$@号登机口约%1$@分钟，可能需乘捷运或自动步道
+About %@ min walk from gate %@ to gate %@	从%2$@号登机口步行到%3$@号登机口约%1$@分钟
+About %@ min walk from security to gate %@	从安检步行到%2$@号登机口约%1$@分钟
 About Keepsky	关于 Keepsky
 Accept	接受
 Accept %@	接受 %@
@@ -257,6 +262,7 @@ Airport %@, %@ posts in the last day	机场 %@，过去一天 %@ 条帖子
 Airport cities and time zones, Open Database License	机场城市和时区，Open Database License
 Airport closure	机场关闭
 Airport conditions	机场状况
+Airport guide	机场指南
 Airport routine	机场流程
 Airports	机场
 Airports missing: will look up by number	缺少机场：将按航班号查询
@@ -314,6 +320,7 @@ Arrives %@ later than booked	比预订晚 %@ 到达
 Arrives %@ min early	提前 %@ 分钟到达
 Arrives %@ min late	晚 %@ 分钟到达
 Arrives on time	准点到达
+Arriving at %@	抵达%@
 Arriving from %@	来自%@
 As on the phone	与手机一致
 Ask %@	邀请 %@
@@ -342,6 +349,7 @@ Be kind, and careful	友善，也要谨慎
 Be the first: post a photo from one of your flights.	来发第一条吧：发布你某次航班的照片。
 Because %@ is delayed.	因为%@延误。
 Because %@ now leaves earlier.	因为%@提前出发。
+Before security	安检前
 Before that	在此之前
 Before the airline says so	早于航空公司通知
 Before you fly	出发前
@@ -386,6 +394,7 @@ Care while you wait	等待期间的照顾
 Cash refund if you don't fly	不乘机可获现金退款
 Change from Terminal %@ to Terminal %@	从%1$@航站楼转到%2$@航站楼
 Changes to this policy	本政策的变更
+Charging	充电
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	在 35,000 英尺追逐日出。\n长途航班照片，多半在云层之上。
 Chasing the sun	追逐太阳
 Check %@'s departures for the next %@ hours.	查看%1$@未来 %2$@ 小时的出发航班。
@@ -444,6 +453,7 @@ Complete a flight and you can share a sticker of your routes.	完成一次飞行
 Connect	连接
 Connect to see your friends.	请联网查看好友。
 Connect with your friends	和好友建立联系
+Connecting at %@	在%@转机
 Connection at %@	在%@中转
 Connections	转机
 Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	连接均已加密，应用自身的密钥保存在手机的受保护存储中。
@@ -468,6 +478,7 @@ Couldn't load the posts.	无法加载帖子。
 Couldn't load this	无法加载
 Couldn't load your devices.	无法加载你的设备。
 Couldn't post	无法发布
+Couldn't reach OpenStreetMap for %@. Keepsky tries again later.	无法连接 OpenStreetMap 获取%@的信息。Keepsky 稍后会再试。
 Couldn't reach the server.	无法连接到服务器。
 Couldn't read that file.	无法读取该文件。
 Couldn't read the calendar on this phone.	无法读取本机的日历。
@@ -689,6 +700,7 @@ Followers	粉丝
 Following	关注
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	在地图上跟踪你的航班，包括登机口、行李转盘和转机。航空公司公布的每次延误、登机口变更和取消都会提醒。你的护照，以及浏览和发布动态。
 Follows you	关注了你
+Food and drink	餐饮
 For 3 days before, go to bed and wake up 1 hour earlier each day.	出发前 3 天，每天提前 1 小时睡觉、提前 1 小时起床。
 For 3 days before, go to bed and wake up 1 hour later each day.	出发前 3 天，每天推迟 1 小时睡觉、推迟 1 小时起床。
 For You	为你推荐
@@ -712,6 +724,8 @@ Full flight replays	完整的航班回放
 Gate	登机口
 Gate %@	登机口 %@
 Gate %@ assigned	已分配登机口 %@
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the airport.	OpenStreetMap 上没有%@号登机口，因此步行距离从机场中部算起。
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the terminal.	OpenStreetMap 上没有%@号登机口，因此步行距离从航站楼中部算起。
 Gate %@ → %@	登机口 %@ → %@
 Gate %@. Departs %@.	登机口%@。%@出发。
 Gate Hopper	登机口旅人
@@ -721,8 +735,10 @@ Gate changes near departure, boarding, big delays, cancellations and diversions.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	列表中每个航班的登机口变更、延误、取消和降落。你可以在单个航班的页面上减少它的提醒。
 Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	登机口变更、延误、状态和提醒在手机设置中各有声音和音量，并可在那里逐项关闭。
 Gate closed	登机口已关闭
+Gate not published yet	登机口尚未公布
 Gate, countdown and changes until you land.	直到降落前的登机口、倒计时和变更。
 Gates	登机口
+Gates and places inside airports, Open Database License	机场内的登机口和场所，Open Database License
 Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	在你前往机场的途中，登机口和时间可能会变。即使应用已关闭，Keepsky 也会持续检查并通知你。
 Get ready to set off at %@ for %@.	准备在 %1$@ 出发，搭乘 %2$@。
 Globe	地球仪
@@ -776,6 +792,7 @@ If you buy Premium, Google Play handles the payment. Keepsky never sees your car
 Ignored an update that didn't add up: %@. Kept the previous times.	已忽略一条不合理的更新：%@。保留了之前的时间。
 Import flights	导入航班
 Import past flights (CSV)	导入过去的航班（CSV）
+In Terminal %@	在%@号航站楼
 In short	简而言之
 In the air	空中
 In the air now	正在飞行
@@ -867,10 +884,12 @@ Leave the aircraft	离开飞机
 Leaves	出发
 Leaves %@	%@ 出发（预计）
 Leaves the gate	离开登机口
+Leaving from %@	从%@出发
 Left an hour or more late.	晚点一小时或更久起飞。
 Left late at night and flew more than 4 hours.	深夜出发，飞行超过 4 小时。
 Left side, heading east.	左侧，向东飞。
 Left the gate	已推出登机口
+Level %@	%@层
 Level %@ of %@	等级 %1$@ / %2$@
 Levels	等级
 Light	浅色
@@ -909,10 +928,12 @@ Look in your calendar	在日历中查找
 Look it up instead	改为查询
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。
 Look##open	查看
+Looking up %@ on OpenStreetMap…	正在 OpenStreetMap 上查找%@…
 Looks up %@ flight for live times.	将查询 %@ 个航班的实时时间。
 Looks up %@ flights for live times.	将查询 %@ 个航班的实时时间。
 Lounge	贵宾厅
 Lounge or food	贵宾厅或用餐
+Lounges	休息室
 Low cloud	低云
 Low cloud or poor visibility	低云或能见度差
 Low confidence	置信度低
@@ -1075,6 +1096,7 @@ Only urgent changes	仅紧急变更
 Only when they land	仅在降落时
 Only you can see this post until it's checked.	审核完成前只有你能看到这条帖子。
 Open	打开
+Open 24 hours	24 小时营业
 Open AeroDataBox	打开 AeroDataBox
 Open Google Play	打开 Google Play
 Open a file or picture	打开文件或图片
@@ -1086,6 +1108,7 @@ Open terminal map	打开航站楼地图
 Open the post	打开帖子
 Open the profile	打开个人资料
 Open. Outside: %@	已打开。窗外：%@
+OpenStreetMap has no lounges, food or other places mapped near the gates at %@ yet.	OpenStreetMap 上尚未标出%@登机口附近的休息室、餐饮或其他地点。
 Opened your link	打开了你的链接
 Opens the next flight	打开下一个航班
 Operated as %@	以%@执飞
@@ -1117,6 +1140,9 @@ People to follow	推荐关注
 People who follow this account show here.	关注此账号的人会显示在这里。
 People whose flights you follow	你关注其航班的人
 Personal	个人
+Pharmacies	药店
+Pharmacy	药店
+Phone charging	手机充电
 Photo	照片
 Photo from %@	%@ 的照片
 Photograph a boarding pass	拍摄登机牌
@@ -1131,6 +1157,7 @@ Pick your name	选择你的名字
 Picking them up	接人
 Pictures of the Earth by day and its lights at night	白天的地球与夜间灯光的图像
 Places	地点
+Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	场所 © OpenStreetMap 贡献者。步行时间为 Keepsky 自行估算。
 Plane %@ min late	飞机晚点 %@ 分钟
 Plane spotter at Changi on weekends.	周末在樟宜拍飞机。
 Planes by registration	按注册号统计的飞机
@@ -1154,6 +1181,7 @@ Posts from %@	从 %@ 发帖
 Posts from people who flew the routes in your Passport show here.	飞过你护照中航线的人的帖子会显示在这里。
 Posts from your airport	从你的机场发帖
 Posts you've seen before show here once they've loaded. Connect to see what's new.	看过的帖子加载后会显示在这里。联网后可查看新内容。
+Prayer or quiet room	祈祷室或安静室
 Premium	Premium
 Premium economy	超级经济舱
 Premium is on	Premium 已开启
@@ -1180,6 +1208,7 @@ QR code	二维码
 QR code of the live page link	实时页面链接的二维码
 QR code of your sync key	你的同步密钥二维码
 Questions and deletion requests go to the developer at this address.	如有疑问或删除请求，请发送至开发者的这个地址。
+Quiet rooms	安静室
 Rain	雨
 Reach the gate 10 minutes or more ahead of schedule.	比计划提前10分钟或更多到达登机口。
 Read on this phone only. Nothing is added until you tap Add.	仅在这部手机上读取。点“添加”之前不会添加任何内容。
@@ -1263,6 +1292,7 @@ See %@'s profile	查看 %@ 的个人资料
 See Premium	查看 Premium
 See a delay coming	提前预知延误
 See everyone's posts	查看所有人的帖子
+See everything near your gate	查看登机口附近的所有场所
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	将你的距离、航班、国家和机场与好友并排查看。好友同意时不需要 Premium。
 Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	于出发前%@天发现。新时刻与预订时刻相近，无需赔偿。
 Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	出发前 %@ 天发现。提前 14 天或以上通知的，不需赔偿。
@@ -1566,7 +1596,7 @@ To come	待公布
 To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	为保障动态安全，新帖子可能会被自动检查是否含有垃圾信息和冒犯性词语，被举报的帖子由开发者审核，一个可选的辅助程序可能会在租用的云服务器上为新照片生成缩略图。为防止滥用，服务器会按 IP 地址和设备密钥统计请求次数，这些计数保留约 2 天。服务器托管在 Cloudflare 上。
 To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	查询航班时，Keepsky 会把航班号和日期、机场代码或飞机注册号发送到自己的服务器，并附上仅为此生成的随机密钥。服务器再向 AeroDataBox 查询，后者不会知道是谁在查询。
 To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	为查询或关注航班，App 会把航班号和日期、机场代码或飞机注册号发送给 Keepsky 服务器，并附上仅用于此目的的随机密钥。服务器会向 AeroDataBox 查询，对方不知道是谁在查询。服务器最多保留答案 7 天，供查询相同内容的其他人使用，不记录是谁查询的。它会统计每个密钥和 IP 地址的查询量：每日计数约 2 天后删除，每月计数在月底删除。
-To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.	为显示实时数据，Keepsky 会直接从您的设备访问以下服务：NOAA 和 FAA（天气和美国延误）、Open-Meteo（降落时的天气）以及 Nager.Date（公共假日）。
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays.	为显示实时数据，Keepsky 会从你的设备直接连接以下服务：NOAA 和 FAA（天气和美国延误）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。
 To the Moon and back	往返月球
 Today	今天
 Today's trip	今日行程
@@ -1583,6 +1613,7 @@ Total at the airport	机场总用时
 Touch and hold a flight	长按航班
 Track it in Keepsky: 	在 Keepsky 中跟踪：
 Tracked with Keepsky	通过 Keepsky 跟踪
+Train or walkway to gate %@	乘捷运或自动步道前往%@号登机口
 Transfer security screening	中转安检
 Travel reason	出行目的
 Travel to %@ (%@) and check in again	前往%@（%@）并重新值机

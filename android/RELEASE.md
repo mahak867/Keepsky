@@ -133,6 +133,8 @@ crash reporting.
 
 - **Shared** with other companies: **No**. AeroDataBox gets a flight's number and date from your server, and nothing about the
   person.
+- The phone asks a public OpenStreetMap server (`overpass.private.coffee`) for the gates and places at an airport, in the week before
+  a flight, once a week at most. It sees the airport's place on the map and the phone's internet address.
 - The phone asks weather services about the airports of the flights on its list (an airport code or its place on the map). They
   see the phone's internet address, as any website does, and nothing about the flight or the person.
 - **Calendar permission** (`READ_CALENDAR`): asked only when someone taps "Look in your calendar" on the import screen. The
