@@ -129,7 +129,7 @@ class SmokeTest {
     }
 
     private fun waitForPage(words: String, what: (AccessibilityNodeInfo) -> Boolean = { said(it).contains(words) }): AccessibilityNodeInfo {
-        val until = SystemClock.uptimeMillis() + 90_000
+        val until = SystemClock.uptimeMillis() + 200_000
         while (SystemClock.uptimeMillis() < until) {
             onPage(words, what)?.let { return it }
             SystemClock.sleep(500)

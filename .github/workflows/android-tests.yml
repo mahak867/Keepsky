@@ -115,6 +115,7 @@ jobs:
       - name: Print the sky's pictures into the log
         if: ${{ !cancelled() }}
         run: |
+          grep -aE "chromium|cr_|WebView|GL|ANR|KeepskyWalk" out/logcat.txt | tail -60 | cut -c1-300 || true
           python3 -m pip install -q --disable-pip-version-check pillow
           python3 - <<'PY'
           import base64, glob, io

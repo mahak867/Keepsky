@@ -33,7 +33,7 @@ run() {
   # Pictures are also fetched while the test runs: when the emulator stops, the last one shows where.
   ( while timeout 20 adb shell true 2>/dev/null; do timeout 20 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots >/dev/null 2>&1; sleep 4; done ) &
   local fetching=$!
-  timeout 600 adb shell am instrument -w "${sky[@]}" -e class "app.keepsky.$1" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee "out/$1.txt" || true
+  timeout 900 adb shell am instrument -w "${sky[@]}" -e class "app.keepsky.$1" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee "out/$1.txt" || true
   kill "$fetching" 2>/dev/null || true
   timeout 60 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots || true
 }

@@ -15,10 +15,15 @@ class Site(http.server.SimpleHTTPRequestHandler):
             self.path = "/index.html"
         return super().send_head()
 
-    def log_message(self, *args):
-        pass
+    def log_message(self, what, *args):
+        print("web:", what % args, flush=True)
+
+
+class Server(http.server.ThreadingHTTPServer):
+    # A page asks for dozens of things at once, and five in line is the default.
+    request_queue_size = 128
 
 
 folder = pathlib.Path(sys.argv[1]).resolve()
 assert (folder / "index.html").is_file(), f"no website in {folder}"
-http.server.ThreadingHTTPServer(("127.0.0.1", int((sys.argv[2:] or ["8098"])[0])), functools.partial(Site, directory=str(folder))).serve_forever()
+Server(("127.0.0.1", int((sys.argv[2:] or ["8098"])[0])), functools.partial(Site, directory=str(folder))).serve_forever()
