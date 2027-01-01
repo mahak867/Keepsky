@@ -159,6 +159,8 @@ fun FlightPane(
     // The window heads the page and the map is a button away. Beside the list, the map stays and the window is a card.
     var showsMap by rememberSaveable(f.id) { mutableStateOf(false) }
     val opening by rememberOpening(f.id)
+    val weather = rememberMapWeather(f, now)
+    var noWeather by rememberSaveable { mutableStateOf(false) }
     val light = remember(f, now) { WindowLight.of(f, now) }
 
     // The globe draws past its own edges, and a list may be beside this.
@@ -175,6 +177,7 @@ fun FlightPane(
             if (window) { WindowBackdrop(f, now, covered.calculateBottomPadding(), { opening }); return@MapSheet }
             val scene = remember(f, now) { flightScene(listOf(f), f, now) }
             Globe(globe, scene, tr("Map of %@", routeName(f)), now, Modifier.fillMaxSize(), covered)
+            if (weather != null && !noWeather) MapWeatherPane(weather, Modifier.fillMaxSize())
         },
         bar = {
             Row(Modifier.fillMaxWidth().padding(Space.xs), horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalAlignment = Alignment.CenterVertically) {
@@ -184,6 +187,7 @@ fun FlightPane(
                 if (feedAvailable && !f.isFriend) IconTap(Icons.Rounded.AddAPhoto, tr("Post to feed"), { nav.open(Screen.NewPost(f.id)) }, onMap = true)
                 IconTap(Icons.Rounded.Share, tr("Share flight"), { device.shareText(shareMessage(f, now, pages.page(f.id, now), state.settings.displayName)) }, onMap = true)
             }
+            if (weather != null && !window) MapWeatherChip(weather, now, noWeather, { noWeather = !noWeather; device.tap() }, Modifier.padding(start = Space.m, top = Space.touch + Space.m, end = Space.m))
             if (fits) IconTap(
                 if (showsMap) Icons.Rounded.WbTwilight else Icons.Rounded.Map, tr(if (showsMap) "Show the window" else "Show the map"), { showsMap = !showsMap; device.tap() },
                 Modifier.align(Alignment.BottomStart).padding(start = Space.s, bottom = this@BoxWithConstraints.maxHeight * DETAILS_SHARE + Space.xs), onMap = true,
