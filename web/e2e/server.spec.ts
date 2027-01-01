@@ -50,7 +50,7 @@ test("posts a photo and someone else likes and comments on it", async ({ page, b
   await expect(card).toBeVisible();
   // The photo really loads, from this site's own address.
   await expect.poll(() => card.locator("img").last().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
-  await other.evaluate(() => { const s = JSON.parse(localStorage.getItem("contrail.settings") ?? "{}"); localStorage.setItem("contrail.settings", JSON.stringify({ ...s, feedRules: 1 })); });
+  await other.evaluate(() => { const s = JSON.parse(localStorage.getItem("contrail.settings") ?? "{}"); localStorage.setItem("contrail.settings", JSON.stringify({ ...s, feedRules: 2 })); });
   await other.reload();
   await other.getByRole("radio", { name: "Everyone" }).click();
   await card.getByRole("button", { name: /like/i }).first().click();

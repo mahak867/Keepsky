@@ -138,7 +138,7 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
     // A picture shows what most people get: 3D and glass. The plain sky page is the one for a device without a graphics card.
     if (name !== "10-sky") await with3D(p);
-    await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "system" })); localStorage.setItem("contrail.theme", "system"); });
+    await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 2, theme: "system" })); localStorage.setItem("contrail.theme", "system"); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
     await expect(p.locator("main h1").first()).toBeAttached();
     await p.waitForTimeout(1500);
@@ -203,7 +203,7 @@ if (only.test("41-dock-film")) test("41-dock-film", async () => {
   test.setTimeout(240_000);
   const b = await chromium.launch(), c = await b.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 430, height: 760 }, deviceScaleFactor: 2, colorScheme: "dark", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" });
   const p = await c.newPage(); await stubFeed(p, true);
-  await p.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })));
+  await p.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 2 })));
   await p.goto("/feed"); await real(p); await p.locator(".feed-photo.shown").first().waitFor();
   await p.evaluate(() => {
     const held = new WeakSet<Animation>(), w = window as unknown as { step: (ms: number) => void };
