@@ -179,6 +179,12 @@ object Fmt {
     fun number(value: Double, digits: Int = 0, locale: Locale = Languages.locale): String =
         NumberFormat.getNumberInstance(locale).apply { minimumFractionDigits = digits; maximumFractionDigits = digits }.format(value)
 
+    /** "12°C", or "54°F" in the few countries that say it that way. */
+    fun temperature(celsius: Double, country: String = Locale.getDefault().country): String =
+        if (country in FAHRENHEIT) "${(celsius * 9 / 5 + 32).roundToInt()}°F" else "${celsius.roundToInt()}°C"
+
+    private val FAHRENHEIT = setOf("US", "BS", "BZ", "KY", "LR", "FM", "MH", "PW", "PR", "GU", "VI")
+
     /** "5,540 km" or "3,442 mi". */
     fun distance(km: Double, miles: Boolean, locale: Locale = Languages.locale): String =
         if (miles) tr("%@ mi", number(km / 1.609344, locale = locale)) else tr("%@ km", number(km, locale = locale))

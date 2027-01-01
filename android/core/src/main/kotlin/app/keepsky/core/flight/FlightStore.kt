@@ -22,6 +22,8 @@ import app.keepsky.core.store.Clock
 import app.keepsky.core.store.Connectivity
 import app.keepsky.core.store.FileStore
 import app.keepsky.core.store.SecretStore
+import app.keepsky.core.weather.Skies
+import app.keepsky.core.weather.isAmerican
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
@@ -64,6 +66,7 @@ class FlightStore(
     private val server: (Settings) -> String?,
     private val source: (server: String) -> FlightDataSource,
     private val positionSource: PositionSource? = null,
+    private val skies: Skies? = null,
     private val isEarlyWarningsUnlocked: () -> Boolean = { true },
     /** Shows alerts that come up while the app is open. */
     private val onAlerts: (List<Alert>) -> Unit = {},
@@ -577,7 +580,8 @@ class FlightStore(
             // The flight itself is up to date, so only the limit matters: nothing else should be asked for.
             problem = inbound.problem?.takeIf { it.kind == FlightProblem.Kind.OverLimit }
         }
-        return Answer(next.copy(forecast = DelayPredictor.forecast(next, now)), problem)
+        val around = skies?.let { DelayPredictor.Around(it.weather(next.departure.airport), it.weather(next.arrival.airport), if (next.departure.airport.isAmerican || next.arrival.airport.isAmerican) it.holds() else null) } ?: DelayPredictor.Around()
+        return Answer(next.copy(forecast = DelayPredictor.forecast(next, now, around)), problem)
     }
 
     /** Puts the checked flight back, unless you removed it meanwhile, and says what to tell you about it. */

@@ -50,6 +50,11 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     if (f.isTrouble) return
     if (phase < FlightPhase.Landed) {
+        // Nobody reports on a made-up flight's day.
+        if (!f.isSample && Duration.between(now, f.departure.best) < WEATHER_AHEAD) {
+            item(key = "conditions") { ConditionsCard(f, now) }
+            item(key = "outlook") { OutlookCard(f, now) }
+        }
         item(key = "arrival forecast") { ArrivalForecastCard(f, now) }
         item(key = "window side") { WindowSideCard(f) }
         item(key = "on arrival") { ArrivalCard(f) }
@@ -59,6 +64,9 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     if (phase < FlightPhase.TaxiOut) item(key = "calendar") { CalendarButton(f, now) }
     item(key = "footprint") { FootprintCard(f, state.settings.useMiles) }
 }
+
+/** Further ahead, today's weather says nothing about your day. */
+private val WEATHER_AHEAD: Duration = Duration.ofHours(48)
 
 private val Flight.isTrouble get() = phase == FlightPhase.Cancelled || phase == FlightPhase.Diverted
 

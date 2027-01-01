@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -53,6 +54,7 @@ import java.time.Instant
 import kotlin.math.abs
 
 /** Light or dark where you land, and what the change of clock does to you. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ArrivalCard(f: Flight, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
@@ -76,8 +78,8 @@ fun ArrivalCard(f: Flight, modifier: Modifier = Modifier) {
         Hairline()
         val hours = Fmt.number(abs(lag.shiftHours), if (lag.shiftHours % 1 == 0.0) 0 else 1)
         val shift = if (abs(lag.shiftHours) < 0.5) tr("Same time zone") else tr("%@ h · %@", (if (lag.shiftHours > 0) "+" else "−") + hours, lag.direction)
-        Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(Space.m)) {
-            Text(tr("Jet lag"), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = c.ink)
+        FlowRow(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, Arrangement.SpaceBetween) {
+            Text(tr("Jet lag"), style = MaterialTheme.typography.bodyLarge, color = c.ink)
             Text(shift, style = Keepsky.type.small, color = c.ink)
         }
         if (lag.recoveryDays > 0) Text(trCount(lag.recoveryDays, "Expect about %@ day to adjust.", "Expect about %@ days to adjust."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
@@ -85,6 +87,7 @@ fun ArrivalCard(f: Flight, modifier: Modifier = Modifier) {
             Text("•", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.bodyMedium, color = c.route)
             Text(t, style = MaterialTheme.typography.bodyMedium, color = c.ink)
         }
+        LandingWeather(f)
     }
 }
 

@@ -13,6 +13,10 @@ list. For the Android app:
 - **AeroDataBox** (times, gates, delays) is asked by Keepsky's server with your one plan (`../backend/src/lookup.ts`). The key
   stays there and is never in the app. Until the server has it, the app says that flight lookups aren't on yet. Get their
   word that one plan may serve everyone who uses the app.
+- **Open-Meteo** (the hours around landing) is free only for apps that sell nothing, no subscriptions included. A build with
+  plan products set (`PRODUCT_MONTHLY`, `PRODUCT_YEARLY`) doesn't ask it, and the strip isn't there. To keep it, take their
+  paid plan.
+- **Airport weather and FAA holds** come from the US government's own services, public domain.
 - **OpenSky** isn't used by the Android app. Its free access is not for an app that takes payments.
 
 ## 1. Your account
@@ -129,6 +133,8 @@ crash reporting.
 
 - **Shared** with other companies: **No**. AeroDataBox gets a flight's number and date from your server, and nothing about the
   person.
+- The phone asks weather services about the airports of the flights on its list (an airport code or its place on the map). They
+  see the phone's internet address, as any website does, and nothing about the flight or the person.
 - **Not collected, because it stays on the phone**: the list of flights with its times, seats, booking codes, notes and settings.
   Backup is off, so they aren't copied to Google either. Deleting the app deletes them.
 - The server counts requests by internet address to stop abuse and forgets the counts within two days. Your privacy policy

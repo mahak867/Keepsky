@@ -35,6 +35,7 @@
 %@ delayed %@ min	%@ %@ मिनट देरी से
 %@ diverted	%@ को डायवर्ट किया गया
 %@ diverted to %@	%@ को %@ की ओर डायवर्ट किया गया
+%@ doesn't publish a forecast.	%@ कोई पूर्वानुमान प्रकाशित नहीं करता।
 %@ early	%@ जल्दी
 %@ flight	%@ उड़ान
 %@ flight couldn't be found. Check the number and the day, or add it by hand.	%@ उड़ान नहीं मिली। नंबर और दिन जाँचें, या उसे हाथ से जोड़ें।
@@ -43,6 +44,7 @@
 %@ flights couldn't be found. Check the numbers and the days, or add them by hand.	%@ उड़ानें नहीं मिलीं। नंबर और दिन जाँचें, या उन्हें हाथ से जोड़ें।
 %@ flights shared	%@ उड़ानें साझा की गईं
 %@ flown	%@ उड़ान
+%@ forecast around %@: %@.	%1$@ का %2$@ के आसपास का पूर्वानुमान: %3$@।
 %@ ft	%@ फ़ुट
 %@ gate now %@	%@ का गेट अब %@
 %@ h · %@	%@ घंटे · %@
@@ -121,6 +123,7 @@
 %@ update	%@ अपडेट
 %@ visit	%@ बार
 %@ visits	%@ बार
+%@ weather: %@.	%@ का मौसम: %@।
 %@ year	%@ वर्ष
 %@ years	%@ वर्ष
 %@ · Checked %@	%@ · %@ जाँचा
@@ -131,13 +134,18 @@
 %@, %@ minutes less	%@, %@ मिनट कम
 %@, %@ minutes more	%@, %@ मिनट ज़्यादा
 %@, %@ to %@	%@, %@ से %@
+%@, %@% chance	%1$@, %2$@% संभावना
+%@, at times	%@, बीच-बीच में
 %@, departs %@	%1$@, प्रस्थान %2$@
 %@, departs %@.	%@, %@ पर प्रस्थान।
 %@, from its speed and distance	%@, इसकी गति और दूरी से
+%@, possible	%@, संभव
 %@, sample	%@, नमूना
 %@: %@	%@: %@
 %@: %@ %@, you %@	%@: %@ %@, आप %@
 %@: %@ hours in the air. %@.	%@: %@ घंटे हवा में। %@।
+%@: %@, %@	%1$@: %2$@, %3$@
+%@: %@, %@, %@% chance of rain	%1$@: %2$@, %3$@, बारिश की %4$@% संभावना
 %@: you flew %@. %@.	%@: आपने %@ उड़ान भरी। %@।
 %@: your longest flight was %@ to %@. %@.	%@: आपकी सबसे लंबी उड़ान %@ से %@ थी। %@।
 %@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@: आपकी सबसे ज़्यादा देरी वाली उड़ान %3$@ से %4$@ की %2$@ थी, %5$@ देर से।
@@ -235,6 +243,8 @@ Airlines often publish a flight's details only a few days ahead. Try again close
 Airlines usually offer another flight or your money back. Their app is often the fastest way to choose.	एयरलाइनें आम तौर पर दूसरी उड़ान या आपके पैसे वापस देती हैं। चुनने का सबसे तेज़ तरीका अक्सर उनका ऐप होता है।
 Airport %@, %@ posts in the last day	हवाई अड्डा %@, पिछले एक दिन में %@ पोस्ट
 Airport cities and time zones, Open Database License	हवाई अड्डों के शहर और समय क्षेत्र, Open Database License
+Airport closure	हवाई अड्डा बंद
+Airport conditions	हवाई अड्डे की स्थिति
 Airport routine	हवाई अड्डे की दिनचर्या
 Airports	हवाई अड्डे
 Airports missing: will look up by number	हवाई अड्डे नहीं मिले: नंबर से खोजा जाएगा
@@ -268,10 +278,12 @@ Anyone with the link can follow %@ in a web browser, without the app.	लिं�
 Appearance	दिखावट
 Approaching	नज़दीक आ रहा है
 Arrival	आगमन
+Arrival delays	आगमन में देरी
 Arrival forecast	आगमन पूर्वानुमान
 Arrival is before departure	आगमन प्रस्थान से पहले है
 Arrival must be after departure	आगमन प्रस्थान के बाद होना चाहिए
 Arrival terminal	आगमन टर्मिनल
+Arrival/departure delays	आगमन/प्रस्थान में देरी
 Arrive 3 hours or more behind schedule. You made it anyway.	तय समय से 3 घंटे या ज़्यादा देर से पहुँचें। फिर भी आप पहुँच गए।
 Arrived	पहुँच गई
 Arrived %@	%@ पहुँची
@@ -381,6 +393,7 @@ Clockwork	घड़ी की सुई
 Close	बंद करें
 Closed##window blind	बंद
 Clouds building all the way to London.	लंदन तक पूरे रास्ते घने होते बादल।
+Cloudy	बादल
 Coast to coast, window seat.	एक तट से दूसरे तट तक, खिड़की वाली सीट।
 Coastlines on the globe, public domain	ग्लोब पर तटरेखाएँ, सार्वजनिक डोमेन
 Code from the other device	दूसरे डिवाइस का कोड
@@ -425,6 +438,7 @@ Couldn't load your devices.	आपके डिवाइस लोड नही�
 Couldn't post	पोस्ट नहीं हो सका
 Couldn't reach the server.	सर्वर तक नहीं पहुँच सके।
 Couldn't read that file.	वह फ़ाइल पढ़ी नहीं जा सकी।
+Couldn't read the forecast for %@.	%@ का पूर्वानुमान पढ़ा नहीं जा सका।
 Couldn't refresh. %@	रीफ़्रेश नहीं हो सका। %@
 Couldn't save the file.	फ़ाइल सहेजी नहीं जा सकी।
 Couldn't send. %@	भेजा नहीं जा सका। %@
@@ -469,6 +483,7 @@ Delete this comment?	यह टिप्पणी हटाएँ?
 Delete this post?	यह पोस्ट हटाएँ?
 Delete waiting post	रुकी हुई पोस्ट हटाएँ
 Deleted from the server	सर्वर से हटाया जाएगा
+Dense fog	घना कोहरा
 Departed	रवाना हुई
 Departs	प्रस्थान
 Departs %@	%@ प्रस्थान
@@ -476,6 +491,8 @@ Departs %@ %@	%@ %@ प्रस्थान
 Departs %@ %@ %@	%@ %@ %@ प्रस्थान
 Departs in	प्रस्थान में
 Departure	प्रस्थान
+Departure %@	प्रस्थान %@
+Departure delays	प्रस्थान में देरी
 Departure gate	प्रस्थान गेट
 Departure gate assigned: %@	प्रस्थान गेट असाइन हुआ: %@
 Departure moved %@ min earlier, now %@	प्रस्थान %1$@ मिनट पहले हो गया, अब %2$@
@@ -506,6 +523,8 @@ Doors close in	दरवाज़े बंद होंगे
 Doors closing	दरवाज़े बंद हो रहे हैं
 Drag to turn	घुमाने के लिए खींचें
 Drawn from each flight's real path and the sky along the way.	हर उड़ान के असली रास्ते और राह के आसमान से बनाया गया।
+Drizzle	बूंदाबांदी
+Dust or sand	धूल या रेत
 EU rules (EU261)	EU नियम (EU261)
 Each flight you finish becomes a print.	हर पूरी हुई फ़्लाइट एक प्रिंट बनती है।
 Each of these opens another app or site, and only when you tap it.	इनमें से हर एक कोई दूसरा ऐप या साइट खोलता है, और केवल टैप करने पर।
@@ -606,6 +625,8 @@ Fly inside the Arctic or Antarctic Circle.	आर्कटिक या अं�
 Fly the same route in both directions.	एक ही मार्ग पर दोनों दिशाओं में उड़ें।
 Fly to airports on different continents.	अलग-अलग महाद्वीपों के हवाई अड्डों तक उड़ें।
 Fly with different airlines.	अलग-अलग एयरलाइनों से उड़ें।
+Fog	कोहरा
+Fog or very low cloud	कोहरा या बहुत नीचे बादल
 Follow	फ़ॉलो करें
 Follow %@	%@ को फ़ॉलो करें
 Follow %@ live	%@ को लाइव फ़ॉलो करें
@@ -620,6 +641,7 @@ Follows you	आपको फ़ॉलो करते हैं
 For 3 days before, go to bed and wake up 1 hour earlier each day.	पहले के 3 दिनों तक रोज़ 1 घंटा जल्दी सोएँ और जल्दी उठें।
 For 3 days before, go to bed and wake up 1 hour later each day.	पहले के 3 दिनों तक रोज़ 1 घंटा देर से सोएँ और देर से उठें।
 For You	आपके लिए
+For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	मौसम के लिए फ़ोन अमेरिकी मौसम सेवा और Open-Meteo से आपकी उड़ानों के हवाई अड्डों के बारे में पूछता है। उन्हें हवाई अड्डा पता चलता है, आपकी उड़ान या आपकी पहचान कभी नहीं।
 Forget your time to %@	%@ तक का आपका समय भूल जाएँ
 Found %@	मिले: %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	इतनी लंबी फ़्लाइट पर %@ घंटे की देरी से मुफ़्त भोजन और जलपान मिलना चाहिए।
@@ -630,6 +652,7 @@ Friends' flights	मित्रों की उड़ानें
 From	से
 From 4 hours before you leave until you have landed	निकलने से 4 घंटे पहले से उतरने तक
 From another app or a spreadsheet	किसी दूसरे ऐप या स्प्रेडशीट से
+From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	हर हवाई अड्डे के आधिकारिक पूर्वानुमान (TAF) से। पट्टी पर निशान आपका समय है। पूर्वानुमान बदल सकता है, इसलिए दिन नज़दीक आने पर फिर देखें।
 From your airport	आपके हवाई अड्डे से
 From your flights	आपकी उड़ानों से
 From your ticket	आपके टिकट से
@@ -656,22 +679,30 @@ Globe with the %@ route you have flown	आपके उड़े %@ रूट �
 Globe with the %@ routes you have flown	आपके उड़े %@ रूट वाला ग्लोब
 Go back	वापस जाएँ
 Golden hour at the gate.	गेट पर सुनहरा पल।
+Good visibility	अच्छी दृश्यता
 Google Play couldn't be reached. Try again in a moment.	Google Play से संपर्क नहीं हो सका। थोड़ी देर में फिर कोशिश करें।
 Google Play couldn't start the purchase. You haven't been charged.	Google Play ख़रीदारी शुरू नहीं कर सका। आपसे कोई शुल्क नहीं लिया गया।
 Google Play couldn't take your last payment and may still try again. Update how you pay in Google Play, or cancel the plan there.	Google Play आपका पिछला भुगतान नहीं ले सका और फिर कोशिश कर सकता है। Google Play में भुगतान का तरीका अपडेट करें, या वहाँ प्लान रद्द करें।
 Google Play hasn't received it yet. Premium turns on by itself as soon as it does, and you can close this page.	Google Play को यह अभी नहीं मिला। मिलते ही Premium अपने आप चालू हो जाएगा, और आप यह पेज बंद कर सकते हैं।
+Ground delay program	ग्राउंड डिले प्रोग्राम
 Ground speed	ग्राउंड स्पीड
+Ground stop	ग्राउंड स्टॉप
+Gusts to %@ kt	झोंके %@ kt तक
 Haneda at night never gets old.	रात में हानेदा कभी पुराना नहीं लगता।
 Have a code from another device?	दूसरे डिवाइस का कोड है?
 Have a friend's code?	किसी मित्र का कोड है?
+Haze or mist	धुंध या कुहासा
 Heading to %@ instead	इसके बजाय %@ जा रही है
 Heading to %@, not %@	%@ की ओर, %@ नहीं
+Heavy rain	भारी बारिश
 Held for review	समीक्षा के लिए रोका गया
 Hide	छिपाएँ
 Hide QR code	QR कोड छिपाएँ
 Hide exact dates	सटीक तारीखें छिपाएँ
+Hide the original report	मूल रिपोर्ट छिपाएँ
 High confidence	उच्च विश्वास
 Holding pattern	होल्डिंग पैटर्न
+Holds on flights at airports in the United States	अमेरिका के हवाई अड्डों पर उड़ानों पर रोक
 Home airport	होम हवाई अड्डा
 Home airport: %@	होम हवाई अड्डा: %@
 Hours	घंटे
@@ -736,12 +767,14 @@ Keepsky sends the page the flight after each refresh in which it changed. Betwee
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	देरी का Keepsky का अपना अनुमान, और विमान देर से चलने पर एक अलर्ट।
 Keepsky's own estimate, not the airline's.	Keepsky का अपना अनुमान, एयरलाइन का नहीं।
 Keepsky's own warning when your plane is running late, before the airline says so.	जब आपका विमान देर से चल रहा हो, तो एयरलाइन के बताने से पहले Keepsky की अपनी चेतावनी।
+Land	लैंडिंग
 Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	उड़ान दर उड़ान समय पर उतरें (ज़्यादा से ज़्यादा 15 मिनट देर)। आपकी सबसे अच्छी लड़ी बनी रहती है, इसलिए देरी कभी बैज नहीं छीनती।
 Landed	उतर चुकी
 Landed %@	%@ पर उतरी
 Landed at %@	%@ पर उतरी
 Landed somewhere other than planned.	तय जगह के बजाय कहीं और उतरी।
 Landing	लैंडिंग
+Landing %@	लैंडिंग %@
 Landing estimate	अनुमानित लैंडिंग
 Lands	उतरेगा
 Lands %@	%@ पर लैंडिंग
@@ -790,6 +823,8 @@ Loading	लोड हो रहा है
 Loading activity	गतिविधि लोड हो रही है
 Loading posts	पोस्ट लोड हो रही हैं
 Loading the comparison	तुलना लोड हो रही है
+Loading the forecast…	पूर्वानुमान लोड हो रहा है…
+Loading weather…	मौसम लोड हो रहा है…
 Loading your friends	आपके मित्र लोड हो रहे हैं
 Long Hauler	लंबी दूरी
 Long Way Round	लंबा चक्कर
@@ -803,11 +838,15 @@ Looks up %@ flight for live times.	%@ उड़ान का लाइव सम
 Looks up %@ flights for live times.	%@ उड़ानों का लाइव समय खोजता है।
 Lounge	लाउंज
 Lounge or food	लाउंज या खाना
+Low cloud	नीचे बादल
+Low cloud or poor visibility	नीचे बादल या कम दृश्यता
 Low confidence	कम विश्वास
+Low visibility	कम दृश्यता
 Made it through a 3-hour delay	3 घंटे की देरी झेल ली
 Made on this phone from your own flights. No names, seats or booking codes on it.	इसी फ़ोन पर आपकी अपनी उड़ानों से बनी। इस पर कोई नाम, सीट या बुकिंग कोड नहीं।
 Made-up flights to try things with. Always marked.	आज़माने के लिए काल्पनिक उड़ानें। हमेशा चिह्नित।
 Made-up trips to try out.	आज़माने के लिए काल्पनिक यात्राएँ।
+Major weather delays likely	मौसम से बड़ी देरी की संभावना
 Make a code here, then type it on the other device. It works once, for a few minutes.	यहाँ कोड बनाएँ, फिर उसे दूसरे डिवाइस पर लिखें। यह एक बार, कुछ मिनट के लिए काम करता है।
 Make a new code	नया कोड बनाएँ
 Make a new link to stop this one	इसे बंद करने के लिए नया लिंक बनाएँ
@@ -822,6 +861,8 @@ Medium confidence	मध्यम विश्वास
 Meet around %@ at %@	%@ के आसपास %@ पर मिलें
 Miles instead of kilometres	किलोमीटर की जगह मील
 Minimum %@ min	न्यूनतम %@ मिनट
+Minor weather impact	मौसम का हल्का असर
+Mixed weather	मिला-जुला मौसम
 Monthly	मासिक
 Monthly plan.	मासिक प्लान।
 Months	महीने
@@ -876,6 +917,7 @@ No flights shared yet	अभी कोई उड़ान साझा नही
 No flights this year yet.	इस साल अभी कोई उड़ान नहीं।
 No flights yet	अभी कोई उड़ान नहीं
 No followers yet.	अभी कोई फ़ॉलोअर नहीं।
+No forecast for %@ right now.	अभी %@ का पूर्वानुमान नहीं है।
 No friends' flights yet	अभी कोई मित्र की उड़ान नहीं
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	नफ़रत, उत्पीड़न, धमकी, नग्नता, हिंसा या स्पैम नहीं, और दूसरों की निजी जानकारी, बोर्डिंग पास या बुकिंग कोड भी नहीं।
 No map: an airport's location is unknown	नक्शा नहीं: किसी हवाई अड्डे की जगह पता नहीं है
@@ -884,10 +926,14 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	अगले %3$@ �
 No posts yet	अभी कोई पोस्ट नहीं
 No posts yet.	अभी कोई पोस्ट नहीं।
 No prints yet	अभी कोई प्रिंट नहीं
+No source has reported on this airport yet. That is not the same as running normally.	इस हवाई अड्डे के बारे में अभी किसी स्रोत ने जानकारी नहीं दी है। इसका मतलब यह नहीं कि सब कुछ सामान्य है।
 No thanks	नहीं, धन्यवाद
 No trip coming up	कोई आगामी यात्रा नहीं
 No upcoming flights	कोई आगामी उड़ान नहीं
+No warning signs in what the airports report. We don't know yet where your plane is.	हवाई अड्डों की रिपोर्ट में चेतावनी का कोई संकेत नहीं। आपका विमान कहाँ है, यह अभी पता नहीं।
 No warning signs: your plane is due in with time to spare.	कोई चेतावनी संकेत नहीं: आपका विमान समय रहते पहुँचने वाला है।
+No weather concerns around then	उस समय मौसम की कोई चिंता नहीं
+No weather delays expected	मौसम से देरी की उम्मीद नहीं
 Nobody followed yet	अभी किसी को फ़ॉलो नहीं किया
 Nobody posted about %@ lately.	हाल में किसी ने %@ के बारे में पोस्ट नहीं किया।
 None	कोई नहीं
@@ -907,6 +953,7 @@ Not now, %@	अभी नहीं, %@
 Not synced yet	अभी तक सिंक नहीं हुआ
 Notes	नोट्स
 Nothing for you yet	अभी आपके लिए कुछ नहीं है
+Nothing in the forecast that usually slows flights.	पूर्वानुमान में ऐसा कुछ नहीं जो आमतौर पर उड़ानें धीमी करे।
 Nothing on your routes yet	आपके रूट पर अभी कुछ नहीं
 Nothing shared yet.	अभी कुछ साझा नहीं किया गया है।
 Nothing to count yet	अभी गिनने को कुछ नहीं
@@ -953,6 +1000,7 @@ Opened your link	आपका लिंक खोला
 Opens the next flight	अगली उड़ान खोलता है
 Operated as %@	%@ के रूप में संचालित
 Or a calendar invite, a boarding pass's text or a CSV file	या कैलेंडर निमंत्रण, बोर्डिंग पास का टेक्स्ट या CSV फ़ाइल
+Original weather report	मूल मौसम रिपोर्ट
 Other nonstop flights	दूसरी नॉनस्टॉप फ़्लाइट
 Over 12,000 km.	12,000 किमी से ज़्यादा।
 Over 6,000 km.	6,000 किमी से ज़्यादा।
@@ -960,6 +1008,7 @@ PM	PM
 Page %@ of %@	पेज %@ / %@
 Parking	पार्किंग
 Parking or drop-off	पार्किंग या ड्रॉप-ऑफ़
+Partly cloudy	आंशिक बादल
 Passport	पासपोर्ट
 Passport control	पासपोर्ट नियंत्रण
 Passport control (citizen lanes / e-gates)	पासपोर्ट नियंत्रण (नागरिक लेन / ई-गेट)
@@ -1031,9 +1080,11 @@ Punctuality	समय की पाबंदी
 QR code	QR कोड
 QR code of the live page link	लाइव पेज लिंक का QR कोड
 QR code of your sync key	आपकी सिंक कुंजी का QR कोड
+Rain	बारिश
 Reach the gate 10 minutes or more ahead of schedule.	तय समय से 10 मिनट या ज़्यादा पहले गेट पर पहुँचें।
 Read on this phone only. Nothing is added until you tap Add.	सिर्फ़ इसी फ़ोन पर पढ़ा जाता है। जब तक आप जोड़ें पर टैप न करें, कुछ नहीं जुड़ता।
 Reading the text on this device	इस डिवाइस पर टेक्स्ट पढ़ा जा रहा है
+Reason: %@	कारण: %@
 Red-eye	रेड-आई
 Ref %@	संदर्भ %@
 Refresh flights	उड़ानें रीफ़्रेश करें
@@ -1056,6 +1107,7 @@ Report %@	%@ की रिपोर्ट करें
 Report a post or a comment from its menu. Block anyone you don't want to see: you won't see their posts or comments, and they won't see yours.	किसी पोस्ट या टिप्पणी की रिपोर्ट उसके मेन्यू से करें। जिसे आप नहीं देखना चाहते उसे ब्लॉक करें: आपको उनकी पोस्ट या टिप्पणियाँ नहीं दिखेंगी, और उन्हें आपकी नहीं।
 Report comment	टिप्पणी की रिपोर्ट करें
 Report post	पोस्ट की रिपोर्ट करें
+Reported %@	रिपोर्ट: %@
 Reported by %@	%@ के अनुसार
 Restore a purchase	ख़रीदारी बहाल करें
 Ride from %@	%@ से राइड
@@ -1158,7 +1210,11 @@ Shown round, cropped to the middle. It's public, like your posts.	बीच स�
 Shows how to earn it	इसे पाने का तरीका दिखाता है
 Side by side	आमने-सामने
 Skip	छोड़ें
+Snow	बर्फ़
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	लंदन तक पूरे रास्ते आल्प्स पर बर्फ़। रोम से बारिश में निकले, उड़ान भरने के कुछ मिनट बाद बादलों के पार पहुँचे, और फिर एक के बाद एक पहाड़: दाईं ओर दूर डोलोमाइट्स, लगभग हमारे नीचे मों ब्लां, और फिर आख़िरी रोशनी में चमकती झीलें। कैप्टन ने ख़ुद बताया, जो मुझे बहुत अच्छा लगता है। अगर कभी सर्दियों में यह रूट लें, तो दाईं तरफ़ बैठें और कैमरा पास रखें।
+Snow or freezing precipitation (de-icing likely)	बर्फ़ या जमने वाली वर्षा (डी-आइसिंग की संभावना)
+Snow or ice (de-icing)	बर्फ़ या पाला (डी-आइसिंग)
+Some low cloud	कुछ नीचे बादल
 Someone	कोई
 Something else	कुछ और
 Something went wrong getting flight data. Try again in a few minutes.	फ़्लाइट डेटा लाने में कुछ गड़बड़ हुई। कुछ मिनट बाद फिर कोशिश करें।
@@ -1181,6 +1237,8 @@ Stop syncing	सिंक बंद करें
 Stop syncing on this device	इस डिवाइस पर सिंक बंद करें
 Stop syncing on this device?	इस डिवाइस पर सिंक बंद करें?
 Stops the countdown and the reminders	उलटी गिनती और रिमाइंडर रोकता है
+Strong wind	तेज़ हवा
+Strong wind %@ kt	तेज़ हवा %@ kt
 Subscribe	सदस्यता लें
 Sun mostly on the left side	धूप ज़्यादातर बाईं ओर
 Sun mostly on the right side	धूप ज़्यादातर दाईं ओर
@@ -1277,6 +1335,7 @@ The flight-data service isn't answering right now. Keepsky will try again shortl
 The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.	फ़्लाइट-डेटा सेवा ने ऐसा जवाब भेजा जिसे Keepsky पढ़ नहीं सका। कुछ मिनट बाद फिर कोशिश करें।
 The flight-data service took too long to answer. Try again in a moment.	फ़्लाइट-डेटा सेवा ने जवाब देने में बहुत देर लगाई। थोड़ी देर में फिर कोशिश करें।
 The flight-data service's rate limit was reached. Try again in a minute.	फ़्लाइट डेटा सेवा की अनुरोध सीमा पूरी हो गई। एक मिनट बाद फिर कोशिश करें।
+The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.	%1$@ का पूर्वानुमान %2$@ तक है और अभी आपके समय तक नहीं पहुँचता। यह हर कुछ घंटों में अपडेट होता है।
 The left side wins on this route.	इस रूट पर बाईं तरफ़ बेहतर है।
 The link to every other device on this account	इस खाते के हर दूसरे डिवाइस का लिंक
 The names of countries you've both flown to	उन देशों के नाम जहाँ आप दोनों गए हैं
@@ -1307,6 +1366,7 @@ The sun set during the flight.	उड़ान के दौरान सूर�
 The sun stays mostly ahead of or behind the plane	सूरज ज़्यादातर विमान के आगे या पीछे रहता है
 The times you typed on a flight's page.	वे समय जो आपने किसी उड़ान के पेज पर लिखे।
 The typeface for codes and times, SIL Open Font License	कोड और समय का टाइपफ़ेस, SIL Open Font License
+The weather where you land, CC BY 4.0	जहाँ आप उतरते हैं वहाँ का मौसम, CC BY 4.0
 The words are %@ characters too long.	शब्द %@ अक्षर ज़्यादा लंबे हैं।
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	इनके फ़ॉलोअर, रूट और यात्रा के आँकड़े सिर्फ़ उन लोगों को दिखते हैं जिन्हें ये फ़ॉलो करते हैं। इनकी पोस्ट सार्वजनिक हैं।
 Their shared flights are deleted from this device too. They come back if they share them again.	उनकी साझा की गई उड़ानें भी इस डिवाइस से हट जाती हैं। वे फिर से साझा करें तो वापस आ जाती हैं।
@@ -1354,6 +1414,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	यह सर्वर अभी लाइव पेज नहीं बना सकता। इसे अपडेट चाहिए।
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	यह सदस्यता किसी दूसरे Keepsky खाते की है। इसे इस खाते पर लाने के लिए बहाल करें पर टैप करें।
 This week	इस हफ़्ते
+Thunderstorms	आंधी-तूफ़ान
 Tight	तंग
 Tight connection	तंग कनेक्शन
 Tight: %@ to change planes in %@	तंग: %2$@ में विमान बदलने के लिए %1$@
@@ -1441,6 +1502,11 @@ Want to connect	जुड़ना चाहते हैं
 Wants to compare with you	आपसे तुलना करना चाहते हैं
 Wants to connect	जुड़ना चाहते हैं
 Was %@ to %@	%@ पर %@ के लिए थी
+Weather around landing	लैंडिंग के आसपास मौसम
+Weather data by %@	मौसम डेटा: %@
+Weather delays likely	मौसम से देरी की संभावना
+Weather outlook	मौसम का अनुमान
+Weather reports and forecasts for airports, public domain	हवाई अड्डों की मौसम रिपोर्ट और पूर्वानुमान, सार्वजनिक डोमेन
 Web addresses can't be posted, to keep spam out.	स्पैम रोकने के लिए वेब पते पोस्ट नहीं किए जा सकते।
 Welcome to %@	%@ में आपका स्वागत है
 West	पश्चिम
@@ -1460,6 +1526,7 @@ When someone shares a Keepsky flight link with you, open it and the flight lands
 When the plane coming for you is running late. Keepsky's own estimate.	जब आपके लिए आ रहा विमान देर से चल रहा हो। Keepsky का अपना अनुमान।
 When to leave	कब निकलें
 When to leave, and time to change planes	कब निकलना है, और विमान बदलने का समय
+When you land, %@	लैंडिंग पर, %@
 Where the data comes from	डेटा कहाँ से आता है
 Where the feed lives	जहाँ फ़ीड रहती है
 Where you are now	आप अभी कहाँ हैं
@@ -1597,6 +1664,7 @@ a month	प्रति माह
 a year	प्रति वर्ष
 above the clouds	बादलों के ऊपर
 ask the airline about next steps	आगे के कदम के लिए एयरलाइन से पूछें
+averaging %@	औसतन %@
 boarding %@	बोर्डिंग %@
 cancelled	रद्द
 contact the airline to rebook	दोबारा बुकिंग के लिए एयरलाइन से संपर्क करें

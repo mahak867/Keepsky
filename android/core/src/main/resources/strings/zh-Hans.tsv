@@ -35,6 +35,7 @@
 %@ delayed %@ min	%@ 延误 %@ 分钟
 %@ diverted	%@已备降
 %@ diverted to %@	%@备降%@
+%@ doesn't publish a forecast.	%@ 不发布预报。
 %@ early	提前%@
 %@ flight	%@ 个航班
 %@ flight couldn't be found. Check the number and the day, or add it by hand.	有 %@ 个航班未找到。请检查航班号和日期，或手动添加。
@@ -43,6 +44,7 @@
 %@ flights couldn't be found. Check the numbers and the days, or add them by hand.	有 %@ 个航班未找到。请检查航班号和日期，或手动添加。
 %@ flights shared	已分享 %@ 个航班
 %@ flown	已飞 %@
+%@ forecast around %@: %@.	%1$@ 在 %2$@ 前后的预报：%3$@。
 %@ ft	%@ 英尺
 %@ gate now %@	%@ 登机口现为 %@
 %@ h · %@	%@小时 · %@
@@ -121,6 +123,7 @@
 %@ update	%@ 更新
 %@ visit	%@ 次到访
 %@ visits	%@ 次到访
+%@ weather: %@.	%@天气：%@。
 %@ year	%@年
 %@ years	%@年
 %@ · Checked %@	%@ · %@检查
@@ -131,13 +134,18 @@
 %@, %@ minutes less	%@，减少 %@ 分钟
 %@, %@ minutes more	%@，增加 %@ 分钟
 %@, %@ to %@	%@，%@至%@
+%@, %@% chance	%1$@，概率 %2$@%
+%@, at times	%@，间歇性
 %@, departs %@	%1$@，%2$@ 起飞
 %@, departs %@.	%@，%@出发。
 %@, from its speed and distance	%@（根据速度和距离）
+%@, possible	%@，可能出现
 %@, sample	%@（示例）
 %@: %@	%@: %@
 %@: %@ %@, you %@	%@：%@ %@，你 %@
 %@: %@ hours in the air. %@.	%@：在空中 %@ 小时。%@。
+%@: %@, %@	%1$@：%2$@，%3$@
+%@: %@, %@, %@% chance of rain	%1$@：%2$@，%3$@，降雨概率 %4$@%
 %@: you flew %@. %@.	%@：你飞了 %@。%@。
 %@: your longest flight was %@ to %@. %@.	%@：你最长的航班是 %@ 至 %@。%@。
 %@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@：你延误最久的航班是从 %3$@ 到 %4$@ 的 %2$@，晚点 %5$@。
@@ -235,6 +243,8 @@ Airlines often publish a flight's details only a few days ahead. Try again close
 Airlines usually offer another flight or your money back. Their app is often the fastest way to choose.	航空公司通常会提供其他航班或退款。用其 App 选择往往最快。
 Airport %@, %@ posts in the last day	机场 %@，过去一天 %@ 条帖子
 Airport cities and time zones, Open Database License	机场城市和时区，Open Database License
+Airport closure	机场关闭
+Airport conditions	机场状况
 Airport routine	机场流程
 Airports	机场
 Airports missing: will look up by number	缺少机场：将按航班号查询
@@ -268,10 +278,12 @@ Anyone with the link can follow %@ in a web browser, without the app.	任何拿�
 Appearance	外观
 Approaching	正在接近
 Arrival	到达
+Arrival delays	到达延误
 Arrival forecast	到达预测
 Arrival is before departure	到达时间早于出发时间
 Arrival must be after departure	到达时间必须晚于出发时间
 Arrival terminal	到达航站楼
+Arrival/departure delays	到达/出发延误
 Arrive 3 hours or more behind schedule. You made it anyway.	比计划晚3小时或更久到达。但你还是到了。
 Arrived	已到达
 Arrived %@	%@到达
@@ -381,6 +393,7 @@ Clockwork	分秒不差
 Close	关闭
 Closed##window blind	已关闭
 Clouds building all the way to London.	飞往伦敦的一路上，云越积越多。
+Cloudy	多云
 Coast to coast, window seat.	横跨东西海岸，靠窗座位。
 Coastlines on the globe, public domain	地球仪上的海岸线，公有领域
 Code from the other device	另一台设备上的代码
@@ -425,6 +438,7 @@ Couldn't load your devices.	无法加载你的设备。
 Couldn't post	无法发布
 Couldn't reach the server.	无法连接到服务器。
 Couldn't read that file.	无法读取该文件。
+Couldn't read the forecast for %@.	无法读取 %@ 的预报。
 Couldn't refresh. %@	无法刷新。%@
 Couldn't save the file.	无法存储文件。
 Couldn't send. %@	无法发送。%@
@@ -469,6 +483,7 @@ Delete this comment?	删除这条评论？
 Delete this post?	删除这条帖子？
 Delete waiting post	删除待发布的帖子
 Deleted from the server	将从服务器删除
+Dense fog	浓雾
 Departed	已出发
 Departs	出发
 Departs %@	%@出发
@@ -476,6 +491,8 @@ Departs %@ %@	%@ %@出发
 Departs %@ %@ %@	%@ %@ %@出发
 Departs in	距出发
 Departure	出发
+Departure %@	起飞 %@
+Departure delays	出发延误
 Departure gate	登机口
 Departure gate assigned: %@	已分配登机口：%@
 Departure moved %@ min earlier, now %@	起飞提前 %1$@ 分钟，现为%2$@
@@ -506,6 +523,8 @@ Doors close in	距舱门关闭
 Doors closing	即将关闭舱门
 Drag to turn	拖动旋转
 Drawn from each flight's real path and the sky along the way.	根据每趟航班的真实航线和沿途的天空绘制。
+Drizzle	毛毛雨
+Dust or sand	沙尘
 EU rules (EU261)	欧盟规则（EU261）
 Each flight you finish becomes a print.	每完成一次飞行就会生成一张印记。
 Each of these opens another app or site, and only when you tap it.	每一项都会打开其他应用或网站，且仅在你点按时打开。
@@ -606,6 +625,8 @@ Fly inside the Arctic or Antarctic Circle.	在北极圈或南极圈内飞行。
 Fly the same route in both directions.	同一条航线往返都飞一次。
 Fly to airports on different continents.	飞往不同大洲的机场。
 Fly with different airlines.	乘坐不同航空公司的航班。
+Fog	雾
+Fog or very low cloud	有雾或云层很低
 Follow	关注
 Follow %@	关注 %@
 Follow %@ live	实时关注 %@
@@ -620,6 +641,7 @@ Follows you	关注了你
 For 3 days before, go to bed and wake up 1 hour earlier each day.	出发前 3 天，每天提前 1 小时睡觉、提前 1 小时起床。
 For 3 days before, go to bed and wake up 1 hour later each day.	出发前 3 天，每天推迟 1 小时睡觉、推迟 1 小时起床。
 For You	为你推荐
+For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	为获取天气，手机会向美国气象机构和Open-Meteo查询您出发和到达的机场。它们只会得到机场信息，绝不会得到您的航班或身份。
 Forget your time to %@	清除前往%@的时间
 Found %@	找到 %@ 个
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	此航程的航班延误%@小时起，应免费提供餐食和饮料。
@@ -630,6 +652,7 @@ Friends' flights	好友的航班
 From	出发地
 From 4 hours before you leave until you have landed	从出发前 4 小时到降落为止
 From another app or a spreadsheet	来自其他应用或电子表格
+From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	来自各机场的官方预报（TAF）。条上的标记是您的时间。预报可能变化，请临近出行时再查看。
 From your airport	来自你的机场
 From your flights	来自你的航班
 From your ticket	照机票填写
@@ -656,22 +679,30 @@ Globe with the %@ route you have flown	显示你飞过的 %@ 条航线的地球�
 Globe with the %@ routes you have flown	显示你飞过的 %@ 条航线的地球仪
 Go back	返回
 Golden hour at the gate.	登机口的黄金时刻。
+Good visibility	能见度良好
 Google Play couldn't be reached. Try again in a moment.	无法连接 Google Play。请稍后重试。
 Google Play couldn't start the purchase. You haven't been charged.	Google Play 无法开始购买。你没有被扣款。
 Google Play couldn't take your last payment and may still try again. Update how you pay in Google Play, or cancel the plan there.	Google Play 无法收取你上次的付款，可能会再次尝试。请在 Google Play 中更新付款方式，或在那里取消方案。
 Google Play hasn't received it yet. Premium turns on by itself as soon as it does, and you can close this page.	Google Play 尚未收到。收到后 Premium 会自动开启，你可以关闭此页面。
+Ground delay program	地面延误计划
 Ground speed	地速
+Ground stop	地面停止
+Gusts to %@ kt	阵风达 %@ kt
 Haneda at night never gets old.	夜晚的羽田永远看不腻。
 Have a code from another device?	有另一台设备的代码？
 Have a friend's code?	有好友的代码？
+Haze or mist	霾或轻雾
 Heading to %@ instead	改飞%@
 Heading to %@, not %@	飞往 %@，不是 %@
+Heavy rain	大雨
 Held for review	等待审核
 Hide	隐藏
 Hide QR code	隐藏二维码
 Hide exact dates	隐藏确切日期
+Hide the original report	隐藏原始报告
 High confidence	置信度高
 Holding pattern	盘旋等待
+Holds on flights at airports in the United States	美国机场的航班管制
 Home airport	常用机场
 Home airport: %@	常用机场：%@
 Hours	小时
@@ -736,12 +767,14 @@ Keepsky sends the page the flight after each refresh in which it changed. Betwee
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	Keepsky 自己的延误估计，以及飞机晚点时的提醒。
 Keepsky's own estimate, not the airline's.	这是 Keepsky 自己的估计，不是航空公司的。
 Keepsky's own warning when your plane is running late, before the airline says so.	当你的飞机晚点时，Keepsky 会在航空公司通知之前自行预警。
+Land	落地
 Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	一次又一次准点落地（最多晚15分钟）。最佳连续纪录会保留，所以一次晚点永远不会拿走徽章。
 Landed	已降落
 Landed %@	%@降落
 Landed at %@	%@降落
 Landed somewhere other than planned.	降落在了计划以外的地方。
 Landing	降落
+Landing %@	降落 %@
 Landing estimate	预计着陆
 Lands	降落
 Lands %@	%@降落
@@ -790,6 +823,8 @@ Loading	正在加载
 Loading activity	正在加载动态
 Loading posts	正在加载帖子
 Loading the comparison	正在加载比较
+Loading the forecast…	正在加载预报…
+Loading weather…	正在加载天气…
 Loading your friends	正在加载好友
 Long Hauler	长途飞行家
 Long Way Round	远行者
@@ -803,11 +838,15 @@ Looks up %@ flight for live times.	将查询 %@ 个航班的实时时间。
 Looks up %@ flights for live times.	将查询 %@ 个航班的实时时间。
 Lounge	贵宾厅
 Lounge or food	贵宾厅或用餐
+Low cloud	低云
+Low cloud or poor visibility	低云或能见度差
 Low confidence	置信度低
+Low visibility	能见度低
 Made it through a 3-hour delay	熬过了3小时延误
 Made on this phone from your own flights. No names, seats or booking codes on it.	在这部手机上根据你自己的航班生成。不含姓名、座位或预订代码。
 Made-up flights to try things with. Always marked.	供试用的虚构航班。始终带有标记。
 Made-up trips to try out.	供试用的虚构行程。
+Major weather delays likely	可能出现严重天气延误
 Make a code here, then type it on the other device. It works once, for a few minutes.	在这里生成代码，然后在另一台设备上输入。代码只能用一次，几分钟内有效。
 Make a new code	生成新代码
 Make a new link to stop this one	生成新链接，使此链接失效
@@ -822,6 +861,8 @@ Medium confidence	置信度中
 Meet around %@ at %@	约%@在%@会合
 Miles instead of kilometres	使用英里而非公里
 Minimum %@ min	最少 %@ 分钟
+Minor weather impact	天气影响较小
+Mixed weather	天气多变
 Monthly	按月
 Monthly plan.	按月方案。
 Months	月份
@@ -876,6 +917,7 @@ No flights shared yet	暂无共享的航班
 No flights this year yet.	今年还没有航班。
 No flights yet	还没有航班
 No followers yet.	还没有粉丝。
+No forecast for %@ right now.	目前没有%@的预报。
 No friends' flights yet	暂无好友的航班
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	禁止仇恨、骚扰、威胁、裸露、暴力或垃圾信息，也不得发布他人的个人信息、登机牌或订座编号。
 No map: an airport's location is unknown	无地图：机场位置未知
@@ -884,10 +926,14 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	未来%3$@小时内
 No posts yet	还没有帖子
 No posts yet.	还没有帖子。
 No prints yet	还没有印记
+No source has reported on this airport yet. That is not the same as running normally.	目前还没有任何来源报告该机场的情况。这并不等同于运行正常。
 No thanks	不用了
 No trip coming up	没有即将到来的行程
 No upcoming flights	没有即将出发的航班
+No warning signs in what the airports report. We don't know yet where your plane is.	机场的报告中没有预警迹象。目前还不知道您的飞机在哪里。
 No warning signs: your plane is due in with time to spare.	没有预警迹象：你的飞机预计会提前到达，时间充裕。
+No weather concerns around then	届时无天气问题
+No weather delays expected	预计无天气延误
 Nobody followed yet	还没有关注任何人
 Nobody posted about %@ lately.	最近没有人发布关于 %@ 的内容。
 None	无
@@ -907,6 +953,7 @@ Not now, %@	暂不，%@
 Not synced yet	尚未同步
 Notes	备注
 Nothing for you yet	暂时还没有推荐
+Nothing in the forecast that usually slows flights.	预报中没有通常会拖慢航班的情况。
 Nothing on your routes yet	你的航线上还没有内容
 Nothing shared yet.	尚未共享任何内容。
 Nothing to count yet	暂时没有可统计的内容
@@ -953,6 +1000,7 @@ Opened your link	打开了你的链接
 Opens the next flight	打开下一个航班
 Operated as %@	以%@执飞
 Or a calendar invite, a boarding pass's text or a CSV file	或日历邀请、登机牌文字或 CSV 文件
+Original weather report	原始天气报告
 Other nonstop flights	其他直飞航班
 Over 12,000 km.	超过 12,000 公里。
 Over 6,000 km.	超过 6,000 公里。
@@ -960,6 +1008,7 @@ PM	下午
 Page %@ of %@	第 %@ 页，共 %@ 页
 Parking	停车
 Parking or drop-off	停车或接送点
+Partly cloudy	多云间晴
 Passport	护照
 Passport control	护照检查
 Passport control (citizen lanes / e-gates)	护照检查（公民通道 / 自助通关）
@@ -1031,9 +1080,11 @@ Punctuality	准点率
 QR code	二维码
 QR code of the live page link	实时页面链接的二维码
 QR code of your sync key	你的同步密钥二维码
+Rain	雨
 Reach the gate 10 minutes or more ahead of schedule.	比计划提前10分钟或更多到达登机口。
 Read on this phone only. Nothing is added until you tap Add.	仅在这部手机上读取。点“添加”之前不会添加任何内容。
 Reading the text on this device	正在此设备上读取文本
+Reason: %@	原因：%@
 Red-eye	红眼航班
 Ref %@	参考 %@
 Refresh flights	刷新航班
@@ -1056,6 +1107,7 @@ Report %@	举报 %@
 Report a post or a comment from its menu. Block anyone you don't want to see: you won't see their posts or comments, and they won't see yours.	在帖子或评论的菜单中举报。屏蔽你不想看到的人：你将看不到对方的帖子和评论，对方也看不到你的。
 Report comment	举报评论
 Report post	举报帖子
+Reported %@	报告于%@
 Reported by %@	来自 %@
 Restore a purchase	恢复购买
 Ride from %@	从 %@ 叫车
@@ -1158,7 +1210,11 @@ Shown round, cropped to the middle. It's public, like your posts.	以圆形显�
 Shows how to earn it	显示获得方法
 Side by side	并排对比
 Skip	跳过
+Snow	雪
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	一路到伦敦，阿尔卑斯山都覆着雪。我们冒雨离开罗马，起飞几分钟后穿出云层，接着便是一座又一座山：右侧远处是多洛米蒂，勃朗峰几乎就在脚下，然后是映着最后一抹光的湖泊。机长还专门广播提醒大家，我很喜欢这样。如果你冬天飞这条航线，请坐右侧，相机别放太远。
+Snow or freezing precipitation (de-icing likely)	降雪或冻结性降水（可能需要除冰）
+Snow or ice (de-icing)	降雪或结冰（除冰）
+Some low cloud	有些低云
 Someone	有人
 Something else	其他
 Something went wrong getting flight data. Try again in a few minutes.	获取航班数据时出错。请过几分钟再试。
@@ -1181,6 +1237,8 @@ Stop syncing	停止同步
 Stop syncing on this device	在此设备上停止同步
 Stop syncing on this device?	要在此设备上停止同步吗?
 Stops the countdown and the reminders	停止倒计时和提醒
+Strong wind	大风
+Strong wind %@ kt	强风 %@ kt
 Subscribe	订阅
 Sun mostly on the left side	阳光主要在左侧
 Sun mostly on the right side	阳光主要在右侧
@@ -1277,6 +1335,7 @@ The flight-data service isn't answering right now. Keepsky will try again shortl
 The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.	航班数据服务返回了 Keepsky 无法读取的回复。请过几分钟再试。
 The flight-data service took too long to answer. Try again in a moment.	航班数据服务响应超时。请稍后再试。
 The flight-data service's rate limit was reached. Try again in a minute.	已达到航班数据服务的请求上限。请一分钟后再试。
+The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.	%1$@ 的预报截至 %2$@，尚未覆盖你的时间。预报每隔几小时更新一次。
 The left side wins on this route.	这条航线左侧更好看。
 The link to every other device on this account	与此账号其他所有设备的关联
 The names of countries you've both flown to	你们都飞过的国家名称
@@ -1307,6 +1366,7 @@ The sun set during the flight.	飞行途中太阳落下。
 The sun stays mostly ahead of or behind the plane	太阳大多在飞机前方或后方
 The times you typed on a flight's page.	你在航班页面填写的时间。
 The typeface for codes and times, SIL Open Font License	代码和时间所用字体，SIL Open Font License
+The weather where you land, CC BY 4.0	降落地的天气，CC BY 4.0
 The words are %@ characters too long.	文字超出 %@ 个字符。
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	其粉丝、航线和旅行统计只对其关注的人可见。其帖子是公开的。
 Their shared flights are deleted from this device too. They come back if they share them again.	对方共享的航班也会从此设备中删除。如果对方再次共享，它们会重新出现。
@@ -1354,6 +1414,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	此服务器还不能创建实时页面，需要更新。
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	此订阅属于另一个 Keepsky 账号。点“恢复”可将其转移到当前账号。
 This week	本周
+Thunderstorms	雷暴
 Tight	紧张
 Tight connection	紧张转机
 Tight: %@ to change planes in %@	紧张：在%2$@转机只有%1$@
@@ -1441,6 +1502,11 @@ Want to connect	请求添加好友
 Wants to compare with you	想和你比较
 Wants to connect	请求添加好友
 Was %@ to %@	原定 %@ 飞往 %@
+Weather around landing	落地前后的天气
+Weather data by %@	天气数据来自%@
+Weather delays likely	可能出现天气延误
+Weather outlook	天气展望
+Weather reports and forecasts for airports, public domain	机场天气报告和预报，公有领域
 Web addresses can't be posted, to keep spam out.	为防止垃圾信息，不能发布网址。
 Welcome to %@	欢迎来到%@
 West	西
@@ -1460,6 +1526,7 @@ When someone shares a Keepsky flight link with you, open it and the flight lands
 When the plane coming for you is running late. Keepsky's own estimate.	来接你的飞机晚点时提醒。这是 Keepsky 自己的估计。
 When to leave	出发时间
 When to leave, and time to change planes	何时出发，以及转机时间
+When you land, %@	落地时，%@
 Where the data comes from	数据来源
 Where the feed lives	动态所在的位置
 Where you are now	你现在的位置
@@ -1597,6 +1664,7 @@ a month	每月
 a year	每年
 above the clouds	云端之上
 ask the airline about next steps	请向航空公司询问后续安排
+averaging %@	平均%@
 boarding %@	登机 %@
 cancelled	已取消
 contact the airline to rebook	请联系航空公司改签

@@ -29,6 +29,8 @@ import app.keepsky.core.server.DeviceSync
 import app.keepsky.core.server.HttpKeepskyServer
 import app.keepsky.core.server.LivePagesStore
 import app.keepsky.core.store.Clock
+import app.keepsky.core.weather.Skies
+import app.keepsky.core.weather.WebSkies
 import app.keepsky.ui.share.Sharing
 import coil.ImageLoader
 import app.keepsky.ui.update.UpdateCenter
@@ -78,11 +80,14 @@ class Graph(private val app: Context, val alerts: Alerts) {
         main, secrets, billing, listOf(BuildConfig.PRODUCT_MONTHLY, BuildConfig.PRODUCT_YEARLY).filter { it.isNotBlank() }, Clock.system, Dispatchers.IO,
     ) { url -> HttpPlanApi(url, FeedKey(secrets, url)::token, http) }
 
+    /** Open-Meteo is free only while the app sells nothing, so a build with a plan to sell goes without its hours. */
+    val skies: Skies = WebSkies(http, landingHours = BuildConfig.PRODUCT_MONTHLY.isBlank() && BuildConfig.PRODUCT_YEARLY.isBlank())
+
     val flights = FlightStore(
         scope = background, files = files, secrets = secrets, clock = Clock.system, connectivity = connectivity, airports = AirportDatabase.shared,
         server = ::server, source = { url -> AeroDataBoxSource(url, FeedKey(secrets, url, use = "lookup")::token, client = http) },
         // adsb.fi is for personal, non-commercial use, which a released app isn't.
-        positionSource = if (BuildConfig.DEBUG) AdsbFiSource(http) else null,
+        positionSource = if (BuildConfig.DEBUG) AdsbFiSource(http) else null, skies = skies,
         isEarlyWarningsUnlocked = { plan.state.value.unlocked(PremiumFeature.EarlyWarnings) },
         onAlerts = { alerts.show(it) },
     )
