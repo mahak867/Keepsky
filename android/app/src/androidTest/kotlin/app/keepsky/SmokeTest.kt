@@ -99,17 +99,17 @@ class SmokeTest {
         waitForPage("Nearest first")
         waitForPage("Live positions aren't switched on yet.")
         // Without a graphics card the land, the clouds and the planes come one after the other.
-        SystemClock.sleep(25_000)
+        letTheScreenMove(25_000)
         shot("8-sky")
         check(onPage("Use my location") == null) { "the app has no location to give" }
 
         val plane = waitForPage("a plane in the list") { it.isClickable && LIST_ROW.containsMatchIn(said(it)) }
         plane.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-        SystemClock.sleep(12_000)
+        letTheScreenMove(12_000)
         shot("9-sky-plane")
         // With a plane open, Back closes it. Were none open, this would leave the sky.
         goBack()
-        SystemClock.sleep(3_000)
+        letTheScreenMove(3_000)
         waitForPage("Nearest first")
         waitFor(tab("Sky") and isSelected())
         goBack()
@@ -128,11 +128,19 @@ class SmokeTest {
         return find(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow)
     }
 
+    /** The test holds the clock of the app's screens, so they stand still while it only sleeps. */
+    private fun letTheScreenMove(millis: Long) {
+        val until = SystemClock.uptimeMillis() + millis
+        do { compose.waitForIdle(); SystemClock.sleep(250) } while (SystemClock.uptimeMillis() < until)
+    }
+
     private fun waitForPage(words: String, what: (AccessibilityNodeInfo) -> Boolean = { said(it).contains(words) }): AccessibilityNodeInfo {
         val until = SystemClock.uptimeMillis() + 200_000
         while (SystemClock.uptimeMillis() < until) {
             onPage(words, what)?.let { return it }
-            SystemClock.sleep(500)
+            // Another app's "isn't responding" would hide the page until someone answers it.
+            onPage("Wait") { said(it) == "Wait" && it.isClickable }?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+            letTheScreenMove(500)
         }
         shot("sky-missing")
         error("The sky page never showed: $words")

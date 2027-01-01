@@ -11,7 +11,7 @@ import sys
 class Site(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
         path = self.path.split("?")[0]
-        if "." not in path.rsplit("/", 1)[-1] and not path.startswith(("/v1", "/api", "/live")):
+        if "." not in path.rsplit("/", 1)[-1] and not path.startswith(("/v1", "/data", "/session")):
             self.path = "/index.html"
         return super().send_head()
 
