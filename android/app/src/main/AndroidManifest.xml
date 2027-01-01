@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Asked only when someone taps "From your calendar". Events are read once, for flights, and not kept or sent. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- A wake-up alarm has to ring on the minute. Asked only when someone sets one. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <!-- Reminders have to be set again after a restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -77,12 +79,17 @@
             android:name="app.keepsky.platform.ReminderReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name="app.keepsky.platform.WakeReceiver"
+            android:exported="false" />
+
         <!-- Only the system sends these, and it reaches receivers that aren't exported. -->
         <receiver
             android:name="app.keepsky.platform.RescheduleReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />

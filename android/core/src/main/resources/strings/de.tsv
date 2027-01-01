@@ -122,6 +122,7 @@
 %@ to %@	%@ nach %@
 %@ to change planes in %@	%@ zum Umsteigen in %@
 %@ to get from %@ to %@	%@ für den Weg von %@ nach %@
+%@ to get ready, then you leave at %@.	%@ zum Fertigmachen, dann geht es um %@ los.
 %@ to get there, as you typed it, then %@ at the airport before departure.	%@ für den Weg, wie von dir eingegeben, dann %@ am Flughafen vor dem Abflug.
 %@ took off	%@ ist gestartet
 %@ update	Update zu %@
@@ -272,6 +273,7 @@ All flights	Alle Flüge
 All levels earned	Alle Stufen erreicht
 All the way to the Moon	Bis zum Mond
 All time	Gesamt
+Allow alarms	Alarme erlauben
 Allow alerts	Meldungen erlauben
 Allow it in your phone's settings	Erlaube es in den Einstellungen deines Handys
 Alps, always the Alps.	Die Alpen, immer die Alpen.
@@ -335,6 +337,8 @@ Based at %@	Zu Hause in %@
 Basics	Grundlegend
 Be kind, and careful	Sei nett und achtsam
 Be the first: post a photo from one of your flights.	Sei die erste Person: Poste ein Foto von einem deiner Flüge.
+Because %@ is delayed.	Weil %@ verspätet ist.
+Because %@ now leaves earlier.	Weil %@ jetzt früher startet.
 Before that	Davor
 Before the airline says so	Bevor die Airline es meldet
 Before you fly	Vor dem Flug
@@ -621,6 +625,7 @@ Flew west with the sun at nearly the same height most of the way.	Nach Westen ge
 Flies %@	Fliegt %@
 Flies your routes	Fliegt deine Strecken
 Flight	Flug
+Flight %@ today	Flug %@ heute
 Flight %@, %@ to %@, %@	Flug %1$@, %2$@ nach %3$@, %4$@
 Flight actions	Flugaktionen
 Flight alerts	Flugmeldungen
@@ -744,6 +749,7 @@ I have a connecting flight	Ich habe einen Anschlussflug
 I understand that all of this is deleted	Ich verstehe, dass all das gelöscht wird
 I was on the one after this. Same view!	Ich saß im Flug danach. Gleiche Aussicht!
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Ich verfolge meine Flüge mit Keepsky. Schick mir deine, dann verfolge ich sie mit.
+If the flight moves by 15 minutes or more, the alarm moves with it.	Ändert sich der Flug um 15 Minuten oder mehr, zieht der Alarm mit.
 Ignored an update that didn't add up: %@. Kept the previous times.	Ein nicht plausibles Update wurde ignoriert: %@. Die vorherigen Zeiten wurden beibehalten.
 Import flights	Flüge importieren
 Import past flights (CSV)	Vergangene Flüge importieren (CSV)
@@ -754,6 +760,7 @@ India (DGCA)	Indien (DGCA)
 Inside a polar circle	Innerhalb eines Polarkreises
 International buffer	Puffer International
 Invite a friend	Freund einladen
+It can't ring yet: your phone has to allow alarms from Keepsky.	Er kann noch nicht klingeln: Dein Telefon muss Alarme von Keepsky erlauben.
 It follows this flight, and gets a stamp when you land.	Sie folgt diesem Flug und bekommt nach der Landung einen Stempel.
 It goes for everyone, and can't be brought back.	Er verschwindet für alle und lässt sich nicht zurückholen.
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	Er kommt mit den geplanten Zeiten in deine Liste. Live-Änderungen und Hinweise gibt es, sobald Flugabfragen an sind.
@@ -1160,6 +1167,7 @@ Reported by %@	Gemeldet von %@
 Restore a purchase	Kauf wiederherstellen
 Ride from %@	Fahrt ab %@
 Ride to %@	Fahrt nach %@
+Rings before an early flight, for the alarms you set.	Klingelt vor einem frühen Flug, für die Alarme, die du stellst.
 Risky	Riskant
 Risky connection	Riskanter Anschluss
 Routes	Strecken
@@ -1266,6 +1274,7 @@ Shows how to earn it	Zeigt, wie du es bekommst
 Shows the phrase full screen	Zeigt den Satz im Vollbild
 Side by side	Nebeneinander
 Skip	Überspringen
+Snooze 10 min	10 Min. schlummern
 Snow	Schnee
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	Schnee auf den Alpen, den ganzen Weg bis London. In Rom sind wir im Regen gestartet, ein paar Minuten später durch die Wolken, und dann kam ein Berg nach dem anderen: die Dolomiten weit rechts, der Mont Blanc fast unter uns und danach die Seen im letzten Licht. Der Kapitän hat es sogar durchgesagt, das liebe ich. Wenn du diese Strecke im Winter fliegst, setz dich nach rechts und halt die Kamera bereit.
 Snow or freezing precipitation (de-icing likely)	Schnee oder gefrierender Niederschlag (Enteisung wahrscheinlich)
@@ -1287,6 +1296,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	Folge
 Stays as it is	Bleibt, wie es ist
 Stays on this phone. Never shared or posted.	Bleibt auf diesem Handy. Wird nie geteilt oder gepostet.
 Stays on your own devices. Never shared or posted.	Bleibt auf deinen eigenen Geräten. Wird nie geteilt oder gepostet.
+Stop	Stopp
 Stop comparing	Vergleich beenden
 Stop comparing with %@?	Vergleich mit %@ beenden?
 Stop sharing	Teilen beenden
@@ -1424,6 +1434,7 @@ The sun set during the flight.	Während des Flugs ging die Sonne unter.
 The sun stays mostly ahead of or behind the plane	Die Sonne bleibt meist vor oder hinter dem Flugzeug
 The times you typed on a flight's page.	Die Zeiten, die du auf der Seite eines Flugs eingegeben hast.
 The typeface for codes and times, SIL Open Font License	Die Schrift für Codes und Zeiten, SIL Open Font License
+The way to the airport is a guess of %@ until you type yours above.	Der Weg zum Flughafen ist mit %@ geschätzt, bis du oben deinen eintippst.
 The weather where you land, CC BY 4.0	Das Wetter am Landeort, CC BY 4.0
 The words are %@ characters too long.	Der Text ist %@ Zeichen zu lang.
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	Follower, Strecken und Reisezahlen sehen nur Personen, denen diese Person folgt. Ihre Beiträge sind öffentlich.
@@ -1482,6 +1493,7 @@ Tight: %@ to change planes in %@	Knapp: %@ zum Umsteigen in %@
 Time	Zeit
 Time Traveller	Zeitreisender
 Time lost to delays	Durch Verspätungen verlorene Zeit
+Time to get up. Leave at %@.	Zeit zum Aufstehen. Los geht es um %@.
 Time to leave	Zeit zum Losfahren
 Time to leave for %@	Zeit zum Aufbruch nach %@
 Timekeeping	Pünktlichkeit
@@ -1526,6 +1538,7 @@ Turn off sample trips	Beispielreisen ausschalten
 Turn on	Einschalten
 Turn on alerts	Meldungen einschalten
 Turn right	Nach rechts drehen
+Turn the alarm off	Alarm ausschalten
 Twilight	Dämmerung
 Type a number of minutes, such as 45.	Gib eine Minutenzahl ein, etwa 45.
 Type both times as printed. Each is local to its airport.	Gib beide Zeiten wie gedruckt ein. Jede ist die Ortszeit ihres Flughafens.
@@ -1559,6 +1572,9 @@ Waiting for %@ to say yes	Warten auf Zusage von %@
 Waiting for your payment	Warten auf deine Zahlung
 Waiting to post	Wartet aufs Posten
 Waiting to post · offline	Wartet aufs Posten · offline
+Wake me at %@	Um %@ wecken
+Wake-up alarm	Weckalarm
+Wake-up moved to %@	Weckalarm auf %@ verschoben
 Walk to gate	Zum Gate gehen
 Walk to gate %@	Zu Gate %@ gehen
 Walk to the gate	Zum Gate gehen

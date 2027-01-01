@@ -77,10 +77,15 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     private val countdown = mutableStateOf(lockScreen.allowed)
     override val countdownAllowed: State<Boolean> get() = countdown
 
+    private val wakes = Wakes(activity)
+    private val ringing = mutableStateOf(wakes.allowed)
+    override val ringingAllowed: State<Boolean> get() = ringing
+
     /** Notifications can be switched on or off in the phone's settings while the app is away. */
     fun returned() {
         allowed.value = alerts.allowed
         countdown.value = lockScreen.allowed
+        ringing.value = wakes.allowed
     }
 
     override fun shareText(text: String) {
@@ -287,6 +292,11 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         open(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName))
 
     override fun testAlert() = alerts.test()
+
+    override fun allowRinging() {
+        val page = wakes.page()
+        if (page == null) openAlertSettings() else open(page)
+    }
 
     /** The model. The name someone gave their phone often holds their own name, which has no need to travel. */
     override val deviceName: String

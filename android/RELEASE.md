@@ -138,6 +138,9 @@ crash reporting.
 - **Calendar permission** (`READ_CALENDAR`): asked only when someone taps "Look in your calendar" on the import screen. The
   events from last month to a year ahead are searched for flight numbers on the phone, and neither kept nor sent, so calendar
   stays a **No** above. Play may ask what it is for; that sentence is the answer.
+- **Exact alarms** (`SCHEDULE_EXACT_ALARM`): for the wake-up alarm of an early flight, which someone sets themselves and the
+  phone then asks about. Reminders don't use it. The alarm is a ringing notification, not a full screen, so no declaration for
+  full-screen notifications is needed.
 - **Not collected, because it stays on the phone**: the list of flights with its times, seats, booking codes, notes and settings.
   Backup is off, so they aren't copied to Google either. Deleting the app deletes them.
 - The server counts requests by internet address to stop abuse and forgets the counts within two days. Your privacy policy

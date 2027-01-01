@@ -57,6 +57,10 @@ interface Device {
     val alertsAllowed: State<Boolean>
     /** The countdown is a kind of its own in the phone's settings, and can be off there while alerts are on. */
     val countdownAllowed: State<Boolean> get() = alertsAllowed
+    /** Keepsky may ring at an exact minute, which the phone has a switch of its own for. */
+    val ringingAllowed: State<Boolean> get() = alertsAllowed
+    /** Opens the phone's own page with that switch, or the one for alerts when those are off. */
+    fun allowRinging() = Unit
     /** What this device calls itself, for the list of linked devices. */
     val deviceName: String
     fun tap(kind: Tap = Tap.Light)

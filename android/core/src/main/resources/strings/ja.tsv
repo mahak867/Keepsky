@@ -122,6 +122,7 @@
 %@ to %@	%@ → %@
 %@ to change planes in %@	%2$@での乗り継ぎは%1$@
 %@ to get from %@ to %@	%@で%@から%@へ移動
+%@ to get ready, then you leave at %@.	支度に%@、そして%@に出発します。
 %@ to get there, as you typed it, then %@ at the airport before departure.	入力した移動時間%@と、出発前に空港で過ごす%@。
 %@ took off	%@が離陸しました
 %@ update	%@の更新
@@ -272,6 +273,7 @@ All flights	すべてのフライト
 All levels earned	全レベル獲得
 All the way to the Moon	月まで
 All time	全期間
+Allow alarms	アラームを許可
 Allow alerts	通知を許可
 Allow it in your phone's settings	スマートフォンの設定で許可してください
 Alps, always the Alps.	アルプス、いつだってアルプス。
@@ -335,6 +337,8 @@ Based at %@	%@ 拠点
 Basics	基本
 Be kind, and careful	思いやりと注意を
 Be the first: post a photo from one of your flights.	最初の投稿をしよう：フライトの写真を投稿。
+Because %@ is delayed.	%@が遅れているためです。
+Because %@ now leaves earlier.	%@の出発が早まったためです。
 Before that	その前
 Before the airline says so	航空会社の発表より先に
 Before you fly	出発の前に
@@ -621,6 +625,7 @@ Flew west with the sun at nearly the same height most of the way.	西へ向か�
 Flies %@	%@ を利用
 Flies your routes	あなたと同じ路線を利用
 Flight	フライト
+Flight %@ today	本日のフライト %@
 Flight %@, %@ to %@, %@	%1$@便、%2$@から%3$@、%4$@
 Flight actions	フライト操作
 Flight alerts	フライトの通知
@@ -744,6 +749,7 @@ I have a connecting flight	乗り継ぎ便があります
 I understand that all of this is deleted	これらがすべて削除されることを理解しました
 I was on the one after this. Same view!	次の便に乗っていました。同じ景色！
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Keepskyでフライトを追跡しています。あなたのフライトも送ってください。一緒に見守ります。
+If the flight moves by 15 minutes or more, the alarm moves with it.	便が15分以上変わると、アラームも一緒に動きます。
 Ignored an update that didn't add up: %@. Kept the previous times.	辻褄の合わない更新を無視しました：%@。以前の時刻を維持しています。
 Import flights	フライトを取り込む
 Import past flights (CSV)	過去のフライトを取り込む（CSV）
@@ -754,6 +760,7 @@ India (DGCA)	インド（DGCA）
 Inside a polar circle	極圏の内側へ
 International buffer	国際線のバッファ
 Invite a friend	友だちを招待
+It can't ring yet: your phone has to allow alarms from Keepsky.	まだ鳴りません。端末でKeepskyのアラームを許可してください。
 It follows this flight, and gets a stamp when you land.	この便に合わせて変わり、着陸するとスタンプが押されます。
 It goes for everyone, and can't be brought back.	全員の画面から消え、元に戻せません。
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	予定時刻のままリストに入ります。リアルタイムの変更とお知らせは、フライト検索が使えるようになってからです。
@@ -1160,6 +1167,7 @@ Reported by %@	%@による情報
 Restore a purchase	購入を復元
 Ride from %@	%@から配車
 Ride to %@	%@へ配車
+Rings before an early flight, for the alarms you set.	設定したアラームが、早朝便の前に鳴ります。
 Risky	危険
 Risky connection	危うい乗り継ぎ
 Routes	路線
@@ -1266,6 +1274,7 @@ Shows how to earn it	獲得方法を表示します
 Shows the phrase full screen	フレーズを全画面で表示します
 Side by side	並べて比較
 Skip	スキップ
+Snooze 10 min	10分スヌーズ
 Snow	雪
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	ロンドンまでずっと、アルプスは雪景色。雨のローマを出発し、離陸の数分後に雲を抜けると、そこからは山また山。右のはるか遠くにドロミテ、ほぼ真下にモンブラン、そして最後の光を映す湖。機長がアナウンスで教えてくれたのも最高でした。冬にこの路線に乗るなら、右側に座って、カメラを手元に。
 Snow or freezing precipitation (de-icing likely)	雪または着氷性の降水（除氷の可能性あり）
@@ -1287,6 +1296,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	乗�
 Stays as it is	そのまま残るもの
 Stays on this phone. Never shared or posted.	このスマートフォンにだけ保存されます。共有も投稿もされません。
 Stays on your own devices. Never shared or posted.	あなたのデバイスにだけ残ります。共有も投稿もされません。
+Stop	停止
 Stop comparing	比較をやめる
 Stop comparing with %@?	%@との比較をやめますか？
 Stop sharing	共有を停止
@@ -1424,6 +1434,7 @@ The sun set during the flight.	飛行中に日が沈みました。
 The sun stays mostly ahead of or behind the plane	太陽はほぼ機体の前方か後方です
 The times you typed on a flight's page.	フライトのページで入力した時間です。
 The typeface for codes and times, SIL Open Font License	コードと時刻の書体（SIL Open Font License）
+The way to the airport is a guess of %@ until you type yours above.	空港までの時間は、上で入力するまで%@と仮定しています。
 The weather where you land, CC BY 4.0	着陸地の天気、CC BY 4.0
 The words are %@ characters too long.	文章が%@文字オーバーしています。
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	フォロワー、路線、旅の記録は、この人がフォローしている人だけに表示されます。投稿は公開されています。
@@ -1482,6 +1493,7 @@ Tight: %@ to change planes in %@	余裕なし：%2$@での乗り継ぎは%1$@
 Time	時間
 Time Traveller	タイムトラベラー
 Time lost to delays	遅延で失った時間
+Time to get up. Leave at %@.	起きる時間です。%@に出発しましょう。
 Time to leave	出発する時刻
 Time to leave for %@	%@へ出発する時間です
 Timekeeping	時間厳守
@@ -1526,6 +1538,7 @@ Turn off sample trips	サンプルの旅をオフにする
 Turn on	オンにする
 Turn on alerts	通知をオンにする
 Turn right	右に回す
+Turn the alarm off	アラームをオフにする
 Twilight	薄明
 Type a number of minutes, such as 45.	45のように分数を入力してください。
 Type both times as printed. Each is local to its airport.	両方の時刻を印刷のとおりに入力してください。それぞれの空港の現地時刻です。
@@ -1559,6 +1572,9 @@ Waiting for %@ to say yes	%@の承認待ち
 Waiting for your payment	お支払いを待っています
 Waiting to post	投稿待ち
 Waiting to post · offline	投稿待ち・オフライン
+Wake me at %@	%@に起こす
+Wake-up alarm	目覚ましアラーム
+Wake-up moved to %@	目覚ましを%@に変更しました
 Walk to gate	ゲートまで歩く
 Walk to gate %@	ゲート%@まで歩く
 Walk to the gate	ゲートまで歩く

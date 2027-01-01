@@ -122,6 +122,7 @@
 %@ to %@	%@ 至 %@
 %@ to change planes in %@	在%2$@有%1$@转机
 %@ to get from %@ to %@	%@内从%@前往%@
+%@ to get ready, then you leave at %@.	准备时间%@，然后%@出发。
 %@ to get there, as you typed it, then %@ at the airport before departure.	按你填写的，路上需要%@，起飞前在机场预留%@。
 %@ took off	%@ 已起飞
 %@ update	%@ 更新
@@ -272,6 +273,7 @@ All flights	所有航班
 All levels earned	已获得全部等级
 All the way to the Moon	一路飞到月球
 All time	全部时间
+Allow alarms	允许闹钟
 Allow alerts	允许提醒
 Allow it in your phone's settings	请在手机设置中允许
 Alps, always the Alps.	阿尔卑斯，永远是阿尔卑斯。
@@ -335,6 +337,8 @@ Based at %@	常驻 %@
 Basics	基础
 Be kind, and careful	友善，也要谨慎
 Be the first: post a photo from one of your flights.	来发第一条吧：发布你某次航班的照片。
+Because %@ is delayed.	因为%@延误。
+Because %@ now leaves earlier.	因为%@提前出发。
 Before that	在此之前
 Before the airline says so	早于航空公司通知
 Before you fly	出发前
@@ -621,6 +625,7 @@ Flew west with the sun at nearly the same height most of the way.	向西飞行�
 Flies %@	常飞 %@
 Flies your routes	常飞你的航线
 Flight	航班
+Flight %@ today	今天的航班 %@
 Flight %@, %@ to %@, %@	航班 %1$@，%2$@ 至 %3$@，%4$@
 Flight actions	航班操作
 Flight alerts	航班提醒
@@ -744,6 +749,7 @@ I have a connecting flight	我要转机
 I understand that all of this is deleted	我了解以上内容都会被删除
 I was on the one after this. Same view!	我坐的是下一班。一样的风景！
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	我在用 Keepsky 跟踪我的航班。把你的航班发给我，我也会一起关注。
+If the flight moves by 15 minutes or more, the alarm moves with it.	如果航班变动15分钟或以上，闹钟会随之调整。
 Ignored an update that didn't add up: %@. Kept the previous times.	已忽略一条不合理的更新：%@。保留了之前的时间。
 Import flights	导入航班
 Import past flights (CSV)	导入过去的航班（CSV）
@@ -754,6 +760,7 @@ India (DGCA)	印度（DGCA）
 Inside a polar circle	进入极圈
 International buffer	国际缓冲
 Invite a friend	邀请好友
+It can't ring yet: your phone has to allow alarms from Keepsky.	目前还不能响铃：您的手机需要允许 Keepsky 设置闹钟。
 It follows this flight, and gets a stamp when you land.	它会随航班更新，落地后盖上印章。
 It goes for everyone, and can't be brought back.	所有人都将看不到它，且无法恢复。
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	它会按计划时间加入你的列表。航班查询开启后才会有实时变化和提醒。
@@ -1160,6 +1167,7 @@ Reported by %@	来自 %@
 Restore a purchase	恢复购买
 Ride from %@	从 %@ 叫车
 Ride to %@	叫车去 %@
+Rings before an early flight, for the alarms you set.	在早班航班前响铃，仅限您设置的闹钟。
 Risky	有风险
 Risky connection	有风险的转机
 Routes	航线
@@ -1266,6 +1274,7 @@ Shows how to earn it	显示获得方法
 Shows the phrase full screen	全屏显示这句话
 Side by side	并排对比
 Skip	跳过
+Snooze 10 min	10分钟后再响
 Snow	雪
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	一路到伦敦，阿尔卑斯山都覆着雪。我们冒雨离开罗马，起飞几分钟后穿出云层，接着便是一座又一座山：右侧远处是多洛米蒂，勃朗峰几乎就在脚下，然后是映着最后一抹光的湖泊。机长还专门广播提醒大家，我很喜欢这样。如果你冬天飞这条航线，请坐右侧，相机别放太远。
 Snow or freezing precipitation (de-icing likely)	降雪或冻结性降水（可能需要除冰）
@@ -1287,6 +1296,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	请�
 Stays as it is	保持不变
 Stays on this phone. Never shared or posted.	仅保存在这部手机上。绝不分享或发布。
 Stays on your own devices. Never shared or posted.	只保留在你自己的设备上，绝不共享或发布。
+Stop	停止
 Stop comparing	停止比较
 Stop comparing with %@?	停止和 %@ 比较？
 Stop sharing	停止分享
@@ -1424,6 +1434,7 @@ The sun set during the flight.	飞行途中太阳落下。
 The sun stays mostly ahead of or behind the plane	太阳大多在飞机前方或后方
 The times you typed on a flight's page.	你在航班页面填写的时间。
 The typeface for codes and times, SIL Open Font License	代码和时间所用字体，SIL Open Font License
+The way to the airport is a guess of %@ until you type yours above.	在您于上方输入之前，前往机场的时间按%@估算。
 The weather where you land, CC BY 4.0	降落地的天气，CC BY 4.0
 The words are %@ characters too long.	文字超出 %@ 个字符。
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	其粉丝、航线和旅行统计只对其关注的人可见。其帖子是公开的。
@@ -1482,6 +1493,7 @@ Tight: %@ to change planes in %@	紧张：在%2$@转机只有%1$@
 Time	时间
 Time Traveller	时间旅行者
 Time lost to delays	因延误损失的时间
+Time to get up. Leave at %@.	该起床了。%@出发。
 Time to leave	该出发的时间
 Time to leave for %@	该出发前往%@了
 Timekeeping	守时
@@ -1526,6 +1538,7 @@ Turn off sample trips	关闭示例行程
 Turn on	开启
 Turn on alerts	打开提醒
 Turn right	向右转
+Turn the alarm off	关闭闹钟
 Twilight	暮光
 Type a number of minutes, such as 45.	请输入分钟数，例如 45。
 Type both times as printed. Each is local to its airport.	请按印刷内容输入两个时间。均为各自机场的当地时间。
@@ -1559,6 +1572,9 @@ Waiting for %@ to say yes	等待 %@ 同意
 Waiting for your payment	正在等待你的付款
 Waiting to post	等待发布
 Waiting to post · offline	等待发布 · 离线
+Wake me at %@	%@叫醒我
+Wake-up alarm	叫醒闹钟
+Wake-up moved to %@	叫醒闹钟已改到%@
 Walk to gate	步行前往登机口
 Walk to gate %@	步行前往登机口%@
 Walk to the gate	步行前往登机口

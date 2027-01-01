@@ -345,6 +345,14 @@
    "hi": "%@ में %@ से %@ तक जाना है",
    "zh-Hans": "%@内从%@前往%@"
   },
+  "%@ to get ready, then you leave at %@.": {
+   "es": "%@ para prepararte y sales a las %@.",
+   "fr": "%@ pour vous préparer, puis départ à %@.",
+   "de": "%@ zum Fertigmachen, dann geht es um %@ los.",
+   "ja": "支度に%@、そして%@に出発します。",
+   "hi": "तैयार होने के लिए %@, फिर आप %@ पर निकलेंगे।",
+   "zh-Hans": "准备时间%@，然后%@出发。"
+  },
   "%@ to get there, as you typed it, then %@ at the airport before departure.": {
    "es": "%@ para llegar, como indicaste, y %@ en el aeropuerto antes de la salida.",
    "fr": "%@ de trajet, comme vous l'avez indiqué, puis %@ à l'aéroport avant le départ.",
@@ -785,6 +793,14 @@
    "hi": "अलर्ट: %@",
    "zh-Hans": "提醒：%@"
   },
+  "Allow alarms": {
+   "es": "Permitir alarmas",
+   "fr": "Autoriser les alarmes",
+   "de": "Alarme erlauben",
+   "ja": "アラームを許可",
+   "hi": "अलार्म की अनुमति दें",
+   "zh-Hans": "允许闹钟"
+  },
   "Allow alerts": {
    "es": "Permitir alertas",
    "fr": "Autoriser les alertes",
@@ -920,6 +936,22 @@
    "ja": "最初の投稿をしよう：フライトの写真を投稿。",
    "hi": "पहले बनें: अपनी किसी उड़ान की फ़ोटो पोस्ट करें।",
    "zh-Hans": "来发第一条吧：发布你某次航班的照片。"
+  },
+  "Because %@ is delayed.": {
+   "es": "Porque %@ lleva retraso.",
+   "fr": "Parce que %@ est en retard.",
+   "de": "Weil %@ Verspätung hat.",
+   "ja": "%@が遅れているためです。",
+   "hi": "क्योंकि %@ में देरी है।",
+   "zh-Hans": "因为 %@ 延误。"
+  },
+  "Because %@ now leaves earlier.": {
+   "es": "Porque %@ ahora sale antes.",
+   "fr": "Parce que %@ part maintenant plus tôt.",
+   "de": "Weil %@ jetzt früher abfliegt.",
+   "ja": "%@の出発が早まったためです。",
+   "hi": "क्योंकि %@ अब पहले निकलती है।",
+   "zh-Hans": "因为 %@ 现在提前起飞。"
   },
   "Before that": {
    "es": "Antes de eso",
@@ -1697,6 +1729,14 @@
    "hi": "चोटियों पर पहली बर्फ़, ठीक पंख के नीचे।",
    "zh-Hans": "山顶初雪，就在机翼下方。"
   },
+  "Flight %@ today": {
+   "es": "Vuelo %@ hoy",
+   "fr": "Vol %@ aujourd'hui",
+   "de": "Flug %@ heute",
+   "ja": "本日の%@便",
+   "hi": "आज उड़ान %@",
+   "zh-Hans": "今天的航班 %@"
+  },
   "Flight alerts": {
    "es": "Alertas de vuelos",
    "fr": "Alertes de vol",
@@ -2097,6 +2137,14 @@
    "hi": "मैं इसके बाद वाली में था। वही नज़ारा!",
    "zh-Hans": "我坐的是下一班。一样的风景！"
   },
+  "If the flight moves by 15 minutes or more, the alarm moves with it.": {
+   "es": "Si el vuelo cambia 15 minutos o más, la alarma cambia con él.",
+   "fr": "Si le vol bouge de 15 minutes ou plus, l'alarme suit.",
+   "de": "Ändert sich der Flug um 15 Minuten oder mehr, zieht der Alarm mit.",
+   "ja": "便が15分以上変わると、アラームも一緒に動きます。",
+   "hi": "अगर उड़ान 15 मिनट या उससे ज़्यादा बदले, तो अलार्म भी साथ बदलता है।",
+   "zh-Hans": "如果航班变动15分钟或以上，闹钟会随之调整。"
+  },
   "In the air now": {
    "es": "En el aire ahora",
    "fr": "En vol en ce moment",
@@ -2112,6 +2160,14 @@
    "ja": "国際線のバッファ",
    "hi": "अंतरराष्ट्रीय बफ़र",
    "zh-Hans": "国际缓冲"
+  },
+  "It can't ring yet: your phone has to allow alarms from Keepsky.": {
+   "es": "Aún no puede sonar: tu teléfono tiene que permitir las alarmas de Keepsky.",
+   "fr": "Elle ne peut pas encore sonner : votre téléphone doit autoriser les alarmes de Keepsky.",
+   "de": "Er kann noch nicht klingeln: Dein Telefon muss Alarme von Keepsky erlauben.",
+   "ja": "まだ鳴りません。端末でKeepskyのアラームを許可してください。",
+   "hi": "यह अभी नहीं बजेगा: आपके फ़ोन को Keepsky के अलार्म की अनुमति देनी होगी।",
+   "zh-Hans": "目前还不能响铃：您的手机需要允许 Keepsky 设置闹钟。"
   },
   "It goes for everyone, and can't be brought back.": {
    "es": "Desaparece para todos y no se puede recuperar.",
@@ -3473,6 +3529,14 @@
    "hi": "ख़रीदारी बहाल करें",
    "zh-Hans": "恢复购买"
   },
+  "Rings before an early flight, for the alarms you set.": {
+   "es": "Suena antes de un vuelo temprano, para las alarmas que pongas.",
+   "fr": "Sonne avant un vol matinal, pour les alarmes que vous réglez.",
+   "de": "Klingelt vor einem frühen Flug, für die Alarme, die du stellst.",
+   "ja": "設定したアラームが、早朝便の前に鳴ります。",
+   "hi": "आपके लगाए अलार्म सुबह की उड़ान से पहले बजते हैं।",
+   "zh-Hans": "在早班航班前响铃，仅限您设置的闹钟。"
+  },
   "Runs out in less than a minute": {
    "es": "Caduca en menos de un minuto",
    "fr": "Expire dans moins d'une minute",
@@ -3825,6 +3889,14 @@
    "hi": "आमने-सामने",
    "zh-Hans": "并排对比"
   },
+  "Snooze 10 min": {
+   "es": "Posponer 10 min",
+   "fr": "Rappel dans 10 min",
+   "de": "10 Min. schlummern",
+   "ja": "10分スヌーズ",
+   "hi": "10 मिनट बाद",
+   "zh-Hans": "10分钟后再响"
+  },
   "Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.": {
    "es": "Nieve en los Alpes hasta Londres. Salimos de Roma con lluvia, atravesamos las nubes unos minutos después del despegue y desde ahí fue una montaña tras otra: los Dolomitas a lo lejos a la derecha, el Mont Blanc casi debajo y luego los lagos con la última luz. El comandante lo anunció por megafonía, y eso me encanta. Si alguna vez haces esta ruta en invierno, siéntate a la derecha y ten la cámara a mano.",
    "fr": "De la neige sur les Alpes, jusqu'à Londres. Nous avons quitté Rome sous la pluie, percé les nuages quelques minutes après le décollage, et ensuite une montagne après l'autre : les Dolomites au loin sur la droite, le mont Blanc presque sous nos pieds, puis les lacs dans la dernière lumière. Le commandant l'a annoncé au micro, j'adore ça. Si vous prenez cette ligne en hiver, asseyez-vous à droite et gardez votre appareil photo à portée de main.",
@@ -3904,6 +3976,14 @@
    "ja": "あなたのデバイスにだけ残ります。共有も投稿もされません。",
    "hi": "सिर्फ़ आपके अपने डिवाइस पर रहता है। कभी साझा या पोस्ट नहीं होता।",
    "zh-Hans": "只保留在你自己的设备上，绝不共享或发布。"
+  },
+  "Stop": {
+   "es": "Parar",
+   "fr": "Arrêter",
+   "de": "Stopp",
+   "ja": "停止",
+   "hi": "रोकें",
+   "zh-Hans": "停止"
   },
   "Stop comparing": {
    "es": "Dejar de comparar",
@@ -4305,6 +4385,14 @@
    "hi": "कोड और समय का टाइपफ़ेस, SIL Open Font License",
    "zh-Hans": "代码和时间所用字体，SIL Open Font License"
   },
+  "The way to the airport is a guess of %@ until you type yours above.": {
+   "es": "El camino al aeropuerto es una estimación de %@ hasta que escribas el tuyo arriba.",
+   "fr": "Le trajet vers l'aéroport est estimé à %@ tant que vous n'indiquez pas le vôtre ci-dessus.",
+   "de": "Der Weg zum Flughafen ist mit %@ geschätzt, bis du oben deinen eintippst.",
+   "ja": "空港までの時間は、上で入力するまで%@と仮定しています。",
+   "hi": "ऊपर अपना समय लिखने तक हवाई अड्डे का रास्ता %@ माना गया है।",
+   "zh-Hans": "在您于上方输入之前，前往机场的时间按%@估算。"
+  },
   "The weather where you land, CC BY 4.0": {
    "es": "El tiempo donde aterrizas, CC BY 4.0",
    "fr": "La météo à l'atterrissage, CC BY 4.0",
@@ -4633,6 +4721,14 @@
    "hi": "देरी में गँवाया समय",
    "zh-Hans": "因延误损失的时间"
   },
+  "Time to get up. Leave at %@.": {
+   "es": "Hora de levantarse. Sal a las %@.",
+   "fr": "C'est l'heure de se lever. Départ à %@.",
+   "de": "Zeit zum Aufstehen. Los geht es um %@.",
+   "ja": "起きる時間です。%@に出発しましょう。",
+   "hi": "उठने का समय हो गया। %@ पर निकलें।",
+   "zh-Hans": "该起床了。%@出发。"
+  },
   "Time to leave": {
    "es": "Hora de salir",
    "fr": "Heure de partir",
@@ -4785,6 +4881,14 @@
    "hi": "दाईं ओर घुमाएँ",
    "zh-Hans": "向右转"
   },
+  "Turn the alarm off": {
+   "es": "Quitar la alarma",
+   "fr": "Désactiver l'alarme",
+   "de": "Alarm ausschalten",
+   "ja": "アラームをオフにする",
+   "hi": "अलार्म बंद करें",
+   "zh-Hans": "关闭闹钟"
+  },
   "Type a number of minutes, such as 45.": {
    "es": "Escribe un número de minutos, como 45.",
    "fr": "Saisissez un nombre de minutes, par exemple 45.",
@@ -4896,6 +5000,30 @@
    "ja": "お支払いを待っています",
    "hi": "आपके भुगतान का इंतज़ार",
    "zh-Hans": "正在等待你的付款"
+  },
+  "Wake me at %@": {
+   "es": "Despiértame a las %@",
+   "fr": "Me réveiller à %@",
+   "de": "Um %@ wecken",
+   "ja": "%@に起こす",
+   "hi": "मुझे %@ पर जगाएँ",
+   "zh-Hans": "%@叫醒我"
+  },
+  "Wake-up alarm": {
+   "es": "Alarma para despertar",
+   "fr": "Alarme de réveil",
+   "de": "Weckalarm",
+   "ja": "起床アラーム",
+   "hi": "जगाने का अलार्म",
+   "zh-Hans": "起床闹钟"
+  },
+  "Wake-up moved to %@": {
+   "es": "Alarma cambiada a las %@",
+   "fr": "Réveil déplacé à %@",
+   "de": "Wecken verschoben auf %@",
+   "ja": "起床アラームを%@に変更しました",
+   "hi": "जगाने का समय अब %@ है",
+   "zh-Hans": "起床闹钟已调整到%@"
   },
   "Want to connect": {
    "es": "Quieren conectar",

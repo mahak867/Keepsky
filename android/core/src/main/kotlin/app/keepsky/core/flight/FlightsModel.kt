@@ -41,6 +41,10 @@ data class Settings(
     /** Where you stay, as typed for the taxi, by flight. Never leaves the phone. */
     val addresses: Map<String, String> = emptyMap(),
     val trips: TripEdits = TripEdits(),
+    /** When each flight's wake-up alarm is set to ring, by flight. */
+    val wakes: Map<String, Long> = emptyMap(),
+    /** Minutes you need between waking up and leaving. */
+    val getReady: Int = 60,
     val leaveReminder: Boolean = true,
     /** Your own steps at the airport take the place of the two buffers. */
     val useRoutine: Boolean = false,

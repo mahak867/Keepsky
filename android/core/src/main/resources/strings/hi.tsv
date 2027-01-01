@@ -122,6 +122,7 @@
 %@ to %@	%@ से %@
 %@ to change planes in %@	%2$@ में विमान बदलने के लिए %1$@
 %@ to get from %@ to %@	%@ में %@ से %@ तक जाना है
+%@ to get ready, then you leave at %@.	तैयार होने के लिए %@, फिर आप %@ पर निकलेंगे।
 %@ to get there, as you typed it, then %@ at the airport before departure.	पहुँचने के लिए %@, जैसा आपने लिखा, फिर उड़ान से पहले हवाई अड्डे पर %@।
 %@ took off	%@ ने टेकऑफ़ किया
 %@ update	%@ अपडेट
@@ -272,6 +273,7 @@ All flights	सभी उड़ानें
 All levels earned	सभी स्तर हासिल
 All the way to the Moon	चाँद तक
 All time	सभी समय
+Allow alarms	अलार्म की अनुमति दें
 Allow alerts	अलर्ट की अनुमति दें
 Allow it in your phone's settings	इसे अपने फ़ोन की सेटिंग में अनुमति दें
 Alps, always the Alps.	आल्प्स, हमेशा आल्प्स।
@@ -335,6 +337,8 @@ Based at %@	%@ से
 Basics	बुनियादी
 Be kind, and careful	विनम्र और सावधान रहें
 Be the first: post a photo from one of your flights.	पहले बनें: अपनी किसी उड़ान की फ़ोटो पोस्ट करें।
+Because %@ is delayed.	क्योंकि %@ देर से है।
+Because %@ now leaves earlier.	क्योंकि %@ अब पहले जाएगी।
 Before that	उससे पहले
 Before the airline says so	एयरलाइन के बताने से पहले
 Before you fly	उड़ान से पहले
@@ -621,6 +625,7 @@ Flew west with the sun at nearly the same height most of the way.	पश्च�
 Flies %@	%@ पर उड़ान
 Flies your routes	आपके रूट पर उड़ते हैं
 Flight	उड़ान
+Flight %@ today	आज उड़ान %@
 Flight %@, %@ to %@, %@	उड़ान %1$@, %2$@ से %3$@, %4$@
 Flight actions	उड़ान क्रियाएँ
 Flight alerts	उड़ान अलर्ट
@@ -744,6 +749,7 @@ I have a connecting flight	मेरी एक कनेक्टिंग फ�
 I understand that all of this is deleted	मैं समझता/समझती हूँ कि यह सब हटा दिया जाएगा
 I was on the one after this. Same view!	मैं इसके बाद वाली में था। वही नज़ारा!
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	मैं Keepsky से अपनी उड़ानें ट्रैक करता/करती हूँ। अपनी उड़ानें भेजें, मैं भी साथ में देखूँगा/देखूँगी।
+If the flight moves by 15 minutes or more, the alarm moves with it.	अगर उड़ान 15 मिनट या उससे ज़्यादा बदले, तो अलार्म भी साथ बदलता है।
 Ignored an update that didn't add up: %@. Kept the previous times.	एक असंगत अपडेट को अनदेखा किया गया: %@। पिछले समय बरकरार रखे गए।
 Import flights	उड़ानें इम्पोर्ट करें
 Import past flights (CSV)	पिछली उड़ानें इम्पोर्ट करें (CSV)
@@ -754,6 +760,7 @@ India (DGCA)	भारत (DGCA)
 Inside a polar circle	ध्रुवीय वृत्त के भीतर
 International buffer	अंतरराष्ट्रीय बफ़र
 Invite a friend	मित्र को आमंत्रित करें
+It can't ring yet: your phone has to allow alarms from Keepsky.	यह अभी नहीं बजेगा: आपके फ़ोन को Keepsky के अलार्म की अनुमति देनी होगी।
 It follows this flight, and gets a stamp when you land.	यह इस उड़ान के साथ बदलता है और उतरने पर इस पर मुहर लगती है।
 It goes for everyone, and can't be brought back.	यह सबके लिए हट जाएगी और वापस नहीं लाई जा सकती।
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	यह तय समय के साथ आपकी सूची में जुड़ती है। उड़ान खोज चालू होने पर लाइव बदलाव और अलर्ट आएँगे।
@@ -1160,6 +1167,7 @@ Reported by %@	%@ के अनुसार
 Restore a purchase	ख़रीदारी बहाल करें
 Ride from %@	%@ से राइड
 Ride to %@	%@ तक राइड
+Rings before an early flight, for the alarms you set.	आपके लगाए अलार्म सुबह की उड़ान से पहले बजते हैं।
 Risky	जोखिम भरा
 Risky connection	जोखिम भरा कनेक्शन
 Routes	रूट
@@ -1266,6 +1274,7 @@ Shows how to earn it	इसे पाने का तरीका दिखा�
 Shows the phrase full screen	वाक्य को पूरी स्क्रीन पर दिखाता है
 Side by side	आमने-सामने
 Skip	छोड़ें
+Snooze 10 min	10 मिनट बाद
 Snow	बर्फ़
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	लंदन तक पूरे रास्ते आल्प्स पर बर्फ़। रोम से बारिश में निकले, उड़ान भरने के कुछ मिनट बाद बादलों के पार पहुँचे, और फिर एक के बाद एक पहाड़: दाईं ओर दूर डोलोमाइट्स, लगभग हमारे नीचे मों ब्लां, और फिर आख़िरी रोशनी में चमकती झीलें। कैप्टन ने ख़ुद बताया, जो मुझे बहुत अच्छा लगता है। अगर कभी सर्दियों में यह रूट लें, तो दाईं तरफ़ बैठें और कैमरा पास रखें।
 Snow or freezing precipitation (de-icing likely)	बर्फ़ या जमने वाली वर्षा (डी-आइसिंग की संभावना)
@@ -1287,6 +1296,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	क�
 Stays as it is	जैसा है वैसा रहेगा
 Stays on this phone. Never shared or posted.	इसी फ़ोन पर रहता है। कभी साझा या पोस्ट नहीं होता।
 Stays on your own devices. Never shared or posted.	सिर्फ़ आपके अपने डिवाइस पर रहता है। कभी साझा या पोस्ट नहीं होता।
+Stop	रोकें
 Stop comparing	तुलना बंद करें
 Stop comparing with %@?	%@ से तुलना बंद करें?
 Stop sharing	साझा करना बंद करें
@@ -1424,6 +1434,7 @@ The sun set during the flight.	उड़ान के दौरान सूर�
 The sun stays mostly ahead of or behind the plane	सूरज ज़्यादातर विमान के आगे या पीछे रहता है
 The times you typed on a flight's page.	वे समय जो आपने किसी उड़ान के पेज पर लिखे।
 The typeface for codes and times, SIL Open Font License	कोड और समय का टाइपफ़ेस, SIL Open Font License
+The way to the airport is a guess of %@ until you type yours above.	ऊपर अपना समय लिखने तक हवाई अड्डे का रास्ता %@ माना गया है।
 The weather where you land, CC BY 4.0	जहाँ आप उतरते हैं वहाँ का मौसम, CC BY 4.0
 The words are %@ characters too long.	शब्द %@ अक्षर ज़्यादा लंबे हैं।
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	इनके फ़ॉलोअर, रूट और यात्रा के आँकड़े सिर्फ़ उन लोगों को दिखते हैं जिन्हें ये फ़ॉलो करते हैं। इनकी पोस्ट सार्वजनिक हैं।
@@ -1482,6 +1493,7 @@ Tight: %@ to change planes in %@	तंग: %2$@ में विमान ब�
 Time	समय
 Time Traveller	समय यात्री
 Time lost to delays	देरी में गँवाया समय
+Time to get up. Leave at %@.	उठने का समय हो गया। %@ पर निकलें।
 Time to leave	निकलने का समय
 Time to leave for %@	%@ के लिए निकलने का समय
 Timekeeping	समय पालन
@@ -1526,6 +1538,7 @@ Turn off sample trips	नमूना यात्राएँ बंद कर�
 Turn on	चालू करें
 Turn on alerts	अलर्ट चालू करें
 Turn right	दाईं ओर घुमाएँ
+Turn the alarm off	अलार्म बंद करें
 Twilight	गोधूलि
 Type a number of minutes, such as 45.	मिनटों की संख्या लिखें, जैसे 45।
 Type both times as printed. Each is local to its airport.	दोनों समय वैसे ही लिखें जैसे छपे हैं। हर समय अपने हवाई अड्डे का स्थानीय समय है।
@@ -1559,6 +1572,9 @@ Waiting for %@ to say yes	%@ के हाँ कहने का इंतज�
 Waiting for your payment	आपके भुगतान का इंतज़ार
 Waiting to post	पोस्ट होने का इंतज़ार
 Waiting to post · offline	पोस्ट होने का इंतज़ार · ऑफ़लाइन
+Wake me at %@	मुझे %@ पर जगाएँ
+Wake-up alarm	जगाने का अलार्म
+Wake-up moved to %@	अलार्म %@ पर खिसकाया गया
 Walk to gate	गेट तक पैदल चलें
 Walk to gate %@	गेट %@ तक पैदल चलें
 Walk to the gate	गेट तक पैदल चलें

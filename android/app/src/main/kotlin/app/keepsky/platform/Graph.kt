@@ -31,6 +31,7 @@ import app.keepsky.core.server.LivePagesStore
 import app.keepsky.core.store.Clock
 import app.keepsky.core.weather.Skies
 import app.keepsky.core.weather.WebSkies
+import app.keepsky.core.travel.WakePlan
 import app.keepsky.ui.share.Sharing
 import coil.ImageLoader
 import app.keepsky.ui.update.UpdateCenter
@@ -70,6 +71,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
     private val secrets = KeystoreSecrets(app)
     private val connectivity = PhoneConnectivity(app)
     private val reminders = Reminders(app)
+    private val wakes = Wakes(app)
     private val outside = Glance(app)
     private val notes = app.getSharedPreferences("keepsky.notes", Context.MODE_PRIVATE)
     private val http = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).build()
@@ -128,6 +130,9 @@ class Graph(private val app: Context, val alerts: Alerts) {
         }
         background.launch {
             whenLoaded().map { remindersFor(it) }.distinctUntilChanged().collect { reminders.set(it) }
+        }
+        background.launch {
+            whenLoaded().filter { it.settings.wakes.isNotEmpty() || wakes.any }.map { it.flights to it.settings }.distinctUntilChanged().collect { setWakes() }
         }
         background.launch {
             whenLoaded().map { listOf(WidgetFaces.digest(it.flights), it.settings.countdown, it.settings.appearance, it.settings.citizenship, it.source.canLookUp) }.distinctUntilChanged().collect { glance() }
@@ -226,6 +231,16 @@ class Graph(private val app: Context, val alerts: Alerts) {
     suspend fun setReminders() {
         readClock()
         reminders.set(remindersFor(loaded()))
+    }
+
+    /** Moves each wake-up alarm with its flight, and says so when one moved. */
+    suspend fun setWakes() {
+        val state = loaded()
+        val settled = WakePlan.settle(state.flights, state.settings, Instant.now())
+        if (settled.wakes != state.settings.wakes) flights.updateSettings { it.copy(wakes = settled.wakes) }
+        wakes.set(settled.wakes, state.flights, state.settings)
+        // With the app open you moved it yourself, or you see it move.
+        if (!visible) settled.moved.forEach { wakes.tellMoved(it) }
     }
 
     /** Draws the countdown on the lock screen and the widgets again, and sets when to do that next. */

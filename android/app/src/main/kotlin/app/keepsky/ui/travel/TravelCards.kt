@@ -44,7 +44,10 @@ fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flig
     if (!f.isTrouble && PassengerRights.assess(f).isNotEmpty()) item(key = "rights") { RightsCard(f) }
     if (!f.isTrouble && AlternateFlights.applies(f, phase)) item(key = "others") { AlternatesCard(f, now, flights) }
     // From the day before, setting off in time comes first.
-    if (phase == FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
+    if (phase == FlightPhase.CheckIn) {
+        item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
+        if (wakes(f, now, state)) item(key = "wake") { WakeCard(f, now, state, flights) }
+    }
     plans.firstOrNull { it.next.id == f.id }?.let { item(key = "arriving") { ConnectionCard(it, now, incoming = true) } }
     plans.firstOrNull { it.first.id == f.id }?.let { item(key = "connection") { ConnectionCard(it, now, incoming = false) } }
 }
@@ -54,7 +57,10 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     if (f.isFriend) return
     val phase = FlightClock.phase(f, now)
     Trip.all(state.flights, state.settings.trips).firstOrNull { t -> t.legs.size > 1 && t.legs.any { it.id == f.id } }?.let { trip -> item(key = "trip") { TripRows(listOf(trip)) { nav.open(Screen.Trip(f.id)) } } }
-    if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
+    if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) {
+        item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
+        if (wakes(f, now, state)) item(key = "wake") { WakeCard(f, now, state, flights) }
+    }
     if (f.isTrouble) return
     if (phase < FlightPhase.Landed) {
         // Nobody reports on a made-up flight's day.
