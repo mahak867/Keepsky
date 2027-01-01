@@ -207,6 +207,12 @@ private fun TheirCode() {
                 keyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Go), actions = KeyboardActions(onGo = { look() }),
             )
             SoftButton(tr("Connect"), ::look, Modifier.fillMaxWidth(), enabled = ready, busy = busy)
+            TextLink(tr("Scan QR code"), {
+                device.photographCode { codes ->
+                    val code = codes?.firstNotNullOfOrNull(FriendRules::readCode)
+                    if (code != null) { typed = code; look() } else { refused = tr("No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters."); device.tap(Device.Tap.Warning) }
+                }
+            })
         } else KeepskyCard {
             FriendLine(who.person, if (who.friends) tr("You're connected already") else tr("They say yes, then you follow each other"))
             refused?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Keepsky.colors.bad) }

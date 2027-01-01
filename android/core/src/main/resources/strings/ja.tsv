@@ -474,7 +474,6 @@ Copy booking code	予約番号をコピー
 Copy code	コードをコピー
 Copy key	キーをコピー
 Copy link	リンクをコピー
-Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	ほかのデバイスでキーをコピーして、ここに貼り付けてください。この端末のカメラアプリでQRコードを読み取り、テキストをコピーすることもできます。
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	同期データを復号できませんでした。すべてのデバイスが同じ同期キーを使っているか確認してください。
 Couldn't load more activity.	さらにアクティビティを読み込めませんでした。
 Couldn't load more comments.	さらにコメントを読み込めませんでした。
@@ -1039,6 +1038,7 @@ No flights yet	フライトはまだありません
 No followers yet.	まだフォロワーはいません。
 No forecast for %@ right now.	現在、%@の予報はありません。
 No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	予報された危険域や最近のパイロット報告は予定ルートにかかっていません。揺れないことを保証するものではありません。
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	写真に友だちのコードが見つかりませんでした。コードが画面いっぱいになるように近づけるか、文字を入力してください。
 No friends' flights yet	友だちのフライトはまだありません
 No ground stops or delay programs right now	現在、グラウンドストップやディレイプログラムはありません
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	憎悪表現、嫌がらせ、脅迫、ヌード、暴力、スパムは禁止です。他人の個人情報、搭乗券、予約番号も投稿しないでください。
@@ -1050,6 +1050,7 @@ No posts yet.	まだ投稿はありません。
 No prints yet	プリントはまだありません
 No report yet	まだ報告がありません
 No source has reported on this airport yet. That is not the same as running normally.	この空港についてはまだどの情報源からも報告がありません。通常運航とは限りません。
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	写真に同期キーが見つかりませんでした。コードが画面いっぱいになるように近づけるか、キーを貼り付けてください。
 No thanks	今回はしない
 No trip coming up	予定の旅程はありません
 No upcoming flights	予定されているフライトはありません
@@ -1291,7 +1292,8 @@ Saved. It holds your seats and notes too, so keep it to yourself.	保存しま�
 Say it in %@	%@で伝える
 Say something about the flight	フライトについてひとこと
 Say something nice.	すてきな一言をどうぞ。
-Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	iPhoneのKeepskyで読み取るか、キーをコピーしてほかのデバイスに貼り付けてください。
+Scan QR code	QR コードをスキャン
+Scan it from Keepsky on your other device, or copy the key and paste it there.	もう一方のデバイスのKeepskyで読み取るか、キーをコピーしてそちらに貼り付けてください。
 Scan with a phone camera, or type	カメラで読み取るか、入力してください
 Scheduled	予定
 Scheduled time moved by more than 36 h, likely a different day's flight	予定時刻が36時間以上ずれたため、別の日のフライトの可能性があります
@@ -1438,6 +1440,7 @@ Sunset flight	夕日フライト
 Sync key	同期キー
 Sync now	今すぐ同期
 Syncing…	同期中…
+Take a picture of the QR code on your other device, or copy its key and paste it here.	もう一方のデバイスのQRコードを撮影するか、キーをコピーしてここに貼り付けてください。
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	夜行便に乗りましょう：現地時間の21時から3時の間に出発し、4時間以上飛行。
 Take flights. Every landing counts.	飛びましょう。着陸するたびにカウントされます。
 Take it back	取り消す

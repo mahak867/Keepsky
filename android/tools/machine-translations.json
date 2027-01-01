@@ -1297,14 +1297,6 @@
    "hi": "कोड कॉपी करें",
    "zh-Hans": "拷贝代码"
   },
-  "Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.": {
-   "es": "Copia la clave en tu otro dispositivo y pégala aquí. La cámara de este teléfono también puede leer su código QR y luego copiar el texto.",
-   "fr": "Copiez la clé sur votre autre appareil et collez-la ici. L'appareil photo de ce téléphone peut aussi lire son code QR, puis copier le texte.",
-   "de": "Kopiere den Schlüssel auf deinem anderen Gerät und füge ihn hier ein. Die Kamera-App dieses Handys kann auch seinen QR-Code lesen und den Text dann kopieren.",
-   "ja": "ほかのデバイスでキーをコピーして、ここに貼り付けてください。この端末のカメラアプリでQRコードを読み取り、テキストをコピーすることもできます。",
-   "hi": "अपने दूसरे डिवाइस पर कुंजी कॉपी करें और यहाँ पेस्ट करें। इस फ़ोन का कैमरा ऐप भी उसका QR कोड पढ़कर टेक्स्ट कॉपी कर सकता है।",
-   "zh-Hans": "在你的另一台设备上拷贝密钥并粘贴到这里。此手机的相机 App 也可以读取其二维码，然后拷贝文本。"
-  },
   "Couldn't load more activity.": {
    "es": "No se pudo cargar más actividad.",
    "fr": "Impossible de charger plus d'activité.",
@@ -2921,6 +2913,14 @@
    "hi": "अभी %@ का पूर्वानुमान नहीं है।",
    "zh-Hans": "目前没有%@的预报。"
   },
+  "No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.": {
+   "es": "No se encontró ningún código de amigo en la foto. Acerca el teléfono para que el código la llene, o escribe las letras.",
+   "fr": "Aucun code d'ami n'a été trouvé sur la photo. Rapprochez le téléphone pour que le code la remplisse, ou tapez les lettres.",
+   "de": "Auf dem Bild wurde kein Freundescode gefunden. Halte das Handy näher heran, damit der Code das Bild füllt, oder tippe die Buchstaben ein.",
+   "ja": "写真に友だちのコードが見つかりませんでした。コードが画面いっぱいになるように近づけるか、文字を入力してください。",
+   "hi": "तस्वीर में किसी दोस्त का कोड नहीं मिला। फ़ोन को पास लाएँ ताकि कोड पूरी तस्वीर में आए, या अक्षर लिखें।",
+   "zh-Hans": "照片中没有找到好友代码。请将手机靠近，让代码占满画面，或直接输入字母。"
+  },
   "No report yet": {
    "es": "Aún sin informe",
    "fr": "Pas encore de bulletin",
@@ -2928,6 +2928,14 @@
    "ja": "まだ報告がありません",
    "hi": "अभी कोई रिपोर्ट नहीं",
    "zh-Hans": "暂无报告"
+  },
+  "No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.": {
+   "es": "No se encontró ninguna clave de sincronización en la foto. Acerca el teléfono para que el código la llene, o pega la clave.",
+   "fr": "Aucune clé de synchronisation n'a été trouvée sur la photo. Rapprochez le téléphone pour que le code la remplisse, ou collez la clé.",
+   "de": "Auf dem Bild wurde kein Sync-Schlüssel gefunden. Halte das Handy näher heran, damit der Code das Bild füllt, oder füge den Schlüssel ein.",
+   "ja": "写真に同期キーが見つかりませんでした。コードが画面いっぱいになるように近づけるか、キーを貼り付けてください。",
+   "hi": "तस्वीर में कोई सिंक कुंजी नहीं मिली। फ़ोन को पास लाएँ ताकि कोड पूरी तस्वीर में आए, या कुंजी पेस्ट करें।",
+   "zh-Hans": "照片中没有找到同步密钥。请将手机靠近，让代码占满画面，或粘贴密钥。"
   },
   "No thanks": {
    "es": "No, gracias",
@@ -3729,13 +3737,13 @@
    "hi": "%@ में कहें",
    "zh-Hans": "用%@说"
   },
-  "Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.": {
-   "es": "Escanéalo desde Keepsky en un iPhone, o copia la clave y pégala en el otro dispositivo.",
-   "fr": "Scannez-le depuis Keepsky sur un iPhone, ou copiez la clé et collez-la sur l'autre appareil.",
-   "de": "Scanne ihn mit Keepsky auf einem iPhone, oder kopiere den Schlüssel und füge ihn auf dem anderen Gerät ein.",
-   "ja": "iPhoneのKeepskyで読み取るか、キーをコピーしてほかのデバイスに貼り付けてください。",
-   "hi": "इसे iPhone पर Keepsky से स्कैन करें, या कुंजी कॉपी करके दूसरे डिवाइस पर पेस्ट करें।",
-   "zh-Hans": "在 iPhone 上用 Keepsky 扫描，或拷贝密钥并粘贴到另一台设备上。"
+  "Scan it from Keepsky on your other device, or copy the key and paste it there.": {
+   "es": "Escanéalo desde Keepsky en tu otro dispositivo, o copia la clave y pégala allí.",
+   "fr": "Scannez-le depuis Keepsky sur votre autre appareil, ou copiez la clé et collez-la là-bas.",
+   "de": "Scanne ihn mit Keepsky auf deinem anderen Gerät oder kopiere den Schlüssel und füge ihn dort ein.",
+   "ja": "もう一方のデバイスのKeepskyで読み取るか、キーをコピーしてそちらに貼り付けてください。",
+   "hi": "इसे अपने दूसरे डिवाइस पर Keepsky से स्कैन करें, या कुंजी कॉपी करके वहाँ पेस्ट करें।",
+   "zh-Hans": "在另一台设备的 Keepsky 中扫描它，或复制密钥并粘贴到那里。"
   },
   "Scan with a phone camera, or type": {
    "es": "Escanéalo con la cámara o escríbelo",
@@ -4168,6 +4176,14 @@
    "ja": "登録する",
    "hi": "सदस्यता लें",
    "zh-Hans": "订阅"
+  },
+  "Take a picture of the QR code on your other device, or copy its key and paste it here.": {
+   "es": "Haz una foto del código QR de tu otro dispositivo, o copia su clave y pégala aquí.",
+   "fr": "Prenez en photo le code QR de votre autre appareil, ou copiez sa clé et collez-la ici.",
+   "de": "Fotografiere den QR-Code auf deinem anderen Gerät oder kopiere dessen Schlüssel und füge ihn hier ein.",
+   "ja": "もう一方のデバイスのQRコードを撮影するか、キーをコピーしてここに貼り付けてください。",
+   "hi": "अपने दूसरे डिवाइस के QR कोड की तस्वीर लें, या उसकी कुंजी कॉपी करके यहाँ पेस्ट करें।",
+   "zh-Hans": "拍下另一台设备上的二维码，或复制其密钥并粘贴到这里。"
   },
   "Take it back": {
    "es": "Retirar",
@@ -4984,14 +5000,6 @@
    "ja": "ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。天気と米国の遅延情報にはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。",
    "hi": "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: मौसम और अमेरिकी देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।",
    "zh-Hans": "为显示实时数据，Keepsky 会从你的设备直接连接以下服务：NOAA 和 FAA（天气和美国延误）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。"
-  },
-  "To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.": {
-   "es": "Para mostrar datos en vivo, Keepsky consulta estos servicios directamente desde tu dispositivo: NOAA y la FAA para el tiempo y los retrasos en EE. UU.; Open-Meteo para el tiempo al aterrizar; y Nager.Date para los festivos.",
-   "fr": "Pour afficher des données en direct, Keepsky interroge ces services directement depuis votre appareil : la NOAA et la FAA pour la météo et les retards aux États-Unis ; Open-Meteo pour la météo à l'atterrissage ; et Nager.Date pour les jours fériés.",
-   "de": "Für Live-Daten fragt Keepsky diese Dienste direkt von deinem Gerät aus: NOAA und FAA für Wetter und Verspätungen in den USA, Open-Meteo für das Wetter bei der Landung und Nager.Date für Feiertage.",
-   "ja": "ライブデータを表示するため、Keepskyは端末から直接次のサービスに問い合わせます。天気と米国の遅延はNOAAとFAA、着陸時の天気はOpen-Meteo、祝日はNager.Dateです。",
-   "hi": "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से पूछता है: मौसम और अमेरिका की देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; और सार्वजनिक छुट्टियों के लिए Nager.Date।",
-   "zh-Hans": "为显示实时数据，Keepsky 会直接从您的设备访问以下服务：NOAA 和 FAA（天气和美国延误）、Open-Meteo（降落时的天气）以及 Nager.Date（公共假日）。"
   },
   "Too many people are waiting for them right now. Try again later.": {
    "es": "Ahora mismo hay demasiadas personas esperando su respuesta. Inténtalo más tarde.",

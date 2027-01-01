@@ -65,6 +65,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     private var onText: ((SharedText?) -> Unit)? = null
     private val camera = activity.registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> photographed(taken) }
     private var onPass: ((SharedText?) -> Unit)? = null
+    private var anyCode = false
     private val passPhoto get() = File(activity.cacheDir, "shared/pass.jpg")
     private val calendarPermission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { calendarAnswered(it) }
     private var onCalendar: ((CalendarAnswer) -> Unit)? = null
@@ -194,7 +195,12 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         }
     }
 
-    override fun photographPass(onResult: (SharedText?) -> Unit) {
+    override fun photographPass(onResult: (SharedText?) -> Unit) = photograph(codes = false, onResult)
+
+    override fun photographCode(onResult: (List<String>?) -> Unit) = photograph(codes = true) { onResult(it?.passes) }
+
+    private fun photograph(codes: Boolean, onResult: (SharedText?) -> Unit) {
+        anyCode = codes
         try {
             val photo = passPhoto.apply { parentFile?.mkdirs(); delete() }
             onPass = onResult
@@ -214,7 +220,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         activity.lifecycleScope.launch {
             val read = withContext(Dispatchers.IO) {
                 // It may show a name and a booking, so it goes as soon as it is read.
-                try { if (taken && tell != null) runCatching { PassFiles(activity.applicationContext).picture(passPhoto.readBytes(), null) }.getOrNull() else null } finally { passPhoto.delete() }
+                try { if (taken && tell != null) runCatching { PassFiles(activity.applicationContext).picture(passPhoto.readBytes(), null, codes = anyCode) }.getOrNull() else null } finally { passPhoto.delete() }
             }
             if (taken) tell?.invoke(read)
         }

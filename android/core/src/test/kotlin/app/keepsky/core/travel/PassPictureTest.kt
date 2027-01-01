@@ -44,6 +44,15 @@ class PassPictureTest {
         assertTrue(PassPicture.read(IntArray(10), 100, 100).isEmpty())
     }
 
+    @Test fun `asked for any code, a sync key and a friend's link are read from a screen`() {
+        val key = app.keepsky.core.server.SyncKey.make().text
+        val p = Picture(900, 1200).draw(key, BarcodeFormat.QR_CODE, 200, 300, 500, 500).noisy()
+        assertTrue(read(p).isEmpty())
+        assertEquals(listOf(key), PassPicture.read(p.pixels, p.w, p.h) { true })
+        val link = Picture(900, 900).draw("https://keepsky.mahakf.xyz/f/ABCD-2345", BarcodeFormat.QR_CODE, 200, 200, 450, 450)
+        assertEquals("ABCD2345", app.keepsky.core.friends.FriendRules.readCode(PassPicture.read(link.pixels, link.w, link.h) { true }.single())?.filter(Char::isLetterOrDigit))
+    }
+
     @Test fun `passes become flights to look at, and the words around them count only without one`() {
         val day = LocalDate.of(2026, 8, 1)
         val both = Import.read(SharedText("Your trip BA 117 LHR to JFK, 14 March", "pass.pdf", passes = listOf(pass, other)), AirportDatabase.shared.value, day)

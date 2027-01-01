@@ -12,6 +12,7 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.friends.InviteQr
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.server.SyncKey
 import app.keepsky.core.server.DeviceSyncModel
 import app.keepsky.core.server.DeviceSyncState
 import app.keepsky.ui.feed.ConfirmDialog
@@ -91,8 +93,10 @@ private fun Start(state: DeviceSyncState, sync: DeviceSyncModel) {
     var joining by rememberSaveable { mutableStateOf(false) }
     var typed by remember { mutableStateOf("") }
     var refused by remember { mutableStateOf(false) }
+    var noCode by remember { mutableStateOf(false) }
     fun join() {
         focus.clearFocus()
+        noCode = false
         scope.launch {
             refused = !sync.join(typed)
             device.tap(if (refused) Device.Tap.Warning else Device.Tap.Success)
@@ -105,7 +109,15 @@ private fun Start(state: DeviceSyncState, sync: DeviceSyncModel) {
     if (!joining) SoftButton(tr("Join with a key from another device"), { joining = true }, Modifier.fillMaxWidth())
     else KeepskyCard {
         SectionTitle(tr("Join with a key from another device"))
-        Text(tr("Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        Text(tr("Take a picture of the QR code on your other device, or copy its key and paste it here."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        SoftButton(tr("Scan QR code"), {
+            device.photographCode { codes ->
+                val key = codes?.firstOrNull { SyncKey.read(it) != null }
+                noCode = key == null
+                if (key != null) { typed = key; join() } else device.tap(Device.Tap.Warning)
+            }
+        }, Modifier.fillMaxWidth(), Icons.Rounded.QrCodeScanner)
+        if (noCode) Notice(tr("No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key."))
         Field(
             tr("Sync key"), typed, { typed = it.take(200); refused = false }, hint = "CS1-", problem = if (refused) tr("That isn't a Keepsky sync key. Copy it again from the other device.") else null,
             options = KeyboardOptions(autoCorrect = false, keyboardType = KeyboardType.Password, imeAction = ImeAction.Done), actions = KeyboardActions(onDone = { if (typed.isNotBlank()) join() }),
@@ -139,7 +151,7 @@ private fun Syncing(key: String, state: DeviceSyncState, sync: DeviceSyncModel) 
         SectionTitle(tr("Add another device"))
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(Space.m), Alignment.CenterHorizontally) {
             remember(key) { InviteQr.of(key) }?.let { QrPattern(it, tr("QR code of your sync key")) }
-            Text(tr("Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device."), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
+            Text(tr("Scan it from Keepsky on your other device, or copy the key and paste it there."), style = MaterialTheme.typography.bodyMedium, color = c.muted, textAlign = TextAlign.Center)
             SelectionContainer { Text(key, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace), color = c.ink, textAlign = TextAlign.Center) }
         }
         SoftButton(if (copied) tr("Copied") else tr("Copy key"), { device.copy(key); device.tap(); copied = true }, Modifier.fillMaxWidth(), Icons.Rounded.ContentCopy)

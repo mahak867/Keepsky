@@ -474,7 +474,6 @@ Copy booking code	Copiar código de reserva
 Copy code	Copiar código
 Copy key	Copiar clave
 Copy link	Copiar enlace
-Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	Copia la clave en tu otro dispositivo y pégala aquí. La cámara de este teléfono también puede leer su código QR y luego copiar el texto.
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	No se pudieron descifrar los datos sincronizados. Comprueba que todos los dispositivos usan la misma clave.
 Couldn't load more activity.	No se pudo cargar más actividad.
 Couldn't load more comments.	No se pudieron cargar más comentarios.
@@ -1039,6 +1038,7 @@ No flights yet	Aún no hay vuelos
 No followers yet.	Aún no hay seguidores.
 No forecast for %@ right now.	No hay pronóstico para %@ en este momento.
 No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	Ninguna zona de riesgo pronosticada ni reporte reciente de pilotos cruza tu ruta prevista. Eso no garantiza un vuelo tranquilo.
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	No se encontró ningún código de amigo en la foto. Acerca el teléfono para que el código la llene, o escribe las letras.
 No friends' flights yet	Aún no hay vuelos de amigos
 No ground stops or delay programs right now	No hay paradas en tierra ni programas de demora ahora mismo
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	Nada de odio, acoso, amenazas, desnudos, violencia ni spam, ni datos personales, tarjetas de embarque o códigos de reserva de otras personas.
@@ -1050,6 +1050,7 @@ No posts yet.	Aún no hay publicaciones.
 No prints yet	Aún no hay láminas
 No report yet	Aún sin informe
 No source has reported on this airport yet. That is not the same as running normally.	Ninguna fuente ha informado aún sobre este aeropuerto. Eso no es lo mismo que funcionar con normalidad.
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	No se encontró ninguna clave de sincronización en la foto. Acerca el teléfono para que el código la llene, o pega la clave.
 No thanks	No, gracias
 No trip coming up	No hay viajes próximos
 No upcoming flights	No hay próximos vuelos
@@ -1291,7 +1292,8 @@ Saved. It holds your seats and notes too, so keep it to yourself.	Guardado. Tamb
 Say it in %@	Dilo en %@
 Say something about the flight	Cuenta algo sobre el vuelo
 Say something nice.	Di algo bonito.
-Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	Escanéalo desde Keepsky en un iPhone, o copia la clave y pégala en el otro dispositivo.
+Scan QR code	Escanear código QR
+Scan it from Keepsky on your other device, or copy the key and paste it there.	Escanéalo desde Keepsky en tu otro dispositivo, o copia la clave y pégala allí.
 Scan with a phone camera, or type	Escanéalo con la cámara o escríbelo
 Scheduled	Programado
 Scheduled time moved by more than 36 h, likely a different day's flight	La hora programada se movió más de 36 h; probablemente sea el vuelo de otro día
@@ -1438,6 +1440,7 @@ Sunset flight	Vuelo al atardecer
 Sync key	Clave de sincronización
 Sync now	Sincronizar ahora
 Syncing…	Sincronizando…
+Take a picture of the QR code on your other device, or copy its key and paste it here.	Haz una foto del código QR de tu otro dispositivo, o copia su clave y pégala aquí.
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	Toma un vuelo nocturno: sal entre las 21:00 y las 3:00 hora local y vuela más de 4 horas.
 Take flights. Every landing counts.	Vuela. Cada aterrizaje cuenta.
 Take it back	Retirar

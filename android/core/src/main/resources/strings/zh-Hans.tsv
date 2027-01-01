@@ -474,7 +474,6 @@ Copy booking code	拷贝预订代码
 Copy code	拷贝代码
 Copy key	拷贝密钥
 Copy link	复制链接
-Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	在你的另一台设备上拷贝密钥并粘贴到这里。此手机的相机 App 也可以读取其二维码，然后拷贝文本。
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	无法解密已同步的数据。请确认所有设备使用同一个同步密钥。
 Couldn't load more activity.	无法加载更多动态消息。
 Couldn't load more comments.	无法加载更多评论。
@@ -1039,6 +1038,7 @@ No flights yet	还没有航班
 No followers yet.	还没有粉丝。
 No forecast for %@ right now.	目前没有%@的预报。
 No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	没有预报的危险区域或近期飞行员报告穿过你的计划航线。这并不保证飞行平稳。
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	照片中没有找到好友代码。请将手机靠近，让代码占满画面，或直接输入字母。
 No friends' flights yet	暂无好友的航班
 No ground stops or delay programs right now	目前没有地面停止或延误计划
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	禁止仇恨、骚扰、威胁、裸露、暴力或垃圾信息，也不得发布他人的个人信息、登机牌或订座编号。
@@ -1050,6 +1050,7 @@ No posts yet.	还没有帖子。
 No prints yet	还没有印记
 No report yet	暂无报告
 No source has reported on this airport yet. That is not the same as running normally.	目前还没有任何来源报告该机场的情况。这并不等同于运行正常。
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	照片中没有找到同步密钥。请将手机靠近，让代码占满画面，或粘贴密钥。
 No thanks	不用了
 No trip coming up	没有即将到来的行程
 No upcoming flights	没有即将出发的航班
@@ -1291,7 +1292,8 @@ Saved. It holds your seats and notes too, so keep it to yourself.	已存储。�
 Say it in %@	用%@说
 Say something about the flight	说说这次航班
 Say something nice.	说点好听的吧。
-Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	在 iPhone 上用 Keepsky 扫描，或拷贝密钥并粘贴到另一台设备上。
+Scan QR code	扫描二维码
+Scan it from Keepsky on your other device, or copy the key and paste it there.	在另一台设备的 Keepsky 中扫描它，或复制密钥并粘贴到那里。
 Scan with a phone camera, or type	用手机相机扫描，或直接输入
 Scheduled	计划
 Scheduled time moved by more than 36 h, likely a different day's flight	计划时间偏移超过 36 小时，可能是另一天的航班
@@ -1438,6 +1440,7 @@ Sunset flight	日落航班
 Sync key	同步密钥
 Sync now	立即同步
 Syncing…	正在同步…
+Take a picture of the QR code on your other device, or copy its key and paste it here.	拍下另一台设备上的二维码，或复制其密钥并粘贴到这里。
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	乘坐红眼航班：当地时间晚上9点至凌晨3点之间出发，空中飞行超过4小时。
 Take flights. Every landing counts.	坐飞机吧。每次落地都算数。
 Take it back	撤回

@@ -474,7 +474,6 @@ Copy booking code	Buchungscode kopieren
 Copy code	Code kopieren
 Copy key	Schlüssel kopieren
 Copy link	Link kopieren
-Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	Kopiere den Schlüssel auf deinem anderen Gerät und füge ihn hier ein. Die Kamera-App dieses Handys kann auch seinen QR-Code lesen und den Text dann kopieren.
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	Die synchronisierten Daten konnten nicht entschlüsselt werden. Prüfe, ob alle Geräte denselben Sync-Schlüssel verwenden.
 Couldn't load more activity.	Weitere Aktivität konnte nicht geladen werden.
 Couldn't load more comments.	Weitere Kommentare konnten nicht geladen werden.
@@ -1039,6 +1038,7 @@ No flights yet	Noch keine Flüge
 No followers yet.	Noch keine Follower.
 No forecast for %@ right now.	Gerade keine Vorhersage für %@.
 No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	Keine vorhergesagten Gefahrengebiete oder aktuellen Pilotenmeldungen kreuzen deine geplante Route. Das ist kein Versprechen für einen ruhigen Flug.
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	Auf dem Bild wurde kein Freundescode gefunden. Halte das Handy näher heran, damit der Code das Bild füllt, oder tippe die Buchstaben ein.
 No friends' flights yet	Noch keine Flüge von Freunden
 No ground stops or delay programs right now	Derzeit keine Ground Stops oder Verzögerungsprogramme
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	Kein Hass, keine Belästigung, keine Drohungen, Nacktheit, Gewalt oder Spam und keine persönlichen Daten, Bordkarten oder Buchungscodes anderer Menschen.
@@ -1050,6 +1050,7 @@ No posts yet.	Noch keine Beiträge.
 No prints yet	Noch keine Prints
 No report yet	Noch kein Bericht
 No source has reported on this airport yet. That is not the same as running normally.	Für diesen Flughafen liegt noch keine Meldung einer Quelle vor. Das ist nicht dasselbe wie normaler Betrieb.
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	Auf dem Bild wurde kein Sync-Schlüssel gefunden. Halte das Handy näher heran, damit der Code das Bild füllt, oder füge den Schlüssel ein.
 No thanks	Nein danke
 No trip coming up	Keine Reise geplant
 No upcoming flights	Keine anstehenden Flüge
@@ -1291,7 +1292,8 @@ Saved. It holds your seats and notes too, so keep it to yourself.	Gesichert. Die
 Say it in %@	Sag es auf %@
 Say something about the flight	Schreib etwas über den Flug
 Say something nice.	Schreib etwas Nettes.
-Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	Scanne ihn mit Keepsky auf einem iPhone, oder kopiere den Schlüssel und füge ihn auf dem anderen Gerät ein.
+Scan QR code	QR-Code scannen
+Scan it from Keepsky on your other device, or copy the key and paste it there.	Scanne ihn mit Keepsky auf deinem anderen Gerät oder kopiere den Schlüssel und füge ihn dort ein.
 Scan with a phone camera, or type	Mit der Handykamera scannen oder eintippen
 Scheduled	Planmäßig
 Scheduled time moved by more than 36 h, likely a different day's flight	Die planmäßige Zeit verschob sich um mehr als 36 Std., wahrscheinlich ein Flug an einem anderen Tag
@@ -1438,6 +1440,7 @@ Sunset flight	Flug in den Sonnenuntergang
 Sync key	Sync-Schlüssel
 Sync now	Jetzt synchronisieren
 Syncing…	Synchronisiere …
+Take a picture of the QR code on your other device, or copy its key and paste it here.	Fotografiere den QR-Code auf deinem anderen Gerät oder kopiere dessen Schlüssel und füge ihn hier ein.
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	Nimm einen Nachtflug: Abflug zwischen 21 und 3 Uhr Ortszeit und mehr als 4 Stunden in der Luft.
 Take flights. Every landing counts.	Fliege. Jede Landung zählt.
 Take it back	Zurücknehmen

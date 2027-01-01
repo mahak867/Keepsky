@@ -42,6 +42,8 @@ interface Device {
     fun openText(onResult: (SharedText?) -> Unit)
     /** Takes a photo of a boarding pass with the phone's own camera app, which needs no permission, and reads it. Null when it can't be read; nothing when the person goes back. */
     fun photographPass(onResult: (SharedText?) -> Unit)
+    /** Opens the camera and gives what the square codes in the picture say: null without a camera or a picture, empty when none was found. Says nothing when the person goes back. */
+    fun photographCode(onResult: (List<String>?) -> Unit) = onResult(null)
     /** Looks for flights in the phone's calendar. The phone asks first, the first time. */
     fun readCalendar(onResult: (CalendarAnswer) -> Unit)
     /** Opens the phone's clock with an alarm filled in, for the next time it is [at] there. Setting it is up to the person. */

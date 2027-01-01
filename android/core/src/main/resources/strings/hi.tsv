@@ -474,7 +474,6 @@ Copy booking code	बुकिंग कोड कॉपी करें
 Copy code	कोड कॉपी करें
 Copy key	कुंजी कॉपी करें
 Copy link	लिंक कॉपी करें
-Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	अपने दूसरे डिवाइस पर कुंजी कॉपी करें और यहाँ पेस्ट करें। इस फ़ोन का कैमरा ऐप भी उसका QR कोड पढ़कर टेक्स्ट कॉपी कर सकता है।
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	सिंक किया गया डेटा डिक्रिप्ट नहीं हो सका। जाँचें कि सभी डिवाइस एक ही सिंक कुंजी इस्तेमाल करते हैं।
 Couldn't load more activity.	और गतिविधि लोड नहीं हो सकी।
 Couldn't load more comments.	और टिप्पणियाँ लोड नहीं हो सकीं।
@@ -1039,6 +1038,7 @@ No flights yet	अभी कोई उड़ान नहीं
 No followers yet.	अभी कोई फ़ॉलोअर नहीं।
 No forecast for %@ right now.	अभी %@ का पूर्वानुमान नहीं है।
 No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	कोई पूर्वानुमानित ख़तरा क्षेत्र या हाल की पायलट रिपोर्ट आपके तय रास्ते को नहीं काटती। यह शांत उड़ान का वादा नहीं है।
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	तस्वीर में किसी दोस्त का कोड नहीं मिला। फ़ोन को पास लाएँ ताकि कोड पूरी तस्वीर में आए, या अक्षर लिखें।
 No friends' flights yet	अभी कोई मित्र की उड़ान नहीं
 No ground stops or delay programs right now	अभी कोई ग्राउंड स्टॉप या डिले प्रोग्राम नहीं है
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	नफ़रत, उत्पीड़न, धमकी, नग्नता, हिंसा या स्पैम नहीं, और दूसरों की निजी जानकारी, बोर्डिंग पास या बुकिंग कोड भी नहीं।
@@ -1050,6 +1050,7 @@ No posts yet.	अभी कोई पोस्ट नहीं।
 No prints yet	अभी कोई प्रिंट नहीं
 No report yet	अभी कोई रिपोर्ट नहीं
 No source has reported on this airport yet. That is not the same as running normally.	इस हवाई अड्डे के बारे में अभी किसी स्रोत ने जानकारी नहीं दी है। इसका मतलब यह नहीं कि सब कुछ सामान्य है।
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	तस्वीर में कोई सिंक कुंजी नहीं मिली। फ़ोन को पास लाएँ ताकि कोड पूरी तस्वीर में आए, या कुंजी पेस्ट करें।
 No thanks	नहीं, धन्यवाद
 No trip coming up	कोई आगामी यात्रा नहीं
 No upcoming flights	कोई आगामी उड़ान नहीं
@@ -1291,7 +1292,8 @@ Saved. It holds your seats and notes too, so keep it to yourself.	सहेज�
 Say it in %@	%@ में कहें
 Say something about the flight	उड़ान के बारे में कुछ लिखें
 Say something nice.	कुछ अच्छा कहें।
-Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	इसे iPhone पर Keepsky से स्कैन करें, या कुंजी कॉपी करके दूसरे डिवाइस पर पेस्ट करें।
+Scan QR code	QR कोड स्कैन करें
+Scan it from Keepsky on your other device, or copy the key and paste it there.	इसे अपने दूसरे डिवाइस पर Keepsky से स्कैन करें, या कुंजी कॉपी करके वहाँ पेस्ट करें।
 Scan with a phone camera, or type	फ़ोन के कैमरे से स्कैन करें, या लिखें
 Scheduled	निर्धारित
 Scheduled time moved by more than 36 h, likely a different day's flight	निर्धारित समय 36 घंटे से अधिक खिसक गया, संभवतः यह किसी और दिन की उड़ान है
@@ -1438,6 +1440,7 @@ Sunset flight	सूर्यास्त उड़ान
 Sync key	सिंक कुंजी
 Sync now	अभी सिंक करें
 Syncing…	सिंक हो रहा है…
+Take a picture of the QR code on your other device, or copy its key and paste it here.	अपने दूसरे डिवाइस के QR कोड की तस्वीर लें, या उसकी कुंजी कॉपी करके यहाँ पेस्ट करें।
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	रात की उड़ान लें: स्थानीय समय से रात 9 से सुबह 3 बजे के बीच निकलें और 4 घंटे से ज़्यादा हवा में रहें।
 Take flights. Every landing counts.	उड़ान भरें। हर लैंडिंग गिनी जाती है।
 Take it back	वापस लें
