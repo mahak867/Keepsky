@@ -78,7 +78,7 @@ class WidgetDrawing(private val context: Context, private val look: WidgetLook) 
     private fun small(face: NextFace, height: Float): RemoteViews = views(R.layout.widget_small, face.spoken).apply {
         val parts = WidgetFit.small(height, fontScale)
         visible(R.id.heading, WidgetFit.Part.Heading in parts)
-        ink(R.id.number, if (face.isSample) "${face.number} · ${tr("Sample")}" else face.number, Tone.Ink)
+        ink(R.id.number, listOfNotNull(face.friend, face.number, if (face.isSample) tr("Sample") else null).joinToString(" · "), Tone.Ink)
         tint(R.id.icon, "setColorFilter", Tone.Route)
         ink(R.id.route, face.route, Tone.Ink)
         ink(R.id.status, face.status.takeIf { WidgetFit.Part.Status in parts }, face.tone)
@@ -90,7 +90,7 @@ class WidgetDrawing(private val context: Context, private val look: WidgetLook) 
     private fun wide(face: NextFace, width: Float, height: Float): RemoteViews = views(R.layout.widget_wide, face.spoken).apply {
         val parts = WidgetFit.wide(height, fontScale)
         visible(R.id.heading, WidgetFit.Part.Heading in parts)
-        ink(R.id.number, listOf(face.number, if (face.isSample) tr("Sample") else face.airline).filter { it.isNotBlank() }.joinToString(" · "), Tone.Ink)
+        ink(R.id.number, listOf(face.friend.orEmpty(), face.number, if (face.isSample) tr("Sample") else face.airline).filter { it.isNotBlank() }.joinToString(" · "), Tone.Ink)
         ink(R.id.status, face.status.takeIf { it != face.value }, face.tone)
         for ((ids, stop) in listOf(Triple(R.id.from_code, R.id.from_time, R.id.from_note) to face.from, Triple(R.id.to_code, R.id.to_time, R.id.to_note) to face.to)) {
             ink(ids.first, stop.code, Tone.Ink)

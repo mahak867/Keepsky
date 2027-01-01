@@ -46,7 +46,7 @@ import java.time.Instant
 
 /** What a "Next flight" widget follows. The phone opens this when the widget is changed, outside the app. */
 @Composable
-fun WidgetPickScreen(flights: List<Flight>, picked: WidgetPick, now: Instant, onPick: (WidgetPick) -> Unit, onClose: () -> Unit) {
+fun WidgetPickScreen(flights: List<Flight>, friends: List<Flight>, picked: WidgetPick, now: Instant, onPick: (WidgetPick) -> Unit, onClose: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Keepsky.colors.sheet).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         ScreenBar(tr("Flight to show"), onClose, Modifier.widthIn(max = Space.reading), backIcon = Icons.Rounded.Close, backLabel = tr("Close"))
         Column(
@@ -65,6 +65,13 @@ fun WidgetPickScreen(flights: List<Flight>, picked: WidgetPick, now: Instant, on
                 if (shown.isEmpty()) Text(tr("Add a flight in Keepsky first, then you can pick it here."), Modifier.padding(horizontal = Space.xs), style = MaterialTheme.typography.bodyMedium, color = Keepsky.colors.muted)
                 else RowGroup {
                     for (f in shown) Choice(f.number, FlightPick.subtitle(f), picked == WidgetPick.One(f.id), { onPick(WidgetPick.One(f.id)) }, f.isSample) { AirlineTile(f.airlineIata) }
+                }
+            }
+            val theirs = FlightPick.pickable(friends, now)
+            if (theirs.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
+                SectionTitle(tr("Friends' flights"), Modifier.padding(start = Space.xs))
+                RowGroup {
+                    for (f in theirs) Choice(listOfNotNull(f.friendName, f.number).joinToString(" · "), FlightPick.subtitle(f), picked == WidgetPick.One(f.id), { onPick(WidgetPick.One(f.id)) }, f.isSample) { AirlineTile(f.airlineIata) }
                 }
             }
         }

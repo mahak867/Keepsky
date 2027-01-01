@@ -51,7 +51,7 @@ class WidgetPickActivity : ComponentActivity() {
                 bars.isAppearanceLightNavigationBars = !dark
             }
             KeepskyTheme(dark, FontFamily(Font(R.font.nunito_bold, FontWeight.Bold), Font(R.font.nunito_extrabold, FontWeight.ExtraBold))) {
-                if (state.loaded) WidgetPickScreen(state.flights, widgets.pick(id), Instant.now(), onPick = { choose(widgets, id, it) }, onClose = ::finish)
+                if (state.loaded) WidgetPickScreen(state.flights, state.friendFlights, widgets.pick(id), Instant.now(), onPick = { choose(widgets, id, it) }, onClose = ::finish)
             }
         }
     }
@@ -60,6 +60,7 @@ class WidgetPickActivity : ComponentActivity() {
         widgets.setPick(id, pick)
         lifecycleScope.launch {
             graph.glance()
+            graph.schedule()
             finish()
         }
     }

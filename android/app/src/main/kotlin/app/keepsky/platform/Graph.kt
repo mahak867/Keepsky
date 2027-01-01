@@ -263,7 +263,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
         }
     }
 
-    private fun pace(state: FlightsState) = RefreshWorker.pace(state, Instant.now(), outside.hasWidgets, livePages.state.value.pages.mapTo(HashSet()) { it.flightId })
+    private fun pace(state: FlightsState) = RefreshWorker.pace(state, Instant.now(), outside.hasWidgets, livePages.state.value.pages.mapTo(HashSet()) { it.flightId }, outside.followed)
 
     /** Sets how often the background check runs: as often as the next flight or the feed needs, or not at all. */
     suspend fun schedule() {

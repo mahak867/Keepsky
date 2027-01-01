@@ -90,10 +90,14 @@ jobs:
           path: android/out/shots
           if-no-files-found: ignore
 
-  # The build for friends who try the app (see android/TESTERS.md). It is built without any key at hand.
+  # The build for friends who try the app (see android/TESTERS.md), and three to try updating with, side by side. They
+  # are built without any key at hand.
   friends:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      matrix:
+        which: [out, '100', '101', '102']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -101,28 +105,18 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: The build itself, and three to try updating with
+      - name: Build
+        env:
+          WHICH: ${{ matrix.which }}
         run: |
-          mkdir -p friends proof
-          build() { ./gradlew :app:assembleFriends --console=plain -q "$@" && cp app/build/outputs/apk/friends/*.apk "$out"; }
-          out=friends/keepsky-unsigned.apk build -Pkeepsky.versionCode=$((1000 + GITHUB_RUN_NUMBER))
-          for v in 100 101 102; do out=proof/unsigned-$v.apk build -Pkeepsky.versionCode=$v -Pkeepsky.updateUrl=http://10.0.2.2:8099/update.json; done
-          ls -l friends proof
-      - name: Sign the three with a key that is good for nothing else, and a fourth with another
-        run: |
-          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          for k in ours forged; do keytool -genkeypair -keystore $k.p12 -storetype PKCS12 -storepass proof-only -alias k -keyalg EC -groupname secp256r1 -dname "CN=$k" -validity 2; done
-          for v in 100 101 102; do "$tools/apksigner" sign --ks ours.p12 --ks-pass pass:proof-only --out proof/app-$v.apk proof/unsigned-$v.apk; done
-          "$tools/apksigner" sign --ks forged.p12 --ks-pass pass:proof-only --out proof/forged-101.apk proof/unsigned-101.apk
-          rm -f proof/unsigned-* proof/*.idsig *.p12
+          if [ "$WHICH" = out ]; then set -- "-Pkeepsky.versionCode=$((1000 + GITHUB_RUN_NUMBER))"
+          else set -- "-Pkeepsky.versionCode=$WHICH" -Pkeepsky.updateUrl=http://10.0.2.2:8099/update.json; fi
+          ./gradlew :app:assembleFriends --console=plain -q "$@"
+          mkdir -p made && cp app/build/outputs/apk/friends/*.apk "made/unsigned-$WHICH.apk" && ls -l made
       - uses: actions/upload-artifact@v4
         with:
-          name: friends
-          path: android/friends/*.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: proof
-          path: android/proof/*.apk
+          name: friends-${{ matrix.which }}
+          path: android/made/*.apk
 
   updating:
     needs: friends
@@ -132,8 +126,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: proof
+          pattern: friends-1*
+          merge-multiple: true
           path: android/proof
+      - name: Sign the three with a key that is good for nothing else, and a fourth with another
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          for k in ours forged; do keytool -genkeypair -keystore $k.p12 -storetype PKCS12 -storepass proof-only -alias k -keyalg EC -groupname secp256r1 -dname "CN=$k" -validity 2; done
+          for v in 100 101 102; do "$tools/apksigner" sign --ks ours.p12 --ks-pass pass:proof-only --out proof/app-$v.apk proof/unsigned-$v.apk; done
+          "$tools/apksigner" sign --ks forged.p12 --ks-pass pass:proof-only --out proof/forged-101.apk proof/unsigned-101.apk
+          rm -f proof/unsigned-* proof/*.idsig *.p12; ls -l proof
       - name: Let the emulator use the processor's virtualization
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -174,7 +176,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: friends
+          name: friends-out
           path: android/friends
       - name: Sign and publish
         env:
@@ -183,7 +185,7 @@ jobs:
         run: |
           if [ -z "$KEEPSKY_TEST_KEY" ]; then echo "::notice::No test build went out: the secret KEEPSKY_TEST_KEY isn't there yet. See android/TESTERS.md."; exit 0; fi
           pip install -q --disable-pip-version-check cryptography==46.0.3
-          bash tools/publish_friends.sh friends/keepsky-unsigned.apk
+          bash tools/publish_friends.sh friends/unsigned-out.apk
 
   publish:
     needs: [build, emulator, updating]

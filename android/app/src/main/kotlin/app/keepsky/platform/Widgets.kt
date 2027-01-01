@@ -40,6 +40,9 @@ class Widgets(private val context: Context) {
 
     fun pick(id: Int): WidgetPick = saved.getString("$id", null)?.let(WidgetPick::One) ?: WidgetPick.Next
 
+    /** The flights picked by hand for a widget that is on the home screen. */
+    fun followed(): Set<String> = NEXT.flatMap { ids(it).toList() }.mapNotNullTo(HashSet()) { (pick(it) as? WidgetPick.One)?.flightId }
+
     fun setPick(id: Int, pick: WidgetPick) = saved.edit().putString("$id", (pick as? WidgetPick.One)?.flightId).apply()
 
     fun forget(ids: IntArray) = saved.edit().apply { ids.forEach { remove("$it") } }.apply()
@@ -67,7 +70,7 @@ class Widgets(private val context: Context) {
 
     private fun next(drawing: WidgetDrawing, id: Int, state: FlightsState, now: Instant, width: Float, height: Float): RemoteViews {
         val pick = pick(id)
-        val flight = WidgetFaces.flight(state.flights, pick, now) ?: return empty(drawing, WidgetFaces.empty(pick), id, width, height)
+        val flight = WidgetFaces.flight(state, pick, now) ?: return empty(drawing, WidgetFaces.empty(pick), id, width, height)
         return drawing.next(WidgetFaces.next(flight, now, canLookUp = state.source.canLookUp), width, height).apply {
             setOnClickPendingIntent(android.R.id.background, opening(context, Screen.FlightDetail(flight.id)))
             if (width >= WidgetDrawing.WIDE_FROM) setOnClickPendingIntent(R.id.check, GlanceReceiver.check(context, flight.id))

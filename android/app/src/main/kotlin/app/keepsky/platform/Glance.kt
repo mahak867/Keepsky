@@ -19,6 +19,7 @@ class Glance(private val context: Context) {
     private val widgets = Widgets(context)
 
     val hasWidgets: Boolean get() = widgets.any
+    val followed: Set<String> get() = widgets.followed()
 
     @Synchronized
     fun show(state: FlightsState) {
@@ -31,7 +32,7 @@ class Glance(private val context: Context) {
         if (placed) widgets.draw(state, now)
 
         val turn = if (allowed) listOfNotNull(card?.turnsAt, Countdown.nextStart(state.flights, state.settings, now)).minOrNull() else null
-        val touch = listOfNotNull(card?.movesAt, if (placed) WidgetFaces.nextChange(state.flights, now) else null).minOrNull()
+        val touch = listOfNotNull(card?.movesAt, if (placed) WidgetFaces.nextChange(state.flights + followed.let { ids -> state.friendFlights.filter { it.id in ids } }, now) else null).minOrNull()
         val turning = GlanceReceiver.turn(context)
         val touching = GlanceReceiver.touch(context)
         // The lock screen is read while the phone sleeps, so the words on it are worth waking for. A line that moves on isn't.

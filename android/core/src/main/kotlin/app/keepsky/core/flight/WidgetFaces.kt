@@ -37,6 +37,8 @@ data class NextFace(
     /** Gate to gate, "7h 55m". */
     val duration: String,
     val isSample: Boolean,
+    /** Who shared it with you, when it is a friend's flight. */
+    val friend: String?,
     /** True when asking the data source again could bring something new. */
     val canCheck: Boolean,
     /** The whole face as sentences for TalkBack, with times of day that stay true. */
@@ -73,7 +75,7 @@ data class TripFace(
 /** The "Trip countdown" widget until the day itself: how many nights are left. */
 data class DaysFace(val flightId: String, val number: String, val days: Int, val label: String, val route: String, val date: String, val isSample: Boolean, val spoken: String)
 
-/** Which flight a "Next flight" widget follows: the next one, moving on by itself, or one you picked. */
+/** Which flight a "Next flight" widget follows: your next one, moving on by itself, or one you picked, yours or a friend's. */
 sealed interface WidgetPick {
     data object Next : WidgetPick
     data class One(val flightId: String) : WidgetPick
@@ -87,9 +89,9 @@ object WidgetFaces {
 
     // Next flight
 
-    fun flight(flights: List<Flight>, pick: WidgetPick, now: Instant): Flight? = when (pick) {
-        WidgetPick.Next -> FlightPick.featured(flights, now)
-        is WidgetPick.One -> flights.firstOrNull { it.id == pick.flightId }
+    fun flight(state: FlightsState, pick: WidgetPick, now: Instant): Flight? = when (pick) {
+        WidgetPick.Next -> FlightPick.featured(state.flights, now)
+        is WidgetPick.One -> state.find(pick.flightId)
     }
 
     fun empty(pick: WidgetPick): EmptyFace = when (pick) {
@@ -114,9 +116,9 @@ object WidgetFaces {
             status = status, tone = tone(f, phase), label = key.label, ticksTo = key.ticksTo, value = key.value,
             progress = if (phase == FlightPhase.Cancelled) 0.0 else FlightClock.gateProgress(f, now),
             duration = Fmt.duration(Duration.between(f.departure.best, f.arrival.best)),
-            isSample = f.isSample, canCheck = canLookUp && f.source == FlightSource.Live && !phase.isFinished,
+            isSample = f.isSample, friend = f.friendName, canCheck = canLookUp && f.source == FlightSource.Live && !phase.isFinished,
             spoken = listOfNotNull(
-                if (f.isSample) tr("Sample data") else null,
+                if (f.isSample) tr("Sample data") else null, f.friendName?.let { tr("Shared by %@", it) },
                 tr("%@ to %@", f.number, f.arrival.airport.place), status.ifEmpty { null },
                 when {
                     phase == FlightPhase.Cancelled || phase == FlightPhase.Diverted -> null
