@@ -12,8 +12,7 @@ final class FeedProfileUITests: KeepskyUITestCase {
     func testProfileFromAPostThenFollowers() {
         launchWithDemoFlights()
         waitFor(element("nextUp"), "My Flights", timeout: launchTimeout)
-        tap(element("tab.friends"), "the Friends tab")
-        tap(element("friends.feed"), "Flight feed in Friends")
+        tap(element("tab.feed"), "the Feed tab")
         tap(element("feed.author.localpost0000000000001"), "the author of the first post")
         waitFor(element("profile.header"), "the profile header")
         XCTAssertTrue(reveal(element("profile.tile.localpost0000000000001")), "The post isn't in the profile's grid")
