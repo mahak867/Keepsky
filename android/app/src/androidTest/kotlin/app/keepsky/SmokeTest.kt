@@ -55,6 +55,8 @@ class SmokeTest {
         waitFor(tab("Flights") and isSelected())
         shot("3-home-again")
 
+        sky()
+
         press(tab("Feed"))
         waitFor(openPost)
         shot("4-feed")
@@ -84,7 +86,6 @@ class SmokeTest {
         waitFor(showing("Share year card"))
         shot("11-year-card")
         goBack()
-        sky()
         waitFor(tab("Feed"))
         press(tab("Feed"))
         press(hasContentDescription("Friends") and hasClickAction())
