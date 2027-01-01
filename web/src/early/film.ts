@@ -21,7 +21,8 @@ export function film(box: HTMLElement, calm: boolean): void {
   // A browser may refuse to start it by itself; the button is there for that.
   const go = () => { if (!video) make(); void video?.play().catch(() => says()); };
   // The button sits under the film, off the page's own buttons that show in it; a press on the film does the same.
-  const press = () => { if (bar.hidden) return; if (video && !video.paused) { asked = false; video.pause(); } else { asked = true; go(); } };
+  // The button goes by what it shows, so a press on Pause always pauses, even where the player's own state lags behind it.
+  const press = () => { if (bar.hidden) return; if (video && (!video.paused || play.getAttribute("aria-label") === "Pause the film")) { asked = false; video.pause(); says(); } else { asked = true; go(); } };
   play.addEventListener("click", press); box.addEventListener("click", press);
   new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (bar.hidden) return; if (seen && asked) go(); else video?.pause(); }, { threshold: 0.45 }).observe(box);
   document.addEventListener("visibilitychange", () => { if (document.hidden) video?.pause(); else if (seen && asked && !bar.hidden) go(); });
