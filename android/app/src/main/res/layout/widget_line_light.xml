@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The route: a thin line with the plane on it. One file for each look, because a widget can't change this drawable. -->
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/line"
+    style="@android:style/Widget.Material.ProgressBar.Horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="16dp"
+    android:importantForAccessibility="no"
+    android:indeterminate="false"
+    android:max="1000"
+    android:maxHeight="16dp"
+    android:minHeight="16dp"
+    android:mirrorForRtl="true"
+    android:progress="1"
+    android:progressDrawable="@drawable/route_line_light" />

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
+<resources>
+    <string name="widget_next">下一次航班</string>
+    <string name="widget_next_small">下一个航班，小号</string>
+    <string name="widget_next_about">你的下一个航班或你选择的航班：登机口、时间、延误和进度。</string>
+    <string name="widget_trip">今日行程</string>
+    <string name="widget_trip_about">行程中的每一段，以及转机时间。</string>
+    <string name="widget_countdown">行程倒计时</string>
+    <string name="widget_countdown_about">距离下次行程的天数，出发当天则显示航班本身。</string>
+    <string name="widget_print">最新印记</string>
+    <string name="widget_print_about">您最近一次航班的 Keepsky Print。</string>
+    <string name="shortcut_add">添加航班</string>
+    <string name="shortcut_next">下一次航班</string>
+</resources>

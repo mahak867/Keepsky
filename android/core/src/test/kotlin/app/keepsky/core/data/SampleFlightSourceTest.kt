@@ -1,0 +1,70 @@
+package app.keepsky.core.data
+
+import app.keepsky.core.flight.FlightClock
+import app.keepsky.core.flight.FlightSanity
+import app.keepsky.core.flight.PlaneHistory
+import app.keepsky.core.flight.T0
+import app.keepsky.core.flight.hours
+import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.model.FlightSource
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.LocalDate
+
+class SampleFlightSourceTest {
+    private val source = SampleFlightSource(clock = { T0 })
+
+    @Test fun `every sample says it is one`() {
+        val trips = source.sampleTrips(T0)
+        assertEquals(15, trips.size)
+        trips.forEach {
+            assertEquals(FlightSource.Sample, it.source)
+            assertEquals("Sample data", it.sourceName)
+            assertNull("no made-up live position", it.position)
+            assertTrue(FlightSanity.check(it).isEmpty())
+        }
+        assertEquals(15, trips.map { it.id }.toSet().size)
+        assertEquals("ids stay", trips.map { it.id }.toSet(), source.sampleTrips(T0 + hours(50)).map { it.id }.toSet())
+    }
+
+    @Test fun `the trips cover what there is to see`() {
+        val trips = source.sampleTrips(T0).associateBy { it.number }
+        fun phase(number: String) = FlightClock.phase(trips.getValue(number), T0)
+        assertEquals(FlightPhase.EnRoute, phase("XX 12"))
+        assertEquals(FlightPhase.CheckIn, phase("YY 431"))
+        assertEquals(FlightPhase.Cancelled, phase("ZZ 515"))
+        assertEquals(FlightPhase.Arrived, phase("ZZ 907"))
+        assertEquals(FlightPhase.Scheduled, phase("XX 3"))
+        val soon = trips.getValue("YY 431")
+        assertNotNull(soon.forecast)
+        assertEquals(3, PlaneHistory.legs(soon.inbound!!).size)
+        assertEquals("SFO", soon.inbound?.leg?.to?.code)
+        PlaneHistory.legs(soon.inbound!!).zipWithNext { a, b ->
+            assertEquals(a.to, b.from)
+            assertTrue(a.arrival < b.departure)
+        }
+    }
+
+    @Test fun `the clock moves a sample on`() {
+        val soon = source.sampleTrips(T0).first { it.number == "YY 431" }
+        assertNull(soon.departure.actual)
+        val later = source.settle(soon, T0 + hours(9))
+        assertEquals(soon.departure.best, later.departure.actual)
+        assertEquals(soon.arrival.best, later.arrival.actual)
+        assertEquals(FlightPhase.Arrived, FlightClock.phase(later, T0 + hours(9)))
+    }
+
+    @Test fun `any number gives the same made-up flight each time`() = runTest {
+        val day = LocalDate.of(2026, 6, 3)
+        val a = source.flights("ZZ 123", day).single()
+        assertEquals(a, source.flights("zz0123", day).single())
+        assertEquals("Demo Air", a.airlineName)
+        assertEquals(day, a.departure.scheduled.atZone(a.departure.airport.zone).toLocalDate())
+        val trip = source.flights("XX12", day).single()
+        assertEquals("LHR-JFK", trip.routeKey)
+    }
+}

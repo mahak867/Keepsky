@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by android/tools/strings.py from the app's translations. Don't edit. -->
+<resources>
+    <string name="widget_next">अगली उड़ान</string>
+    <string name="widget_next_small">अगली उड़ान, छोटा</string>
+    <string name="widget_next_about">आपकी अगली या चुनी हुई उड़ान: गेट, समय, देरी और प्रगति।</string>
+    <string name="widget_trip">आज की यात्रा</string>
+    <string name="widget_trip_about">आपकी यात्रा का हर हिस्सा, विमान बदलने के समय के साथ।</string>
+    <string name="widget_countdown">यात्रा उलटी गिनती</string>
+    <string name="widget_countdown_about">अगली यात्रा तक बचे दिन, फिर उस दिन ख़ुद फ़्लाइट।</string>
+    <string name="widget_print">नवीनतम प्रिंट</string>
+    <string name="widget_print_about">आपकी सबसे हालिया फ़्लाइट का Keepsky Print।</string>
+    <string name="shortcut_add">उड़ान जोड़ें</string>
+    <string name="shortcut_next">अगली उड़ान</string>
+</resources>
