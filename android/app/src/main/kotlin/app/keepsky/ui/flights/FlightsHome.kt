@@ -99,6 +99,8 @@ import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
 import app.keepsky.ui.travel.ConnectionRow
+import app.keepsky.ui.update.UpdateNotice
+import app.keepsky.ui.update.hasUpdateNotice
 import java.time.Instant
 
 private const val PAST_SHOWN = 5
@@ -210,11 +212,13 @@ private fun FlightList(
     state: FlightsState, home: HomeList, now: Instant, flights: FlightsModel, nav: Navigator, actions: FlightActions, list: LazyListState, bottomInset: Dp, selected: String?,
 ) {
     var allPast by rememberSaveable { mutableStateOf(false) }
+    val update = hasUpdateNotice()
     // Only a flight added while the list is on screen makes an entrance.
     val known = remember(state.loaded) { state.flights.mapTo(mutableSetOf()) { it.id } }
     LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(start = Space.edge, end = Space.edge, top = Space.xs, bottom = bottomInset + Space.xl)) {
         if (!state.loaded) { item { LoadingList() }; return@LazyColumn }
         state.problem?.let { problem -> item(key = "problem") { ProblemNotice(problem, flights, nav, Modifier.padding(bottom = Space.m)) } }
+        if (update) item(key = "update") { UpdateNotice(Modifier.padding(bottom = Space.s)) }
         if (state.settings.sampleTrips && state.flights.any { it.isSample }) item(key = "sample") { SampleNotice(flights, Modifier.padding(bottom = Space.s)) }
 
         if (state.flights.isEmpty()) {

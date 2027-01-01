@@ -49,6 +49,7 @@ import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
+import app.keepsky.ui.update.UpdateSettings
 
 /** A pushed screen of settings: a bar, then groups that scroll, never wider than reads well. */
 @Composable
@@ -73,7 +74,7 @@ internal fun Group(title: String?, note: String? = null, modifier: Modifier = Mo
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAvailable: Boolean = true) {
+fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, version: String, feedAvailable: Boolean = true) {
     val state by flights.state.collectAsState()
     val premium by plan.state.collectAsState()
     val sync by LocalSharing.current.sync.state.collectAsState()
@@ -119,6 +120,7 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedA
             }
             SwitchRow(tr("Miles instead of kilometres"), settings.useMiles, { on -> flights.updateSettings { it.copy(useMiles = on) } })
         }
+        UpdateSettings(version)
         Group(null) {
             LinkRow(tr("Server"), { nav.open(Screen.Server) }, icon = Icons.Rounded.Dns, detail = settings.serverUrl.substringAfter("://").ifEmpty { tr("Where the feed lives") })
             LinkRow(tr("About Keepsky"), { nav.open(Screen.About) }, icon = Icons.Rounded.Info, detail = tr("Privacy, data sources and version"))

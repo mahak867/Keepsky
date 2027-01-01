@@ -56,6 +56,23 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("upload")
         }
+        // For friends who try it: the released app in everything but the name, downloaded from a web page, and able to
+        // bring itself up to date (src/friends). It leaves here unsigned; tools/friends_key.py has the rest.
+        create("friends") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            applicationIdSuffix = ".test"
+            versionNameSuffix = " (${prop("keepsky.versionCode")})"
+            signingConfig = null
+            val from = prop("keepsky.updateUrl")
+            buildConfigField("String", "UPDATE_URL", "\"$from\"")
+            // Only the proof on the emulator asks a plain http address, on the same computer.
+            manifestPlaceholders["cleartext"] = from.startsWith("http://10.0.2.2:").toString()
+        }
+    }
+
+    sourceSets {
+        for (name in listOf("debug", "release")) getByName(name).kotlin.srcDir("src/noupdates/kotlin")
     }
 
     compileOptions {

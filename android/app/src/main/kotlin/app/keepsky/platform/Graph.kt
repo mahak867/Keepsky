@@ -31,6 +31,7 @@ import app.keepsky.core.server.LivePagesStore
 import app.keepsky.core.store.Clock
 import app.keepsky.ui.share.Sharing
 import coil.ImageLoader
+import app.keepsky.ui.update.UpdateCenter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -59,6 +60,9 @@ class Graph(private val app: Context, val alerts: Alerts) {
     /** The feed and the plan are read and changed on the main thread only. */
     private val main = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val background = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** True while the app is on screen, where a badge says what a notification would. */
+    @Volatile var visible = false
 
     private val files = DiskFiles(app)
     private val secrets = KeystoreSecrets(app)
@@ -94,10 +98,9 @@ class Graph(private val app: Context, val alerts: Alerts) {
 
     /** Kept for as long as the app runs, so a turned screen doesn't load it again. */
     val earth by lazy { PhoneEarth(app) }
+    /** Null in the builds that Google Play keeps up to date. */
+    val updates: UpdateCenter? = updates(app, main, http) { visible }
     val photoLoader: ImageLoader by lazy { FeedPhotos.loader(app, http) }
-
-    /** True while the app is on screen, where a badge says what a notification would. */
-    @Volatile var visible = false
 
     init {
         readClock()

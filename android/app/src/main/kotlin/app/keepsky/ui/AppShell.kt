@@ -310,7 +310,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         is Screen.People -> PeopleScreen(id = screen.id, followers = screen.followers, feed = feed, nav = nav)
         Screen.EditProfile -> EditProfileScreen(feed = feed, flights = flights, nav = nav)
         Screen.Activity -> ActivityScreen(feed = feed, nav = nav)
-        Screen.Settings -> SettingsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
+        Screen.Settings -> SettingsScreen(flights = flights, plan = plan, nav = nav, version = version, feedAvailable = feedAvailable(feed))
         Screen.FlightData -> FlightDataScreen(flights = flights, nav = nav)
         Screen.Alerts -> AlertsScreen(flights = flights, plan = plan, nav = nav, feedAvailable = feedAvailable(feed))
         Screen.TripPlanning -> TripPlanningScreen(flights = flights, nav = nav)
