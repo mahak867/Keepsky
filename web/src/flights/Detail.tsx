@@ -10,6 +10,7 @@ import { isSample, removeFlight, restoreFlight, updateFlight } from "../store/fl
 import { settings } from "../store/settings";
 import { useStore } from "../store/store";
 import { AirlineTile, Button, Card, Countdown, cx, Dialog, Field, GateTile, Icon, IconButton, MenuButton, Notice, SampleTag, StatusPill, toast, type MenuItem } from "../ui";
+import { canAdd, forgetSent, outOfDate } from "./calendar/event";
 import { SunSide } from "./SunSide";
 import { connectionAfter, steps } from "./logic";
 import { Arc, ConnectionRow, Fact, Facts } from "./parts";
@@ -29,11 +30,11 @@ function End({ e, side }: { e: FlightEndpoint; side: "from" | "to" }) {
   );
 }
 
-const ShareFlight = lazy(() => import("./share/ShareFlight"));
+const ShareFlight = lazy(() => import("./share/ShareFlight")), AddToCalendar = lazy(() => import("./calendar/AddToCalendar"));
 
 /** `onClose` where this is a panel over the map. On a phone it is a page, with its own way back. */
 export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Flight[]; t: Secs; onClose?: () => void }) {
-  const [editing, setEditing] = useState(false), [sharing, setSharing] = useState(false);
+  const [editing, setEditing] = useState(false), [sharing, setSharing] = useState(false), [adding, setAdding] = useState(false), [, looked] = useState(0);
   const miles = useStore(settings, (s) => s.miles), p = phase(f, t), next = nextMilestone(f, t), sample = isSample(f);
   const early = useFeature("early_warnings"), planeDay = useFeature("plane_history");
   const join = connectionAfter(f, all), before = all.map((x) => connectionAfter(x, all)).find((c) => c?.to.id === f.id);
@@ -45,7 +46,8 @@ export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Fl
     go("/");
     toast(`${gone.number} removed`, { label: "Undo", run: () => { restoreFlight(gone); go(`/flights/${gone.id}`); } });
   };
-  const items: MenuItem[] = [{ label: "Share flight", icon: "share", onPick: () => setSharing(true) }];
+  const items: MenuItem[] = [{ label: "Share flight", icon: "share", onPick: () => setSharing(true) }], stale = outOfDate(f, t);
+  if (canAdd(f, t)) items.push({ label: "Add to calendar", icon: "calendar", onPick: () => setAdding(true) });
   if (!sample) items.push({ label: "Post to the feed", icon: "camera", onPick: () => go(`/feed?compose=1&flight=${f.id}`) }, { label: "Seat, booking and notes", icon: "edit", onPick: () => setEditing(true) }, { label: "Remove flight", icon: "trash", danger: true, onPick: remove });
 
   return (
@@ -66,6 +68,7 @@ export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Fl
       </header>
 
       {p === "cancelled" && <Notice icon="warn" tone="warn">Ask the airline for a refund or another flight. The Keepsky phone app shows what the rules where you're flying may offer.</Notice>}
+      {stale && <Notice icon="calendar"><div className="stack"><p>{stale === "cancelled" ? "You sent this flight to a calendar. If it's there, take it off." : "The times have moved since you sent this flight to a calendar."}</p><div className="row">{stale === "moved" && <Button kind="tint" small onClick={() => setAdding(true)}>Add it again</Button>}<Button kind="quiet" small onClick={() => { forgetSent(f.id); looked((n) => n + 1); }}>{stale === "moved" ? "Leave it" : "OK"}</Button></div></div></Notice>}
       <div className="fl-rest" data-rise>
       <PassStrip flight={f} t={t} />
       {before && <Card title="Connection before" icon="clock"><ConnectionRow c={before} />{before.changeTerminal && <p className="foot muted">You land at terminal {before.from.arrival.terminal} and leave from terminal {before.to.departure.terminal}.</p>}</Card>}
@@ -86,6 +89,7 @@ export function Detail({ flight: f, all, t, onClose }: { flight: Flight; all: Fl
       </div>
       {editing && <EditDetails f={f} onClose={() => setEditing(false)} />}
       {sharing && <Suspense fallback={null}><ShareFlight flight={f} t={t} onClose={() => setSharing(false)} /></Suspense>}
+      {adding && <Suspense fallback={null}><AddToCalendar flight={f} t={t} again={stale === "moved"} onClose={() => setAdding(false)} /></Suspense>}
     </div>
   );
 }

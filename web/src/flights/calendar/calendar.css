@@ -1,0 +1,8 @@
+/* The event as it will be, with its day beside it like a page off a calendar. */
+.cal-event { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: center; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); }
+.cal-day { display: grid; justify-items: center; align-content: center; width: 68px; padding: var(--s2) 0 var(--s3); border-radius: var(--r-ctl); background: var(--route-soft); color: var(--muted); font: 600 var(--t-caption)/1.3 var(--font); }
+.cal-day span:first-child { color: var(--route); } .cal-day b { font: 800 1.875rem/1.15 var(--round); color: var(--ink); }
+.cal-say { display: grid; gap: var(--s2); } .cal-say h3 { font: 700 var(--t-body)/1.3 var(--font); overflow-wrap: anywhere; }
+.cal-say dl { display: grid; gap: 2px; margin: 0; font-size: var(--t-foot); } .cal-say dl div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--s2); }
+.cal-say dt { color: var(--muted); } .cal-say dd { margin: 0; } .cal-say dd b { font-weight: 700; }
+.cal-notes { display: grid; gap: var(--s2); margin: 0; padding-left: 1.1em; } .cal-notes li::marker { color: var(--route); }
