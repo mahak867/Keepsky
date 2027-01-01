@@ -103,11 +103,6 @@ class SmokeTest {
         waitForSky("the planes in the list", "document.querySelector('.sky-list [data-ready]')")
         letTheScreenMove(15_000)
         shot("8-sky")
-        compose.activityRule.scenario.onActivity {
-            val at = IntArray(2).also(it.window.decorView::getLocationOnScreen)
-            val insets = it.window.decorView.rootWindowInsets
-            android.util.Log.i("KeepskyWalk", "window at ${at.toList()}, ${it.window.decorView.height} high, cutout mode ${it.window.attributes.layoutInDisplayCutoutMode}, $insets")
-        }
         check(onPage("Use my location") == null) { "the app has no location to give" }
 
         val plane = waitForPage("a plane in the list") { it.isClickable && LIST_ROW.containsMatchIn(said(it)) }
@@ -203,7 +198,10 @@ class SmokeTest {
     }
 
     private fun shot(name: String) {
-        android.util.Log.i("KeepskyWalk", "at $name")
+        compose.activityRule.scenario.onActivity {
+            val at = IntArray(2).also(it.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)::getLocationOnScreen)
+            android.util.Log.i("KeepskyWalk", "at $name, the app starts ${at[1]} down, status bar ${it.window.decorView.rootWindowInsets?.systemWindowInsetTop}")
+        }
         compose.waitForIdle()
         // Photos and the globe are drawn off the main thread.
         SystemClock.sleep(2_500)

@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceError
@@ -77,6 +78,8 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
     // The page is Keepsky's own, and nothing else can open here. All it can call is Bridge.
     @SuppressLint("SetJavaScriptEnabled")
     private fun page(state: SkyState): WebView = WebView(activity as Context).apply {
+        // Without a size of its own, a page's "as high as the window" counts as nothing, and the sky would be 0 high.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         setBackgroundColor(DUSK)
         overScrollMode = WebView.OVER_SCROLL_NEVER
         isVerticalScrollBarEnabled = false
