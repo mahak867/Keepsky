@@ -133,7 +133,8 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
       WebGL2RenderingContext.prototype.getParameter = function (n) { const v = value.call(this, n); return typeof v === "string" && /swiftshader|llvmpipe/i.test(v) ? "Picture machine" : v; };
     });
     if (TIMES[name]) await p.clock.setFixedTime(`2026-12-25T${TIMES[name]}:00Z`);
-    await with3D(p);
+    // A picture shows what most people get: 3D and glass. The plain sky page is the one for a device without a graphics card.
+    if (name !== "10-sky") await with3D(p);
     await p.addInitScript(() => { if (!localStorage.getItem("contrail.settings")) localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1, theme: "system" })); localStorage.setItem("contrail.theme", "system"); });
     await p.goto(path.replace("POST", ids.post).replace("PROFILE", ids.profile));
     await expect(p.locator("main h1").first()).toBeAttached();

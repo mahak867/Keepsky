@@ -272,36 +272,36 @@ enum FlightFeedSamples {
             f.dateFormat = "yyyy-MM-dd"
             return f.string(from: now.addingTimeInterval(-hoursAgo * 3600))
         }
-        let me = FeedAccount(id: meID, displayName: "Roshini", createdAt: ms(24 * 30))
+        let me = FeedAccount(id: meID, displayName: "Meera", createdAt: ms(24 * 30))
         let ana = FeedAuthor(id: "localana00000000000000", displayName: "Ana Lima", avatar: FeedAvatarPhoto(url: "sample:0", thumbURL: nil))
         let kenji = FeedAuthor(id: "localkenji000000000000", displayName: "Kenji", avatar: FeedAvatarPhoto(url: "sample:1", thumbURL: nil))
         let priya = FeedAuthor(id: "localpriya000000000000", displayName: "Priya S")
         let sam = FeedAuthor(id: "localsam00000000000000", displayName: "Sam Rivera", avatar: FeedAvatarPhoto(url: "sample:5", thumbURL: nil))
         let posts = [
             FeedPost(id: "localpost0000000000001", author: ana,
-                     caption: String(localized: "Sunrise over the Alps from seat 12A. Worth the 5 a.m. alarm."),
+                     caption: String(localized: "Sunrise from seat 12A. Worth the 5 a.m. alarm."),
                      flight: FeedFlightTag(number: "VL 12", airline: "Vela Airlines", from: "LHR", to: "DEL", date: day(5), aircraft: "Airbus A350-900", registration: "G-VLAA"),
-                     photo: FeedPhoto(url: "sample:0", thumbURL: nil, width: 1200, height: 1500, tint: "#c8685e"),
+                     photo: FeedPhoto(url: "sample:0", thumbURL: nil, width: 1200, height: 1200, tint: "#4c4c5e"),
                      likes: 42, comments: 3, likedByMe: true, mine: false, status: "visible", createdAt: ms(2)),
             FeedPost(id: "localpost0000000000002", author: kenji,
                      caption: String(localized: "Night arrival into Haneda. The whole bay lit up."),
                      flight: FeedFlightTag(number: "HY 431", airline: "Hyperion Air", from: "SFO", to: "HND", date: day(20), aircraft: "Boeing 787-9", registration: "N431HY"),
-                     photo: FeedPhoto(url: "sample:1", thumbURL: nil, width: 1600, height: 1000, tint: "#10152c"),
+                     photo: FeedPhoto(url: "sample:1", thumbURL: nil, width: 1600, height: 1000, tint: "#3f4147"),
                      likes: 18, comments: 1, likedByMe: false, mine: false, status: "visible", createdAt: ms(9)),
             FeedPost(id: "localpost0000000000003", author: FeedAuthor(id: me.id, displayName: me.displayName),
                      caption: String(localized: "First time on the A321neo. Quiet cabin, great views of the coast."),
                      flight: FeedFlightTag(number: "CB 515", airline: "Cobalt", from: "MAA", to: "BOM", date: day(30), aircraft: "Airbus A321neo", registration: "VT-CBA"),
-                     photo: FeedPhoto(url: "sample:5", thumbURL: nil, width: 1600, height: 1000, tint: "#2f8f9a"),
+                     photo: FeedPhoto(url: "sample:5", thumbURL: nil, width: 1600, height: 1000, tint: "#676166"),
                      likes: 7, comments: 0, likedByMe: false, mine: true, status: "visible", createdAt: ms(26)),
             FeedPost(id: "localpost0000000000004", author: priya,
                      caption: String(localized: "Delayed two hours but the sunset made up for it."),
                      flight: FeedFlightTag(number: "VL 3", airline: "Vela Airlines", from: "DEL", to: "NRT", date: day(50), aircraft: "Boeing 777-300ER", registration: nil),
-                     photo: FeedPhoto(url: "sample:3", thumbURL: nil, width: 1200, height: 1200, tint: "#8a3d58"),
+                     photo: FeedPhoto(url: "sample:3", thumbURL: nil, width: 1200, height: 1200, tint: "#99602a"),
                      likes: 25, comments: 0, likedByMe: false, mine: false, status: "visible", createdAt: ms(48)),
             FeedPost(id: "localpost0000000000005", author: sam,
-                     caption: String(localized: "Window seat, clear skies all the way across."),
+                     caption: String(localized: "Window seat, clouds all the way across."),
                      flight: FeedFlightTag(number: "HY 88", airline: "Hyperion Air", from: "JFK", to: "LAX", date: day(80), aircraft: "Airbus A220-300", registration: nil),
-                     photo: FeedPhoto(url: "sample:2", thumbURL: nil, width: 1600, height: 900, tint: "#6fb4ee"),
+                     photo: FeedPhoto(url: "sample:2", thumbURL: nil, width: 1600, height: 1000, tint: "#7d8f89"),
                      likes: 11, comments: 0, likedByMe: false, mine: false, status: "visible", createdAt: ms(72)),
         ]
         let comments: [String: [FeedComment]] = [
