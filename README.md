@@ -146,14 +146,14 @@ Without a key the app shows the times you add, and "Try a demo trip" has made-up
 
 Every external service the app, widgets, watch app and server call, with its terms, rate limits and what a public or paid release needs, is in [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md). In short:
 
-- [AeroDataBox](https://aerodatabox.com) via RapidAPI, with your own key: schedules, status, gates, aircraft, photos and airport delays. Free plans must show a visible credit with a link, so "Data by AeroDataBox" sits under the flight header, the gates and aircraft cards and the airport delay figures. Aircraft photos belong to their photographers, named under each photo.
+- [AeroDataBox](https://aerodatabox.com), asked by the Keepsky server with its own plan: schedules, status, gates, aircraft and boards.
 - [adsb.fi](https://adsb.fi) open data, asked first for live positions (community receivers; personal, non-commercial use only, credited with a link as its terms ask). API: https://github.com/adsbfi/opendata
 - [adsb.lol](https://adsb.lol), asked second (same format; off by default because it states no terms for this use).
 - [OpenSky Network](https://opensky-network.org), the last fallback for positions and the traffic layer (non-profit research and education terms).
 - [adsbdb](https://www.adsbdb.com): the aircraft (maker, model, owner) of planes in What's that plane?, by transponder address (switch off under Settings > Plane details). Routes by callsign aren't looked up: the route data behind adsbdb may not be used in Keepsky.
 - [Open-Meteo](https://open-meteo.com) forecasts at the arrival airport (CC BY 4.0), credited "Weather data by Open-Meteo.com" with a link beside each forecast.
 - [Nager.Date](https://github.com/nager/Nager.Date) public holidays.
-- NOAA [Aviation Weather Center](https://aviationweather.gov) (METAR, TAF, hazards), [FAA NAS Status](https://nasstatus.faa.gov) and the FAA NOTAM API (your own free keys): US government.
+- NOAA [Aviation Weather Center](https://aviationweather.gov) (METAR, TAF, hazards) and [FAA NAS Status](https://nasstatus.faa.gov): US government.
 - OpenStreetMap via the Overpass API (© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)): gate positions (one request per airport, kept for 30 days) and the airport guide's places and terminal buildings (at most once per airport per day, kept for a week), both from overpass.private.coffee. Credited with a link wherever the data shows: the guide, the gate on the flight map and the walk between gates.
 - Airports from [OurAirports](https://ourairports.com/data/) (public domain). Time zones and city names kept from the earlier OpenFlights list are under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL); time zones for newer airports from the `timezonefinder` Python package (MIT, boundaries from timezone-boundary-builder, ODbL).
 - The live page's coastline: [Natural Earth](https://www.naturalearthdata.com) 1:50m land (public domain), simplified.

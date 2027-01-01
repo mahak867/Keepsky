@@ -90,8 +90,8 @@ struct OnboardingView: View {
                        detail: "Nothing to sign up for. Your flights stay on this iPhone.")
             PromiseRow(symbol: "clock.badge.checkmark", title: "Source and age on every time",
                        detail: "If we don't know, we say so. Never shown as on time.")
-            PromiseRow(symbol: "key", title: "Live times with a free key",
-                       detail: String(localized: "Keepsky starts from the times on your ticket."))
+            PromiseRow(symbol: "airplane.departure", title: "Real times, gates and delays",
+                       detail: "Look your flight up by its number. If it isn't listed yet, type in the times on your ticket.")
         }
     }
 

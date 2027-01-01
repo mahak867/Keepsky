@@ -47359,46 +47359,6 @@
         }
       }
     },
-    "Live times with a free key" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horarios en directo con una clave gratuita"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horaires en direct avec une clé gratuite"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live-Zeiten mit kostenlosem Schlüssel"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料キーでライブの時刻"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मुफ़्त कुंजी से लाइव समय"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免费密钥即可获得实时时间"
-          }
-        }
-      }
-    },
     "Load last 7 days" : {
       "localizations" : {
         "es" : {
@@ -115698,46 +115658,6 @@
         }
       }
     },
-    "Keepsky starts from the times on your ticket." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky parte de las horas de tu billete."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky part des horaires de votre billet."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky beginnt mit den Zeiten auf deinem Ticket."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepskyは航空券の時刻をもとに動きます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky आपके टिकट के समय से शुरू करता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky 以你机票上的时间为准。"
-          }
-        }
-      }
-    },
     "Type the number, then the times on your ticket." : {
       "localizations" : {
         "es" : {
@@ -116654,6 +116574,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的服务器按计划检查每个航班(起飞前后每 15 分钟一次),你的所有设备读取同一份最新副本,无需等待 iOS 逐个唤醒手机。这不是即时推送。服务器只能看到航班号和日期,看不到你的座位或预订代码。"
+          }
+        }
+      }
+    },
+    "Real times, gates and delays" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horas, puertas y retrasos reales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horaires, portes et retards réels"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echte Zeiten, Gates und Verspätungen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実際の時刻、ゲート、遅延"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "असली समय, गेट और देरी"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "真实的时间、登机口和延误"
+          }
+        }
+      }
+    },
+    "Look your flight up by its number. If it isn't listed yet, type in the times on your ticket." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca tu vuelo por su número. Si aún no aparece, escribe las horas de tu billete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez votre vol par son numéro. S'il n'est pas encore répertorié, saisissez les horaires de votre billet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlag deinen Flug über die Nummer nach. Ist er noch nicht gelistet, trage die Zeiten von deinem Ticket ein."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "便名でフライトを検索できます。まだ掲載されていない場合は、航空券の時刻を入力してください。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी फ़्लाइट उसके नंबर से खोजें। अगर वह अभी सूची में नहीं है, तो अपने टिकट के समय डालें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按航班号查询航班。如果尚未收录，请填写机票上的时间。"
           }
         }
       }
