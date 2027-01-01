@@ -95,10 +95,9 @@ final class FirstTenMinutesTests: XCTestCase {
     }
 
     func testFlightDataFooterNamesTheNextStep() {
-        XCTAssertTrue(SettingsSummary.flightDataFooter(isDemo: false, hasKey: true, providerName: "AeroDataBox").contains("AeroDataBox"))
-        XCTAssertNotEqual(SettingsSummary.flightDataFooter(isDemo: true, hasKey: true, providerName: "Demo"),
-                          SettingsSummary.flightDataFooter(isDemo: true, hasKey: false, providerName: "Demo"))
-        XCTAssertNotEqual(SettingsSummary.flightDataValue(isDemo: true), SettingsSummary.flightDataValue(isDemo: false))
+        XCTAssertTrue(SettingsSummary.flightDataFooter(hasKey: true, providerName: "AeroDataBox").contains("AeroDataBox"))
+        XCTAssertFalse(SettingsSummary.flightDataFooter(hasKey: false, providerName: "You").contains("You."))
+        XCTAssertNotEqual(SettingsSummary.flightDataValue(hasKey: true), SettingsSummary.flightDataValue(hasKey: false))
     }
 
     // MARK: Widget gallery

@@ -142,12 +142,12 @@ struct FlightDataSettingsView: View {
             } header: { Text("Airports").accessibilityAddTraits(.isHeader) } footer: {
                 Text("Weather adds each airport's forecast (METAR and TAF) to your flights. The FAA flags ground stops and delay programs at US airports.")
             }
-            liveSection
-            Section {
+            if LivePlanes.allowed { liveSection }
+            if LivePlanes.allowed { Section {
                 Toggle(String(localized: "Look up aircraft"), isOn: $model.settings.skyRouteLookup)
             } header: { Text(String(localized: "Plane details")).accessibilityAddTraits(.isHeader) } footer: {
                 Text(String(localized: "When you open a plane in What's that plane? that isn't on a flight in Keepsky, Keepsky asks adsbdb, a free community database, for its maker, model and owner. Only its transponder address is sent. Routes aren't looked up, so a plane on no flight in Keepsky shows its route as not known."))
-            }
+            } }
             notamSection
         }
         .readableList(background: Color(.systemGroupedBackground))
@@ -161,12 +161,11 @@ struct FlightDataSettingsView: View {
         }
     }
 
-    /// The flight-data key. The demo switch only shows once a key is saved: without one, Keepsky runs on demo data
-    /// whatever the switch says, so it would be a switch that does nothing.
+    /// The flight-data key. Without one, Keepsky shows the times someone entered and looks nothing up.
     private var keySection: some View {
         Section {
             LabeledContent {
-                if model.provider.isDemo { DemoBadge() } else { Text(model.provider.displayName) }
+                if model.provider.isDemo { DemoBadge() } else { Text(SettingsSummary.flightDataValue(hasKey: model.looksUpForReal)) }
             } label: {
                 Text("Flight times")
             }
@@ -176,21 +175,27 @@ struct FlightDataSettingsView: View {
                 .submitLabel(.done)
             Button(keySaved ? String(localized: "Saved") : String(localized: "Save key")) {
                 model.apiKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !key.isEmpty { model.settings.useDemoData = false }
+                model.settings.useDemoData = key.isEmpty
                 keySaved = true
                 Task { await model.refreshAll(force: true) }
             }
             .disabled(key.isEmpty)
             .sensoryFeedback(.success, trigger: keySaved)
             if hasKey {
-                Toggle("Use demo data", isOn: $model.settings.useDemoData)
+                Button(String(localized: "Remove key"), role: .destructive) {
+                    model.apiKey = nil
+                    model.settings.useDemoData = true
+                    key = ""
+                    keySaved = false
+                }
+                .accessibilityIdentifier("settings.removeKey")
             }
             Link("Get a free key from AeroDataBox", destination: URL(string: "https://rapidapi.com/aedbx-aedbx/api/aerodatabox")!)
                 .accessibilityHint("Opens the AeroDataBox page in your browser")
         } header: { Text("Flight data").accessibilityAddTraits(.isHeader) } footer: {
             Text(hasKey
                  ? String(localized: "A key is stored in your Keychain. Data now comes from \(model.provider.displayName).")
-                 : String(localized: "Without a key, Keepsky runs on simulated flights so you can try everything. The free AeroDataBox tier covers a few hundred lookups a month."))
+                 : String(localized: "Without a key, Keepsky shows the times you add and never makes any up. The free AeroDataBox tier covers a few hundred lookups a month."))
         }
     }
 

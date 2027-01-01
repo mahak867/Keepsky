@@ -94,7 +94,7 @@ struct AlternatesCard: View {
         failed = false
         defer { loading = false }
         do {
-            let board = try await model.provider.board(flight.departure.airport, from: .now, hours: AlternateFlights.searchHours)
+            let board = try await model.provider(for: flight).board(flight.departure.airport, from: .now, hours: AlternateFlights.searchHours)
             options = AlternateFlights.options(for: flight, cancelled: cancelled, departures: board.departures, now: .now)
         } catch {
             failed = true

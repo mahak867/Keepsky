@@ -123,10 +123,8 @@ final class FirstRunTests: XCTestCase {
     func testDemoTripIsNeverLookedUpWithARealKey() {
         let sample = UUID(), mine = UUID()
         // A real key: your own flights are looked up, the made-up demo trip is not (pull to refresh included).
-        XCTAssertTrue(FirstRun.looksUp(mine, sampleIDs: [sample], providerIsDemo: false))
-        XCTAssertFalse(FirstRun.looksUp(sample, sampleIDs: [sample], providerIsDemo: false))
-        // Demo data: the demo source moves the demo trip along.
-        XCTAssertTrue(FirstRun.looksUp(sample, sampleIDs: [sample], providerIsDemo: true))
+        XCTAssertTrue(FirstRun.looksUp(mine, sampleIDs: [sample]))
+        XCTAssertFalse(FirstRun.looksUp(sample, sampleIDs: [sample]))
     }
 
     func testDemoTripIsMadeOfDemoFlights() {

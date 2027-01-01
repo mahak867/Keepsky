@@ -6,7 +6,7 @@ import type { ActivityGroup, FlightTag, ReportReason, Scope, Suggestion } from "
 
 export const MAX_CAPTION = 500, MAX_COMMENT = 300, MAX_NAME = 30, MAX_BIO = 160, MAX_BIO_LINES = 4, MAX_NOTE = 200;
 /** Bump together with FeedAgreement.rulesVersion in the phone app. */
-export const RULES_VERSION = 1;
+export const RULES_VERSION = 2;
 
 /** Characters as a person counts them: an emoji is one, as on the server. */
 export const length = (s: string): number => [...s].length;

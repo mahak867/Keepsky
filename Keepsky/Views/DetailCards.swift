@@ -893,7 +893,7 @@ struct AircraftCard: View {
         let a = flight.aircraft
         let facts: [Fact] = a.map { Self.facts($0, miles: miles) } ?? []
         DetailCard(title: String(localized: "Aircraft"), systemImage: "airplane.circle") {
-            if let url = a?.photoURL {
+            if AircraftPhotos.permitted, let url = a?.photoURL {
                 AsyncImage(url: url) { img in img.resizable().scaledToFill() } placeholder: { Theme.line }
                     .frame(height: 160).frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: 12))
                     .accessibilityLabel(String(localized: "Photo of \(a?.model ?? String(localized: "the aircraft"))"))
@@ -946,7 +946,9 @@ struct HistoryCard: View {
                 Label(Self.yoursText(yours, route: "\(flight.departure.airport.code)–\(flight.arrival.airport.code)"), systemImage: "person.crop.circle")
                     .font(.footnote)
             }
-            if h.isEmpty {
+            if h.isEmpty && !model.provider(for: flight).looksThingsUp {
+                Text(OwnKey.hint(after: String(localized: "No on-time record for this flight."))).font(.footnote).foregroundStyle(Theme.muted)
+            } else if h.isEmpty {
                 Text("See how \(flight.number) did on each of the last 7 days. Uses 7 of your monthly flight lookups.").font(.footnote).foregroundStyle(Theme.muted)
                 Button {
                     loading = true

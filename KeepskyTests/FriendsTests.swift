@@ -131,7 +131,7 @@ final class FriendsTests: XCTestCase {
         XCTAssertEqual(e(400, "own_invite"), .ownInvite)
         XCTAssertEqual(e(404, "not_comparing"), .notComparing)
         XCTAssertEqual(e(404, "friend_not_found"), .notFriends)
-        XCTAssertEqual(e(402, "premium_needed"), .premiumNeeded)
+        XCTAssertEqual(e(402, "premium_needed"), .mayNotAsk)
         XCTAssertEqual(e(429, "too_many_requests_waiting"), .theirListIsFull)
         XCTAssertEqual(e(404, "not_found"), .notOnServer)
         if case .rateLimited? = e(429, "rate_limited") {} else { XCTFail("a 429 is a wait") }

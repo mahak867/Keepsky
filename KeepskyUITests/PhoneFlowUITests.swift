@@ -142,7 +142,8 @@ final class PhoneFlowUITests: KeepskyUITestCase {
     // MARK: Adding flights
 
     func testAddFlightByNumber() {
-        launchWithDemoFlights(["-keepsky.shot.empty", "YES"])
+        // As someone without a flight-data key has it: the times are typed, and nothing is made up.
+        launchWithDemoFlights(["-keepsky.shot.empty", "YES", "-keepsky.shot.nokey", "YES"])
         waitFor(element("flights.add"), "the empty list's Add a flight", timeout: launchTimeout)
         XCTAssertTrue(element("flights.demoTrip").exists, "The empty list doesn't offer the demo trip")
         tap(element("shell.search"), "the search button")
@@ -150,8 +151,16 @@ final class PhoneFlowUITests: KeepskyUITestCase {
         tap(field, "the flight search field")
         field.typeText("ZZ 123")
         tap(element("addFlight.day.2"), "the date two days ahead")
-        waitFor(text("Demo mode: any number returns a simulated flight."), "the demo-mode note")
-        tap(element("lookup.result.ZZ 123"), "the simulated ZZ 123", timeout: 45)
+        waitFor(navigationBar("Enter your flight"), "the page for the times on the ticket")
+        XCTAssertFalse(element("lookup.result.ZZ 123").exists, "A flight was made up")
+        for (place, code) in [("From", "LHR"), ("To", "JFK")] {
+            tap(button(place), "the \(place) airport")
+            let search = app.searchFields.firstMatch
+            tap(search, "the airport search")
+            search.typeText(code)
+            tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", ", \(code),")).firstMatch, code)
+        }
+        tap(button("Add flight"), "Add flight")
         waitGone(element("addFlight.search"), "the add-flight sheet")
         waitFor(flightOnList("ZZ 123"), "ZZ 123 in My Flights")
         attachScreenshot("Added ZZ 123")

@@ -14,7 +14,6 @@ struct FriendsView: View {
     @State private var showsFeed = false
     @State private var openedFeedForShot = false
     @State private var connections: ConnectionsSheet?
-    @State private var explainsPremium = false
     @State private var comparedForShot: CompareRoute?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.shell) private var shell
@@ -80,7 +79,7 @@ struct FriendsView: View {
                         .accessibilityIdentifier("friends.feed")
                         .friendListRow(separator: false)
                 }
-                ConnectionsSection(sheet: $connections, explainsPremium: $explainsPremium)
+                ConnectionsSection(sheet: $connections)
                 Section {
                     // The section is already called You, so the rows don't say it again, and when every flight here
                     // is a demo the title says so once instead of each row.
@@ -220,7 +219,7 @@ struct FriendsView: View {
             .background(Theme.sheet)
             .modifier(SplitReadableWidth(isShell: shell.isShell, background: Theme.sheet))
         }
-        .modifier(ConnectionsPresenter(sheet: $connections, explainsPremium: $explainsPremium))
+        .modifier(ConnectionsPresenter(sheet: $connections))
         .navigationTitle("Friends")
         .navigationDestination(for: UUID.self) { FlightDetailView(flightID: $0) }
         .navigationDestination(for: FriendRoute.self) { FriendDetailView(name: $0.name) }
@@ -719,14 +718,14 @@ struct SettingsView: View {
                     FlightDataSettingsView()
                 } label: {
                     LabeledContent {
-                        Text(SettingsSummary.flightDataValue(isDemo: model.provider.isDemo))
+                        Text(SettingsSummary.flightDataValue(hasKey: model.looksUpForReal))
                     } label: {
                         Label("Flight data", systemImage: "antenna.radiowaves.left.and.right")
                     }
                 }
                 .accessibilityIdentifier("settings.flightData")
             } footer: {
-                Text(SettingsSummary.flightDataFooter(isDemo: model.provider.isDemo, hasKey: model.apiKey?.isEmpty == false,
+                Text(SettingsSummary.flightDataFooter(hasKey: model.looksUpForReal,
                                                       providerName: model.provider.displayName))
             }
 

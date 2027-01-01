@@ -73,10 +73,18 @@ final class AppModel: ObservableObject {
         objectWillChange.send()
     }
 
+    /// Where flights are looked up. Without a key nothing is: made-up data is only for the demo trip, pictures and tests.
     var provider: FlightDataProvider {
-        if !settings.useDemoData, let k = apiKey, !k.isEmpty { return AeroDataBoxProvider(apiKey: k) }
-        return DemoProvider()
+        if let k = apiKey, !k.isEmpty { return AeroDataBoxProvider(apiKey: k) }
+        if ScreenshotScenario.usesDemoData || LaunchEnvironment.isUnitTestHost { return DemoProvider() }
+        return EnteredTimesProvider()
     }
+
+    /// The demo trip keeps its own made-up source, whatever the key: its numbers are never looked up for real.
+    func provider(for f: Flight) -> FlightDataProvider { isSample(f) ? DemoProvider() : provider }
+
+    /// True with a flight-data key: a number can be looked up, and gates and delays are real.
+    var looksUpForReal: Bool { provider.looksThingsUp && !provider.isDemo }
 
     private init() {
         settings = AppSettings.load()
@@ -263,11 +271,8 @@ final class AppModel: ObservableObject {
         // so flights it just checked aren't fetched again here.
         await BackendSync.shared.syncIfConfigured(model: self)
         let now = Date()
-        // With a real data key, the made-up sample trip isn't looked up (it would only spend lookups on fake numbers).
-        let providerIsDemo = provider.isDemo
         let samples = sampleTripIDs
         let due = flights.filter { f in
-            if !FirstRun.looksUp(f.id, sampleIDs: samples, providerIsDemo: providerIsDemo) { return false }
             let start = f.departure.best.addingTimeInterval(-3 * 24 * 3600), end = f.arrival.best.addingTimeInterval(2 * 3600)
             guard now >= start && now <= end else { return false }
             guard !force, let u = f.lastUpdated else { return true }
@@ -279,8 +284,8 @@ final class AppModel: ObservableObject {
         // cancellations long before the day. Only with a real data key (the demo source never changes a schedule).
         let schedules = ScheduleStore.shared
         let dueIDs = Set(due.map(\.id))
-        let scheduleDue: [Flight] = providerIsDemo ? [] : flights.filter { f in
-            FirstRun.looksUp(f.id, sampleIDs: samples, providerIsDemo: providerIsDemo) && !dueIDs.contains(f.id)
+        let scheduleDue: [Flight] = !looksUpForReal ? [] : flights.filter { f in
+            FirstRun.looksUp(f.id, sampleIDs: samples) && !dueIDs.contains(f.id)
                 && ScheduleWatch.isDue(f, lastCheck: schedules.lastCheck(f.id), now: now)
         }
         await batchingSaves {
@@ -339,10 +344,9 @@ final class AppModel: ObservableObject {
     }
 
     func refresh(id: UUID, force: Bool = false) async {
-        // Pull to refresh and "Refresh now" on a demo-trip flight come here too, not only refresh-all.
-        guard let old = flight(id), FirstRun.looksUp(id, sampleIDs: sampleTripIDs, providerIsDemo: provider.isDemo) else { return }
+        guard let old = flight(id) else { return }
         var f = old
-        let p = provider
+        let p = provider(for: old)
         // What the source listed this time, before merging: its scheduled times are the airline's current schedule.
         var sourced: Flight?
         do {
@@ -394,8 +398,8 @@ final class AppModel: ObservableObject {
             let after = TrackPatterns.summary(TrackStore.shared.track(id), flight: f, now: .now)
             patternEvent = TrackPatterns.event(before: before, after: after, flight: f, now: .now)
         }
-        // Airport conditions for the next 24 hours.
-        if hoursToDep < 24 && !FlightClock.phase(f).isFinished {
+        // Airport conditions for the next 24 hours. The demo trip doesn't spend a real key's lookups on them.
+        if hoursToDep < 24 && !FlightClock.phase(f).isFinished && !(isSample(f) && looksUpForReal) {
             await loadConditions(f.departure.airport)
             await loadConditions(f.arrival.airport)
         }
@@ -493,7 +497,7 @@ final class AppModel: ObservableObject {
     }
 
     func loadHistory(for f: Flight, days: Int = 7) async {
-        histories[f.id] = await provider.history(of: f, days: days)
+        histories[f.id] = await provider(for: f).history(of: f, days: days)
         await refresh(id: f.id)
     }
 
@@ -618,7 +622,7 @@ final class AppModel: ObservableObject {
     func handle(url: URL) {
         if url.isFileURL {
             // A flight sent from another Keepsky: offer to follow it. One that can't be read falls through to the import.
-            if FlightFile.isFlightFile(url), let offer = FlightFile.read(url)?.offer(isDemo: provider.isDemo) {
+            if FlightFile.isFlightFile(url), let offer = FlightFile.read(url)?.offer(isDemo: !looksUpForReal) {
                 pendingFlightOffer = offer
                 return
             }
@@ -650,7 +654,7 @@ final class AppModel: ObservableObject {
                        departure: FlightEndpoint(airport: a, scheduled: Date(timeIntervalSince1970: dep)),
                        arrival: FlightEndpoint(airport: b, scheduled: Date(timeIntervalSince1970: arr)))
         f.friendName = q["by"].map { String($0.prefix(40)) }.flatMap { $0.isEmpty ? nil : $0 } ?? String(localized: "A friend")
-        f.source = provider.isDemo ? .manual : .live
+        f.source = looksUpForReal ? .live : .manual
         pendingFriendImport = f
     }
 

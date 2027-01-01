@@ -19,6 +19,14 @@ describe("text checks", () => {
     expect(fine).toEqual({ text: "Scunthorpe class assessment Dickens", blocked: false, masked: 0, hasLink: false });
   });
 
+  it("knows Hindi and Tamil swear words, in both scripts", async () => {
+    expect((await checkText("kya chutiyaaa landing")).masked).toBe(1);
+    expect((await checkText("यह चूतिया है")).text).toMatch(/^यह च\*+ है$/);
+    expect((await checkText("தேவடியா")).masked).toBe(1);
+    const fine = "Randi flew to Lund, चेन्नई से दिल्ली, சென்னை விமானம்";
+    expect(await checkText(fine)).toMatchObject({ text: fine, masked: 0, blocked: false });
+  });
+
   it("finds slurs and links", async () => {
     expect((await checkText("ugh f4ggot")).blocked).toBe(true);
     expect((await checkText("faaaggot")).blocked).toBe(true);

@@ -331,6 +331,11 @@ struct AirportDetailView: View {
         }
     }
 
+    /// Whether anything says how this airport is doing: its delay figures, or the FAA, which reports on US airports.
+    private func statusKnown(_ a: AirportRef) -> Bool {
+        model.airportStats[a.code] != nil || (model.settings.useFAA && Holidays.countryCode(for: a.country) == "US")
+    }
+
     private var content: some View {
         let a = airport
         return ScrollView {
@@ -345,7 +350,10 @@ struct AirportDetailView: View {
 
                 Card(title: String(localized: "Status"), systemImage: "gauge.with.dots.needle.33percent") {
                     let programs = model.faaPrograms.filter { $0.airport == a.iata }
-                    if programs.isEmpty, model.weather[a.code]?.concerns.isEmpty ?? true, (model.airportStats[a.code]?.departureMedianMin ?? 0) < 15 {
+                    if !statusKnown(a) {
+                        Label("No live delay figures for this airport", systemImage: "questionmark.circle")
+                            .foregroundStyle(Theme.muted).font(.subheadline)
+                    } else if programs.isEmpty, model.weather[a.code]?.concerns.isEmpty ?? true, (model.airportStats[a.code]?.departureMedianMin ?? 0) < 15 {
                         Label("Running normally", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.ok).font(.headline)
                     }
                     ForEach(programs) { p in Label(p.plain, systemImage: "exclamationmark.octagon.fill").foregroundStyle(Theme.bad).font(.subheadline) }
@@ -427,6 +435,9 @@ struct AirportDetailView: View {
                         }
                     } else if let boardError {
                         Label(boardError, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(Theme.warn)
+                    } else if !model.provider.looksThingsUp {
+                        Text(OwnKey.hint(after: String(localized: "No departure and arrival boards for this airport.")))
+                            .font(.footnote).foregroundStyle(Theme.muted)
                     } else {
                         Button {
                             loadingBoard = true

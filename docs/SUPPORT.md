@@ -1,6 +1,6 @@
 # Keepsky support
 
-_Last updated: December 31, 2026_
+_Last updated: January 1, 2027_
 
 Keepsky is made by one person, Mahak Fahad. For help, a problem or an idea, write to **[keepsky@mahakf.xyz](mailto:keepsky@mahakf.xyz)**.
 
@@ -39,29 +39,29 @@ There is zero tolerance for objectionable content and abusive users. We remove w
 
 Do this before you delete the app. The account has no email or password, so once every device on it is gone, nothing can prove it is yours. If that has already happened, email us your display name and the posts, and we will remove them.
 
-**Synced flights.** On iPhone and iPad: Settings › Sync and email import › **Delete my data from the server**. The flights on your devices stay.
+**Synced flights.** On iPhone and iPad: Settings › Sync and email import › **Delete my data from the server**. The flights on your devices stay. If you sync only on the web, email us.
 
-**A live page.** Open the flight's live page sheet and tap **Stop sharing**. It also ends by itself 6 hours after landing.
+**A live page.** Open the flight's live page sheet and tap **Stop sharing** (on the web: **Switch off**, in the Share window). It also ends by itself 6 hours after landing.
 
 **The early access list.** Use **Remove my email** on the early access page.
 
-**Flights on your device.** Delete them in the app, or delete the app. On the web: Settings › **Erase flights from this browser**.
+**Flights on your device.** Delete them in the app, or delete the app. Keys you entered may stay in the iPhone's Keychain, so remove those in the app first. On the web: Settings › **Erase flights from this browser**.
 
 The [privacy policy](PRIVACY.md) lists everything that is kept, and for how long.
 
 ## Common questions
 
-**Why does my flight say Demo?**
-Without a flight-data key, Keepsky makes up flights so that you can try every screen, and marks them Demo. For real schedules, gates and delays, get your own key from AeroDataBox (it has a free plan) and paste it in Settings › Flight data. Then turn off "Use demo data" if it is still on.
+**Why does a flight say Demo?**
+It belongs to the demo trip, which you can add to look around. Remove the whole trip in one tap on the banner in Flights. Keepsky never makes up times for a flight you add yourself: it shows the times you entered. For live schedules, gates and delays, paste your own AeroDataBox key (it has a free plan) in Settings › Flight data.
 
 **Do I need an account?**
-No. Only posting, commenting, following and friends need a feed account, and that is just a display name.
+No. Posting, commenting, liking, following, friends, reporting and blocking in the app need a feed account, and that is just a display name. Without one, you can report something by email.
 
 **The time or gate looks wrong. Why?**
 Keepsky shows what its sources say, with where each fact came from and how old it is. Sources can be late or disagree. The airline's word is the one that counts. A gate marked "likely" is a prediction.
 
-**Why does a plane not show on the map or in the sky?**
-Plane positions come from volunteers' receivers. Over oceans and in some regions nobody is listening, and some aircraft aren't shown. The sky view needs your location while it is open.
+**Where are the live planes?**
+The App Store version doesn't show them: we are asking the people who collect the positions for permission first. On the map, your flight's place is worked out from its times.
 
 **I get no alerts.**
 Check Settings › Alerts in the app: it says so if notifications are off, and it can send a test alert. iOS decides how often an app may check in the background, so an alert can come late. Keep watching the airport's screens.

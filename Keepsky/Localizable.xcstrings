@@ -26043,46 +26043,6 @@
         }
       }
     },
-    "Keepsky watches each flight you add and tells you when the gate, time or aircraft changes, and where every fact came from." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky vigila cada vuelo que añades y te avisa cuando cambian la puerta, la hora o el avión, y de dónde sale cada dato."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky surveille chaque vol que vous ajoutez, vous prévient quand la porte, l'heure ou l'avion change, et indique la source de chaque information."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky beobachtet jeden Flug, den du hinzufügst, sagt dir, wenn sich Gate, Zeit oder Flugzeug ändern, und woher jede Angabe stammt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepskyは追加したフライトを見守り、搭乗口・時刻・機材の変更と、それぞれの情報の出どころをお知らせします。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky आपकी जोड़ी हर उड़ान पर नज़र रखता है और गेट, समय या विमान बदलने पर बताता है, साथ ही यह भी कि हर जानकारी कहाँ से आई।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky 会关注你添加的每个航班，在登机口、时间或机型变化时通知你，并注明每条信息的来源。"
-          }
-        }
-      }
-    },
     "Keepsky's actions work in the Shortcuts app and with Siri. These recipes chain them into automations that run on their own." : {
       "localizations" : {
         "es" : {
@@ -82279,46 +82239,6 @@
         }
       }
     },
-    "Use demo data" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar datos de demostración"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser les données de démonstration"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demodaten verwenden"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デモデータを使用"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "डेमो डेटा इस्तेमाल करें"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用演示数据"
-          }
-        }
-      }
-    },
     "Use my airport routine" : {
       "localizations" : {
         "es" : {
@@ -84999,46 +84919,6 @@
         }
       }
     },
-    "Without a key, Keepsky runs on simulated flights so you can try everything. The free AeroDataBox tier covers a few hundred lookups a month." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin clave, Keepsky funciona con vuelos simulados para que puedas probarlo todo. El nivel gratuito de AeroDataBox cubre unos cientos de consultas al mes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans clé, Keepsky fonctionne avec des vols simulés pour que vous puissiez tout essayer. L'offre gratuite d'AeroDataBox couvre quelques centaines de requêtes par mois."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ohne Schlüssel arbeitet Keepsky mit simulierten Flügen, damit Sie alles ausprobieren können. Der kostenlose Tarif von AeroDataBox deckt einige hundert Abfragen pro Monat ab."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キーがない場合、Keepskyは模擬フライトで動作するため、すべての機能を試せます。AeroDataBoxの無料プランでは月に数百回の検索ができます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कुंजी के बिना, Keepsky सिम्युलेटेड उड़ानों पर चलता है ताकि आप सब कुछ आज़मा सकें। AeroDataBox का मुफ़्त स्तर महीने में कुछ सौ लुकअप देता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "没有密钥时，Keepsky 会使用模拟航班，方便你体验所有功能。AeroDataBox 的免费套餐每月可进行几百次查询。"
-          }
-        }
-      }
-    },
     "Work out my leave time" : {
       "localizations" : {
         "es" : {
@@ -87271,46 +87151,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的航班会保留在此设备上,其他设备会继续同步。要重新加入,请扫描或粘贴密钥。"
-          }
-        }
-      }
-    },
-    "Your flights, followed gate to gate" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus vuelos, seguidos de puerta a puerta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos vols, suivis de porte à porte"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Flüge, von Gate zu Gate begleitet"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたのフライトを、搭乗口から搭乗口まで"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी उड़ानें, गेट से गेट तक साथ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的航班，从登机口一路跟到登机口"
           }
         }
       }
@@ -103941,46 +103781,6 @@
         }
       }
     },
-    "Calendar, camera, motion sensors, photos and text you paste are read on the device only: to find flights and add events to your calendar, scan a boarding pass, point the sky view and read confirmation emails. Saving a print uses add-only access to Photos, so the app can't see your library." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El calendario, la cámara, los sensores de movimiento, las fotos y el texto que pegas solo se leen en el dispositivo: para encontrar vuelos y añadir eventos al calendario, escanear una tarjeta de embarque, orientar la vista del cielo y leer correos de confirmación. Guardar una lámina usa acceso de solo añadir a Fotos, así que la app no puede ver tu fototeca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le calendrier, l'appareil photo, les capteurs de mouvement, les photos et le texte que vous collez ne sont lus que sur l'appareil : pour trouver des vols et ajouter des événements au calendrier, scanner une carte d'embarquement, orienter la vue du ciel et lire les e-mails de confirmation. Enregistrer un tirage utilise un accès en ajout seul à Photos, donc l'app ne voit pas votre photothèque."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kalender, Kamera, Bewegungssensoren, Fotos und eingefügter Text werden nur auf dem Gerät gelesen: um Flüge zu finden und Termine in deinen Kalender einzutragen, eine Bordkarte zu scannen, die Himmelsansicht auszurichten und Bestätigungsmails zu lesen. Zum Sichern eines Prints darf die App Fotos nur hinzufügen, deine Mediathek sieht sie nicht."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カレンダー、カメラ、モーションセンサー、写真、貼り付けたテキストはデバイス上でのみ読み取ります。カレンダーからのフライト検索と予定の追加、搭乗券のスキャン、空ビューの向きの判定、確認メールの読み取りに使います。プリントの保存は写真への追加のみの許可を使うため、ライブラリは見えません。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कैलेंडर, कैमरा, मोशन सेंसर, फ़ोटो और आपका पेस्ट किया गया टेक्स्ट सिर्फ़ डिवाइस पर पढ़ा जाता है: फ़्लाइट ढूँढने और कैलेंडर में इवेंट जोड़ने, बोर्डिंग पास स्कैन करने, आकाश व्यू की दिशा तय करने और कन्फ़र्मेशन ईमेल पढ़ने के लिए। प्रिंट सेव करने के लिए Photos में सिर्फ़ जोड़ने की अनुमति ली जाती है, इसलिए ऐप आपकी लाइब्रेरी नहीं देख सकता।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日历、相机、运动传感器、照片和你粘贴的文本只在设备上读取：用于查找航班并向日历添加日程、扫描登机牌、确定天空视图的朝向以及读取确认邮件。保存印记时只使用“仅添加”的照片权限，因此 App 看不到你的图库。"
-          }
-        }
-      }
-    },
     "Maps, directions and phrase translation come from Apple, under Apple's privacy policy." : {
       "localizations" : {
         "es" : {
@@ -104061,46 +103861,6 @@
         }
       }
     },
-    "Each one sees only what the request needs (flight numbers, airport codes, a map area or, for planes overhead, your coordinates) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada uno solo ve lo que necesita la solicitud (números de vuelo, códigos de aeropuerto, una zona del mapa o, para los aviones que tienes encima, tus coordenadas) y tu dirección IP, como cualquier sitio web. Keepsky no les envía ningún nombre, cuenta, identificador del dispositivo ni identificador publicitario. Cada servicio tiene su propia política de privacidad."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chacun ne voit que ce dont la requête a besoin (numéros de vol, codes d'aéroport, une zone de carte ou, pour les avions au-dessus de vous, vos coordonnées) et votre adresse IP, comme n'importe quel site web. Keepsky ne leur envoie aucun nom, compte, identifiant d'appareil ni identifiant publicitaire. Chaque service a sa propre politique de confidentialité."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeder Dienst sieht nur, was die Anfrage braucht (Flugnummern, Flughafencodes, einen Kartenausschnitt oder, für Flugzeuge über dir, deine Koordinaten), und wie bei jeder Website deine IP-Adresse. Keepsky sendet keinen Namen, kein Konto, keine Geräte-ID und keine Werbe-ID. Jeder Dienst hat seine eigene Datenschutzrichtlinie."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "各サービスが受け取るのは、リクエストに必要な情報（便名、空港コード、地図の範囲、上空の飛行機の場合はあなたの座標）と、一般的なウェブサイトと同様にIPアドレスだけです。Keepskyは名前、アカウント、デバイスID、広告IDを送信しません。各サービスには独自のプライバシーポリシーがあります。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हर सेवा को सिर्फ़ वही दिखता है जो अनुरोध के लिए ज़रूरी है (फ़्लाइट नंबर, एयरपोर्ट कोड, मैप का एक हिस्सा या ऊपर उड़ते विमानों के लिए आपके निर्देशांक) और किसी भी वेबसाइट की तरह आपका IP पता। Keepsky उन्हें कोई नाम, खाता, डिवाइस ID या विज्ञापन ID नहीं भेजता। हर सेवा की अपनी गोपनीयता नीति है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每个服务只能看到请求所需的信息（航班号、机场代码、一片地图区域，或查找头顶飞机时你的坐标），以及与访问任何网站一样的 IP 地址。Keepsky 不会向它们发送姓名、账号、设备 ID 或广告 ID。每个服务都有自己的隐私政策。"
-          }
-        }
-      }
-    },
     "The Keepsky server" : {
       "localizations" : {
         "es" : {
@@ -104137,86 +103897,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keepsky 服务器"
-          }
-        }
-      }
-    },
-    "The flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you open the flight feed or Friends, compare with a friend, or share a live page." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El feed de vuelos, los amigos, las páginas en directo, la sincronización, las comprobaciones de vuelos en el servidor y la importación por correo necesitan un servidor de Keepsky. La app viene configurada con el servidor del desarrollador, %@. Solo se comunica con él cuando abres el feed de vuelos o Amigos, te comparas con un amigo o compartes una página en directo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le fil des vols, les amis, les pages en direct, la synchronisation, les vérifications de vols par le serveur et l'import par e-mail nécessitent un serveur Keepsky. L'app est réglée au départ sur le serveur du développeur, %@. Elle ne le contacte que lorsque vous ouvrez le fil des vols ou Amis, que vous vous comparez à un ami ou que vous partagez une page en direct."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flug-Feed, Freunde, Live-Seiten, Sync, Flugprüfungen auf dem Server und E-Mail-Import brauchen einen Keepsky-Server. Voreingestellt ist der Server des Entwicklers, %@. Die App kontaktiert ihn nur, wenn du den Flug-Feed oder Freunde öffnest, dich mit jemandem vergleichst oder eine Live-Seite teilst."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトフィード、友だち、ライブページ、同期、サーバーでのフライト確認、メール取り込みにはKeepskyサーバーが必要です。最初は開発者のサーバー %@ に設定されています。アプリがこのサーバーと通信するのは、フライトフィードや「友だち」を開くとき、友だちと比べるとき、ライブページを共有するときだけです。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़्लाइट फ़ीड, मित्र, लाइव पेज, सिंक, सर्वर पर फ़्लाइट जाँच और ईमेल इम्पोर्ट के लिए Keepsky सर्वर चाहिए। ऐप में शुरू से डेवलपर का सर्वर %@ चुना होता है। ऐप उससे तभी संपर्क करता है जब आप फ़्लाइट फ़ीड या मित्र खोलते हैं, किसी मित्र से तुलना करते हैं या लाइव पेज साझा करते हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航班动态、好友、实时页面、同步、服务器航班检查和邮件导入都需要 Keepsky 服务器。App 默认使用开发者的服务器 %@。只有在你打开航班动态或好友、与好友比较，或分享实时页面时，App 才会联系它。"
-          }
-        }
-      }
-    },
-    "To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and keeps those counts for at most 2 days. The server is hosted on Cloudflare." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para mantener el feed seguro, las publicaciones nuevas pueden revisarse automáticamente en busca de spam y palabras ofensivas, el desarrollador revisa las publicaciones denunciadas y un asistente opcional puede crear miniaturas de las fotos nuevas en un servidor alquilado en la nube. Para evitar abusos, el servidor cuenta las solicitudes por dirección IP y guarda esos recuentos 2 días como máximo. El servidor está alojado en Cloudflare."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour que le fil reste sûr, les nouvelles publications peuvent être vérifiées automatiquement contre le spam et les mots offensants, le développeur examine les publications signalées, et un assistant facultatif peut créer des miniatures des nouvelles photos sur un serveur cloud loué. Pour éviter les abus, le serveur compte les requêtes par adresse IP et garde ces compteurs 2 jours au plus. Le serveur est hébergé chez Cloudflare."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Damit der Feed sicher bleibt, können neue Beiträge automatisch auf Spam und beleidigende Wörter geprüft werden, gemeldete Beiträge prüft der Entwickler, und ein optionaler Helfer kann auf einem gemieteten Cloud-Server Vorschaubilder neuer Fotos erstellen. Gegen Missbrauch zählt der Server Anfragen pro IP-Adresse und behält diese Zähler höchstens 2 Tage. Der Server läuft bei Cloudflare."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フィードを安全に保つため、新しい投稿はスパムや不快な言葉がないか自動でチェックされることがあり、報告された投稿は開発者が確認します。また、任意の補助プログラムがレンタルのクラウドサーバー上で新しい写真のサムネイルを作ることがあります。不正利用を防ぐため、サーバーはIPアドレスごとのリクエスト数を数え、その記録は最長2日間保存します。サーバーはCloudflare上で運用されています。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़ीड को सुरक्षित रखने के लिए नई पोस्ट स्पैम और आपत्तिजनक शब्दों के लिए अपने-आप जाँची जा सकती हैं, रिपोर्ट की गई पोस्ट डेवलपर देखता है, और एक वैकल्पिक हेल्पर किराए के क्लाउड सर्वर पर नई फ़ोटो के थंबनेल बना सकता है। दुरुपयोग रोकने के लिए सर्वर हर IP पते से आए अनुरोध गिनता है और यह गिनती ज़्यादा से ज़्यादा 2 दिन रखता है। सर्वर Cloudflare पर होस्ट है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为保障动态安全，新帖子可能会被自动检查是否含有垃圾信息和冒犯性词语，被举报的帖子由开发者审核，一个可选的辅助程序可能会在租用的云服务器上为新照片生成缩略图。为防止滥用，服务器会按 IP 地址统计请求次数，这些计数最多保留 2 天。服务器托管在 Cloudflare 上。"
           }
         }
       }
@@ -104417,46 +104097,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共享与出售"
-          }
-        }
-      }
-    },
-    "Your data is never sold, shared for advertising, or used to track you across apps or websites. It is shared only with the hosting providers named above, which process it for the app, and when the law requires it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus datos nunca se venden, no se comparten con fines publicitarios ni se usan para rastrearte entre apps o sitios web. Solo se comparten con los proveedores de alojamiento mencionados arriba, que los procesan para la app, y cuando la ley lo exige."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos données ne sont jamais vendues, partagées à des fins publicitaires ni utilisées pour vous suivre d'une app ou d'un site à l'autre. Elles ne sont partagées qu'avec les hébergeurs cités plus haut, qui les traitent pour l'app, et lorsque la loi l'exige."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Daten werden nie verkauft, nicht für Werbung weitergegeben und nicht genutzt, um dich über Apps oder Websites hinweg zu verfolgen. Weitergegeben werden sie nur an die oben genannten Hosting-Anbieter, die sie für die App verarbeiten, und wenn das Gesetz es verlangt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたのデータが販売されたり、広告目的で共有されたり、アプリやウェブサイトをまたいだ追跡に使われたりすることはありません。共有するのは、アプリのためにデータを処理する上記のホスティング事業者と、法律で求められた場合のみです。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपका डेटा कभी बेचा नहीं जाता, विज्ञापन के लिए साझा नहीं किया जाता, और ऐप्स या वेबसाइटों पर आपको ट्रैक करने के लिए इस्तेमाल नहीं होता। यह सिर्फ़ ऊपर बताए गए होस्टिंग प्रदाताओं के साथ साझा होता है, जो इसे ऐप के लिए प्रोसेस करते हैं, और तब जब क़ानून इसकी माँग करे।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的数据绝不会被出售、用于广告共享，或用于跨 App 和网站跟踪你。数据只会与上面提到的托管服务商共享（它们为 App 处理数据），以及在法律要求时共享。"
           }
         }
       }
@@ -113973,46 +113613,6 @@
         }
       }
     },
-    "Add a free flight-data key in Settings > Flight data for live times. Until then, flights use simulated times marked Demo." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añade una clave gratuita de datos de vuelos en Ajustes > Datos del vuelo para ver horas en directo. Hasta entonces, los vuelos usan horas simuladas marcadas como Demo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez une clé de données de vol gratuite dans Réglages > Données du vol pour les horaires en direct. D'ici là, les vols utilisent des horaires simulés marqués Démo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fügen Sie unter Einstellungen > Flugdaten einen kostenlosen Flugdaten-Schlüssel für Live-Zeiten hinzu. Bis dahin nutzen Flüge simulierte Zeiten mit der Markierung Demo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブの時刻を表示するには、設定 > フライトデータで無料のフライトデータキーを追加してください。それまではデモと表示されたシミュレーションの時刻を使います。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लाइव समय के लिए सेटिंग्स > उड़ान डेटा में मुफ़्त फ़्लाइट-डेटा कुंजी जोड़ें। तब तक उड़ानें डेमो चिह्नित सिम्युलेटेड समय दिखाती हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在“设置 > 航班数据”中添加免费的航班数据密钥即可获得实时时间。在此之前，航班使用标有“演示”的模拟时间。"
-          }
-        }
-      }
-    },
     "Off in iOS Settings" : {
       "localizations" : {
         "es" : {
@@ -114210,86 +113810,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "实时时间来自 %@。"
-          }
-        }
-      }
-    },
-    "Your key is saved, but demo data is switched on." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu clave está guardada, pero los datos de demostración están activados."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre clé est enregistrée, mais les données de démonstration sont activées."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ihr Schlüssel ist gespeichert, aber Demodaten sind eingeschaltet."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キーは保存されていますが、デモデータがオンになっています。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी कुंजी सहेजी गई है, लेकिन डेमो डेटा चालू है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "密钥已保存，但演示数据处于开启状态。"
-          }
-        }
-      }
-    },
-    "Flights use simulated times marked Demo. Add a free key for live times." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los vuelos usan horas simuladas marcadas como Demo. Añade una clave gratuita para ver horas en directo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les vols utilisent des horaires simulés marqués Démo. Ajoutez une clé gratuite pour les horaires en direct."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flüge nutzen simulierte Zeiten mit der Markierung Demo. Fügen Sie einen kostenlosen Schlüssel für Live-Zeiten hinzu."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトはデモと表示されたシミュレーションの時刻を使います。ライブの時刻には無料のキーを追加してください。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "उड़ानें डेमो चिह्नित सिम्युलेटेड समय दिखाती हैं। लाइव समय के लिए मुफ़्त कुंजी जोड़ें।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航班使用标有“演示”的模拟时间。添加免费密钥即可获得实时时间。"
           }
         }
       }
@@ -114610,46 +114130,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "同时查询 OpenSky"
-          }
-        }
-      }
-    },
-    "Post a photo from a flight with its route and plane filled in, and see what others are flying. Open it from the top of Friends." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Publica una foto de un vuelo con su ruta y avión ya rellenados, y mira lo que vuelan los demás. Ábrelo desde arriba en Amigos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Publiez une photo d'un vol avec son itinéraire et son avion déjà remplis, et voyez ce que les autres font comme vols. Ouvrez-le en haut d'Amis."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posten Sie ein Foto von einem Flug mit bereits eingetragener Strecke und Maschine und sehen Sie, was andere fliegen. Oben unter Freunde öffnen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ルートと機材が入力済みの状態でフライトの写真を投稿し、ほかの人のフライトも見られます。友だちの一番上から開きます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "किसी उड़ान की फ़ोटो पोस्ट करें, जिसमें रूट और विमान पहले से भरे हों, और देखें कि दूसरे कहाँ उड़ रहे हैं। इसे मित्र के सबसे ऊपर से खोलें।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "发布航班照片，航线和机型会自动填好，还能看看别人在飞哪里。在“好友”顶部打开。"
           }
         }
       }
@@ -117138,46 +116618,6 @@
         }
       }
     },
-    "To show live data, Keepsky calls these services directly from your device: AeroDataBox, with your own key, for schedules and gates; adsb.fi, adsb.lol and the OpenSky Network for live plane positions; adsbdb for the aircraft of planes near you; NOAA and the FAA for weather, delays and notices; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para mostrar datos en vivo, Keepsky llama a estos servicios directamente desde tu dispositivo: AeroDataBox, con tu propia clave, para horarios y puertas; adsb.fi, adsb.lol y OpenSky Network para posiciones de aviones en vivo; adsbdb para los datos de los aviones cercanos; NOAA y la FAA para meteorología, retrasos y avisos; Open-Meteo para el tiempo a tu llegada; servidores de OpenStreetMap para puertas y lugares del aeropuerto; y Nager.Date para los días festivos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour afficher des données en direct, Keepsky appelle ces services directement depuis votre appareil : AeroDataBox, avec votre propre clé, pour les horaires et les portes ; adsb.fi, adsb.lol et OpenSky Network pour les positions des avions en direct ; adsbdb pour les appareils des avions proches ; la NOAA et la FAA pour la météo, les retards et les avis ; Open-Meteo pour la météo à l'arrivée ; des serveurs OpenStreetMap pour les portes et les lieux de l'aéroport ; et Nager.Date pour les jours fériés."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Für Live-Daten fragt Keepsky diese Dienste direkt von deinem Gerät aus: AeroDataBox mit deinem eigenen Schlüssel für Flugpläne und Gates, adsb.fi, adsb.lol und das OpenSky Network für Live-Flugzeugpositionen, adsbdb für die Flugzeuge in deiner Nähe, NOAA und FAA für Wetter, Verspätungen und Hinweise, Open-Meteo für das Wetter bei der Landung, OpenStreetMap-Server für Gates und Orte am Flughafen und Nager.Date für Feiertage."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。時刻表とゲートにはAeroDataBox（ご自身のキーを使用）、航空機のリアルタイム位置にはadsb.fi、adsb.lol、OpenSky Network、近くの飛行機の機体にはadsbdb、天気・遅延・ノータムにはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: शेड्यूल और गेट के लिए AeroDataBox, आपकी अपनी कुंजी के साथ; विमानों की लाइव स्थिति के लिए adsb.fi, adsb.lol और OpenSky Network; पास के विमानों की जानकारी के लिए adsbdb; मौसम, देरी और सूचनाओं के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为显示实时数据，Keepsky 会从你的设备直接连接以下服务：使用你自己密钥的 AeroDataBox（时刻表和登机口）；adsb.fi、adsb.lol 和 OpenSky Network（飞机实时位置）；adsbdb（附近飞机的机型）；NOAA 和 FAA（天气、延误和通告）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。"
-          }
-        }
-      }
-    },
     "Black" : {
       "localizations" : {
         "es" : {
@@ -117658,166 +117098,6 @@
         }
       }
     },
-    "Your location is used on the device to work out when to leave for the airport; Apple Maps gets it to work out the travel time. While the sky view is open, your position, rounded to about 10 metres, goes to adsb.fi, a public plane-position service, which answers with the planes near you. Keepsky never stores your location or a history of it, and the Keepsky server never gets it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu ubicación se usa en el dispositivo para calcular cuándo salir hacia el aeropuerto; Mapas de Apple la recibe para calcular el tiempo de viaje. Mientras la vista del cielo está abierta, tu posición, redondeada a unos 10 metros, se envía a adsb.fi, un servicio público de posiciones de aviones, que responde con los aviones cercanos. Keepsky nunca guarda tu ubicación ni un historial de ella, y el servidor de Keepsky nunca la recibe."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre position sert, sur l'appareil, à calculer quand partir pour l'aéroport ; Plans d'Apple la reçoit pour calculer le temps de trajet. Tant que la vue du ciel est ouverte, votre position, arrondie à environ 10 mètres, est envoyée à adsb.fi, un service public de positions d'avions, qui répond avec les avions proches de vous. Keepsky ne conserve jamais votre position ni son historique, et le serveur Keepsky ne la reçoit jamais."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Standort wird auf dem Gerät verwendet, um auszurechnen, wann du zum Flughafen losmusst; Apple Karten erhält ihn für die Reisezeit. Solange die Himmelsansicht offen ist, geht deine Position, auf etwa 10 Meter gerundet, an adsb.fi, einen öffentlichen Dienst für Flugzeugpositionen, der die Flugzeuge in deiner Nähe zurückgibt. Keepsky speichert weder deinen Standort noch einen Verlauf davon, und der Keepsky-Server erhält ihn nie."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "位置情報は、空港へ出発する時刻を計算するためにデバイス上で使われます。移動時間の計算のため、Appleのマップにも送られます。空のビューを開いている間は、約10メートル単位に丸めた現在地が、公開の航空機位置サービスadsb.fiに送られ、近くの飛行機が返ってきます。Keepskyが位置情報やその履歴を保存することはなく、Keepskyサーバーに送られることもありません。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एयरपोर्ट के लिए कब निकलना है, यह पता करने के लिए आपकी लोकेशन डिवाइस पर ही इस्तेमाल होती है; यात्रा का समय निकालने के लिए यह Apple Maps को मिलती है। जब तक आसमान वाला व्यू खुला है, आपकी स्थिति, लगभग 10 मीटर तक राउंड करके, adsb.fi को जाती है, जो विमानों की स्थिति बताने वाली सार्वजनिक सेवा है और आपके पास के विमान बताती है। Keepsky आपकी लोकेशन या उसका इतिहास कभी सेव नहीं करता, और यह Keepsky सर्वर को कभी नहीं मिलती।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的位置在设备上用于计算何时出发去机场；Apple 地图会收到它以计算路程时间。天空视图打开时，你的位置（取整到约 10 米）会发送给公共飞机位置服务 adsb.fi，由它返回你附近的飞机。Keepsky 从不保存你的位置或位置历史，Keepsky 服务器也不会收到它。"
-          }
-        }
-      }
-    },
-    "Synced flights and live pages are encrypted on your device with keys the server never has, so it can't read them. An email you forward for import is read by the server in memory: it encrypts the flights it finds so that only your devices can open them, and doesn't keep the email. For flights you ask the server to watch, it keeps the flight number, date and times until 6 hours after landing." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los vuelos sincronizados y las páginas en directo se cifran en tu dispositivo con claves que el servidor nunca tiene, así que no puede leerlos. El correo que reenvías para importar lo lee el servidor en memoria: cifra los vuelos que encuentra para que solo tus dispositivos puedan abrirlos y no guarda el correo. De los vuelos que pides vigilar al servidor, guarda el número, la fecha y las horas hasta 6 horas después del aterrizaje."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les vols synchronisés et les pages en direct sont chiffrés sur votre appareil avec des clés que le serveur n'a jamais ; il ne peut donc pas les lire. Un e-mail que vous transférez pour l'import est lu en mémoire par le serveur : il chiffre les vols trouvés pour que seuls vos appareils puissent les ouvrir, et ne garde pas l'e-mail. Pour les vols que vous lui demandez de surveiller, il garde le numéro, la date et les horaires jusqu'à 6 heures après l'atterrissage."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronisierte Flüge und Live-Seiten werden auf deinem Gerät mit Schlüsseln verschlüsselt, die der Server nie hat; er kann sie also nicht lesen. Eine E-Mail, die du zum Import weiterleitest, liest der Server nur im Arbeitsspeicher: Er verschlüsselt die gefundenen Flüge so, dass nur deine Geräte sie öffnen können, und behält die E-Mail nicht. Für Flüge, die der Server beobachten soll, speichert er Flugnummer, Datum und Zeiten bis 6 Stunden nach der Landung."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同期したフライトとライブページは、サーバーが持たない鍵でデバイス上で暗号化されるため、サーバーは読めません。取り込みのために転送したメールは、サーバーがメモリ上で読み取り、見つけたフライトをあなたのデバイスだけが開けるように暗号化します。メール自体は保存しません。サーバーに確認を頼んだフライトについては、便名、日付、時刻を着陸の6時間後まで保存します。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सिंक की गई फ़्लाइट और लाइव पेज आपके डिवाइस पर ऐसी कुंजियों से एन्क्रिप्ट होते हैं जो सर्वर के पास कभी नहीं होतीं, इसलिए वह उन्हें पढ़ नहीं सकता। इम्पोर्ट के लिए फ़ॉरवर्ड किया गया ईमेल सर्वर सिर्फ़ मेमोरी में पढ़ता है: मिली फ़्लाइट को वह ऐसे एन्क्रिप्ट करता है कि केवल आपके डिवाइस उन्हें खोल सकें, और ईमेल नहीं रखता। जिन फ़्लाइट पर आप सर्वर से नज़र रखने को कहते हैं, उनका नंबर, तारीख और समय वह लैंडिंग के 6 घंटे बाद तक रखता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同步的航班和实时页面在你的设备上用服务器从不拥有的密钥加密，因此服务器无法读取。你为导入而转发的邮件由服务器在内存中读取：它会加密找到的航班，只有你的设备能打开，并且不保留邮件。对于你让服务器关注的航班，它会保存航班号、日期和时间，直到降落后 6 小时。"
-          }
-        }
-      }
-    },
-    "The flight feed is public to everyone on the same server. The server keeps your display name and a random account ID (no email, phone number or password), the bio, home airport and picture you add to your profile, your posts with their photo, caption and flight, and your comments, likes, follows, blocks and reports. Photos are re-encoded on your device first, which removes their location and camera details. Your seat, booking code and notes are never sent." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El feed de vuelos es público para todos en el mismo servidor. El servidor guarda tu nombre visible y un identificador de cuenta aleatorio (sin correo, teléfono ni contraseña), la biografía, el aeropuerto de casa y la foto que añadas a tu perfil, tus publicaciones con su foto, texto y vuelo, y tus comentarios, me gusta, seguimientos, bloqueos y denuncias. Las fotos se vuelven a codificar antes en tu dispositivo, lo que elimina la ubicación y los datos de la cámara. Tu asiento, código de reserva y notas nunca se envían."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le fil des vols est public pour tous les utilisateurs du même serveur. Le serveur garde votre nom affiché et un identifiant de compte aléatoire (ni e-mail, ni téléphone, ni mot de passe), la bio, l'aéroport d'attache et la photo que vous ajoutez à votre profil, vos publications avec leur photo, légende et vol, ainsi que vos commentaires, j'aime, abonnements, blocages et signalements. Les photos sont d'abord réencodées sur votre appareil, ce qui retire leur position et les données de l'appareil photo. Votre siège, votre code de réservation et vos notes ne sont jamais envoyés."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Flug-Feed ist für alle auf demselben Server öffentlich. Der Server speichert deinen Anzeigenamen und eine zufällige Konto-ID (keine E-Mail, Telefonnummer oder Passwort), Kurztext, Heimatflughafen und Bild, wenn du sie im Profil ergänzt, deine Beiträge mit Foto, Text und Flug sowie deine Kommentare, Likes, Folgen, Blockierungen und Meldungen. Fotos werden vorher auf deinem Gerät neu kodiert; dabei verschwinden Standort und Kameradaten. Sitzplatz, Buchungscode und Notizen werden nie gesendet."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトフィードは、同じサーバーを使う全員に公開されます。サーバーには、表示名とランダムなアカウントID（メール、電話番号、パスワードはありません）、プロフィールに追加した自己紹介、ホーム空港、写真、投稿（写真、説明、フライト）、コメント、いいね、フォロー、ブロック、報告が保存されます。写真は先にデバイス上で再エンコードされ、位置情報とカメラ情報が取り除かれます。座席、予約番号、メモが送られることはありません。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़्लाइट फ़ीड उसी सर्वर के सभी लोगों के लिए सार्वजनिक है। सर्वर आपका दिखने वाला नाम और एक रैंडम अकाउंट आईडी (कोई ईमेल, फ़ोन नंबर या पासवर्ड नहीं), प्रोफ़ाइल में जोड़ा गया आपका परिचय, होम एयरपोर्ट और तस्वीर, फ़ोटो, कैप्शन और फ़्लाइट के साथ आपकी पोस्ट, और आपके कमेंट, लाइक, फ़ॉलो, ब्लॉक और रिपोर्ट रखता है। फ़ोटो पहले आपके डिवाइस पर फिर से एन्कोड होती हैं, जिससे उनकी लोकेशन और कैमरे की जानकारी हट जाती है। आपकी सीट, बुकिंग कोड और नोट्स कभी नहीं भेजे जाते।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航班动态对同一服务器上的所有人公开。服务器会保存你的显示名称和随机账号 ID（没有邮箱、电话号码或密码）、你在个人资料中添加的简介、常驻机场和头像、你的帖子（照片、说明和航班），以及你的评论、点赞、关注、屏蔽和举报。照片会先在你的设备上重新编码，去除位置和相机信息。你的座位、预订代码和备注从不发送。"
-          }
-        }
-      }
-    },
-    "A photo of an aircraft is loaded from the website that hosts it, and a calendar address you paste is asked for new flights. Those sites see your IP address too." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La foto de un avión se carga desde el sitio web que la aloja, y a la dirección de calendario que pegas se le piden vuelos nuevos. Esos sitios también ven tu dirección IP."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La photo d'un avion est chargée depuis le site qui l'héberge, et l'adresse de calendrier que vous collez est consultée pour trouver de nouveaux vols. Ces sites voient aussi votre adresse IP."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Foto eines Flugzeugs wird von der Website geladen, auf der es liegt, und eine eingefügte Kalenderadresse wird nach neuen Flügen gefragt. Auch diese Seiten sehen deine IP-Adresse."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "機体の写真はそれを掲載しているWebサイトから読み込まれ、貼り付けたカレンダーのアドレスには新しいフライトを問い合わせます。これらのサイトにもIPアドレスが伝わります。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "विमान की फ़ोटो उसी वेबसाइट से लोड होती है जहाँ वह रखी है, और आपके पेस्ट किए कैलेंडर पते से नई फ़्लाइट पूछी जाती हैं। इन साइटों को भी आपका IP पता दिखता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "飞机照片从托管它的网站加载；你粘贴的日历地址会被查询是否有新航班。这些网站也会看到你的 IP 地址。"
-          }
-        }
-      }
-    },
     "Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts." : {
       "localizations" : {
         "es" : {
@@ -117858,46 +117138,6 @@
         }
       }
     },
-    "Friends are people who follow each other. Your invite link works for 7 days and shows your name and picture to whoever opens it. If you both agree to compare, your device sends totals it worked out (flights, distance, hours, airports, countries and longest flight) and the names of the countries, never the flights themselves. Those totals are deleted when you stop comparing with everyone." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los amigos son personas que se siguen mutuamente. Tu enlace de invitación funciona 7 días y muestra tu nombre y tu foto a quien lo abra. Si ambos aceptáis comparar, tu dispositivo envía los totales que ha calculado (vuelos, distancia, horas, aeropuertos, países y vuelo más largo) y los nombres de los países, nunca los vuelos en sí. Esos totales se borran cuando dejas de compararte con todos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les amis sont des personnes qui se suivent mutuellement. Votre lien d'invitation fonctionne 7 jours et montre votre nom et votre photo à qui l'ouvre. Si vous acceptez tous les deux de comparer, votre appareil envoie les totaux qu'il a calculés (vols, distance, heures, aéroports, pays et vol le plus long) et les noms des pays, jamais les vols eux-mêmes. Ces totaux sont supprimés quand vous arrêtez de comparer avec tout le monde."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Freunde sind Personen, die einander folgen. Dein Einladungslink gilt 7 Tage und zeigt allen, die ihn öffnen, deinen Namen und dein Bild. Wenn ihr beide dem Vergleich zustimmt, sendet dein Gerät die berechneten Summen (Flüge, Strecke, Stunden, Flughäfen, Länder und längster Flug) und die Namen der Länder, nie die Flüge selbst. Diese Summen werden gelöscht, wenn du dich mit niemandem mehr vergleichst."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "友だちとは、互いにフォローしている人のことです。招待リンクは7日間有効で、開いた人にあなたの名前と写真が表示されます。双方が比較に同意すると、デバイスが計算した合計（フライト数、距離、時間、空港、国、最長フライト）と国名が送られます。フライト自体は送られません。全員との比較をやめると、合計は削除されます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मित्र वे लोग हैं जो एक-दूसरे को फ़ॉलो करते हैं। आपका आमंत्रण लिंक 7 दिन चलता है और जो भी उसे खोलता है उसे आपका नाम और तस्वीर दिखती है। अगर आप दोनों तुलना के लिए राज़ी हों, तो आपका डिवाइस अपने निकाले हुए कुल आँकड़े (फ़्लाइट, दूरी, घंटे, एयरपोर्ट, देश और सबसे लंबी फ़्लाइट) और देशों के नाम भेजता है, खुद फ़्लाइट कभी नहीं। सबके साथ तुलना बंद करने पर ये आँकड़े मिटा दिए जाते हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "好友是互相关注的人。你的邀请链接 7 天内有效，打开它的人会看到你的名字和头像。如果双方都同意比较，你的设备会发送它算出的总数（航班数、距离、小时、机场、国家和最长航班）以及国家名称，从不发送航班本身。当你停止与所有人比较时，这些总数会被删除。"
-          }
-        }
-      }
-    },
     "Nobody under 13 may use the feed." : {
       "localizations" : {
         "es" : {
@@ -117934,6 +117174,1366 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未满 13 岁的人不得使用动态。"
+          }
+        }
+      }
+    },
+    "Calendar, camera, motion sensors, photos and text you paste are read on the device only: to find flights and add events to your calendar, scan a boarding pass, tilt the keepsake pass and read confirmation emails. Saving a print uses add-only access to Photos, so the app can't see your library." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El calendario, la cámara, los sensores de movimiento, las fotos y el texto que pegas solo se leen en el dispositivo: para encontrar vuelos y añadir eventos al calendario, escanear una tarjeta de embarque, inclinar el pase de recuerdo y leer correos de confirmación. Guardar una lámina usa acceso de solo añadir a Fotos, así que la app no puede ver tu fototeca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le calendrier, l'appareil photo, les capteurs de mouvement, les photos et le texte que vous collez ne sont lus que sur l'appareil : pour trouver des vols et ajouter des événements au calendrier, scanner une carte d'embarquement, incliner le pass souvenir et lire les e-mails de confirmation. Enregistrer un tirage utilise un accès en ajout seul à Photos, donc l'app ne voit pas votre photothèque."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalender, Kamera, Bewegungssensoren, Fotos und eingefügter Text werden nur auf dem Gerät gelesen: um Flüge zu finden und Termine in deinen Kalender einzutragen, eine Bordkarte zu scannen, den Erinnerungspass zu kippen und Bestätigungsmails zu lesen. Zum Sichern eines Prints darf die App Fotos nur hinzufügen, deine Mediathek sieht sie nicht."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カレンダー、カメラ、モーションセンサー、写真、貼り付けたテキストはデバイス上でのみ読み取ります。カレンダーからのフライト検索と予定の追加、搭乗券のスキャン、記念パスの傾き、確認メールの読み取りに使います。プリントの保存は写真への追加のみの許可を使うため、ライブラリは見えません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैलेंडर, कैमरा, मोशन सेंसर, फ़ोटो और आपका पेस्ट किया गया टेक्स्ट सिर्फ़ डिवाइस पर पढ़ा जाता है: फ़्लाइट ढूँढने और कैलेंडर में इवेंट जोड़ने, बोर्डिंग पास स्कैन करने, यादगार पास को झुकाने और कन्फ़र्मेशन ईमेल पढ़ने के लिए। प्रिंट सेव करने के लिए Photos में सिर्फ़ जोड़ने की अनुमति ली जाती है, इसलिए ऐप आपकी लाइब्रेरी नहीं देख सकता।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日历、相机、运动传感器、照片和你粘贴的文本只在设备上读取：用于查找航班并向日历添加日程、扫描登机牌、让纪念登机牌随手机倾斜以及读取确认邮件。保存印记时只使用“仅添加”的照片权限，因此 App 看不到你的图库。"
+          }
+        }
+      }
+    },
+    "Your location is used on the device to work out when to leave for the airport; Apple Maps gets it to work out the travel time. Keepsky never stores where you are or a history of it, and the Keepsky server never gets it. It gets a place only if you share where a photo was taken." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ubicación se usa en el dispositivo para calcular cuándo salir hacia el aeropuerto; Mapas de Apple la recibe para calcular el tiempo de viaje. Keepsky nunca guarda dónde estás ni un historial de ello, y el servidor de Keepsky nunca lo recibe. Solo recibe un lugar si compartes dónde se hizo una foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position sert, sur l'appareil, à calculer quand partir pour l'aéroport ; Plans d'Apple la reçoit pour calculer le temps de trajet. Keepsky ne conserve jamais votre position ni son historique, et le serveur Keepsky ne la reçoit jamais. Il ne reçoit un lieu que si vous partagez l'endroit où une photo a été prise."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Standort wird auf dem Gerät verwendet, um auszurechnen, wann du zum Flughafen losmusst; Apple Karten erhält ihn für die Reisezeit. Keepsky speichert weder deinen Standort noch einen Verlauf davon, und der Keepsky-Server erhält ihn nie. Einen Ort erhält er nur, wenn du teilst, wo ein Foto aufgenommen wurde."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報は、空港へ出発する時刻を計算するためにデバイス上で使われます。移動時間の計算のため、Appleのマップにも送られます。Keepskyが現在地やその履歴を保存することはなく、Keepskyサーバーに送られることもありません。サーバーに場所が送られるのは、写真の撮影場所を共有した場合だけです。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एयरपोर्ट के लिए कब निकलना है, यह पता करने के लिए आपकी लोकेशन डिवाइस पर ही इस्तेमाल होती है; यात्रा का समय निकालने के लिए यह Apple Maps को मिलती है। Keepsky आपकी लोकेशन या उसका इतिहास कभी सेव नहीं करता, और यह Keepsky सर्वर को कभी नहीं मिलती। सर्वर को कोई जगह तभी मिलती है जब आप साझा करें कि फ़ोटो कहाँ ली गई थी।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的位置在设备上用于计算何时出发去机场；Apple 地图会收到它以计算路程时间。Keepsky 从不保存你的位置或位置历史，Keepsky 服务器也不会收到它。只有在你分享照片拍摄地点时，服务器才会收到一个地点。"
+          }
+        }
+      }
+    },
+    "To show live data, Keepsky calls these services directly from your device: AeroDataBox, with your own key, for schedules and gates; NOAA and the FAA for weather, delays and notices; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para mostrar datos en vivo, Keepsky llama a estos servicios directamente desde tu dispositivo: AeroDataBox, con tu propia clave, para horarios y puertas; NOAA y la FAA para meteorología, retrasos y avisos; Open-Meteo para el tiempo a tu llegada; servidores de OpenStreetMap para puertas y lugares del aeropuerto; y Nager.Date para los días festivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour afficher des données en direct, Keepsky appelle ces services directement depuis votre appareil : AeroDataBox, avec votre propre clé, pour les horaires et les portes ; la NOAA et la FAA pour la météo, les retards et les avis ; Open-Meteo pour la météo à l'arrivée ; des serveurs OpenStreetMap pour les portes et les lieux de l'aéroport ; et Nager.Date pour les jours fériés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Live-Daten fragt Keepsky diese Dienste direkt von deinem Gerät aus: AeroDataBox mit deinem eigenen Schlüssel für Flugpläne und Gates, NOAA und FAA für Wetter, Verspätungen und Hinweise, Open-Meteo für das Wetter bei der Landung, OpenStreetMap-Server für Gates und Orte am Flughafen und Nager.Date für Feiertage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。時刻表とゲートにはAeroDataBox（ご自身のキーを使用）、天気・遅延・ノータムにはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: शेड्यूल और गेट के लिए AeroDataBox, आपकी अपनी कुंजी के साथ; मौसम, देरी और सूचनाओं के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为显示实时数据，Keepsky 会从你的设备直接连接以下服务：使用你自己密钥的 AeroDataBox（时刻表和登机口）；NOAA 和 FAA（天气、延误和通告）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。"
+          }
+        }
+      }
+    },
+    "Each one sees only what the request needs (flight numbers, airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada uno solo ve lo que necesita la solicitud (números de vuelo, códigos de aeropuerto o una zona del mapa) y tu dirección IP, como cualquier sitio web. Keepsky no les envía ningún nombre, cuenta, identificador del dispositivo ni identificador publicitario. Cada servicio tiene su propia política de privacidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chacun ne voit que ce dont la requête a besoin (numéros de vol, codes d'aéroport ou une zone de carte) et votre adresse IP, comme n'importe quel site web. Keepsky ne leur envoie aucun nom, compte, identifiant d'appareil ni identifiant publicitaire. Chaque service a sa propre politique de confidentialité."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Dienst sieht nur, was die Anfrage braucht (Flugnummern, Flughafencodes oder einen Kartenausschnitt), und wie bei jeder Website deine IP-Adresse. Keepsky sendet keinen Namen, kein Konto, keine Geräte-ID und keine Werbe-ID. Jeder Dienst hat seine eigene Datenschutzrichtlinie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各サービスが受け取るのは、リクエストに必要な情報（便名、空港コード、地図の範囲）と、一般的なウェブサイトと同様にIPアドレスだけです。Keepskyは名前、アカウント、デバイスID、広告IDを送信しません。各サービスには独自のプライバシーポリシーがあります。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर सेवा को सिर्फ़ वही दिखता है जो अनुरोध के लिए ज़रूरी है (फ़्लाइट नंबर, एयरपोर्ट कोड या मैप का एक हिस्सा) और किसी भी वेबसाइट की तरह आपका IP पता। Keepsky उन्हें कोई नाम, खाता, डिवाइस ID या विज्ञापन ID नहीं भेजता। हर सेवा की अपनी गोपनीयता नीति है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个服务只能看到请求所需的信息（航班号、机场代码或一片地图区域），以及与访问任何网站一样的 IP 地址。Keepsky 不会向它们发送姓名、账号、设备 ID 或广告 ID。每个服务都有自己的隐私政策。"
+          }
+        }
+      }
+    },
+    "A calendar address you paste is asked for new flights. That site sees your IP address too." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A la dirección de calendario que pegas se le piden vuelos nuevos. Ese sitio también ve tu dirección IP."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'adresse de calendrier que vous collez est consultée pour trouver de nouveaux vols. Ce site voit aussi votre adresse IP."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine eingefügte Kalenderadresse wird nach neuen Flügen gefragt. Auch diese Seite sieht deine IP-Adresse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貼り付けたカレンダーのアドレスには新しいフライトを問い合わせます。そのサイトにもIPアドレスが伝わります。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके पेस्ट किए कैलेंडर पते से नई फ़्लाइट पूछी जाती हैं। उस साइट को भी आपका IP पता दिखता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你粘贴的日历地址会被查询是否有新航班。该网站也会看到你的 IP 地址。"
+          }
+        }
+      }
+    },
+    "The flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El feed de vuelos, los amigos, las páginas en directo, la sincronización, las comprobaciones de vuelos en el servidor y la importación por correo necesitan un servidor de Keepsky. La app viene configurada con el servidor del desarrollador, %@. Solo se comunica con él cuando usas el feed, los amigos, la comparación, una página en directo o la sincronización, y después para enviar una publicación en espera y mantener al día los totales compartidos, las páginas en directo y los vuelos sincronizados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fil des vols, les amis, les pages en direct, la synchronisation, les vérifications de vols par le serveur et l'import par e-mail nécessitent un serveur Keepsky. L'app est réglée au départ sur le serveur du développeur, %@. Elle ne le contacte que lorsque vous utilisez le fil, les amis, la comparaison, une page en direct ou la synchronisation, puis pour envoyer une publication en attente et tenir à jour les totaux partagés, les pages en direct et les vols synchronisés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flug-Feed, Freunde, Live-Seiten, Sync, Flugprüfungen auf dem Server und E-Mail-Import brauchen einen Keepsky-Server. Voreingestellt ist der Server des Entwicklers, %@. Die App kontaktiert ihn nur, wenn du Feed, Freunde, Vergleich, eine Live-Seite oder Sync nutzt, und danach, um einen wartenden Beitrag zu senden und geteilte Summen, Live-Seiten und synchronisierte Flüge aktuell zu halten."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトフィード、友だち、ライブページ、同期、サーバーでのフライト確認、メール取り込みにはKeepskyサーバーが必要です。最初は開発者のサーバー %@ に設定されています。アプリがこのサーバーと通信するのは、フィード、友だち、比較、ライブページ、同期を使うときと、その後、送信待ちの投稿を送るときや、共有中の合計、ライブページ、同期したフライトを最新に保つときだけです。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्लाइट फ़ीड, मित्र, लाइव पेज, सिंक, सर्वर पर फ़्लाइट जाँच और ईमेल इम्पोर्ट के लिए Keepsky सर्वर चाहिए। ऐप में शुरू से डेवलपर का सर्वर %@ चुना होता है। ऐप उससे तभी संपर्क करता है जब आप फ़ीड, मित्र, तुलना, लाइव पेज या सिंक इस्तेमाल करते हैं, और उसके बाद रुकी हुई पोस्ट भेजने तथा साझा आँकड़े, लाइव पेज और सिंक की गई फ़्लाइट अपडेट रखने के लिए।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航班动态、好友、实时页面、同步、服务器航班检查和邮件导入都需要 Keepsky 服务器。App 默认使用开发者的服务器 %@。只有在你使用动态、好友、比较、实时页面或同步时，以及之后为了发送等待中的帖子、更新共享总数、实时页面和同步航班时，App 才会联系它。"
+          }
+        }
+      }
+    },
+    "Synced flights and live pages are encrypted on your device with keys the server never has, so it can't read them. An email you forward for import is read by the server in memory: it encrypts the flights it finds so that only your devices can open them, and doesn't keep the email. For flights you ask the server to watch, it keeps the flight number, date and times until 6 hours after the scheduled landing." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los vuelos sincronizados y las páginas en directo se cifran en tu dispositivo con claves que el servidor nunca tiene, así que no puede leerlos. El correo que reenvías para importar lo lee el servidor en memoria: cifra los vuelos que encuentra para que solo tus dispositivos puedan abrirlos y no guarda el correo. De los vuelos que pides vigilar al servidor, guarda el número, la fecha y las horas hasta 6 horas después del aterrizaje previsto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les vols synchronisés et les pages en direct sont chiffrés sur votre appareil avec des clés que le serveur n'a jamais ; il ne peut donc pas les lire. Un e-mail que vous transférez pour l'import est lu en mémoire par le serveur : il chiffre les vols trouvés pour que seuls vos appareils puissent les ouvrir, et ne garde pas l'e-mail. Pour les vols que vous lui demandez de surveiller, il garde le numéro, la date et les horaires jusqu'à 6 heures après l'atterrissage prévu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisierte Flüge und Live-Seiten werden auf deinem Gerät mit Schlüsseln verschlüsselt, die der Server nie hat; er kann sie also nicht lesen. Eine E-Mail, die du zum Import weiterleitest, liest der Server nur im Arbeitsspeicher: Er verschlüsselt die gefundenen Flüge so, dass nur deine Geräte sie öffnen können, und behält die E-Mail nicht. Für Flüge, die der Server beobachten soll, speichert er Flugnummer, Datum und Zeiten bis 6 Stunden nach der geplanten Landung."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期したフライトとライブページは、サーバーが持たない鍵でデバイス上で暗号化されるため、サーバーは読めません。取り込みのために転送したメールは、サーバーがメモリ上で読み取り、見つけたフライトをあなたのデバイスだけが開けるように暗号化します。メール自体は保存しません。サーバーに確認を頼んだフライトについては、便名、日付、時刻を着陸予定時刻の6時間後まで保存します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंक की गई फ़्लाइट और लाइव पेज आपके डिवाइस पर ऐसी कुंजियों से एन्क्रिप्ट होते हैं जो सर्वर के पास कभी नहीं होतीं, इसलिए वह उन्हें पढ़ नहीं सकता। इम्पोर्ट के लिए फ़ॉरवर्ड किया गया ईमेल सर्वर सिर्फ़ मेमोरी में पढ़ता है: मिली फ़्लाइट को वह ऐसे एन्क्रिप्ट करता है कि केवल आपके डिवाइस उन्हें खोल सकें, और ईमेल नहीं रखता। जिन फ़्लाइट पर आप सर्वर से नज़र रखने को कहते हैं, उनका नंबर, तारीख और समय वह तय लैंडिंग के 6 घंटे बाद तक रखता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步的航班和实时页面在你的设备上用服务器从不拥有的密钥加密，因此服务器无法读取。你为导入而转发的邮件由服务器在内存中读取：它会加密找到的航班，只有你的设备能打开，并且不保留邮件。对于你让服务器关注的航班，它会保存航班号、日期和时间，直到计划降落后 6 小时。"
+          }
+        }
+      }
+    },
+    "The flight feed is public to everyone on the same server. The server keeps your display name and a random account ID (no email, phone number or password), the bio, home airport and picture you add to your profile, your posts with their photo, caption and flight, and your comments, likes, follows, blocks and reports. Photos are re-encoded on your device first, which removes their camera details and where they were taken. Your seat, booking code and notes are never sent." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El feed de vuelos es público para todos en el mismo servidor. El servidor guarda tu nombre visible y un identificador de cuenta aleatorio (sin correo, teléfono ni contraseña), la biografía, el aeropuerto de casa y la foto que añadas a tu perfil, tus publicaciones con su foto, texto y vuelo, y tus comentarios, me gusta, seguimientos, bloqueos y denuncias. Las fotos se vuelven a codificar antes en tu dispositivo, lo que elimina los datos de la cámara y el lugar donde se hicieron. Tu asiento, código de reserva y notas nunca se envían."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fil des vols est public pour tous les utilisateurs du même serveur. Le serveur garde votre nom affiché et un identifiant de compte aléatoire (ni e-mail, ni téléphone, ni mot de passe), la bio, l'aéroport d'attache et la photo que vous ajoutez à votre profil, vos publications avec leur photo, légende et vol, ainsi que vos commentaires, j'aime, abonnements, blocages et signalements. Les photos sont d'abord réencodées sur votre appareil, ce qui retire les données de l'appareil photo et le lieu de prise de vue. Votre siège, votre code de réservation et vos notes ne sont jamais envoyés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Flug-Feed ist für alle auf demselben Server öffentlich. Der Server speichert deinen Anzeigenamen und eine zufällige Konto-ID (keine E-Mail, Telefonnummer oder Passwort), Kurztext, Heimatflughafen und Bild, wenn du sie im Profil ergänzt, deine Beiträge mit Foto, Text und Flug sowie deine Kommentare, Likes, Folgen, Blockierungen und Meldungen. Fotos werden vorher auf deinem Gerät neu kodiert; dabei verschwinden Kameradaten und Aufnahmeort. Sitzplatz, Buchungscode und Notizen werden nie gesendet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトフィードは、同じサーバーを使う全員に公開されます。サーバーには、表示名とランダムなアカウントID（メール、電話番号、パスワードはありません）、プロフィールに追加した自己紹介、ホーム空港、写真、投稿（写真、説明、フライト）、コメント、いいね、フォロー、ブロック、報告が保存されます。写真は先にデバイス上で再エンコードされ、カメラ情報と撮影場所が取り除かれます。座席、予約番号、メモが送られることはありません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्लाइट फ़ीड उसी सर्वर के सभी लोगों के लिए सार्वजनिक है। सर्वर आपका दिखने वाला नाम और एक रैंडम अकाउंट आईडी (कोई ईमेल, फ़ोन नंबर या पासवर्ड नहीं), प्रोफ़ाइल में जोड़ा गया आपका परिचय, होम एयरपोर्ट और तस्वीर, फ़ोटो, कैप्शन और फ़्लाइट के साथ आपकी पोस्ट, और आपके कमेंट, लाइक, फ़ॉलो, ब्लॉक और रिपोर्ट रखता है। फ़ोटो पहले आपके डिवाइस पर फिर से एन्कोड होती हैं, जिससे कैमरे की जानकारी और फ़ोटो लेने की जगह हट जाती है। आपकी सीट, बुकिंग कोड और नोट्स कभी नहीं भेजे जाते।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航班动态对同一服务器上的所有人公开。服务器会保存你的显示名称和随机账号 ID（没有邮箱、电话号码或密码）、你在个人资料中添加的简介、常驻机场和头像、你的帖子（照片、说明和航班），以及你的评论、点赞、关注、屏蔽和举报。照片会先在你的设备上重新编码，去除相机信息和拍摄地点。你的座位、预订代码和备注从不发送。"
+          }
+        }
+      }
+    },
+    "Friends are people who follow each other. Your invite link works for 7 days and shows your name and picture to whoever opens it. When you ask a friend to compare, or say yes to one who asks, your device sends totals it worked out (flights, distance, hours, airports, countries and longest flight) and the names of the countries, never the flights themselves. Neither of you sees the other's until both have said yes. Those totals are deleted when you stop comparing with everyone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los amigos son personas que se siguen mutuamente. Tu enlace de invitación funciona 7 días y muestra tu nombre y tu foto a quien lo abra. Cuando pides a un amigo compararos, o le dices que sí, tu dispositivo envía los totales que ha calculado (vuelos, distancia, horas, aeropuertos, países y vuelo más largo) y los nombres de los países, nunca los vuelos en sí. Ninguno ve los del otro hasta que ambos hayáis dicho que sí. Esos totales se borran cuando dejas de compararte con todos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les amis sont des personnes qui se suivent mutuellement. Votre lien d'invitation fonctionne 7 jours et montre votre nom et votre photo à qui l'ouvre. Quand vous proposez une comparaison à un ami, ou acceptez la sienne, votre appareil envoie les totaux qu'il a calculés (vols, distance, heures, aéroports, pays et vol le plus long) et les noms des pays, jamais les vols eux-mêmes. Aucun de vous ne voit ceux de l'autre avant que vous ayez tous deux accepté. Ces totaux sont supprimés quand vous arrêtez de comparer avec tout le monde."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freunde sind Personen, die einander folgen. Dein Einladungslink gilt 7 Tage und zeigt allen, die ihn öffnen, deinen Namen und dein Bild. Wenn du jemanden um einen Vergleich bittest oder zustimmst, sendet dein Gerät die berechneten Summen (Flüge, Strecke, Stunden, Flughäfen, Länder und längster Flug) und die Namen der Länder, nie die Flüge selbst. Keiner sieht die des anderen, bevor ihr beide zugestimmt habt. Diese Summen werden gelöscht, wenn du dich mit niemandem mehr vergleichst."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "友だちとは、互いにフォローしている人のことです。招待リンクは7日間有効で、開いた人にあなたの名前と写真が表示されます。友だちに比較を頼んだとき、または頼まれて同意したときに、デバイスが計算した合計（フライト数、距離、時間、空港、国、最長フライト）と国名が送られます。フライト自体は送られません。双方が同意するまで、お互いの合計は見えません。全員との比較をやめると、合計は削除されます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मित्र वे लोग हैं जो एक-दूसरे को फ़ॉलो करते हैं। आपका आमंत्रण लिंक 7 दिन चलता है और जो भी उसे खोलता है उसे आपका नाम और तस्वीर दिखती है। जब आप किसी मित्र से तुलना के लिए कहते हैं या उसे हाँ कहते हैं, तो आपका डिवाइस अपने निकाले हुए कुल आँकड़े (फ़्लाइट, दूरी, घंटे, एयरपोर्ट, देश और सबसे लंबी फ़्लाइट) और देशों के नाम भेजता है, खुद फ़्लाइट कभी नहीं। जब तक दोनों हाँ न कहें, कोई दूसरे के आँकड़े नहीं देखता। सबके साथ तुलना बंद करने पर ये आँकड़े मिटा दिए जाते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好友是互相关注的人。你的邀请链接 7 天内有效，打开它的人会看到你的名字和头像。当你请好友比较，或同意好友的请求时，你的设备会发送它算出的总数（航班数、距离、小时、机场、国家和最长航班）以及国家名称，从不发送航班本身。在双方都同意之前，谁也看不到对方的数据。当你停止与所有人比较时，这些总数会被删除。"
+          }
+        }
+      }
+    },
+    "To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para mantener el feed seguro, las publicaciones nuevas pueden revisarse automáticamente en busca de spam y palabras ofensivas, el desarrollador revisa las publicaciones denunciadas y un asistente opcional puede crear miniaturas de las fotos nuevas en un servidor alquilado en la nube. Para evitar abusos, el servidor cuenta las solicitudes por dirección IP y clave del dispositivo y guarda esos recuentos unos 2 días. El servidor está alojado en Cloudflare."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour que le fil reste sûr, les nouvelles publications peuvent être vérifiées automatiquement contre le spam et les mots offensants, le développeur examine les publications signalées, et un assistant facultatif peut créer des miniatures des nouvelles photos sur un serveur cloud loué. Pour éviter les abus, le serveur compte les requêtes par adresse IP et par clé d'appareil et garde ces compteurs environ 2 jours. Le serveur est hébergé chez Cloudflare."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit der Feed sicher bleibt, können neue Beiträge automatisch auf Spam und beleidigende Wörter geprüft werden, gemeldete Beiträge prüft der Entwickler, und ein optionaler Helfer kann auf einem gemieteten Cloud-Server Vorschaubilder neuer Fotos erstellen. Gegen Missbrauch zählt der Server Anfragen pro IP-Adresse und Geräteschlüssel und behält diese Zähler etwa 2 Tage. Der Server läuft bei Cloudflare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィードを安全に保つため、新しい投稿はスパムや不快な言葉がないか自動でチェックされることがあり、報告された投稿は開発者が確認します。また、任意の補助プログラムがレンタルのクラウドサーバー上で新しい写真のサムネイルを作ることがあります。不正利用を防ぐため、サーバーはIPアドレスとデバイスのキーごとにリクエスト数を数え、その記録は約2日間保存します。サーバーはCloudflare上で運用されています。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ीड को सुरक्षित रखने के लिए नई पोस्ट स्पैम और आपत्तिजनक शब्दों के लिए अपने-आप जाँची जा सकती हैं, रिपोर्ट की गई पोस्ट डेवलपर देखता है, और एक वैकल्पिक हेल्पर किराए के क्लाउड सर्वर पर नई फ़ोटो के थंबनेल बना सकता है। दुरुपयोग रोकने के लिए सर्वर हर IP पते और डिवाइस कुंजी से आए अनुरोध गिनता है और यह गिनती लगभग 2 दिन रखता है। सर्वर Cloudflare पर होस्ट है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为保障动态安全，新帖子可能会被自动检查是否含有垃圾信息和冒犯性词语，被举报的帖子由开发者审核，一个可选的辅助程序可能会在租用的云服务器上为新照片生成缩略图。为防止滥用，服务器会按 IP 地址和设备密钥统计请求次数，这些计数保留约 2 天。服务器托管在 Cloudflare 上。"
+          }
+        }
+      }
+    },
+    "Your data is never sold, shared for advertising, or used to track you across apps or websites. It is shared only with the companies that run the server for the app (Cloudflare, and Oracle Cloud if the optional helper is on), with those that carry our email if you write to us, and when the law requires it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos nunca se venden, no se comparten con fines publicitarios ni se usan para rastrearte entre apps o sitios web. Solo se comparten con las empresas que alojan el servidor de la app (Cloudflare, y Oracle Cloud si el asistente opcional está activo), con las que gestionan nuestro correo si nos escribes, y cuando la ley lo exige."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos données ne sont jamais vendues, partagées à des fins publicitaires ni utilisées pour vous suivre d'une app ou d'un site à l'autre. Elles ne sont partagées qu'avec les entreprises qui hébergent le serveur de l'app (Cloudflare, et Oracle Cloud si l'assistant facultatif est actif), avec celles qui acheminent nos e-mails si vous nous écrivez, et lorsque la loi l'exige."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten werden nie verkauft, nicht für Werbung weitergegeben und nicht genutzt, um dich über Apps oder Websites hinweg zu verfolgen. Weitergegeben werden sie nur an die Firmen, die den Server für die App betreiben (Cloudflare, und Oracle Cloud, wenn der optionale Helfer läuft), an unsere E-Mail-Anbieter, wenn du uns schreibst, und wenn das Gesetz es verlangt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたのデータが販売されたり、広告目的で共有されたり、アプリやウェブサイトをまたいだ追跡に使われたりすることはありません。共有するのは、アプリのサーバーを運用する会社（Cloudflare、任意の補助プログラムを使う場合はOracle Cloud）、ご連絡いただいた場合のメール事業者、および法律で求められた場合のみです。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका डेटा कभी बेचा नहीं जाता, विज्ञापन के लिए साझा नहीं किया जाता, और ऐप्स या वेबसाइटों पर आपको ट्रैक करने के लिए इस्तेमाल नहीं होता। यह सिर्फ़ उन कंपनियों के साथ साझा होता है जो ऐप का सर्वर चलाती हैं (Cloudflare, और वैकल्पिक हेल्पर चालू हो तो Oracle Cloud), हमें लिखने पर हमारी ईमेल सेवाओं के साथ, और तब जब क़ानून इसकी माँग करे।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的数据绝不会被出售、用于广告共享，或用于跨 App 和网站跟踪你。数据只会与为 App 运行服务器的公司共享（Cloudflare；如启用可选辅助程序，还有 Oracle Cloud）、在你写信给我们时与我们的邮件服务商共享，以及在法律要求时共享。"
+          }
+        }
+      }
+    },
+    "They leave it only for what you look up, share, sync or back up. Keys can stay in the Keychain after you delete the app, so remove them in the app first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo salen de él para lo que buscas, compartes, sincronizas o copias. Las claves pueden seguir en el llavero después de borrar la app, así que quítalas antes en la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils ne le quittent que pour ce que vous recherchez, partagez, synchronisez ou sauvegardez. Les clés peuvent rester dans le trousseau après la suppression de l'app ; retirez-les d'abord dans l'app."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie verlassen es nur für das, was du nachschlägst, teilst, synchronisierst oder sicherst. Schlüssel können nach dem Löschen der App im Schlüsselbund bleiben; entferne sie vorher in der App."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスの外に出るのは、検索、共有、同期、バックアップをしたものだけです。キーはアプリを削除してもキーチェーンに残ることがあるので、先にアプリ内で削除してください。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये डिवाइस से तभी बाहर जाते हैं जब आप कुछ खोजते, साझा करते, सिंक करते या बैकअप लेते हैं। ऐप हटाने के बाद भी कुंजियाँ कीचेन में रह सकती हैं, इसलिए पहले उन्हें ऐप में हटाएँ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你查询、分享、同步或备份时，它们才会离开设备。删除 App 后，密钥可能仍留在钥匙串中，请先在 App 内移除。"
+          }
+        }
+      }
+    },
+    "Your profile shows the totals and routes your posts add up to, and who follows whom. A private profile shows them only to the people you follow. If you switch on Share where it was taken for a photo, the place, to about 10 metres, goes with it and anyone can see it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu perfil muestra los totales y rutas que suman tus publicaciones, y quién sigue a quién. Un perfil privado solo los muestra a las personas que sigues. Si activas Compartir dónde se tomó en una foto, el lugar, con unos 10 metros de precisión, va con ella y cualquiera puede verlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre profil montre les totaux et les itinéraires issus de vos publications, et qui suit qui. Un profil privé ne les montre qu'aux personnes que vous suivez. Si vous activez le partage du lieu de prise de vue pour une photo, le lieu, à environ 10 mètres près, l'accompagne et tout le monde peut le voir."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Profil zeigt die Summen und Strecken aus deinen Beiträgen und wer wem folgt. Ein privates Profil zeigt sie nur den Personen, denen du folgst. Wenn du bei einem Foto den Aufnahmeort teilst, geht der Ort auf etwa 10 Meter genau mit, und alle können ihn sehen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロフィールには、投稿から集計した合計と路線、フォローの関係が表示されます。非公開プロフィールでは、あなたがフォローしている人だけに表示されます。写真の撮影場所の共有をオンにすると、約10メートル単位の場所が写真に付き、誰でも見られます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी प्रोफ़ाइल आपकी पोस्ट से बने कुल आँकड़े और रूट, और कौन किसे फ़ॉलो करता है, दिखाती है। निजी प्रोफ़ाइल ये सिर्फ़ उन लोगों को दिखाती है जिन्हें आप फ़ॉलो करते हैं। अगर आप किसी फ़ोटो के लिए उसकी जगह साझा करना चालू करते हैं, तो लगभग 10 मीटर तक सटीक जगह साथ जाती है और कोई भी उसे देख सकता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的个人资料会显示由帖子汇总的总数和航线，以及关注关系。私密个人资料只向你关注的人显示这些内容。如果你为照片开启分享拍摄地点，精确到约 10 米的地点会随照片一起发布，任何人都能看到。"
+          }
+        }
+      }
+    },
+    "While sync is on, the server also checks your upcoming flights, unless you switch off Let my server check my flights. An AeroDataBox key you share with it is stored there encrypted until you switch that off. Flights found in emails can hold a seat or booking code; they are deleted once your app has them, or after 30 days." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la sincronización activada, el servidor también comprueba tus próximos vuelos, salvo que desactives esa opción en Ajustes. Si compartes con él tu clave de AeroDataBox, se guarda cifrada hasta que lo desactives. Los vuelos encontrados en correos pueden incluir un asiento o un código de reserva; se borran cuando tu app los recibe, o a los 30 días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand la synchronisation est active, le serveur vérifie aussi vos prochains vols, sauf si vous désactivez cette option dans Réglages. Une clé AeroDataBox partagée avec lui y est conservée chiffrée jusqu'à ce que vous désactiviez le partage. Les vols trouvés dans les e-mails peuvent contenir un siège ou un code de réservation ; ils sont supprimés dès que votre app les a reçus, ou après 30 jours."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei aktivem Sync prüft der Server auch deine kommenden Flüge, außer du schaltest das in den Einstellungen aus. Ein mit ihm geteilter AeroDataBox-Schlüssel liegt dort verschlüsselt, bis du das Teilen ausschaltest. In E-Mails gefundene Flüge können Sitzplatz oder Buchungscode enthalten; sie werden gelöscht, sobald deine App sie hat, oder nach 30 Tagen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期がオンの間は、設定でオフにしない限り、サーバーが今後のフライトも確認します。サーバーと共有したAeroDataBoxのキーは、共有をオフにするまで暗号化して保存されます。メールから見つけたフライトには座席や予約番号が含まれることがあり、アプリが受け取った時点、または30日後に削除されます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंक चालू रहने पर सर्वर आपकी आने वाली फ़्लाइट भी जाँचता है, जब तक आप इसे सेटिंग्स में बंद न करें। उसके साथ साझा की गई AeroDataBox कुंजी वहाँ एन्क्रिप्ट होकर रहती है, जब तक आप साझा करना बंद न करें। ईमेल में मिली फ़्लाइट में सीट या बुकिंग कोड हो सकता है; आपके ऐप को मिलते ही, या 30 दिन बाद, वे मिटा दी जाती हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步开启时，服务器还会检查你即将出行的航班，除非你在设置中关闭此项。你与它共享的 AeroDataBox 密钥会加密保存在那里，直到你关闭共享。从邮件中找到的航班可能含有座位号或预订代码；你的 App 收到后即删除，最迟 30 天后删除。"
+          }
+        }
+      }
+    },
+    "This version shows live planes. Keepsky asks adsb.fi, adsb.lol and the OpenSky Network for their positions, and adsbdb for the aircraft. While the sky view is open, your position, rounded to about 10 metres, goes to adsb.fi. The camera and motion sensors point the labels; nothing is recorded." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versión muestra aviones en vivo. Keepsky pide sus posiciones a adsb.fi, adsb.lol y OpenSky Network, y los datos del avión a adsbdb. Mientras la vista del cielo está abierta, tu posición, redondeada a unos 10 metros, se envía a adsb.fi. La cámara y los sensores de movimiento orientan las etiquetas; no se graba nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette version montre des avions en direct. Keepsky demande leurs positions à adsb.fi, adsb.lol et OpenSky Network, et l'appareil à adsbdb. Tant que la vue du ciel est ouverte, votre position, arrondie à environ 10 mètres, est envoyée à adsb.fi. L'appareil photo et les capteurs de mouvement orientent les étiquettes ; rien n'est enregistré."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Version zeigt Flugzeuge live. Keepsky fragt adsb.fi, adsb.lol und das OpenSky Network nach den Positionen und adsbdb nach dem Flugzeug. Solange die Himmelsansicht offen ist, geht deine Position, auf etwa 10 Meter gerundet, an adsb.fi. Kamera und Bewegungssensoren richten die Beschriftungen aus; nichts wird aufgenommen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンは飛行機をリアルタイムで表示します。Keepskyは位置をadsb.fi、adsb.lol、OpenSky Networkに、機体をadsbdbに問い合わせます。空のビューを開いている間は、約10メートル単位に丸めた現在地がadsb.fiに送られます。カメラとモーションセンサーはラベルの向きに使い、録画はしません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह संस्करण लाइव विमान दिखाता है। Keepsky उनकी स्थिति adsb.fi, adsb.lol और OpenSky Network से, और विमान की जानकारी adsbdb से पूछता है। आसमान वाला व्यू खुला रहने पर आपकी स्थिति, लगभग 10 मीटर तक राउंड करके, adsb.fi को जाती है। कैमरा और मोशन सेंसर लेबल की दिशा तय करते हैं; कुछ भी रिकॉर्ड नहीं होता।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本显示实时飞机。Keepsky 向 adsb.fi、adsb.lol 和 OpenSky Network 查询位置，向 adsbdb 查询机型。天空视图打开时，你的位置（取整到约 10 米）会发送给 adsb.fi。相机和运动传感器用于确定标签方向，不会录制任何内容。"
+          }
+        }
+      }
+    },
+    "You can't start a comparison yet. If a friend asks you, you can say yes." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no puedes iniciar una comparación. Si un amigo te lo pide, puedes aceptar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne pouvez pas encore lancer de comparaison. Si un ami vous le propose, vous pouvez accepter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst noch keinen Vergleich starten. Wenn dich jemand fragt, kannst du zustimmen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ比較を始めることはできません。友だちから頼まれた場合は同意できます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप अभी तुलना शुरू नहीं कर सकते। अगर कोई मित्र पूछे, तो आप हाँ कह सकते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你暂时还不能发起比较。如果好友向你发起，你可以同意。"
+          }
+        }
+      }
+    },
+    "Your own times" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus propias horas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos propres horaires"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine eigenen Zeiten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で入力した時刻"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके अपने समय"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你自己的时间"
+          }
+        }
+      }
+    },
+    "Flights show the times you add." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los vuelos muestran las horas que añades."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les vols affichent les horaires que vous ajoutez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flüge zeigen die Zeiten, die du einträgst."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトには、自分で追加した時刻が表示されます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्लाइट में वही समय दिखते हैं जो आप जोड़ते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航班显示你添加的时间。"
+          }
+        }
+      }
+    },
+    "These are the times you added." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas son las horas que añadiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce sont les horaires que vous avez ajoutés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sind die Zeiten, die du eingetragen hast."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これは自分で追加した時刻です。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये वे समय हैं जो आपने जोड़े हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些是你添加的时间。"
+          }
+        }
+      }
+    },
+    "With your own free flight-data key (Settings > Flight data), Keepsky looks up times, gates and delays." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con tu propia clave gratuita de datos de vuelo (Ajustes > Datos del vuelo), Keepsky consulta horas, puertas y retrasos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec votre propre clé gratuite de données de vol (Réglages > Données du vol), Keepsky recherche les horaires, les portes et les retards."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit deinem eigenen kostenlosen Flugdaten-Schlüssel (Einstellungen > Flugdaten) schlägt Keepsky Zeiten, Gates und Verspätungen nach."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料のフライトデータのキーを自分で追加すると（設定 > フライトデータ）、時刻、ゲート、遅延をKeepskyが調べます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी मुफ़्त फ़्लाइट-डेटा कुंजी (सेटिंग्स > उड़ान डेटा) के साथ Keepsky समय, गेट और देरी खोजता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加你自己的免费航班数据密钥（设置 > 航班数据）后，Keepsky 会查询时间、登机口和延误。"
+          }
+        }
+      }
+    },
+    "Enter your flight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce tu vuelo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez votre vol"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flug eintragen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトを入力"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपनी फ़्लाइट डालें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入你的航班"
+          }
+        }
+      }
+    },
+    "Copy the times from your ticket, each in that airport's local time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia las horas de tu billete, cada una en la hora local de ese aeropuerto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiez les horaires de votre billet, chacun à l'heure locale de son aéroport."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übernimm die Zeiten von deinem Ticket, jeweils in der Ortszeit des Flughafens."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航空券の時刻を、それぞれの空港の現地時間で入力してください。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने टिकट से समय डालें, हर एयरपोर्ट के स्थानीय समय में।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "照机票填写时间，均为相应机场的当地时间。"
+          }
+        }
+      }
+    },
+    "No live delay figures for this airport" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay datos de retrasos en vivo de este aeropuerto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de chiffres de retard en direct pour cet aéroport"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Live-Verspätungszahlen für diesen Flughafen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この空港のリアルタイムの遅延情報はありません"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस एयरपोर्ट के लिए देरी के लाइव आँकड़े नहीं हैं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有此机场的实时延误数据"
+          }
+        }
+      }
+    },
+    "No departure and arrival boards for this airport." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay paneles de salidas y llegadas de este aeropuerto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de tableaux des départs et arrivées pour cet aéroport."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Abflug- und Ankunftstafeln für diesen Flughafen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この空港の出発・到着案内はありません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस एयरपोर्ट के लिए प्रस्थान और आगमन बोर्ड नहीं हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有此机场的出发和到达信息。"
+          }
+        }
+      }
+    },
+    "No on-time record for this flight." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay historial de puntualidad de este vuelo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d'historique de ponctualité pour ce vol."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Pünktlichkeitsdaten für diesen Flug."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフライトの定時運航の記録はありません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़्लाइट का समय-पालन रिकॉर्ड नहीं है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有此航班的准点记录。"
+          }
+        }
+      }
+    },
+    "Every flight you take, kept" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada vuelo que tomas, guardado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous vos vols, conservés"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder deiner Flüge, aufbewahrt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "乗ったフライトを、ずっと残す"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी हर उड़ान, सँभालकर"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "珍藏你的每一次飞行"
+          }
+        }
+      }
+    },
+    "Add a flight from your boarding pass, your booking email or by hand. Keepsky counts down to it, tells you when to leave for the airport, and keeps it in your Passport." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade un vuelo desde tu tarjeta de embarque, tu correo de reserva o a mano. Keepsky hace la cuenta atrás, te dice cuándo salir hacia el aeropuerto y lo guarda en tu Pasaporte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez un vol depuis votre carte d'embarquement, votre e-mail de réservation ou à la main. Keepsky fait le compte à rebours, vous dit quand partir pour l'aéroport et le garde dans votre Passeport."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge einen Flug über Bordkarte, Buchungsmail oder von Hand hinzu. Keepsky zählt die Zeit herunter, sagt dir, wann du zum Flughafen losmusst, und bewahrt ihn in deinem Passport auf."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搭乗券、予約メール、または手入力でフライトを追加できます。Keepskyは出発までをカウントダウンし、空港へ向かう時刻を知らせ、パスポートに残します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोर्डिंग पास, बुकिंग ईमेल या हाथ से फ़्लाइट जोड़ें। Keepsky उसकी उलटी गिनती करता है, बताता है कि एयरपोर्ट के लिए कब निकलना है, और उसे आपके पासपोर्ट में रखता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过登机牌、订票邮件或手动添加航班。Keepsky 会为它倒计时，告诉你何时出发去机场，并把它保存在你的护照中。"
+          }
+        }
+      }
+    },
+    "Keepsky starts from the times on your ticket." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky parte de las horas de tu billete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky part des horaires de votre billet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky beginnt mit den Zeiten auf deinem Ticket."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepskyは航空券の時刻をもとに動きます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky आपके टिकट के समय से शुरू करता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky 以你机票上的时间为准。"
+          }
+        }
+      }
+    },
+    "Type the number, then the times on your ticket." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe el número y luego las horas de tu billete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le numéro, puis les horaires de votre billet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Nummer ein, dann die Zeiten auf deinem Ticket."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "便名を入力し、続けて航空券の時刻を入力します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नंबर लिखें, फिर अपने टिकट के समय डालें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入航班号，再填写机票上的时间。"
+          }
+        }
+      }
+    },
+    "Keepsky reminds you about check-in, boarding and your connection, at the times you entered." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky te recuerda la facturación, el embarque y la conexión, a las horas que introdujiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky vous rappelle l'enregistrement, l'embarquement et la correspondance, aux horaires que vous avez saisis."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky erinnert dich an Check-in, Boarding und Anschluss, zu den Zeiten, die du eingetragen hast."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力した時刻に合わせて、チェックイン、搭乗、乗り継ぎをお知らせします。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके डाले गए समय पर Keepsky चेक-इन, बोर्डिंग और कनेक्शन की याद दिलाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky 会按你填写的时间提醒你值机、登机和转机。"
+          }
+        }
+      }
+    },
+    "Remove key" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar clave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer la clé"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel entfernen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを削除"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी हटाएँ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除密钥"
+          }
+        }
+      }
+    },
+    "Without a key, Keepsky shows the times you add and never makes any up. The free AeroDataBox tier covers a few hundred lookups a month." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin clave, Keepsky muestra las horas que añades y nunca se inventa ninguna. El plan gratuito de AeroDataBox cubre unos cientos de consultas al mes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans clé, Keepsky affiche les horaires que vous ajoutez et n'en invente jamais. L'offre gratuite d'AeroDataBox couvre quelques centaines de recherches par mois."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Schlüssel zeigt Keepsky die Zeiten, die du einträgst, und erfindet nie welche. Der kostenlose AeroDataBox-Tarif reicht für ein paar Hundert Abfragen im Monat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーがない場合、Keepskyは追加された時刻をそのまま表示し、時刻を作り出すことはありません。AeroDataBoxの無料プランでは月に数百件まで調べられます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी के बिना Keepsky वही समय दिखाता है जो आप जोड़ते हैं और कभी मनगढ़ंत नहीं दिखाता। AeroDataBox का मुफ़्त प्लान महीने में कुछ सौ खोज देता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有密钥时，Keepsky 只显示你添加的时间，绝不编造。AeroDataBox 免费套餐每月可查询几百次。"
+          }
+        }
+      }
+    },
+    "Flight schedules, status, gates and aircraft: AeroDataBox via RapidAPI, with your own key." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horarios, estado, puertas y aviones: AeroDataBox a través de RapidAPI, con tu propia clave."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horaires, statut, portes et avions : AeroDataBox via RapidAPI, avec votre propre clé."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flugpläne, Status, Gates und Flugzeuge: AeroDataBox über RapidAPI, mit deinem eigenen Schlüssel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトスケジュール、状況、ゲート、機体：RapidAPI経由のAeroDataBox（ご自身のキーを使用）。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उड़ान समय-सारणी, स्थिति, गेट और विमान: RapidAPI के ज़रिए AeroDataBox, आपकी अपनी कुंजी से।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航班时刻、状态、登机口和飞机：通过 RapidAPI 提供的 AeroDataBox，使用你自己的密钥。"
+          }
+        }
+      }
+    },
+    "Post a photo from a flight with its route and plane filled in, and see what others are flying. Tap Feed in the dock." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publica una foto de un vuelo con su ruta y avión ya rellenados, y mira lo que vuelan los demás. Toca Feed en la barra inferior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publiez une photo d'un vol avec son itinéraire et son avion déjà remplis, et voyez les vols des autres. Touchez Fil dans la barre du bas."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poste ein Foto von einem Flug mit bereits eingetragener Strecke und Maschine und sieh, was andere fliegen. Tippe unten auf Feed."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルートと機材が入力済みの状態でフライトの写真を投稿し、ほかの人のフライトも見られます。画面下の「フィード」をタップします。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी उड़ान की फ़ोटो पोस्ट करें, जिसमें रूट और विमान पहले से भरे हों, और देखें कि दूसरे कहाँ उड़ रहे हैं। नीचे फ़ीड पर टैप करें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发布航班照片，航线和机型会自动填好，还能看看别人在飞哪里。点按底部的“动态”。"
           }
         }
       }

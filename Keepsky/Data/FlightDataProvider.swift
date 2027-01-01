@@ -50,6 +50,8 @@ struct AirportBoard: Hashable {
 protocol FlightDataProvider {
     var displayName: String { get }
     var isDemo: Bool { get }
+    /// False when there is nothing to ask (no key): only what someone entered is known.
+    var looksThingsUp: Bool { get }
     /// Flights with this number departing on this local calendar day (as printed on a ticket).
     func flights(number: String, day: DateComponents) async throws -> [Flight]
     func refresh(_ flight: Flight) async throws -> Flight
@@ -60,6 +62,8 @@ protocol FlightDataProvider {
 }
 
 extension FlightDataProvider {
+    var looksThingsUp: Bool { true }
+
     /// Same flight number on each of the previous `days` days, for on-time history and gate predictions.
     func history(of flight: Flight, days: Int) async -> [Flight] {
         var out: [Flight] = []

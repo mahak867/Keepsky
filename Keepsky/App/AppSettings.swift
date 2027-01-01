@@ -75,8 +75,14 @@ struct AppSettings: Codable, Equatable {
 
     static let key = "settings.v1"
 
+    /// Switched on here, and allowed in this version of the app (`LivePlanes`).
+    var asksADSBFi: Bool { LivePlanes.allowed && useADSBFi }
+    var asksOpenSky: Bool { LivePlanes.allowed && useOpenSky }
     /// Live-position networks to ask, in order (adsb.fi, adsb.lol, OpenSky), as switched on.
-    var liveNetworks: [ADSBNetwork] { ADSBNetwork.order(adsbFi: useADSBFi, adsbLol: useADSBLol, openSky: useOpenSky) }
+    var liveNetworks: [ADSBNetwork] { liveNetworks(livePlanes: LivePlanes.allowed) }
+    func liveNetworks(livePlanes: Bool) -> [ADSBNetwork] {
+        livePlanes ? ADSBNetwork.order(adsbFi: useADSBFi, adsbLol: useADSBLol, openSky: useOpenSky) : []
+    }
     /// True when any live-position network is switched on.
     var usesLivePositions: Bool { !liveNetworks.isEmpty }
 

@@ -26,14 +26,13 @@ enum SettingsSummary {
     }
 
     /// Where flight times come from, in one or two words for the Flight data row.
-    static func flightDataValue(isDemo: Bool) -> String {
-        isDemo ? String(localized: "Demo") : String(localized: "Live")
+    static func flightDataValue(hasKey: Bool) -> String {
+        hasKey ? String(localized: "Live") : String(localized: "Your own times")
     }
 
     /// One line under the Flight data row: what the person gets now, and the one step that changes it.
-    static func flightDataFooter(isDemo: Bool, hasKey: Bool, providerName: String) -> String {
-        if !isDemo { return String(localized: "Live times from \(providerName).") }
-        if hasKey { return String(localized: "Your key is saved, but demo data is switched on.") }
-        return String(localized: "Flights use simulated times marked Demo. Add a free key for live times.")
+    static func flightDataFooter(hasKey: Bool, providerName: String) -> String {
+        if hasKey { return String(localized: "Live times from \(providerName).") }
+        return OwnKey.hint(after: String(localized: "Flights show the times you add."))
     }
 }

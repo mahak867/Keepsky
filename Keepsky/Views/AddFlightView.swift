@@ -81,10 +81,20 @@ struct AddFlightView: View {
             .navigationDestination(for: AddRoute.self) { route in
                 switch route {
                 case .lookup(let number, let date):
-                    FlightLookupView(number: number, date: date)
+                    if model.provider.looksThingsUp {
+                        FlightLookupView(number: number, date: date)
+                    } else {
+                        ManualEntry(number: number, date: date)
+                            .navigationTitle("Enter your flight").navigationBarTitleDisplayMode(.inline)
+                    }
                 case .route(let from):
-                    RouteSearch(from: from)
-                        .navigationTitle("Route search").navigationBarTitleDisplayMode(.inline)
+                    if model.provider.looksThingsUp {
+                        RouteSearch(from: from)
+                            .navigationTitle("Route search").navigationBarTitleDisplayMode(.inline)
+                    } else {
+                        ManualEntry(from: from)
+                            .navigationTitle("Enter your flight").navigationBarTitleDisplayMode(.inline)
+                    }
                 case .scan:
                     ScanImport(autoStart: $autoScan)
                         .navigationTitle("Scan boarding pass").navigationBarTitleDisplayMode(.inline)
@@ -590,13 +600,28 @@ struct ManualEntry: View {
     @FocusState private var focus: Field?
     private enum Field { case number, airline, seat }
 
-    init() {}
+    init(from: AirportRef? = nil) { _from = State(initialValue: from) }
 
-    /// Starts with a number and day already in place (from a lookup that found nothing).
+    /// Starts with a number and day already in place. A day without a time starts at nine in the morning, not midnight.
     init(number: String, date: Date) {
+        let cal = Calendar.current
+        let start = date == cal.startOfDay(for: date) ? cal.date(bySettingHour: 9, minute: 0, second: 0, of: date) ?? date : date
         _number = State(initialValue: number)
-        _dep = State(initialValue: date)
-        _arr = State(initialValue: date.addingTimeInterval(3 * 3600))
+        _dep = State(initialValue: start)
+        _arr = State(initialValue: start.addingTimeInterval(3 * 3600))
+    }
+
+    /// The same clock time in another place. Choosing the airport after the time must not move the time on the ticket.
+    static func sameClock(_ date: Date, from old: TimeZone, to new: TimeZone) -> Date {
+        var a = Calendar(identifier: .gregorian), b = a
+        a.timeZone = old
+        b.timeZone = new
+        return b.date(from: a.dateComponents([.year, .month, .day, .hour, .minute], from: date)) ?? date
+    }
+
+    /// "British Airways" for BA 117, when the code is one Keepsky knows.
+    static func airlineName(_ number: String) -> String {
+        FlightNumber.parse(number).flatMap { AirlineDirectory.airline(iata: $0.airline)?.name } ?? ""
     }
 
     private var numberLooksWrong: Bool { !number.trimmingCharacters(in: .whitespaces).isEmpty && FlightNumber.parse(number) == nil }
@@ -625,12 +650,19 @@ struct ManualEntry: View {
                 TextField("Seat (optional)", text: $seat).textInputAutocapitalization(.characters)
                     .focused($focus, equals: .seat).submitLabel(.done).onSubmit { focus = nil }
                 if !autoArrival && arr <= dep { InlineNotice(text: String(localized: "Arrival must be after departure")) }
-            } footer: { Text("Enter each time in that airport's local time. Use this for past flights or private and charter flights.") }
+            } footer: {
+                if model.provider.looksThingsUp {
+                    Text("Enter each time in that airport's local time. Use this for past flights or private and charter flights.")
+                } else {
+                    Text(OwnKey.hint(after: String(localized: "Copy the times from your ticket, each in that airport's local time.")))
+                }
+            }
             Button("Add flight") {
                 guard let from, let to else { return }
                 let km = GeoMath.distanceKm(from.coordinate, to.coordinate)
                 let arrival = autoArrival ? dep.addingTimeInterval(Double(GeoMath.typicalBlockMinutes(distanceKm: km)) * 60) : arr
-                var f = Flight(number: number.isEmpty ? "—" : FlightNumber.display(number), airlineName: airline,
+                var f = Flight(number: number.isEmpty ? "—" : FlightNumber.display(number),
+                               airlineName: airline.isEmpty ? Self.airlineName(number) : airline,
                                airlineIATA: FlightNumber.parse(number)?.airline ?? "",
                                departure: FlightEndpoint(airport: from, scheduled: dep), arrival: FlightEndpoint(airport: to, scheduled: arrival))
                 f.seat = seat.isEmpty ? nil : seat
@@ -645,6 +677,12 @@ struct ManualEntry: View {
             } else if from?.code == to?.code {
                 InlineNotice(text: String(localized: "Choose two different airports"))
             }
+        }
+        .onChange(of: from) { old, new in
+            dep = Self.sameClock(dep, from: old?.timeZone ?? .current, to: new?.timeZone ?? .current)
+        }
+        .onChange(of: to) { old, new in
+            arr = Self.sameClock(arr, from: old?.timeZone ?? .current, to: new?.timeZone ?? .current)
         }
     }
 }

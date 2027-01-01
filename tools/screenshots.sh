@@ -30,7 +30,7 @@ shot() {
   xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
   sleep 1
   rm -f "$READY"
-  xcrun simctl launch "$UDID" "$BUNDLE" -keepsky.shot 1 -onboarding.done YES "$@" >/dev/null
+  xcrun simctl launch "$UDID" "$BUNDLE" -keepsky.shot 1 -onboarding.done YES ${EDITION:+-keepsky.edition "$EDITION"} "$@" >/dev/null
   # A fixed timer is not enough: on a busy CI runner the app can sit on its white launch screen for well over
   # ten seconds (stalled reading system files). Wait until the app says the screen is ready, then let maps,
   # weather and other data load.
@@ -148,6 +148,9 @@ shot widgets-04-lock-screen-trip dark -keepsky.shot.tab flights -keepsky.shot.wi
 WAIT=20 shot black-01-feed dark -keepsky.shot.tab feed -keepsky.shot.feed list
 shot black-02-flights dark -keepsky.shot.tab flights
 WAIT=40 shot black-03-sky dark -keepsky.shot.tab sky -keepsky.shot.skyday YES
+# The App Store version: Airports in the dock instead of the sky, and no flight-data key.
+shot edition-01-airports dark -keepsky.edition store -keepsky.shot.tab airports -keepsky.shot.nokey YES
+shot edition-02-welcome dark -keepsky.edition store -keepsky.shot.launch welcome -keepsky.shot.nokey YES
 shot black-04-passport dark -keepsky.shot.tab passport
 shot black-05-friends dark -keepsky.shot.tab friends
 shot black-06-flight dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12" -keepsky.shot.detent full

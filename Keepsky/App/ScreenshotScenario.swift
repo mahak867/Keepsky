@@ -34,6 +34,10 @@ enum ScreenshotScenario {
         #endif
     }
 
+    /// Lookups answer with made-up flights, except with `-keepsky.shot.nokey YES`: the app as someone without a
+    /// flight-data key has it.
+    static var usesDemoData: Bool { isActive && !UserDefaults.standard.bool(forKey: "keepsky.shot.nokey") }
+
     /// Tab of the iPhone shell to open: flights, friends or passport.
     static var tab: ShellTab? {
         guard isActive else { return nil }

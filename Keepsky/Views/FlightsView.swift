@@ -298,7 +298,7 @@ struct FlightsView: View {
     @ViewBuilder
     private func firstRunRows(now: Date) -> some View {
         // Simulated lookups matter once you have flights of your own; the sample trip says so itself.
-        if model.provider.isDemo && model.myFlights.contains(where: { !model.isSample($0) }) { demoRow }
+        if !model.looksUpForReal && model.myFlights.contains(where: { !model.isSample($0) }) { demoRow }
         if model.hasSampleTrip {
             SampleTripBanner()
                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 8, trailing: 16))
@@ -319,12 +319,14 @@ struct FlightsView: View {
         return tracked.min { $0.departure.best < $1.departure.best }
     }
 
-    /// Says the times are simulated, and (on iPhone) opens Settings, where the key goes, in one tap.
+    /// Says the times are your own (or simulated, in pictures), and (on iPhone) opens Settings, where the key goes, in one tap.
     @ViewBuilder
     private var demoRow: some View {
         let row = HStack(alignment: .top, spacing: 12) {
-            DemoBadge()
-            Text("You're seeing demo data. Add a free flight-data key in Settings > Flight data to track real flights.")
+            if model.provider.isDemo { DemoBadge() } else { Image(systemName: "clock").foregroundStyle(Theme.muted).accessibilityHidden(true) }
+            Text(model.provider.isDemo
+                 ? String(localized: "You're seeing demo data. Add a free flight-data key in Settings > Flight data to track real flights.")
+                 : OwnKey.hint(after: String(localized: "These are the times you added.")))
                 .font(.footnote).foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.leading)
             Spacer(minLength: 0)

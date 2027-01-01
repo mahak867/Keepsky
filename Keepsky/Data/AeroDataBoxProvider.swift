@@ -30,7 +30,7 @@ struct AeroDataBoxProvider: FlightDataProvider {
 
     func flights(number: String, day: DateComponents) async throws -> [Flight] {
         let path = "/flights/number/\(FlightNumber.compact(number).urlCode)/\(Self.dayString(day))"
-        let json = try await HTTP.json(url(path, ["withAircraftImage": "true", "withLocation": "true", "dateLocalRole": "Departure"]), headers: headers, ttl: Self.flightTTL)
+        let json = try await HTTP.json(url(path, ["withAircraftImage": AircraftPhotos.permitted ? "true" : "false", "withLocation": "true", "dateLocalRole": "Departure"]), headers: headers, ttl: Self.flightTTL)
         let items = (json as? [JSONDict]) ?? ((json as? JSONDict).map { [$0] } ?? [])
         let flights = items.compactMap(Self.parseFlight)
         if flights.isEmpty { throw NetError.notFound }
@@ -121,7 +121,7 @@ struct AeroDataBoxProvider: FlightDataProvider {
 
     func aircraft(registration: String) async throws -> AircraftInfo? {
         let path = "/aircrafts/reg/\(registration.urlCode)"
-        guard let j = try await HTTP.json(url(path, ["withImage": "true"]), headers: headers, ttl: 24 * 3600) as? JSONDict else { return nil }
+        guard let j = try await HTTP.json(url(path, ["withImage": AircraftPhotos.permitted ? "true" : "false"]), headers: headers, ttl: 24 * 3600) as? JSONDict else { return nil }
         var a = AircraftInfo()
         a.registration = j.str("reg")
         a.icao24 = j.str("hexIcao")?.lowercased()

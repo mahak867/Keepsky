@@ -82,6 +82,7 @@ jobs:
 
       - name: Generate the project
         run: |
+          python3 tools/store_edition.py
           if [ "$WITH_WATCH" = "true" ]; then
             python3 tools/gen_xcodeproj.py --with-watch
             xcodebuild -showsdks | grep -q watchos || xcodebuild -downloadPlatform watchOS
@@ -111,7 +112,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          settings=("BUNDLE_PREFIX=$BUNDLE_PREFIX" "DEVELOPMENT_TEAM=$APPLE_TEAM_ID" "CURRENT_PROJECT_VERSION=$BUILD_NUMBER")
+          # KEEPSKY_STORE builds the App Store version (Edition in Keepsky/Data/EnteredTimesProvider.swift): no live planes.
+          settings=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) KEEPSKY_STORE' "BUNDLE_PREFIX=$BUNDLE_PREFIX" "DEVELOPMENT_TEAM=$APPLE_TEAM_ID" "CURRENT_PROJECT_VERSION=$BUILD_NUMBER")
           if [ -n "$VERSION" ]; then settings+=("MARKETING_VERSION=$VERSION"); fi
           status=0
           xcodebuild archive \
@@ -142,6 +144,9 @@ jobs:
             if [ ! -f "$bundle/PrivacyInfo.xcprivacy" ]; then echo "::error::$name has no privacy manifest"; stop=1; fi
             if [ "$build" != "$BUILD_NUMBER" ]; then echo "::error::$name has build $build, not $BUILD_NUMBER"; stop=1; fi
           done < <(find "$app" -type d \( -name '*.app' -o -name '*.appex' \))
+          # The App Store version asks for the location without live planes, and has the marker of that edition.
+          if /usr/libexec/PlistBuddy -c "Print :NSLocationWhenInUseUsageDescription" "$app/Info.plist" | grep -q adsb; then echo "::error::The location question still names adsb.fi"; stop=1; fi
+          if ! grep -q "keepsky-edition-store" "$app/Keepsky"; then echo "::error::This isn't the App Store edition (KEEPSKY_STORE)"; stop=1; fi
           exit $stop
 
       - name: Sign for the App Store and upload
