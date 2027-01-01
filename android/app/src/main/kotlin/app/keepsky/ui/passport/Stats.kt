@@ -47,6 +47,7 @@ import app.keepsky.ui.flights.SampleNotice
 import app.keepsky.ui.kit.Bar
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.EmptyState
+import app.keepsky.ui.kit.KeyValue
 import app.keepsky.ui.kit.MonthBars
 import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.kit.ScreenBar
@@ -89,6 +90,27 @@ fun StatsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator) {
             }
             if (book.aircraft.isNotEmpty()) item(key = "aircraft") { KeepskyCard(side) { SectionTitle(tr("Aircraft")); TopList(book.aircraft, shown = 8) } }
             item(key = "routes") { KeepskyCard(side) { SectionTitle(tr("Top routes")); TopList(book.routes, detail = { it.detail }) } }
+            if (book.planes.isNotEmpty()) item(key = "planes") {
+                KeepskyCard(side) {
+                    SectionTitle(tr("Planes by registration"))
+                    Text(trCount(book.planes.size, "You have flown on %@ plane so far.", "You have flown on %@ different planes."), style = MaterialTheme.typography.bodyMedium, color = Keepsky.colors.muted)
+                    TopList(book.planes, shown = 3, detail = { it.detail })
+                }
+            }
+            if (book.layovers.isNotEmpty()) item(key = "layovers") {
+                KeepskyCard(side) {
+                    SectionTitle(tr("Long layovers"))
+                    for (l in book.layovers.take(8)) KeyValue("${l.airport.code} · ${l.airport.place}", "${Fmt.duration(l.wait)} · ${Fmt.dayYear(l.arrived, l.airport.zone)}")
+                    if (book.layovers.size > 8) Text(tr("and %@ more", book.layovers.size - 8), style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted)
+                }
+            }
+            if (book.flights.any { it.reason != null }) item(key = "reasons") {
+                KeepskyCard(side) {
+                    SectionTitle(tr("Why you fly"))
+                    TopList(book.reasons.filter { it.count > 0 })
+                    Text(tr("Flights without a reason count as Personal. Set one on a flight's page."), style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted)
+                }
+            }
             item { Spacer(Modifier.navigationBarsPadding()) }
         }
     }

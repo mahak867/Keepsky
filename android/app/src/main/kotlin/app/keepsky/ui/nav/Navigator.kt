@@ -50,6 +50,7 @@ sealed class Screen(val key: String) {
     data object Prints : Screen("prints")
     data class YearReview(val year: Int) : Screen("year/$year")
     data class YearCard(val year: Int?) : Screen("year-card/${year ?: ""}")
+    data class Sticker(val year: Int?) : Screen("sticker/${year ?: ""}")
     /** The flight's page in the browser, for others. */
     data class Live(val id: String) : Screen("live/$id")
     /** A flight that came as a link, before it is followed. */
@@ -109,6 +110,7 @@ sealed class Screen(val key: String) {
                 "prints" -> Prints
                 "year" -> YearReview(p.getOrNull(1)?.toIntOrNull() ?: return null)
                 "year-card" -> YearCard(p.getOrNull(1)?.toIntOrNull())
+                "sticker" -> Sticker(p.getOrNull(1)?.toIntOrNull())
                 "live" -> Live(p.getOrNull(1) ?: return null)
                 "follow" -> Follow(text(p.getOrNull(1) ?: return null) ?: return null)
                 "shared" -> if (p.size < 2) FriendFlights else Person(text(p[1]) ?: return null)

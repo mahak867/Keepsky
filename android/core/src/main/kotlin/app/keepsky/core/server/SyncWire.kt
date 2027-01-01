@@ -11,6 +11,7 @@ import app.keepsky.core.model.DelayForecast
 import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
@@ -63,7 +64,7 @@ internal object FlightWire {
             departure = departure, arrival = end(need(j.obj("arrival"))), phase = named<FlightPhase>(j.str("phase")) ?: FlightPhase.Unknown, phaseIsReported = j.flag("phaseIsReported"),
             aircraft = j.obj("aircraft")?.let(::aircraft), position = j.obj("position")?.let(::position), inbound = j.obj("inbound")?.let { inbound(it, departure.airport) },
             forecast = j.obj("forecast")?.let(::forecast), events = j.list("events").mapNotNull(::event),
-            seat = j.str("seat"), cabin = j.str("cabin"), bookingCode = j.str("bookingCode"), notes = j.str("notes"),
+            seat = j.str("seat"), cabin = j.str("cabin"), bookingCode = j.str("bookingCode"), notes = j.str("notes"), reason = named<TravelReason>(j.str("travelReason")),
             source = if (source == "live") FlightSource.Live else FlightSource.Manual, sourceName = stamp.str("source") ?: if (source == "live") "AeroDataBox" else tr("You"),
             lastUpdated = j.time("lastUpdated"), operatingNumber = j.str("operatingNumber"), divertedTo = j.obj("divertedTo")?.let(::airport), friendName = j.str("friendName"),
         )
@@ -77,7 +78,7 @@ internal object FlightWire {
             "departure" to end(f.departure, base.obj("departure")), "arrival" to end(f.arrival, base.obj("arrival")), "phase" to text(f.phase.wire), "phaseIsReported" to JsonPrimitive(f.phaseIsReported),
             "aircraft" to f.aircraft?.let { aircraft(it, base.obj("aircraft")) }, "position" to f.position?.let(::position), "inbound" to f.inbound?.let { inbound(it, base.obj("inbound")) },
             "forecast" to f.forecast?.let(::forecast), "events" to events(f.events, base.list("events")),
-            "seat" to text(f.seat), "cabin" to text(f.cabin), "bookingCode" to text(f.bookingCode), "notes" to text(f.notes),
+            "seat" to text(f.seat), "cabin" to text(f.cabin), "bookingCode" to text(f.bookingCode), "notes" to text(f.notes), "travelReason" to text(f.reason?.wire),
             "source" to text(if (imported) "imported" else f.source.wire), "lastUpdated" to time(f.lastUpdated), "operatingNumber" to text(f.operatingNumber),
             "divertedTo" to f.divertedTo?.let(::airport), "friendName" to text(f.friendName), "stamps" to stamps(f, base),
         )

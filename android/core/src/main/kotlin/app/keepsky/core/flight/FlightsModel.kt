@@ -4,6 +4,7 @@ import app.keepsky.core.friends.FriendProfile
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.travel.AirportRoutine
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
@@ -147,6 +148,7 @@ interface FlightsModel {
     fun edit(id: String, edit: FlightEdit): FlightProblem?
     fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?)
     fun setAlerts(id: String, level: AlertLevel)
+    fun setReason(id: String, reason: TravelReason)
     /** Shows or hides this flight's countdown whatever the setting says; null follows the setting again. */
     fun setCountdown(id: String, on: Boolean?)
     fun searchAirports(query: String, limit: Int = 8): List<Airport>

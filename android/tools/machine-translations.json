@@ -1193,6 +1193,14 @@
    "hi": "तुलना में कभी साझा नहीं होता",
    "zh-Hans": "比较绝不会分享"
   },
+  "Complete a flight and you can share a sticker of your routes.": {
+   "es": "Completa un vuelo y podrás compartir una pegatina de tus rutas.",
+   "fr": "Terminez un vol et vous pourrez partager un autocollant de vos itinéraires.",
+   "de": "Schließe einen Flug ab, dann kannst du einen Sticker deiner Strecken teilen.",
+   "ja": "便を終えると、路線のステッカーを共有できます。",
+   "hi": "एक उड़ान पूरी करें और आप अपने रूट का स्टिकर साझा कर सकेंगे।",
+   "zh-Hans": "完成一次飞行后，您就可以分享航线贴纸。"
+  },
   "Connect to see your friends.": {
    "es": "Conéctate para ver a tus amigos.",
    "fr": "Connectez-vous pour voir vos amis.",
@@ -1800,6 +1808,14 @@
    "ja": "ほかの人がリンクで共有したフライト",
    "hi": "लिंक से आपके साथ साझा की गई उड़ानें",
    "zh-Hans": "别人通过链接与你共享的航班"
+  },
+  "Flights without a reason count as Personal. Set one on a flight's page.": {
+   "es": "Los vuelos sin motivo cuentan como personales. Ponlo en la página de un vuelo.",
+   "fr": "Les vols sans motif comptent comme personnels. Indiquez-en un sur la page d'un vol.",
+   "de": "Flüge ohne Grund zählen als privat. Lege ihn auf der Seite eines Flugs fest.",
+   "ja": "理由のない便は個人旅行として数えます。便のページで設定できます。",
+   "hi": "बिना कारण वाली उड़ानें निजी मानी जाती हैं। उड़ान के पेज पर कारण चुनें।",
+   "zh-Hans": "未设置原因的航班计为个人出行。可在航班页面设置。"
   },
   "Flights you add to Keepsky show here, so a post can say which one it was.": {
    "es": "Aquí aparecen los vuelos que añades a Keepsky, para que la publicación diga cuál fue.",
@@ -3273,6 +3289,14 @@
    "hi": "दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें",
    "zh-Hans": "白天的地球与夜间灯光的图像"
   },
+  "Planes by registration": {
+   "es": "Aviones por matrícula",
+   "fr": "Avions par immatriculation",
+   "de": "Flugzeuge nach Kennzeichen",
+   "ja": "機体記号別の飛行機",
+   "hi": "रजिस्ट्रेशन के अनुसार विमान",
+   "zh-Hans": "按注册号统计的飞机"
+  },
   "Post deleted.": {
    "es": "Publicación eliminada.",
    "fr": "Publication supprimée.",
@@ -3816,6 +3840,14 @@
    "ja": "自分の合計を共有",
    "hi": "मेरे कुल आँकड़े साझा करें",
    "zh-Hans": "分享我的总计"
+  },
+  "Share sticker": {
+   "es": "Compartir pegatina",
+   "fr": "Partager l'autocollant",
+   "de": "Sticker teilen",
+   "ja": "ステッカーを共有",
+   "hi": "स्टिकर साझा करें",
+   "zh-Hans": "分享贴纸"
   },
   "Share trip": {
    "es": "Compartir viaje",
@@ -4384,6 +4416,14 @@
    "ja": "画像を保存できませんでした。もう一度お試しいただくか、共有してください。",
    "hi": "तस्वीर सहेजी नहीं जा सकी। फिर कोशिश करें, या साझा करें।",
    "zh-Hans": "无法存储图片。请重试或直接分享。"
+  },
+  "The picture has no background, so it can lie on a photo or a story.": {
+   "es": "La imagen no tiene fondo, así que puedes ponerla sobre una foto o una historia.",
+   "fr": "L'image n'a pas de fond : vous pouvez la poser sur une photo ou une story.",
+   "de": "Das Bild hat keinen Hintergrund und passt auf ein Foto oder eine Story.",
+   "ja": "背景がないので、写真やストーリーに重ねられます。",
+   "hi": "तस्वीर में कोई बैकग्राउंड नहीं है, इसलिए इसे फ़ोटो या स्टोरी पर रखा जा सकता है।",
+   "zh-Hans": "图片没有背景，可以放在照片或快拍上。"
   },
   "The same flights on your iPhone, tablet and this phone": {
    "es": "Los mismos vuelos en tu iPhone, tu tableta y este teléfono",
@@ -5417,6 +5457,22 @@
    "hi": "इसके ठीक बाद आप उन्हें फ़ॉलो करने लगेंगे।",
    "zh-Hans": "随后就会关注对方。"
   },
+  "You have flown on %@ different planes.": {
+   "es": "Has volado en %@ aviones distintos.",
+   "fr": "Vous avez volé à bord de %@ avions différents.",
+   "de": "Du bist mit %@ verschiedenen Flugzeugen geflogen.",
+   "ja": "%@機の異なる飛行機に搭乗しました。",
+   "hi": "आप %@ अलग-अलग विमानों में उड़े हैं।",
+   "zh-Hans": "您乘坐过%@架不同的飞机。"
+  },
+  "You have flown on %@ plane so far.": {
+   "es": "Hasta ahora has volado en %@ avión.",
+   "fr": "Vous avez volé à bord de %@ avion jusqu'ici.",
+   "de": "Du bist bisher mit %@ Flugzeug geflogen.",
+   "ja": "これまでに%@機に搭乗しました。",
+   "hi": "आप अब तक %@ विमान में उड़े हैं।",
+   "zh-Hans": "到目前为止您乘坐过%@架飞机。"
+  },
   "You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.": {
    "es": "Aún no has abierto Keepsky en %@, así que no hay nada que comparar de este año.",
    "fr": "Vous n'avez pas encore ouvert Keepsky en %@, il n'y a donc rien à comparer pour cette année.",
@@ -5873,6 +5929,14 @@
    "hi": "फ़ीड में आपके रूट, आपकी उड़ी हुई अधिकतम 40 एयरपोर्ट जोड़ियाँ, बिना तारीख या फ़्लाइट नंबर के, सर्वर को भेजता है ताकि उन पर पोस्ट मिल सकें। सर्वर उन्हें सेव नहीं करता। फ़ीड अकाउंट बनने के बाद ऐप आपकी पोस्ट पर नई गतिविधि के लिए भी सर्वर से पूछता है।",
    "zh-Hans": "动态中的“你的航线”会向服务器发送最多 40 对你飞过的机场（不含日期或航班号），以查找相关帖子。服务器不会保存它们。有了动态账号后，App 还会向服务器查询你帖子的新消息。"
   },
+  "Your routes, to put on a photo": {
+   "es": "Tus rutas, para poner sobre una foto",
+   "fr": "Vos itinéraires, à poser sur une photo",
+   "de": "Deine Strecken, für ein Foto",
+   "ja": "写真に重ねられるあなたの路線",
+   "hi": "आपके रूट, फ़ोटो पर लगाने के लिए",
+   "zh-Hans": "您的航线，可放在照片上"
+  },
   "Your time to %@, in minutes": {
    "es": "Tu tiempo hasta %@, en minutos",
    "fr": "Votre temps de trajet vers %@, en minutes",
@@ -5944,6 +6008,14 @@
    "ja": "1年あたり",
    "hi": "प्रति वर्ष",
    "zh-Hans": "每年"
+  },
+  "country": {
+   "es": "país",
+   "fr": "pays",
+   "de": "Land",
+   "ja": "か国",
+   "hi": "देश",
+   "zh-Hans": "个国家"
   },
   "day to go": {
    "es": "día para salir",

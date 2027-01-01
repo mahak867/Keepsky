@@ -435,6 +435,7 @@ Compensation of up to %@%@ for arriving %@ hours or more late.	Compensación de 
 Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	Compensación de hasta %1$@%2$@, salvo que te avisaran con 14 días o más de antelación. Puede ser menor si el vuelo nuevo llega cerca de la hora original.
 Compensation of up to ₹%@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).	Compensación de hasta ₹%@ si te avisaron con menos de 24 horas de antelación (con un tope de tu tarifa básica de ida más el recargo de combustible).
 Complete a flight and you can share a card of your year.	Completa un vuelo y podrás compartir una tarjeta de tu año.
+Complete a flight and you can share a sticker of your routes.	Completa un vuelo y podrás compartir una pegatina de tus rutas.
 Connect	Conectar
 Connect to see your friends.	Conéctate para ver a tus amigos.
 Connect with your friends	Conecta con tus amigos
@@ -475,6 +476,7 @@ Counted from %@ you've landed, as saved on this phone.	Se cuenta a partir de %@ 
 Countries	Países
 Create a sync key	Crear una clave de sincronización
 Create live page	Crear página en directo
+Crew	Tripulación
 Cross the international date line, at 180° longitude.	Cruza la línea internacional de cambio de fecha, a 180° de longitud.
 Crossed %@ times	Cruzado %@ veces
 Crossed once	Cruzado una vez
@@ -659,6 +661,7 @@ Flights by month, all years	Vuelos por mes, todos los años
 Flights less than two days apart go together	Los vuelos con menos de dos días entre sí van juntos
 Flights people share with you by link	Vuelos que otras personas comparten contigo por enlace
 Flights shared with you	Vuelos compartidos contigo
+Flights without a reason count as Personal. Set one on a flight's page.	Los vuelos sin motivo cuentan como personales. Ponlo en la página de un vuelo.
 Flights you add to Keepsky show here, so a post can say which one it was.	Aquí aparecen los vuelos que añades a Keepsky, para que la publicación diga cuál fue.
 Flights, distance and hours	Vuelos, distancia y horas
 Fly farther in a single flight.	Vuela más lejos en un solo vuelo.
@@ -894,6 +897,7 @@ Local time	Hora local
 Long Hauler	Largo recorrido
 Long Way Round	La vuelta larga
 Long haul	Largo radio
+Long layovers	Escalas largas
 Longest flight	Vuelo más largo
 Look at what %@ asks	Mira lo que pide %@
 Look in your calendar	Buscar en tu calendario
@@ -1107,6 +1111,7 @@ People this account follows show here.	Aquí aparecen las personas a las que sig
 People to follow	Personas que seguir
 People who follow this account show here.	Aquí aparecen las personas que siguen esta cuenta.
 People whose flights you follow	Personas cuyos vuelos sigues
+Personal	Personal
 Photo	Foto
 Photo from %@	Foto de %@
 Photograph a boarding pass	Fotografiar una tarjeta de embarque
@@ -1123,6 +1128,7 @@ Pictures of the Earth by day and its lights at night	Imágenes de la Tierra de d
 Places	Lugares
 Plane %@ min late	El avión lleva %@ min de retraso
 Plane spotter at Changi on weekends.	Observadora de aviones en Changi los fines de semana.
+Planes by registration	Aviones por matrícula
 Play	Reproducir
 Please take me to this address by taxi.	Por favor, lléveme a esta dirección.
 Polar	Polar
@@ -1283,6 +1289,7 @@ Share link	Compartir enlace
 Share live page	Compartir página en directo
 Share my totals	Compartir mis totales
 Share picture	Compartir imagen
+Share sticker	Compartir pegatina
 Share trip	Compartir viaje
 Share year card	Compartir tarjeta del año
 Share your flights	Comparte tus vuelos
@@ -1336,6 +1343,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	Sigue
 Stays as it is	Se queda como está
 Stays on this phone. Never shared or posted.	Se queda en este teléfono. Nunca se comparte ni se publica.
 Stays on your own devices. Never shared or posted.	Se queda en tus propios dispositivos. Nunca se comparte ni se publica.
+Sticker	Pegatina
 Stop	Parar
 Stop comparing	Dejar de comparar
 Stop comparing with %@?	¿Dejar de compararte con %@?
@@ -1461,6 +1469,7 @@ The photo and words here aren't saved.	La foto y el texto no se guardan.
 The photo, likes and comments go too.	También se eliminan la foto, los me gusta y los comentarios.
 The picture couldn't be made. Try again.	No se pudo crear la imagen. Inténtalo de nuevo.
 The picture couldn't be saved. Try again, or share it.	No se pudo guardar la imagen. Inténtalo de nuevo o compártela.
+The picture has no background, so it can lie on a photo or a story.	La imagen no tiene fondo, así que puedes ponerla sobre una foto o una historia.
 The planned route	La ruta prevista
 The same flights on your iPhone, tablet and this phone	Los mismos vuelos en tu iPhone, tu tableta y este teléfono
 The server answered %@ (%@).	El servidor respondió %1$@ (%2$@).
@@ -1568,6 +1577,7 @@ Total at the airport	Total en el aeropuerto
 Track it in Keepsky: 	Síguelo en Keepsky: 
 Tracked with Keepsky	Seguido con Keepsky
 Transfer security screening	Control de seguridad en tránsito
+Travel reason	Motivo del viaje
 Travel to %@ (%@) and check in again	Viaja a %@ (%@) y vuelve a facturar
 Trending	Tendencias
 Trip	Viaje
@@ -1668,6 +1678,7 @@ Where the feed lives	Donde vive el feed
 Where you are now	Dónde estás ahora
 Which flight is next?	¿Cuál es tu próximo vuelo?
 Who you follow, who follows you and who you blocked	A quién sigues, quién te sigue y a quién has bloqueado
+Why you fly	Por qué vuelas
 Window seat, always. Logging every flight since 2019.	Ventanilla, siempre. Registro cada vuelo desde 2019.
 Window seat, clouds all the way across.	Asiento de ventanilla y nubes durante todo el trayecto.
 Window shade	Persiana de la ventanilla
@@ -1701,6 +1712,8 @@ You can't report your own posts.	No puedes denunciar tus propias publicaciones.
 You follow as many people as the feed allows.	Ya sigues a todas las personas que permite el feed.
 You follow them right after.	Empiezas a seguir a esa persona justo después.
 You have agreed to these rules.	Ya has aceptado estas normas.
+You have flown on %@ different planes.	Has volado en %@ aviones distintos.
+You have flown on %@ plane so far.	Hasta ahora has volado en %@ avión.
 You haven't blocked anyone.	No has bloqueado a nadie.
 You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	Aún no has abierto Keepsky en %@, así que no hay nada que comparar de este año.
 You haven't posted yet	Aún no has publicado
@@ -1795,6 +1808,7 @@ Your report is anonymous.	Tu denuncia es anónima.
 Your rights	Tus derechos
 Your routes	Tus rutas
 Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	Tus rutas, en el feed, envía al servidor hasta 40 pares de aeropuertos en los que has volado, sin fechas ni números de vuelo, para encontrar publicaciones sobre ellos. El servidor no los guarda. Cuando tienes una cuenta del feed, la app también pregunta al servidor por novedades de tus publicaciones.
+Your routes, to put on a photo	Tus rutas, para poner sobre una foto
 Your time to %@, in minutes	Tu tiempo hasta %@, en minutos
 Your totals in Passport stay free. Premium adds the longer look:	Tus totales en Pasaporte siguen siendo gratis. Premium añade una mirada más amplia:
 Your way to the airport	Tu trayecto al aeropuerto
@@ -1808,11 +1822,15 @@ Zoom out	Alejar
 a month	al mes
 a year	al año
 above the clouds	sobre las nubes
+airborne	en el aire
+and %@ more	y %@ más
 ask the airline about next steps	consulta a la aerolínea los siguientes pasos
 averaging %@	de media %@
 boarding %@	embarque %@
 cancelled	cancelado
 contact the airline to rebook	contacta con la aerolínea para reprogramar
+countries	países
+country	país
 day to go	día para salir
 days to go	días para salir
 delayed	con retraso

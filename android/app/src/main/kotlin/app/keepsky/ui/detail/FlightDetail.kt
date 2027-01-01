@@ -214,7 +214,7 @@ fun FlightPane(
                     Card.Forecast -> ForecastCard(f.forecast, planState, premium)
                     Card.Plane -> PlaneCard(f, now, planState, premium)
                     Card.Timeline -> TimelineCard(f, now)
-                    Card.Yours -> YourDetailsCard(f, { seat, code, notes -> flights.setDetails(f.id, seat, code, notes); device.tap(Device.Tap.Success) })
+                    Card.Yours -> YourDetailsCard(f, { seat, code, notes -> flights.setDetails(f.id, seat, code, notes); device.tap(Device.Tap.Success) }, { flights.setReason(f.id, it); device.tap() })
                     Card.Alerts -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
                         AlertsCard(
                             f.alerts, on = state.settings.alertsOn && device.alertsAllowed.value,

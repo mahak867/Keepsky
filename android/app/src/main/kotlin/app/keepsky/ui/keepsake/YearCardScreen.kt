@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CropPortrait
 import androidx.compose.material.icons.rounded.Gesture
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,6 +76,7 @@ fun Keepsakes(flights: List<Flight>, year: Int?, years: List<Int>, nav: Navigato
     RowGroup(modifier) {
         LinkRow(tr("Year in review"), { nav.open(Screen.YearReview(story)) }, icon = Icons.Rounded.AutoAwesome, detail = tr("Your year in the air"), value = story.toString())
         LinkRow(tr("Year card"), { nav.open(Screen.YearCard(year)) }, icon = Icons.Rounded.CropPortrait, detail = tr("One picture to keep or share"))
+        LinkRow(tr("Sticker"), { nav.open(Screen.Sticker(year)) }, icon = Icons.Rounded.Route, detail = tr("Your routes, to put on a photo"))
         LinkRow(tr("Keepsky Prints"), { nav.open(Screen.Prints) }, icon = Icons.Rounded.Gesture, detail = tr("%@ in your collection", prints))
     }
 }

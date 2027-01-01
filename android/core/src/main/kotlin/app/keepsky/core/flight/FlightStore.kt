@@ -15,6 +15,7 @@ import app.keepsky.core.model.KeepskyJson
 import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
@@ -352,6 +353,8 @@ class FlightStore(
         fun clean(text: String?) = text?.trim()?.ifEmpty { null }
         editFlight(id) { it.copy(seat = clean(seat), bookingCode = clean(bookingCode), notes = clean(notes)) }
     }
+
+    override fun setReason(id: String, reason: TravelReason) = editFlight(id) { it.copy(reason = reason) }
 
     override fun setAlerts(id: String, level: AlertLevel) = editFlight(id) { it.copy(alerts = level) }
 

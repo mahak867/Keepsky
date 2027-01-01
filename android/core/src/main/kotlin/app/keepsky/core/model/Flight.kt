@@ -163,6 +163,14 @@ data class DelayForecast(
 @Serializable
 enum class FlightSource { Live, Manual, Sample }
 
+/** Why you flew. Flights without one count as personal. */
+@Serializable
+enum class TravelReason {
+    Personal, Business, Crew;
+
+    val label: String get() = when (this) { Personal -> tr("Personal"); Business -> tr("Business"); Crew -> tr("Crew") }
+}
+
 /** How much this flight may interrupt you. */
 @Serializable
 enum class AlertLevel { All, Important, Off }
@@ -189,6 +197,7 @@ data class Flight(
     val cabin: String? = null,
     val bookingCode: String? = null,
     val notes: String? = null,
+    val reason: TravelReason? = null,
     val alerts: AlertLevel = AlertLevel.All,
     /** Your own choice about this flight's countdown on the lock screen; null follows the setting. */
     val countdown: Boolean? = null,

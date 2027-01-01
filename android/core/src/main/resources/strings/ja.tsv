@@ -435,6 +435,7 @@ Compensation of up to %@%@ for arriving %@ hours or more late.	%3$@時間以上�
 Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	14日以上前に通知された場合を除き、最大%1$@%2$@の補償。新しい便が元の時刻に近く到着する場合は減額されることがあります。
 Compensation of up to ₹%@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).	通知が24時間前未満の場合、最大₹%@の補償（片道の基本運賃と燃油サーチャージの合計が上限）。
 Complete a flight and you can share a card of your year.	フライトを1回完了すると、あなたの1年のカードを共有できます。
+Complete a flight and you can share a sticker of your routes.	便を終えると、路線のステッカーを共有できます。
 Connect	接続
 Connect to see your friends.	友だちを表示するにはインターネットに接続してください。
 Connect with your friends	友だちとつながろう
@@ -475,6 +476,7 @@ Counted from %@ you've landed, as saved on this phone.	このスマートフォ�
 Countries	国
 Create a sync key	同期キーを作成
 Create live page	ライブページを作成
+Crew	乗務員
 Cross the international date line, at 180° longitude.	経度180°の日付変更線を越えましょう。
 Crossed %@ times	%@ 回通過
 Crossed once	1回通過
@@ -659,6 +661,7 @@ Flights by month, all years	月別フライト数（全期間）
 Flights less than two days apart go together	2日以内に続く便は1つの旅行になります
 Flights people share with you by link	ほかの人がリンクで共有したフライト
 Flights shared with you	共有されたフライト
+Flights without a reason count as Personal. Set one on a flight's page.	理由のない便は個人旅行として数えます。便のページで設定できます。
 Flights you add to Keepsky show here, so a post can say which one it was.	Keepskyに追加したフライトがここに表示され、どの便の投稿かを示せます。
 Flights, distance and hours	フライト数、距離、時間
 Fly farther in a single flight.	1回のフライトでもっと遠くへ。
@@ -894,6 +897,7 @@ Local time	現地時間
 Long Hauler	長距離派
 Long Way Round	遠回りの旅
 Long haul	長距離
+Long layovers	長い乗り継ぎ
 Longest flight	最長フライト
 Look at what %@ asks	%@の依頼を見る
 Look in your calendar	カレンダーを探す
@@ -1107,6 +1111,7 @@ People this account follows show here.	このアカウントがフォローし�
 People to follow	おすすめのユーザー
 People who follow this account show here.	このアカウントをフォローしている人がここに表示されます。
 People whose flights you follow	フライトをフォローしている人
+Personal	個人
 Photo	写真
 Photo from %@	%@の写真
 Photograph a boarding pass	搭乗券を撮影
@@ -1123,6 +1128,7 @@ Pictures of the Earth by day and its lights at night	昼の地球と夜の明か
 Places	訪問先
 Plane %@ min late	機材は%@分遅れ
 Plane spotter at Changi on weekends.	週末はチャンギで飛行機ウォッチング。
+Planes by registration	機体記号別の飛行機
 Play	再生
 Please take me to this address by taxi.	この住所までお願いします。
 Polar	極地
@@ -1283,6 +1289,7 @@ Share link	リンクを共有
 Share live page	ライブページを共有
 Share my totals	自分の合計を共有
 Share picture	画像を共有
+Share sticker	ステッカーを共有
 Share trip	旅行を共有
 Share year card	年間カードを共有
 Share your flights	フライトを共有
@@ -1336,6 +1343,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	乗�
 Stays as it is	そのまま残るもの
 Stays on this phone. Never shared or posted.	このスマートフォンにだけ保存されます。共有も投稿もされません。
 Stays on your own devices. Never shared or posted.	あなたのデバイスにだけ残ります。共有も投稿もされません。
+Sticker	ステッカー
 Stop	停止
 Stop comparing	比較をやめる
 Stop comparing with %@?	%@との比較をやめますか？
@@ -1461,6 +1469,7 @@ The photo and words here aren't saved.	写真と文章は保存されません�
 The photo, likes and comments go too.	写真、いいね、コメントも削除されます。
 The picture couldn't be made. Try again.	画像を作成できませんでした。もう一度お試しください。
 The picture couldn't be saved. Try again, or share it.	画像を保存できませんでした。もう一度お試しいただくか、共有してください。
+The picture has no background, so it can lie on a photo or a story.	背景がないので、写真やストーリーに重ねられます。
 The planned route	予定ルート
 The same flights on your iPhone, tablet and this phone	iPhone、タブレット、この端末で同じフライト
 The server answered %@ (%@).	サーバーの応答: %1$@(%2$@)。
@@ -1568,6 +1577,7 @@ Total at the airport	空港での合計
 Track it in Keepsky: 	Keepskyで追跡：
 Tracked with Keepsky	Keepskyで追跡中
 Transfer security screening	乗り継ぎ保安検査
+Travel reason	旅行の目的
 Travel to %@ (%@) and check in again	%@（%@）へ移動し、再度チェックインしてください
 Trending	トレンド
 Trip	旅行
@@ -1668,6 +1678,7 @@ Where the feed lives	フィードの保存先
 Where you are now	現在地
 Which flight is next?	次のフライトは？
 Who you follow, who follows you and who you blocked	フォロー中の人、フォロワー、ブロックした人
+Why you fly	飛ぶ目的
 Window seat, always. Logging every flight since 2019.	いつも窓側。2019年から全フライトを記録中。
 Window seat, clouds all the way across.	窓側の席、ずっと雲の上でした。
 Window shade	窓のシェード
@@ -1701,6 +1712,8 @@ You can't report your own posts.	自分の投稿は報告できません。
 You follow as many people as the feed allows.	フォローできる人数の上限に達しています。
 You follow them right after.	このあとすぐにフォローします。
 You have agreed to these rules.	これらのルールに同意済みです。
+You have flown on %@ different planes.	%@機の異なる飛行機に搭乗しました。
+You have flown on %@ plane so far.	これまでに%@機に搭乗しました。
 You haven't blocked anyone.	ブロックしている人はいません。
 You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@年はまだKeepskyを開いていないため、今年の比較はありません。
 You haven't posted yet	まだ投稿していません
@@ -1795,6 +1808,7 @@ Your report is anonymous.	報告は匿名です。
 Your rights	あなたの権利
 Your routes	あなたの路線
 Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	フィードの「自分の路線」は、乗ったことのある空港の組み合わせを最大40件、日付や便名なしでサーバーに送り、それに関する投稿を探します。サーバーは保存しません。フィードのアカウントを作ると、アプリは自分の投稿への反応もサーバーに問い合わせます。
+Your routes, to put on a photo	写真に重ねられるあなたの路線
 Your time to %@, in minutes	%@までの所要時間（分）
 Your totals in Passport stay free. Premium adds the longer look:	パスポートの合計はこれからも無料です。Premiumでは、さらに詳しく見られます：
 Your way to the airport	空港までの移動
@@ -1808,11 +1822,15 @@ Zoom out	縮小
 a month	1か月あたり
 a year	1年あたり
 above the clouds	雲の上
+airborne	飛行時間
+and %@ more	ほか%@件
 ask the airline about next steps	今後の対応は航空会社に確認してください
 averaging %@	平均%@
 boarding %@	搭乗%@
 cancelled	欠航
 contact the airline to rebook	航空会社に連絡して振替を手配してください
+countries	国
+country	か国
 day to go	日後に出発
 days to go	日後に出発
 delayed	遅延

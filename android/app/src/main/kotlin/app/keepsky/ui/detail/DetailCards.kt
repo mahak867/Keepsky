@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,6 +48,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.plane.PlaneShape
 import app.keepsky.core.flight.Countdown
 import app.keepsky.core.flight.FlightClock
@@ -66,6 +69,7 @@ import app.keepsky.core.model.PlaneLeg
 import app.keepsky.core.plan.PlanState
 import app.keepsky.core.plan.PremiumFeature
 import app.keepsky.ui.flights.words
+import app.keepsky.ui.kit.ChoiceChip
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.Field
 import app.keepsky.ui.kit.IconTap
@@ -284,9 +288,10 @@ private fun ShareBar(name: String, share: Float, tint: Color) {
     }
 }
 
-/** Your seat, code and notes. They are written to this phone and nowhere else. */
+/** Your seat, code, notes and why you fly. They are written to this phone and nowhere else. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun YourDetailsCard(f: Flight, onSave: (seat: String, code: String, notes: String) -> Unit, modifier: Modifier = Modifier) {
+fun YourDetailsCard(f: Flight, onSave: (seat: String, code: String, notes: String) -> Unit, onReason: (TravelReason) -> Unit, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
     val device = LocalDevice.current
     var editing by rememberSaveable(f.id) { mutableStateOf(false) }
@@ -318,6 +323,12 @@ fun YourDetailsCard(f: Flight, onSave: (seat: String, code: String, notes: Strin
                 }
             }
             f.notes?.let { KeyValue(tr("Notes"), it) }
+        }
+        if (!editing) Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+            Text(tr("Travel reason"), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            FlowRow(Modifier.selectableGroup(), Arrangement.spacedBy(Space.s), Arrangement.spacedBy(Space.s)) {
+                for (r in TravelReason.entries) ChoiceChip(r.label, (f.reason ?: TravelReason.Personal) == r, { onReason(r) })
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Lock, null, Modifier.size(14.dp), tint = c.muted)

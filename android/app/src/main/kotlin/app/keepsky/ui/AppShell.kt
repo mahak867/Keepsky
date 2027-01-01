@@ -80,6 +80,7 @@ import app.keepsky.ui.keepsake.LocalFlightOpener
 import app.keepsky.ui.keepsake.PassScreen
 import app.keepsky.ui.keepsake.PrintScreen
 import app.keepsky.ui.keepsake.PrintsScreen
+import app.keepsky.ui.keepsake.StickerScreen
 import app.keepsky.ui.keepsake.YearCardScreen
 import app.keepsky.ui.keepsake.YearReviewScreen
 import app.keepsky.ui.keepsake.rememberFlightOpener
@@ -338,6 +339,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Prints -> PrintsScreen(flights = flights, nav = nav)
         is Screen.YearReview -> YearReviewScreen(year = screen.year, flights = flights, nav = nav)
         is Screen.YearCard -> YearCardScreen(year = screen.year, flights = flights, nav = nav)
+        is Screen.Sticker -> StickerScreen(screen.year, flights, nav)
         is Screen.Live -> LivePageScreen(id = screen.id, flights = flights, nav = nav)
         is Screen.Follow -> FollowScreen(link = screen.link, flights = flights, nav = nav)
         Screen.FriendFlights -> FriendFlightsScreen(flights = flights, nav = nav)

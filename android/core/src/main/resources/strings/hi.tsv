@@ -435,6 +435,7 @@ Compensation of up to %@%@ for arriving %@ hours or more late.	%3$@ घंटे
 Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	%1$@%2$@ तक का मुआवज़ा, जब तक आपको 14 या ज़्यादा दिन पहले न बताया गया हो। अगर नई फ़्लाइट मूल समय के करीब पहुँचाए, तो यह कम हो सकता है।
 Compensation of up to ₹%@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).	अगर आपको 24 घंटे से कम पहले बताया गया, तो ₹%@ तक का मुआवज़ा (आपके एकतरफ़ा बेसिक किराए और फ़्यूल चार्ज तक सीमित)।
 Complete a flight and you can share a card of your year.	एक उड़ान पूरी करें और आप अपने साल का कार्ड शेयर कर सकेंगे।
+Complete a flight and you can share a sticker of your routes.	एक उड़ान पूरी करें और आप अपने रूट का स्टिकर साझा कर सकेंगे।
 Connect	कनेक्ट करें
 Connect to see your friends.	अपने मित्रों को देखने के लिए इंटरनेट से कनेक्ट करें।
 Connect with your friends	अपने मित्रों से जुड़ें
@@ -475,6 +476,7 @@ Counted from %@ you've landed, as saved on this phone.	इस फ़ोन प�
 Countries	देश
 Create a sync key	सिंक कुंजी बनाएँ
 Create live page	लाइव पेज बनाएँ
+Crew	क्रू
 Cross the international date line, at 180° longitude.	180° देशांतर पर अंतरराष्ट्रीय तिथि रेखा पार करें।
 Crossed %@ times	%@ बार पार
 Crossed once	एक बार पार
@@ -659,6 +661,7 @@ Flights by month, all years	महीने के हिसाब से उड
 Flights less than two days apart go together	दो दिन से कम अंतर वाली उड़ानें साथ रखी जाती हैं
 Flights people share with you by link	लिंक से आपके साथ साझा की गई उड़ानें
 Flights shared with you	आपके साथ साझा की गई उड़ानें
+Flights without a reason count as Personal. Set one on a flight's page.	बिना कारण वाली उड़ानें निजी मानी जाती हैं। उड़ान के पेज पर कारण चुनें।
 Flights you add to Keepsky show here, so a post can say which one it was.	Keepsky में जोड़ी गई उड़ानें यहाँ दिखती हैं, ताकि पोस्ट बता सके कि कौन सी थी।
 Flights, distance and hours	उड़ानें, दूरी और घंटे
 Fly farther in a single flight.	एक ही उड़ान में और दूर जाएँ।
@@ -894,6 +897,7 @@ Local time	स्थानीय समय
 Long Hauler	लंबी दूरी
 Long Way Round	लंबा चक्कर
 Long haul	लंबी दूरी
+Long layovers	लंबे लेओवर
 Longest flight	सबसे लंबी उड़ान
 Look at what %@ asks	देखें %@ क्या पूछ रहे हैं
 Look in your calendar	अपने कैलेंडर में खोजें
@@ -1107,6 +1111,7 @@ People this account follows show here.	यह खाता जिन्हें
 People to follow	फ़ॉलो करने लायक लोग
 People who follow this account show here.	इस खाते को फ़ॉलो करने वाले यहाँ दिखते हैं।
 People whose flights you follow	जिनकी उड़ानें आप फ़ॉलो करते हैं
+Personal	निजी
 Photo	फ़ोटो
 Photo from %@	%@ की फ़ोटो
 Photograph a boarding pass	बोर्डिंग पास की फ़ोटो लें
@@ -1123,6 +1128,7 @@ Pictures of the Earth by day and its lights at night	दिन में पृ�
 Places	जगहें
 Plane %@ min late	विमान %@ मिनट देरी से
 Plane spotter at Changi on weekends.	सप्ताहांत में चांगी पर विमान देखती हूँ।
+Planes by registration	रजिस्ट्रेशन के अनुसार विमान
 Play	चलाएँ
 Please take me to this address by taxi.	कृपया मुझे टैक्सी से इस पते पर ले चलिए।
 Polar	ध्रुवीय
@@ -1283,6 +1289,7 @@ Share link	लिंक साझा करें
 Share live page	लाइव पेज साझा करें
 Share my totals	मेरे कुल आँकड़े साझा करें
 Share picture	तस्वीर शेयर करें
+Share sticker	स्टिकर साझा करें
 Share trip	यात्रा साझा करें
 Share year card	साल का कार्ड शेयर करें
 Share your flights	अपनी उड़ानें साझा करें
@@ -1336,6 +1343,7 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	क�
 Stays as it is	जैसा है वैसा रहेगा
 Stays on this phone. Never shared or posted.	इसी फ़ोन पर रहता है। कभी साझा या पोस्ट नहीं होता।
 Stays on your own devices. Never shared or posted.	सिर्फ़ आपके अपने डिवाइस पर रहता है। कभी साझा या पोस्ट नहीं होता।
+Sticker	स्टिकर
 Stop	रोकें
 Stop comparing	तुलना बंद करें
 Stop comparing with %@?	%@ से तुलना बंद करें?
@@ -1461,6 +1469,7 @@ The photo and words here aren't saved.	यहाँ की फ़ोटो औ�
 The photo, likes and comments go too.	फ़ोटो, लाइक और टिप्पणियाँ भी हट जाएँगी।
 The picture couldn't be made. Try again.	तस्वीर नहीं बन सकी। फिर कोशिश करें।
 The picture couldn't be saved. Try again, or share it.	तस्वीर सहेजी नहीं जा सकी। फिर कोशिश करें, या साझा करें।
+The picture has no background, so it can lie on a photo or a story.	तस्वीर में कोई बैकग्राउंड नहीं है, इसलिए इसे फ़ोटो या स्टोरी पर रखा जा सकता है।
 The planned route	तय रास्ता
 The same flights on your iPhone, tablet and this phone	आपके iPhone, टैबलेट और इस फ़ोन पर वही उड़ानें
 The server answered %@ (%@).	सर्वर ने %1$@ (%2$@) जवाब दिया।
@@ -1568,6 +1577,7 @@ Total at the airport	हवाई अड्डे पर कुल
 Track it in Keepsky: 	Keepsky में ट्रैक करें: 
 Tracked with Keepsky	Keepsky से ट्रैक किया गया
 Transfer security screening	ट्रांज़िट सुरक्षा जाँच
+Travel reason	यात्रा का कारण
 Travel to %@ (%@) and check in again	%@ (%@) जाएँ और दोबारा चेक-इन करें
 Trending	ट्रेंडिंग
 Trip	यात्रा
@@ -1668,6 +1678,7 @@ Where the feed lives	जहाँ फ़ीड रहती है
 Where you are now	आप अभी कहाँ हैं
 Which flight is next?	अगली उड़ान कौन सी है?
 Who you follow, who follows you and who you blocked	आप किसे फ़ॉलो करते हैं, कौन आपको फ़ॉलो करता है और आपने किसे ब्लॉक किया
+Why you fly	आप क्यों उड़ान भरते हैं
 Window seat, always. Logging every flight since 2019.	हमेशा खिड़की वाली सीट। 2019 से हर उड़ान दर्ज कर रही हूँ।
 Window seat, clouds all the way across.	खिड़की वाली सीट, पूरे रास्ते बादल।
 Window shade	खिड़की का शेड
@@ -1701,6 +1712,8 @@ You can't report your own posts.	आप अपनी ही पोस्ट क�
 You follow as many people as the feed allows.	आप उतने लोगों को फ़ॉलो कर रहे हैं जितने की फ़ीड अनुमति देती है।
 You follow them right after.	इसके ठीक बाद आप उन्हें फ़ॉलो करने लगेंगे।
 You have agreed to these rules.	आप इन नियमों से सहमत हो चुके हैं।
+You have flown on %@ different planes.	आप %@ अलग-अलग विमानों में उड़े हैं।
+You have flown on %@ plane so far.	आप अब तक %@ विमान में उड़े हैं।
 You haven't blocked anyone.	आपने किसी को ब्लॉक नहीं किया है।
 You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	आपने %@ में अभी Keepsky नहीं खोला, इसलिए इस साल के लिए तुलना करने को कुछ नहीं है।
 You haven't posted yet	आपने अभी कुछ पोस्ट नहीं किया
@@ -1795,6 +1808,7 @@ Your report is anonymous.	आपकी रिपोर्ट गुमनाम 
 Your rights	आपके अधिकार
 Your routes	आपके रूट
 Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	फ़ीड में आपके रूट, आपकी उड़ी हुई अधिकतम 40 एयरपोर्ट जोड़ियाँ, बिना तारीख या फ़्लाइट नंबर के, सर्वर को भेजता है ताकि उन पर पोस्ट मिल सकें। सर्वर उन्हें सेव नहीं करता। फ़ीड अकाउंट बनने के बाद ऐप आपकी पोस्ट पर नई गतिविधि के लिए भी सर्वर से पूछता है।
+Your routes, to put on a photo	आपके रूट, फ़ोटो पर लगाने के लिए
 Your time to %@, in minutes	%@ तक आपका समय, मिनटों में
 Your totals in Passport stay free. Premium adds the longer look:	पासपोर्ट में आपके कुल आँकड़े मुफ़्त रहेंगे। Premium और गहराई से दिखाता है:
 Your way to the airport	हवाई अड्डे तक आपका रास्ता
@@ -1808,11 +1822,15 @@ Zoom out	ज़ूम आउट करें
 a month	प्रति माह
 a year	प्रति वर्ष
 above the clouds	बादलों के ऊपर
+airborne	हवा में
+and %@ more	और %@
 ask the airline about next steps	आगे के कदम के लिए एयरलाइन से पूछें
 averaging %@	औसतन %@
 boarding %@	बोर्डिंग %@
 cancelled	रद्द
 contact the airline to rebook	दोबारा बुकिंग के लिए एयरलाइन से संपर्क करें
+countries	देश
+country	देश
 day to go	दिन बाकी
 days to go	दिन बाकी
 delayed	देरी से

@@ -8,6 +8,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import app.keepsky.core.model.TravelReason
+import app.keepsky.core.model.Flight
+import java.time.Duration
 import org.junit.Test
 
 class LogbookTest {
@@ -63,5 +66,19 @@ class LogbookTest {
         assertTrue(only.isSample)
         assertEquals(1, only.count)
         assertEquals(0, Logbook.of(emptyList(), now).count)
+    }
+
+    @Test fun countsLongWaitsPlanesAndReasons() {
+        val a = flight(from = LHR, to = JFK).copy(reason = TravelReason.Business, aircraft = Aircraft("g-abcd", null, "Boeing 777"))
+        fun after(f: Flight, wait: Duration) = flight(from = JFK, to = BOS).let { b ->
+            val shift = Duration.between(b.departure.scheduled, f.arrival.best + wait)
+            b.copy(departure = b.departure.copy(scheduled = b.departure.scheduled + shift), arrival = b.arrival.copy(scheduled = b.arrival.scheduled + shift), aircraft = Aircraft("G-ABCD", null, "Boeing 777"))
+        }
+        fun book(wait: Duration) = Logbook.of(listOf(a, after(a, wait)), T0 + Duration.ofDays(9))
+        assertEquals(listOf("JFK" to Duration.ofHours(11)), book(Duration.ofHours(11)).layovers.map { it.airport.code to it.wait })
+        assertEquals("an ordinary connection", 0, book(Duration.ofHours(3)).layovers.size)
+        assertEquals("a stay", 0, book(Duration.ofHours(30)).layovers.size)
+        assertEquals("one plane however it is written", listOf("G-ABCD" to 2), book(Duration.ofHours(3)).planes.map { it.name to it.count })
+        assertEquals("without a reason it is personal", listOf(1, 1, 0), book(Duration.ofHours(3)).reasons.map { it.count })
     }
 }
