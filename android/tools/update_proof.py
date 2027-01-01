@@ -41,7 +41,7 @@ def shot(name):
 def screen():
     for _ in range(8):
         sh("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml", timeout=60)
-        text = adb("exec-out", "cat", "/sdcard/ui.xml")
+        text = adb("exec-out", "cat", "/sdcard/ui.xml").replace("\u2019", "'")
         if "<hierarchy" in text:
             # A slow emulator's own launcher stalls now and then, and says so over everything else.
             if "isn't responding" in text:
@@ -57,7 +57,7 @@ def screen():
 def find(words, exact=False, tries=20):
     for _ in range(tries):
         for text, box, _ in screen():
-            if (text == words) if exact else (words.lower() in text.lower()): return box
+            if (text.lower() == words.lower()) if exact else (words.lower() in text.lower()): return box
         time.sleep(1)
     return None
 
@@ -99,10 +99,10 @@ def wait_version(code, seconds=120, helping=True):
         if version() == code: return True
         if helping:
             texts = [t for t, _, _ in screen()]
-            for question, answer in (("allow from this source", "Allow from this source"), ("isn't allowed to install", "Settings"), ("not allowed to install", "Settings"), ("do you want to update this app", "Update")):
+            for question, answer in (("allow from this source", "Allow from this source"), ("isn't allowed to install", "Settings"), ("not allowed to install", "Settings"), ("update this app", "Update"), ("update this app", "Update anyway")):
                 if any(question in t.lower() for t in texts):
                     if question not in seen: seen.append(question); shot(f"asked-{len(seen)}")
-                    tap(answer, tries=2, must=False)
+                    tap(answer, exact=True, tries=1, must=False)
                     if question == "allow from this source": sh("input keyevent BACK")
         time.sleep(1)
     return False
