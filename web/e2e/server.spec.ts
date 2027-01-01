@@ -160,3 +160,10 @@ test("two people connect with a link, compare after both say yes, and stop", asy
   await expect(other.getByText(/km/)).toHaveCount(0);
   expect(await other.evaluate(async (id) => (await fetch(`/v1/social/friends/${id}/compare`)).status, new URL(other.url()).pathname.split("/").pop())).toBe(404);
 });
+
+test("pages ask Cloudflare not to add anything to them, and other files keep their own caching", async ({ request }) => {
+  for (const path of ["/", "/early-access", "/early-access-list", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
+    expect((await request.get(path)).headers()["cache-control"], path).toBe("public, max-age=0, must-revalidate, no-transform");
+  const script = (await (await request.get("/")).text()).match(/\/assets\/[^"]+\.js/)![0];
+  expect((await request.get(script)).headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
+});
