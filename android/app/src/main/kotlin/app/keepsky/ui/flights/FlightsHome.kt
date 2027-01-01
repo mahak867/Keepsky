@@ -94,6 +94,7 @@ import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.share.friendsAhead
 import app.keepsky.ui.share.shareMessage
 import app.keepsky.ui.theme.Keepsky
+import app.keepsky.ui.travel.AirportsRow
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
@@ -243,6 +244,7 @@ private fun FlightList(
 
         val trips = Trip.all(state.flights, state.settings.trips).filter { it.legs.size > 1 && !it.isPast(now) }
         if (trips.isNotEmpty()) item(key = "trips") { TripRows(trips.take(3), Modifier.padding(top = Space.m)) { nav.open(Screen.Trip(it.id)) } }
+        item(key = "airports") { AirportsRow(state, now, Modifier.padding(top = Space.m)) { nav.open(Screen.Airports) } }
 
         for (day in home.days) flightGroup(day.key, day.title, day.flights, now, actions, known, selected, home.connections)
         friends(state, now, actions, known, selected, nav)

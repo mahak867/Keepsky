@@ -1121,6 +1121,14 @@
    "hi": "ग्लोब पर तटरेखाएँ, सार्वजनिक डोमेन",
    "zh-Hans": "地球仪上的海岸线，公有领域"
   },
+  "Code, city or name": {
+   "es": "Código, ciudad o nombre",
+   "fr": "Code, ville ou nom",
+   "de": "Code, Stadt oder Name",
+   "ja": "コード、都市、名前",
+   "hi": "कोड, शहर या नाम",
+   "zh-Hans": "代码、城市或名称"
+  },
   "Coming from %@": {
    "es": "Viene de %@",
    "fr": "En provenance de %@",
@@ -1384,6 +1392,14 @@
    "ja": "サーバから削除されるもの",
    "hi": "सर्वर से हटाया जाएगा",
    "zh-Hans": "将从服务器删除"
+  },
+  "Departures appear here once flight lookups are on.": {
+   "es": "Las salidas aparecerán aquí cuando se active la búsqueda de vuelos.",
+   "fr": "Les départs s'afficheront ici une fois la recherche de vols activée.",
+   "de": "Abflüge erscheinen hier, sobald die Flugsuche an ist.",
+   "ja": "便の検索が使えるようになると、出発便がここに表示されます。",
+   "hi": "उड़ान खोज चालू होने पर प्रस्थान यहाँ दिखेंगे।",
+   "zh-Hans": "开启航班查询后，出发航班会显示在这里。"
   },
   "Detailed statistics": {
    "es": "Estadísticas detalladas",
@@ -2329,6 +2345,14 @@
    "hi": "जब तक आप सूचनाओं की अनुमति नहीं देते, Keepsky आपको देरी, गेट बदलने या बोर्डिंग के बारे में चेतावनी नहीं दे सकता।",
    "zh-Hans": "在你允许通知之前，Keepsky 无法就延误、登机口变更或登机向你发出提醒。"
   },
+  "Keepsky doesn't know this airport.": {
+   "es": "Keepsky no conoce este aeropuerto.",
+   "fr": "Keepsky ne connaît pas cet aéroport.",
+   "de": "Keepsky kennt diesen Flughafen nicht.",
+   "ja": "Keepskyはこの空港を認識できません。",
+   "hi": "Keepsky इस हवाई अड्डे को नहीं जानता।",
+   "zh-Hans": "Keepsky 不认识这个机场。"
+  },
   "Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.": {
    "es": "Keepsky no tiene anuncios, análisis, rastreo ni inicio de sesión. Tus vuelos se quedan en tu dispositivo. La app se conecta a servicios públicos de meteorología para mostrar datos en vivo, y a un servidor de Keepsky para consultar vuelos y para la sincronización, las páginas en vivo y el feed de vuelos.",
    "fr": "Keepsky n'a ni publicité, ni statistiques d'usage, ni pistage, ni connexion. Vos vols restent sur votre appareil. L'app contacte des services publics de météo pour afficher des données en direct, et un serveur Keepsky pour rechercher des vols et pour la synchronisation, les pages en direct et le fil des vols.",
@@ -2761,6 +2785,14 @@
    "hi": "अगला महीना",
    "zh-Hans": "下个月"
   },
+  "No airport matches “%@”.": {
+   "es": "Ningún aeropuerto coincide con «%@».",
+   "fr": "Aucun aéroport ne correspond à « %@ ».",
+   "de": "Kein Flughafen passt zu „%@“.",
+   "ja": "「%@」に一致する空港はありません。",
+   "hi": "“%@” से कोई हवाई अड्डा नहीं मिला।",
+   "zh-Hans": "没有与“%@”匹配的机场。"
+  },
   "No date": {
    "es": "Sin fecha",
    "fr": "Pas de date",
@@ -2808,6 +2840,14 @@
    "ja": "現在、%@の予報はありません。",
    "hi": "अभी %@ का पूर्वानुमान नहीं है।",
    "zh-Hans": "目前没有%@的预报。"
+  },
+  "No report yet": {
+   "es": "Aún sin informe",
+   "fr": "Pas encore de bulletin",
+   "de": "Noch kein Bericht",
+   "ja": "まだ報告がありません",
+   "hi": "अभी कोई रिपोर्ट नहीं",
+   "zh-Hans": "暂无报告"
   },
   "No thanks": {
    "es": "No, gracias",
@@ -2896,6 +2936,14 @@
    "ja": "まだ同期していません",
    "hi": "अभी तक सिंक नहीं हुआ",
    "zh-Hans": "尚未同步"
+  },
+  "Nothing leaves in the next %@ hours.": {
+   "es": "No sale nada en las próximas %@ horas.",
+   "fr": "Aucun départ dans les %@ prochaines heures.",
+   "de": "In den nächsten %@ Stunden geht kein Flug ab.",
+   "ja": "今後%@時間に出発する便はありません。",
+   "hi": "अगले %@ घंटों में कोई उड़ान नहीं जाती।",
+   "zh-Hans": "未来%@小时内没有出发航班。"
   },
   "Nothing to count yet": {
    "es": "Aún no hay nada que contar",
@@ -3072,6 +3120,14 @@
    "ja": "別のファイルを開く",
    "hi": "दूसरी फ़ाइल खोलें",
    "zh-Hans": "打开其他文件"
+  },
+  "Open in maps": {
+   "es": "Abrir en mapas",
+   "fr": "Ouvrir dans les cartes",
+   "de": "In Karten öffnen",
+   "ja": "地図で開く",
+   "hi": "मैप में खोलें",
+   "zh-Hans": "在地图中打开"
   },
   "Open the post": {
    "es": "Abrir la publicación",
@@ -3473,6 +3529,14 @@
    "hi": "ख़रीदारी बहाल करें",
    "zh-Hans": "恢复购买"
   },
+  "Right now": {
+   "es": "Ahora mismo",
+   "fr": "En ce moment",
+   "de": "Gerade jetzt",
+   "ja": "現在",
+   "hi": "अभी",
+   "zh-Hans": "现在"
+  },
   "Rings before an early flight, for the alarms you set.": {
    "es": "Suena antes de un vuelo temprano, para las alarmas que pongas.",
    "fr": "Sonne avant un vol matinal, pour les alarmes que vous réglez.",
@@ -3801,6 +3865,14 @@
    "hi": "कोड दिखाएँ",
    "zh-Hans": "显示代码"
   },
+  "Show departures": {
+   "es": "Mostrar salidas",
+   "fr": "Afficher les départs",
+   "de": "Abflüge anzeigen",
+   "ja": "出発便を表示",
+   "hi": "प्रस्थान दिखाएँ",
+   "zh-Hans": "显示出发航班"
+  },
   "Show every post": {
    "es": "Mostrar todas las publicaciones",
    "fr": "Afficher toutes les publications",
@@ -3864,6 +3936,14 @@
    "ja": "ここで分ける",
    "hi": "यहाँ से अलग करें",
    "zh-Hans": "在此拆分"
+  },
+  "Star %@": {
+   "es": "Marcar %@ con estrella",
+   "fr": "Ajouter une étoile à %@",
+   "de": "%@ mit Stern markieren",
+   "ja": "%@に星を付ける",
+   "hi": "%@ पर स्टार लगाएँ",
+   "zh-Hans": "为 %@ 加星标"
   },
   "Starting a comparison is part of Keepsky Premium.": {
    "es": "Iniciar una comparación forma parte de Keepsky Premium.",
@@ -3976,6 +4056,14 @@
    "ja": "取り消しますか？",
    "hi": "वापस लें?",
    "zh-Hans": "撤回？"
+  },
+  "Take the star off %@": {
+   "es": "Quitar la estrella de %@",
+   "fr": "Retirer l'étoile de %@",
+   "de": "Stern von %@ entfernen",
+   "ja": "%@の星を外す",
+   "hi": "%@ से स्टार हटाएँ",
+   "zh-Hans": "取消 %@ 的星标"
   },
   "Terminal %@, gate %@": {
    "es": "Terminal %@, puerta %@",
@@ -4096,6 +4184,14 @@
    "ja": "それは自分のコードです。友だちに送ってください。",
    "hi": "यह आपका अपना कोड है। इसे किसी मित्र को भेजें।",
    "zh-Hans": "这是你自己的代码。请发给好友。"
+  },
+  "The FAA didn't answer. That is not the same as no delays.": {
+   "es": "La FAA no respondió. Eso no significa que no haya retrasos.",
+   "fr": "La FAA n'a pas répondu. Cela ne veut pas dire qu'il n'y a aucun retard.",
+   "de": "Die FAA hat nicht geantwortet. Das heißt nicht, dass es keine Verspätungen gibt.",
+   "ja": "FAAから応答がありません。遅延がないという意味ではありません。",
+   "hi": "FAA ने जवाब नहीं दिया। इसका मतलब यह नहीं कि कोई देरी नहीं है।",
+   "zh-Hans": "FAA 没有回应。这并不表示没有延误。"
   },
   "The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.": {
    "es": "La dirección se queda en este teléfono y se muestra como la escribiste. Las frases las tradujo un ordenador.",
@@ -4224,6 +4320,14 @@
    "ja": "二人とも訪れた国の名前",
    "hi": "उन देशों के नाम जहाँ आप दोनों गए हैं",
    "zh-Hans": "你们都飞过的国家名称"
+  },
+  "The next 30 hours": {
+   "es": "Las próximas 30 horas",
+   "fr": "Les 30 prochaines heures",
+   "de": "Die nächsten 30 Stunden",
+   "ja": "これから30時間",
+   "hi": "अगले 30 घंटे",
+   "zh-Hans": "未来30小时"
   },
   "The one this widget followed is gone from your list.": {
    "es": "El que seguía este widget ya no está en tu lista.",
@@ -5001,6 +5105,14 @@
    "hi": "मौसम डेटा: %@",
    "zh-Hans": "天气数据来自%@"
   },
+  "Weather is fine": {
+   "es": "Buen tiempo",
+   "fr": "Météo favorable",
+   "de": "Wetter ist gut",
+   "ja": "天気は良好",
+   "hi": "मौसम ठीक है",
+   "zh-Hans": "天气良好"
+  },
   "Weather reports and forecasts for airports, public domain": {
    "es": "Informes y pronósticos del tiempo para aeropuertos, dominio público",
    "fr": "Bulletins et prévisions météo des aéroports, domaine public",
@@ -5009,6 +5121,14 @@
    "hi": "हवाई अड्डों की मौसम रिपोर्ट और पूर्वानुमान, सार्वजनिक डोमेन",
    "zh-Hans": "机场天气报告和预报，公有领域"
   },
+  "Weather, delays and departures": {
+   "es": "Tiempo, retrasos y salidas",
+   "fr": "Météo, retards et départs",
+   "de": "Wetter, Verspätungen und Abflüge",
+   "ja": "天気、遅延、出発便",
+   "hi": "मौसम, देरी और प्रस्थान",
+   "zh-Hans": "天气、延误和出发航班"
+  },
   "What changed": {
    "es": "Qué ha cambiado",
    "fr": "Ce qui a changé",
@@ -5016,6 +5136,14 @@
    "ja": "変更点",
    "hi": "क्या बदला",
    "zh-Hans": "变更内容"
+  },
+  "What leaves %@ in the next %@ hours, with gates and delays.": {
+   "es": "Lo que sale de %@ en las próximas %@ horas, con puertas y retrasos.",
+   "fr": "Les départs de %@ dans les %@ prochaines heures, avec portes et retards.",
+   "de": "Was %@ in den nächsten %@ Stunden verlässt, mit Gates und Verspätungen.",
+   "ja": "%@を今後%@時間に出発する便と、ゲート、遅延。",
+   "hi": "%@ से अगले %@ घंटों में जाने वाली उड़ानें, गेट और देरी के साथ।",
+   "zh-Hans": "%@ 未来%@小时内的出发航班，含登机口和延误。"
   },
   "What the server learns": {
    "es": "Qué sabe el servidor",

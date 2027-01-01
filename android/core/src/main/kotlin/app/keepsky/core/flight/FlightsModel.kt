@@ -41,6 +41,8 @@ data class Settings(
     /** Where you stay, as typed for the taxi, by flight. Never leaves the phone. */
     val addresses: Map<String, String> = emptyMap(),
     val trips: TripEdits = TripEdits(),
+    /** Airports you starred, by code, in the order you did. */
+    val airports: List<String> = emptyList(),
     /** When each flight's wake-up alarm is set to ring, by flight. */
     val wakes: Map<String, Long> = emptyMap(),
     /** Minutes you need between waking up and leaving. */
@@ -116,6 +118,11 @@ sealed interface LookupResult {
     data class Failed(val problem: FlightProblem) : LookupResult
 }
 
+sealed interface BoardAnswer {
+    data class Found(val rows: List<BoardRow>) : BoardAnswer
+    data class Failed(val problem: FlightProblem) : BoardAnswer
+}
+
 /** Everything the flight screens read and do. `FlightStore` is the real one. */
 interface FlightsModel {
     val state: StateFlow<FlightsState>
@@ -127,6 +134,8 @@ interface FlightsModel {
     fun add(flight: Flight): String
     /** Other nonstop flights to the same place soon. Costs one request on the reader's key, so only when they ask. */
     suspend fun alternates(id: String): AlternateFlights.Answer
+    /** What leaves [airport] in the next hours. Costs one lookup, so only when they ask. */
+    suspend fun board(airport: Airport): BoardAnswer
     /** Adds the ones that aren't in the list yet, and leaves the others as they are. Gives how many were new. */
     fun addAll(flights: List<Flight>): Int
     fun addManual(input: ManualFlight): FlightProblem?

@@ -27,6 +27,8 @@ sealed class Screen(val key: String) {
     data class People(val id: String, val followers: Boolean) : Screen("people/$id/$followers")
     data object EditProfile : Screen("edit-profile")
     data object Activity : Screen("activity")
+    data object Airports : Screen("airports")
+    data class AirportPage(val code: String) : Screen("airport/$code")
     data object Settings : Screen("settings")
     data object FlightData : Screen("settings/data")
     data object Alerts : Screen("settings/alerts")
@@ -75,6 +77,8 @@ sealed class Screen(val key: String) {
                 "edit" -> EditFlight(p.getOrNull(1) ?: return null)
                 "trip" -> Trip(p.getOrNull(1) ?: return null)
                 "add" -> AddFlight
+                "airports" -> Airports
+                "airport" -> AirportPage(p.getOrNull(1) ?: return null)
                 "import" -> ImportFlights
                 "post" -> Post(p.getOrNull(1) ?: return null)
                 "compose" -> NewPost(p.getOrNull(1)?.ifEmpty { null })

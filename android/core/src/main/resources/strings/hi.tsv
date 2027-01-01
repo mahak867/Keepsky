@@ -419,6 +419,7 @@ Cloudy	बादल
 Coast to coast, window seat.	एक तट से दूसरे तट तक, खिड़की वाली सीट।
 Coastlines on the globe, public domain	ग्लोब पर तटरेखाएँ, सार्वजनिक डोमेन
 Code from the other device	दूसरे डिवाइस का कोड
+Code, city or name	कोड, शहर या नाम
 Collect bags, customs, and recheck	सामान लेना, कस्टम और दोबारा चेक-इन
 Coming from %@	%@ से आ रहा है
 Comments	टिप्पणियाँ
@@ -528,6 +529,8 @@ Departure moved %@ min earlier, now %@	प्रस्थान %1$@ मिन�
 Departure moved %@ min later, now %@	प्रस्थान %1$@ मिनट देरी से हो गया, अब %2$@
 Departure terminal	प्रस्थान टर्मिनल
 Departure terminal changed to %@	प्रस्थान टर्मिनल बदलकर %@ हुआ
+Departures	प्रस्थान
+Departures appear here once flight lookups are on.	उड़ान खोज चालू होने पर प्रस्थान यहाँ दिखेंगे।
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	आप कहाँ रहते हैं, इसके आधार पर आपको अपना डेटा देखने, सुधारने या हटवाने, या उसके इस्तेमाल पर आपत्ति करने का अधिकार हो सकता है। ज़्यादातर डेटा आपके डिवाइस पर और आपके हाथ में है। सर्वर पर मौजूद किसी भी चीज़ के लिए ऐप के हटाने वाले विकल्प इस्तेमाल करें या नीचे दिए पते पर लिखें; 30 दिन के भीतर जवाब मिलेगा। आप अपने स्थानीय डेटा संरक्षण प्राधिकरण से शिकायत भी कर सकते हैं।
 Desk %@	डेस्क %@
 Detailed statistics	विस्तृत आँकड़े
@@ -618,6 +621,7 @@ Feed rules	फ़ीड के नियम
 Fifteen hours, and every one of them worth it.	पंद्रह घंटे, और हर एक घंटा क़ीमती।
 Find %@ check-in	%@ चेक-इन खोजें
 Find a flight	उड़ान खोजें
+Find an airport	हवाई अड्डा खोजें
 Find flight	उड़ान खोजें
 Find flights	उड़ानें खोजें
 Find other flights	दूसरी फ़्लाइट खोजें
@@ -812,6 +816,7 @@ Keepsky can't look flights up right now. You can enter the times from your ticke
 Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky आपका कैलेंडर नहीं देख सकता। आप फ़ोन की सेटिंग में अनुमतियाँ के तहत इसकी अनुमति दे सकते हैं।
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	जब तक आप सूचनाओं की अनुमति नहीं देते, Keepsky आपको देरी, गेट बदलने या बोर्डिंग के बारे में चेतावनी नहीं दे सकता।
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky फ़्लाइट-डेटा सेवा तक नहीं पहुँच सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।
+Keepsky doesn't know this airport.	Keepsky इस हवाई अड्डे को नहीं जानता।
 Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepsky में कोई विज्ञापन, एनालिटिक्स, ट्रैकिंग या साइन-इन नहीं है। आपकी फ़्लाइट्स आपके डिवाइस पर रहती हैं। लाइव डेटा दिखाने के लिए ऐप सार्वजनिक मौसम सेवाओं से जुड़ता है, और फ़्लाइट खोजने, सिंक, लाइव पेज और फ़्लाइट फ़ीड के लिए Keepsky सर्वर से।
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky ने इस महीने की उड़ान खोजें पूरी कर ली हैं। वे %@ को फिर से शुरू होंगी। तब तक अपने टिकट से समय लिखें।
 Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepsky 13 साल से कम उम्र के बच्चों के लिए नहीं बना है, और 13 साल से कम उम्र का कोई भी फ़्लाइट फ़ीड इस्तेमाल न करे। अगर आपको लगता है कि किसी बच्चे ने फ़ीड पर पोस्ट किया है, तो नीचे दिए पते पर लिखें और वह खाता हटा दिया जाएगा।
@@ -885,6 +890,7 @@ Loading the comparison	तुलना लोड हो रही है
 Loading the forecast…	पूर्वानुमान लोड हो रहा है…
 Loading weather…	मौसम लोड हो रहा है…
 Loading your friends	आपके मित्र लोड हो रहे हैं
+Local time	स्थानीय समय
 Long Hauler	लंबी दूरी
 Long Way Round	लंबा चक्कर
 Long haul	लंबी दूरी
@@ -964,6 +970,8 @@ Night arrival into Haneda. The whole bay lit up.	हानेदा पर र�
 Night arrivals and city lights.	रात की लैंडिंग और शहर की रोशनी।
 Night departure. One last look at the bay.	रात की उड़ान। खाड़ी की एक आख़िरी झलक।
 No activity yet	अभी कोई गतिविधि नहीं
+No airport matches “%@”.	“%@” से कोई हवाई अड्डा नहीं मिला।
+No airports yet	अभी कोई हवाई अड्डा नहीं
 No alerts	कोई अलर्ट नहीं
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	कोई नकद मुआवज़ा नहीं, क्योंकि रद्द होने की सूचना कम से कम 24 घंटे पहले दी गई थी।
 No change	कोई बदलाव नहीं
@@ -984,6 +992,7 @@ No flights yet	अभी कोई उड़ान नहीं
 No followers yet.	अभी कोई फ़ॉलोअर नहीं।
 No forecast for %@ right now.	अभी %@ का पूर्वानुमान नहीं है।
 No friends' flights yet	अभी कोई मित्र की उड़ान नहीं
+No ground stops or delay programs right now	अभी कोई ग्राउंड स्टॉप या डिले प्रोग्राम नहीं है
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	नफ़रत, उत्पीड़न, धमकी, नग्नता, हिंसा या स्पैम नहीं, और दूसरों की निजी जानकारी, बोर्डिंग पास या बुकिंग कोड भी नहीं।
 No map: an airport's location is unknown	नक्शा नहीं: किसी हवाई अड्डे की जगह पता नहीं है
 No nonstop flight from %@ to %@ leaves before yours now does.	%1$@ से %2$@ की कोई नॉनस्टॉप फ़्लाइट अब आपकी फ़्लाइट से पहले नहीं जाती।
@@ -991,6 +1000,7 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	अगले %3$@ �
 No posts yet	अभी कोई पोस्ट नहीं
 No posts yet.	अभी कोई पोस्ट नहीं।
 No prints yet	अभी कोई प्रिंट नहीं
+No report yet	अभी कोई रिपोर्ट नहीं
 No source has reported on this airport yet. That is not the same as running normally.	इस हवाई अड्डे के बारे में अभी किसी स्रोत ने जानकारी नहीं दी है। इसका मतलब यह नहीं कि सब कुछ सामान्य है।
 No thanks	नहीं, धन्यवाद
 No trip coming up	कोई आगामी यात्रा नहीं
@@ -1019,6 +1029,7 @@ Not synced yet	अभी तक सिंक नहीं हुआ
 Notes	नोट्स
 Nothing for you yet	अभी आपके लिए कुछ नहीं है
 Nothing in the forecast that usually slows flights.	पूर्वानुमान में ऐसा कुछ नहीं जो आमतौर पर उड़ानें धीमी करे।
+Nothing leaves in the next %@ hours.	अगले %@ घंटों में कोई उड़ान नहीं जाती।
 Nothing on your routes yet	आपके रूट पर अभी कुछ नहीं
 Nothing shared yet.	अभी कुछ साझा नहीं किया गया है।
 Nothing to count yet	अभी गिनने को कुछ नहीं
@@ -1058,8 +1069,10 @@ Open	खोलें
 Open AeroDataBox	AeroDataBox खोलें
 Open Google Play	Google Play खोलें
 Open a file or picture	फ़ाइल या तस्वीर खोलें
+Open an airport and tap the star to keep it here.	कोई हवाई अड्डा खोलें और उसे यहाँ रखने के लिए तारे पर टैप करें।
 Open another file	दूसरी फ़ाइल खोलें
 Open flight	उड़ान खोलें
+Open in maps	मैप में खोलें
 Open terminal map	टर्मिनल का नक्शा खोलें
 Open the post	पोस्ट खोलें
 Open the profile	प्रोफ़ाइल खोलें
@@ -1190,6 +1203,7 @@ Reported by %@	%@ के अनुसार
 Restore a purchase	ख़रीदारी बहाल करें
 Ride from %@	%@ से राइड
 Ride to %@	%@ तक राइड
+Right now	अभी
 Rings before an early flight, for the alarms you set.	आपके लगाए अलार्म सुबह की उड़ान से पहले बजते हैं।
 Risky	जोखिम भरा
 Risky connection	जोखिम भरा कनेक्शन
@@ -1282,6 +1296,7 @@ Sheet	शीट
 Short hop, long sunset.	छोटी उड़ान, लंबा सूर्यास्त।
 Show a code	कोड दिखाएँ
 Show all %@	सभी %@ दिखाएँ
+Show departures	प्रस्थान दिखाएँ
 Show every post	सभी पोस्ट दिखाएँ
 Show flight	उड़ान दिखाएँ
 Show less	कम दिखाएँ
@@ -1312,6 +1327,7 @@ Speak up	आवाज़ उठाएँ
 Split here	यहाँ से अलग करें
 Stamped on arrival. Yours to keep or share.	पहुँचने पर मुहर लगी। रखें या शेयर करें।
 Standard	मानक
+Star %@	%@ पर स्टार लगाएँ
 Starting a comparison is part of Keepsky Premium.	तुलना शुरू करना Keepsky Premium का हिस्सा है।
 Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	निकलने से 4 घंटे पहले शुरू होता है और उतरने के 15 मिनट बाद हट जाता है। किसी एक उड़ान के लिए इसे काउंटडाउन पर ही या उड़ान के पेज पर छिपा सकते हैं।
 Statistics	आँकड़े
@@ -1357,6 +1373,7 @@ Take flights. Every landing counts.	उड़ान भरें। हर ल�
 Take it back	वापस लें
 Take it back?	वापस लें?
 Take off or land in different countries.	अलग-अलग देशों में उड़ान भरें या उतरें।
+Take the star off %@	%@ से स्टार हटाएँ
 Takeoff	टेकऑफ़
 Takeoff in	टेकऑफ़ में
 Takes off	टेकऑफ़
@@ -1402,9 +1419,11 @@ That text can't be posted.	यह टेक्स्ट पोस्ट नह�
 That's %@ times around the Earth	यह पृथ्वी के %@ चक्कर के बराबर है
 That's %@% of the way around the Earth	यह पृथ्वी की परिक्रमा का %@% है
 That's your own code. Send it to a friend.	यह आपका अपना कोड है। इसे किसी मित्र को भेजें।
+The FAA didn't answer. That is not the same as no delays.	FAA ने जवाब नहीं दिया। इसका मतलब यह नहीं कि कोई देरी नहीं है।
 The Keepsky server	Keepsky सर्वर
 The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	पता इसी फ़ोन पर रहता है और वैसा ही दिखता है जैसा आपने टाइप किया। वाक्यों का अनुवाद कंप्यूटर ने किया है।
 The airline already shows %@ min late.	एयरलाइन पहले ही %@ मिनट की देरी दिखा रही है।
+The airports on your flights appear here, along with any you star. Search for one to start.	आपकी उड़ानों के हवाई अड्डे और आपके तारांकित हवाई अड्डे यहाँ दिखाई देते हैं। शुरू करने के लिए कोई खोजें।
 The best posts from the last few days show here, with more from people and places you follow and fly.	पिछले कुछ दिनों की सबसे अच्छी पोस्ट यहाँ दिखती हैं, जिनमें आपके फ़ॉलो किए लोगों और आपकी उड़ानों की जगहों की पोस्ट ज़्यादा होती हैं।
 The card shows only the months and year of your flights.	कार्ड पर आपकी उड़ानों के केवल महीने और साल दिखते हैं।
 The card shows the first and last day you flew.	कार्ड पर आपके उड़ान भरने का पहला और आख़िरी दिन दिखता है।
@@ -1432,6 +1451,7 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	इस रूट पर बाईं तरफ़ बेहतर है।
 The link to every other device on this account	इस खाते के हर दूसरे डिवाइस का लिंक
 The names of countries you've both flown to	उन देशों के नाम जहाँ आप दोनों गए हैं
+The next 30 hours	अगले 30 घंटे
 The one this widget followed is gone from your list.	यह विजेट जिस उड़ान पर था, वह आपकी सूची में नहीं है।
 The one you're using	जो आप इस्तेमाल कर रहे हैं
 The ones you keep going back to.	वे जिन पर आप बार-बार लौटते हैं।
@@ -1573,6 +1593,7 @@ Type both times as printed. Each is local to its airport.	दोनों सम
 Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	अपने टिकट से उड़ान लिखें, Keepsky उन्हीं समयों के अनुसार उलटी गिनती करेगा और याद दिलाएगा।
 Typed your code	आपका कोड लिखा
 UK rules (UK261)	UK नियम (UK261)
+US air traffic control (FAA)	अमेरिकी हवाई यातायात नियंत्रण (FAA)
 US refund rules (DOT)	अमेरिकी रिफ़ंड नियम (DOT)
 US rules don't require cash compensation for delays.	अमेरिकी नियमों में देरी के लिए नकद मुआवज़ा ज़रूरी नहीं है।
 Ultra long haul	अति लंबी दूरी
@@ -1614,12 +1635,15 @@ Was %@ to %@	%@ पर %@ के लिए थी
 Weather around landing	लैंडिंग के आसपास मौसम
 Weather data by %@	मौसम डेटा: %@
 Weather delays likely	मौसम से देरी की संभावना
+Weather is fine	मौसम ठीक है
 Weather outlook	मौसम का अनुमान
 Weather reports and forecasts for airports, public domain	हवाई अड्डों की मौसम रिपोर्ट और पूर्वानुमान, सार्वजनिक डोमेन
+Weather, delays and departures	मौसम, देरी और प्रस्थान
 Web addresses can't be posted, to keep spam out.	स्पैम रोकने के लिए वेब पते पोस्ट नहीं किए जा सकते।
 Welcome to %@	%@ में आपका स्वागत है
 West	पश्चिम
 What changed	क्या बदला
+What leaves %@ in the next %@ hours, with gates and delays.	%@ से अगले %@ घंटों में जाने वाली उड़ानें, गेट और देरी के साथ।
 What the page shows now	पेज अभी क्या दिखा रहा है
 What the page will show	पेज क्या दिखाएगा
 What the server learns	सर्वर को क्या पता चलता है
@@ -1709,6 +1733,7 @@ You: %@	आप: %@
 You: %@. %@: %@.	आप: %@। %@: %@।
 Your Keepsky server can't connect friends yet. Update it to the latest version.	आपका Keepsky सर्वर अभी मित्रों को नहीं जोड़ सकता। उसे नवीनतम संस्करण पर अपडेट करें।
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	आपका Keepsky सर्वर मौजूद है, पर उसकी फ़ीड चालू नहीं है। आपकी उड़ानें पहले की तरह काम करती हैं।
+Your airports	आपके हवाई अड्डे
 Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	आपका कैलेंडर, बोर्डिंग पास की फ़ोटो, खोली गई फ़ाइलें और Keepsky के साथ साझा किया गया टेक्स्ट सिर्फ़ डिवाइस पर पढ़े जाते हैं, ताकि उड़ानें मिल सकें। इनमें से कुछ भी रखा या भेजा नहीं जाता। Keepsky कभी आपकी लोकेशन नहीं माँगता।
 Your comment goes out right after.	इसके ठीक बाद आपकी टिप्पणी चली जाएगी।
 Your connection is at risk	आपकी कनेक्टिंग फ़्लाइट छूटने का ख़तरा है

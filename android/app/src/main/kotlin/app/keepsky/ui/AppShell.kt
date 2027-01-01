@@ -100,6 +100,8 @@ import app.keepsky.ui.profile.EditProfileScreen
 import app.keepsky.ui.profile.PeopleScreen
 import app.keepsky.ui.profile.ProfileScreen
 import app.keepsky.ui.settings.AboutScreen
+import app.keepsky.ui.travel.AirportScreen
+import app.keepsky.ui.travel.AirportsScreen
 import app.keepsky.ui.settings.PrivacyScreen
 import app.keepsky.ui.settings.AlertsScreen
 import app.keepsky.ui.settings.BlockedScreen
@@ -323,6 +325,8 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         Screen.Devices -> DevicesScreen(feed = feed, nav = nav)
         Screen.Blocked -> BlockedScreen(feed = feed, nav = nav)
         Screen.Server -> ServerScreen(flights = flights, feed = feed, nav = nav)
+        Screen.Airports -> AirportsScreen(flights, nav)
+        is Screen.AirportPage -> AirportScreen(screen.code, flights, nav)
         Screen.About -> AboutScreen(version = version, nav = nav)
         Screen.Privacy -> PrivacyScreen(nav)
         Screen.Premium -> PremiumScreen(plan = plan, nav = nav)

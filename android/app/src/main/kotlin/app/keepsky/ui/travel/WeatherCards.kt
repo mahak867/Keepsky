@@ -86,11 +86,11 @@ import java.time.ZoneId
 val LocalSkies = staticCompositionLocalOf<Skies?> { null }
 
 /** What one look at an airport found. Null [weather] and no [holds] means that nobody answered. */
-private class Look(val weather: AirportWeather?, val holds: List<FaaProgram>)
+internal class Look(val weather: AirportWeather?, val holds: List<FaaProgram>)
 
 /** Null while asking. */
 @Composable
-private fun rememberLook(a: Airport, now: Instant): Look? {
+internal fun rememberLook(a: Airport, now: Instant): Look? {
     val skies = LocalSkies.current
     val look by produceState<Look?>(null, a.code, now.epochSecond / LOOK_AGAIN) {
         if (skies != null) value = Look(skies.weather(a), if (a.isAmerican) skies.holds().orEmpty().filter { it.airport == a.iata } else emptyList())
@@ -112,7 +112,7 @@ fun ConditionsCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Conditions(a: Airport, now: Instant) {
+internal fun Conditions(a: Airport, now: Instant) {
     val c = Keepsky.colors
     val look = rememberLook(a, now)
     val w = look?.weather
@@ -181,7 +181,7 @@ fun OutlookCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Outlook(a: Airport, moment: Instant, title: String, now: Instant) {
+internal fun Outlook(a: Airport, moment: Instant?, title: String, now: Instant) {
     val c = Keepsky.colors
     val look = rememberLook(a, now)
     val raw = look?.weather?.taf
@@ -193,9 +193,9 @@ private fun Outlook(a: Airport, moment: Instant, title: String, now: Instant) {
             Text(why, style = MaterialTheme.typography.bodyMedium, color = c.muted)
             return@Column
         }
-        val then = taf.around(moment)
+        val then = moment?.let(taf::around)
         if (then != null) Said(then.impact.icon, then.impact.tint, if (then.impact == Taf.Impact.Clear) tr("No weather concerns around then") else then.phrase, then.impact.label.takeIf { then.impact >= Taf.Impact.Moderate })
-        else if (moment >= taf.to) Text(tr("The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.", a.code, "${Fmt.day(taf.to, a.zone)} ${Fmt.time(taf.to, a.zone)}"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        else if (moment != null && moment >= taf.to) Text(tr("The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.", a.code, "${Fmt.day(taf.to, a.zone)} ${Fmt.time(taf.to, a.zone)}"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
         val all = remember(taf, now.epochSecond / LOOK_AGAIN) { taf.windows(now, now + AHEAD) }
         if (all.isEmpty()) return@Column
         HoursBar(all, moment, a.zone)
@@ -207,7 +207,7 @@ private fun Outlook(a: Airport, moment: Instant, title: String, now: Instant) {
 
 /** The hours of the forecast as one bar, with a mark at your time. A picture of what the lines beside it say. */
 @Composable
-private fun HoursBar(windows: List<Taf.Window>, mark: Instant, zone: ZoneId) {
+private fun HoursBar(windows: List<Taf.Window>, mark: Instant?, zone: ZoneId) {
     val c = Keepsky.colors
     val from = windows.first().start
     val to = windows.last().end
@@ -222,7 +222,7 @@ private fun HoursBar(windows: List<Taf.Window>, mark: Instant, zone: ZoneId) {
                 drawRect(c.raised, Offset(0f, top), bar)
                 windows.forEachIndexed { i, w -> drawRect(tints[i], Offset(x(w.start), top), Size((x(w.end) - x(w.start)).coerceAtLeast(1f), bar.height)) }
             }
-            if (mark in from..to) 4.dp.toPx().let { wide -> drawRoundRect(c.route, Offset((x(mark) - wide / 2).coerceIn(0f, size.width - wide), 0f), Size(wide, size.height), CornerRadius(wide / 2)) }
+            if (mark != null && mark in from..to) 4.dp.toPx().let { wide -> drawRoundRect(c.route, Offset((x(mark) - wide / 2).coerceIn(0f, size.width - wide), 0f), Size(wide, size.height), CornerRadius(wide / 2)) }
         }
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(Space.s)) {
             for (t in listOf(from, to)) Text("${Fmt.day(t, zone)} ${Fmt.time(t, zone)}", Modifier.weight(1f), textAlign = if (t == to) TextAlign.End else TextAlign.Start, style = MaterialTheme.typography.bodySmall, color = c.muted)

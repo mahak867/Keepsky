@@ -419,6 +419,7 @@ Cloudy	Nublado
 Coast to coast, window seat.	De costa a costa, junto a la ventanilla.
 Coastlines on the globe, public domain	Costas del globo, dominio público
 Code from the other device	Código del otro dispositivo
+Code, city or name	Código, ciudad o nombre
 Collect bags, customs, and recheck	Recoger equipaje, aduana y volver a facturar
 Coming from %@	Viene de %@
 Comments	Comentarios
@@ -528,6 +529,8 @@ Departure moved %@ min earlier, now %@	La salida se adelantó %1$@ min y ahora e
 Departure moved %@ min later, now %@	La salida se retrasó %1$@ min y ahora es a las %2$@
 Departure terminal	Terminal de salida
 Departure terminal changed to %@	Terminal de salida cambiada a %@
+Departures	Salidas
+Departures appear here once flight lookups are on.	Las salidas aparecerán aquí cuando se active la búsqueda de vuelos.
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	Según dónde vivas, puedes tener derecho a acceder a tus datos, corregirlos o eliminarlos, o a oponerte a cómo se usan. La mayoría están en tu dispositivo y en tus manos. Para lo que esté en un servidor, usa las opciones de eliminación de la app o escribe a la dirección de abajo; recibirás respuesta en 30 días. También puedes reclamar ante tu autoridad local de protección de datos.
 Desk %@	Mostrador %@
 Detailed statistics	Estadísticas detalladas
@@ -618,6 +621,7 @@ Feed rules	Normas del feed
 Fifteen hours, and every one of them worth it.	Quince horas, y cada una valió la pena.
 Find %@ check-in	Buscar el check-in de %@
 Find a flight	Buscar un vuelo
+Find an airport	Buscar un aeropuerto
 Find flight	Buscar vuelo
 Find flights	Buscar vuelos
 Find other flights	Buscar otros vuelos
@@ -812,6 +816,7 @@ Keepsky can't look flights up right now. You can enter the times from your ticke
 Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky no puede ver tu calendario. Puedes permitirlo en los ajustes del teléfono, en Permisos.
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	Keepsky no puede avisarte de retrasos, cambios de puerta ni del embarque hasta que permitas las notificaciones.
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky no pudo conectar con el servicio de datos de vuelos. Revisa tu conexión e inténtalo de nuevo.
+Keepsky doesn't know this airport.	Keepsky no conoce este aeropuerto.
 Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepsky no tiene anuncios, análisis, rastreo ni inicio de sesión. Tus vuelos se quedan en tu dispositivo. La app se conecta a servicios públicos de meteorología para mostrar datos en vivo, y a un servidor de Keepsky para consultar vuelos y para la sincronización, las páginas en vivo y el feed de vuelos.
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky ha agotado las búsquedas de vuelos de este mes. Vuelven el %@. Hasta entonces, escribe los horarios de tu billete.
 Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepsky no está pensada para menores de 13 años, y nadie menor de 13 años debe usar el feed de vuelos. Si crees que un menor ha publicado en el feed, escribe a la dirección de abajo y se eliminará la cuenta.
@@ -885,6 +890,7 @@ Loading the comparison	Cargando la comparación
 Loading the forecast…	Cargando el pronóstico…
 Loading weather…	Cargando el tiempo…
 Loading your friends	Cargando tus amigos
+Local time	Hora local
 Long Hauler	Largo recorrido
 Long Way Round	La vuelta larga
 Long haul	Largo radio
@@ -964,6 +970,8 @@ Night arrival into Haneda. The whole bay lit up.	Llegada nocturna a Haneda. Toda
 Night arrivals and city lights.	Llegadas nocturnas y luces de ciudad.
 Night departure. One last look at the bay.	Salida nocturna. Una última mirada a la bahía.
 No activity yet	Aún no hay actividad
+No airport matches “%@”.	Ningún aeropuerto coincide con «%@».
+No airports yet	Aún no hay aeropuertos
 No alerts	Sin alertas
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	Sin compensación económica, porque la cancelación se anunció con al menos 24 horas de antelación.
 No change	Sin cambios
@@ -984,6 +992,7 @@ No flights yet	Aún no hay vuelos
 No followers yet.	Aún no hay seguidores.
 No forecast for %@ right now.	No hay pronóstico para %@ en este momento.
 No friends' flights yet	Aún no hay vuelos de amigos
+No ground stops or delay programs right now	No hay paradas en tierra ni programas de demora ahora mismo
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	Nada de odio, acoso, amenazas, desnudos, violencia ni spam, ni datos personales, tarjetas de embarque o códigos de reserva de otras personas.
 No map: an airport's location is unknown	Sin mapa: no se conoce la ubicación de un aeropuerto
 No nonstop flight from %@ to %@ leaves before yours now does.	Ningún vuelo directo de %1$@ a %2$@ sale antes que el tuyo ahora.
@@ -991,6 +1000,7 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	No hay otros vuelos
 No posts yet	Aún no hay publicaciones
 No posts yet.	Aún no hay publicaciones.
 No prints yet	Aún no hay láminas
+No report yet	Aún sin informe
 No source has reported on this airport yet. That is not the same as running normally.	Ninguna fuente ha informado aún sobre este aeropuerto. Eso no es lo mismo que funcionar con normalidad.
 No thanks	No, gracias
 No trip coming up	No hay viajes próximos
@@ -1019,6 +1029,7 @@ Not synced yet	Aún sin sincronizar
 Notes	Notas
 Nothing for you yet	Aún no hay nada para ti
 Nothing in the forecast that usually slows flights.	Nada en el pronóstico que suela retrasar vuelos.
+Nothing leaves in the next %@ hours.	No sale nada en las próximas %@ horas.
 Nothing on your routes yet	Aún no hay nada en tus rutas
 Nothing shared yet.	Aún no hay nada compartido.
 Nothing to count yet	Aún no hay nada que contar
@@ -1058,8 +1069,10 @@ Open	Abrir
 Open AeroDataBox	Abrir AeroDataBox
 Open Google Play	Abrir Google Play
 Open a file or picture	Abrir un archivo o imagen
+Open an airport and tap the star to keep it here.	Abre un aeropuerto y toca la estrella para guardarlo aquí.
 Open another file	Abrir otro archivo
 Open flight	Abrir vuelo
+Open in maps	Abrir en mapas
 Open terminal map	Abrir plano de la terminal
 Open the post	Abrir la publicación
 Open the profile	Abrir el perfil
@@ -1190,6 +1203,7 @@ Reported by %@	Según %@
 Restore a purchase	Restaurar una compra
 Ride from %@	Viaje desde %@
 Ride to %@	Viaje a %@
+Right now	Ahora mismo
 Rings before an early flight, for the alarms you set.	Suena antes de un vuelo temprano, para las alarmas que pongas.
 Risky	Arriesgada
 Risky connection	Conexión arriesgada
@@ -1282,6 +1296,7 @@ Sheet	Panel
 Short hop, long sunset.	Vuelo corto, atardecer largo.
 Show a code	Mostrar un código
 Show all %@	Mostrar los %@
+Show departures	Mostrar salidas
 Show every post	Mostrar todas las publicaciones
 Show flight	Ver vuelo
 Show less	Mostrar menos
@@ -1312,6 +1327,7 @@ Speak up	Avisa
 Split here	Dividir aquí
 Stamped on arrival. Yours to keep or share.	Sellada al llegar. Para guardar o compartir.
 Standard	Estándar
+Star %@	Marcar %@ con estrella
 Starting a comparison is part of Keepsky Premium.	Iniciar una comparación forma parte de Keepsky Premium.
 Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	Empieza 4 horas antes de salir y termina 15 minutos después de aterrizar. Puedes ocultarla para un vuelo en la propia cuenta atrás o en la página del vuelo.
 Statistics	Estadísticas
@@ -1357,6 +1373,7 @@ Take flights. Every landing counts.	Vuela. Cada aterrizaje cuenta.
 Take it back	Retirar
 Take it back?	¿Retirarla?
 Take off or land in different countries.	Despega o aterriza en países distintos.
+Take the star off %@	Quitar la estrella de %@
 Takeoff	Despegue
 Takeoff in	Despegue en
 Takes off	Despega
@@ -1402,9 +1419,11 @@ That text can't be posted.	Ese texto no se puede publicar.
 That's %@ times around the Earth	Son %@ vueltas a la Tierra
 That's %@% of the way around the Earth	Es el %@% de la vuelta a la Tierra
 That's your own code. Send it to a friend.	Ese es tu propio código. Envíaselo a un amigo.
+The FAA didn't answer. That is not the same as no delays.	La FAA no respondió. Eso no significa que no haya retrasos.
 The Keepsky server	El servidor de Keepsky
 The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	La dirección se queda en este teléfono y se muestra como la escribiste. Las frases las tradujo un ordenador.
 The airline already shows %@ min late.	La aerolínea ya indica %@ min de retraso.
+The airports on your flights appear here, along with any you star. Search for one to start.	Aquí aparecen los aeropuertos de tus vuelos y los que marques con una estrella. Busca uno para empezar.
 The best posts from the last few days show here, with more from people and places you follow and fly.	Aquí aparecen las mejores publicaciones de los últimos días, con más de las personas que sigues y los lugares a los que vuelas.
 The card shows only the months and year of your flights.	La tarjeta solo muestra los meses y el año de tus vuelos.
 The card shows the first and last day you flew.	La tarjeta muestra el primer y el último día que volaste.
@@ -1432,6 +1451,7 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	En esta ruta gana el lado izquierdo.
 The link to every other device on this account	El vínculo con todos los demás dispositivos de esta cuenta
 The names of countries you've both flown to	Los nombres de los países a los que habéis volado los dos
+The next 30 hours	Las próximas 30 horas
 The one this widget followed is gone from your list.	El que seguía este widget ya no está en tu lista.
 The one you're using	El que estás usando
 The ones you keep going back to.	Las que repites una y otra vez.
@@ -1573,6 +1593,7 @@ Type both times as printed. Each is local to its airport.	Escribe ambas horas co
 Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	Escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará según esos horarios.
 Typed your code	Escribió tu código
 UK rules (UK261)	Normas del Reino Unido (UK261)
+US air traffic control (FAA)	Control de tráfico aéreo de EE. UU. (FAA)
 US refund rules (DOT)	Normas de reembolso de EE. UU. (DOT)
 US rules don't require cash compensation for delays.	Las normas de EE. UU. no exigen compensación económica por retrasos.
 Ultra long haul	Ultralargo radio
@@ -1614,12 +1635,15 @@ Was %@ to %@	Era a las %@ a %@
 Weather around landing	El tiempo al aterrizar
 Weather data by %@	Datos del tiempo de %@
 Weather delays likely	Retrasos probables por el tiempo
+Weather is fine	Buen tiempo
 Weather outlook	Previsión del tiempo
 Weather reports and forecasts for airports, public domain	Informes y pronósticos del tiempo para aeropuertos, dominio público
+Weather, delays and departures	Tiempo, retrasos y salidas
 Web addresses can't be posted, to keep spam out.	No se pueden publicar direcciones web, para evitar el spam.
 Welcome to %@	Bienvenido a %@
 West	Oeste
 What changed	Qué ha cambiado
+What leaves %@ in the next %@ hours, with gates and delays.	Lo que sale de %@ en las próximas %@ horas, con puertas y retrasos.
 What the page shows now	Lo que muestra la página ahora
 What the page will show	Lo que mostrará la página
 What the server learns	Qué sabe el servidor
@@ -1709,6 +1733,7 @@ You: %@	Tú: %@
 You: %@. %@: %@.	Tú: %@. %@: %@.
 Your Keepsky server can't connect friends yet. Update it to the latest version.	Tu servidor de Keepsky aún no puede conectar amigos. Actualízalo a la última versión.
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	Tu servidor de Keepsky está ahí, pero su feed no está activado. Tus vuelos funcionan como siempre.
+Your airports	Tus aeropuertos
 Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	Tu calendario, una tarjeta de embarque que fotografías, los archivos que abres y el texto que compartes con Keepsky se leen solo en el dispositivo, para encontrar vuelos. Nada de ello se guarda ni se envía. Keepsky nunca pide tu ubicación.
 Your comment goes out right after.	Tu comentario sale justo después.
 Your connection is at risk	Tu conexión está en riesgo

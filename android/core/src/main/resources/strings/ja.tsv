@@ -419,6 +419,7 @@ Cloudy	曇り
 Coast to coast, window seat.	東海岸から西海岸まで、窓側で。
 Coastlines on the globe, public domain	地球儀の海岸線（パブリックドメイン）
 Code from the other device	もう一方のデバイスのコード
+Code, city or name	コード、都市、名前
 Collect bags, customs, and recheck	手荷物受取、税関、再預け
 Coming from %@	%@から向かっています
 Comments	コメント
@@ -528,6 +529,8 @@ Departure moved %@ min earlier, now %@	出発が%1$@分早まり、%2$@になり
 Departure moved %@ min later, now %@	出発が%1$@分遅れ、%2$@になりました
 Departure terminal	出発ターミナル
 Departure terminal changed to %@	出発ターミナルが%@に変更されました
+Departures	出発便
+Departures appear here once flight lookups are on.	便の検索が使えるようになると、出発便がここに表示されます。
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	お住まいの地域によっては、データへのアクセス、訂正、削除を求めたり、利用方法に異議を申し立てたりする権利があります。データの大半はあなたのデバイス内にあり、あなた自身が管理しています。サーバー上のデータについては、アプリ内の削除オプションを使うか、下記のアドレスにご連絡ください。30日以内に回答します。お住まいの地域のデータ保護当局に苦情を申し立てることもできます。
 Desk %@	カウンター%@
 Detailed statistics	詳しい統計
@@ -618,6 +621,7 @@ Feed rules	フィードのルール
 Fifteen hours, and every one of them worth it.	15時間、そのすべてに価値があった。
 Find %@ check-in	%@のチェックインを探す
 Find a flight	フライトを探す
+Find an airport	空港を探す
 Find flight	フライトを探す
 Find flights	フライトを探す
 Find other flights	ほかの便を探す
@@ -812,6 +816,7 @@ Keepsky can't look flights up right now. You can enter the times from your ticke
 Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepskyはカレンダーを見られません。端末の設定の「権限」で許可できます。
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	通知を許可するまで、Keepskyは遅延やゲート変更、搭乗をお知らせできません。
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky がフライトデータサービスに接続できませんでした。接続を確認してもう一度お試しください。
+Keepsky doesn't know this airport.	Keepskyはこの空港を認識できません。
 Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepskyには広告、分析、トラッキング、サインインがありません。フライト情報はデバイス内に保存されます。ライブデータの表示には公開の気象サービスに接続し、Keepskyサーバーにはフライトの検索、同期、ライブページ、フライトフィードのために接続します。
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	今月のフライト検索をすべて使い切りました。%@に再開します。それまでは航空券の時刻を入力してください。
 Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepskyは13歳未満のお子様向けではなく、13歳未満の方はフライトフィードを利用できません。お子様がフィードに投稿したと思われる場合は、下記のアドレスにご連絡ください。アカウントを削除します。
@@ -885,6 +890,7 @@ Loading the comparison	比較を読み込み中
 Loading the forecast…	予報を読み込み中…
 Loading weather…	気象情報を読み込み中…
 Loading your friends	友だちを読み込み中
+Local time	現地時間
 Long Hauler	長距離派
 Long Way Round	遠回りの旅
 Long haul	長距離
@@ -964,6 +970,8 @@ Night arrival into Haneda. The whole bay lit up.	夜の羽田到着。湾全体�
 Night arrivals and city lights.	夜の到着と街の灯り。
 Night departure. One last look at the bay.	夜の出発。最後にもう一度、湾の夜景を。
 No activity yet	まだアクティビティはありません
+No airport matches “%@”.	「%@」に一致する空港はありません。
+No airports yet	空港はまだありません
 No alerts	通知なし
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	欠航が24時間以上前に通知されたため、金銭補償はありません。
 No change	変更なし
@@ -984,6 +992,7 @@ No flights yet	フライトはまだありません
 No followers yet.	まだフォロワーはいません。
 No forecast for %@ right now.	現在、%@の予報はありません。
 No friends' flights yet	友だちのフライトはまだありません
+No ground stops or delay programs right now	現在、グラウンドストップやディレイプログラムはありません
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	憎悪表現、嫌がらせ、脅迫、ヌード、暴力、スパムは禁止です。他人の個人情報、搭乗券、予約番号も投稿しないでください。
 No map: an airport's location is unknown	地図なし：空港の位置が不明です
 No nonstop flight from %@ to %@ leaves before yours now does.	%1$@発%2$@行きで、今のあなたの便より早く出る直行便はありません。
@@ -991,6 +1000,7 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	今後%3$@時間、
 No posts yet	まだ投稿はありません
 No posts yet.	まだ投稿はありません。
 No prints yet	プリントはまだありません
+No report yet	まだ報告がありません
 No source has reported on this airport yet. That is not the same as running normally.	この空港についてはまだどの情報源からも報告がありません。通常運航とは限りません。
 No thanks	今回はしない
 No trip coming up	予定の旅程はありません
@@ -1019,6 +1029,7 @@ Not synced yet	まだ同期していません
 Notes	メモ
 Nothing for you yet	まだおすすめはありません
 Nothing in the forecast that usually slows flights.	予報に通常フライトを遅らせる要素はありません。
+Nothing leaves in the next %@ hours.	今後%@時間に出発する便はありません。
 Nothing on your routes yet	あなたの路線の投稿はまだありません
 Nothing shared yet.	共有されたものはまだありません。
 Nothing to count yet	まだ集計するものがありません
@@ -1058,8 +1069,10 @@ Open	開く
 Open AeroDataBox	AeroDataBoxを開く
 Open Google Play	Google Playを開く
 Open a file or picture	ファイルまたは画像を開く
+Open an airport and tap the star to keep it here.	空港を開いて星をタップすると、ここに保存されます。
 Open another file	別のファイルを開く
 Open flight	フライトを開く
+Open in maps	地図で開く
 Open terminal map	ターミナルマップを開く
 Open the post	投稿を開く
 Open the profile	プロフィールを開く
@@ -1190,6 +1203,7 @@ Reported by %@	%@による情報
 Restore a purchase	購入を復元
 Ride from %@	%@から配車
 Ride to %@	%@へ配車
+Right now	現在
 Rings before an early flight, for the alarms you set.	設定したアラームが、早朝便の前に鳴ります。
 Risky	危険
 Risky connection	危うい乗り継ぎ
@@ -1282,6 +1296,7 @@ Sheet	シート
 Short hop, long sunset.	短いフライト、長い夕焼け。
 Show a code	コードを表示
 Show all %@	%@件すべてを表示
+Show departures	出発便を表示
 Show every post	すべての投稿を表示
 Show flight	フライトを表示
 Show less	表示を減らす
@@ -1312,6 +1327,7 @@ Speak up	報告する
 Split here	ここで分ける
 Stamped on arrival. Yours to keep or share.	到着時にスタンプを押しました。保存も共有もできます。
 Standard	標準
+Star %@	%@に星を付ける
 Starting a comparison is part of Keepsky Premium.	比較を始める機能はKeepsky Premiumに含まれます。
 Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	出発の4時間前に始まり、着陸の15分後に終わります。カウントダウン上またはフライトのページで、フライトごとに非表示にできます。
 Statistics	統計
@@ -1357,6 +1373,7 @@ Take flights. Every landing counts.	飛びましょう。着陸するたびに�
 Take it back	取り消す
 Take it back?	取り消しますか？
 Take off or land in different countries.	いろいろな国で離陸または着陸しましょう。
+Take the star off %@	%@の星を外す
 Takeoff	離陸
 Takeoff in	離陸まで
 Takes off	離陸
@@ -1402,9 +1419,11 @@ That text can't be posted.	その文章は投稿できません。
 That's %@ times around the Earth	地球%@周分です
 That's %@% of the way around the Earth	地球一周の%@%にあたります
 That's your own code. Send it to a friend.	それは自分のコードです。友だちに送ってください。
+The FAA didn't answer. That is not the same as no delays.	FAAから応答がありません。遅延がないという意味ではありません。
 The Keepsky server	Keepskyサーバー
 The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	住所はこの端末にだけ保存され、入力したとおりに表示されます。フレーズはコンピューターによる翻訳です。
 The airline already shows %@ min late.	航空会社はすでに%@分の遅延を表示しています。
+The airports on your flights appear here, along with any you star. Search for one to start.	フライトに含まれる空港と、星を付けた空港がここに表示されます。まず空港を検索してください。
 The best posts from the last few days show here, with more from people and places you follow and fly.	ここ数日の人気の投稿が表示されます。フォローしている人や、よく飛ぶ場所の投稿が多めに表示されます。
 The card shows only the months and year of your flights.	カードにはフライトの月と年だけが表示されます。
 The card shows the first and last day you flew.	カードには最初と最後に飛んだ日が表示されます。
@@ -1432,6 +1451,7 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	この路線は左側が正解。
 The link to every other device on this account	このアカウントのほかの全デバイスとのリンク
 The names of countries you've both flown to	二人とも訪れた国の名前
+The next 30 hours	これから30時間
 The one this widget followed is gone from your list.	このウィジェットのフライトはリストから削除されました。
 The one you're using	使用中のデバイス
 The ones you keep going back to.	何度も飛んでいる路線。
@@ -1573,6 +1593,7 @@ Type both times as printed. Each is local to its airport.	両方の時刻を印�
 Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	航空券のフライトを入力すると、その時刻に合わせてカウントダウンとお知らせをします。
 Typed your code	コードを入力しました
 UK rules (UK261)	英国規則（UK261）
+US air traffic control (FAA)	米国航空交通管制（FAA）
 US refund rules (DOT)	米国の払い戻し規則（DOT）
 US rules don't require cash compensation for delays.	米国の規則では遅延に対する金銭補償は義務付けられていません。
 Ultra long haul	超長距離
@@ -1614,12 +1635,15 @@ Was %@ to %@	%@発%@行きでした
 Weather around landing	着陸前後の天気
 Weather data by %@	気象データ：%@
 Weather delays likely	天候による遅延の可能性が高い
+Weather is fine	天気は良好
 Weather outlook	天気の見通し
 Weather reports and forecasts for airports, public domain	空港の気象報告と予報、パブリックドメイン
+Weather, delays and departures	天気、遅延、出発便
 Web addresses can't be posted, to keep spam out.	スパム防止のため、ウェブアドレスは投稿できません。
 Welcome to %@	%@へようこそ
 West	西
 What changed	変更点
+What leaves %@ in the next %@ hours, with gates and delays.	%@を今後%@時間に出発する便と、ゲート、遅延。
 What the page shows now	ページの現在の表示
 What the page will show	ページに表示される内容
 What the server learns	サーバーに伝わる情報
@@ -1709,6 +1733,7 @@ You: %@	あなた：%@
 You: %@. %@: %@.	あなた：%@。%@：%@。
 Your Keepsky server can't connect friends yet. Update it to the latest version.	お使いのKeepskyサーバはまだ友だちとの接続に対応していません。最新バージョンに更新してください。
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	Keepskyサーバには接続できますが、フィードがオンになっていません。フライトは通常どおり使えます。
+Your airports	マイ空港
 Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	カレンダー、撮影した搭乗券、開いたファイル、Keepskyに共有したテキストは、便を見つけるために端末上でのみ読み取ります。保存も送信もしません。Keepskyが位置情報を求めることはありません。
 Your comment goes out right after.	このあとすぐにコメントが送信されます。
 Your connection is at risk	乗り継ぎに間に合わない恐れがあります

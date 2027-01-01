@@ -393,17 +393,24 @@ class FlightStore(
 
     override suspend fun alternates(id: String): AlternateFlights.Answer = withContext(io) {
         loaded.await()
-        val (from, flight) = synchronized(lock) { dataSource to saved.flights.firstOrNull { it.id == id } }
+        val flight = synchronized(lock) { saved.flights.firstOrNull { it.id == id } } ?: return@withContext AlternateFlights.Answer.Failed(Problems.notFound())
+        when (val b = board(flight.departure.airport)) {
+            is BoardAnswer.Failed -> AlternateFlights.Answer.Failed(b.problem)
+            is BoardAnswer.Found -> AlternateFlights.Answer.Found(AlternateFlights.options(flight, flight.phase == FlightPhase.Cancelled, b.rows, clock.now()))
+        }
+    }
+
+    override suspend fun board(airport: Airport): BoardAnswer = withContext(io) {
+        loaded.await()
+        val from = synchronized(lock) { dataSource }
         when {
-            flight == null -> AlternateFlights.Answer.Failed(Problems.notFound())
-            from == null -> AlternateFlights.Answer.Failed(Problems.off())
-            !connectivity.isOnline() -> AlternateFlights.Answer.Failed(Problems.offline())
+            from == null -> BoardAnswer.Failed(Problems.off())
+            !connectivity.isOnline() -> BoardAnswer.Failed(Problems.offline())
             else -> {
-                val now = clock.now()
-                val asked = attempt { from.departures(flight.departure.airport, now, AlternateFlights.SEARCH_HOURS) }
+                val asked = attempt { from.departures(airport, clock.now(), AlternateFlights.SEARCH_HOURS) }
                 // This service's way to say that nothing leaves in these hours.
-                val rows = asked.value ?: if (asked.problem?.kind == FlightProblem.Kind.NotFound) emptyList() else return@withContext AlternateFlights.Answer.Failed(asked.problem ?: Problems.unexpected())
-                AlternateFlights.Answer.Found(AlternateFlights.options(flight, flight.phase == FlightPhase.Cancelled, rows, now))
+                val rows = asked.value ?: if (asked.problem?.kind == FlightProblem.Kind.NotFound) emptyList() else return@withContext BoardAnswer.Failed(asked.problem ?: Problems.unexpected())
+                BoardAnswer.Found(rows)
             }
         }
     }
