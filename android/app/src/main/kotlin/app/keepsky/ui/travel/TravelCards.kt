@@ -20,6 +20,7 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.core.flight.AlternateFlights
 import app.keepsky.ui.share.AlternatesCard
 import app.keepsky.ui.share.PickupCard
+import java.time.Duration
 import java.time.Instant
 
 // What helps you make this flight and the next one. The flight's page shows [travelFirst] before its own cards and
@@ -47,8 +48,16 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     if (f.isFriend) return
     val phase = FlightClock.phase(f, now)
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
-    if (phase < FlightPhase.Landed) item(key = "window side") { WindowSideCard(f) }
+    if (f.isTrouble) return
+    if (phase < FlightPhase.Landed) {
+        item(key = "arrival forecast") { ArrivalForecastCard(f, now) }
+        item(key = "window side") { WindowSideCard(f) }
+        item(key = "on arrival") { ArrivalCard(f) }
+    }
+    // Nobody rides to a made-up flight, or from one that landed hours ago.
+    if (!f.isSample && now < f.arrival.best + Duration.ofHours(3)) item(key = "helpers") { TripHelpersCard(f, now, state.settings.displayName) }
     if (phase < FlightPhase.TaxiOut) item(key = "calendar") { CalendarButton(f, now) }
+    item(key = "footprint") { FootprintCard(f, state.settings.useMiles) }
 }
 
 private val Flight.isTrouble get() = phase == FlightPhase.Cancelled || phase == FlightPhase.Diverted
