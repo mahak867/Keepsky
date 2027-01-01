@@ -188,9 +188,11 @@ test("on a phone the hold is lighter", async ({ page, browserName, isMobile }) =
 
 test("the film: one shape, only when it is in view, with a pause, and never by itself where less motion is asked for", async ({ page }) => {
   const asked: string[] = []; page.on("request", (r) => { const m = /film-(tall|wide)\.(mp4|webm)/.exec(r.url()); if (m) asked.push(m[1]!); });
-  await page.goto("/early-access"); await page.waitForTimeout(1500); expect(asked).toEqual([]);
+  // First the finished page: one that drops its motion also drops most of its height, and that would carry the film out of view again.
+  await open(page); await page.waitForTimeout(1500); expect(asked).toEqual([]);
   const shape = page.viewportSize()!.width <= 700 ? "tall" : "wide", box = page.locator("#film-box"), button = page.locator("#film").getByRole("button");
-  await box.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  // The button at the foot of the window, so the film above it is in view and a press needs no scrolling.
+  await button.evaluate((e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
   await expect.poll(() => asked.length, { timeout: 15_000 }).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set([shape]));
   // Some test browsers have no player for either kind of film; then the still stays and the button goes.
   const plays = await expect(button).toHaveAccessibleName("Pause the film", { timeout: 10_000 }).then(() => true, () => false);
