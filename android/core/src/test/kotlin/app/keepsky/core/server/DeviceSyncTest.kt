@@ -55,7 +55,7 @@ class DeviceSyncTest {
     /** One of a person's devices. */
     private inner class Phone(val secrets: MemorySecretStore = MemorySecretStore(), val files: MemoryFileStore = MemoryFileStore(), kept: SecretStore = secrets) {
         val scope = CoroutineScope(Dispatchers.Unconfined)
-        val flights = FlightStore(scope, files, secrets, clock, { true }, AirportDatabase.shared, { null }, io = Dispatchers.Unconfined)
+        val flights = FlightStore(scope, files, secrets, clock, { true }, AirportDatabase.shared, { null }, { error("no server") }, io = Dispatchers.Unconfined)
         val sync = DeviceSync(scope, flights, files, kept, clock, Dispatchers.Unconfined) { HttpKeepskyServer(it, OkHttpClient()) }.apply { connect(server.url) }
         init { runBlocking { flights.state.first { it.loaded } } }
         fun list() = flights.state.value.flights + flights.state.value.friendFlights

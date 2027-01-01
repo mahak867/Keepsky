@@ -7,11 +7,11 @@ import java.security.SecureRandom
 
 /**
  * This device's key to its feed account on one server: 256 random bits, made when first needed. The server only ever
- * stores its SHA-256. Each server gets a key of its own, so one server can't act as you on another, and it is never
- * the flight-data key or anything worked out from one.
+ * stores its SHA-256. Each server gets a key of its own, so one server can't act as you on another. With another
+ * [use] it is another key, such as the one for looking flights up, which the server can't match to the account.
  */
-class FeedKey(private val secrets: SecretStore, server: String, private val random: SecureRandom = SecureRandom()) {
-    private val name = "feed.key." + server.encodeUtf8().sha256().hex().take(16)
+class FeedKey(private val secrets: SecretStore, server: String, private val random: SecureRandom = SecureRandom(), use: String = "feed") {
+    private val name = "$use.key." + server.encodeUtf8().sha256().hex().take(16)
     private var unsaved: String? = null
 
     /**

@@ -80,7 +80,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
 
     val flights = FlightStore(
         scope = background, files = files, secrets = secrets, clock = Clock.system, connectivity = connectivity, airports = AirportDatabase.shared,
-        source = { key -> AeroDataBoxSource(key, client = http) },
+        server = ::server, source = { url -> AeroDataBoxSource(url, FeedKey(secrets, url, use = "lookup")::token, client = http) },
         // adsb.fi is for personal, non-commercial use, which a released app isn't.
         positionSource = if (BuildConfig.DEBUG) AdsbFiSource(http) else null,
         isEarlyWarningsUnlocked = { plan.state.value.unlocked(PremiumFeature.EarlyWarnings) },

@@ -193,8 +193,6 @@ Add a flight	添加航班
 Add a flight and Keepsky follows it for you: the gate, delays, where the plane is and when it lands.	添加航班后，Keepsky 会替你关注：登机口、延误、飞机位置以及何时降落。
 Add a flight in Keepsky and every leg of the trip shows here.	在 Keepsky 中添加航班后，行程的每一段都会显示在这里。
 Add a flight in Keepsky first, then you can pick it here.	请先在 Keepsky 中添加航班，然后就能在这里选择。
-Add a flight-data API key in Settings to get live data.	在“设置”中添加航班数据 API 密钥，即可获取实时数据。
-Add a flight-data key	添加航班数据密钥
 Add a photo or a few words to post.	添加照片或几句话即可发布。
 Add another device	添加另一台设备
 Add flight	添加航班
@@ -210,8 +208,6 @@ Add up the distance of every flight you take.	累计你每次飞行的距离。
 Added %@##date	%@ 添加
 Added to your flights	已添加到你的航班
 Adding this route to my list.	这条航线加入我的清单了。
-AeroDataBox API key	AeroDataBox API 密钥
-AeroDataBox didn't accept this key. Copy it again, and check that your plan is active.	AeroDataBox 未接受此密钥。请重新拷贝，并确认你的方案有效。
 After each of your flights lands, Keepsky draws its print from the real path and the sky outside.	每趟航班降落后，Keepsky 会根据真实航线和窗外的天空绘制印记。
 Age	机龄
 Agree to the feed rules first.	请先同意动态规则。
@@ -343,7 +339,7 @@ Cash refund if you don't fly	不乘机可获现金退款
 Change from Terminal %@ to Terminal %@	从%1$@航站楼转到%2$@航站楼
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	在 35,000 英尺追逐日出。\n长途航班照片，多半在云层之上。
 Chasing the sun	追逐太阳
-Check %@'s departures for the next %@ hours. Uses 1 of your monthly flight lookups.	查看%1$@未来%2$@小时的出发航班。这会使用每月航班查询次数中的 1 次。
+Check %@'s departures for the next %@ hours.	查看%1$@未来 %2$@ 小时的出发航班。
 Check and save	检查并存储
 Check for changes	检查变更
 Check now	立即检查
@@ -402,7 +398,6 @@ Copy code	拷贝代码
 Copy key	拷贝密钥
 Copy link	复制链接
 Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	在你的另一台设备上拷贝密钥并粘贴到这里。此手机的相机 App 也可以读取其二维码，然后拷贝文本。
-Copy the value called X-RapidAPI-Key.	拷贝名为 X-RapidAPI-Key 的值。
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	无法解密已同步的数据。请确认所有设备使用同一个同步密钥。
 Couldn't load more activity.	无法加载更多动态消息。
 Couldn't load more comments.	无法加载更多评论。
@@ -560,6 +555,8 @@ Flight %@, %@ to %@, %@	航班 %1$@，%2$@ 至 %3$@，%4$@
 Flight actions	航班操作
 Flight alerts	航班提醒
 Flight data	航班数据
+Flight lookups are on	航班查询已开启
+Flight lookups aren't on yet	航班查询尚未开启
 Flight number	航班号
 Flight removed	航班已删除
 Flight status	航班状态
@@ -643,7 +640,6 @@ Held for review	等待审核
 Hide	隐藏
 Hide QR code	隐藏二维码
 Hide exact dates	隐藏确切日期
-Hide key	隐藏密钥
 High confidence	置信度高
 Holding pattern	盘旋等待
 Home airport	常用机场
@@ -669,7 +665,7 @@ International buffer	国际缓冲
 Invite a friend	邀请好友
 It follows this flight, and gets a stamp when you land.	它会随航班更新，落地后盖上印章。
 It goes for everyone, and can't be brought back.	所有人都将看不到它，且无法恢复。
-It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	它会以计划时间加入你的列表。实时变动和提醒需要在“设置”中添加航班数据密钥。
+It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	它会按计划时间加入你的列表。航班查询开启后才会有实时变化和提醒。
 It hasn't been posted. The photo stays in your phone's photos.	尚未发布。照片仍保留在手机相册中。
 It is signed out of this feed account. Its flights stay on it.	该设备会退出此动态账号，其中的航班仍保留在设备上。
 It may have been cut short on the way. Ask for it again.	可能在发送途中被截断了。请对方再发一次。
@@ -689,17 +685,16 @@ Just for fun	趣味徽章
 Just landed	刚刚降落
 Just now	刚刚
 Keep editing	继续编辑
-Keep it	保留
 Keep writing	继续编辑
 Keep your booking code ready, and keep receipts for food and a hotel.	请备好预订代码，并保留餐饮和酒店的收据。
 Keepsake pass	纪念票
 Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@ 纪念票，%2$@ 至 %3$@。%4$@ 出发，%5$@ 到达。
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Keepsky 印记
-Keepsky can't look flights up yet	Keepsky 还不能查询航班
+Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky 现在无法查询航班。你可以输入机票上的时间。
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	在你允许通知之前，Keepsky 无法就延误、登机口变更或登机向你发出提醒。
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky 无法连接航班数据服务。请检查网络连接后重试。
-Keepsky gets schedules, gates and delays from AeroDataBox. It gives each person their own key, and has a free plan for light use.	Keepsky 从 AeroDataBox 获取时刻、登机口和延误信息。它为每个人提供各自的密钥，并有适合少量使用的免费方案。
+Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky 本月的航班查询次数已用完，将于 %@ 恢复。在此之前，请输入机票上的时间。
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky 与任何航空公司或数据提供方均无关联。重要事项请以航空公司的信息为准。
 Keepsky print	Keepsky 印记
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky 印记第 %1$@ 号：%2$@，%3$@ 至 %4$@，%5$@。
@@ -709,7 +704,6 @@ Keepsky sends the page the flight after each refresh in which it changed. Betwee
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	Keepsky 自己的延误估计，以及飞机晚点时的提醒。
 Keepsky's own estimate, not the airline's.	这是 Keepsky 自己的估计，不是航空公司的。
 Keepsky's own warning when your plane is running late, before the airline says so.	当你的飞机晚点时，Keepsky 会在航空公司通知之前自行预警。
-Kept encrypted on this phone and sent only to AeroDataBox.	加密保存在这部手机上，只发送给 AeroDataBox。
 Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	一次又一次准点落地（最多晚15分钟）。最佳连续纪录会保留，所以一次晚点永远不会拿走徽章。
 Landed	已降落
 Landed %@	%@降落
@@ -751,14 +745,13 @@ Likes, comments and followers	点赞、评论和粉丝
 Line Crosser	跨赤道者
 Link this phone	关联这部手机
 Link to the live page	实时页面链接
-Live changes need a flight-data key in Settings.	实时变动需要在“设置”中添加航班数据密钥。
+Live changes come once flight lookups are on.	航班查询开启后才会有实时变化。
 Live now	正在直播
 Live page	实时页面
 Live page on	实时页面已开启
 Live pages need a Keepsky server.	实时页面需要 Keepsky 服务器。
 Live position on the route	航线上的实时位置
-Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you.	实时时间和登机口来自 AeroDataBox，需要你自己的密钥。没有密钥时，照机票输入航班，Keepsky 会倒计时并提醒你。
-Live times need a key	实时时间需要密钥
+Live times and gates	实时时间和登机口
 Live · %@	实时 · %@
 Loading	正在加载
 Loading activity	正在加载动态
@@ -773,8 +766,8 @@ Look at what %@ asks	查看 %@ 的请求
 Look it up instead	改为查询
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。
 Look##open	查看
-Looks up %@ flight for live times. Each one uses your flight-data key.	将查询 %@ 个航班的实时时间。每次都会使用你的航班数据密钥。
-Looks up %@ flights for live times. Each one uses your flight-data key.	将查询 %@ 个航班的实时时间。每次都会使用你的航班数据密钥。
+Looks up %@ flight for live times.	将查询 %@ 个航班的实时时间。
+Looks up %@ flights for live times.	将查询 %@ 个航班的实时时间。
 Lounge	贵宾厅
 Lounge or food	贵宾厅或用餐
 Low confidence	置信度低
@@ -877,7 +870,6 @@ Not going to %@	不会前往 %@
 Not liked	未点赞
 Not now	暂不
 Not now, %@	暂不，%@
-Not set up. Live times and gates need a key.	尚未设置。实时时间和登机口需要密钥。
 Not synced yet	尚未同步
 Notes	备注
 Nothing for you yet	暂时还没有推荐
@@ -900,6 +892,7 @@ On time	准点
 On your lock screen	锁定屏幕
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@与你共享的航班降落后，你可以在这里将它与你自己的航班进行对比。
 Once around the Earth	绕地球一圈
+Once flight lookups are on, Keepsky can look through %@'s departures for you.	航班查询开启后，Keepsky 可以为你查看%@的出发航班。
 Once you've typed how long you need to the airport	填写前往机场所需的时间后可用
 One long layover	一次长时间中转
 One picture to keep or share	一张可保存或分享的图片
@@ -913,7 +906,6 @@ Only when they land	仅在降落时
 Only you can see this post until it's checked.	审核完成前只有你能看到这条帖子。
 Open	打开
 Open AeroDataBox	打开 AeroDataBox
-Open AeroDataBox on RapidAPI, sign up there and pick a plan.	在 RapidAPI 上打开 AeroDataBox，注册并选择方案。
 Open Google Play	打开 Google Play
 Open a file	打开文件
 Open another file	打开其他文件
@@ -940,7 +932,6 @@ Past flights	过往航班
 Paste	粘贴
 Paste a confirmation email, itinerary or message	粘贴确认邮件、行程或消息
 Paste confirmation email	粘贴确认邮件
-Paste it below.	粘贴到下方。
 Paste text	粘贴文字
 Paste the whole email including the flight number, or add the flight by its number.	请粘贴包含航班号的完整邮件，或按航班号添加。
 Pasted text	已粘贴的文本
@@ -1022,7 +1013,6 @@ Remove %@	移除 %@
 Remove %@?	移除%@？
 Remove and delete their flights	移除并删除其航班
 Remove home airport	移除常用机场
-Remove key	移除密钥
 Remove photo	移除照片
 Remove this address	移除此地址
 Renews on %@.	将于 %@ 续订。
@@ -1116,7 +1106,6 @@ Show a code	显示代码
 Show all %@	显示全部 %@ 项
 Show every post	显示所有帖子
 Show flight	查看航班
-Show key	显示密钥
 Show less	显示更少
 Show map	显示地图
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	请求改签时，可以把其中一班给航空公司看。这里不显示余座，请向他们确认。
@@ -1331,10 +1320,11 @@ Time to leave	该出发的时间
 Time to leave for %@	该出发前往%@了
 Timekeeping	守时
 Times shown here may be out of date until the airline publishes new ones.	在航空公司公布新时间之前，这里显示的时间可能已过时。
+Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.	时间、登机口和延误信息来自 AeroDataBox，经由 Keepsky 的服务器获取。关注同一航班的人共用一份结果，因此可能稍旧。每个航班都会显示其更新时间。
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	机组小贴士：如果你的转机时间不到一小时，请在降落前告诉我们。我们通常可以让你先下机，登机口工作人员一般也已经知道了。\n\n还有，多喝水。比你以为的还要多。
 To	到达地
-To check a flight, Keepsky sends its number and date to AeroDataBox with your own key.	查询航班时，Keepsky 会使用你自己的密钥将航班号和日期发送给 AeroDataBox。
 To come	待公布
+To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	查询航班时，Keepsky 会把航班号和日期、机场代码或飞机注册号发送到自己的服务器，并附上仅为此生成的随机密钥。服务器再向 AeroDataBox 查询，后者不会知道是谁在查询。
 To the Moon and back	往返月球
 Today	今天
 Today's trip	今日行程
@@ -1367,6 +1357,7 @@ Turn right	向右转
 Twilight	暮光
 Type a number of minutes, such as 45.	请输入分钟数，例如 45。
 Type both times as printed. Each is local to its airport.	请按印刷内容输入两个时间。均为各自机场的当地时间。
+Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	输入机票上的航班，Keepsky 会按这些时间倒计时并提醒你。
 Typed your code	输入了你的代码
 UK rules (UK261)	英国规则（UK261）
 US refund rules (DOT)	美国退款规则（DOT）
@@ -1384,7 +1375,6 @@ Unsafe or private information	不安全或隐私信息
 Up to %@%@ compensation	最高%1$@%2$@赔偿
 Up to ₹%@ compensation	最高₹%@赔偿
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	也可在另一部手机或平板上使用 %@。航班保留在各自设备上，只共享动态。
-Use another key	使用其他密钥
 Use my airport routine	使用我的机场流程
 Use the account from another device	使用另一台设备上的账号
 Use this account on another phone or tablet	在另一部手机或平板上使用此账号
@@ -1409,6 +1399,7 @@ Welcome to %@	欢迎来到%@
 What changed	变更内容
 What the page shows now	页面当前显示的内容
 What the page will show	页面将显示的内容
+What the server learns	服务器会知道什么
 What's wrong with this account?	这个账号有什么问题？
 What's wrong with this comment?	这条评论有什么问题？
 What's wrong with this post?	这条帖子有什么问题？
@@ -1429,7 +1420,6 @@ Window seat, always. Logging every flight since 2019.	永远靠窗。自 2019 �
 Window seat, clouds all the way across.	靠窗座位，一路都是云海。
 Window shade	舷窗遮光板
 Window side	靠窗一侧
-With a flight-data key in Settings, Keepsky can look through %@'s departures for you.	在“设置”中添加航班数据密钥后，Keepsky 可以为你查看%@的出发航班。
 With the gate, when boarding usually starts	在通常开始登机时提醒，并附上登机口
 With your seats and notes	包含你的座位和备注
 Work out my leave time	计算我的出发时间
@@ -1453,6 +1443,7 @@ You blocked %@. You don't see each other's posts or comments.	你已屏蔽 %@。
 You both see	双方都能看到
 You can look around without one. A display name is all it takes to post, comment and follow people.	没有账号也可以浏览。只需一个显示名称即可发帖、评论和关注他人。
 You can make a live page up to 30 days before the flight lands.	最早可在航班降落前 30 天创建实时页面。
+You can still add flights by hand. Keepsky counts down and reminds you by the times you type in.	你仍可以手动添加航班。Keepsky 会按你输入的时间倒计时并提醒你。
 You can't follow this person.	你无法关注此人。
 You can't report your own posts.	你不能举报自己的帖子。
 You follow as many people as the feed allows.	你关注的人数已达上限。
@@ -1479,6 +1470,7 @@ You're offline. This may be out of date.	你已离线。内容可能不是最新
 You've blocked as many people as the feed allows.	你屏蔽的人数已达上限。
 You've both flown in %@ countries: %@	你们都飞过 %@ 个国家：%@
 You've both flown in %@ country: %@	你们都飞过 %@ 个国家：%@
+You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket.	你的航班查询次数已达上限，可从 %@ 起再次查询。在此之前，请输入机票上的时间。
 You: %@	你：%@
 You: %@. %@: %@.	你：%@。%@：%@。
 Your Keepsky server can't connect friends yet. Update it to the latest version.	你的 Keepsky 服务器尚不支持添加好友。请将其更新到最新版本。
@@ -1497,18 +1489,14 @@ Your first flight	你的第一次飞行
 Your first red-eye	你的第一趟红眼航班
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	在锁定屏幕上显示你的航班：登机口、剩余时间和进度。不会发出声音。
 Your flight, step by step	你的航班，一步一步
-Your flight-data key wasn't accepted. Check it in Settings > Flight data.	你的航班数据密钥未被接受。请在“设置 > 航班数据”中检查。
 Your flights show up here once you add them.	添加航班后会显示在这里。
 Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	你的航班会保留在此设备上,其他设备会继续同步。要重新加入,请扫描或粘贴密钥。
-Your flights stay, but their times and gates stop updating.	你的航班会保留，但时间和登机口将不再更新。
 Your flights, dates or seats	你的航班、日期或座位
 Your flights, passport and settings on this phone	这部手机上的航班、护照和设置
 Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	好友能看到你的名字和头像。需要你先同意才会添加，之后你们会在动态中互相关注。
 Your friend types this code	好友输入此代码
 Your friend's code	好友的代码
 Your friends	你的好友
-Your key isn't accepted any more	你的密钥已失效
-Your key works	你的密钥有效
 Your last payment didn't go through	你上次的付款未成功
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	你上次的付款未成功，之后仍可能被收取。请在当初开通方案的地方更新付款方式或取消。
 Your like counts right after.	随后就会计入你的点赞。

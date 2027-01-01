@@ -226,7 +226,7 @@ fun PersonScreen(name: String, flights: FlightsModel, nav: Navigator) {
         KeepskyCard {
             SectionTitle(tr("Alerts for %@'s flights", name))
             if (!state.settings.alertsOn || !state.settings.alertFriends || !device.alertsAllowed.value) Notice(tr("Alerts are off on this phone."), action = tr("Turn on"), onAction = { nav.open(Screen.Alerts) })
-            else if (!state.source.canLookUp) Text(tr("Live changes need a flight-data key in Settings."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            else if (!state.source.canLookUp) Text(tr("Live changes come once flight lookups are on."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
             Levels(state.settings.friendAlerts(name)) { level -> flights.updateSettings { it.withFriendAlerts(name, level) }; device.tap() }
         }
         AirTime(name, theirs, state.flights.filter { !it.isSample }, now, state.settings.useMiles)

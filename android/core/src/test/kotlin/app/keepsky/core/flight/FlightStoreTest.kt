@@ -44,13 +44,15 @@ class FlightStoreTest {
         val refreshed = mutableListOf<String>()
         var inboundAsked = 0
         var problem: FlightProblem.Kind? = null
-        var checkProblem: FlightProblem.Kind? = null
+        /** What the server says about lookups; null when it doesn't answer. */
+        var on: Boolean? = true
+        var onAsked = 0
         var brings: Inbound? = null
         /** Holds every refresh until it is completed. */
         var gate: CompletableDeferred<Unit>? = null
 
         private fun fail(kind: FlightProblem.Kind): Nothing = throw FlightDataException(FlightProblem(kind, "$kind"))
-        override suspend fun check() { checkProblem?.let { fail(it) } }
+        override suspend fun isOn(): Boolean { onAsked++; return on ?: fail(FlightProblem.Kind.Offline) }
         override suspend fun flights(number: String, day: LocalDate): List<Flight> {
             problem?.let { fail(it) }
             return listOf(answers[FlightNumber.display(number)] ?: fail(FlightProblem.Kind.NotFound))
@@ -75,11 +77,10 @@ class FlightStoreTest {
     private var unlocked = true
     private var positions: PositionSource? = null
 
-    private fun TestScope.store(key: String? = "good", files: FileStore = this@FlightStoreTest.files): FlightStore {
-        secrets.write("flight_data_key", key)
+    private fun TestScope.store(server: String? = "https://x.example", files: FileStore = this@FlightStoreTest.files): FlightStore {
         return FlightStore(
             scope = backgroundScope, files = files, secrets = secrets, clock = { now }, connectivity = { online }, airports = AirportDatabase.shared,
-            source = { source }, positionSource = positions, isEarlyWarningsUnlocked = { unlocked }, onAlerts = { alerts += it },
+            server = { it.serverUrl.ifEmpty { null } ?: server }, source = { source }, positionSource = positions, isEarlyWarningsUnlocked = { unlocked }, onAlerts = { alerts += it },
             io = StandardTestDispatcher(testScheduler),
         ).also { runCurrent() }
     }
@@ -160,7 +161,7 @@ class FlightStoreTest {
     @Test fun `what you do before the files are read is not lost, nor are they`() = runTest {
         store().add(live())
         runCurrent()
-        val early = FlightStore(backgroundScope, files, secrets, { now }, { online }, AirportDatabase.shared, { source }, io = StandardTestDispatcher(testScheduler))
+        val early = FlightStore(backgroundScope, files, secrets, { now }, { online }, AirportDatabase.shared, { "https://x.example" }, { source }, io = StandardTestDispatcher(testScheduler))
         assertFalse(early.state.value.loaded)
         early.add(live("BA 5", T0 + hours(4)))
         early.updateSettings { it.copy(onboarded = true) }
@@ -220,7 +221,7 @@ class FlightStoreTest {
     }
 
     @Test fun `a typed flight is checked before it is kept`() = runTest {
-        val s = store(key = null)
+        val s = store(server = null)
         fun refused(input: ManualFlight) = s.addManual(input)?.message
         assertEquals("Enter an airline code and number, like BA 117", refused(manual.copy(number = "plane")))
         assertEquals("Choose two different airports", refused(manual.copy(to = DEL)))
@@ -246,40 +247,66 @@ class FlightStoreTest {
         assertEquals("2F", s.flights.single().seat)
     }
 
-    // The key
+    // Whether lookups are on
 
-    @Test fun `without a key nothing is looked up, and it says why`() = runTest {
-        val s = store(key = null)
-        assertEquals(SourceStatus("You", isSample = false, hasKey = false, canLookUp = false), s.state.value.source)
+    @Test fun `without lookups nothing is asked, and it says why`() = runTest {
+        secrets.write("flight_data_key", "from before")
+        val s = store(server = null)
+        assertFalse("nobody brings a key any more", secrets.has("flight_data_key"))
+        assertEquals(SourceStatus("You", isSample = false, canLookUp = false), s.state.value.source)
         val failed = s.lookUp("BA117", LocalDate.of(2026, 6, 1)) as LookupResult.Failed
-        assertEquals(FlightProblem.Kind.NoKey, failed.problem.kind)
-        assertEquals("Add a flight-data API key in Settings to get live data.", failed.problem.message)
+        assertEquals(FlightProblem.Kind.Off, failed.problem.kind)
+        assertEquals("Keepsky can't look flights up right now. You can enter the times from your ticket.", failed.problem.message)
         s.addManual(manual.copy(departure = LocalDateTime.of(2026, 6, 1, 18, 0), arrival = LocalDateTime.of(2026, 6, 2, 0, 0)))
         s.refresh()
         runCurrent()
         assertNull("a refresh with nothing to ask is no failure", s.state.value.problem)
         s.refreshOne(s.flights.single().id)
-        assertEquals(FlightProblem.Kind.NoKey, s.problem)
+        assertEquals(FlightProblem.Kind.Off, s.problem)
+        assertEquals(0, source.onAsked)
         assertTrue(source.refreshed.isEmpty())
     }
 
-    @Test fun `a key is kept only when it works`() = runTest {
-        val s = store(key = null)
-        source.checkProblem = FlightProblem.Kind.BadKey
-        assertEquals(FlightProblem.Kind.BadKey, s.setDataKey(" bad ")?.kind)
-        assertNull(secrets.read("flight_data_key"))
+    @Test fun `the server says whether lookups are on, and that is remembered`() = runTest {
+        source.on = false
+        val s = store()
         assertFalse(s.state.value.source.canLookUp)
-        source.checkProblem = null
-        assertNull(s.setDataKey(" good "))
-        assertEquals("good", secrets.read("flight_data_key"))
-        assertEquals(SourceStatus("AeroDataBox", isSample = false, hasKey = true, canLookUp = true), s.state.value.source)
-        source.checkProblem = FlightProblem.Kind.OverLimit
-        assertEquals(FlightProblem.Kind.OverLimit, s.setDataKey("other")?.kind)
-        assertEquals("the one that worked stays", "good", secrets.read("flight_data_key"))
-        assertNull(s.setDataKey(null))
-        assertNull(secrets.read("flight_data_key"))
-        assertFalse(s.state.value.source.hasKey)
-        assertFalse("the key is in no file", listOf("flights.json", "settings.json", "alerts.json").any { "good" in files.read(it).orEmpty() })
+        assertEquals(1, source.onAsked)
+        source.on = true
+        s.refreshIfDue(); runCurrent()
+        assertEquals("not at every look", 1, source.onAsked)
+        now += Duration.ofMinutes(61)
+        s.refreshIfDue(); runCurrent()
+        assertEquals(SourceStatus("AeroDataBox", isSample = false, canLookUp = true), s.state.value.source)
+        online = false
+        assertTrue("also at a start without a connection", store().state.value.source.canLookUp)
+        assertFalse("another server has to say so itself", store(server = "https://y.example").state.value.source.canLookUp)
+        online = true
+        source.on = null
+        now += hours(13)
+        assertTrue("no answer changes nothing", store().state.value.source.canLookUp)
+    }
+
+    @Test fun `lookups that were switched off meanwhile stop, and nothing is made up`() = runTest {
+        val s = store()
+        s.add(live(change = { copy(departure = departure.copy(gate = "A1")) }))
+        source.problem = FlightProblem.Kind.Off
+        now += Duration.ofMinutes(11)
+        s.refresh(); runCurrent()
+        assertEquals(FlightProblem.Kind.Off, s.problem)
+        assertFalse(s.state.value.source.canLookUp)
+        assertEquals("what was known stays", "A1", s.flights.single().departure.gate)
+    }
+
+    @Test fun `another server is asked at once`() = runTest {
+        val s = store(server = null)
+        assertEquals(0, source.onAsked)
+        s.updateSettings { it.copy(serverUrl = "https://mine.example") }
+        runCurrent()
+        assertTrue(s.state.value.source.canLookUp)
+        s.updateSettings { it.copy(serverUrl = "") }
+        runCurrent()
+        assertFalse(s.state.value.source.canLookUp)
     }
 
     @Test fun `a lookup answers or says what went wrong`() = runTest {
@@ -314,10 +341,10 @@ class FlightStoreTest {
         assertEquals("the reader asked", 2, source.refreshed.size)
         s.refresh(); s.refresh(); runCurrent()
         assertEquals("three pulls in a row are one question", 2, source.refreshed.size)
-        assertEquals(now, s.state.value.lastRefresh)
+        assertEquals("as old as the answer itself", T0 - hours(2), s.state.value.lastRefresh)
         val again = store()
         assertEquals("a restart doesn't ask again", 2, source.refreshed.size)
-        assertEquals(now, again.state.value.lastRefresh)
+        assertEquals(T0 - hours(2), again.state.value.lastRefresh)
     }
 
     @Test fun `only flights near now are looked up`() = runTest {
@@ -511,7 +538,7 @@ class FlightStoreTest {
     // Sample trips
 
     @Test fun `sample trips come and go without touching yours or the disk`() = runTest {
-        val s = store(key = null)
+        val s = store(server = null)
         s.addManual(manual)
         s.updateSettings { it.copy(sampleTrips = true) }
         runCurrent()
@@ -524,7 +551,7 @@ class FlightStoreTest {
         s.remove("sample-XX 3")
         runCurrent()
         assertEquals("1A", s.flights.first { it.id == trip.id }.seat)
-        assertEquals(14, store(key = null).flights.count { it.isSample })
+        assertEquals(14, store(server = null).flights.count { it.isSample })
         s.restore(trip.copy(id = "sample-XX 3"))
         assertEquals(15, s.flights.count { it.isSample })
 

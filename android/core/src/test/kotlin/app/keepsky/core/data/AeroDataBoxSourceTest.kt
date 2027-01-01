@@ -30,23 +30,26 @@ class AeroDataBoxSourceTest {
     private val server = MockWebServer()
     private val day = LocalDate.of(2026, 6, 1)
     private var now = at("2026-06-01T09:00:00Z")
-    private val source by lazy { source("test-key") }
-
-    private fun source(key: String) = AeroDataBoxSource(
-        key, client = OkHttpClient.Builder().readTimeout(300, TimeUnit.MILLISECONDS).build(), baseUrl = server.url("/"), clock = Clock { now },
-    )
+    private val source by lazy {
+        AeroDataBoxSource(server.url("/").toString(), { "test-key" }, client = OkHttpClient.Builder().readTimeout(300, TimeUnit.MILLISECONDS).build(), clock = Clock { now })
+    }
 
     @After fun stop() = server.shutdown()
 
-    private fun answer(body: String, code: Int = 200) = server.enqueue(MockResponse().setResponseCode(code).setBody(body))
+    /** As Keepsky's server wraps what AeroDataBox sent. */
+    private fun wrapped(data: String, fetchedAt: String = "2026-06-01T08:55:00Z", freshUntil: String = "2026-06-01T09:10:00Z") =
+        """{"source":"AeroDataBox","fetchedAt":${at(fetchedAt).epochSecond},"freshUntil":${at(freshUntil).epochSecond},"data":$data}"""
+
+    private fun answer(data: String) = server.enqueue(MockResponse().setBody(wrapped(data)))
+    private fun refuse(code: Int, body: String) = server.enqueue(MockResponse().setResponseCode(code).setBody(body))
 
     /** Answers by the end of the path, so a test says what the service knows and not in which order it is asked. */
     private fun knows(vararg answers: Pair<String, String>) {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val path = request.requestUrl!!.encodedPath
-                val body = answers.firstOrNull { path.endsWith(it.first) }?.second ?: return MockResponse().setResponseCode(204)
-                return MockResponse().setBody(body)
+                val body = answers.firstOrNull { path.endsWith(it.first) }?.second ?: return MockResponse().setResponseCode(404).setBody("""{"error":"not_found"}""")
+                return MockResponse().setBody(wrapped(body))
             }
         }
     }
@@ -80,15 +83,14 @@ class AeroDataBoxSourceTest {
         ) + "]")
         val f = source.flights("ba 0117", day).single()
         val request = server.takeRequest()
-        assertEquals("/flights/number/BA117/2026-06-01", request.requestUrl!!.encodedPath)
-        assertEquals("Departure", request.requestUrl!!.queryParameter("dateLocalRole"))
-        assertEquals("test-key", request.getHeader("X-RapidAPI-Key"))
+        assertEquals("/v1/lookup/flights/BA117/2026-06-01", request.path)
+        assertEquals("Bearer test-key", request.getHeader("Authorization"))
         assertFalse("test-key" in request.requestLine)
 
         assertEquals("BA 117", f.number)
         assertEquals(FlightSource.Live, f.source)
         assertEquals("AeroDataBox", f.sourceName)
-        assertEquals(now, f.lastUpdated)
+        assertEquals("as old as the server's own answer", at("2026-06-01T08:55:00Z"), f.lastUpdated)
         assertEquals("our own record", "London", f.departure.airport.city)
         assertEquals(at("2026-06-01T08:00:00Z"), f.departure.scheduled)
         assertEquals(at("2026-06-01T08:12:00Z"), f.departure.actual)
@@ -125,17 +127,23 @@ class AeroDataBoxSourceTest {
     }
 
     @Test fun `each failure says what it is`(): Unit = runBlocking {
-        val expected = mapOf(401 to FlightProblem.Kind.BadKey, 403 to FlightProblem.Kind.BadKey, 429 to FlightProblem.Kind.OverLimit, 404 to FlightProblem.Kind.NotFound, 500 to FlightProblem.Kind.Server)
-        expected.forEach { (code, kind) ->
-            answer("""{"message":"test-key"}""", code)
-            assertEquals("$code", kind, problem { source.flights("BA117", day) })
+        val expected = listOf(
+            Triple(501, "lookup_off", FlightProblem.Kind.Off), Triple(403, "lookup_month_limit", FlightProblem.Kind.OverLimit), Triple(403, "lookup_person_limit", FlightProblem.Kind.OverLimit),
+            Triple(503, "lookup_busy", FlightProblem.Kind.Server), Triple(404, "not_found", FlightProblem.Kind.NotFound), Triple(400, "bad_lookup", FlightProblem.Kind.NotFound),
+            Triple(429, "rate_limited", FlightProblem.Kind.OverLimit), Triple(401, "bad_key", FlightProblem.Kind.Server),
+        )
+        for ((code, error, kind) in expected) {
+            refuse(code, """{"error":"$error"}""")
+            assertEquals(error, kind, problem { source.flights("BA117", day) })
         }
-        answer("", 204)
-        assertEquals(FlightProblem.Kind.NotFound, problem { source.flights("BA117", day) })
+        refuse(404, "<html>")
+        assertEquals("a server from before lookups", FlightProblem.Kind.Off, problem { source.flights("BA117", day) })
         answer("[]")
         assertEquals(FlightProblem.Kind.NotFound, problem { source.flights("BA117", day) })
-        answer("<html>")
-        assertEquals(FlightProblem.Kind.Server, problem { source.flights("BA118", day) })
+        for (body in listOf("<html>", "{}", """{"fetchedAt":1,"data":7}""", """{"data":[]}""")) {
+            refuse(200, body)
+            assertEquals(body, FlightProblem.Kind.Server, problem { source.flights("BA118", day) })
+        }
         assertEquals(FlightProblem.Kind.NotFound, problem { source.flights("hello", day) })
         server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
         assertEquals("too slow", FlightProblem.Kind.Offline, problem { source.flights("BA119", day) })
@@ -143,12 +151,23 @@ class AeroDataBoxSourceTest {
         assertEquals("nobody there", FlightProblem.Kind.Offline, problem { source.flights("BA120", day) })
     }
 
-    @Test fun `a key that can't be one is refused without being sent or quoted`(): Unit = runBlocking {
-        listOf("test-key\nx", "tést", " ").forEach { assertEquals(FlightProblem.Kind.BadKey, problem { source(it).check() }) }
-        assertEquals(0, server.requestCount)
-        answer("""{"icao":"EGLL"}""")
-        assertNull(problem { source.check() })
-        assertEquals("/airports/iata/LHR", server.takeRequest().requestUrl!!.encodedPath)
+    @Test fun `a used up month says when lookups are back`(): Unit = runBlocking {
+        refuse(403, """{"error":"lookup_month_limit","retryAfter":864000}""")
+        val e = runCatching { source.flights("BA117", day) }.exceptionOrNull() as FlightDataException
+        assertEquals(now + java.time.Duration.ofDays(10), e.problem.until)
+        assertTrue(e.problem.message, "Jun 11" in e.problem.message)
+    }
+
+    @Test fun `asks whether lookups are on without the key`(): Unit = runBlocking {
+        refuse(200, """{"api":1,"features":{"share":true,"lookup":true}}""")
+        assertTrue(source.isOn())
+        val request = server.takeRequest()
+        assertEquals("/v1/info", request.path)
+        assertNull(request.getHeader("Authorization"))
+        refuse(200, """{"api":1,"features":{"share":true}}""")
+        assertFalse(source.isOn())
+        refuse(500, "")
+        assertEquals(FlightProblem.Kind.Server, problem { source.isOn() })
     }
 
     @Test fun `a redirect is not followed with the key`(): Unit = runBlocking {
@@ -157,14 +176,18 @@ class AeroDataBoxSourceTest {
         assertEquals(1, server.requestCount)
     }
 
-    @Test fun `asking again at once is answered from memory`(): Unit = runBlocking {
+    @Test fun `an answer is used again until the server would ask anew`(): Unit = runBlocking {
         knows("BA117/2026-06-01" to "[${listing()}]")
         source.flights("BA117", day)
+        now += java.time.Duration.ofMinutes(9)
         source.flights("BA 0117", day)
         assertEquals(1, server.requestCount)
-        now += java.time.Duration.ofSeconds(46)
+        now += java.time.Duration.ofMinutes(2)
         source.flights("BA117", day)
         assertEquals(2, server.requestCount)
+        now += java.time.Duration.ofSeconds(40)
+        source.flights("BA117", day)
+        assertEquals("an older answer isn't asked for twice within moments", 2, server.requestCount)
     }
 
     @Test fun `reads the departures of an airport, by its own clock`(): Unit = runBlocking {
@@ -173,7 +196,7 @@ class AeroDataBoxSourceTest {
              "number":"BA 173","status":"Expected","codeshareStatus":"IsOperator","isCargo":false,"airline":{"name":"British Airways"}},
             {"movement":{"airport":{"name":"Nowhere"},"quality":[]},"number":"XX 1","status":"Unknown"}]}""")
         val rows = source.departures(LHR, at("2026-06-01T09:05:00Z"), 12)
-        assertEquals("/flights/airports/iata/LHR/2026-06-01T10:05/2026-06-01T22:04", server.takeRequest().requestUrl!!.encodedPath.replace("%3A", ":"))
+        assertEquals("/v1/lookup/board/LHR/2026-06-01T10", server.takeRequest().path)
         assertEquals("BA 173", rows.single().number); assertEquals("JFK", rows.single().to.code); assertEquals("B2", rows.single().gate)
         assertEquals(at("2026-06-01T11:45:00Z"), rows.single().best)
     }
@@ -221,8 +244,8 @@ class AeroDataBoxSourceTest {
         assertEquals(listOf("BA 213"), inbound.earlier.map { it.number })
     }
 
-    @Test fun `running out of requests while looking for the plane is reported`(): Unit = runBlocking {
-        answer("", 429)
+    @Test fun `running out of lookups while looking for the plane is reported`(): Unit = runBlocking {
+        refuse(403, """{"error":"lookup_person_limit","retryAfter":60}""")
         assertEquals(FlightProblem.Kind.OverLimit, problem { source.inbound(flight().copy(aircraft = Aircraft(registration = "G-STBA"))) })
     }
 }

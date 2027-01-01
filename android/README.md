@@ -63,7 +63,7 @@ The debug app is called `xyz.mahakf.keepsky.debug`, so it installs beside the on
 Open Keepsky and pick the sample trip on the first pages, or turn on sample trips in Settings. Without a server address
 the feed then shows invented posts too. Everything made up is marked as a sample.
 
-- **Real flights** need a flight-data key: Settings > Flight data. It is kept encrypted on the phone.
+- **Real flights** need a Keepsky server whose flight lookups are on. The app asks it and says so in Settings > Flight data.
 - **The real feed and Premium** need a Keepsky server. Put its address in `gradle.properties` as `keepsky.serverUrl`,
   pass it for one build with `-Pkeepsky.serverUrl=https://...`, or type it in Settings.
 

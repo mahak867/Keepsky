@@ -143,7 +143,7 @@ class GlanceTest {
             if (print == null) problems += "widget-print-$name: no print of the sample flights" else draw("widget-print-$name", 172, 220, wants = null, frame = ground) { drawing.print(print) }
             draw("widget-empty-$name", 172, 182, wants = "No upcoming flights", frame = ground) { drawing.empty(WidgetFaces.empty(WidgetPick.Next), 172f, 182f) }
         }
-        assertTrue("The sample trips have a next flight", WidgetFaces.flight(all, WidgetPick.Next, now) != null)
+        assertTrue("The sample trips have a next flight", WidgetFaces.flight(flights.state.value, WidgetPick.Next, now) != null)
         report()
     }
 

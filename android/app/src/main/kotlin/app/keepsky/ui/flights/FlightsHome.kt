@@ -200,7 +200,7 @@ private fun HomeHeader(state: FlightsState, now: Instant, flights: FlightsModel,
             IconTap(Icons.Rounded.Settings, tr("Settings"), { nav.open(Screen.Settings) })
         }
         val checked = state.lastRefresh
-        if (state.source.hasKey && checked != null && state.flights.any { !it.isSample }) Text(
+        if (state.source.canLookUp && checked != null && state.flights.any { !it.isSample }) Text(
             "${state.source.name} · ${tr("Checked %@", Fmt.ago(checked, now))}",
             Modifier.padding(start = Space.edge, bottom = Space.s), style = MaterialTheme.typography.bodySmall, color = c.muted,
         )
@@ -286,10 +286,10 @@ private fun Entrance(id: String, known: MutableSet<String>, content: @Composable
 
 @Composable
 private fun ProblemNotice(problem: FlightProblem, flights: FlightsModel, nav: Navigator, modifier: Modifier) {
-    val key = problem.kind == FlightProblem.Kind.NoKey || problem.kind == FlightProblem.Kind.BadKey
+    val later = problem.kind == FlightProblem.Kind.Off || problem.until != null
     Notice(
         problem.message, modifier, offline = problem.kind == FlightProblem.Kind.Offline,
-        action = if (key) tr("Open") else tr("Try again"), onAction = { if (key) nav.open(Screen.FlightData) else flights.refresh() },
+        action = if (later) tr("Open") else tr("Try again"), onAction = { if (later) nav.open(Screen.FlightData) else flights.refresh() },
     )
 }
 

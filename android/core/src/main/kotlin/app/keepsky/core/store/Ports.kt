@@ -13,7 +13,7 @@ interface FileStore {
     fun delete(name: String)
 }
 
-/** The same for secrets (the feed key, the flight-data key, the plan): encrypted with a key the device keeps. */
+/** The same for secrets (the feed key, the lookup key, the plan): encrypted with a key the device keeps. */
 interface SecretStore {
     /** The value, or null when there is none or it can't be opened right now. [has] tells the two apart. */
     fun read(name: String): String?

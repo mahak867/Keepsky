@@ -60,8 +60,9 @@ class FlightStore(
     private val clock: Clock,
     private val connectivity: Connectivity,
     private val airports: Lazy<AirportDatabase>,
-    /** Builds the data source for a key the reader entered; null when this build has none. */
-    private val source: (key: String) -> FlightDataSource?,
+    /** The address of Keepsky's server, which looks flights up; null when there is none. */
+    private val server: (Settings) -> String?,
+    private val source: (server: String) -> FlightDataSource,
     private val positionSource: PositionSource? = null,
     private val isEarlyWarningsUnlocked: () -> Boolean = { true },
     /** Shows alerts that come up while the app is open. */
@@ -89,12 +90,19 @@ class FlightStore(
         val checkedAt: Map<String, Long> = emptyMap(),
     )
 
+    /** What the server last said about looking flights up, so that a start without a connection knows too. */
+    @Serializable
+    private data class LookupsFile(val server: String, val on: Boolean, val askedAt: Long)
+
+    private class Lookups(val server: String, val source: FlightDataSource, val on: Boolean, val askedAt: Instant)
+
     private val lock = Any()
     private var saved = Saved()
     /** Changes made before the files were read, to make again on top of them. */
     private val early = mutableListOf<(Saved) -> Saved>()
     private val loaded = CompletableDeferred<Unit>()
-    private var dataSource: FlightDataSource? = null
+    private var lookups: Lookups? = null
+    private val dataSource: FlightDataSource? get() = lookups?.takeIf { it.on }?.source
     private var sampleTrips: List<Flight> = emptyList()
     private var samplesMadeAt: Instant = Instant.EPOCH
 
@@ -133,15 +141,15 @@ class FlightStore(
             checkedAt = flightsFile.checkedAt,
             lastSent = readFile(ALERTS, alertsSerializer) ?: emptyMap(),
         )
-        val key = runCatching { secrets.read(KEY) }.getOrNull()
+        if (secrets.has(OLD_KEY)) secrets.write(OLD_KEY, null)
         synchronized(lock) {
-            if (key != null) dataSource = source(key)
             saved = early.fold(fromDisk) { data, change -> change(data) }
+            lookups = open(server(saved.settings))
             early.clear()
             written = fromDisk
             loaded.complete(Unit)
         }
-        publish { it.copy(lastRefresh = fromDisk.checkedAt.values.maxOrNull()?.let(Instant::ofEpochMilli)) }
+        publish()
         save()
     }
 
@@ -158,6 +166,10 @@ class FlightStore(
         synchronized(lock) {
             if (!loaded.isCompleted) early += block
             val next = block(saved)
+            if (loaded.isCompleted && next.settings.serverUrl != saved.settings.serverUrl) {
+                lookups = open(server(next.settings))
+                refreshIfDue()
+            }
             val ids = next.flights.mapTo(mutableSetOf()) { it.id }
             saved = next.copy(checkedAt = next.checkedAt.filterKeys { it in ids }, lastSent = next.lastSent.filterKeys { it.substringBefore('|') in ids })
         }
@@ -197,16 +209,17 @@ class FlightStore(
             val (friends, own) = saved.flights.partition { it.isFriend }
             val shown = (own + currentSamples()).sortedBy { it.departure.scheduled }
             val followed = friends.sortedBy { it.departure.scheduled }
-            _state.update { also(it.copy(loaded = loaded.isCompleted, flights = shown, friendFlights = followed, settings = saved.settings, source = sourceStatus())) }
+            val newest = own.filter { it.source == FlightSource.Live }.mapNotNull { it.lastUpdated }.maxOrNull()
+            _state.update { also(it.copy(loaded = loaded.isCompleted, flights = shown, friendFlights = followed, settings = saved.settings, source = sourceStatus(), lastRefresh = newest)) }
         }
     }
 
     private fun sourceStatus(): SourceStatus {
         val live = dataSource
         return when {
-            live != null -> SourceStatus(live.name, live.isSample, hasKey = true, canLookUp = true)
-            saved.settings.sampleTrips -> SourceStatus(samples.name, isSample = true, hasKey = false, canLookUp = false)
-            else -> SourceStatus(tr("You"), isSample = false, hasKey = false, canLookUp = false)
+            live != null -> SourceStatus(live.name, live.isSample, canLookUp = true)
+            saved.settings.sampleTrips -> SourceStatus(samples.name, isSample = true, canLookUp = false)
+            else -> SourceStatus(tr("You"), isSample = false, canLookUp = false)
         }
     }
 
@@ -345,7 +358,7 @@ class FlightStore(
         val from = synchronized(lock) { dataSource }
         when {
             FlightNumber.parse(number) == null -> LookupResult.Failed(Problems.badNumber())
-            from == null -> LookupResult.Failed(Problems.noKey())
+            from == null -> LookupResult.Failed(Problems.off())
             !connectivity.isOnline() -> LookupResult.Failed(Problems.offline())
             else -> attempt { from.flights(number, day) }.fold({ LookupResult.Found(it) }, { LookupResult.Failed(it) })
         }
@@ -356,7 +369,7 @@ class FlightStore(
         val (from, flight) = synchronized(lock) { dataSource to saved.flights.firstOrNull { it.id == id } }
         when {
             flight == null -> AlternateFlights.Answer.Failed(Problems.notFound())
-            from == null -> AlternateFlights.Answer.Failed(Problems.noKey())
+            from == null -> AlternateFlights.Answer.Failed(Problems.off())
             !connectivity.isOnline() -> AlternateFlights.Answer.Failed(Problems.offline())
             else -> {
                 val now = clock.now()
@@ -386,26 +399,31 @@ class FlightStore(
         saved()
     }
 
-    override suspend fun setDataKey(key: String?): FlightProblem? = withContext(io) {
-        loaded.await()
-        val entered = key?.trim().orEmpty()
-        if (entered.isEmpty()) {
-            keepKey(null, null)
-            return@withContext null
-        }
-        val made = source(entered) ?: return@withContext Problems.noKey()
-        if (!connectivity.isOnline()) return@withContext Problems.offline()
-        attempt { made.check() }.problem?.let { return@withContext it }
-        keepKey(entered, made)
-        refreshIfDue()
-        null
+    // Whether the server looks flights up
+
+    private fun open(server: String?): Lookups? {
+        if (server == null) return null
+        val known = readFile(LOOKUPS, LookupsFile.serializer())?.takeIf { it.server == server }
+        return Lookups(server, source(server), known?.on == true, known?.let { Instant.ofEpochMilli(it.askedAt) } ?: Instant.EPOCH)
     }
 
-    private fun keepKey(key: String?, made: FlightDataSource?) {
-        secrets.write(KEY, key)
-        synchronized(lock) { dataSource = made }
-        pausedUntil = Instant.EPOCH
-        publish { it.copy(problem = null) }
+    /** Asks now and then, sooner while it is off, and at once when the reader did something for it. Silent when it fails. */
+    private suspend fun askServer(now: Instant, asked: Boolean) {
+        val door = synchronized(lock) { lookups } ?: return
+        val age = Duration.between(door.askedAt, now)
+        val due = when { asked && !door.on -> Duration.ofMinutes(1); door.on -> Duration.ofHours(12); else -> Duration.ofHours(1) }
+        if (!age.isNegative && age < due) return
+        attempt { door.source.isOn() }.value?.let { noted(it, door) }
+    }
+
+    private fun noted(on: Boolean, about: Lookups? = null) {
+        val now = clock.now()
+        val next = synchronized(lock) {
+            val door = lookups?.takeIf { about == null || it.server == about.server } ?: return
+            Lookups(door.server, door.source, on, now).also { lookups = it }
+        }
+        runCatching { files.write(LOOKUPS, KeepskyJson.encodeToString(LookupsFile.serializer(), LookupsFile(next.server, on, now.toEpochMilli()))) }
+        publish()
     }
 
     private class Attempt<T>(val value: T?, val problem: FlightProblem?) {
@@ -454,6 +472,7 @@ class FlightStore(
     private suspend fun check(asked: Boolean, only: String? = null, tell: Boolean): List<Alert> = refreshing.withLock {
         val now = clock.now()
         val online = connectivity.isOnline()
+        if (online) askServer(now, asked)
         val (from, data) = synchronized(lock) { dataSource to saved }
         val flights = data.flights.filter { if (only != null) it.id == only else matters(it, now) }
         // A made-up number means nothing to a real source, and the other way round.
@@ -468,7 +487,7 @@ class FlightStore(
             return@withLock emptyList()
         }
         if (toLookUp.isEmpty() && toComplete.isEmpty() && toLocate.isEmpty()) {
-            val problem = Problems.noKey().takeIf { from == null && only != null && flights.isNotEmpty() }
+            val problem = Problems.off().takeIf { from == null && only != null && flights.isNotEmpty() }
             publish { it.copy(online = true, problem = problem ?: it.problem.takeUnless { p -> p?.kind == FlightProblem.Kind.Offline }) }
             return@withLock emptyList()
         }
@@ -487,7 +506,8 @@ class FlightStore(
                     // Not being listed is normal for a flight typed by hand. Said only when the reader asked about this one.
                     if (answer.problem?.kind != FlightProblem.Kind.NotFound || only != null) problem = answer.problem ?: problem
                 }
-                if (problem?.kind == FlightProblem.Kind.OverLimit || problem?.kind == FlightProblem.Kind.BadKey) pausedUntil = now + LOOKUP_GAP
+                if (problem?.kind == FlightProblem.Kind.OverLimit) pausedUntil = problem.until ?: (now + LOOKUP_GAP)
+                if (problem?.kind == FlightProblem.Kind.Off) noted(on = false)
                 if (flight in toLocate) {
                     val fix = attempt { positionSource?.position(next) }.value
                     if (fix != null && (next.position?.reportedAt ?: Instant.EPOCH) < fix.reportedAt) next = next.copy(position = fix)
@@ -495,12 +515,8 @@ class FlightStore(
                 if (next != flight) keep(flight, next)?.let(alerts::add)
             }
         } finally {
-            // A failure keeps what was on screen, and the time it was last right.
-            val asOf = clock.now()
-            publish {
-                if (toLookUp.isEmpty()) it.copy(refreshing = false)
-                else it.copy(refreshing = false, problem = problem, lastRefresh = if (problem == null) asOf else it.lastRefresh)
-            }
+            // A failure keeps what was on screen, and the time it is from.
+            publish { if (toLookUp.isEmpty()) it.copy(refreshing = false) else it.copy(refreshing = false, problem = problem) }
         }
         if (tell && alerts.isNotEmpty()) onAlerts(alerts)
         alerts
@@ -567,7 +583,7 @@ class FlightStore(
     private fun wasJustChecked(f: Flight, data: Saved, now: Instant): Boolean =
         data.checkedAt[f.id]?.let { Duration.between(Instant.ofEpochMilli(it), now) < Duration.ofMinutes(1) } == true
 
-    /** Ten minutes around the flight itself; less often while it is far off or over, since the reader's key has a monthly limit. */
+    /** Ten minutes around the flight itself; less often while it is far off or over, since lookups have a monthly limit. */
     private fun isDue(f: Flight, checkedAt: Long?, now: Instant): Boolean {
         if (failedAt[f.id]?.let { it + LOOKUP_GAP > now } == true) return false
         if (checkedAt == null) return true
@@ -592,7 +608,9 @@ class FlightStore(
         private const val FLIGHTS = "flights.json"
         private const val SETTINGS = "settings.json"
         private const val ALERTS = "alerts.json"
-        private const val KEY = "flight_data_key"
+        private const val LOOKUPS = "lookups.json"
+        /** From when everyone brought a key of their own. */
+        private const val OLD_KEY = "flight_data_key"
         private val alertsSerializer = MapSerializer(String.serializer(), String.serializer())
         private val LOOKUP_GAP: Duration = Duration.ofMinutes(10)
         private val LOOK_AHEAD: Duration = Duration.ofHours(48)

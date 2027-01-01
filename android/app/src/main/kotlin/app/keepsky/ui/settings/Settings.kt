@@ -21,7 +21,7 @@ import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.CellTower
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Route
@@ -88,7 +88,7 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, versi
             )
         }
         Group(tr("Flights")) {
-            LinkRow(tr("Flight data"), { nav.open(Screen.FlightData) }, icon = Icons.Rounded.Key, detail = if (state.source.hasKey) state.source.name else tr("Not set up. Live times and gates need a key."))
+            LinkRow(tr("Flight data"), { nav.open(Screen.FlightData) }, icon = Icons.Rounded.CellTower, detail = tr("Live times and gates"), value = if (state.source.canLookUp) tr("On") else tr("Off"))
             LinkRow(tr("Alerts"), { nav.open(Screen.Alerts) }, icon = Icons.Rounded.Notifications, value = if (settings.alertsOn && device.alertsAllowed.value) tr("On") else tr("Off"))
             LinkRow(tr("Trip planning"), { nav.open(Screen.TripPlanning) }, icon = Icons.Rounded.Route, detail = tr("When to leave, and time to change planes"))
         }

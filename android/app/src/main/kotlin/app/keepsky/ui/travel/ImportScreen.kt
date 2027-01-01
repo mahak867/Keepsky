@@ -218,7 +218,7 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
         if (!list.isNullOrEmpty()) Column(Modifier.widthIn(max = Space.reading).fillMaxWidth().padding(horizontal = Space.edge, vertical = Space.s).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(Space.s)) {
             val lookups = picked.count { Import.state(list[it], today, canLookUp) == Import.State.LookUp }
             if (lookups > 0) Text(
-                trCount(lookups, "Looks up %@ flight for live times. Each one uses your flight-data key.", "Looks up %@ flights for live times. Each one uses your flight-data key."),
+                trCount(lookups, "Looks up %@ flight for live times.", "Looks up %@ flights for live times."),
                 style = MaterialTheme.typography.bodySmall, color = c.muted,
             )
             PrimaryButton(if (picked.isEmpty()) tr("Pick a flight to add") else trCount(picked.size, "Add %@ flight", "Add %@ flights"), ::add, Modifier.fillMaxWidth(), enabled = picked.isNotEmpty(), busy = busy)

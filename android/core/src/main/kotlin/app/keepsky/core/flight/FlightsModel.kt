@@ -53,10 +53,12 @@ data class Settings(
 )
 
 /** Where flight data comes from right now, in words for the screen. */
-data class SourceStatus(val name: String, val isSample: Boolean, val hasKey: Boolean, val canLookUp: Boolean)
+data class SourceStatus(val name: String, val isSample: Boolean, val canLookUp: Boolean)
 
-data class FlightProblem(val kind: Kind, val message: String) {
-    enum class Kind { Offline, NoKey, BadKey, OverLimit, NotFound, Server }
+/** [until] is when a limit ends, where the server says. */
+data class FlightProblem(val kind: Kind, val message: String, val until: Instant? = null) {
+    /** Off: Keepsky's server has no flight lookups, or this app has no server. */
+    enum class Kind { Offline, Off, OverLimit, NotFound, Server }
 }
 
 data class FlightsState(
@@ -66,10 +68,11 @@ data class FlightsState(
     /** Flights others shared with you, sorted by departure. Apart from yours, so nothing that counts yours can count them. */
     val friendFlights: List<Flight> = emptyList(),
     val refreshing: Boolean = false,
+    /** How new the newest answer about one of your flights is. The source was asked then, which can be before this phone asked. */
     val lastRefresh: Instant? = null,
     val problem: FlightProblem? = null,
     val online: Boolean = true,
-    val source: SourceStatus = SourceStatus("", isSample = false, hasKey = false, canLookUp = false),
+    val source: SourceStatus = SourceStatus("", isSample = false, canLookUp = false),
     val settings: Settings = Settings(),
 ) {
     /** One flight, yours or a friend's. */
@@ -118,6 +121,4 @@ interface FlightsModel {
     fun airport(code: String): Airport?
 
     fun updateSettings(change: (Settings) -> Settings)
-    /** Checks the key with one small request before keeping it. Null when it worked. */
-    suspend fun setDataKey(key: String?): FlightProblem?
 }

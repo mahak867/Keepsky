@@ -21,7 +21,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -153,7 +152,7 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
                 ManualForm(number, day, flights, { device.tap(Device.Tap.Success); nav.back() }, side)
                 if (canLookUp) SoftButton(tr("Look it up instead"), { byHand = false }, side.fillMaxWidth(), Icons.Rounded.Search)
             } else if (!canLookUp) {
-                NoKey({ byHand = true }, { nav.open(Screen.FlightData) }, side)
+                LookupsOff({ byHand = true }, side)
             } else {
                 // Once there is an answer, adding it is the main thing to do.
                 if (result is LookupResult.Found) SoftButton(tr("Search again"), ::find, side.fillMaxWidth(), Icons.Rounded.Search)
@@ -168,7 +167,7 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
                             nav.replace(Screen.FlightDetail(kept))
                         }
                     }
-                    is LookupResult.Failed -> Trouble(r.problem, day, today, ::find, { nav.open(Screen.FlightData) }, side)
+                    is LookupResult.Failed -> Trouble(r.problem, day, today, ::find, { byHand = true }, side)
                     null -> Unit
                 }
                 if (result != null || looking == null) SoftButton(tr("Add it by hand"), { byHand = true }, side.fillMaxWidth(), Icons.Rounded.Edit)
@@ -178,28 +177,28 @@ fun AddFlightScreen(flights: FlightsModel, nav: Navigator, startNumber: String =
     }
 }
 
-/** Nothing to look flights up with yet: said plainly, with both ways on. */
+/** Nothing to look flights up with: said plainly, with the way on. */
 @Composable
-private fun NoKey(onByHand: () -> Unit, onKey: () -> Unit, modifier: Modifier) {
+private fun LookupsOff(onByHand: () -> Unit, modifier: Modifier) {
     val c = Keepsky.colors
     KeepskyCard(modifier) {
-        Text(tr("Keepsky can't look flights up yet"), style = MaterialTheme.typography.titleMedium, color = c.ink)
+        Text(tr("Flight lookups aren't on yet"), style = MaterialTheme.typography.titleMedium, color = c.ink)
         Text(
-            tr("Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you."),
+            tr("Type the flight from your ticket, and Keepsky counts down and reminds you by those times."),
             style = MaterialTheme.typography.bodyMedium, color = c.muted,
         )
         PrimaryButton(tr("Add it by hand"), onByHand, Modifier.fillMaxWidth(), Icons.Rounded.Edit)
-        SoftButton(tr("Add a flight-data key"), onKey, Modifier.fillMaxWidth(), Icons.Rounded.Key)
     }
 }
 
 @Composable
-private fun Trouble(problem: FlightProblem, day: LocalDate, today: LocalDate, onRetry: () -> Unit, onKey: () -> Unit, modifier: Modifier) {
-    val key = problem.kind == FlightProblem.Kind.NoKey || problem.kind == FlightProblem.Kind.BadKey
+private fun Trouble(problem: FlightProblem, day: LocalDate, today: LocalDate, onRetry: () -> Unit, onByHand: () -> Unit, modifier: Modifier) {
+    // Asking again right away would bring the same answer.
+    val later = problem.kind == FlightProblem.Kind.Off || problem.until != null
     Column(modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(Space.s)) {
         Notice(
             problem.message, offline = problem.kind == FlightProblem.Kind.Offline,
-            action = when { problem.kind == FlightProblem.Kind.NotFound -> null; key -> tr("Open"); else -> tr("Try again") }, onAction = if (key) onKey else onRetry,
+            action = when { problem.kind == FlightProblem.Kind.NotFound -> null; later -> tr("Add it by hand"); else -> tr("Try again") }, onAction = if (later) onByHand else onRetry,
         )
         if (problem.kind == FlightProblem.Kind.NotFound) Text(
             if (day > today.plusDays(9)) tr("Airlines often publish a flight's details only a few days ahead. Try again closer to the day, or add it by hand.")

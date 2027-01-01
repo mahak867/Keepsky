@@ -361,7 +361,7 @@ fun CountdownSwitch(f: Flight, settings: Settings, allowed: Boolean, onChange: (
 fun SourceLine(f: Flight, now: Instant, busy: Boolean, onCheck: (() -> Unit)?, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
     val checked = f.lastUpdated
-    val stale = checked != null && !FlightClock.phase(f, now).isFinished && Duration.between(checked, now) > Duration.ofHours(3)
+    val stale = checked != null && !FlightClock.phase(f, now).isFinished && Duration.between(checked, now) > FlightClock.goodFor(f, now)
     Row(modifier.fillMaxWidth().heightIn(min = Space.touch), horizontalArrangement = Arrangement.spacedBy(Space.m), verticalAlignment = Alignment.CenterVertically) {
         val text = when {
             f.isSample -> tr("Sample data. This trip is made up, so you can look around.")

@@ -585,14 +585,6 @@
    "hi": "पहले Keepsky में उड़ान जोड़ें, फिर उसे यहाँ चुन सकते हैं।",
    "zh-Hans": "请先在 Keepsky 中添加航班，然后就能在这里选择。"
   },
-  "Add a flight-data key": {
-   "es": "Añadir una clave de datos de vuelo",
-   "fr": "Ajouter une clé de données de vol",
-   "de": "Schlüssel für Flugdaten hinzufügen",
-   "ja": "フライトデータのキーを追加",
-   "hi": "उड़ान डेटा की कुंजी जोड़ें",
-   "zh-Hans": "添加航班数据密钥"
-  },
   "Add a photo or a few words to post.": {
    "es": "Añade una foto o unas palabras para publicar.",
    "fr": "Ajoutez une photo ou quelques mots pour publier.",
@@ -656,14 +648,6 @@
    "ja": "%@に追加",
    "hi": "%@ को जोड़ा गया",
    "zh-Hans": "%@ 添加"
-  },
-  "AeroDataBox didn't accept this key. Copy it again, and check that your plan is active.": {
-   "es": "AeroDataBox no aceptó esta clave. Cópiala de nuevo y comprueba que tu plan esté activo.",
-   "fr": "AeroDataBox n'a pas accepté cette clé. Copiez-la à nouveau et vérifiez que votre formule est active.",
-   "de": "AeroDataBox hat diesen Schlüssel nicht akzeptiert. Kopiere ihn noch einmal und prüfe, ob dein Paket aktiv ist.",
-   "ja": "AeroDataBoxがこのキーを受け付けませんでした。もう一度コピーし、プランが有効か確認してください。",
-   "hi": "AeroDataBox ने यह कुंजी स्वीकार नहीं की। इसे फिर से कॉपी करें, और जाँचें कि आपका प्लान चालू है।",
-   "zh-Hans": "AeroDataBox 未接受此密钥。请重新拷贝，并确认你的方案有效。"
   },
   "After each of your flights lands, Keepsky draws its print from the real path and the sky outside.": {
    "es": "Cuando aterriza cada uno de tus vuelos, Keepsky dibuja su lámina con la ruta real y el cielo exterior.",
@@ -960,6 +944,14 @@
    "ja": "高度3万5000フィートで朝日を追いかけて。\n長距離便の写真、主に雲の上から。",
    "hi": "35,000 फ़ीट से सूर्योदय का पीछा।\nलंबी उड़ानों की तस्वीरें, ज़्यादातर बादलों के ऊपर से।",
    "zh-Hans": "在 35,000 英尺追逐日出。\n长途航班照片，多半在云层之上。"
+  },
+  "Check %@'s departures for the next %@ hours.": {
+   "es": "Consulta las salidas de %@ de las próximas %@ horas.",
+   "fr": "Consultez les départs de %@ des %@ prochaines heures.",
+   "de": "Sieh dir die Abflüge von %@ in den nächsten %@ Stunden an.",
+   "ja": "%1$@の今後%2$@時間の出発便を確認します。",
+   "hi": "%1$@ से अगले %2$@ घंटों के प्रस्थान देखें।",
+   "zh-Hans": "查看%1$@未来 %2$@ 小时的出发航班。"
   },
   "Check and save": {
    "es": "Comprobar y guardar",
@@ -1585,6 +1577,22 @@
    "hi": "उड़ान अलर्ट",
    "zh-Hans": "航班提醒"
   },
+  "Flight lookups are on": {
+   "es": "La búsqueda de vuelos está activada",
+   "fr": "La recherche de vols est activée",
+   "de": "Flugabfragen sind an",
+   "ja": "フライト検索を使えます",
+   "hi": "उड़ान खोज चालू है",
+   "zh-Hans": "航班查询已开启"
+  },
+  "Flight lookups aren't on yet": {
+   "es": "La búsqueda de vuelos aún no está activada",
+   "fr": "La recherche de vols n'est pas encore activée",
+   "de": "Flugabfragen sind noch nicht an",
+   "ja": "フライト検索はまだ使えません",
+   "hi": "उड़ान खोज अभी चालू नहीं है",
+   "zh-Hans": "航班查询尚未开启"
+  },
   "Flight update": {
    "es": "Novedad de un vuelo",
    "fr": "Info vol",
@@ -1857,14 +1865,6 @@
    "hi": "QR कोड छिपाएँ",
    "zh-Hans": "隐藏二维码"
   },
-  "Hide key": {
-   "es": "Ocultar clave",
-   "fr": "Masquer la clé",
-   "de": "Schlüssel verbergen",
-   "ja": "キーを隠す",
-   "hi": "कुंजी छिपाएँ",
-   "zh-Hans": "隐藏密钥"
-  },
   "Hours in the air": {
    "es": "Horas en el aire",
    "fr": "Heures en vol",
@@ -1937,13 +1937,13 @@
    "hi": "यह सबके लिए हट जाएगी और वापस नहीं लाई जा सकती।",
    "zh-Hans": "所有人都将看不到它，且无法恢复。"
   },
-  "It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.": {
-   "es": "Entra en tu lista con sus horarios previstos. Los cambios en vivo y los avisos necesitan una clave de datos de vuelos en Ajustes.",
-   "fr": "Il entre dans votre liste avec ses horaires prévus. Les changements en direct et les alertes demandent une clé de données de vol dans Réglages.",
-   "de": "Er kommt mit den geplanten Zeiten in deine Liste. Live-Änderungen und Hinweise brauchen einen Flugdaten-Schlüssel in den Einstellungen.",
-   "ja": "予定時刻のまま一覧に入ります。ライブの変更と通知には、設定でフライトデータキーが必要です。",
-   "hi": "यह अपने तय समय के साथ आपकी सूची में जाती है। लाइव बदलाव और अलर्ट के लिए सेटिंग्स में उड़ान-डेटा कुंजी चाहिए।",
-   "zh-Hans": "它会以计划时间加入你的列表。实时变动和提醒需要在“设置”中添加航班数据密钥。"
+  "It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.": {
+   "es": "Se añade a tu lista con sus horarios previstos. Los cambios en vivo y los avisos llegarán cuando la búsqueda de vuelos esté activada.",
+   "fr": "Il s'ajoute à votre liste avec ses horaires prévus. Les changements en direct et les alertes viendront quand la recherche de vols sera activée.",
+   "de": "Er kommt mit den geplanten Zeiten in deine Liste. Live-Änderungen und Hinweise gibt es, sobald Flugabfragen an sind.",
+   "ja": "予定時刻のままリストに入ります。リアルタイムの変更とお知らせは、フライト検索が使えるようになってからです。",
+   "hi": "यह तय समय के साथ आपकी सूची में जुड़ती है। उड़ान खोज चालू होने पर लाइव बदलाव और अलर्ट आएँगे।",
+   "zh-Hans": "它会按计划时间加入你的列表。航班查询开启后才会有实时变化和提醒。"
   },
   "It hasn't been posted. The photo stays in your phone's photos.": {
    "es": "No se ha publicado. La foto sigue en las fotos de tu teléfono.",
@@ -2081,13 +2081,13 @@
    "hi": "Keepsky Premium",
    "zh-Hans": "Keepsky Premium"
   },
-  "Keepsky can't look flights up yet": {
-   "es": "Keepsky aún no puede buscar vuelos",
-   "fr": "Keepsky ne peut pas encore rechercher de vols",
-   "de": "Keepsky kann noch keine Flüge nachschlagen",
-   "ja": "まだフライトを検索できません",
-   "hi": "Keepsky अभी उड़ानें नहीं खोज सकता",
-   "zh-Hans": "Keepsky 还不能查询航班"
+  "Keepsky can't look flights up right now. You can enter the times from your ticket.": {
+   "es": "Keepsky no puede buscar vuelos ahora mismo. Puedes escribir los horarios de tu billete.",
+   "fr": "Keepsky ne peut pas rechercher de vols pour le moment. Vous pouvez saisir les horaires de votre billet.",
+   "de": "Keepsky kann gerade keine Flüge nachschlagen. Du kannst die Zeiten von deinem Ticket eingeben.",
+   "ja": "今はフライトを検索できません。航空券の時刻を入力できます。",
+   "hi": "Keepsky अभी उड़ानें नहीं खोज सकता। आप अपने टिकट से समय लिख सकते हैं।",
+   "zh-Hans": "Keepsky 现在无法查询航班。你可以输入机票上的时间。"
   },
   "Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.": {
    "es": "Keepsky no puede avisarte de retrasos, cambios de puerta ni del embarque hasta que permitas las notificaciones.",
@@ -2097,13 +2097,13 @@
    "hi": "जब तक आप सूचनाओं की अनुमति नहीं देते, Keepsky आपको देरी, गेट बदलने या बोर्डिंग के बारे में चेतावनी नहीं दे सकता।",
    "zh-Hans": "在你允许通知之前，Keepsky 无法就延误、登机口变更或登机向你发出提醒。"
   },
-  "Keepsky gets schedules, gates and delays from AeroDataBox. It gives each person their own key, and has a free plan for light use.": {
-   "es": "Keepsky obtiene horarios, puertas y retrasos de AeroDataBox. Da a cada persona su propia clave y tiene un plan gratuito para poco uso.",
-   "fr": "Keepsky obtient les horaires, portes et retards auprès d'AeroDataBox, qui donne à chacun sa propre clé et propose une formule gratuite pour un usage léger.",
-   "de": "Keepsky bekommt Flugpläne, Gates und Verspätungen von AeroDataBox. Dort erhält jeder einen eigenen Schlüssel, und für wenig Nutzung gibt es ein kostenloses Paket.",
-   "ja": "Keepskyは、スケジュール、搭乗口、遅延をAeroDataBoxから取得します。キーは1人ずつ発行され、少ない利用なら無料プランがあります。",
-   "hi": "Keepsky समय-सारणी, गेट और देरी AeroDataBox से लेता है। वह हर व्यक्ति को अपनी कुंजी देता है, और कम इस्तेमाल के लिए एक मुफ़्त प्लान है।",
-   "zh-Hans": "Keepsky 从 AeroDataBox 获取时刻、登机口和延误信息。它为每个人提供各自的密钥，并有适合少量使用的免费方案。"
+  "Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.": {
+   "es": "Keepsky ha agotado las búsquedas de vuelos de este mes. Vuelven el %@. Hasta entonces, escribe los horarios de tu billete.",
+   "fr": "Keepsky a utilisé toutes les recherches de vols de ce mois. Elles reviennent le %@. D'ici là, saisissez les horaires de votre billet.",
+   "de": "Keepsky hat die Flugabfragen für diesen Monat aufgebraucht. Ab %@ gibt es wieder welche. Gib bis dahin die Zeiten von deinem Ticket ein.",
+   "ja": "今月のフライト検索をすべて使い切りました。%@に再開します。それまでは航空券の時刻を入力してください。",
+   "hi": "Keepsky ने इस महीने की उड़ान खोजें पूरी कर ली हैं। वे %@ को फिर से शुरू होंगी। तब तक अपने टिकट से समय लिखें।",
+   "zh-Hans": "Keepsky 本月的航班查询次数已用完，将于 %@ 恢复。在此之前，请输入机票上的时间。"
   },
   "Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.": {
    "es": "Keepsky no está afiliado a ninguna aerolínea ni proveedor de datos. Para todo lo importante, sigue a tu aerolínea.",
@@ -2161,6 +2161,14 @@
    "hi": "%@ को उतरेगी। गेट से गेट तक %@।",
    "zh-Hans": "%@降落。登机口到登机口 %@。"
   },
+  "Leave for %@": {
+   "es": "Salir hacia %@",
+   "fr": "Partir pour %@",
+   "de": "Aufbrechen nach %@",
+   "ja": "%@へ出発",
+   "hi": "%@ के लिए निकलें",
+   "zh-Hans": "出发去 %@"
+  },
   "Leaves": {
    "es": "Sale",
    "fr": "Départ",
@@ -2193,13 +2201,13 @@
    "hi": "यह फ़ोन लिंक करें",
    "zh-Hans": "关联这部手机"
   },
-  "Live changes need a flight-data key in Settings.": {
-   "es": "Los cambios en vivo necesitan una clave de datos de vuelos en Ajustes.",
-   "fr": "Les changements en direct demandent une clé de données de vol dans Réglages.",
-   "de": "Live-Änderungen brauchen einen Flugdaten-Schlüssel in den Einstellungen.",
-   "ja": "ライブの変更には、設定でフライトデータキーが必要です。",
-   "hi": "लाइव बदलावों के लिए सेटिंग्स में उड़ान-डेटा कुंजी चाहिए।",
-   "zh-Hans": "实时变动需要在“设置”中添加航班数据密钥。"
+  "Live changes come once flight lookups are on.": {
+   "es": "Los cambios en vivo llegarán cuando la búsqueda de vuelos esté activada.",
+   "fr": "Les changements en direct viendront quand la recherche de vols sera activée.",
+   "de": "Live-Änderungen gibt es, sobald Flugabfragen an sind.",
+   "ja": "リアルタイムの変更は、フライト検索が使えるようになってからです。",
+   "hi": "उड़ान खोज चालू होने पर लाइव बदलाव आएँगे।",
+   "zh-Hans": "航班查询开启后才会有实时变化。"
   },
   "Live pages need a Keepsky server.": {
    "es": "Las páginas en vivo necesitan un servidor de Keepsky.",
@@ -2209,21 +2217,13 @@
    "hi": "लाइव पेज के लिए Keepsky सर्वर चाहिए।",
    "zh-Hans": "实时页面需要 Keepsky 服务器。"
   },
-  "Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you.": {
-   "es": "Las horas y puertas en vivo vienen de AeroDataBox y necesitan tu propia clave. Sin ella, escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará.",
-   "fr": "Les horaires et les portes en direct viennent d'AeroDataBox et demandent votre propre clé. Sans clé, saisissez le vol de votre billet : Keepsky fait le compte à rebours et vous rappelle tout.",
-   "de": "Live-Zeiten und Gates kommen von AeroDataBox und brauchen deinen eigenen Schlüssel. Ohne Schlüssel gibst du den Flug vom Ticket ein, und Keepsky zählt herunter und erinnert dich.",
-   "ja": "リアルタイムの時刻と搭乗口はAeroDataBoxから取得し、ご自身のキーが必要です。キーがなくても、航空券のフライトを入力すれば、カウントダウンとリマインダーが使えます。",
-   "hi": "लाइव समय और गेट AeroDataBox से आते हैं, और इनके लिए आपकी अपनी कुंजी चाहिए। उसके बिना, टिकट से उड़ान लिखें और Keepsky काउंटडाउन करेगा और याद दिलाएगा।",
-   "zh-Hans": "实时时间和登机口来自 AeroDataBox，需要你自己的密钥。没有密钥时，照机票输入航班，Keepsky 会倒计时并提醒你。"
-  },
-  "Live times need a key": {
-   "es": "Las horas en vivo necesitan una clave",
-   "fr": "Les horaires en direct demandent une clé",
-   "de": "Live-Zeiten brauchen einen Schlüssel",
-   "ja": "リアルタイムの時刻にはキーが必要です",
-   "hi": "लाइव समय के लिए कुंजी चाहिए",
-   "zh-Hans": "实时时间需要密钥"
+  "Live times and gates": {
+   "es": "Horarios y puertas en vivo",
+   "fr": "Horaires et portes en direct",
+   "de": "Live-Zeiten und Gates",
+   "ja": "リアルタイムの時刻とゲート",
+   "hi": "लाइव समय और गेट",
+   "zh-Hans": "实时时间和登机口"
   },
   "Live · %@": {
    "es": "En vivo · %@",
@@ -2281,21 +2281,21 @@
    "hi": "देखें",
    "zh-Hans": "查看"
   },
-  "Looks up %@ flight for live times. Each one uses your flight-data key.": {
-   "es": "Busca las horas en vivo de %@ vuelo. Cada uno usa tu clave de datos de vuelo.",
-   "fr": "Recherche les horaires en direct de %@ vol. Chacun utilise votre clé de données de vol.",
-   "de": "Sucht Live-Zeiten für %@ Flug. Jeder nutzt deinen Flugdaten-Schlüssel.",
-   "ja": "%@便のリアルタイム時刻を検索します。1便ごとにフライトデータのキーを使います。",
-   "hi": "%@ उड़ान का लाइव समय खोजता है। हर एक में आपकी उड़ान डेटा कुंजी इस्तेमाल होती है।",
-   "zh-Hans": "将查询 %@ 个航班的实时时间。每次都会使用你的航班数据密钥。"
+  "Looks up %@ flight for live times.": {
+   "es": "Busca las horas en vivo de %@ vuelo.",
+   "fr": "Recherche les horaires en direct de %@ vol.",
+   "de": "Sucht Live-Zeiten für %@ Flug.",
+   "ja": "%@便のリアルタイム時刻を検索します。",
+   "hi": "%@ उड़ान का लाइव समय खोजता है।",
+   "zh-Hans": "将查询 %@ 个航班的实时时间。"
   },
-  "Looks up %@ flights for live times. Each one uses your flight-data key.": {
-   "es": "Busca las horas en vivo de %@ vuelos. Cada uno usa tu clave de datos de vuelo.",
-   "fr": "Recherche les horaires en direct de %@ vols. Chacun utilise votre clé de données de vol.",
-   "de": "Sucht Live-Zeiten für %@ Flüge. Jeder nutzt deinen Flugdaten-Schlüssel.",
-   "ja": "%@便のリアルタイム時刻を検索します。1便ごとにフライトデータのキーを使います。",
-   "hi": "%@ उड़ानों का लाइव समय खोजता है। हर एक में आपकी उड़ान डेटा कुंजी इस्तेमाल होती है।",
-   "zh-Hans": "将查询 %@ 个航班的实时时间。每次都会使用你的航班数据密钥。"
+  "Looks up %@ flights for live times.": {
+   "es": "Busca las horas en vivo de %@ vuelos.",
+   "fr": "Recherche les horaires en direct de %@ vols.",
+   "de": "Sucht Live-Zeiten für %@ Flüge.",
+   "ja": "%@便のリアルタイム時刻を検索します。",
+   "hi": "%@ उड़ानों का लाइव समय खोजता है।",
+   "zh-Hans": "将查询 %@ 个航班的实时时间。"
   },
   "Made on this phone from your own flights. No names, seats or booking codes on it.": {
    "es": "Hecha en este teléfono con tus propios vuelos. Sin nombres, asientos ni códigos de reserva.",
@@ -2601,14 +2601,6 @@
    "hi": "अभी नहीं, %@",
    "zh-Hans": "暂不，%@"
   },
-  "Not set up. Live times and gates need a key.": {
-   "es": "Sin configurar. Las horas y puertas en vivo necesitan una clave.",
-   "fr": "Non configuré. Les horaires et portes en direct demandent une clé.",
-   "de": "Nicht eingerichtet. Live-Zeiten und Gates brauchen einen Schlüssel.",
-   "ja": "未設定。リアルタイムの時刻と搭乗口にはキーが必要です。",
-   "hi": "सेट अप नहीं है। लाइव समय और गेट के लिए कुंजी चाहिए।",
-   "zh-Hans": "尚未设置。实时时间和登机口需要密钥。"
-  },
   "Not synced yet": {
    "es": "Aún sin sincronizar",
    "fr": "Pas encore synchronisé",
@@ -2680,6 +2672,14 @@
    "ja": "ロック画面",
    "hi": "लॉक स्क्रीन पर",
    "zh-Hans": "锁定屏幕"
+  },
+  "Once flight lookups are on, Keepsky can look through %@'s departures for you.": {
+   "es": "Cuando la búsqueda de vuelos esté activada, Keepsky podrá buscar entre las salidas de %@ por ti.",
+   "fr": "Quand la recherche de vols sera activée, Keepsky pourra parcourir les départs de %@ pour vous.",
+   "de": "Sobald Flugabfragen an sind, kann Keepsky die Abflüge von %@ für dich durchsuchen.",
+   "ja": "フライト検索が使えるようになると、Keepskyが%@の出発便を探せます。",
+   "hi": "उड़ान खोज चालू होने पर Keepsky आपके लिए %@ के प्रस्थान देख सकता है।",
+   "zh-Hans": "航班查询开启后，Keepsky 可以为你查看%@的出发航班。"
   },
   "Once you've typed how long you need to the airport": {
    "es": "Cuando indiques cuánto tardas en llegar al aeropuerto",
@@ -2913,6 +2913,14 @@
    "hi": "अपना नाम चुनें",
    "zh-Hans": "选择你的名字"
   },
+  "Pictures of the Earth by day and its lights at night": {
+   "es": "Imágenes de la Tierra de día y de sus luces de noche",
+   "fr": "Images de la Terre le jour et de ses lumières la nuit",
+   "de": "Bilder der Erde bei Tag und ihrer Lichter bei Nacht",
+   "ja": "昼の地球と夜の明かりの写真",
+   "hi": "दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें",
+   "zh-Hans": "白天的地球与夜间灯光的图像"
+  },
   "Post deleted.": {
    "es": "Publicación eliminada.",
    "fr": "Publication supprimée.",
@@ -3088,14 +3096,6 @@
    "ja": "ホーム空港を削除",
    "hi": "होम एयरपोर्ट हटाएँ",
    "zh-Hans": "移除常用机场"
-  },
-  "Remove key": {
-   "es": "Quitar clave",
-   "fr": "Retirer la clé",
-   "de": "Schlüssel entfernen",
-   "ja": "キーを削除",
-   "hi": "कुंजी हटाएँ",
-   "zh-Hans": "移除密钥"
   },
   "Remove this address": {
    "es": "Quitar esta dirección",
@@ -3361,6 +3361,14 @@
    "hi": "सर्वर",
    "zh-Hans": "服务器"
   },
+  "Set an alarm": {
+   "es": "Poner una alarma",
+   "fr": "Régler une alarme",
+   "de": "Wecker stellen",
+   "ja": "アラームを設定",
+   "hi": "अलार्म लगाएँ",
+   "zh-Hans": "设置闹钟"
+  },
   "Set up": {
    "es": "Configurar",
    "fr": "Configurer",
@@ -3432,14 +3440,6 @@
    "ja": "すべての投稿を表示",
    "hi": "सभी पोस्ट दिखाएँ",
    "zh-Hans": "显示所有帖子"
-  },
-  "Show key": {
-   "es": "Mostrar clave",
-   "fr": "Afficher la clé",
-   "de": "Schlüssel anzeigen",
-   "ja": "キーを表示",
-   "hi": "कुंजी दिखाएँ",
-   "zh-Hans": "显示密钥"
   },
   "Show the whole caption": {
    "es": "Mostrar todo el texto",
@@ -4129,6 +4129,14 @@
    "hi": "यह फ़ोन अभी अपनी सहेजी हुई कुंजियाँ नहीं खोल पा रहा। थोड़ी देर में फिर कोशिश करें।",
    "zh-Hans": "此手机目前无法打开已保存的密钥。请稍后再试。"
   },
+  "This phone has no clock app to set an alarm with.": {
+   "es": "Este teléfono no tiene una app de reloj para poner una alarma.",
+   "fr": "Ce téléphone n’a pas d’app d’horloge pour régler une alarme.",
+   "de": "Auf diesem Handy gibt es keine Uhr-App, um einen Wecker zu stellen.",
+   "ja": "このスマートフォンにはアラームを設定できる時計アプリがありません。",
+   "hi": "इस फ़ोन में अलार्म लगाने के लिए कोई घड़ी ऐप नहीं है।",
+   "zh-Hans": "此手机没有可设置闹钟的时钟应用。"
+  },
   "This phone has no landed flights of yours, so your side starts at zero.": {
    "es": "Este teléfono no tiene vuelos tuyos aterrizados, así que empiezas de cero.",
    "fr": "Ce téléphone n'a aucun de vos vols atterris, votre côté part donc de zéro.",
@@ -4233,6 +4241,14 @@
    "hi": "एयरलाइन के नए समय जारी करने तक यहाँ दिखे समय पुराने हो सकते हैं।",
    "zh-Hans": "在航空公司公布新时间之前，这里显示的时间可能已过时。"
   },
+  "Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.": {
+   "es": "Los horarios, las puertas y los retrasos vienen de AeroDataBox a través del servidor de Keepsky. Todos los que siguen el mismo vuelo comparten una respuesta, así que puede tener algo de antigüedad. Cada vuelo muestra cuánta.",
+   "fr": "Les horaires, portes et retards viennent d'AeroDataBox via le serveur de Keepsky. Tous ceux qui suivent le même vol partagent une réponse, qui peut donc dater un peu. Chaque vol indique de quand elle date.",
+   "de": "Zeiten, Gates und Verspätungen kommen von AeroDataBox über den Server von Keepsky. Alle, die demselben Flug folgen, teilen sich eine Antwort, daher kann sie etwas älter sein. Jeder Flug zeigt, wie alt.",
+   "ja": "時刻、ゲート、遅延はKeepskyのサーバー経由でAeroDataBoxから届きます。同じ便を追う人は1つの回答を共有するため、少し古いことがあります。どれくらい前の情報かは各フライトに表示されます。",
+   "hi": "समय, गेट और देरी AeroDataBox से Keepsky के सर्वर के ज़रिए आते हैं। एक ही उड़ान देखने वाले सभी लोग एक ही जवाब साझा करते हैं, इसलिए वह थोड़ा पुराना हो सकता है। हर उड़ान पर दिखता है कि कितना पुराना।",
+   "zh-Hans": "时间、登机口和延误信息来自 AeroDataBox，经由 Keepsky 的服务器获取。关注同一航班的人共用一份结果，因此可能稍旧。每个航班都会显示其更新时间。"
+  },
   "Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.": {
    "es": "Consejo de la tripulación: si tu conexión es de menos de una hora, dínoslo antes de aterrizar. Muchas veces podemos dejarte bajar primero, y el personal de la puerta suele saberlo ya.\n\nY bebe agua. Más de la que crees.",
    "fr": "Conseil de l'équipage : si votre correspondance est de moins d'une heure, dites-le-nous avant l'atterrissage. Nous pouvons souvent vous laisser sortir en premier, et l'agent à la porte est en général déjà au courant.\n\nEt buvez de l'eau. Plus que vous ne pensez.",
@@ -4241,13 +4257,13 @@
    "hi": "क्रू की ओर से सलाह: अगर आपका कनेक्शन एक घंटे से कम का है, तो उतरने से पहले हमें बताएँ। हम अक्सर आपको पहले उतरने दे सकते हैं, और गेट के कर्मचारी को आम तौर पर पहले से पता होता है।\n\nऔर पानी पीते रहें। जितना लगता है उससे ज़्यादा।",
    "zh-Hans": "机组小贴士：如果你的转机时间不到一小时，请在降落前告诉我们。我们通常可以让你先下机，登机口工作人员一般也已经知道了。\n\n还有，多喝水。比你以为的还要多。"
   },
-  "To check a flight, Keepsky sends its number and date to AeroDataBox with your own key.": {
-   "es": "Para comprobar un vuelo, Keepsky envía su número y fecha a AeroDataBox con tu propia clave.",
-   "fr": "Pour vérifier un vol, Keepsky envoie son numéro et sa date à AeroDataBox avec votre propre clé.",
-   "de": "Um einen Flug zu prüfen, sendet Keepsky Nummer und Datum mit deinem eigenen Schlüssel an AeroDataBox.",
-   "ja": "フライトを確認する際、Keepskyはご自身のキーを使って便名と日付をAeroDataBoxに送信します。",
-   "hi": "उड़ान जाँचने के लिए Keepsky उसका नंबर और तारीख़ आपकी अपनी कुंजी से AeroDataBox को भेजता है।",
-   "zh-Hans": "查询航班时，Keepsky 会使用你自己的密钥将航班号和日期发送给 AeroDataBox。"
+  "To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.": {
+   "es": "Para buscar un vuelo, Keepsky envía su número y fecha, un código de aeropuerto o la matrícula de un avión a su propio servidor, con una clave aleatoria creada solo para esto. El servidor pregunta a AeroDataBox, que no sabe quién ha preguntado.",
+   "fr": "Pour rechercher un vol, Keepsky envoie son numéro et sa date, un code d'aéroport ou l'immatriculation d'un avion à son propre serveur, avec une clé aléatoire créée uniquement pour cela. Le serveur interroge AeroDataBox, qui ne sait pas qui a demandé.",
+   "de": "Um einen Flug nachzuschlagen, schickt Keepsky Nummer und Datum, einen Flughafencode oder das Kennzeichen eines Flugzeugs an den eigenen Server, mit einem zufälligen Schlüssel nur für diesen Zweck. Der Server fragt AeroDataBox, das nicht erfährt, wer gefragt hat.",
+   "ja": "フライトを検索するとき、Keepskyは便名と日付、空港コード、または機体番号を、このためだけに作ったランダムなキーとともに自社サーバーへ送ります。サーバーがAeroDataBoxに問い合わせ、誰が尋ねたかは伝わりません。",
+   "hi": "उड़ान खोजने के लिए Keepsky उसका नंबर और तारीख, हवाई अड्डे का कोड या विमान का पंजीकरण अपने सर्वर को भेजता है, सिर्फ़ इसी के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा।",
+   "zh-Hans": "查询航班时，Keepsky 会把航班号和日期、机场代码或飞机注册号发送到自己的服务器，并附上仅为此生成的随机密钥。服务器再向 AeroDataBox 查询，后者不会知道是谁在查询。"
   },
   "Too many people are waiting for them right now. Try again later.": {
    "es": "Ahora mismo hay demasiadas personas esperando su respuesta. Inténtalo más tarde.",
@@ -4297,6 +4313,14 @@
    "hi": "नमूना यात्रा आज़माएँ",
    "zh-Hans": "试试示例行程"
   },
+  "Turn left": {
+   "es": "Girar a la izquierda",
+   "fr": "Tourner à gauche",
+   "de": "Nach links drehen",
+   "ja": "左に回す",
+   "hi": "बाईं ओर घुमाएँ",
+   "zh-Hans": "向左转"
+  },
   "Turn off": {
    "es": "Desactivar",
    "fr": "Désactiver",
@@ -4313,6 +4337,14 @@
    "hi": "नमूना यात्राएँ बंद करें",
    "zh-Hans": "关闭示例行程"
   },
+  "Turn right": {
+   "es": "Girar a la derecha",
+   "fr": "Tourner à droite",
+   "de": "Nach rechts drehen",
+   "ja": "右に回す",
+   "hi": "दाईं ओर घुमाएँ",
+   "zh-Hans": "向右转"
+  },
   "Type a number of minutes, such as 45.": {
    "es": "Escribe un número de minutos, como 45.",
    "fr": "Saisissez un nombre de minutes, par exemple 45.",
@@ -4328,6 +4360,14 @@
    "ja": "両方の時刻を印刷のとおりに入力してください。それぞれの空港の現地時刻です。",
    "hi": "दोनों समय वैसे ही लिखें जैसे छपे हैं। हर समय अपने हवाई अड्डे का स्थानीय समय है।",
    "zh-Hans": "请按印刷内容输入两个时间。均为各自机场的当地时间。"
+  },
+  "Type the flight from your ticket, and Keepsky counts down and reminds you by those times.": {
+   "es": "Escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará según esos horarios.",
+   "fr": "Saisissez le vol de votre billet : Keepsky fait le compte à rebours et vous prévient selon ces horaires.",
+   "de": "Gib den Flug von deinem Ticket ein. Keepsky zählt herunter und erinnert dich nach diesen Zeiten.",
+   "ja": "航空券のフライトを入力すると、その時刻に合わせてカウントダウンとお知らせをします。",
+   "hi": "अपने टिकट से उड़ान लिखें, Keepsky उन्हीं समयों के अनुसार उलटी गिनती करेगा और याद दिलाएगा।",
+   "zh-Hans": "输入机票上的航班，Keepsky 会按这些时间倒计时并提醒你。"
   },
   "Typed your code": {
    "es": "Escribió tu código",
@@ -4360,14 +4400,6 @@
    "ja": "%@を別のスマートフォンやタブレットでも使えます。フライトは各デバイスに残り、共有されるのはフィードだけです。",
    "hi": "%@ को किसी दूसरे फ़ोन या टैबलेट पर भी इस्तेमाल करें। आपकी उड़ानें हर डिवाइस पर ही रहती हैं; सिर्फ़ फ़ीड साझा होती है।",
    "zh-Hans": "也可在另一部手机或平板上使用 %@。航班保留在各自设备上，只共享动态。"
-  },
-  "Use another key": {
-   "es": "Usar otra clave",
-   "fr": "Utiliser une autre clé",
-   "de": "Anderen Schlüssel verwenden",
-   "ja": "別のキーを使う",
-   "hi": "दूसरी कुंजी इस्तेमाल करें",
-   "zh-Hans": "使用其他密钥"
   },
   "Use the account from another device": {
    "es": "Usar la cuenta de otro dispositivo",
@@ -4457,6 +4489,14 @@
    "hi": "क्या बदला",
    "zh-Hans": "变更内容"
   },
+  "What the server learns": {
+   "es": "Qué sabe el servidor",
+   "fr": "Ce que le serveur apprend",
+   "de": "Was der Server erfährt",
+   "ja": "サーバーに伝わる情報",
+   "hi": "सर्वर को क्या पता चलता है",
+   "zh-Hans": "服务器会知道什么"
+  },
   "What's wrong with this account?": {
    "es": "¿Qué pasa con esta cuenta?",
    "fr": "Quel est le problème avec ce compte ?",
@@ -4544,14 +4584,6 @@
    "ja": "フォロー中の人、フォロワー、ブロックした人",
    "hi": "आप किसे फ़ॉलो करते हैं, कौन आपको फ़ॉलो करता है और आपने किसे ब्लॉक किया",
    "zh-Hans": "你关注的人、关注你的人和你屏蔽的人"
-  },
-  "With a flight-data key in Settings, Keepsky can look through %@'s departures for you.": {
-   "es": "Con una clave de datos de vuelos en Ajustes, Keepsky puede buscar entre las salidas de %@ por ti.",
-   "fr": "Avec une clé de données de vol dans Réglages, Keepsky peut parcourir les départs de %@ pour vous.",
-   "de": "Mit einem Flugdaten-Schlüssel in den Einstellungen kann Keepsky die Abflüge von %@ für dich durchsuchen.",
-   "ja": "設定でフライトデータキーを入れると、Keepskyが%@の出発便を探せます。",
-   "hi": "सेटिंग्स में उड़ान-डेटा कुंजी होने पर Keepsky आपके लिए %@ के प्रस्थान देख सकता है।",
-   "zh-Hans": "在“设置”中添加航班数据密钥后，Keepsky 可以为你查看%@的出发航班。"
   },
   "With the gate, when boarding usually starts": {
    "es": "Con la puerta, cuando suele empezar el embarque",
@@ -4672,6 +4704,14 @@
    "ja": "アカウントがなくても見られます。投稿、コメント、フォローに必要なのは表示名だけです。",
    "hi": "आप इसके बिना भी देख सकते हैं। पोस्ट, टिप्पणी और फ़ॉलो करने के लिए बस एक डिस्प्ले नाम चाहिए।",
    "zh-Hans": "没有账号也可以浏览。只需一个显示名称即可发帖、评论和关注他人。"
+  },
+  "You can still add flights by hand. Keepsky counts down and reminds you by the times you type in.": {
+   "es": "Puedes seguir añadiendo vuelos a mano. Keepsky hace la cuenta atrás y te avisa según los horarios que escribas.",
+   "fr": "Vous pouvez toujours ajouter des vols à la main. Keepsky fait le compte à rebours et vous prévient selon les horaires saisis.",
+   "de": "Du kannst Flüge weiterhin von Hand hinzufügen. Keepsky zählt herunter und erinnert dich nach den Zeiten, die du eingibst.",
+   "ja": "フライトは手入力で追加できます。入力した時刻に合わせてカウントダウンとお知らせをします。",
+   "hi": "आप अब भी उड़ानें हाथ से जोड़ सकते हैं। Keepsky आपके लिखे समय के अनुसार उलटी गिनती करता है और याद दिलाता है।",
+   "zh-Hans": "你仍可以手动添加航班。Keepsky 会按你输入的时间倒计时并提醒你。"
   },
   "You can't follow this person.": {
    "es": "No puedes seguir a esta persona.",
@@ -4809,6 +4849,14 @@
    "hi": "आप उतने लोगों को ब्लॉक कर चुके हैं जितने की फ़ीड अनुमति देती है।",
    "zh-Hans": "你屏蔽的人数已达上限。"
   },
+  "You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket.": {
+   "es": "Has llegado a tu cupo de búsquedas de vuelos. Podrás volver a buscar a partir del %@. Hasta entonces, escribe los horarios de tu billete.",
+   "fr": "Vous avez atteint votre part de recherches de vols. Vous pourrez en refaire à partir du %@. D'ici là, saisissez les horaires de votre billet.",
+   "de": "Du hast deinen Anteil an Flugabfragen erreicht. Ab %@ kannst du wieder Flüge nachschlagen. Gib bis dahin die Zeiten von deinem Ticket ein.",
+   "ja": "あなたが使えるフライト検索の上限に達しました。%@からまた検索できます。それまでは航空券の時刻を入力してください。",
+   "hi": "आप उड़ान खोज की अपनी सीमा तक पहुँच गए हैं। %@ से आप फिर खोज सकते हैं। तब तक अपने टिकट से समय लिखें।",
+   "zh-Hans": "你的航班查询次数已达上限，可从 %@ 起再次查询。在此之前，请输入机票上的时间。"
+  },
   "You: %@. %@: %@.": {
    "es": "Tú: %@. %@: %@.",
    "fr": "Vous : %@. %@ : %@.",
@@ -4840,6 +4888,14 @@
    "ja": "このあとすぐにコメントが送信されます。",
    "hi": "इसके ठीक बाद आपकी टिप्पणी चली जाएगी।",
    "zh-Hans": "随后就会发布你的评论。"
+  },
+  "Your connection is at risk": {
+   "es": "Tu conexión está en riesgo",
+   "fr": "Votre correspondance est menacée",
+   "de": "Dein Anschluss ist gefährdet",
+   "ja": "乗り継ぎに間に合わない恐れがあります",
+   "hi": "आपकी कनेक्टिंग फ़्लाइट छूटने का ख़तरा है",
+   "zh-Hans": "你的转机可能赶不上"
   },
   "Your delays, aircraft and busiest months show here after your first finished flight.": {
    "es": "Tus retrasos, aeronaves y meses con más vuelos aparecen aquí tras tu primer vuelo terminado.",
@@ -4960,22 +5016,6 @@
    "ja": "友だち",
    "hi": "आपके मित्र",
    "zh-Hans": "你的好友"
-  },
-  "Your key isn't accepted any more": {
-   "es": "Tu clave ya no es válida",
-   "fr": "Votre clé n'est plus acceptée",
-   "de": "Dein Schlüssel wird nicht mehr akzeptiert",
-   "ja": "キーが使えなくなりました",
-   "hi": "आपकी कुंजी अब स्वीकार नहीं होती",
-   "zh-Hans": "你的密钥已失效"
-  },
-  "Your key works": {
-   "es": "Tu clave funciona",
-   "fr": "Votre clé fonctionne",
-   "de": "Dein Schlüssel funktioniert",
-   "ja": "キーは有効です",
-   "hi": "आपकी कुंजी काम कर रही है",
-   "zh-Hans": "你的密钥有效"
   },
   "Your last payment didn't go through": {
    "es": "Tu último pago no se completó",
@@ -5193,6 +5233,22 @@
    "hi": "प्रति वर्ष",
    "zh-Hans": "每年"
   },
+  "day to go": {
+   "es": "día para salir",
+   "fr": "jour avant le départ",
+   "de": "Tag bis zum Abflug",
+   "ja": "日後に出発",
+   "hi": "दिन बाकी",
+   "zh-Hans": "天后出发"
+  },
+  "days to go": {
+   "es": "días para salir",
+   "fr": "jours avant le départ",
+   "de": "Tage bis zum Abflug",
+   "ja": "日後に出発",
+   "hi": "दिन बाकी",
+   "zh-Hans": "天后出发"
+  },
   "delayed": {
    "es": "con retraso",
    "fr": "en retard",
@@ -5272,78 +5328,6 @@
    "ja": "「あなたの路線」とおすすめの人の表示では、飛んだことのある空港の組み合わせを最大40件、日付や便名なしでサーバに送信します。デバイスをリンクすると、スマートフォンの機種名が送信されます。",
    "hi": "“आपके रूट” और फ़ॉलो करने के सुझाव सर्वर को आपके उड़े 40 तक हवाई अड्डा जोड़े भेजते हैं, बिना तारीख़ या उड़ान नंबर के। डिवाइस लिंक करने पर आपके फ़ोन का मॉडल नाम भेजा जाता है।",
    "zh-Hans": "“你的航线”和推荐关注会向服务器发送最多 40 组你飞过的机场对，不含日期或航班号。关联设备时会发送手机的型号名称。"
-  },
-  "Pictures of the Earth by day and its lights at night": {
-   "es": "Imágenes de la Tierra de día y de sus luces de noche",
-   "fr": "Images de la Terre le jour et de ses lumières la nuit",
-   "de": "Bilder der Erde bei Tag und ihrer Lichter bei Nacht",
-   "ja": "昼の地球と夜の明かりの写真",
-   "hi": "दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें",
-   "zh-Hans": "白天的地球与夜间灯光的图像"
-  },
-  "Turn left": {
-   "es": "Girar a la izquierda",
-   "fr": "Tourner à gauche",
-   "de": "Nach links drehen",
-   "ja": "左に回す",
-   "hi": "बाईं ओर घुमाएँ",
-   "zh-Hans": "向左转"
-  },
-  "Turn right": {
-   "es": "Girar a la derecha",
-   "fr": "Tourner à droite",
-   "de": "Nach rechts drehen",
-   "ja": "右に回す",
-   "hi": "दाईं ओर घुमाएँ",
-   "zh-Hans": "向右转"
-  },
-  "Your connection is at risk": {
-   "es": "Tu conexión está en riesgo",
-   "fr": "Votre correspondance est menacée",
-   "de": "Dein Anschluss ist gefährdet",
-   "ja": "乗り継ぎに間に合わない恐れがあります",
-   "hi": "आपकी कनेक्टिंग फ़्लाइट छूटने का ख़तरा है",
-   "zh-Hans": "你的转机可能赶不上"
-  },
-  "day to go": {
-   "es": "día para salir",
-   "fr": "jour avant le départ",
-   "de": "Tag bis zum Abflug",
-   "ja": "日後に出発",
-   "hi": "दिन बाकी",
-   "zh-Hans": "天后出发"
-  },
-  "days to go": {
-   "es": "días para salir",
-   "fr": "jours avant le départ",
-   "de": "Tage bis zum Abflug",
-   "ja": "日後に出発",
-   "hi": "दिन बाकी",
-   "zh-Hans": "天后出发"
-  },
-  "This phone has no clock app to set an alarm with.": {
-   "es": "Este teléfono no tiene una app de reloj para poner una alarma.",
-   "fr": "Ce téléphone n’a pas d’app d’horloge pour régler une alarme.",
-   "de": "Auf diesem Handy gibt es keine Uhr-App, um einen Wecker zu stellen.",
-   "ja": "このスマートフォンにはアラームを設定できる時計アプリがありません。",
-   "hi": "इस फ़ोन में अलार्म लगाने के लिए कोई घड़ी ऐप नहीं है।",
-   "zh-Hans": "此手机没有可设置闹钟的时钟应用。"
-  },
-  "Set an alarm": {
-   "es": "Poner una alarma",
-   "fr": "Régler une alarme",
-   "de": "Wecker stellen",
-   "ja": "アラームを設定",
-   "hi": "अलार्म लगाएँ",
-   "zh-Hans": "设置闹钟"
-  },
-  "Leave for %@": {
-   "es": "Salir hacia %@",
-   "fr": "Partir pour %@",
-   "de": "Aufbrechen nach %@",
-   "ja": "%@へ出発",
-   "hi": "%@ के लिए निकलें",
-   "zh-Hans": "出发去 %@"
   }
  }
 }

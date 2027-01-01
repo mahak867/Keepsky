@@ -193,8 +193,6 @@ Add a flight	フライトを追加
 Add a flight and Keepsky follows it for you: the gate, delays, where the plane is and when it lands.	フライトを追加すると、搭乗口、遅延、機体の現在地、着陸時刻をKeepskyが追跡します。
 Add a flight in Keepsky and every leg of the trip shows here.	Keepskyでフライトを追加すると、旅の全区間がここに表示されます。
 Add a flight in Keepsky first, then you can pick it here.	先にKeepskyでフライトを追加すると、ここで選べます。
-Add a flight-data API key in Settings to get live data.	ライブデータを取得するには、設定でフライトデータのAPIキーを追加してください。
-Add a flight-data key	フライトデータのキーを追加
 Add a photo or a few words to post.	投稿するには写真か文章を追加してください。
 Add another device	デバイスを追加
 Add flight	フライトを追加
@@ -210,8 +208,6 @@ Add up the distance of every flight you take.	すべてのフライトの距離�
 Added %@##date	%@に追加
 Added to your flights	フライトに追加しました
 Adding this route to my list.	この路線、リストに追加します。
-AeroDataBox API key	AeroDataBox APIキー
-AeroDataBox didn't accept this key. Copy it again, and check that your plan is active.	AeroDataBoxがこのキーを受け付けませんでした。もう一度コピーし、プランが有効か確認してください。
 After each of your flights lands, Keepsky draws its print from the real path and the sky outside.	各フライトの着陸後、Keepsky は実際の航路と窓の外の空からプリントを描きます。
 Age	機齢
 Agree to the feed rules first.	先にフィードのルールに同意してください。
@@ -343,7 +339,7 @@ Cash refund if you don't fly	搭乗しない場合は現金で払い戻し
 Change from Terminal %@ to Terminal %@	ターミナル%1$@からターミナル%2$@へ移動
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	高度3万5000フィートで朝日を追いかけて。\n長距離便の写真、主に雲の上から。
 Chasing the sun	太陽を追いかけて
-Check %@'s departures for the next %@ hours. Uses 1 of your monthly flight lookups.	%1$@の今後%2$@時間の出発便を確認します。毎月のフライト照会を1回使います。
+Check %@'s departures for the next %@ hours.	%1$@の今後%2$@時間の出発便を確認します。
 Check and save	確認して保存
 Check for changes	変更を確認
 Check now	今すぐ確認
@@ -402,7 +398,6 @@ Copy code	コードをコピー
 Copy key	キーをコピー
 Copy link	リンクをコピー
 Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	ほかのデバイスでキーをコピーして、ここに貼り付けてください。この端末のカメラアプリでQRコードを読み取り、テキストをコピーすることもできます。
-Copy the value called X-RapidAPI-Key.	X-RapidAPI-Keyという値をコピーします。
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	同期データを復号できませんでした。すべてのデバイスが同じ同期キーを使っているか確認してください。
 Couldn't load more activity.	さらにアクティビティを読み込めませんでした。
 Couldn't load more comments.	さらにコメントを読み込めませんでした。
@@ -560,6 +555,8 @@ Flight %@, %@ to %@, %@	%1$@便、%2$@から%3$@、%4$@
 Flight actions	フライト操作
 Flight alerts	フライトの通知
 Flight data	フライトデータ
+Flight lookups are on	フライト検索を使えます
+Flight lookups aren't on yet	フライト検索はまだ使えません
 Flight number	便名
 Flight removed	フライトを削除しました
 Flight status	フライト状況
@@ -643,7 +640,6 @@ Held for review	審査待ち
 Hide	非表示
 Hide QR code	QRコードを隠す
 Hide exact dates	正確な日付を隠す
-Hide key	キーを隠す
 High confidence	信頼度：高
 Holding pattern	ホールディング
 Home airport	ホーム空港
@@ -669,7 +665,7 @@ International buffer	国際線のバッファ
 Invite a friend	友だちを招待
 It follows this flight, and gets a stamp when you land.	この便に合わせて変わり、着陸するとスタンプが押されます。
 It goes for everyone, and can't be brought back.	全員の画面から消え、元に戻せません。
-It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	予定時刻のまま一覧に入ります。ライブの変更と通知には、設定でフライトデータキーが必要です。
+It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	予定時刻のままリストに入ります。リアルタイムの変更とお知らせは、フライト検索が使えるようになってからです。
 It hasn't been posted. The photo stays in your phone's photos.	投稿されていません。写真はスマートフォンの写真に残ります。
 It is signed out of this feed account. Its flights stay on it.	このフィードアカウントからサインアウトされます。フライトはそのデバイスに残ります。
 It may have been cut short on the way. Ask for it again.	途中で切れたのかもしれません。もう一度送ってもらってください。
@@ -689,17 +685,16 @@ Just for fun	おまけ
 Just landed	着陸したばかり
 Just now	たった今
 Keep editing	編集を続ける
-Keep it	残す
 Keep writing	入力を続ける
 Keep your booking code ready, and keep receipts for food and a hotel.	予約番号を手元に用意し、食事やホテルの領収書を保管してください。
 Keepsake pass	記念パス
 Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@の記念パス、%2$@から%3$@。%4$@出発、%5$@到着。
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Keepsky プリント
-Keepsky can't look flights up yet	まだフライトを検索できません
+Keepsky can't look flights up right now. You can enter the times from your ticket.	今はフライトを検索できません。航空券の時刻を入力できます。
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	通知を許可するまで、Keepskyは遅延やゲート変更、搭乗をお知らせできません。
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky がフライトデータサービスに接続できませんでした。接続を確認してもう一度お試しください。
-Keepsky gets schedules, gates and delays from AeroDataBox. It gives each person their own key, and has a free plan for light use.	Keepskyは、スケジュール、搭乗口、遅延をAeroDataBoxから取得します。キーは1人ずつ発行され、少ない利用なら無料プランがあります。
+Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	今月のフライト検索をすべて使い切りました。%@に再開します。それまでは航空券の時刻を入力してください。
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepskyは、いかなる航空会社やデータ提供元とも提携していません。大切なことは、航空会社の情報に従ってください。
 Keepsky print	Keepsky プリント
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky プリント No.%1$@：%2$@、%3$@ から %4$@、%5$@。
@@ -709,7 +704,6 @@ Keepsky sends the page the flight after each refresh in which it changed. Betwee
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	Keepsky独自の遅延予測と、機体が遅れているときの通知。
 Keepsky's own estimate, not the airline's.	航空会社ではなく、Keepsky独自の推定です。
 Keepsky's own warning when your plane is running late, before the airline says so.	使用する機体が遅れているとき、航空会社の発表より先にKeepskyがお知らせします。
-Kept encrypted on this phone and sent only to AeroDataBox.	このスマートフォンに暗号化して保存され、AeroDataBoxにだけ送信されます。
 Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	定刻（遅れは15分まで）に着陸し続けましょう。最高記録は残るので、遅れてもバッジが消えることはありません。
 Landed	着陸済み
 Landed %@	%@着陸
@@ -751,14 +745,13 @@ Likes, comments and followers	いいね、コメント、フォロワー
 Line Crosser	赤道越え
 Link this phone	このスマートフォンをリンク
 Link to the live page	ライブページへのリンク
-Live changes need a flight-data key in Settings.	ライブの変更には、設定でフライトデータキーが必要です。
+Live changes come once flight lookups are on.	リアルタイムの変更は、フライト検索が使えるようになってからです。
 Live now	公開中
 Live page	ライブページ
 Live page on	ライブページ公開中
 Live pages need a Keepsky server.	ライブページにはKeepskyサーバが必要です。
 Live position on the route	ルート上のライブ位置
-Live times and gates come from AeroDataBox, and need your own key. Without one, type the flight from your ticket and Keepsky counts down and reminds you.	リアルタイムの時刻と搭乗口はAeroDataBoxから取得し、ご自身のキーが必要です。キーがなくても、航空券のフライトを入力すれば、カウントダウンとリマインダーが使えます。
-Live times need a key	リアルタイムの時刻にはキーが必要です
+Live times and gates	リアルタイムの時刻とゲート
 Live · %@	ライブ · %@
 Loading	読み込み中
 Loading activity	アクティビティを読み込み中
@@ -773,8 +766,8 @@ Look at what %@ asks	%@の依頼を見る
 Look it up instead	代わりに検索する
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	地図アプリで%@までの行き方を調べ、所要時間を入力してください。出発前に空港で%@過ごせるように、出発する時刻をKeepskyが計算します。
 Look##open	見る
-Looks up %@ flight for live times. Each one uses your flight-data key.	%@便のリアルタイム時刻を検索します。1便ごとにフライトデータのキーを使います。
-Looks up %@ flights for live times. Each one uses your flight-data key.	%@便のリアルタイム時刻を検索します。1便ごとにフライトデータのキーを使います。
+Looks up %@ flight for live times.	%@便のリアルタイム時刻を検索します。
+Looks up %@ flights for live times.	%@便のリアルタイム時刻を検索します。
 Lounge	ラウンジ
 Lounge or food	ラウンジまたは食事
 Low confidence	信頼度：低
@@ -877,7 +870,6 @@ Not going to %@	%@には向かいません
 Not liked	いいねしていません
 Not now	今はしない
 Not now, %@	今はしない、%@
-Not set up. Live times and gates need a key.	未設定。リアルタイムの時刻と搭乗口にはキーが必要です。
 Not synced yet	まだ同期していません
 Notes	メモ
 Nothing for you yet	まだおすすめはありません
@@ -900,6 +892,7 @@ On time	定刻
 On your lock screen	ロック画面
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@が共有したフライトが着陸すると、ここで自分のフライトと比較できます。
 Once around the Earth	地球1周
+Once flight lookups are on, Keepsky can look through %@'s departures for you.	フライト検索が使えるようになると、Keepskyが%@の出発便を探せます。
 Once you've typed how long you need to the airport	空港までの所要時間を入力すると使えます
 One long layover	長い乗り継ぎ 1 回
 One picture to keep or share	保存も共有もできる1枚の画像
@@ -913,7 +906,6 @@ Only when they land	着陸時のみ
 Only you can see this post until it's checked.	確認が終わるまで、この投稿はあなたにしか見えません。
 Open	開く
 Open AeroDataBox	AeroDataBoxを開く
-Open AeroDataBox on RapidAPI, sign up there and pick a plan.	RapidAPIでAeroDataBoxを開き、登録してプランを選びます。
 Open Google Play	Google Playを開く
 Open a file	ファイルを開く
 Open another file	別のファイルを開く
@@ -940,7 +932,6 @@ Past flights	過去のフライト
 Paste	ペースト
 Paste a confirmation email, itinerary or message	確認メール、旅程、メッセージを貼り付けてください
 Paste confirmation email	確認メールを貼り付け
-Paste it below.	下にペーストします。
 Paste text	テキストをペースト
 Paste the whole email including the flight number, or add the flight by its number.	便名を含むメール全文をペーストするか、便名でフライトを追加してください。
 Pasted text	ペーストしたテキスト
@@ -1022,7 +1013,6 @@ Remove %@	%@を削除
 Remove %@?	%@を削除しますか？
 Remove and delete their flights	削除して、その人のフライトも削除
 Remove home airport	ホーム空港を削除
-Remove key	キーを削除
 Remove photo	写真を外す
 Remove this address	このアドレスを削除
 Renews on %@.	%@に更新されます。
@@ -1116,7 +1106,6 @@ Show a code	コードを表示
 Show all %@	%@件すべてを表示
 Show every post	すべての投稿を表示
 Show flight	フライトを表示
-Show key	キーを表示
 Show less	表示を減らす
 Show map	地図を表示
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	振替を頼むときに、このいずれかを航空会社に見せてください。空席は表示されないので確認してください。
@@ -1331,10 +1320,11 @@ Time to leave	出発する時刻
 Time to leave for %@	%@へ出発する時間です
 Timekeeping	時間厳守
 Times shown here may be out of date until the airline publishes new ones.	航空会社が新しい時刻を発表するまで、ここの時刻は古い場合があります。
+Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.	時刻、ゲート、遅延はKeepskyのサーバー経由でAeroDataBoxから届きます。同じ便を追う人は1つの回答を共有するため、少し古いことがあります。どれくらい前の情報かは各フライトに表示されます。
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	乗務員からのヒント：乗り継ぎが1時間未満なら、着陸前に教えてください。先に降りていただけることも多く、ゲートの係員もたいてい把握しています。\n\nそれから水を飲んで。思っているより多めに。
 To	到着地
-To check a flight, Keepsky sends its number and date to AeroDataBox with your own key.	フライトを確認する際、Keepskyはご自身のキーを使って便名と日付をAeroDataBoxに送信します。
 To come	未定
+To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	フライトを検索するとき、Keepskyは便名と日付、空港コード、または機体番号を、このためだけに作ったランダムなキーとともに自社サーバーへ送ります。サーバーがAeroDataBoxに問い合わせ、誰が尋ねたかは伝わりません。
 To the Moon and back	月まで往復
 Today	今日
 Today's trip	今日の旅程
@@ -1367,6 +1357,7 @@ Turn right	右に回す
 Twilight	薄明
 Type a number of minutes, such as 45.	45のように分数を入力してください。
 Type both times as printed. Each is local to its airport.	両方の時刻を印刷のとおりに入力してください。それぞれの空港の現地時刻です。
+Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	航空券のフライトを入力すると、その時刻に合わせてカウントダウンとお知らせをします。
 Typed your code	コードを入力しました
 UK rules (UK261)	英国規則（UK261）
 US refund rules (DOT)	米国の払い戻し規則（DOT）
@@ -1384,7 +1375,6 @@ Unsafe or private information	危険な内容や個人情報
 Up to %@%@ compensation	最大%1$@%2$@の補償
 Up to ₹%@ compensation	最大₹%@の補償
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	%@を別のスマートフォンやタブレットでも使えます。フライトは各デバイスに残り、共有されるのはフィードだけです。
-Use another key	別のキーを使う
 Use my airport routine	自分の空港ルーティンを使う
 Use the account from another device	別のデバイスのアカウントを使う
 Use this account on another phone or tablet	このアカウントを別のスマートフォンやタブレットで使う
@@ -1409,6 +1399,7 @@ Welcome to %@	%@へようこそ
 What changed	変更点
 What the page shows now	ページの現在の表示
 What the page will show	ページに表示される内容
+What the server learns	サーバーに伝わる情報
 What's wrong with this account?	このアカウントの問題は何ですか？
 What's wrong with this comment?	このコメントの問題は何ですか？
 What's wrong with this post?	この投稿の問題は何ですか？
@@ -1429,7 +1420,6 @@ Window seat, always. Logging every flight since 2019.	いつも窓側。2019年�
 Window seat, clouds all the way across.	窓側の席、ずっと雲の上でした。
 Window shade	窓のシェード
 Window side	窓側の日差し
-With a flight-data key in Settings, Keepsky can look through %@'s departures for you.	設定でフライトデータキーを入れると、Keepskyが%@の出発便を探せます。
 With the gate, when boarding usually starts	通常の搭乗開始時刻に、搭乗口とともに
 With your seats and notes	座席とメモを含む
 Work out my leave time	出発時刻を計算
@@ -1453,6 +1443,7 @@ You blocked %@. You don't see each other's posts or comments.	%@をブロック�
 You both see	お互いに見えるもの
 You can look around without one. A display name is all it takes to post, comment and follow people.	アカウントがなくても見られます。投稿、コメント、フォローに必要なのは表示名だけです。
 You can make a live page up to 30 days before the flight lands.	ライブページは着陸の30日前から作成できます。
+You can still add flights by hand. Keepsky counts down and reminds you by the times you type in.	フライトは手入力で追加できます。入力した時刻に合わせてカウントダウンとお知らせをします。
 You can't follow this person.	この人はフォローできません。
 You can't report your own posts.	自分の投稿は報告できません。
 You follow as many people as the feed allows.	フォローできる人数の上限に達しています。
@@ -1479,6 +1470,7 @@ You're offline. This may be out of date.	オフラインです。情報が古い
 You've blocked as many people as the feed allows.	ブロックできる人数の上限に達しています。
 You've both flown in %@ countries: %@	お二人とも%@か国を飛んでいます：%@
 You've both flown in %@ country: %@	お二人とも%@か国を飛んでいます：%@
+You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket.	あなたが使えるフライト検索の上限に達しました。%@からまた検索できます。それまでは航空券の時刻を入力してください。
 You: %@	あなた：%@
 You: %@. %@: %@.	あなた：%@。%@：%@。
 Your Keepsky server can't connect friends yet. Update it to the latest version.	お使いのKeepskyサーバはまだ友だちとの接続に対応していません。最新バージョンに更新してください。
@@ -1497,18 +1489,14 @@ Your first flight	初めてのフライト
 Your first red-eye	初めての夜行便
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	ロック画面にフライトを表示：搭乗口、残り時間、進行状況。音は鳴りません。
 Your flight, step by step	フライトの流れ
-Your flight-data key wasn't accepted. Check it in Settings > Flight data.	フライトデータキーが受け付けられませんでした。設定 > フライトデータで確認してください。
 Your flights show up here once you add them.	フライトを追加するとここに表示されます。
 Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	フライトはこのデバイスに残り、ほかのデバイスは同期を続けます。再び参加するには、キーをスキャンするか貼り付けてください。
-Your flights stay, but their times and gates stop updating.	フライトは残りますが、時刻と搭乗口は更新されなくなります。
 Your flights, dates or seats	フライト、日付、座席
 Your flights, passport and settings on this phone	このスマートフォンのフライト、パスポート、設定
 Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	友だちにはあなたの名前と写真が見えます。追加される前にあなたが承認し、その後フィードでお互いをフォローします。
 Your friend types this code	友だちがこのコードを入力します
 Your friend's code	友だちのコード
 Your friends	友だち
-Your key isn't accepted any more	キーが使えなくなりました
-Your key works	キーは有効です
 Your last payment didn't go through	前回のお支払いが完了していません
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	前回のお支払いが完了していません。後から請求される場合があります。プランを始めた場所で、お支払い方法を更新するか解約してください。
 Your like counts right after.	このあとすぐに「いいね」が反映されます。

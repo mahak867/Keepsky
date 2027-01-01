@@ -2,12 +2,14 @@ package app.keepsky.core.data
 
 import app.keepsky.core.flight.BoardRow
 import app.keepsky.core.flight.FlightProblem
+import app.keepsky.core.flight.Fmt
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.Inbound
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 
 /** Somewhere flight details come from. Every call throws [FlightDataException] when it has no answer. */
 interface FlightDataSource {
@@ -22,8 +24,8 @@ interface FlightDataSource {
     suspend fun inbound(flight: Flight): Inbound?
     /** What leaves from [airport] in the hours after [from], at most twelve. */
     suspend fun departures(airport: Airport, from: Instant, hours: Int): List<BoardRow> = throw FlightDataException(Problems.notFound())
-    /** One small request that fails when the source can't be used. */
-    suspend fun check() {}
+    /** One small request: whether lookups are switched on there. */
+    suspend fun isOn(): Boolean = true
 }
 
 class FlightDataException(val problem: FlightProblem) : Exception(problem.message)
@@ -33,8 +35,15 @@ internal object Problems {
     fun offline() = FlightProblem(FlightProblem.Kind.Offline, tr("You're offline. Keepsky will update your flights when you're back online."))
     fun unreachable() = FlightProblem(FlightProblem.Kind.Offline, tr("Keepsky couldn't reach the flight-data service. Check your connection and try again."))
     fun timedOut() = FlightProblem(FlightProblem.Kind.Offline, tr("The flight-data service took too long to answer. Try again in a moment."))
-    fun noKey() = FlightProblem(FlightProblem.Kind.NoKey, tr("Add a flight-data API key in Settings to get live data."))
-    fun badKey() = FlightProblem(FlightProblem.Kind.BadKey, tr("Your flight-data key wasn't accepted. Check it in Settings > Flight data."))
+    fun off() = FlightProblem(FlightProblem.Kind.Off, tr("Keepsky can't look flights up right now. You can enter the times from your ticket."))
+    /** Everyone's lookups for the month are used. */
+    fun usedUp(until: Instant) = FlightProblem(
+        FlightProblem.Kind.OverLimit, tr("Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.", Fmt.day(until, ZoneId.systemDefault())), until,
+    )
+    /** This phone's share of them is used. */
+    fun shareUsed(until: Instant) = FlightProblem(
+        FlightProblem.Kind.OverLimit, tr("You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket.", Fmt.day(until, ZoneId.systemDefault())), until,
+    )
     fun overLimit() = FlightProblem(FlightProblem.Kind.OverLimit, tr("The flight-data service's rate limit was reached. Try again in a minute."))
     fun notFound() = FlightProblem(FlightProblem.Kind.NotFound, tr("No flight found for that number and date."))
     fun badNumber() = FlightProblem(FlightProblem.Kind.NotFound, tr("Enter an airline code and number, like BA 117"))

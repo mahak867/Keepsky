@@ -112,7 +112,7 @@ fun PickupCard(f: Flight, modifier: Modifier = Modifier) {
     }
 }
 
-/** Other nonstop flights to the same airport. Asked for only on a tap, because it costs one lookup on the reader's own key. */
+/** Other nonstop flights to the same airport. Asked for only on a tap, because it costs a lookup of the month's plan. */
 @Composable
 fun AlternatesCard(f: Flight, now: Instant, flights: FlightsModel, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
@@ -135,8 +135,8 @@ fun AlternatesCard(f: Flight, now: Instant, flights: FlightsModel, modifier: Mod
             }
             else -> {
                 Text(
-                    if (state.source.canLookUp) tr("Check %@'s departures for the next %@ hours. Uses 1 of your monthly flight lookups.", from, AlternateFlights.SEARCH_HOURS)
-                    else tr("With a flight-data key in Settings, Keepsky can look through %@'s departures for you.", from),
+                    if (state.source.canLookUp) tr("Check %@'s departures for the next %@ hours.", from, AlternateFlights.SEARCH_HOURS)
+                    else tr("Once flight lookups are on, Keepsky can look through %@'s departures for you.", from),
                     style = MaterialTheme.typography.bodyMedium, color = c.muted,
                 )
                 if (a is AlternateFlights.Answer.Failed) Notice(
