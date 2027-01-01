@@ -65,7 +65,7 @@ The App Store version is built without adsb.fi, adsb.lol, OpenSky and adsbdb (`E
 - [ ] Tell the overpass.private.coffee operator about the launch (gates and the airport guide).
 - [x] Holidays use the Nager.Date v4 API (January 2027).
 - [x] iPhone and iPad: aircraft photos are neither asked for nor shown (`AircraftPhotos.permitted`), because no licence comes with them.
-- [ ] The web app still asks for aircraft photos (`web/worker/live.ts`): the same decision is needed there before live lookups are switched on.
+- [x] The web app doesn't ask for aircraft photos either (`web/worker/live.ts`).
 - [ ] Add the AeroDataBox credit to the Mac app (`KeepskyMac`), which shows AeroDataBox data with no credit yet.
 - [ ] Check the in-app credits on a device: each link opens, and nothing overlaps the map's Legal label.
 

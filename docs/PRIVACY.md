@@ -8,12 +8,14 @@ The short version:
 
 - No ads, no analytics, no tracking. We don't sell your data.
 - You can use the flight tracker without an account. Your flights are kept on your device.
-- To look a flight up, the app asks a Keepsky server, which asks a flight-data company for it. For weather, holidays and airport places, it asks public services directly.
+- To look a flight up, the app asks a Keepsky server, which asks a flight-data company for it. This isn't switched on yet. For weather, holidays and airport places, it asks public services directly.
 - The flight feed, friends, comparing, sync and live pages use the Keepsky server too. What you post in the feed is public. Synced flights and live pages are encrypted first, so the server can't read them.
 
 Questions or deletion requests: [keepsky@mahakf.xyz](mailto:keepsky@mahakf.xyz).
 
 Not every app has every feature. Where something exists only in some of them, this page says so. "iPhone and iPad" means the App Store version. Test versions that we hand out can also show live planes; section 1 (Location) and section 2 say what those send. The Android app isn't released yet; what it says about Android describes the version being built.
+
+**What is running on January 1, 2027.** Flight lookups through our server (section 3) are written, but not switched on yet. Until they are, the server asks AeroDataBox nothing for you, and you type a flight's times in. The apps aren't in any store yet either. Test versions handed out before today work differently in one way: with an AeroDataBox key of your own, they ask AeroDataBox directly from your device, with that key, and you can choose to store the key on our server, encrypted, so that it can check your synced flights. We will update this paragraph when the lookups start.
 
 ## 1. What stays on your device
 
@@ -101,7 +103,7 @@ Your profile shows your follower lists and the totals and routes that your posts
 
 A link made in the web app also stores a picture of the flight (its route, times and gate) and one line with its number and cities, so that a chat can show a preview. These two are not encrypted. They hold no seat, booking code or notes, search engines are told not to list them, and they are deleted with the page.
 
-**Early access list (web).** If you leave your email on the early access page, the server stores the email, whether you chose the free version or Premium, what you said you would pay a month if you answered that, and when you joined. We use it only to tell you when Keepsky and Premium are ready and to give you your early discount. Joining costs nothing and takes no payment details. It isn't linked to a feed account or to synced flights.
+**Early access list (web).** If you leave your email on the early access page, the server stores the email, whether you chose the free version or Premium, what you said you would pay a month, whether you would use Keepsky and whether you would chip in, if you answered those, and when you joined. We use it only to tell you when Keepsky and Premium are ready and to give you your early discount. Joining costs nothing and takes no payment details. It isn't linked to a feed account or to synced flights.
 
 **Keeping the feed safe.** Text is checked for offensive words and web links when you post it. Things reported by several people are hidden until we have looked. We read reports and the posts, comments and profiles they are about. If we run our optional helper, new feed photos and text are also processed on a server we run at Oracle Cloud, which makes small versions of the photos and checks for spam.
 
