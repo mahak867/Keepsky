@@ -648,6 +648,7 @@ struct FriendRow: View {
 
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
+    @AppStorage(Appearance.key) private var appearance: Appearance = .black
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @State private var notificationsDenied = false
@@ -683,6 +684,13 @@ struct SettingsView: View {
                     .buttonStyle(.borderedProminent).tint(Theme.routeFill)
                 }
                 .accessibilityElement(children: .contain)
+            }
+
+            Section {
+                Picker(selection: $appearance) {
+                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                } label: { Label("Appearance", systemImage: "circle.lefthalf.filled") }
+                .accessibilityIdentifier("settings.appearance")
             }
 
             Section {

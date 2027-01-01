@@ -196,20 +196,20 @@ final class PhoneFlowUITests: KeepskyUITestCase {
         waitFor(element("passport.screen"), "Passport")
         XCTAssertTrue(element("tab.passport").isSelected, "Passport tab isn't marked selected")
         attachScreenshot("Passport")
-        tap(element("tab.friends"), "the Friends tab")
+        tap(element("tab.feed"), "the Feed tab")
+        tap(element("tab.friends"), "Friends on the feed")
         waitFor(app.switches.matching(NSPredicate(format: "label CONTAINS[c] %@", "Show my flights here")).firstMatch, "Friends")
         attachScreenshot("Friends")
         tap(element("tab.flights"), "the My Flights tab")
         waitFor(element("nextUp"), "My Flights again")
     }
 
-    /// The flight feed from Friends, on its made-up local feed (UI tests never reach a server): a post, its comments,
+    /// The flight feed, on its made-up local feed (UI tests never reach a server): a post, its comments,
     /// and the composer asking for a display name first.
     func testFlightFeed() {
         launchWithDemoFlights()
         waitFor(element("nextUp"), "My Flights", timeout: launchTimeout)
-        tap(element("tab.friends"), "the Friends tab")
-        tap(element("friends.feed"), "Flight feed in Friends")
+        tap(element("tab.feed"), "the Feed tab")
         let post = element("feed.post.localpost0000000000001")
         waitFor(post, "a sample post in the feed")
         attachScreenshot("Flight feed")
@@ -232,13 +232,12 @@ final class PhoneFlowUITests: KeepskyUITestCase {
     func testFlightFeedActivity() {
         launchWithDemoFlights()
         waitFor(element("nextUp"), "My Flights", timeout: launchTimeout)
-        tap(element("tab.friends"), "the Friends tab")
-        tap(element("friends.feed"), "Flight feed in Friends")
+        tap(element("tab.feed"), "the Feed tab")
         tap(element("feed.activity"), "the feed's Activity button")
         tap(element("feed.activity.needsName.button"), "Pick a display name on Activity")
         let field = element("feed.name.field")
         tap(field, "the display name field")
-        field.typeText("Roshini")
+        field.typeText("Meera")
         tap(element("feed.name.save"), "Save the display name")
         waitFor(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "liked your post")).firstMatch,
                 "a grouped like on Activity")
