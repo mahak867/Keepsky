@@ -24,21 +24,26 @@ fitApp();
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
 
-if (!IN_APP) void bringOver();
-// Only someone who compares with a friend has this key; everyone else never loads the code behind it.
-const shareTotals = () => { try { if (localStorage.getItem("contrail.card") === null) return; } catch { return; } void import("./friends/store").then((m) => m.keepFresh()).catch(() => undefined); };
-let edited: ReturnType<typeof setTimeout> | undefined;
-onFlightsEdited(() => { clearTimeout(edited); edited = setTimeout(shareTotals, 5_000); });
-void start().then(() => {
-  void syncNow(); void refresh(); shareTotals();
-  // A link whose flight was removed goes with it. The code for it loads only where a link was made.
-  if (Object.keys(readJSON<object>("contrail.links", {})).length) void import("./flights/share/link").then((m) => m.tidyLinks(Date.now() / 1000)).catch(() => undefined);
-});
-void loadPlan();
-void checkUnread();
-// Check again when the page comes back into view, and every minute while it is showing.
-const tick = () => { if (!document.hidden) { void refresh(); void syncNow(); void loadPlan(); void checkUnread(); shareTotals(); } };
-setInterval(tick, 60_000);
-document.addEventListener("visibilitychange", tick);
-addEventListener("online", () => { void refresh(); void syncNow(true); });
-if ("serviceWorker" in navigator && import.meta.env.PROD) addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined));
+if (IN_APP) {
+  // The app keeps the flights, the friends and the plan itself. All this page needs is the list of airports.
+  void start();
+} else {
+  void bringOver();
+  // Only someone who compares with a friend has this key; everyone else never loads the code behind it.
+  const shareTotals = () => { try { if (localStorage.getItem("contrail.card") === null) return; } catch { return; } void import("./friends/store").then((m) => m.keepFresh()).catch(() => undefined); };
+  let edited: ReturnType<typeof setTimeout> | undefined;
+  onFlightsEdited(() => { clearTimeout(edited); edited = setTimeout(shareTotals, 5_000); });
+  void start().then(() => {
+    void syncNow(); void refresh(); shareTotals();
+    // A link whose flight was removed goes with it. The code for it loads only where a link was made.
+    if (Object.keys(readJSON<object>("contrail.links", {})).length) void import("./flights/share/link").then((m) => m.tidyLinks(Date.now() / 1000)).catch(() => undefined);
+  });
+  void loadPlan();
+  void checkUnread();
+  // Check again when the page comes back into view, and every minute while it is showing.
+  const tick = () => { if (!document.hidden) { void refresh(); void syncNow(); void loadPlan(); void checkUnread(); shareTotals(); } };
+  setInterval(tick, 60_000);
+  document.addEventListener("visibilitychange", tick);
+  addEventListener("online", () => { void refresh(); void syncNow(true); });
+  if ("serviceWorker" in navigator && import.meta.env.PROD) addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined));
+}
