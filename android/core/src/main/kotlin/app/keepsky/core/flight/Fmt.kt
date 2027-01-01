@@ -144,6 +144,9 @@ object Fmt {
         return if (m < 60) tr("%@m", m) else tr("%@h %@m", m / 60, (m % 60).toString().padStart(2, '0'))
     }
 
+    /** As [duration], and from a day up "2d 17h". */
+    fun long(span: Duration): String = span.toHours().let { if (it < 24) duration(span) else tr("%@d %@h", it / 24, it % 24) }
+
     /** Total time in the air, one way everywhere: "5h 12m" under a day, whole hours from a day up ("46h"). */
     fun flightTime(hours: Double): String {
         val m = maxOf(0, (hours * 60).roundToInt())

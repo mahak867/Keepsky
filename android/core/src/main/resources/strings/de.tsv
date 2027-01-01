@@ -55,6 +55,7 @@
 %@ hour ago	vor %@ Stunde
 %@ hours	%@ Stunden
 %@ hours ago	vor %@ Stunden
+%@ in %@	%1$@ in %2$@
 %@ in 3D	%@ in 3D
 %@ in one flight	%@ in einem Flug
 %@ in review.	%@ im Rückblick.
@@ -120,6 +121,7 @@
 %@ times around Earth	%@-mal um die Erde
 %@ to %@	%@ nach %@
 %@ to change planes in %@	%@ zum Umsteigen in %@
+%@ to get from %@ to %@	%@ für den Weg von %@ nach %@
 %@ to get there, as you typed it, then %@ at the airport before departure.	%@ für den Weg, wie von dir eingegeben, dann %@ am Flughafen vor dem Abflug.
 %@ took off	%@ ist gestartet
 %@ update	Update zu %@
@@ -218,6 +220,7 @@ Add one in Keepsky and it shows here.	Fügen Sie einen in Keepsky hinzu, dann er
 Add seat and booking code	Sitzplatz und Buchungscode hinzufügen
 Add the address	Adresse hinzufügen
 Add the next one and it shows here with its gate and a countdown.	Füge den nächsten hinzu, dann steht er hier mit Gate und Countdown.
+Add the next trip to this one	Die nächste Reise hier anfügen
 Add to Calendar	Zum Kalender hinzufügen
 Add to my flights	Zu meinen Flügen hinzufügen
 Add up the distance of every flight you take.	Zähle die Strecke jedes deiner Flüge zusammen.
@@ -535,6 +538,7 @@ Diverted	Umgeleitet
 Diverted to %@	Umgeleitet nach %@
 Domestic buffer	Puffer Inland
 Don't miss a gate change	Verpass keinen Gate-Wechsel
+Door to door	Von Tür zu Tür
 Doors close	Türen schließen
 Doors close %@	Türen schließen %@
 Doors close in	Türen schließen in
@@ -634,6 +638,7 @@ Flight updates	Flug-Updates
 Flights	Flüge
 Flights by month	Flüge nach Monat
 Flights by month, all years	Flüge nach Monat, alle Jahre
+Flights less than two days apart go together	Flüge mit weniger als zwei Tagen Abstand gehören zusammen
 Flights people share with you by link	Flüge, die andere mit dir per Link teilen
 Flights shared with you	Mit Ihnen geteilte Flüge
 Flights you add to Keepsky show here, so a post can say which one it was.	Flüge, die du in Keepsky hinzufügst, stehen hier, damit ein Beitrag sagen kann, welcher es war.
@@ -913,6 +918,7 @@ Moves on to the one after it by itself	Springt von selbst zum nächsten weiter
 My bag didn't arrive	Mein Gepäck ist nicht angekommen
 My flights	Meine Flüge
 My next flight	Mein nächster Flug
+Name	Name
 Names can be up to %@ characters.	Namen dürfen bis zu %@ Zeichen lang sein.
 Neither of you sees the other's totals any more. You stay connected.	Ihr seht die Summen des anderen nicht mehr. Ihr bleibt verbunden.
 Never shared	Wird nie geteilt
@@ -1118,6 +1124,7 @@ Private##profile	Privat
 Profile	Profil
 Public holidays	Feiertage
 Punctuality	Pünktlichkeit
+Put it back as it was	Wieder wie vorher
 QR code	QR-Code
 QR code of the live page link	QR-Code des Links zur Live-Seite
 QR code of your sync key	QR-Code deines Sync-Schlüssels
@@ -1231,6 +1238,7 @@ Share link	Link teilen
 Share live page	Live-Seite teilen
 Share my totals	Meine Summen teilen
 Share picture	Bild teilen
+Share trip	Reise teilen
 Share year card	Jahreskarte teilen
 Share your flights	Teilen Sie Ihre Flüge
 Shared air time	Gemeinsame Flugzeit
@@ -1268,6 +1276,7 @@ Something else	Etwas anderes
 Something went wrong getting flight data. Try again in a few minutes.	Beim Abrufen der Flugdaten ist etwas schiefgelaufen. Versuchen Sie es in ein paar Minuten erneut.
 Spam or a scam	Spam oder Betrug
 Speak up	Sag etwas
+Split here	Hier trennen
 Stamped on arrival. Yours to keep or share.	Bei der Ankunft gestempelt. Zum Behalten oder Teilen.
 Standard	Standard
 Starting a comparison is part of Keepsky Premium.	Einen Vergleich zu starten gehört zu Keepsky Premium.
@@ -1501,8 +1510,10 @@ Tracked with Keepsky	Verfolgt mit Keepsky
 Transfer security screening	Sicherheitskontrolle beim Umsteigen
 Travel to %@ (%@) and check in again	Reisen Sie nach %@ (%@) und checken Sie erneut ein
 Trending	Im Trend
+Trip	Reise
 Trip helpers	Reisehilfen
 Trip planning	Reiseplanung
+Trip to %@	Reise nach %@
 Trips you have coming up	Deine geplanten Reisen
 Try a sample trip	Beispielreise ausprobieren
 Try again	Erneut versuchen
@@ -1568,6 +1579,7 @@ What changed	Was sich geändert hat
 What the page shows now	Was die Seite jetzt zeigt
 What the page will show	Was die Seite zeigen wird
 What the server learns	Was der Server erfährt
+What you call this trip	Wie du diese Reise nennst
 What's wrong with this account?	Was stimmt mit diesem Konto nicht?
 What's wrong with this comment?	Was stimmt mit diesem Kommentar nicht?
 What's wrong with this post?	Was stimmt mit diesem Beitrag nicht?

@@ -11,13 +11,16 @@ import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.FlightsState
+import app.keepsky.core.flight.Trip
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.PassengerRights
 import app.keepsky.core.travel.Phrasebook
 import app.keepsky.core.travel.ScheduleChange
+import app.keepsky.ui.flights.TripRows
 import app.keepsky.ui.nav.Navigator
+import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.core.flight.AlternateFlights
 import app.keepsky.ui.share.AlternatesCard
@@ -50,6 +53,7 @@ fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flig
 fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel, nav: Navigator) {
     if (f.isFriend) return
     val phase = FlightClock.phase(f, now)
+    Trip.all(state.flights, state.settings.trips).firstOrNull { t -> t.legs.size > 1 && t.legs.any { it.id == f.id } }?.let { trip -> item(key = "trip") { TripRows(listOf(trip)) { nav.open(Screen.Trip(f.id)) } } }
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
     if (f.isTrouble) return
     if (phase < FlightPhase.Landed) {

@@ -14,6 +14,8 @@ enum class Tab { Flights, Feed, Passport }
 sealed class Screen(val key: String) {
     data class FlightDetail(val id: String) : Screen("flight/$id")
     data class EditFlight(val id: String) : Screen("edit/$id")
+    /** The flights that go together with this one. */
+    data class Trip(val flightId: String) : Screen("trip/$flightId")
     data object AddFlight : Screen("add")
     /** Reads what is in the import inbox, or asks for text. */
     data object ImportFlights : Screen("import")
@@ -70,6 +72,7 @@ sealed class Screen(val key: String) {
             return when (p[0]) {
                 "flight" -> FlightDetail(p.getOrNull(1) ?: return null)
                 "edit" -> EditFlight(p.getOrNull(1) ?: return null)
+                "trip" -> Trip(p.getOrNull(1) ?: return null)
                 "add" -> AddFlight
                 "import" -> ImportFlights
                 "post" -> Post(p.getOrNull(1) ?: return null)

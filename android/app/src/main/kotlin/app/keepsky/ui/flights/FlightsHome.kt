@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightProblem
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.FlightsState
+import app.keepsky.core.flight.Trip
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.geo.GlobeCamera
 import app.keepsky.core.i18n.tr
@@ -239,6 +240,9 @@ private fun FlightList(
         val lead = home.featured
         if (lead != null) item(key = "next") { NextUpCard(lead, now, { actions.open(lead) }, connection = home.connections[lead.id]) }
         else if (home.days.isEmpty()) item(key = "nothing") { NothingAhead(nav) }
+
+        val trips = Trip.all(state.flights, state.settings.trips).filter { it.legs.size > 1 && !it.isPast(now) }
+        if (trips.isNotEmpty()) item(key = "trips") { TripRows(trips.take(3), Modifier.padding(top = Space.m)) { nav.open(Screen.Trip(it.id)) } }
 
         for (day in home.days) flightGroup(day.key, day.title, day.flights, now, actions, known, selected, home.connections)
         friends(state, now, actions, known, selected, nav)

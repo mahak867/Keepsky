@@ -55,6 +55,7 @@
 %@ hour ago	%@小时前
 %@ hours	%@小时
 %@ hours ago	%@小时前
+%@ in %@	%2$@后%1$@
 %@ in 3D	%@ 3D 视图
 %@ in one flight	单次飞行 %@
 %@ in review.	%@ 年度回顾。
@@ -120,6 +121,7 @@
 %@ times around Earth	绕地球 %@ 圈
 %@ to %@	%@ 至 %@
 %@ to change planes in %@	在%2$@有%1$@转机
+%@ to get from %@ to %@	%@内从%@前往%@
 %@ to get there, as you typed it, then %@ at the airport before departure.	按你填写的，路上需要%@，起飞前在机场预留%@。
 %@ took off	%@ 已起飞
 %@ update	%@ 更新
@@ -218,6 +220,7 @@ Add one in Keepsky and it shows here.	在 Keepsky 中添加后会显示在这里
 Add seat and booking code	添加座位和预订编号
 Add the address	添加地址
 Add the next one and it shows here with its gate and a countdown.	添加下一个航班，这里会显示它的登机口和倒计时。
+Add the next trip to this one	将下一个行程并入此行程
 Add to Calendar	添加到日历
 Add to my flights	添加到我的航班
 Add up the distance of every flight you take.	累计你每次飞行的距离。
@@ -535,6 +538,7 @@ Diverted	备降
 Diverted to %@	备降%@
 Domestic buffer	国内缓冲
 Don't miss a gate change	不错过任何登机口变更
+Door to door	全程
 Doors close	关舱门
 Doors close %@	舱门%@关闭
 Doors close in	距舱门关闭
@@ -634,6 +638,7 @@ Flight updates	航班更新
 Flights	航班
 Flights by month	各月航班数
 Flights by month, all years	各月航班数，所有年份
+Flights less than two days apart go together	间隔不到两天的航班归为一个行程
 Flights people share with you by link	别人通过链接与你共享的航班
 Flights shared with you	与你共享的航班
 Flights you add to Keepsky show here, so a post can say which one it was.	你在 Keepsky 中添加的航班会显示在这里，方便注明帖子对应哪一班。
@@ -913,6 +918,7 @@ Moves on to the one after it by itself	自动切换到下一个航班
 My bag didn't arrive	我的行李没有到
 My flights	我的航班
 My next flight	我的下一个航班
+Name	名称
 Names can be up to %@ characters.	名称最多 %@ 个字符。
 Neither of you sees the other's totals any more. You stay connected.	你们将不再看到对方的总计。你们仍是好友。
 Never shared	绝不分享
@@ -1118,6 +1124,7 @@ Private##profile	私密
 Profile	个人资料
 Public holidays	公共假日
 Punctuality	准点率
+Put it back as it was	恢复原样
 QR code	二维码
 QR code of the live page link	实时页面链接的二维码
 QR code of your sync key	你的同步密钥二维码
@@ -1231,6 +1238,7 @@ Share link	分享链接
 Share live page	分享实时页面
 Share my totals	分享我的总计
 Share picture	分享图片
+Share trip	分享行程
 Share year card	分享年度卡片
 Share your flights	分享你的航班
 Shared air time	共同飞行时间
@@ -1268,6 +1276,7 @@ Something else	其他
 Something went wrong getting flight data. Try again in a few minutes.	获取航班数据时出错。请过几分钟再试。
 Spam or a scam	垃圾信息或诈骗
 Speak up	及时举报
+Split here	在此拆分
 Stamped on arrival. Yours to keep or share.	抵达时已盖章，可保存或分享。
 Standard	标准
 Starting a comparison is part of Keepsky Premium.	发起比较是 Keepsky Premium 的功能。
@@ -1501,8 +1510,10 @@ Tracked with Keepsky	通过 Keepsky 跟踪
 Transfer security screening	中转安检
 Travel to %@ (%@) and check in again	前往%@（%@）并重新值机
 Trending	热门
+Trip	行程
 Trip helpers	行程助手
 Trip planning	行程规划
+Trip to %@	%@之旅
 Trips you have coming up	你即将进行的行程
 Try a sample trip	试试示例行程
 Try again	重试
@@ -1568,6 +1579,7 @@ What changed	变更内容
 What the page shows now	页面当前显示的内容
 What the page will show	页面将显示的内容
 What the server learns	服务器会知道什么
+What you call this trip	您给此行程起的名字
 What's wrong with this account?	这个账号有什么问题？
 What's wrong with this comment?	这条评论有什么问题？
 What's wrong with this post?	这条帖子有什么问题？

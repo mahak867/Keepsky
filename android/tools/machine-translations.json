@@ -161,6 +161,14 @@
    "hi": "%@ घंटे पहले",
    "zh-Hans": "%@小时前"
   },
+  "%@ in %@": {
+   "es": "%@ en %@",
+   "fr": "%@ à %@",
+   "de": "%@ in %@",
+   "ja": "%@、%@で滞在",
+   "hi": "%@ %@ में",
+   "zh-Hans": "%@，在%@"
+  },
   "%@ is blocked.": {
    "es": "Has bloqueado a %@.",
    "fr": "%@ est bloqué.",
@@ -328,6 +336,14 @@
    "ja": "%2$@での乗り継ぎは%1$@",
    "hi": "%2$@ में विमान बदलने के लिए %1$@",
    "zh-Hans": "在%2$@有%1$@转机"
+  },
+  "%@ to get from %@ to %@": {
+   "es": "%@ para ir de %@ a %@",
+   "fr": "%@ pour aller de %@ à %@",
+   "de": "%@ für den Weg von %@ nach %@",
+   "ja": "%@で%@から%@へ移動",
+   "hi": "%@ में %@ से %@ तक जाना है",
+   "zh-Hans": "%@内从%@前往%@"
   },
   "%@ to get there, as you typed it, then %@ at the airport before departure.": {
    "es": "%@ para llegar, como indicaste, y %@ en el aeropuerto antes de la salida.",
@@ -664,6 +680,14 @@
    "ja": "次のフライトを追加すると、搭乗口とカウントダウンがここに表示されます。",
    "hi": "अगली उड़ान जोड़ें, वह गेट और काउंटडाउन के साथ यहाँ दिखेगी।",
    "zh-Hans": "添加下一个航班，这里会显示它的登机口和倒计时。"
+  },
+  "Add the next trip to this one": {
+   "es": "Añadir el siguiente viaje a este",
+   "fr": "Ajouter le voyage suivant à celui-ci",
+   "de": "Die nächste Reise hier anfügen",
+   "ja": "次の旅行をこれにまとめる",
+   "hi": "अगली यात्रा को इसमें जोड़ें",
+   "zh-Hans": "将下一个行程并入此行程"
   },
   "Add to my flights": {
    "es": "Añadir a mis vuelos",
@@ -1441,6 +1465,14 @@
    "hi": "कोई गेट बदलाव न चूकें",
    "zh-Hans": "不错过任何登机口变更"
   },
+  "Door to door": {
+   "es": "De puerta a puerta",
+   "fr": "Porte à porte",
+   "de": "Von Tür zu Tür",
+   "ja": "全行程",
+   "hi": "घर से घर तक",
+   "zh-Hans": "全程"
+  },
   "Drawn from each flight's real path and the sky along the way.": {
    "es": "Dibujada con la ruta real de cada vuelo y el cielo del trayecto.",
    "fr": "Dessiné à partir de la trajectoire réelle de chaque vol et du ciel en route.",
@@ -1720,6 +1752,14 @@
    "ja": "月別フライト数（全期間）",
    "hi": "महीने के हिसाब से उड़ानें, सभी साल",
    "zh-Hans": "各月航班数，所有年份"
+  },
+  "Flights less than two days apart go together": {
+   "es": "Los vuelos con menos de dos días entre sí van juntos",
+   "fr": "Les vols séparés de moins de deux jours vont ensemble",
+   "de": "Flüge mit weniger als zwei Tagen Abstand gehören zusammen",
+   "ja": "2日以内に続く便は1つの旅行になります",
+   "hi": "दो दिन से कम अंतर वाली उड़ानें साथ रखी जाती हैं",
+   "zh-Hans": "间隔不到两天的航班归为一个行程"
   },
   "Flights people share with you by link": {
    "es": "Vuelos que otras personas comparten contigo por enlace",
@@ -2625,6 +2665,14 @@
    "hi": "अपने आप अगली उड़ान पर चला जाता है",
    "zh-Hans": "自动切换到下一个航班"
   },
+  "Name": {
+   "es": "Nombre",
+   "fr": "Nom",
+   "de": "Name",
+   "ja": "名前",
+   "hi": "नाम",
+   "zh-Hans": "名称"
+  },
   "Names can be up to %@ characters.": {
    "es": "Los nombres pueden tener hasta %@ caracteres.",
    "fr": "Les noms peuvent comporter jusqu'à %@ caractères.",
@@ -3329,6 +3377,14 @@
    "hi": "सार्वजनिक छुट्टियाँ",
    "zh-Hans": "公共假日"
   },
+  "Put it back as it was": {
+   "es": "Dejarlo como estaba",
+   "fr": "Remettre comme avant",
+   "de": "Wieder wie vorher",
+   "ja": "元に戻す",
+   "hi": "पहले जैसा करें",
+   "zh-Hans": "恢复原样"
+  },
   "Read on this phone only. Nothing is added until you tap Add.": {
    "es": "Se lee solo en este teléfono. No se añade nada hasta que toques Añadir.",
    "fr": "Lu uniquement sur ce téléphone. Rien n'est ajouté tant que vous ne touchez pas Ajouter.",
@@ -3689,6 +3745,14 @@
    "hi": "मेरे कुल आँकड़े साझा करें",
    "zh-Hans": "分享我的总计"
   },
+  "Share trip": {
+   "es": "Compartir viaje",
+   "fr": "Partager le voyage",
+   "de": "Reise teilen",
+   "ja": "旅行を共有",
+   "hi": "यात्रा साझा करें",
+   "zh-Hans": "分享行程"
+  },
   "Shared link": {
    "es": "Enlace compartido",
    "fr": "Lien partagé",
@@ -3776,6 +3840,14 @@
    "ja": "報告する",
    "hi": "आवाज़ उठाएँ",
    "zh-Hans": "及时举报"
+  },
+  "Split here": {
+   "es": "Dividir aquí",
+   "fr": "Séparer ici",
+   "de": "Hier trennen",
+   "ja": "ここで分ける",
+   "hi": "यहाँ से अलग करें",
+   "zh-Hans": "在此拆分"
   },
   "Starting a comparison is part of Keepsky Premium.": {
    "es": "Iniciar una comparación forma parte de Keepsky Premium.",
@@ -4641,6 +4713,22 @@
    "hi": "प्रमुख रूट",
    "zh-Hans": "最热门航线"
   },
+  "Trip": {
+   "es": "Viaje",
+   "fr": "Voyage",
+   "de": "Reise",
+   "ja": "旅行",
+   "hi": "यात्रा",
+   "zh-Hans": "行程"
+  },
+  "Trip to %@": {
+   "es": "Viaje a %@",
+   "fr": "Voyage à %@",
+   "de": "Reise nach %@",
+   "ja": "%@への旅行",
+   "hi": "%@ की यात्रा",
+   "zh-Hans": "%@之行"
+  },
   "Trips you have coming up": {
    "es": "Tus próximos viajes",
    "fr": "Vos voyages à venir",
@@ -4864,6 +4952,14 @@
    "ja": "サーバーに伝わる情報",
    "hi": "सर्वर को क्या पता चलता है",
    "zh-Hans": "服务器会知道什么"
+  },
+  "What you call this trip": {
+   "es": "Cómo llamas a este viaje",
+   "fr": "Le nom de ce voyage",
+   "de": "Wie du diese Reise nennst",
+   "ja": "この旅行の呼び名",
+   "hi": "आप इस यात्रा को क्या कहते हैं",
+   "zh-Hans": "您给此行程起的名字"
   },
   "What's wrong with this account?": {
    "es": "¿Qué pasa con esta cuenta?",

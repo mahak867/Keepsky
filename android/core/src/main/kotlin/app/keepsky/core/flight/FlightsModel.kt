@@ -40,6 +40,7 @@ data class Settings(
     val travelMinutes: Map<String, Int> = emptyMap(),
     /** Where you stay, as typed for the taxi, by flight. Never leaves the phone. */
     val addresses: Map<String, String> = emptyMap(),
+    val trips: TripEdits = TripEdits(),
     val leaveReminder: Boolean = true,
     /** Your own steps at the airport take the place of the two buffers. */
     val useRoutine: Boolean = false,

@@ -55,6 +55,7 @@
 %@ hour ago	%@ घंटा पहले
 %@ hours	%@ घंटे
 %@ hours ago	%@ घंटे पहले
+%@ in %@	%2$@ में %1$@
 %@ in 3D	%@ 3D में
 %@ in one flight	एक उड़ान में %@
 %@ in review.	%@ की झलक।
@@ -120,6 +121,7 @@
 %@ times around Earth	पृथ्वी के %@ चक्कर
 %@ to %@	%@ से %@
 %@ to change planes in %@	%2$@ में विमान बदलने के लिए %1$@
+%@ to get from %@ to %@	%@ में %@ से %@ तक जाना है
 %@ to get there, as you typed it, then %@ at the airport before departure.	पहुँचने के लिए %@, जैसा आपने लिखा, फिर उड़ान से पहले हवाई अड्डे पर %@।
 %@ took off	%@ ने टेकऑफ़ किया
 %@ update	%@ अपडेट
@@ -218,6 +220,7 @@ Add one in Keepsky and it shows here.	Keepsky में एक जोड़े�
 Add seat and booking code	सीट और बुकिंग कोड जोड़ें
 Add the address	पता जोड़ें
 Add the next one and it shows here with its gate and a countdown.	अगली उड़ान जोड़ें, वह गेट और काउंटडाउन के साथ यहाँ दिखेगी।
+Add the next trip to this one	अगली यात्रा को इसमें जोड़ें
 Add to Calendar	कैलेंडर में जोड़ें
 Add to my flights	मेरी उड़ानों में जोड़ें
 Add up the distance of every flight you take.	आपकी हर उड़ान की दूरी जुड़ती जाती है।
@@ -535,6 +538,7 @@ Diverted	डायवर्ट
 Diverted to %@	%@ की ओर डायवर्ट
 Domestic buffer	घरेलू बफ़र
 Don't miss a gate change	कोई गेट बदलाव न चूकें
+Door to door	घर से घर तक
 Doors close	दरवाज़े बंद
 Doors close %@	दरवाज़े %@ बंद होंगे
 Doors close in	दरवाज़े बंद होंगे
@@ -634,6 +638,7 @@ Flight updates	उड़ान अपडेट
 Flights	उड़ानें
 Flights by month	महीने के हिसाब से उड़ानें
 Flights by month, all years	महीने के हिसाब से उड़ानें, सभी साल
+Flights less than two days apart go together	दो दिन से कम अंतर वाली उड़ानें साथ रखी जाती हैं
 Flights people share with you by link	लिंक से आपके साथ साझा की गई उड़ानें
 Flights shared with you	आपके साथ साझा की गई उड़ानें
 Flights you add to Keepsky show here, so a post can say which one it was.	Keepsky में जोड़ी गई उड़ानें यहाँ दिखती हैं, ताकि पोस्ट बता सके कि कौन सी थी।
@@ -913,6 +918,7 @@ Moves on to the one after it by itself	अपने आप अगली उड�
 My bag didn't arrive	मेरा बैग नहीं आया
 My flights	मेरी उड़ानें
 My next flight	मेरी अगली फ़्लाइट
+Name	नाम
 Names can be up to %@ characters.	नाम ज़्यादा से ज़्यादा %@ अक्षरों का हो सकता है।
 Neither of you sees the other's totals any more. You stay connected.	अब आप दोनों को एक-दूसरे के कुल आँकड़े नहीं दिखेंगे। आप जुड़े रहेंगे।
 Never shared	कभी साझा नहीं होता
@@ -1118,6 +1124,7 @@ Private##profile	निजी
 Profile	प्रोफ़ाइल
 Public holidays	सार्वजनिक छुट्टियाँ
 Punctuality	समय की पाबंदी
+Put it back as it was	पहले जैसा करें
 QR code	QR कोड
 QR code of the live page link	लाइव पेज लिंक का QR कोड
 QR code of your sync key	आपकी सिंक कुंजी का QR कोड
@@ -1231,6 +1238,7 @@ Share link	लिंक साझा करें
 Share live page	लाइव पेज साझा करें
 Share my totals	मेरे कुल आँकड़े साझा करें
 Share picture	तस्वीर शेयर करें
+Share trip	यात्रा साझा करें
 Share year card	साल का कार्ड शेयर करें
 Share your flights	अपनी उड़ानें साझा करें
 Shared air time	साझा हवाई समय
@@ -1268,6 +1276,7 @@ Something else	कुछ और
 Something went wrong getting flight data. Try again in a few minutes.	फ़्लाइट डेटा लाने में कुछ गड़बड़ हुई। कुछ मिनट बाद फिर कोशिश करें।
 Spam or a scam	स्पैम या धोखाधड़ी
 Speak up	आवाज़ उठाएँ
+Split here	यहाँ से अलग करें
 Stamped on arrival. Yours to keep or share.	पहुँचने पर मुहर लगी। रखें या शेयर करें।
 Standard	मानक
 Starting a comparison is part of Keepsky Premium.	तुलना शुरू करना Keepsky Premium का हिस्सा है।
@@ -1501,8 +1510,10 @@ Tracked with Keepsky	Keepsky से ट्रैक किया गया
 Transfer security screening	ट्रांज़िट सुरक्षा जाँच
 Travel to %@ (%@) and check in again	%@ (%@) जाएँ और दोबारा चेक-इन करें
 Trending	ट्रेंडिंग
+Trip	यात्रा
 Trip helpers	यात्रा सहायक
 Trip planning	यात्रा योजना
+Trip to %@	%@ की यात्रा
 Trips you have coming up	आपकी आने वाली यात्राएँ
 Try a sample trip	नमूना यात्रा आज़माएँ
 Try again	फिर से कोशिश करें
@@ -1568,6 +1579,7 @@ What changed	क्या बदला
 What the page shows now	पेज अभी क्या दिखा रहा है
 What the page will show	पेज क्या दिखाएगा
 What the server learns	सर्वर को क्या पता चलता है
+What you call this trip	आप इस यात्रा को क्या कहते हैं
 What's wrong with this account?	इस खाते में क्या ग़लत है?
 What's wrong with this comment?	इस टिप्पणी में क्या ग़लत है?
 What's wrong with this post?	इस पोस्ट में क्या ग़लत है?

@@ -55,6 +55,7 @@
 %@ hour ago	%@時間前
 %@ hours	%@時間
 %@ hours ago	%@時間前
+%@ in %@	%2$@後に%1$@
 %@ in 3D	%@の3D表示
 %@ in one flight	1回のフライトで %@
 %@ in review.	%@年のまとめ。
@@ -120,6 +121,7 @@
 %@ times around Earth	地球%@周分
 %@ to %@	%@ → %@
 %@ to change planes in %@	%2$@での乗り継ぎは%1$@
+%@ to get from %@ to %@	%@で%@から%@へ移動
 %@ to get there, as you typed it, then %@ at the airport before departure.	入力した移動時間%@と、出発前に空港で過ごす%@。
 %@ took off	%@が離陸しました
 %@ update	%@の更新
@@ -218,6 +220,7 @@ Add one in Keepsky and it shows here.	Keepsky で追加するとここに表示�
 Add seat and booking code	座席と予約番号を追加
 Add the address	アドレスを追加
 Add the next one and it shows here with its gate and a countdown.	次のフライトを追加すると、搭乗口とカウントダウンがここに表示されます。
+Add the next trip to this one	次の旅行をこれにまとめる
 Add to Calendar	カレンダーに追加
 Add to my flights	マイフライトに追加
 Add up the distance of every flight you take.	すべてのフライトの距離を積み上げましょう。
@@ -535,6 +538,7 @@ Diverted	ダイバート
 Diverted to %@	%@にダイバート
 Domestic buffer	国内線のバッファ
 Don't miss a gate change	ゲート変更を見逃さない
+Door to door	ドアツードア
 Doors close	ドアクローズ
 Doors close %@	ドアクローズ%@
 Doors close in	ドア閉鎖まで
@@ -634,6 +638,7 @@ Flight updates	フライトの更新
 Flights	フライト
 Flights by month	月別フライト数
 Flights by month, all years	月別フライト数（全期間）
+Flights less than two days apart go together	2日以内に続く便は1つの旅行になります
 Flights people share with you by link	ほかの人がリンクで共有したフライト
 Flights shared with you	共有されたフライト
 Flights you add to Keepsky show here, so a post can say which one it was.	Keepskyに追加したフライトがここに表示され、どの便の投稿かを示せます。
@@ -913,6 +918,7 @@ Moves on to the one after it by itself	次のフライトへ自動で切り替�
 My bag didn't arrive	荷物が届きませんでした
 My flights	マイフライト
 My next flight	次のフライト
+Name	名前
 Names can be up to %@ characters.	名前は%@文字以内で入力してください。
 Neither of you sees the other's totals any more. You stay connected.	お互いの合計は見えなくなります。つながりはそのままです。
 Never shared	共有されないもの
@@ -1118,6 +1124,7 @@ Private##profile	非公開
 Profile	プロフィール
 Public holidays	祝日
 Punctuality	定時性
+Put it back as it was	元に戻す
 QR code	QRコード
 QR code of the live page link	ライブページのリンクのQRコード
 QR code of your sync key	同期キーの QR コード
@@ -1231,6 +1238,7 @@ Share link	リンクを共有
 Share live page	ライブページを共有
 Share my totals	自分の合計を共有
 Share picture	画像を共有
+Share trip	旅行を共有
 Share year card	年間カードを共有
 Share your flights	フライトを共有
 Shared air time	一緒に飛んだ時間
@@ -1268,6 +1276,7 @@ Something else	その他
 Something went wrong getting flight data. Try again in a few minutes.	フライトデータの取得中に問題が発生しました。数分後にもう一度お試しください。
 Spam or a scam	スパムまたは詐欺
 Speak up	報告する
+Split here	ここで分ける
 Stamped on arrival. Yours to keep or share.	到着時にスタンプを押しました。保存も共有もできます。
 Standard	標準
 Starting a comparison is part of Keepsky Premium.	比較を始める機能はKeepsky Premiumに含まれます。
@@ -1501,8 +1510,10 @@ Tracked with Keepsky	Keepskyで追跡中
 Transfer security screening	乗り継ぎ保安検査
 Travel to %@ (%@) and check in again	%@（%@）へ移動し、再度チェックインしてください
 Trending	トレンド
+Trip	旅行
 Trip helpers	旅行のお助け
 Trip planning	旅行の計画
+Trip to %@	%@への旅行
 Trips you have coming up	これからの旅の予定
 Try a sample trip	サンプルの旅を試す
 Try again	もう一度試す
@@ -1568,6 +1579,7 @@ What changed	変更点
 What the page shows now	ページの現在の表示
 What the page will show	ページに表示される内容
 What the server learns	サーバーに伝わる情報
+What you call this trip	この旅行の呼び名
 What's wrong with this account?	このアカウントの問題は何ですか？
 What's wrong with this comment?	このコメントの問題は何ですか？
 What's wrong with this post?	この投稿の問題は何ですか？
