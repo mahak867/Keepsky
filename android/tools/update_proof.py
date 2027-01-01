@@ -100,10 +100,14 @@ def wait_version(code, seconds=120, helping=True):
         if helping:
             texts = [t for t, _, _ in screen()]
             for question, answer in (("allow from this source", "Allow from this source"), ("isn't allowed to install", "Settings"), ("not allowed to install", "Settings"), ("update this app", "Update"), ("update this app", "Update anyway")):
-                if any(question in t.lower() for t in texts):
+                # The app's own hint names the switch too, inside a longer sentence.
+                if any(question == t.lower() if question == "allow from this source" else question in t.lower() for t in texts):
                     if question not in seen: seen.append(question); shot(f"asked-{len(seen)}")
                     tap(answer, exact=True, tries=1, must=False)
-                    if question == "allow from this source": sh("input keyevent BACK")
+                    if question == "allow from this source":
+                        sh("input keyevent BACK"); time.sleep(4); shot("allowed")
+                        # Some versions of Android close the app when it is allowed, and then it is opened again by hand.
+                        if not any("My flights" in t or "update this app" in t for t, _, _ in screen()): start()
         time.sleep(1)
     return False
 
@@ -169,6 +173,7 @@ still_there("before")
 serve("forged-101.apk")
 sh(f"am force-stop {APP}"); start()
 tap("Update", exact=True)
+wait_version(101, 45)
 if not find("doesn't come from Keepsky"): fail("the forged version wasn't refused")
 shot("forged-refused")
 if version() != 100: fail("the forged version was installed")

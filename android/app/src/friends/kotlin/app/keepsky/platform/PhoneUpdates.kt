@@ -5,13 +5,16 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.core.app.NotificationCompat
@@ -35,6 +38,11 @@ import app.keepsky.core.update.AppUpdates
 import app.keepsky.graph
 import app.keepsky.ui.update.UpdateCenter
 import app.keepsky.ui.update.UpdateState
+import java.io.File
+import java.io.IOException
+import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -44,11 +52,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import java.io.File
-import java.io.IOException
-import java.security.MessageDigest
-import java.util.concurrent.TimeUnit
-import kotlin.coroutines.coroutineContext
 
 fun updates(context: Context, scope: CoroutineScope, http: OkHttpClient, isVisible: () -> Boolean): UpdateCenter = PhoneUpdates(context, scope, http, isVisible)
 
@@ -78,6 +81,12 @@ class PhoneUpdates(private val context: Context, private val scope: CoroutineSco
 
     /** When the app comes on screen: each time it is started, and after that not more than once an hour. */
     override fun returned() {
+        // Back from the phone's own page. Most phones close an app the moment it is allowed there, so this may be a new start.
+        if (System.currentTimeMillis() - saved.getLong(WANTED, 0) in 0..600_000 && mayInstall) {
+            looked = true
+            install()
+            return
+        }
         if (now.value is UpdateState.Installing) say(offered?.let { UpdateState.Ready(it.versionName) } ?: UpdateState.Resting())
         val last = saved.getLong(LOOKED, 0)
         val age = System.currentTimeMillis() - last
@@ -86,7 +95,20 @@ class PhoneUpdates(private val context: Context, private val scope: CoroutineSco
         if (offered == null && (first || age !in 0..3_600_000)) scope.launch { look(asked = false) }
     }
 
-    override fun install() { scope.launch { bring(quietly = false) } }
+    override fun install() {
+        if (mayInstall) {
+            saved.edit { remove(WANTED) }
+            scope.launch { bring(quietly = false) }
+            return
+        }
+        // Asked once, before anything is fetched, so that the phone doesn't stop in the middle of an update for it.
+        saved.edit(commit = true) { putLong(WANTED, System.currentTimeMillis()) }
+        offered?.let { say(UpdateState.Ready(it.versionName, tr("Switch on \u201cAllow from this source\u201d, then come back. Your phone asks this only once."))) }
+        val page = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", context.packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try { context.startActivity(page) } catch (_: ActivityNotFoundException) { scope.launch { bring(quietly = false) } }
+    }
+
+    private val mayInstall: Boolean get() = context.packageManager.canRequestPackageInstalls()
 
     private fun say(s: UpdateState) = Snapshot.withMutableSnapshot { now.value = s }
 
@@ -260,6 +282,7 @@ class PhoneUpdates(private val context: Context, private val scope: CoroutineSco
         private const val AUTOMATIC = "automatic"
         private const val LOOKED = "looked"
         private const val ASKED = "asked"
+        private const val WANTED = "wanted"
     }
 }
 
