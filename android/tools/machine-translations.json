@@ -4753,14 +4753,6 @@
    "hi": "आपको उनकी पोस्ट या टिप्पणियाँ नहीं दिखेंगी, और उन्हें आपकी नहीं। सेटिंग में अनब्लॉक कर सकते हैं।",
    "zh-Hans": "你将看不到对方的帖子和评论，对方也看不到你的。你可以在“设置”中解除屏蔽。"
   },
-  "You##tab": {
-   "es": "Tú",
-   "fr": "Vous",
-   "de": "Du",
-   "ja": "あなた",
-   "hi": "आप",
-   "zh-Hans": "你"
-  },
   "You'll get a reminder.": {
    "es": "Recibirás un recordatorio.",
    "fr": "Vous recevrez un rappel.",
@@ -5344,6 +5336,30 @@
    "ja": "%@へ出発",
    "hi": "%@ के लिए निकलें",
    "zh-Hans": "出发去 %@"
+  },
+  "The sky couldn't be loaded": {
+   "es": "No se pudo cargar el cielo",
+   "fr": "Impossible de charger le ciel",
+   "de": "Der Himmel konnte nicht geladen werden",
+   "ja": "空を読み込めませんでした",
+   "hi": "आसमान लोड नहीं हो सका",
+   "zh-Hans": "无法加载天空"
+  },
+  "It comes from the internet. Check your connection, then try again.": {
+   "es": "Viene de internet. Comprueba tu conexión e inténtalo de nuevo.",
+   "fr": "Il vient d'Internet. Vérifiez votre connexion, puis réessayez.",
+   "de": "Er kommt aus dem Internet. Prüfe deine Verbindung und versuche es dann erneut.",
+   "ja": "インターネットから読み込みます。接続を確認してから、もう一度お試しください。",
+   "hi": "यह इंटरनेट से आता है। अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।",
+   "zh-Hans": "天空来自互联网。请检查网络连接，然后重试。"
+  },
+  "Loading the sky": {
+   "es": "Cargando el cielo",
+   "fr": "Chargement du ciel",
+   "de": "Himmel wird geladen",
+   "ja": "空を読み込み中",
+   "hi": "आसमान लोड हो रहा है",
+   "zh-Hans": "正在加载天空"
   }
  }
 }

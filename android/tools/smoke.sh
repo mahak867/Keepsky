@@ -13,6 +13,15 @@ adb shell settings put global hide_error_dialogs 1
 adb install -r -g "$app"
 adb install -r -g "$tests"
 mkdir -p out/shots
+# The sky page of this same commit, where it was built; otherwise the app takes the one that is online.
+sky=()
+if [ -f "$apks/web/index.html" ]; then
+  python3 tools/serve_web.py "$apks/web" 8098 &
+  serving=$!
+  trap 'kill "$serving" 2>/dev/null || true' EXIT
+  adb reverse tcp:8098 tcp:8098
+  sky=(-e sky http://localhost:8098/sky)
+fi
 : > out/smoke.txt
 adb logcat -c
 # What the phone said until its last moment, should the emulator stop.
@@ -24,7 +33,7 @@ run() {
   # Pictures are also fetched while the test runs: when the emulator stops, the last one shows where.
   ( while timeout 20 adb shell true 2>/dev/null; do timeout 20 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots >/dev/null 2>&1; sleep 4; done ) &
   local fetching=$!
-  timeout 420 adb shell am instrument -w -e class "app.keepsky.$1" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee "out/$1.txt" || true
+  timeout 600 adb shell am instrument -w "${sky[@]}" -e class "app.keepsky.$1" "$package.test/androidx.test.runner.AndroidJUnitRunner" | tee "out/$1.txt" || true
   kill "$fetching" 2>/dev/null || true
   timeout 60 adb pull "/sdcard/Android/data/$package/files/shots/." out/shots || true
 }

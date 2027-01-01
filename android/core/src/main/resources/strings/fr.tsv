@@ -667,6 +667,7 @@ India (DGCA)	Inde (DGCA)
 Inside a polar circle	Dans un cercle polaire
 International buffer	Marge internationale
 Invite a friend	Inviter un ami
+It comes from the internet. Check your connection, then try again.	Il vient d'Internet. Vérifiez votre connexion, puis réessayez.
 It follows this flight, and gets a stamp when you land.	Elle suit ce vol et reçoit un tampon à l’atterrissage.
 It goes for everyone, and can't be brought back.	Il disparaît pour tout le monde et ne peut pas être récupéré.
 It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	Il entre dans votre liste avec ses horaires prévus. Les changements en direct et les alertes demandent une clé de données de vol dans Réglages.
@@ -764,6 +765,7 @@ Loading	Chargement
 Loading activity	Chargement de l'activité
 Loading posts	Chargement des publications
 Loading the comparison	Chargement de la comparaison
+Loading the sky	Chargement du ciel
 Loading your friends	Chargement de vos amis
 Long Hauler	Long-courrier
 Long Way Round	Le grand tour
@@ -1130,6 +1132,7 @@ Shown round, cropped to the middle. It's public, like your posts.	Affichée en r
 Shows how to earn it	Montre comment l'obtenir
 Side by side	Côte à côte
 Skip	Passer
+Sky	Ciel
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	De la neige sur les Alpes, jusqu'à Londres. Nous avons quitté Rome sous la pluie, percé les nuages quelques minutes après le décollage, et ensuite une montagne après l'autre : les Dolomites au loin sur la droite, le mont Blanc presque sous nos pieds, puis les lacs dans la dernière lumière. Le commandant l'a annoncé au micro, j'adore ça. Si vous prenez cette ligne en hiver, asseyez-vous à droite et gardez votre appareil photo à portée de main.
 Someone	Quelqu'un
 Something else	Autre chose
@@ -1266,6 +1269,7 @@ The server is busy. Try again in a minute.	Le serveur est occupé. Réessayez da
 The server is still working on the last try.	Le serveur traite encore le dernier essai.
 The server took too long to answer. Check your connection and try again.	Le serveur a mis trop de temps à répondre. Vérifiez votre connexion et réessayez.
 The server's answer couldn't be read. Is this a Keepsky server?	La réponse du serveur est illisible. Est-ce bien un serveur Keepsky ?
+The sky couldn't be loaded	Impossible de charger le ciel
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La source indique désormais l'arrivée à %@ au lieu de %@. L'horaire d'origine a été conservé et la nouvelle heure traitée comme une révision.
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La source indique désormais le départ à %@ au lieu de %@. L'horaire d'origine a été conservé et la nouvelle heure traitée comme une révision.
 The sun is down for the whole flight	Le soleil est couché pendant tout le vol

@@ -8,11 +8,15 @@ on:
     types: [opened, synchronize, reopened, labeled]
     paths:
       - 'android/**'
+      - 'web/src/sky/**'
+      - 'web/src/app/inApp.ts'
       - '.github/workflows/android-tests.yml'
   push:
     branches: [main]
     paths:
       - 'android/**'
+      - 'web/src/sky/**'
+      - 'web/src/app/inApp.ts'
       - '.github/workflows/android-tests.yml'
   workflow_dispatch:
 
@@ -54,16 +58,41 @@ jobs:
             android/app/build/outputs/apk/androidTest/debug/*.apk
             android/app/build/outputs/bundle/release/*.aab
 
-  emulator:
-    needs: build
+  # The website of this same commit, for the app's sky page.
+  web:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keepsky-web
+          path: web/dist
+
+  emulator:
+    needs: [build, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: keepsky-android
           path: android/out
+      - uses: actions/download-artifact@v4
+        with:
+          name: keepsky-web
+          path: android/out/web
       - name: Let the emulator use the processor's virtualization
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -83,6 +112,17 @@ jobs:
           cores: 4
           working-directory: android
           script: bash tools/smoke.sh
+      - name: Print the sky's pictures into the log
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m pip install -q --disable-pip-version-check pillow
+          python3 - <<'PY'
+          import base64, glob, io
+          from PIL import Image
+          for f in sorted(glob.glob("out/shots/*sky*.png")):
+              out = io.BytesIO(); p = Image.open(f).convert("RGB"); p.thumbnail((700, 1600)); p.save(out, "JPEG", quality=82)
+              print(f"=====BEGIN {f.rsplit('/', 1)[1][:-4]}.jpg====="); print(base64.encodebytes(out.getvalue()).decode(), end=""); print("=====END=====")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -3,6 +3,7 @@ package app.keepsky
 import android.graphics.Bitmap
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import app.keepsky.platform.SkyWeb
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -82,11 +84,58 @@ class SmokeTest {
         waitFor(showing("Share year card"))
         shot("11-year-card")
         goBack()
+        sky()
         waitFor(tab("Feed"))
         press(tab("Feed"))
         press(hasContentDescription("Friends") and hasClickAction())
         waitFor(showing("Your friends"))
         shot("12-friends")
+    }
+
+    /** The 3D sky, which is a page of the website: it says that its planes are made up, and Back closes a plane before it leaves. */
+    private fun sky() {
+        waitFor(tab("Sky"))
+        press(tab("Sky"))
+        waitForPage("Nearest first")
+        waitForPage("Live positions aren't switched on yet.")
+        // Without a graphics card the land, the clouds and the planes come one after the other.
+        SystemClock.sleep(25_000)
+        shot("8-sky")
+        check(onPage("Use my location") == null) { "the app has no location to give" }
+
+        val plane = waitForPage("a plane in the list") { it.isClickable && LIST_ROW.containsMatchIn(said(it)) }
+        plane.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+        SystemClock.sleep(12_000)
+        shot("9-sky-plane")
+        // With a plane open, Back closes it. Were none open, this would leave the sky.
+        goBack()
+        SystemClock.sleep(3_000)
+        waitForPage("Nearest first")
+        waitFor(tab("Sky") and isSelected())
+        goBack()
+        waitFor(tab("Flights") and isSelected())
+    }
+
+    private fun said(node: AccessibilityNodeInfo): String = listOfNotNull(node.text, node.contentDescription).joinToString(" ")
+
+    private fun onPage(words: String, what: (AccessibilityNodeInfo) -> Boolean = { said(it).contains(words) }): AccessibilityNodeInfo? {
+        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+            if (node == null) return null
+            if (what(node)) return node
+            for (i in 0 until node.childCount) find(node.getChild(i))?.let { return it }
+            return null
+        }
+        return find(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow)
+    }
+
+    private fun waitForPage(words: String, what: (AccessibilityNodeInfo) -> Boolean = { said(it).contains(words) }): AccessibilityNodeInfo {
+        val until = SystemClock.uptimeMillis() + 90_000
+        while (SystemClock.uptimeMillis() < until) {
+            onPage(words, what)?.let { return it }
+            SystemClock.sleep(500)
+        }
+        shot("sky-missing")
+        error("The sky page never showed: $words")
     }
 
     private val back = hasContentDescription("Back") and hasClickAction()
@@ -125,6 +174,7 @@ class SmokeTest {
         override fun before() {
             // The app then stops everything that loops, such as a turning globe, which the test would wait for.
             shell("settings put global animator_duration_scale 0")
+            InstrumentationRegistry.getArguments().getString("sky")?.let { SkyWeb.home = it }
             val flights = app.graph.flights
             flights.updateSettings { it.copy(onboarded = true, sampleTrips = true) }
             runBlocking {
@@ -143,6 +193,8 @@ class SmokeTest {
     private companion object {
         /** The sample trip that is always on its way. */
         const val IN_THE_AIR = "XX 12"
+        /** A plane in the sky's list says how far away it is. */
+        val LIST_ROW = Regex("""\d (km|mi)\b""")
         val app: KeepskyApp get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as KeepskyApp
     }
 }

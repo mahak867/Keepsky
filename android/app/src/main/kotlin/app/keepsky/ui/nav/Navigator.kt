@@ -8,7 +8,7 @@ import androidx.compose.runtime.setValue
 import java.net.URLDecoder
 import java.net.URLEncoder
 
-enum class Tab { Flights, Feed, Passport }
+enum class Tab { Flights, Feed, Sky, Passport }
 
 /** A screen on top of a tab. Each one is a line of text, so the stack survives the app being closed by the system. */
 sealed class Screen(val key: String) {

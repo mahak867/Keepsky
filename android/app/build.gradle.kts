@@ -20,6 +20,7 @@ android {
         versionName = prop("keepsky.versionName")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "SERVER_URL", "\"${prop("keepsky.serverUrl")}\"")
+        buildConfigField("String", "SKY_URL", "\"${prop("keepsky.skyUrl")}\"")
         buildConfigField("String", "PRODUCT_MONTHLY", "\"${prop("keepsky.productMonthly")}\"")
         buildConfigField("String", "PRODUCT_YEARLY", "\"${prop("keepsky.productYearly")}\"")
     }

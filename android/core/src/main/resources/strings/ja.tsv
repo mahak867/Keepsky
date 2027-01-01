@@ -667,6 +667,7 @@ India (DGCA)	インド（DGCA）
 Inside a polar circle	極圏の内側へ
 International buffer	国際線のバッファ
 Invite a friend	友だちを招待
+It comes from the internet. Check your connection, then try again.	インターネットから読み込みます。接続を確認してから、もう一度お試しください。
 It follows this flight, and gets a stamp when you land.	この便に合わせて変わり、着陸するとスタンプが押されます。
 It goes for everyone, and can't be brought back.	全員の画面から消え、元に戻せません。
 It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	予定時刻のまま一覧に入ります。ライブの変更と通知には、設定でフライトデータキーが必要です。
@@ -764,6 +765,7 @@ Loading	読み込み中
 Loading activity	アクティビティを読み込み中
 Loading posts	投稿を読み込み中
 Loading the comparison	比較を読み込み中
+Loading the sky	空を読み込み中
 Loading your friends	友だちを読み込み中
 Long Hauler	長距離派
 Long Way Round	遠回りの旅
@@ -1130,6 +1132,7 @@ Shown round, cropped to the middle. It's public, like your posts.	中央を丸�
 Shows how to earn it	獲得方法を表示します
 Side by side	並べて比較
 Skip	スキップ
+Sky	空
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	ロンドンまでずっと、アルプスは雪景色。雨のローマを出発し、離陸の数分後に雲を抜けると、そこからは山また山。右のはるか遠くにドロミテ、ほぼ真下にモンブラン、そして最後の光を映す湖。機長がアナウンスで教えてくれたのも最高でした。冬にこの路線に乗るなら、右側に座って、カメラを手元に。
 Someone	誰か
 Something else	その他
@@ -1266,6 +1269,7 @@ The server is busy. Try again in a minute.	サーバーが混み合っていま�
 The server is still working on the last try.	サーバは前回の操作をまだ処理中です。
 The server took too long to answer. Check your connection and try again.	サーバーの応答に時間がかかりすぎました。接続を確認してもう一度お試しください。
 The server's answer couldn't be read. Is this a Keepsky server?	サーバーの応答を読み取れませんでした。Keepsky のサーバーですか?
+The sky couldn't be loaded	空を読み込めませんでした
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	ソースは到着地を%@としていますが、当初は%@でした。元のスケジュールを維持し、新しい時刻は変更として扱いました。
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	ソースは出発地を%@としていますが、当初は%@でした。元のスケジュールを維持し、新しい時刻は変更として扱いました。
 The sun is down for the whole flight	飛行中ずっと日が沈んでいます

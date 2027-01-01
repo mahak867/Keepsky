@@ -667,6 +667,7 @@ India (DGCA)	印度（DGCA）
 Inside a polar circle	进入极圈
 International buffer	国际缓冲
 Invite a friend	邀请好友
+It comes from the internet. Check your connection, then try again.	天空来自互联网。请检查网络连接，然后重试。
 It follows this flight, and gets a stamp when you land.	它会随航班更新，落地后盖上印章。
 It goes for everyone, and can't be brought back.	所有人都将看不到它，且无法恢复。
 It goes in your list with its scheduled times. Live changes and alerts need a flight-data key in Settings.	它会以计划时间加入你的列表。实时变动和提醒需要在“设置”中添加航班数据密钥。
@@ -764,6 +765,7 @@ Loading	正在加载
 Loading activity	正在加载动态
 Loading posts	正在加载帖子
 Loading the comparison	正在加载比较
+Loading the sky	正在加载天空
 Loading your friends	正在加载好友
 Long Hauler	长途飞行家
 Long Way Round	远行者
@@ -1130,6 +1132,7 @@ Shown round, cropped to the middle. It's public, like your posts.	以圆形显�
 Shows how to earn it	显示获得方法
 Side by side	并排对比
 Skip	跳过
+Sky	天空
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	一路到伦敦，阿尔卑斯山都覆着雪。我们冒雨离开罗马，起飞几分钟后穿出云层，接着便是一座又一座山：右侧远处是多洛米蒂，勃朗峰几乎就在脚下，然后是映着最后一抹光的湖泊。机长还专门广播提醒大家，我很喜欢这样。如果你冬天飞这条航线，请坐右侧，相机别放太远。
 Someone	有人
 Something else	其他
@@ -1266,6 +1269,7 @@ The server is busy. Try again in a minute.	服务器繁忙。请一分钟后重�
 The server is still working on the last try.	服务器仍在处理上一次尝试。
 The server took too long to answer. Check your connection and try again.	服务器响应超时。请检查网络连接后重试。
 The server's answer couldn't be read. Is this a Keepsky server?	无法读取服务器的响应。这是 Keepsky 服务器吗?
+The sky couldn't be loaded	无法加载天空
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	数据源现在将到达地列为%@，而此前为%@。已保留原计划，并将新时间视为变更。
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	数据源现在将出发地列为%@，而此前为%@。已保留原计划，并将新时间视为变更。
 The sun is down for the whole flight	整个航程太阳都在地平线下
