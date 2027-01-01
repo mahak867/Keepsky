@@ -38,6 +38,8 @@ data class Settings(
     val bufferInternational: Int = 150,
     /** Minutes it takes you to each airport, as you typed them, by the airport's code. */
     val travelMinutes: Map<String, Int> = emptyMap(),
+    /** Where you stay, as typed for the taxi, by flight. Never leaves the phone. */
+    val addresses: Map<String, String> = emptyMap(),
     val leaveReminder: Boolean = true,
     /** Your own steps at the airport take the place of the two buffers. */
     val useRoutine: Boolean = false,

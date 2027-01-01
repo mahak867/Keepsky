@@ -15,6 +15,7 @@
 %@ bags on belt %@	%@の荷物はベルト%@
 %@ before yours	あなたの便より%@早い
 %@ boarding now	%@の搭乗が始まりました
+%@ can mean busy roads and queues.	%@は道路や行列が混雑することがあります。
 %@ cancelled	欠航%@件
 %@ characters left	残り%@文字
 %@ characters too many	%@文字オーバー
@@ -726,6 +727,7 @@ Holding pattern	ホールディング
 Holds on flights at airports in the United States	米国の空港での運航制限
 Home airport	ホーム空港
 Home airport: %@	ホーム空港：%@
+Hotel or address for the taxi	タクシーで行くホテルや住所
 Hours	時間
 Hours in the air	飛行時間
 How many countries and airports	国と空港の数
@@ -733,6 +735,7 @@ How much you hear about each person is on their page	人ごとの通知の多さ
 How often you landed on time, your average delay and the time you lost.	定刻に着陸した割合、平均の遅れ、失った時間。
 How they sound	音
 I agree	同意する
+I have a connecting flight	乗り継ぎ便があります
 I understand that all of this is deleted	これらがすべて削除されることを理解しました
 I was on the one after this. Same view!	次の便に乗っていました。同じ景色！
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Keepskyでフライトを追跡しています。あなたのフライトも送ってください。一緒に見守ります。
@@ -907,6 +910,7 @@ Most-flown route	最も多く飛んだ路線
 Most: %@ (%@)	最多：%@（%@）
 Mountains first, everything else after.	まず山、ほかはそのあと。
 Moves on to the one after it by itself	次のフライトへ自動で切り替わります
+My bag didn't arrive	荷物が届きませんでした
 My flights	マイフライト
 My next flight	次のフライト
 Names can be up to %@ characters.	名前は%@文字以内で入力してください。
@@ -1076,6 +1080,7 @@ Places	訪問先
 Plane %@ min late	機材は%@分遅れ
 Plane spotter at Changi on weekends.	週末はチャンギで飛行機ウォッチング。
 Play	再生
+Please take me to this address by taxi.	この住所までお願いします。
 Polar	極地
 Polar Route	極ルート
 Popular on the feed	フィードで人気
@@ -1111,6 +1116,7 @@ Privacy, data sources and version	プライバシー、データの提供元、�
 Private profile	非公開プロフィール
 Private##profile	非公開
 Profile	プロフィール
+Public holidays	祝日
 Punctuality	定時性
 QR code	QRコード
 QR code of the live page link	ライブページのリンクのQRコード
@@ -1168,6 +1174,7 @@ Save	保存
 Save to Photos	写真に保存
 Saved to Photos.	写真に保存しました。
 Saved. It holds your seats and notes too, so keep it to yourself.	保存しました。座席とメモも含まれるため、他の人に渡さないでください。
+Say it in %@	%@で伝える
 Say something about the flight	フライトについてひとこと
 Say something nice.	すてきな一言をどうぞ。
 Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	iPhoneのKeepskyで読み取るか、キーをコピーしてほかのデバイスに貼り付けてください。
@@ -1248,6 +1255,7 @@ Showing flights %@	フライトを表示中：%@
 Shown on your profile, and helps people near you find you.	プロフィールに表示され、近くの人があなたを見つけやすくなります。
 Shown round, cropped to the middle. It's public, like your posts.	中央を丸く切り抜いて表示します。投稿と同じく公開されます。
 Shows how to earn it	獲得方法を表示します
+Shows the phrase full screen	フレーズを全画面で表示します
 Side by side	並べて比較
 Skip	スキップ
 Snow	雪
@@ -1321,6 +1329,7 @@ Terminal %@, gate %@	ターミナル%@、ゲート%@
 Terminal Tourist	ターミナル観光
 Test mode. Nothing here costs real money.	テストモードです。実際の料金はかかりません。
 Test purchases don't work with this server.	このサーバではテスト購入を利用できません。
+Thank you	ありがとうございます
 Thank you for keeping Keepsky going.	Keepskyを支えてくださり、ありがとうございます。
 Thanks. Comments reported by several people are hidden until they're checked.	ありがとうございます。複数の人から報告されたコメントは、確認されるまで非表示になります。
 Thanks. Posts reported by several people are hidden until they're checked.	ありがとうございます。複数の人から報告された投稿は、確認されるまで非表示になります。
@@ -1350,6 +1359,7 @@ That text can't be posted.	その文章は投稿できません。
 That's %@ times around the Earth	地球%@周分です
 That's %@% of the way around the Earth	地球一周の%@%にあたります
 That's your own code. Send it to a friend.	それは自分のコードです。友だちに送ってください。
+The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	住所はこの端末にだけ保存され、入力したとおりに表示されます。フレーズはコンピューターによる翻訳です。
 The airline already shows %@ min late.	航空会社はすでに%@分の遅延を表示しています。
 The best posts from the last few days show here, with more from people and places you follow and fly.	ここ数日の人気の投稿が表示されます。フォローしている人や、よく飛ぶ場所の投稿が多めに表示されます。
 The card shows only the months and year of your flights.	カードにはフライトの月と年だけが表示されます。
@@ -1571,6 +1581,8 @@ When the plane coming for you is running late. Keepsky's own estimate.	あなた
 When to leave	出発のタイミング
 When to leave, and time to change planes	出発する時刻と乗り継ぎ時間
 When you land, %@	着陸時、%@
+Where is baggage claim?	手荷物受取所はどこですか？
+Where is the train to the city?	市内へ行く電車はどこですか？
 Where the data comes from	データの出どころ
 Where the feed lives	フィードの保存先
 Where you are now	現在地

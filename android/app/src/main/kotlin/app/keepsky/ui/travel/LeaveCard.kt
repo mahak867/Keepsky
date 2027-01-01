@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -93,6 +94,9 @@ fun LeaveCard(f: Flight, now: Instant, state: FlightsState, flights: FlightsMode
             }
             val reminds = !f.isSample && s.alertsOn && s.leaveReminder && f.alerts == AlertLevel.All && device.alertsAllowed.value && !passed
             Text(sentences(listOfNotNull(WhenToLeave.sentence(plan), if (reminds) tr("You'll get a reminder.") else null)), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            val skies = LocalSkies.current
+            val holiday by produceState<String?>(null, airport.code, f.departure.best) { value = if (f.isSample) null else skies?.holiday(airport, f.departure.best) }
+            holiday?.let { Text(tr("%@ can mean busy roads and queues.", it), style = MaterialTheme.typography.bodyMedium, color = c.warn) }
             if (WhenToLeave.isRushHour(plan.leaveAt, airport.zone)) Row(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
                 Icon(Icons.Rounded.Warning, null, Modifier.padding(top = 1.dp).size(18.dp), tint = c.warn)
                 Text(tr("Rush hour. The way there can take longer; check a map before you go."), style = MaterialTheme.typography.bodyMedium, color = c.warn)

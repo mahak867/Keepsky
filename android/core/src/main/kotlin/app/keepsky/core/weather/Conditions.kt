@@ -8,6 +8,7 @@ import app.keepsky.core.net.list
 import app.keepsky.core.net.num
 import app.keepsky.core.net.str
 import app.keepsky.core.store.Clock
+import app.keepsky.core.travel.Countries
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
@@ -164,12 +165,14 @@ data class HourWeather(val time: Instant, val tempC: Double, val rainChance: Int
 /** The FAA speaks for the airports of the United States only. */
 val Airport.isAmerican: Boolean get() = icao.startsWith("K") || country == "United States"
 
-/** Weather and hold-ups at airports. Null means that nobody answered, never that all is well. */
+/** Weather, hold-ups and holidays at airports. Null means that nobody answered, never that all is well. */
 interface Skies {
     suspend fun weather(airport: Airport): AirportWeather?
     suspend fun holds(): List<FaaProgram>?
     /** The hours around [landing], empty when that is further ahead than the forecast. */
     suspend fun landing(airport: Airport, landing: Instant): List<HourWeather>
+    /** The public holiday there on the day of [at], or on the day before. */
+    suspend fun holiday(airport: Airport, at: Instant): String? = null
 }
 
 /**
@@ -211,7 +214,23 @@ class WebSkies(client: OkHttpClient, private val clock: Clock = Clock.system, pr
         return json(base(url), Duration.ofMinutes(30))?.let { HourWeather.around(HourWeather.read(it), landing) }.orEmpty()
     }
 
+    override suspend fun holiday(airport: Airport, at: Instant): String? {
+        val code = Countries.code(airport.country) ?: return null
+        val day = at.atZone(airport.zone).toLocalDate()
+        val eve = day.minusDays(1)
+        val found = listOf(day.year, eve.year).distinct().flatMap { year -> json(base("nagerholidays.com/api/v4/Holidays/$code/$year"), Duration.ofDays(7))?.let(::holidays).orEmpty() }.toMap()
+        return found[day.toString()] ?: found[eve.toString()]
+    }
+
     companion object {
+        /** Days by name. School and bank days are left out: they don't fill the roads. */
+        internal fun holidays(json: JsonElement): List<Pair<String, String>> = (json as? JsonArray).orEmpty().mapNotNull { h ->
+            val kinds = h.list("holidayTypes").mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.content }
+            val date = h.str("date")
+            val name = h.str("name")
+            if (date == null || name == null || kinds.isNotEmpty() && "Public" !in kinds) null else date to name
+        }
+
         private const val OPEN_METEO = "api.open-meteo.com/v1/forecast"
 
         fun read(report: JsonElement): AirportWeather? {

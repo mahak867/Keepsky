@@ -3169,6 +3169,14 @@
    "hi": "दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें",
    "zh-Hans": "白天的地球与夜间灯光的图像"
   },
+  "Please take me to this address by taxi.": {
+   "es": "Lléveme a esta dirección en taxi, por favor.",
+   "fr": "Conduisez-moi à cette adresse en taxi, s'il vous plaît.",
+   "de": "Bitte bringen Sie mich mit dem Taxi zu dieser Adresse.",
+   "ja": "タクシーでこの住所までお願いします。",
+   "hi": "कृपया मुझे टैक्सी से इस पते पर ले चलिए।",
+   "zh-Hans": "请用出租车送我到这个地址。"
+  },
   "Post deleted.": {
    "es": "Publicación eliminada.",
    "fr": "Publication supprimée.",
@@ -3312,6 +3320,14 @@
    "ja": "プロフィール",
    "hi": "प्रोफ़ाइल",
    "zh-Hans": "个人资料"
+  },
+  "Public holidays": {
+   "es": "Días festivos",
+   "fr": "Jours fériés",
+   "de": "Feiertage",
+   "ja": "祝日",
+   "hi": "सार्वजनिक छुट्टियाँ",
+   "zh-Hans": "公共假日"
   },
   "Read on this phone only. Nothing is added until you tap Add.": {
    "es": "Se lee solo en este teléfono. No se añade nada hasta que toques Añadir.",
@@ -3480,6 +3496,14 @@
    "ja": "保存しました。座席とメモも含まれるため、他の人に渡さないでください。",
    "hi": "सहेजा गया। इसमें आपकी सीटें और नोट्स भी हैं, इसलिए इसे अपने पास ही रखें।",
    "zh-Hans": "已存储。其中也包含你的座位和备注，请自行妥善保管。"
+  },
+  "Say it in %@": {
+   "es": "Dilo en %@",
+   "fr": "Dites-le en %@",
+   "de": "Sag es auf %@",
+   "ja": "%@で伝える",
+   "hi": "%@ में कहें",
+   "zh-Hans": "用%@说"
   },
   "Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.": {
    "es": "Escanéalo desde Keepsky en un iPhone, o copia la clave y pégala en el otro dispositivo.",
@@ -3976,6 +4000,14 @@
    "ja": "それは自分のコードです。友だちに送ってください。",
    "hi": "यह आपका अपना कोड है। इसे किसी मित्र को भेजें।",
    "zh-Hans": "这是你自己的代码。请发给好友。"
+  },
+  "The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.": {
+   "es": "La dirección se queda en este teléfono y se muestra como la escribiste. Las frases las tradujo un ordenador.",
+   "fr": "L'adresse reste sur ce téléphone et s'affiche telle que vous l'avez saisie. Les phrases ont été traduites par ordinateur.",
+   "de": "Die Adresse bleibt auf diesem Handy und wird so gezeigt, wie du sie getippt hast. Die Sätze hat ein Computer übersetzt.",
+   "ja": "住所はこの端末にだけ保存され、入力したとおりに表示されます。フレーズはコンピューターによる翻訳です。",
+   "hi": "पता इसी फ़ोन पर रहता है और वैसा ही दिखता है जैसा आपने टाइप किया। वाक्यों का अनुवाद कंप्यूटर ने किया है।",
+   "zh-Hans": "地址只保存在本机，并按您输入的内容显示。短语由计算机翻译。"
   },
   "The date is missing. Add this one by hand.": {
    "es": "Falta la fecha. Añade este a mano.",

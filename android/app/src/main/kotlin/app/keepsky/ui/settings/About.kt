@@ -43,6 +43,7 @@ fun AboutScreen(version: String, nav: Navigator) {
             LinkRow("Aviation Weather Center", { device.openUrl("https://aviationweather.gov") }, detail = tr("Weather reports and forecasts for airports, public domain"))
             LinkRow("FAA", { device.openUrl("https://nasstatus.faa.gov") }, detail = tr("Holds on flights at airports in the United States"))
             LinkRow("Open-Meteo", { device.openUrl("https://open-meteo.com/") }, detail = tr("The weather where you land, CC BY 4.0"))
+            LinkRow("Nager.Date", { device.openUrl("https://nagerholidays.com") }, detail = tr("Public holidays"))
             LinkRow("NASA", { device.openUrl("https://visibleearth.nasa.gov/collection/1484/blue-marble") }, detail = tr("Pictures of the Earth by day and its lights at night"))
             LinkRow("Natural Earth", { device.openUrl("https://www.naturalearthdata.com") }, detail = tr("Coastlines on the globe, public domain"))
             LinkRow("OurAirports", { device.openUrl("https://ourairports.com/data/") }, detail = tr("Airports, public domain"))

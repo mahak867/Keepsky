@@ -15,6 +15,7 @@
 %@ bags on belt %@	%@ 行李在 %@ 号转盘
 %@ before yours	比你的航班早%@
 %@ boarding now	%@ 正在登机
+%@ can mean busy roads and queues.	%@期间道路和排队可能较拥挤。
 %@ cancelled	取消%@个
 %@ characters left	还可输入 %@ 个字符
 %@ characters too many	超出 %@ 个字符
@@ -726,6 +727,7 @@ Holding pattern	盘旋等待
 Holds on flights at airports in the United States	美国机场的航班管制
 Home airport	常用机场
 Home airport: %@	常用机场：%@
+Hotel or address for the taxi	打车要去的酒店或地址
 Hours	小时
 Hours in the air	空中小时数
 How many countries and airports	国家数和机场数
@@ -733,6 +735,7 @@ How much you hear about each person is on their page	每个人的提醒多少，
 How often you landed on time, your average delay and the time you lost.	准点降落的频率、平均延误和损失的时间。
 How they sound	提示音
 I agree	我同意
+I have a connecting flight	我要转机
 I understand that all of this is deleted	我了解以上内容都会被删除
 I was on the one after this. Same view!	我坐的是下一班。一样的风景！
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	我在用 Keepsky 跟踪我的航班。把你的航班发给我，我也会一起关注。
@@ -907,6 +910,7 @@ Most-flown route	飞行最多的航线
 Most: %@ (%@)	最多：%@（%@）
 Mountains first, everything else after.	先看山，其他都往后排。
 Moves on to the one after it by itself	自动切换到下一个航班
+My bag didn't arrive	我的行李没有到
 My flights	我的航班
 My next flight	我的下一个航班
 Names can be up to %@ characters.	名称最多 %@ 个字符。
@@ -1076,6 +1080,7 @@ Places	地点
 Plane %@ min late	飞机晚点 %@ 分钟
 Plane spotter at Changi on weekends.	周末在樟宜拍飞机。
 Play	播放
+Please take me to this address by taxi.	请送我到这个地址。
 Polar	极地
 Polar Route	极地航线
 Popular on the feed	动态热门
@@ -1111,6 +1116,7 @@ Privacy, data sources and version	隐私、数据来源和版本
 Private profile	私密资料
 Private##profile	私密
 Profile	个人资料
+Public holidays	公共假日
 Punctuality	准点率
 QR code	二维码
 QR code of the live page link	实时页面链接的二维码
@@ -1168,6 +1174,7 @@ Save	存储
 Save to Photos	存储到照片
 Saved to Photos.	已存储到照片。
 Saved. It holds your seats and notes too, so keep it to yourself.	已存储。其中也包含你的座位和备注，请自行妥善保管。
+Say it in %@	用%@说
 Say something about the flight	说说这次航班
 Say something nice.	说点好听的吧。
 Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	在 iPhone 上用 Keepsky 扫描，或拷贝密钥并粘贴到另一台设备上。
@@ -1248,6 +1255,7 @@ Showing flights %@	显示航班：%@
 Shown on your profile, and helps people near you find you.	显示在你的个人资料中，帮助附近的人找到你。
 Shown round, cropped to the middle. It's public, like your posts.	以圆形显示，从中间裁剪。和你的帖子一样是公开的。
 Shows how to earn it	显示获得方法
+Shows the phrase full screen	全屏显示这句话
 Side by side	并排对比
 Skip	跳过
 Snow	雪
@@ -1321,6 +1329,7 @@ Terminal %@, gate %@	航站楼 %@，登机口 %@
 Terminal Tourist	航站楼游客
 Test mode. Nothing here costs real money.	测试模式。这里不会产生真实费用。
 Test purchases don't work with this server.	此服务器不支持测试购买。
+Thank you	谢谢
 Thank you for keeping Keepsky going.	感谢你支持 Keepsky 继续前行。
 Thanks. Comments reported by several people are hidden until they're checked.	谢谢。被多人举报的评论会在审核前隐藏。
 Thanks. Posts reported by several people are hidden until they're checked.	谢谢。被多人举报的帖子会在审核前隐藏。
@@ -1350,6 +1359,7 @@ That text can't be posted.	这段文字无法发布。
 That's %@ times around the Earth	相当于绕地球 %@ 圈
 That's %@% of the way around the Earth	相当于绕地球一圈的 %@%
 That's your own code. Send it to a friend.	这是你自己的代码。请发给好友。
+The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	地址只保存在本机，并按您输入的内容显示。短语由计算机翻译。
 The airline already shows %@ min late.	航空公司已显示延误 %@ 分钟。
 The best posts from the last few days show here, with more from people and places you follow and fly.	这里显示最近几天最热门的帖子，你关注的人和你常飞的地方会更多。
 The card shows only the months and year of your flights.	卡片仅显示你航班的月份和年份。
@@ -1571,6 +1581,8 @@ When the plane coming for you is running late. Keepsky's own estimate.	来接你
 When to leave	出发时间
 When to leave, and time to change planes	何时出发，以及转机时间
 When you land, %@	落地时，%@
+Where is baggage claim?	行李提取处在哪里？
+Where is the train to the city?	去市区的火车在哪里？
 Where the data comes from	数据来源
 Where the feed lives	动态所在的位置
 Where you are now	你现在的位置

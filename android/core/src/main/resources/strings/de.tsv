@@ -15,6 +15,7 @@
 %@ bags on belt %@	%@: Gepäck auf Band %@
 %@ before yours	%@ vor deinem
 %@ boarding now	%@: Boarding läuft
+%@ can mean busy roads and queues.	%@ kann volle Straßen und lange Schlangen bedeuten.
 %@ cancelled	%@ annulliert
 %@ characters left	Noch %@ Zeichen
 %@ characters too many	%@ Zeichen zu viel
@@ -726,6 +727,7 @@ Holding pattern	Warteschleife
 Holds on flights at airports in the United States	Flugbeschränkungen an Flughäfen in den USA
 Home airport	Heimatflughafen
 Home airport: %@	Heimatflughafen: %@
+Hotel or address for the taxi	Hotel oder Adresse für das Taxi
 Hours	Stunden
 Hours in the air	Stunden in der Luft
 How many countries and airports	Wie viele Länder und Flughäfen
@@ -733,6 +735,7 @@ How much you hear about each person is on their page	Wie viel du über jede Pers
 How often you landed on time, your average delay and the time you lost.	Wie oft du pünktlich gelandet bist, deine durchschnittliche Verspätung und die verlorene Zeit.
 How they sound	Wie sie klingen
 I agree	Ich stimme zu
+I have a connecting flight	Ich habe einen Anschlussflug
 I understand that all of this is deleted	Ich verstehe, dass all das gelöscht wird
 I was on the one after this. Same view!	Ich saß im Flug danach. Gleiche Aussicht!
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Ich verfolge meine Flüge mit Keepsky. Schick mir deine, dann verfolge ich sie mit.
@@ -907,6 +910,7 @@ Most-flown route	Meistgeflogene Strecke
 Most: %@ (%@)	Meiste: %@ (%@)
 Mountains first, everything else after.	Erst die Berge, dann alles andere.
 Moves on to the one after it by itself	Springt von selbst zum nächsten weiter
+My bag didn't arrive	Mein Gepäck ist nicht angekommen
 My flights	Meine Flüge
 My next flight	Mein nächster Flug
 Names can be up to %@ characters.	Namen dürfen bis zu %@ Zeichen lang sein.
@@ -1076,6 +1080,7 @@ Places	Orte
 Plane %@ min late	Flugzeug %@ Min. verspätet
 Plane spotter at Changi on weekends.	Am Wochenende Planespotterin in Changi.
 Play	Abspielen
+Please take me to this address by taxi.	Bitte bringen Sie mich zu dieser Adresse.
 Polar	Polar
 Polar Route	Polarroute
 Popular on the feed	Beliebt im Feed
@@ -1111,6 +1116,7 @@ Privacy, data sources and version	Datenschutz, Datenquellen und Version
 Private profile	Privates Profil
 Private##profile	Privat
 Profile	Profil
+Public holidays	Feiertage
 Punctuality	Pünktlichkeit
 QR code	QR-Code
 QR code of the live page link	QR-Code des Links zur Live-Seite
@@ -1168,6 +1174,7 @@ Save	Sichern
 Save to Photos	In Fotos sichern
 Saved to Photos.	In Fotos gesichert.
 Saved. It holds your seats and notes too, so keep it to yourself.	Gesichert. Die Datei enthält auch deine Sitze und Notizen, behalte sie also für dich.
+Say it in %@	Sag es auf %@
 Say something about the flight	Schreib etwas über den Flug
 Say something nice.	Schreib etwas Nettes.
 Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	Scanne ihn mit Keepsky auf einem iPhone, oder kopiere den Schlüssel und füge ihn auf dem anderen Gerät ein.
@@ -1248,6 +1255,7 @@ Showing flights %@	Flüge werden angezeigt: %@
 Shown on your profile, and helps people near you find you.	Steht in deinem Profil und hilft Leuten in deiner Nähe, dich zu finden.
 Shown round, cropped to the middle. It's public, like your posts.	Rund angezeigt, mittig zugeschnitten. Es ist öffentlich, wie deine Beiträge.
 Shows how to earn it	Zeigt, wie du es bekommst
+Shows the phrase full screen	Zeigt den Satz im Vollbild
 Side by side	Nebeneinander
 Skip	Überspringen
 Snow	Schnee
@@ -1321,6 +1329,7 @@ Terminal %@, gate %@	Terminal %@, Gate %@
 Terminal Tourist	Terminal-Tourist
 Test mode. Nothing here costs real money.	Testmodus. Hier kostet nichts echtes Geld.
 Test purchases don't work with this server.	Testkäufe funktionieren mit diesem Server nicht.
+Thank you	Danke
 Thank you for keeping Keepsky going.	Danke, dass du Keepsky am Laufen hältst.
 Thanks. Comments reported by several people are hidden until they're checked.	Danke. Kommentare, die mehrere Leute melden, werden bis zur Prüfung ausgeblendet.
 Thanks. Posts reported by several people are hidden until they're checked.	Danke. Beiträge, die mehrere Leute melden, werden bis zur Prüfung ausgeblendet.
@@ -1350,6 +1359,7 @@ That text can't be posted.	Dieser Text kann nicht gepostet werden.
 That's %@ times around the Earth	Das sind %@ Erdumrundungen
 That's %@% of the way around the Earth	Das sind %@ % der Strecke um die Erde
 That's your own code. Send it to a friend.	Das ist dein eigener Code. Schick ihn einem Freund.
+The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	Die Adresse bleibt auf diesem Handy und wird so gezeigt, wie du sie getippt hast. Die Sätze hat ein Computer übersetzt.
 The airline already shows %@ min late.	Die Airline zeigt bereits %@ Min. Verspätung an.
 The best posts from the last few days show here, with more from people and places you follow and fly.	Hier erscheinen die besten Beiträge der letzten Tage, mehr davon von Leuten, denen du folgst, und Orten, die du anfliegst.
 The card shows only the months and year of your flights.	Die Karte zeigt nur Monate und Jahr Ihrer Flüge.
@@ -1571,6 +1581,8 @@ When the plane coming for you is running late. Keepsky's own estimate.	Wenn dein
 When to leave	Wann aufbrechen
 When to leave, and time to change planes	Wann du losmusst und wie viel Zeit zum Umsteigen bleibt
 When you land, %@	Bei der Landung, %@
+Where is baggage claim?	Wo ist die Gepäckausgabe?
+Where is the train to the city?	Wo fährt der Zug in die Stadt?
 Where the data comes from	Woher die Daten kommen
 Where the feed lives	Wo der Feed liegt
 Where you are now	Wo du gerade bist

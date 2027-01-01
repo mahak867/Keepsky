@@ -15,6 +15,7 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.PassengerRights
+import app.keepsky.core.travel.Phrasebook
 import app.keepsky.core.travel.ScheduleChange
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
@@ -60,6 +61,9 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
         item(key = "arrival forecast") { ArrivalForecastCard(f, now) }
         item(key = "window side") { WindowSideCard(f) }
         item(key = "on arrival") { ArrivalCard(f) }
+    }
+    Phrasebook.language(f, now)?.let { language ->
+        item(key = "phrases") { PhrasebookCard(language, state.settings.addresses[f.id].orEmpty(), { typed -> flights.updateSettings { s -> s.copy(addresses = (s.addresses - f.id).let { if (typed.isBlank()) it else it + (f.id to typed) }) } }) }
     }
     // Nobody rides to a made-up flight, or from one that landed hours ago.
     if (!f.isSample && now < f.arrival.best + Duration.ofHours(3)) item(key = "helpers") { TripHelpersCard(f, now, state.settings.displayName) }
