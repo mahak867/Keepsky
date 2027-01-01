@@ -154,8 +154,8 @@ struct DemoProvider: FlightDataProvider {
         let others = ["LHR", "JFK", "DXB", "SIN", "FRA", "CDG", "ORD", "HND", "SYD", "BOM", "DEL", "AMS", "LAX"]
             .compactMap { Self.db.airport($0) }.filter { $0.code != airport.code }
         var deps: [BoardRow] = [], arrs: [BoardRow] = []
-        // A few airlines, some flights running late and the odd cancellation, so "Board at a glance" has a story.
-        let carriers = [("DM", "Demo Air"), ("DM", "Demo Air"), ("SK", "Skyline"), ("MN", "Monsoon Air")]
+        // A few made-up airlines (no real one holds these codes), some flights running late and the odd cancellation, so "Board at a glance" has a story.
+        let carriers = [("X0", "Demo Air"), ("X0", "Demo Air"), ("XX", "Vela Airlines"), ("YY", "Halcyon")]
         let count = max(14, hours * 6)
         for i in 0..<count {
             let h = Self.hash(airport.code + "\(i)")
@@ -178,7 +178,7 @@ struct DemoProvider: FlightDataProvider {
             for (i, mins) in [95.0, 190, 330].enumerated() {
                 let h = Self.hash(airport.code + code + "\(i)")
                 let own = i == 1
-                deps.append(BoardRow(number: own ? "\(AlternateFlights.airline(of: trip.number)) \(600 + Int(h % 300))" : "DM \(100 + Int(h % 900))",
+                deps.append(BoardRow(number: own ? "\(AlternateFlights.airline(of: trip.number)) \(600 + Int(h % 300))" : "X0 \(100 + Int(h % 900))",
                                      airline: own ? trip.airlineName : "Demo Air", other: dest,
                                      scheduled: from.addingTimeInterval(mins * 60), revised: nil, status: "Expected",
                                      terminal: "\(1 + Int(h % 3))", gate: "\(["A", "B", "C"][Int(h % 3)])\(Int(h % 40))", aircraft: nil))

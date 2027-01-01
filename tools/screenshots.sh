@@ -12,6 +12,12 @@ BUNDLE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist
 xcrun simctl install "$UDID" "$APP"
 xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
 xcrun simctl status_bar "$UDID" override --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+# Pictures for the App Store all show the same time and a plain full battery.
+store_bar() {
+  if [ "${STORE_SIZES:-}" != true ]; then return 0; fi
+  xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState discharging --batteryLevel 100 || true
+}
+store_bar
 # The app writes this file once the requested screen is on show (ScreenshotScenario.markReady).
 READY="$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)/Library/Caches/keepsky-shot-ready"
 
@@ -67,6 +73,9 @@ shot phrasebook-02-show-to-someone light -keepsky.shot.tab flights -keepsky.shot
 shot 15-on-time-record light -keepsky.shot.tab flights -keepsky.shot.flight "XX 3" -keepsky.shot.detent full -keepsky.shot.card history
 shot 16-airport-outlook dark -keepsky.shot.weather YES -keepsky.shot.airport DEL -keepsky.shot.section outlook
 shot 17-board-at-a-glance light -keepsky.shot.airport DEL -keepsky.shot.section insights
+# For the App Store, in the app's black: what a delay may be worth, and whether a connection will work.
+shot store-rights dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 702" -keepsky.shot.detent full -keepsky.shot.card rights
+shot store-connection dark -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card outgoingConnection
 shot 05-tight-connection light -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full
 shot 06-passport dark -keepsky.shot.tab passport
 shot 07-friends light -keepsky.shot.tab friends
@@ -203,11 +212,13 @@ elif [ -n "$IPAD" ]; then
   xcrun simctl install "$UDID" "$APP"
   xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
   xcrun simctl status_bar "$UDID" override --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+  store_bar
   READY="$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)/Library/Caches/keepsky-shot-ready"
 
   WAIT=20 shot ipad-01-flights-portrait-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "XX 12"
   shot ipad-02-passport-portrait-light light -keepsky.shot.tab passport
   shot ipad-03-rights-portrait-light light -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 515" -keepsky.shot.detent full -keepsky.shot.card rights
+  shot ipad-07-rights-portrait-dark dark -keepsky.shot.tab flights -keepsky.shot.flight "ZZ 515" -keepsky.shot.detent full -keepsky.shot.card rights
 
   # simctl cannot rotate a device, so turn it with the Simulator app's Device menu; the app also asks for
   # landscape itself (-keepsky.shot.orientation), in case the menu is out of reach on the runner.
@@ -220,6 +231,12 @@ elif [ -n "$IPAD" ]; then
   shot ipad-04-flights-landscape-light light -keepsky.shot.orientation landscape -keepsky.shot.tab flights -keepsky.shot.flight "XX 12"
   shot ipad-05-connection-landscape-dark dark -keepsky.shot.orientation landscape -keepsky.shot.tab flights -keepsky.shot.flight "YY 431" -keepsky.shot.detent full -keepsky.shot.card outgoingConnection
   shot ipad-06-friends-landscape-dark dark -keepsky.shot.orientation landscape -keepsky.shot.tab friends
+  shot ipad-08-passport-landscape-dark dark -keepsky.shot.orientation landscape -keepsky.shot.tab passport
+  # simctl saves what a turned iPad shows lying on its side.
+  for f in "$OUT"/ipad-*-landscape-*.png; do
+    [ -e "$f" ] || continue
+    if [ "$(sips -g pixelHeight "$f" | awk '/pixel/ {print $2}')" -gt "$(sips -g pixelWidth "$f" | awk '/pixel/ {print $2}')" ]; then sips -r 270 "$f" >/dev/null; fi
+  done
   for f in "$OUT"/ipad-*.png; do echo "$(basename "$f"): $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"; done
 else
   echo "warning: no iPad simulator on this runner; skipping the iPad screenshots"

@@ -296,7 +296,7 @@ Apple changed the sizes. Its page now asks for the **medium** iPhone size, and f
 The two iPhone sets are the same pictures from two runs: Actions › ios-tests › Run workflow, `screens_only` on, and this in `shots`:
 
 ```
-^(black-02|black-06|look-04|look-06|03-long|05-tight|black-01|friends-02|black-04|01-my)
+^(black-0[1246]|look-04|look-06|store-|friends-02|ipad-)
 ```
 
 The run's own log still says that App Store Connect refuses 1206 × 2622. That was true before; Apple's page lists it now.
@@ -308,8 +308,8 @@ The run's own log still says that App Store Connect refuses 1206 × 2622. That w
 | 1 | `black-06-flight` | A flight in the air, black look | From gate to gate |
 | 2 | `look-04-pass-in-the-air` | The keepsake pass | Keep a pass from every flight |
 | 3 | `look-06-plane-dark` | The plane in 3D | The plane you flew on |
-| 4 | `03-long-delay-your-rights` | A long delay | Know what you may be owed |
-| 5 | `05-tight-connection` | The connection check | Will you make it? |
+| 4 | `store-rights` | A long delay | Know what you may be owed |
+| 5 | `store-connection` | The connection check | Will you make it? |
 | 6 | `black-04-passport` | Totals and globe | Every flight adds up |
 | 7 | `black-01-feed` | The feed, with the dock | Photos from the window |
 | 8 | `friends-02-compare` | Two friends compared | Who has flown further? |
@@ -318,7 +318,7 @@ The run's own log still says that App Store Connect refuses 1206 × 2622. That w
 
 Before you upload: the demo flights must be marked as they are in the app, no real airline's name or code may show, every photo in the sample feed must be yours to use, and the picture has to match the build you submit.
 
-**iPad.** With `store_sizes` on, the `ipad-` shots use the 13-inch iPad. Run with `^ipad-`. Use `ipad-01-flights-portrait-dark`, `ipad-03-rights-portrait-light`, `ipad-05-connection-landscape-dark` and `ipad-06-friends-landscape-dark`. Check them by eye.
+**iPad.** With `store_sizes` on, the `ipad-` shots use the 13-inch iPad. Run with `^ipad-`. Use `ipad-01-flights-portrait-dark`, `ipad-07-rights-portrait-dark`, `ipad-05-connection-landscape-dark` and `ipad-08-passport-landscape-dark`. Check them by eye.
 
 ## 8. On the day
 
