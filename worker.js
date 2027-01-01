@@ -4406,6 +4406,8 @@ var EARLY_LIST_MAX = 5e3;
 var PLANS = ["free", "premium"];
 var PRICES = ["free", "low", "mid", "high"];
 var CURRENCIES = ["INR", "USD"];
+var USES = ["yes", "maybe", "curious"];
+var CHIPS = ["once", "monthly"];
 var HOUR3 = 3600;
 function cleanEmail(raw) {
   if (typeof raw !== "string") return null;
@@ -4436,6 +4438,8 @@ async function join(req, env, now) {
   if (price !== null && price !== "free" && !CURRENCIES.includes(currency)) throw new HttpError(400, "bad_price");
   const plan = body.plan ?? null;
   if (plan !== null && !PLANS.includes(plan)) throw new HttpError(400, "bad_plan");
+  const use = body.use ?? null, chip = body.chip ?? null;
+  if (use !== null && !USES.includes(use) || chip !== null && !CHIPS.includes(chip)) throw new HttpError(400, "bad_answer");
   const lim = configured(env, EARLY_LIMITS), network = linkNetwork(clientIP(req));
   await enforce(env.DB, now, [
     [`early:ip:${network}`, lim.earlyJoinsPerHourPerIp, HOUR3],
@@ -4443,12 +4447,14 @@ async function join(req, env, now) {
     ["early:all", lim.earlyJoinsPerHour, HOUR3]
   ]);
   await env.DB.prepare(
-    `INSERT INTO early_access (email, price, currency, created_at, plan) VALUES (?1, ?2, ?3, ?4, ?5)
+    `INSERT INTO early_access (email, price, currency, created_at, plan, would_use, chip_in) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
      ON CONFLICT (email) DO UPDATE SET price = COALESCE(early_access.price, excluded.price),
        currency = CASE WHEN early_access.price IS NULL THEN excluded.currency ELSE early_access.currency END,
-       plan = CASE WHEN excluded.plan = 'premium' THEN 'premium' ELSE early_access.plan END
-     WHERE (early_access.price IS NULL AND excluded.price IS NOT NULL) OR (early_access.plan = 'free' AND excluded.plan = 'premium')`
-  ).bind(email, price, price === null || price === "free" ? null : currency, now, plan ?? "free").run();
+       plan = CASE WHEN excluded.plan = 'premium' THEN 'premium' ELSE early_access.plan END,
+       would_use = COALESCE(early_access.would_use, excluded.would_use), chip_in = COALESCE(early_access.chip_in, excluded.chip_in)
+     WHERE (early_access.price IS NULL AND excluded.price IS NOT NULL) OR (early_access.plan = 'free' AND excluded.plan = 'premium')
+       OR (early_access.would_use IS NULL AND excluded.would_use IS NOT NULL) OR (early_access.chip_in IS NULL AND excluded.chip_in IS NOT NULL)`
+  ).bind(email, price, price === null || price === "free" ? null : currency, now, plan ?? "free", use, chip).run();
   return json({ ok: true });
 }
 async function remove(req, env, now) {
@@ -4461,14 +4467,17 @@ async function remove(req, env, now) {
 async function list2(req, env) {
   if (!env.EARLY_LIST_KEY) throw new HttpError(404, "not_found");
   if (!await bearerMatches(req, env.EARLY_LIST_KEY)) throw new HttpError(401, "unauthorized");
-  const [groups, people2, plans] = await env.DB.batch([
+  const [groups, people2, plans, uses, chips] = await env.DB.batch([
     env.DB.prepare("SELECT price, currency, COUNT(*) AS people FROM early_access GROUP BY price, currency"),
-    env.DB.prepare("SELECT email, plan, price, currency, created_at AS joinedAt FROM early_access ORDER BY created_at DESC, email LIMIT ?1").bind(EARLY_LIST_MAX),
-    env.DB.prepare("SELECT plan, COUNT(*) AS people FROM early_access GROUP BY plan")
+    env.DB.prepare("SELECT email, plan, price, currency, would_use AS use, chip_in AS chip, created_at AS joinedAt FROM early_access ORDER BY created_at DESC, email LIMIT ?1").bind(EARLY_LIST_MAX),
+    env.DB.prepare("SELECT plan, COUNT(*) AS people FROM early_access GROUP BY plan"),
+    env.DB.prepare("SELECT would_use AS answer, COUNT(*) AS people FROM early_access WHERE would_use IS NOT NULL GROUP BY would_use"),
+    env.DB.prepare("SELECT chip_in AS answer, COUNT(*) AS people FROM early_access WHERE chip_in IS NOT NULL GROUP BY chip_in")
   ]);
   const answers = groups.results;
   const on = (plan) => plans.results.find((p) => p.plan === plan)?.people ?? 0;
-  return json({ count: answers.reduce((n, a) => n + a.people, 0), plans: { free: on("free"), premium: on("premium") }, answers, people: people2.results });
+  const tally = (known, found) => Object.fromEntries(known.map((k) => [k, found.results.find((a) => a.answer === k)?.people ?? 0]));
+  return json({ count: answers.reduce((n, a) => n + a.people, 0), plans: { free: on("free"), premium: on("premium") }, uses: tally(USES, uses), chips: tally(CHIPS, chips), answers, people: people2.results });
 }
 async function cleanupEarly(env, now) {
   try {
