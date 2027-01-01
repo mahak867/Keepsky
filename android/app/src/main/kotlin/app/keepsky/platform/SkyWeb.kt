@@ -16,9 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -47,9 +45,8 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
         val first = remember(state) { room }
         LaunchedEffect(web) { web.loadUrl(address(first)) }
         // The dock is measured a moment later than the page starts.
-        val now by rememberUpdatedState(room)
         LaunchedEffect(web, room, state.phase) {
-            if (state.phase == SkyState.Phase.Shown && now != first) web.evaluateJavascript(fit(now), null)
+            if (state.phase == SkyState.Phase.Shown && room != first) web.evaluateJavascript(fit(room), null)
         }
         DisposableEffect(web) {
             val watch = LifecycleEventObserver { _, event ->
@@ -60,12 +57,10 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
             onDispose {
                 activity.lifecycle.removeObserver(watch)
                 state.uncover = {}
-                web.stopLoading()
-                // After Compose has taken it off the screen.
-                web.post { web.destroy() }
             }
         }
-        AndroidView({ web }, modifier)
+        // Once Compose has taken it off the screen, or the 3D sky would go on holding its memory.
+        AndroidView({ web }, modifier, onRelease = { it.stopLoading(); it.destroy() })
     }
 
     private fun address(room: SkyRoom): String = Uri.parse(home).buildUpon()
