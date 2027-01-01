@@ -106,6 +106,15 @@ export function Field({ label, hint, error, children }: { label: string; hint?: 
   );
 }
 
+/** Escape closes something that isn't a dialog. Not while typing, and not when a dialog or a menu is there to close first. */
+export function useEscape(close: (() => void) | null): void {
+  const now = useRef(close); now.current = close;
+  useEffect(() => {
+    const f = (e: globalThis.KeyboardEvent) => { if (e.key !== "Escape" || e.defaultPrevented || !now.current || document.querySelector("dialog[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)) return; e.preventDefault(); now.current(); };
+    addEventListener("keydown", f);
+    return () => removeEventListener("keydown", f);
+  }, []);
+}
 /** A modal on the browser's own <dialog>: focus stays inside, Escape closes it, and focus returns on close. */
 /** Dialogs on show, the newest last. Everything outside it is covered and out of reach, so messages go inside. */
 const dialogs = createStore<{ open: HTMLDialogElement[] }>({ open: [] });
@@ -198,7 +207,7 @@ export function AirlineTile({ code, size = 36 }: { code: string; size?: number }
 }
 export function GateTile({ terminal, gate }: { terminal?: string; gate?: string }) {
   if (!terminal && !gate) return null;
-  return <span className="gate">{terminal && <span><small>Term</small><b>{terminal}</b></span>}{gate && <span><small>Gate</small><b>{gate}</b></span>}</span>;
+  return <span className="gate">{terminal && <span><small>Terminal</small><b>{terminal}</b></span>}{gate && <span><small>Gate</small><b>{gate}</b></span>}</span>;
 }
 /** A ticking countdown that a screen reader hears once in words, not every second. */
 export function Countdown({ to, className }: { to: Secs; className?: string }) {

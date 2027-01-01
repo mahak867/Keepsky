@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SettingsButton } from "../app/App";
 import { go, Link, useScreen } from "../app/router";
 import { featured, phase } from "../core/clock";
@@ -7,21 +7,38 @@ import { LIVE_ERROR_TEXT } from "../data/provider";
 import { RouteMap } from "../map/RouteMap";
 import { flights, isSample, refresh, start, visible } from "../store/flights";
 import { changeSettings, settings } from "../store/settings";
-import { useStore } from "../store/store";
+import { createStore, useStore } from "../store/store";
 import { sync, syncNow } from "../sync/sync";
-import { Button, Empty, Icon, IconButton, Notice, Skeleton, useNow, useOnline, useWide } from "../ui";
+import { Button, Empty, Icon, IconButton, Notice, Skeleton, useEscape, useNow, useOnline, useWide } from "../ui";
 import { Detail } from "./Detail";
 import "./flights.css";
 import { connectionAfter, group, matches, toRoute } from "./logic";
 import { ConnectionRow, FlightRow, NextUp } from "./parts";
+import { useReports } from "../data/weather";
+import { mapWeather, weatherAirport } from "./weather";
+import { closeFlight, openFlight, warmUp } from "./window/opening";
+import { CabinWindow, dayLight, OpenSky, WINDOW_PICTURES } from "./window/Window";
 
+/** Set once someone closes a flight on a computer: from then on none opens by itself, until the page is loaded again. */
+const closed = createStore({ on: false });
 /** My flights, and one of them open: beside each other on a computer, one at a time on a phone. */
 export function FlightsPage({ id }: { id?: string }) {
   const t = useNow(20), wide = useWide(), online = useOnline();
-  const state = useStore(flights, (s) => s), hidden = useStore(settings, (s) => s.samplesHidden), link = useStore(sync, (s) => s);
-  const [query, setQuery] = useState(""), [older, setOlder] = useState(false);
+  const state = useStore(flights, (s) => s), hidden = useStore(settings, (s) => s.samplesHidden), satellite = useStore(settings, (s) => s.map === "satellite"), link = useStore(sync, (s) => s), quiet = useStore(closed, (s) => s.on);
+  const [query, setQuery] = useState(""), [older, setOlder] = useState(false), [mapped, setMapped] = useState(false);
+  useEffect(() => warmUp(WINDOW_PICTURES), []);
+  // Each flight opens on its window.
+  useEffect(() => setMapped(false), [id]);
   const all = visible(state, hidden), top = featured(all, t);
-  const open = id ? all.find((f) => f.id === id) : wide ? top : undefined;
+  // Beside the list the next flight opens by itself, except on satellite, where the whole Earth comes first.
+  const open = id ? all.find((f) => f.id === id) : wide && !satellite && !quiet ? top : undefined;
+  const close = () => {
+    if (!open) return;
+    closed.set({ on: true });
+    // Focus goes back to the flight in the list, once the page has moved.
+    void closeFlight(id ? "/" : null).then(() => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(`.fl-list a[href="/flights/${open.id}"]`)?.focus({ preventScroll: true }))));
+  };
+  useEscape(open ? close : null);
   useScreen(id && open ? `${open.number} to ${open.arrival.airport.city}` : "Flights");
 
   const list = all.filter((f) => matches(f, query)), g = group(list, t);
@@ -32,16 +49,20 @@ export function FlightsPage({ id }: { id?: string }) {
     return (id && !wide && open ? [open] : shown).map((f) => { const r = toRoute(f, t); return open && f !== open && r.style !== "quiet" ? { ...r, style: "quiet" as const, plane: undefined } : r; });
   }, [all, t, open, id, wide]);
 
-  if (state.failed) return <div className="page"><div className="page-inner"><h1>Flights</h1><Empty icon="offline" title="Contrail couldn't load" actions={<Button onClick={() => void start()}>Try again</Button>}>The airport list didn't arrive. Check your connection.</Empty></div></div>;
+  const asked = open && !isSample(open) ? weatherAirport(open, t)?.icao : undefined, reports = useReports(asked ? [asked] : []);
+  const weather = useMemo(() => open && mapWeather(open, t, reports, isSample(open)), [open, t, reports]);
+
+  if (state.failed) return <div className="page"><div className="page-inner"><h1>Flights</h1><Empty icon="offline" title="Keepsky couldn't load" actions={<Button onClick={() => void start()}>Try again</Button>}>The airport list didn't arrive. Check your connection.</Empty></div></div>;
   if (!state.ready) return <div className="page" aria-busy="true"><div className="page-inner"><h1>Flights</h1><span className="vh" role="status">Loading your flights</span><Skeleton h={220} r={18} /><Skeleton h={92} r={18} /><Skeleton h={92} r={18} /></div></div>;
   if (id && !open) return <div className="page"><div className="page-inner"><h1 className="vh">Flight not found</h1><Empty icon="flights" title="This flight isn't on this browser" actions={<><Button onClick={() => go("/")}>See your flights</Button><Button kind="quiet" onClick={() => go("/link")}>Connect your phone</Button></>}>It may have been removed, or it's saved on another device.</Empty></div></div>;
 
-  const map = <RouteMap className="fl-map" routes={routes} focus={open?.id} controls={wide} label={open ? `Map of ${open.number}, ${open.departure.airport.city} to ${open.arrival.airport.city}` : "Map of your flights"}
-    insets={wide ? { top: 24, right: 72, bottom: 24, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => go(`/flights/${x}`)} />;
+  const map = <RouteMap className="fl-map" routes={routes} focus={open?.id} controls={wide} switcher home={!id} weather={weather} label={open ? `Map of ${open.number}, ${open.departure.airport.city} to ${open.arrival.airport.city}` : "Map of your flights"}
+    insets={wide ? { top: 24, right: 72, bottom: 104, left: open ? 448 : 24 } : { top: id ? 64 : 20, right: 16, bottom: 44, left: 16 }} onPick={(x) => void openFlight(x)} onAway={wide && open ? close : undefined} />;
 
   if (id && open && !wide) return (
-    <div className="fl-phone">
-      <div className="fl-stage">{map}<div className="fl-over"><IconButton icon="back" label="Back to flights" look="glass" onClick={() => go("/")} /></div></div>
+    <div key={open.id} className="fl-phone fl-one" data-flight={open.id} style={dayLight(open, t)}>
+      {!mapped && <OpenSky flight={open} t={t} />}
+      <div className="fl-stage">{mapped ? map : <CabinWindow flight={open} t={t} />}<div className="fl-over"><IconButton icon="back" label="Back to flights" look="glass" onClick={close} /><IconButton icon={mapped ? "sun" : "globe"} label={mapped ? "Show the window" : "Show the map"} look="glass" onClick={() => setMapped((x) => !x)} /></div></div>
       <div className="fl-sheet"><Detail key={open.id} flight={open} all={all} t={t} /></div>
     </div>
   );
@@ -57,6 +78,7 @@ export function FlightsPage({ id }: { id?: string }) {
     <>
       <header className="page-head"><h1>{wide ? "Flights" : "My flights"}</h1><div className="row">
         <IconButton icon="refresh" label="Check for changes" look="filled" className={state.refreshing || link.syncing ? "spin" : undefined} onClick={() => { void refresh(true); void syncNow(true); }} />
+        <span className="phone-only"><IconButton icon="plus" label="Add a flight" look="filled" onClick={() => go("/?add=1")} /></span>
         <SettingsButton />
       </div></header>
       {problem && <Notice icon="offline" tone="warn">{problem.title}. {online ? "" : "Times below are the last ones saved."}</Notice>}
@@ -77,11 +99,11 @@ export function FlightsPage({ id }: { id?: string }) {
       )}
     </>
   );
-  if (!wide) return <div className="fl-phone"><div className="fl-stage">{all.length > 0 && map}</div><div className="fl-sheet fl-list">{body}</div></div>;
+  if (!wide) return <div key="list" className="fl-phone"><div className="fl-stage">{all.length > 0 && map}</div><div className="fl-sheet fl-list">{body}</div></div>;
   return (
     <div className="fl-wide">
       <div className="fl-side fl-list">{body}</div>
-      <div className="fl-stage">{map}{open && <section className="fl-panel" aria-label={`${open.number}, ${code(open.departure.airport)} to ${code(open.arrival.airport)}`}><Detail key={open.id} flight={open} all={all} t={t} /></section>}</div>
+      <div className="fl-stage">{map}{open && <section key={open.id} className="fl-panel" data-flight={open.id} style={dayLight(open, t)} aria-label={`${open.number}, ${code(open.departure.airport)} to ${code(open.arrival.airport)}`}><div className="fl-panel-window"><OpenSky flight={open} t={t} /><CabinWindow key={open.id} flight={open} t={t} /></div><Detail key={open.id} flight={open} all={all} t={t} onClose={close} /></section>}</div>
     </div>
   );
 }

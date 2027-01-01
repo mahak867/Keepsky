@@ -1,4 +1,4 @@
-// Contrail's own line icons on a 24-unit grid, drawn for this app. Decorative: the control that holds one names it.
+// Keepsky's own line icons on a 24-unit grid, drawn for this app. Decorative: the control that holds one names it.
 import type { ReactNode } from "react";
 
 /** The plane from above, nose up. Also drawn on canvases (PLANE_PATH). */
@@ -10,6 +10,10 @@ const P: Record<string, ReactNode> = {
   sky: <><circle cx="12" cy="12" r="8.500" /><circle cx="12" cy="12" r="4" opacity=".55" /><path d="M12 12 18 6" /><circle cx="12" cy="12" r="1" fill="currentColor" /></>,
   passport: <><rect x="5" y="3" width="14" height="18" rx="2.500" /><circle cx="12" cy="10.500" r="3.600" /><path d="M8.400 10.500h7.200M12 6.900c-2 2.200-2 5 0 7.200 2-2.200 2-5 0-7.200ZM9 17.800h6" /></>,
   settings: <><path d="M4 7h9M17.500 7H20M4 17h2.500M11 17h9" /><circle cx="15.200" cy="7" r="2.200" /><circle cx="8.700" cy="17" r="2.200" /></>,
+  map: <><path d="m3.500 6.800 5.500-2.300 6 2.500 5.500-2.300v12.500L15 19.500l-6-2.500-5.500 2.300Z" /><path d="M9 4.500V17M15 7v12.500" /></>,
+  globe: <><circle cx="12" cy="12" r="8.500" /><path d="M3.500 12h17M12 3.500c-3 2.600-4 5.300-4 8.500s1 5.900 4 8.500c3-2.600 4-5.300 4-8.500s-1-5.900-4-8.500Z" /></>,
+  pause: <path d="M8.500 5.500v13M15.500 5.500v13" />,
+  play: <path d="M8 5.200v13.600L19 12Z" />,
   plus: <path d="M12 5v14M5 12h14" />,
   search: <><circle cx="10.800" cy="10.800" r="6.300" /><path d="m15.500 15.500 4.500 4.500" /></>,
   close: <path d="m6 6 12 12M18 6 6 18" />,
@@ -20,6 +24,7 @@ const P: Record<string, ReactNode> = {
   heart: <path d="M12 20s-7.800-4.600-7.800-10.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 7.800 2.200C19.800 15.400 12 20 12 20Z" />,
   heartFill: <path d="M12 20s-7.800-4.600-7.800-10.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 7.800 2.200C19.800 15.400 12 20 12 20Z" fill="currentColor" />,
   comment: <path d="M20.300 11.600c0 4-3.700 7.200-8.300 7.200-1 0-2-.200-3-.500L4.300 20l1.300-3.700a6.600 6.600 0 0 1-1.900-4.700c0-4 3.700-7.200 8.300-7.200s8.300 3.200 8.300 7.200Z" />,
+  send: <path d="M20.500 3.700 3.800 9.500l6.600 3.900 3.900 6.600Zm0 0L10.400 13.400" />,
   share: <><path d="M12 14.500V3.500M8 7l4-3.800L16 7" /><path d="M6.500 11H6a2 2 0 0 0-2 2v5.500a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2h-.500" /></>,
   trash: <path d="M4.500 6.500h15M9.500 6V4.200h5V6M6.500 6.500l.900 13h9.200l.900-13M10.300 10.500v5.500M13.700 10.500v5.500" />,
   refresh: <><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400" /><path d="M19.700 3.500v4h-4" /></>,
@@ -40,6 +45,7 @@ const P: Record<string, ReactNode> = {
   lock: <><rect x="5" y="10.500" width="14" height="9.500" rx="2.500" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500" /></>,
   star: <path d="m12 3.800 2.500 5.200 5.700.800-4.100 4 1 5.700L12 16.800l-5.100 2.700 1-5.700-4.100-4 5.700-.800Z" />,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M18.500 5.500l-1.700 1.700M7.200 16.800l-1.700 1.700" /></>,
+  rain: <><path d="M7.200 14.500a3.700 3.700 0 0 1-.3-7.400 5.200 5.200 0 0 1 10-.4 3.900 3.900 0 0 1 .3 7.800Z" /><path d="m9 17.500-1 2.500M12.700 17.500l-1 2.500M16.400 17.500l-1 2.500" /></>,
   moon: <path d="M19.800 14.500A8.300 8.300 0 0 1 9.500 4.200a8.300 8.300 0 1 0 10.300 10.300Z" />,
   locate: <path d="M20.500 3.500 3.500 10.800l7.300 2.400 2.400 7.300Z" />,
   target: <><circle cx="12" cy="12" r="6.500" /><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4" /></>,

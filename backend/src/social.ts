@@ -1,4 +1,4 @@
-// The flight feed: a public feed of flight photos with captions, likes and comments, tied to Contrail flights.
+// The flight feed: a public feed of flight photos with captions, likes and comments, tied to Keepsky flights.
 // Off until the FEED_SECRET Worker secret is set (see README.md, "Flight feed").
 //
 // Accounts. Sign in with Apple needs the paid Apple Developer Program, so for now each device makes its own random
@@ -24,6 +24,7 @@
 //   POST   /v1/social/reports             {kind: post|comment|account, id, reason, note?} (account: its avatar and bio)
 //   PUT    /v1/social/follows/<account>   follow; DELETE to stop; GET /v1/social/follows lists them
 //   PUT    /v1/social/blocks/<account>    block; DELETE to unblock; GET /v1/social/blocks lists them
+//   GET    /v1/social/friends             friends, requests to connect and comparing totals (friends.ts)
 //   POST   /v1/social/links               a code another browser or phone can join this account with (links.ts)
 //   GET    /ph/<photo>/<full|thumb>?exp&sig  a photo, no auth (signed URLs from the posts above)
 //
@@ -68,6 +69,7 @@ import { handleRanking } from "./ranking";
 import { accountActivityDeletes, blockActivity, captionActivity, commentActivity, followActivity, handleActivity, likeActivity } from "./activity";
 import { handleProfiles } from "./profiles";
 import { type Claim, idempotencyKey, once } from "./idempotency";
+import { handleFriends } from "./friends";
 import { accountLinkDeletes, expiredLinkCodes, handleLinks } from "./links";
 
 const SMALL_BODY = 16_384;
@@ -200,6 +202,7 @@ export async function handleSocial(
   const m = req.method;
   let r: RegExpExecArray | null;
   if (path === "/me/profile" || path.startsWith("/profiles/")) return handleProfiles(req, env, url, path, keyId, ip, now, ctx);
+  if (path === "/friends" || path.startsWith("/friends/")) return handleFriends(req, env, url, path, keyId, ip, now);
   if (path === "/links" || path.startsWith("/links/")) return handleLinks(req, env, secret, path, keyId, ip, now);
 
   if (path === "/me") {

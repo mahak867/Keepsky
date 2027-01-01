@@ -1,7 +1,10 @@
 // The early access list behind the coming-soon page (web/early-access.html). These routes take no device key: whoever
 // signs up has no account.
 //
-//   POST /v1/early          {email, price?, currency?}   joins the list; a second call can add the price answer
+//   POST /v1/early          {email, plan?, price?, currency?, use?, chip?}   joins the list for "free" or "premium" (the early price;
+//                                                        nobody pays here). `use` says if they would use the app, `chip`
+//                                                        if they would chip in. A second call can add an answer or move
+//                                                        someone from free to premium
 //   POST /v1/early/remove   {email}                      takes an email off the list
 //   GET  /v1/early/list                                  the count, the answers and the emails, for the owner only
 //                                                        ("Authorization: Bearer <EARLY_LIST_KEY>")
@@ -27,8 +30,11 @@ export const EARLY_TTL = 365 * 86400;
 /** The most emails one answer of the owner's list holds. The count is always the full one. */
 export const EARLY_LIST_MAX = 5_000;
 
+const PLANS = ["free", "premium"];
 const PRICES = ["free", "low", "mid", "high"];
 const CURRENCIES = ["INR", "USD"];
+const USES = ["yes", "maybe", "curious"];
+const CHIPS = ["once", "monthly"];
 const HOUR = 3600;
 
 /**
@@ -61,19 +67,28 @@ async function join(req: Request, env: Env, now: number): Promise<Response> {
   const price = body.price ?? null, currency = body.currency ?? null;
   if (price !== null && !PRICES.includes(price as string)) throw new HttpError(400, "bad_price");
   if (price !== null && price !== "free" && !CURRENCIES.includes(currency as string)) throw new HttpError(400, "bad_price");
+  const plan = body.plan ?? null;
+  if (plan !== null && !PLANS.includes(plan as string)) throw new HttpError(400, "bad_plan");
+  const use = body.use ?? null, chip = body.chip ?? null;
+  if ((use !== null && !USES.includes(use as string)) || (chip !== null && !CHIPS.includes(chip as string))) throw new HttpError(400, "bad_answer");
   const lim = configured(env, EARLY_LIMITS), network = linkNetwork(clientIP(req));
   await enforce(env.DB, now, [
     [`early:ip:${network}`, lim.earlyJoinsPerHourPerIp, HOUR],
     [`early:day:${network}`, lim.earlyJoinsPerDayPerIp, 24 * HOUR],
     ["early:all", lim.earlyJoinsPerHour, HOUR],
   ]);
-  // The first answer stays: someone who only knows an email can't change what its owner said.
+  // The first answer to each question stays, and the plan only ever goes from free to premium: someone who only knows an email
+  // can't change what its owner said or lose them the early price. Going back is removing the email and joining again.
   await env.DB.prepare(
-    `INSERT INTO early_access (email, price, currency, created_at) VALUES (?1, ?2, ?3, ?4)
-     ON CONFLICT (email) DO UPDATE SET price = excluded.price, currency = excluded.currency
-     WHERE early_access.price IS NULL AND excluded.price IS NOT NULL`,
+    `INSERT INTO early_access (email, price, currency, created_at, plan, would_use, chip_in) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+     ON CONFLICT (email) DO UPDATE SET price = COALESCE(early_access.price, excluded.price),
+       currency = CASE WHEN early_access.price IS NULL THEN excluded.currency ELSE early_access.currency END,
+       plan = CASE WHEN excluded.plan = 'premium' THEN 'premium' ELSE early_access.plan END,
+       would_use = COALESCE(early_access.would_use, excluded.would_use), chip_in = COALESCE(early_access.chip_in, excluded.chip_in)
+     WHERE (early_access.price IS NULL AND excluded.price IS NOT NULL) OR (early_access.plan = 'free' AND excluded.plan = 'premium')
+       OR (early_access.would_use IS NULL AND excluded.would_use IS NOT NULL) OR (early_access.chip_in IS NULL AND excluded.chip_in IS NOT NULL)`,
   )
-    .bind(email, price, price === null || price === "free" ? null : currency, now)
+    .bind(email, price, price === null || price === "free" ? null : currency, now, plan ?? "free", use, chip)
     .run();
   return json({ ok: true });
 }
@@ -89,12 +104,17 @@ async function remove(req: Request, env: Env, now: number): Promise<Response> {
 async function list(req: Request, env: Env): Promise<Response> {
   if (!env.EARLY_LIST_KEY) throw new HttpError(404, "not_found");
   if (!(await bearerMatches(req, env.EARLY_LIST_KEY))) throw new HttpError(401, "unauthorized");
-  const [groups, people] = await env.DB.batch([
+  const [groups, people, plans, uses, chips] = await env.DB.batch([
     env.DB.prepare("SELECT price, currency, COUNT(*) AS people FROM early_access GROUP BY price, currency"),
-    env.DB.prepare("SELECT email, price, currency, created_at AS joinedAt FROM early_access ORDER BY created_at DESC, email LIMIT ?1").bind(EARLY_LIST_MAX),
+    env.DB.prepare("SELECT email, plan, price, currency, would_use AS use, chip_in AS chip, created_at AS joinedAt FROM early_access ORDER BY created_at DESC, email LIMIT ?1").bind(EARLY_LIST_MAX),
+    env.DB.prepare("SELECT plan, COUNT(*) AS people FROM early_access GROUP BY plan"),
+    env.DB.prepare("SELECT would_use AS answer, COUNT(*) AS people FROM early_access WHERE would_use IS NOT NULL GROUP BY would_use"),
+    env.DB.prepare("SELECT chip_in AS answer, COUNT(*) AS people FROM early_access WHERE chip_in IS NOT NULL GROUP BY chip_in"),
   ]);
   const answers = groups.results as { price: string | null; currency: string | null; people: number }[];
-  return json({ count: answers.reduce((n, a) => n + a.people, 0), answers, people: people.results });
+  const on = (plan: string) => (plans.results as { plan: string; people: number }[]).find((p) => p.plan === plan)?.people ?? 0;
+  const tally = (known: string[], found: { results: unknown[] }) => Object.fromEntries(known.map((k) => [k, (found.results as { answer: string; people: number }[]).find((a) => a.answer === k)?.people ?? 0]));
+  return json({ count: answers.reduce((n, a) => n + a.people, 0), plans: { free: on("free"), premium: on("premium") }, uses: tally(USES, uses), chips: tally(CHIPS, chips), answers, people: people.results });
 }
 
 /**

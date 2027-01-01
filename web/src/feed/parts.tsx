@@ -94,7 +94,7 @@ function useProblemText(p: Problem): string {
 export function Failure({ problem: p, retry, busy, level }: { problem: Problem; retry: () => void; busy?: boolean; level?: 2 | 3 }) {
   const text = useProblemText(p), look = LOOK[p.kind];
   const body = p.kind === "off" ? "This server hasn't turned it on yet. Your flights, passport and sky work as usual." : p.kind === "offline" ? "Posts you've seen before show here once they've loaded. Connect to see what's new." : text;
-  return <Empty icon={look.icon} title={p.kind === "offline" && navigator.onLine ? "Contrail can't be reached" : look.title} level={level} actions={p.kind !== "gone" && <Button kind="quiet" icon="refresh" busy={busy} onClick={retry}>{p.kind === "off" ? "Check again" : "Try again"}</Button>}>{body}</Empty>;
+  return <Empty icon={look.icon} title={p.kind === "offline" && navigator.onLine ? "Keepsky can't be reached" : look.title} level={level} actions={p.kind !== "gone" && <Button kind="quiet" icon="refresh" busy={busy} onClick={retry}>{p.kind === "off" ? "Check again" : "Try again"}</Button>}>{body}</Empty>;
 }
 /** The same in one line, above or below things that did load. */
 export function FailureLine({ problem: p, retry, before }: { problem: Problem; retry: () => void; before?: string }) {
@@ -127,6 +127,8 @@ export function More({ onMore, busy, problem: p, label = "Load more" }: { onMore
   return <div ref={ref} className="feed-more">{p ? <FailureLine problem={p} retry={onMore} before="More couldn't be loaded." /> : <Button kind="quiet" busy={busy} onClick={onMore}>{busy ? "Loading" : label}</Button>}</div>;
 }
 
+/** Someone's words, with their #tags in the accent colour. */
+export const Tagged = ({ text }: { text: string }) => <>{text.split(/((?<![\p{L}\p{N}_#])#[\p{L}\p{N}_]+)/u).map((x, i) => (i % 2 ? <span key={i} className="feed-tag">{x}</span> : x))}</>;
 /** At most `lines` lines, with a More button only when there is more. */
 export function Clamp({ text, lines = 4, className }: { text: string; lines?: number; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null), [open, setOpen] = useState(false), [cut, setCut] = useState(false);
@@ -142,7 +144,7 @@ export function Clamp({ text, lines = 4, className }: { text: string; lines?: nu
   }, [text, open]);
   return (
     <div className={className}>
-      <p ref={ref} className={cx("feed-caption", !open && "cut")} style={{ WebkitLineClamp: open ? undefined : lines }}>{text}</p>
+      <p ref={ref} className={cx("feed-caption", !open && "cut")} style={{ WebkitLineClamp: open ? undefined : lines }}>{/* Empty lines wait until it's open: a cut-off post never ends on one. */}<Tagged text={open ? text : text.replace(/\n\s*\n/g, "\n")} /></p>
       {(cut || open) && <button type="button" className="feed-text-btn muted" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Less" : "More"}</button>}
     </div>
   );

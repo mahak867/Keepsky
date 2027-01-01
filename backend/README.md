@@ -1,4 +1,4 @@
-# Contrail server (optional)
+# Keepsky server (optional)
 
 A small Cloudflare Worker you can run on your own free Cloudflare account. The app works without it. When you paste its address into **Settings > Sync and email import**, it adds these:
 
@@ -6,7 +6,7 @@ A small Cloudflare Worker you can run on your own free Cloudflare account. The a
 2. **Server flight checks.** Devices tell the server which flights to check (flight number and date only, no seat or booking code). A Cron Trigger calls AeroDataBox for due flights and keeps one fresh copy that every device reads, so an update doesn't wait for iOS to wake each phone.
 3. **Email import.** Forward a booking confirmation to `trips+<code>@your-domain`. The Worker reads the flights out of it, encrypts them to your devices' public key, throws the email away and keeps only the sealed result until a device picks it up. The flights then show up in the app's existing import sheet.
 4. **Live pages.** Share one flight as a web page anyone can open in a browser, without the app: open a flight, then **⋯ > Share live page**. The page lives at `https://<your-worker>/s/<id>#<key>` (see [Live pages](#live-pages) below). Only the server address is needed, not a sync key.
-5. **Flight feed (optional).** A public feed of flight photos with captions, likes and comments, each post tied to a Contrail flight (route, aircraft and date filled in from the flight). Off until you set `FEED_SECRET`. See [Flight feed](#flight-feed) below.
+5. **Flight feed (optional).** A public feed of flight photos with captions, likes and comments, each post tied to a Keepsky flight (route, aircraft and date filled in from the flight). Off until you set `FEED_SECRET`. See [Flight feed](#flight-feed) below.
 
 ## What it is not
 
@@ -36,6 +36,7 @@ Durable Objects, Queues and paid add-ons aren't used.
 - **Ends by itself.** A page expires 6 hours after the flight lands (the app sends the landing time with each upload; the server refuses landing times more than 30 days ahead). After that `/s/<id>/data` answers 404 and the cron job deletes the row. **Stop sharing** in the app deletes it at once.
 - **Only its maker can change it.** The write token never leaves the device that made the page; the server stores only `SHA-256(token)`. The token isn't the sync key, so a page isn't linked to your synced data.
 - **The page itself** is one static HTML document with inline CSS and JS, allowed by hash in a strict `Content-Security-Policy` (`default-src 'none'`, `connect-src 'self'`). No external scripts, fonts or images, no cookies, no storage, no analytics, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`, and it can't be framed. It follows the reader's light or dark setting.
+- **Preview picture.** The web app also sends a small JPEG and a title (`PUT /v1/share/<id>/card`, migration `0016_share_cards.sql`), so that a chat can show the flight beside its link. These two are not encrypted, because a chat's server fetches a preview without the key. They go when the page goes. The phone app sends none.
 - **Limits.** 8 KB per sealed summary, 20 new pages an hour per IP, at most 500 live pages on one server, and the usual 120 requests a minute per IP (the page's once-a-minute reload stays far below that).
 
 Live pages need no new setup: after `git pull`, apply the migration and redeploy (steps 5 and 8 below). To look at the page without deploying anything, run `node scripts/share-page-demo.mjs` (Node 22.18 or later) and open one of the links it prints: it serves the page with made-up, encrypted flights on `localhost`.
@@ -73,6 +74,7 @@ A browser, an Android phone or another iPhone can join the feed account you alre
 | Data | Where |
 | --- | --- |
 | Accounts, posts, comments, likes, follows, blocks, reports | D1 (`migrations/0003_social.sql`, indexes in `0004_feed_scale.sql`, each photo's placeholder colour in `0008_media.sql`) |
+| Friends' codes and requests, who compares with whom, and the totals of people who compare (never their flights; deleted when they stop) | D1 (`migrations/0014_friends.sql`) |
 | Linked devices' names, and codes waiting to be typed in (hashed, gone once used or within 10 minutes of expiring) | D1 (`migrations/0011_links.sql`) |
 | Photos | R2 bucket `PHOTOS` if you bind one, otherwise D1 (see [Photo storage: D1 or R2](#photo-storage-d1-or-r2)). The app sends a JPEG at most 2,048 pixels on the long side, upright, with no location or camera details, usually 300-900 KB (1.5 MB cap, under D1's 2 MB per row). R2's free tier is 10 GB, but Cloudflare may ask for a payment method before it turns R2 on, so D1 is the default. A free D1 database is capped in size (500 MB when this was written; check developers.cloudflare.com), which is roughly 600 feed photos with their feed-sized copies next to everything else. |
 | Thumbnails | Sent by the app with the photo (a feed-sized copy, 1,080 pixels on the long side, usually 80-180 KB, 250 KB cap), stored next to the photo as its `thumb`. For photos from older apps, the optional background helper (`../oracle/`) makes one; without either the app shows the full photo. |
@@ -145,6 +147,13 @@ All need the device's `Authorization: Bearer <64 hex>` except `/ph/`.
 | `PUT /v1/social/me`, `GET`, `DELETE` | Make or rename this device's account (`displayName`), read it, delete it and everything it posted. |
 | `POST /v1/social/links` | `{code, expiresAt}`: a code for another device to join this account with, `expiresAt` in milliseconds. 409 `too_many_devices` at 10. |
 | `POST /v1/social/links/claim` | `{code, name}` with the new device's own key → `{account}`, as `GET /v1/social/me` gives it. 404 `link_code_invalid` (wrong, used or expired), 409 `already_has_account` (this key has one), 409 `too_many_devices`. |
+| `GET /v1/social/friends` | `{friends: [{id, displayName, avatar, comparing: on\|asked\|asks\|off, totals}], requests, invite, mayAsk, sharing}`. A friend is someone you follow who follows you. `totals` only while `comparing` is `on`. |
+| `POST /v1/social/friends/invite` | `{invite: {code, expiresAt, url}}`: a code friends can ask to connect with for 7 days. The one before stops working. `url` opens it in the web app and is there only when `WEB_APP_URL` is set. |
+| `GET /v1/social/friends/invites/<code>` | `{person, friends}`: whose code it is. 404 `invite_invalid` for a wrong, expired or replaced code, and when either of you blocked the other. |
+| `POST /v1/social/friends/requests` | `{code, via: link\|code}` → `{state: asked\|friends}`. `PUT` or `DELETE /v1/social/friends/requests/<account>` accepts or declines; accepting makes you follow each other. |
+| `PUT`, `DELETE /v1/social/friends/<account>/compare` | `{card}` asks a friend to compare totals, or says yes to being asked → `{comparing: asked\|on}`; `DELETE` says no or stops. Starting one gets 402 `premium_needed` without Premium once plans are on; answering never does. |
+| `GET /v1/social/friends/<account>/compare` | `{friend, year, me, them, bothBeenTo}`. 404 `not_comparing` until both said yes. |
+| `PUT /v1/social/friends/card` | `{card}`: new totals after a flight → `{saved}`. Kept only while you compare with someone, and only from the device whose flights they are. |
 | `GET /v1/social/links` | `{devices: [{id, name, kind: device\|linked, createdAt, current}]}`, oldest first. |
 | `DELETE /v1/social/links/<id>`, `/v1/social/links/current` | Sign another device out, or this one → `{signedOut: true}`. 404 `device_not_found`, 400 `use_sign_out`, 409 `last_device`. |
 | `POST /v1/social/uploads` | `{type, bytes, width, height, tint?}` → `uploadURL` and `thumbUploadURL`, both signed. Takes `Idempotency-Key`: a repeat gets the same photo with fresh URLs until its bytes are in. Sides 16 to 4,096 pixels, at most 4,096 × 3,072 pixels in all. `tint` is the photo's main colour as `#rrggbb`, shown while it loads. |
@@ -168,9 +177,9 @@ All need the device's `Authorization: Bearer <64 hex>` except `/ph/`.
 | `GET /v1/social/profiles/<account>/places` | Airports and routes in the account's flight posts, for the routes map (300 of each at most). |
 | `GET /v1/social/profiles/suggested` | Up to 12 accounts to follow, each with `reason` (`home`, `airport`, `route`, `popular`) and `reasonCode`: active people based at your home airport, active people posting from it, people on your routes, then the most followed. |
 | `GET /ph/<photo>/<full\|thumb>?exp&sig` | A photo, by the signed URL in a post. |
-| `POST /v1/early` | Joins the early access list: `{email, price?, currency?}`. No key needed. |
+| `POST /v1/early` | Joins the early access list: `{email, plan?, price?, currency?}`; `plan` is `free` (the default) or `premium` at the early price, and only goes up. Nobody pays here. No key needed. |
 | `POST /v1/early/remove` | Takes an email off it: `{email}`. Always the same answer, on the list or not. |
-| `GET /v1/early/list` | The count, the price answers and the newest 5,000 emails, for the owner (`EARLY_LIST_KEY`). |
+| `GET /v1/early/list` | The count, how many chose free and Premium, the price answers and the newest 5,000 emails, for the owner (`EARLY_LIST_KEY`). |
 | `/v1/mod/...` | Moderation (`MOD_TOKEN`), above. |
 | `/v1/jobs/...` | The background helper (`JOBS_TOKEN`), see `../oracle/README.md`. |
 
@@ -384,8 +393,8 @@ When updating a server that already runs, apply the migrations first and deploy 
 1. **Install Node.js** 22 LTS or newer from https://nodejs.org (or `brew install node`).
 2. **Get the code and install:**
    ```sh
-   git clone https://github.com/mahak867/contrail.git
-   cd contrail/backend
+   git clone https://github.com/mahak867/Keepsky.git
+   cd Keepsky/backend
    npm ci
    ```
 3. **Sign in to Cloudflare** (opens the browser; create a free account there first if you don't have one):
@@ -419,7 +428,7 @@ When updating a server that already runs, apply the migrations first and deploy 
    1. Turn on Email Routing and let it add the DNS records it suggests.
    2. In **Settings**, turn on **Subaddressing**, so `trips+code@` reaches the `trips@` rule.
    3. In **Routing rules**, create a custom address `trips` with the action **Send to a Worker** and choose `contrail-backend`.
-10. **Connect the app:** in Contrail, open **Settings > Sync and email import**, paste the Worker address and tap **Connect**. Tap **Create a sync key** on the first device and **Join** (scan or paste) on the others. The import address shows after the next sync.
+10. **Connect the app:** in Keepsky, open **Settings > Sync and email import**, paste the Worker address and tap **Connect**. Tap **Create a sync key** on the first device and **Join** (scan or paste) on the others. The import address shows after the next sync.
 
 To update later: `git pull`, then steps 5 and 8 again. To remove everything: `npx wrangler delete` and `npx wrangler d1 delete contrail`.
 
@@ -458,14 +467,15 @@ Only if you want a button in GitHub instead of running step 8 yourself. You crea
 
 - `src/index.ts`, `src/cron.ts`: the Worker's `fetch`, `scheduled` and `email` handlers, and what each cron run does.
 - `src/api.ts`, `src/http.ts`, `src/ratelimit.ts`: the HTTP API, caps and limits.
-- `src/crypto.ts`: HKDF, AES-GCM, X25519 sealing and key wrapping. The fixed test vectors match `ContrailTests/BackendClientTests.swift`.
+- `src/crypto.ts`: HKDF, AES-GCM, X25519 sealing and key wrapping. The fixed test vectors match `KeepskyTests/BackendClientTests.swift`.
 - `src/poller.ts`, `src/schedule.ts`: when to check each flight, and the AeroDataBox calls.
-- `src/share.ts`, `src/sharePage.ts`: live pages, and the page itself. The fixed test vector matches `ContrailTests/LiveShareTests.swift`.
+- `src/share.ts`, `src/sharePage.ts`: live pages, and the page itself. The fixed test vector matches `KeepskyTests/LiveShareTests.swift`.
 - `src/shareMap.ts`, `src/shareLand.ts`: the map's coastline, generated from Natural Earth 1:50m land (public domain) by `scripts/gen-land.mjs`.
 - `scripts/share-page-demo.mjs`: serves the live page on your computer with made-up flights, for a look or screenshots.
 - `src/email.ts`, `src/importParser.ts`: email decoding (postal-mime) and a TypeScript port of the app's `ImportParser.swift`.
 - `src/airports.ts`: IATA codes from OpenFlights (ODbL), generated by `npm run airports`.
 - `src/social.ts`, `src/photos.ts`, `src/moderation.ts`, `src/modqueue.ts`, `src/jobs.ts`, `src/idempotency.ts`: the flight feed, its photos, word filter, moderation queue, background jobs and idempotency keys.
 - `src/links.ts`: linked devices and their codes.
+- `src/friends.ts`: friends, and comparing totals. Apply `migrations/0014_friends.sql` before deploying the version with it.
 - `src/profiles.ts`, `src/airportCountries.ts`: profiles, followers and following, the post grid and suggested accounts; airport countries generated by `scripts/gen-airport-countries.mjs`.
 - `migrations/`: the D1 schema. Once a migration is applied on a live server it is never edited; changes go in a new, additive file.

@@ -9,7 +9,7 @@ import { chosenFlight, choosePhoto, discard, draft, isReady, isStarted, removePh
 import { close, open, overlay } from "./overlay";
 import { frame } from "./pages";
 import { Counter } from "./parts";
-import { FlightChip } from "./PostCard";
+import { FlightLine } from "./FlightLine";
 import { flightDay, length, MAX_CAPTION, postable, tagOf, tidy } from "./text";
 
 export function Composer() {
@@ -28,7 +28,7 @@ export function Composer() {
         {d.preview && d.photo ? (
           <div className="feed-preview" style={{ aspectRatio: String(frame(d.photo.photo)), backgroundColor: d.photo.tint }}>
             <img src={d.preview} alt="Your photo, as it will show in the feed" />
-            {tag && <FlightChip flight={tag} />}
+            {tag && <FlightLine flight={tag} over />}
             {!busy && <div className="feed-preview-tools"><Button kind="quiet" small icon="image" busy={d.reading} onClick={() => input.current?.click()}>Change</Button><IconButton icon="close" label="Remove photo" look="glass" size={20} onClick={removePhoto} /></div>}
           </div>
         ) : (
@@ -44,7 +44,7 @@ export function Composer() {
           {(p) => <textarea {...p} className="input" rows={3} placeholder="Say something about the flight" value={d.caption} disabled={busy} onChange={(e) => write({ caption: e.target.value })} />}
         </Field>
 
-        <Field label="Flight" hint={!choices.length ? "Flights you add to Contrail show here, so a post can say where it was taken." : tag ? <>{tag.number}, {[tag.aircraft, flightDay(tag.date)].filter(Boolean).join(", ")} goes with the post. Your seat, booking code and notes never do.</> : "The post won't say which flight it is from."}>
+        <Field label="Flight" hint={!choices.length ? "Flights you add to Keepsky show here, so a post can say where it was taken." : tag ? <>{tag.number}, {[tag.aircraft, flightDay(tag.date)].filter(Boolean).join(", ")} goes with the post. Your seat, booking code and notes never do.</> : "The post won't say which flight it is from."}>
           {(p) => (
             <select {...p} className="input" value={f?.id ?? ""} disabled={busy || !choices.length} onChange={(e) => write({ flightId: e.target.value || null })}>
               <option value="">No flight</option>

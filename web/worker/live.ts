@@ -42,9 +42,24 @@ const PLANES: Record<string, PlaneSource> = {
   },
 };
 
+/** An airport's own weather report, only the parts the app reads (src/core/weather.ts). */
+export interface AirportReport { icao: string; at: number; code: string | null; cover: string[]; windFrom: number | null; windKt: number | null; tempC: number | null }
+interface WeatherSource { name: string; credit: string; request(airports: string): Request; read(body: unknown): AirportReport[] }
+const WEATHER: Record<string, WeatherSource> = {
+  noaa: {
+    name: "NOAA Aviation Weather Center", credit: "https://aviationweather.gov",
+    request: (airports) => new Request(`https://aviationweather.gov/api/data/metar?ids=${airports}&format=json`, { headers: { "user-agent": "Keepsky-web/1.0" } }),
+    read: (body) => (Array.isArray(body) ? (body as Record<string, unknown>[]) : []).flatMap((m): AirportReport[] => {
+      const icao = s(m.icaoId), at = n(m.obsTime);
+      if (!icao || at === null) return [];
+      return [{ icao, at, code: s(m.wxString), cover: (Array.isArray(m.clouds) ? (m.clouds as Record<string, unknown>[]) : []).flatMap((c) => s(c.cover) ?? []), windFrom: n(m.wdir), windKt: n(m.wspd), tempC: n(m.temp) }];
+    }),
+  },
+};
+
 /** One upstream request per key for a short while, whoever asks. A no-op on workers.dev, where the edge cache is off. */
 async function cached(key: string, seconds: number, ctx: ExecutionContext, make: () => Promise<Response>): Promise<Response> {
-  const cache = caches.default, at = new Request(`https://cache.contrail.invalid/${key}`);
+  const cache = caches.default, at = new Request(`https://cache.keepsky.invalid/${key}`);
   const hit = await cache.match(at);
   if (hit) return new Response(hit.body, { status: hit.status, headers: { ...Object.fromEntries(hit.headers), "cache-control": "no-store" } });
   const r = await make();
@@ -64,15 +79,16 @@ function failure(status: number): Response {
 
 export async function handleLive(req: Request, env: Env, url: URL, ctx: ExecutionContext): Promise<Response> {
   if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-  const flights = FLIGHTS[env.FLIGHT_SOURCE ?? ""], planes = PLANES[env.PLANE_SOURCE ?? ""];
+  const flights = FLIGHTS[env.FLIGHT_SOURCE ?? ""], planes = PLANES[env.PLANE_SOURCE ?? ""], weather = WEATHER[env.WEATHER_SOURCE ?? ""];
   if (url.pathname === "/data/live/config") {
     return json({
       flights: flights ? { id: env.FLIGHT_SOURCE, name: flights.name, credit: flights.credit, needsKey: !(env.FLIGHT_SOURCE_KEY && env.LIVE_LIMIT) } : null,
       planes: planes ? { id: env.PLANE_SOURCE, name: planes.name, credit: planes.credit } : null,
+      weather: weather ? { id: env.WEATHER_SOURCE, name: weather.name, credit: weather.credit } : null,
     });
   }
   // Only pages that have opened a session, and only so often from one address: the source counts every request.
-  if (url.pathname.startsWith("/data/live/") && (flights || planes)) {
+  if (url.pathname.startsWith("/data/live/") && (flights || planes || weather)) {
     if (!readKey(req, url)) return json({ error: "no_session" }, 401);
     if (env.LIVE_LIMIT && !(await env.LIVE_LIMIT.limit({ key: req.headers.get("cf-connecting-ip") ?? "unknown" })).success) return json({ error: "busy" }, 429, { "retry-after": "60" });
   }
@@ -102,6 +118,19 @@ export async function handleLive(req: Request, env: Env, url: URL, ctx: Executio
       const r = await fetch(planes.url(lat, lon, 25), { signal: AbortSignal.timeout(8_000) }).catch(() => null);
       if (!r?.ok) return failure(r?.status === 429 ? 503 : (r?.status ?? 503));
       return json({ source: env.PLANE_SOURCE, planes: planes.read(await r.json(), Date.now() / 1000) });
+    });
+  }
+  if (url.pathname === "/data/live/weather") {
+    if (!weather) return json({ error: "off" }, 501);
+    const airports = (url.searchParams.get("airports") ?? "").split(",");
+    if (airports.length > 4 || !airports.every((a) => /^[A-Z][A-Z0-9]{3}$/.test(a))) return json({ error: "bad_request" }, 400);
+    const key = [...new Set(airports)].sort().join();
+    return cached(`weather/${key}`, 300, ctx, async () => {
+      const r = await fetch(weather.request(key), { signal: AbortSignal.timeout(8_000) }).catch(() => null);
+      // No report for any of them comes back empty, with no body.
+      if (r?.status === 204) return json({ source: env.WEATHER_SOURCE, reports: [] });
+      if (!r?.ok) return failure(r?.status === 404 ? 503 : (r?.status ?? 503));
+      return json({ source: env.WEATHER_SOURCE, reports: weather.read(await r.json().catch(() => [])) });
     });
   }
   return json({ error: "not_found" }, 404);
