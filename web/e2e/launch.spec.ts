@@ -120,8 +120,9 @@ test("a device that can't keep up gets the ordinary page, and the sign-up works 
 
 test("a shared link to one part opens at that part, with and without the motion", async ({ page, browser }) => {
   test.setTimeout(120_000);
+  // 60 px under the top, clear of the header; Safari rounds a page position its own way, so a pixel either side is fine.
   const top = (p: Page, id: string) => p.evaluate((i) => Math.round(document.getElementById(i)!.getBoundingClientRect().top), id);
-  const there = async (p: Page, id: string) => { await p.goto(`/early-access#${id}`); await expect(p.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 }); await expect.poll(() => top(p, id), { timeout: 15_000 }).toBe(60); await p.waitForTimeout(1500); expect(await top(p, id)).toBe(60); };
+  const there = async (p: Page, id: string) => { await p.goto(`/early-access#${id}`); await expect(p.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 }); const off = async () => Math.abs(await top(p, id) - 60); await expect.poll(off, { timeout: 15_000 }).toBeLessThan(3); await p.waitForTimeout(1500); expect(await off()).toBeLessThan(3); };
   // A slow device: the page drops its motion, and with it most of its height, after the browser has already gone to the part.
   const slow = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage();
   await slow.addInitScript(() => { const read = WebGL2RenderingContext.prototype.readPixels as (...a: unknown[]) => void; WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never; });
