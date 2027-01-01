@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
+import app.keepsky.core.i18n.tr
 import app.keepsky.core.model.Coord
 import app.keepsky.core.plane.Paint
 import app.keepsky.core.travel.CalendarEvent

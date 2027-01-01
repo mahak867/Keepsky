@@ -106,8 +106,8 @@ fun LeaveCard(f: Flight, now: Instant, state: FlightsState, flights: FlightsMode
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
             PillButton(tr("Directions to %@", Places.shortTarget(airport, f.departure.terminal)), { device.openMap(airport.coord, Places.destinationName(airport, f.departure.terminal)) }, icon = Icons.Rounded.Map)
-            // An alarm knows no date, so only for the next one that rings.
-            if (plan != null && !editing && plan.leaveAt > now && plan.leaveAt < now + Duration.ofHours(23)) PillButton(
+            // An alarm knows no date, so only when its time is still to come today or tonight.
+            if (plan != null && !editing && plan.leaveAt > now + Duration.ofMinutes(2) && plan.leaveAt < now + Duration.ofHours(23)) PillButton(
                 tr("Set an alarm"), { device.setAlarm(plan.leaveAt.atZone(ZoneId.systemDefault()).toLocalTime(), tr("Leave for %@", airport.code)) }, icon = Icons.Rounded.Alarm,
             )
             PillButton(tr("Trip planning"), { nav.open(Screen.TripPlanning) }, quiet = true)

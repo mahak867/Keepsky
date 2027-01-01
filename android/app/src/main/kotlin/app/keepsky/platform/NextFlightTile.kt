@@ -33,7 +33,19 @@ class NextFlightTile : TileService() {
         }
     }
 
-    override fun onStopListening() { work?.cancel() }
+    override fun onStopListening() {
+        work?.cancel()
+        // So that the next look, perhaps at a locked phone, doesn't begin with the last trip.
+        neutral()
+    }
+
+    private fun neutral() {
+        val tile = qsTile ?: return
+        tile.label = getString(R.string.widget_next)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) tile.subtitle = ""
+        tile.contentDescription = tile.label
+        tile.updateTile()
+    }
 
     private fun show(f: Flight?, now: Instant) {
         shown = f?.id
@@ -60,16 +72,13 @@ class NextFlightTile : TileService() {
     }
 
     override fun onClick() {
-        val to = opening(this, shown?.let(Screen::FlightDetail) ?: Screen.AddFlight)
-        if (isLocked) unlockAndRun { open(to) } else open(to)
+        val screen = shown?.let(Screen::FlightDetail) ?: Screen.AddFlight
+        if (isLocked) unlockAndRun { open(screen) } else open(screen)
     }
 
     @SuppressLint("StartActivityAndCollapseDeprecated")
-    private fun open(to: android.app.PendingIntent) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) startActivityAndCollapse(to) else {
-            to.send()
-            @Suppress("DEPRECATION", "MissingPermission")
-            runCatching { sendBroadcast(android.content.Intent(android.content.Intent.ACTION_CLOSE_SYSTEM_DIALOGS)) }
-        }
+    private fun open(screen: Screen) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) startActivityAndCollapse(opening(this, screen))
+        else @Suppress("DEPRECATION") startActivityAndCollapse(openingIntent(this, screen))
     }
 }

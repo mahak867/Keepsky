@@ -53,6 +53,15 @@ class AlertPolicyTest {
         val missed = said(late(200), late(140), Alert("f1", "BA 117 delayed", "Now later", AlertChannel.Time, Urgency.Urgent))!!
         assertEquals("BA 117 delayed", missed.title)
         assertEquals("Now later\nThis now lands after your next flight leaves New York", missed.body)
+        assertNull(said(late(5), late(200)))
+        assertEquals("Tight again after it was fine", "Your connection is at risk", said(late(140))!!.title)
+        sent.clear()
+        assertNull("Early warnings are off", said(late(140), settings = Settings(earlyWarnings = false)))
+        assertNull("Going elsewhere", said(late(140).copy(phase = FlightPhase.Diverted)))
+        val important = late(140).copy(alerts = AlertLevel.Important)
+        assertNull("Only the important ones", said(important))
+        val quiet = Alert("f1", "BA 117 took off", "", AlertChannel.Status, Urgency.Quiet)
+        assertEquals("Not in silence", Urgency.Normal, said(important, alert = quiet)!!.urgency)
         // The onward flight now leaves earlier.
         sent.clear()
         val sooner = onward.copy(departure = onward.departure.copy(revised = T0 + hours(9)))

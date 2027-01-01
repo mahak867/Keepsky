@@ -1,7 +1,9 @@
 package app.keepsky.platform
 
 import android.app.ActivityManager
+import android.content.ComponentCallbacks2
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
@@ -18,7 +20,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** The satellite pictures of the Earth, from the app itself. About 50 MB while they are in use, so not for every phone. */
-class PhoneEarth(private val context: Context) : EarthSource {
+class PhoneEarth(private val context: Context) : EarthSource, ComponentCallbacks2 {
     override var pictures by mutableStateOf<EarthPictures?>(null)
         private set
     private val loading = Mutex()
@@ -41,6 +43,14 @@ class PhoneEarth(private val context: Context) : EarthSource {
             }
         }
     }
+
+    override fun release() { pictures = null }
+
+    init { context.applicationContext.registerComponentCallbacks(this) }
+
+    override fun onTrimMemory(level: Int) { if (level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) release() }
+    override fun onConfigurationChanged(newConfig: Configuration) = Unit
+    @Deprecated("Android asks for it all the same") override fun onLowMemory() = release()
 
     private fun read(id: Int): Bitmap = checkNotNull(BitmapFactory.decodeResource(context.resources, id, BitmapFactory.Options().apply { inScaled = false }))
 }

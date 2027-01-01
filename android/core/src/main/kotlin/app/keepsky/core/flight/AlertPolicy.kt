@@ -107,23 +107,29 @@ object AlertPolicy {
      * it. Our own estimate, rated as on the flight's page; said once for each step for the worse.
      */
     fun withConnection(alert: Alert?, flight: Flight, previous: Flight, flights: List<Flight>, settings: Settings, lastSent: MutableMap<String, String>, now: Instant): Alert? {
-        if (flight.isSample || flight.isFriend || !settings.alertsOn || flight.alerts == AlertLevel.Off || flight.phase == FlightPhase.Cancelled) return alert
-        val (tight, leaves) = flights.filter { it.id != flight.id && !it.isSample && !it.isFriend && it.phase != FlightPhase.Cancelled }.firstNotNullOfOrNull { other ->
+        if (flight.isSample || flight.isFriend || !settings.alertsOn || !settings.earlyWarnings || flight.alerts == AlertLevel.Off || isOff(flight)) return alert
+        val key = "${flight.id}|Connection"
+        val (tight, leaves) = flights.filter { it.id != flight.id && !it.isSample && !it.isFriend && !isOff(it) }.mapNotNull { other ->
             val before = flight.departure.scheduled < other.departure.scheduled
             fun change(f: Flight) = if (before) Connection.between(f, other, settings.citizenship) else Connection.between(other, f, settings.citizenship)
             val next = change(flight)
             val last = change(previous)
-            val worse = next != null && next.tight && (last == null || !last.tight || next.minutes < 0 && last.minutes >= 0)
-            if (worse) next!! to (if (before) other else flight) else null
+            next?.let { Triple(it, last, if (before) other else flight) }
+        }.minByOrNull { it.first.minutes }?.let { (next, last, leaves) ->
+            // Good again: should it get worse once more, that is news.
+            if (!next.tight) lastSent.remove(key) else if (next.minutes >= 0 && lastSent[key] == "missed") lastSent[key] = "tight"
+            (next to leaves).takeIf { next.tight && (last == null || !last.tight || next.minutes < 0 && last.minutes >= 0) }
         } ?: return alert
         if (FlightClock.phase(leaves, now).hasDeparted || leaves.departure.best <= now) return alert
-        val key = "${flight.id}|Connection"
         val fact = if (tight.minutes < 0) "missed" else "tight"
-        if (lastSent[key] == fact) return alert
+        // A flight set to the important alerts only gets the words with one of those.
+        if (lastSent[key] == fact || alert == null && flight.alerts != AlertLevel.All) return alert
         lastSent[key] = fact
-        return alert?.copy(body = listOf(alert.body, tight.text).filter { it.isNotBlank() }.joinToString("\n"))
+        return alert?.copy(body = listOf(alert.body, tight.text).filter { it.isNotBlank() }.joinToString("\n"), urgency = maxOf(alert.urgency, Urgency.Normal))
             ?: Alert(flight.id, tr("Your connection is at risk"), tight.text, AlertChannel.Early, Urgency.Normal)
     }
+
+    private fun isOff(f: Flight) = f.phase == FlightPhase.Cancelled || f.phase == FlightPhase.Diverted
 
     /** Gate and terminal changes within two hours of leaving, and delays of 30 minutes or more within six, can't wait. */
     fun urgency(kind: EventKind, f: Flight, now: Instant): Urgency {

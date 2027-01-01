@@ -58,6 +58,8 @@ interface EarthSource {
     /** Null until [load] is through. */
     val pictures: EarthPictures?
     suspend fun load()
+    /** Lets go of the pictures, which take a lot of room, until they are wanted again. */
+    fun release() {}
 }
 
 val LocalEarthSource = staticCompositionLocalOf<EarthSource?> { null }
@@ -65,8 +67,11 @@ val LocalEarthSource = staticCompositionLocalOf<EarthSource?> { null }
 /** Gives every globe inside it the satellite pictures while [on]. */
 @Composable
 fun WithEarth(on: Boolean, content: @Composable () -> Unit) {
-    val source = LocalEarthSource.current?.takeIf { on && it.supported }
-    LaunchedEffect(source) { source?.load() }
+    val all = LocalEarthSource.current
+    val source = all?.takeIf { on && it.supported }
+    // Again when the phone took them back while the app was away.
+    LaunchedEffect(source, source?.pictures == null) { source?.load() }
+    LaunchedEffect(on) { if (!on) all?.release() }
     CompositionLocalProvider(LocalEarth provides source?.pictures, content = content)
 }
 

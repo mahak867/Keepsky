@@ -93,7 +93,12 @@ class PlaneStudio(private val shape: PlaneShape, pictures: List<Paint?>, tail: I
         val eye = Eye(cy, cz, -cz / long, dy / long, height / 2f / half, width / 2f, height / 2f)
 
         val pixels = width * height
-        if (depth.size != pixels) { depth = FloatArray(pixels); seen = IntArray(pixels); mirrorDepth = FloatArray(pixels); mirrorSeen = IntArray(pixels) }
+        if (depth.size != pixels) {
+            // All of them or none, should the memory run out halfway.
+            rest()
+            val a1 = FloatArray(pixels); val a2 = IntArray(pixels); val a3 = FloatArray(pixels); val a4 = IntArray(pixels)
+            depth = a1; seen = a2; mirrorDepth = a3; mirrorSeen = a4
+        }
         seen.fill(0); depth.fill(0f); mirrorSeen.fill(0); mirrorDepth.fill(0f)
         project(eye, true); raster(width, height, mirrorDepth, mirrorSeen)
         project(eye, false); raster(width, height, depth, seen)
@@ -120,6 +125,9 @@ class PlaneStudio(private val shape: PlaneShape, pictures: List<Paint?>, tail: I
             }
         }
     }
+
+    /** Lets go of the work sheets, which are large, until the next picture. */
+    fun rest() { depth = FloatArray(0); seen = IntArray(0); mirrorDepth = FloatArray(0); mirrorSeen = IntArray(0) }
 
     /** Where the camera is and which way it looks: along (0, [sin], [cos]), with up at right angles to that. */
     private class Eye(val y: Float, val z: Float, val cos: Float, val sin: Float, val zoom: Float, val mx: Float, val my: Float)

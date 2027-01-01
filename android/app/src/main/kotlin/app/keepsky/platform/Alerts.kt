@@ -27,15 +27,16 @@ import app.keepsky.ui.nav.Screen
 import java.time.Instant
 
 /** Opens the app at [screen]. Notifications and widgets share it. */
-internal fun opening(context: Context, screen: Screen): PendingIntent {
-    val intent = Intent(context, MainActivity::class.java)
+internal fun opening(context: Context, screen: Screen): PendingIntent =
+    PendingIntent.getActivity(context, 0, openingIntent(context, screen), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+internal fun openingIntent(context: Context, screen: Screen): Intent =
+    Intent(context, MainActivity::class.java)
         .setAction(Intent.ACTION_VIEW)
         // Android tells pending intents apart by their address, not by their extras.
         .setData(Uri.fromParts("keepsky", screen.key, null))
         .putExtra(Alerts.EXTRA_OPEN, screen.key)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-    return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-}
 
 /** Puts notifications on the phone. What to say, and when, is decided in the core. */
 class Alerts(private val context: Context) {

@@ -68,7 +68,8 @@ private val settle = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 private const val ASPECT = 1.6f
 /** As wide as a picture gets while the plane turns: sharp enough on the move, and quick to draw. */
 private const val MOVING = 480
-private const val STILL = 1080
+/** A fine picture is worked out at twice its size; phones that give an app little memory get a smaller one. */
+private val STILL = if (Runtime.getRuntime().maxMemory() >= 250L shl 20) 960 else 560
 
 /** The plane itself, to turn with a finger: soft lamps, and a floor that mirrors it a little. [type] has a model of its own. */
 @Composable
@@ -83,6 +84,7 @@ fun PlaneStage(type: String, name: String, airline: String, modifier: Modifier =
     var touched by rememberSaveable { mutableStateOf(false) }
     val drawing = remember { Mutex() }
 
+    var failed by remember(type, airline, dark) { mutableStateOf(false) }
     val studio by produceState<PlaneStudio?>(null, type, airline, dark) {
         value = withContext(Dispatchers.Default) {
             // Without the paint there would be a plane with no windows; then the facts above have to do.
@@ -95,7 +97,9 @@ fun PlaneStage(type: String, name: String, airline: String, modifier: Modifier =
                 null
             }
         }
+        if (value == null) failed = true
     }
+    if (failed) return
 
     BoxWithConstraints(
         modifier.fillMaxWidth().heightIn(max = 380.dp).aspectRatio(ASPECT, matchHeightConstraintsFirst = false).clip(Corner.inner).background(if (dark) Color(0xFF111318) else Color(0xFFE7ECF3))
@@ -137,10 +141,14 @@ fun PlaneStage(type: String, name: String, airline: String, modifier: Modifier =
                         val h = (width * high.toFloat() / wide).roundToInt().coerceAtLeast(1)
                         val k = if (smooth) 2 else 1
                         val at = IntArray(width * h * k * k)
-                        if (!s.draw(width * k, h * k, turn.value, tip, at) { job.isActive }) return@withLock null
+                        val whole = s.draw(width * k, h * k, turn.value, tip, at) { job.isActive }
+                        if (smooth) s.rest()
+                        if (!whole) return@withLock null
                         val out = if (smooth) IntArray(width * h).also { PlaneStudio.halve(at, width * 2, h * 2, it) } else at
                         device.picture(out, width, h)
                     } catch (_: OutOfMemoryError) {
+                        s.rest()
+                        if (picture == null) failed = true
                         null
                     }
                 }
