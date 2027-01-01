@@ -21,7 +21,7 @@ export function json(body: unknown, status = 200, extra: Record<string, string> 
 }
 
 export function errorResponse(e: HttpError): Response {
-  const extra: Record<string, string> = e.status === 429 ? { "retry-after": String(Math.max(1, Math.ceil(e.retryAfter ?? 60))) } : {};
+  const extra: Record<string, string> = e.status === 429 || e.retryAfter !== undefined ? { "retry-after": String(Math.max(1, Math.ceil(e.retryAfter ?? 60))) } : {};
   return json({ error: e.code }, e.status, extra);
 }
 

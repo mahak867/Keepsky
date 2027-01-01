@@ -12,6 +12,7 @@ import { handleMod } from "./modqueue";
 import { deleteShare, handleShareRead, putShare, putShareCard } from "./share";
 import { bearerMatches, handlePhotoRead, handleSocial, socialFeatures } from "./social";
 import { activityFeatures, afterSocialRequest } from "./activity";
+import { handleLookup, lookupsOn } from "./lookup";
 
 /** Largest sync document (base64 of the sealed JSON). */
 export const MAX_BLOB = 1_000_000;
@@ -26,6 +27,8 @@ export function features(env: Env) {
     watch: Boolean(env.AERODATABOX_KEY || env.KEY_WRAP_SECRET),
     // The server has no key of its own: a device must share its AeroDataBox key for checks to run.
     watchNeedsKey: !env.AERODATABOX_KEY && Boolean(env.KEY_WRAP_SECRET),
+    // Flight lookups with the server's own key (src/lookup.ts).
+    lookup: lookupsOn(env),
     email: Boolean(domain),
     // Live pages (/s/<id>): always on, no setup.
     share: true,
@@ -81,6 +84,7 @@ export async function handleFetch(req: Request, env: Env, ctx?: ExecutionContext
       [env.IP_LIMITER, `ip:${clientIP(req)}`, lim.ipPerMinute],
       [env.KEY_LIMITER, `id:${id}`, lim.keyPerMinute],
     ]);
+    if (url.pathname.startsWith("/v1/lookup/")) return await handleLookup(req, env, url, id, now);
     if (url.pathname.startsWith("/v1/social/")) return afterSocialRequest(env, req, ctx, await handleSocial(req, env, url, id, clientIP(req), now, ctx));
     const card = /^\/v1\/share\/([^/]+)\/card$/.exec(url.pathname);
     if (card) {
