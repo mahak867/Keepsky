@@ -79,7 +79,7 @@ jobs:
       - run: npm run build
       - env:
           TESTS: ${{ inputs.tests }}
-        run: npx playwright test $TESTS --project=chromium --project=webkit --project=firefox --project=iphone-webkit --project=android-chromium
+        run: npx playwright test e2e/launch.spec.ts -g "the film" --retries=0 --project=chromium --project=webkit --project=firefox --project=iphone-webkit --project=android-chromium
 
   screens:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'web-screens') && contains(github.event.pull_request.labels.*.name, 'web-screens'))

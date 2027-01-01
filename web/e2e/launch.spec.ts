@@ -184,7 +184,9 @@ test("the film: one shape, only when it is in view, with a pause, and never by i
   // Some test browsers have no player for either kind of film; then the still stays and the button goes.
   const plays = await expect(button).toHaveAccessibleName("Pause the film", { timeout: 10_000 }).then(() => true, () => false);
   // The press goes straight to the button: a scroll to reach it first would take the film out of view, which pauses it by itself.
-  if (plays) { await button.dispatchEvent("click"); await expect(button).toHaveAccessibleName("Play the film"); expect(await box.locator("video").evaluate((v: HTMLVideoElement) => v.paused && v.muted)).toBe(true); }
+  page.on("console", (m) => console.log("PAGE", m.text()));
+  await page.evaluate(() => { const v = document.querySelector("#film-box video") as HTMLVideoElement; for (const e of ["play","pause","playing","waiting","ended","emptied","error","abort","stalled"]) v?.addEventListener(e, () => console.log("ev", e, v.paused, v.currentTime.toFixed(2), v.readyState)); document.querySelector("#film .film-bar button")!.addEventListener("click", () => console.log("click", document.querySelectorAll("#film-box video").length)); console.log("before", document.querySelectorAll("#film-box video").length, v?.paused, v?.currentSrc); });
+  if (plays) { await button.dispatchEvent("click"); await page.waitForTimeout(1500); await page.evaluate(() => { const vs = [...document.querySelectorAll("video")] as HTMLVideoElement[]; console.log("after", JSON.stringify(vs.map((v) => [v.paused, v.currentTime, v.readyState, v.currentSrc, v.parentElement?.id]))); }); await expect(button).toHaveAccessibleName("Play the film"); expect(await box.locator("video").evaluate((v: HTMLVideoElement) => v.paused && v.muted)).toBe(true); }
   await expect(box.locator("img")).toBeVisible();
   asked.length = 0; await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/early-access"); await box.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(2000);
   expect(asked).toEqual([]); await expect(button).toHaveAccessibleName("Play the film");
