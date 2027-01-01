@@ -244,9 +244,9 @@ private fun FlightList(
 
         val trips = Trip.all(state.flights, state.settings.trips).filter { it.legs.size > 1 && !it.isPast(now) }
         if (trips.isNotEmpty()) item(key = "trips") { TripRows(trips.take(3), Modifier.padding(top = Space.m)) { nav.open(Screen.Trip(it.id)) } }
-        item(key = "airports") { AirportsRow(state, now, Modifier.padding(top = Space.m)) { nav.open(Screen.Airports) } }
 
         for (day in home.days) flightGroup(day.key, day.title, day.flights, now, actions, known, selected, home.connections)
+        item(key = "airports") { AirportsRow(state, now, Modifier.padding(top = Space.m)) { nav.open(Screen.Airports) } }
         friends(state, now, actions, known, selected, nav)
         if (home.past.isNotEmpty()) {
             val shown = if (allPast) home.past else home.past.take(PAST_SHOWN)

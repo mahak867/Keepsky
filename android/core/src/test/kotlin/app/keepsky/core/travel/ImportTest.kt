@@ -56,6 +56,14 @@ class ImportTest {
     }
 
     /** The words that tools/update_proof.py shares with the app on an emulator. */
+    @Test fun theTimeYouLandIsReadToo() {
+        fun lands(text: String) = parser.text(text).single().let { c -> c.arrives?.atZone(c.to!!.zone)?.toLocalDateTime()?.toString() }
+        assertEquals("2027-03-14T14:20", lands("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20"))
+        assertEquals("the next day, which mails often leave out", "2027-03-22T06:10", lands("BA 178 JFK to LHR Sun 21 Mar 2027, 18:30\nArrival: 06:10"))
+        assertEquals("nobody flies there in no time", null, lands("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 06:00"))
+        assertEquals(null, lands("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25"))
+    }
+
     @Test fun oneLineEachIsEnough() = assertEquals(
         listOf("BA 117 LHR-JFK 2027-03-14", "BA 178 JFK-LHR 2027-03-21"),
         parser.text("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20\nBA 178 JFK to LHR Sun 21 Mar 2027, 08:00 Arrives 19:55").map { it.route() },

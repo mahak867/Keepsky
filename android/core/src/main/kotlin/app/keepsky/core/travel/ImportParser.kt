@@ -3,6 +3,7 @@ package app.keepsky.core.travel
 import app.keepsky.core.data.AirlineDirectory
 import app.keepsky.core.data.AirportDatabase
 import app.keepsky.core.flight.FlightNumber
+import app.keepsky.core.geo.GeoMath
 import app.keepsky.core.model.Airport
 import java.time.Duration
 import java.time.Instant
@@ -14,6 +15,7 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.util.Locale
+import kotlin.math.abs
 
 /** A flight read from something handed to the app, for the person to look at. It is in no list until they add it. */
 data class ImportCandidate(
@@ -74,14 +76,25 @@ class ImportParser(private val airports: AirportDatabase, private val today: Loc
                 if (!seen.add("$number|${found?.day}") || out.size >= MAX_FLIGHTS) continue
                 val from = route.firstOrNull()
                 val time = found?.time ?: around.firstNotNullOfOrNull(DateFinder::departureIn)
+                val to = route.getOrNull(1)
+                val departs = if (found != null && time != null && from != null) found.day.atTime(time).atZone(from.zone).toInstant() else null
                 out += ImportCandidate(
-                    number, found?.day, from, route.getOrNull(1),
-                    departs = if (found != null && time != null && from != null) found.day.atTime(time).atZone(from.zone).toInstant() else null,
+                    number, found?.day, from, to, departs = departs,
+                    arrives = if (departs != null && to != null) around.firstNotNullOfOrNull(DateFinder::arrivalIn)?.let { landing(departs, from!!, to, it) } else null,
                     seat = around.firstNotNullOfOrNull { seat.find(it)?.groupValues?.get(1)?.uppercase() }, bookingCode = booking, source = source,
                 )
             }
         }
         return out
+    }
+
+    /** Mails give the clock where you land, and often no day: the day that fits the distance, or null when none does. */
+    private fun landing(departs: Instant, from: Airport, to: Airport, clock: LocalTime): Instant? {
+        val typical = GeoMath.typicalBlockMinutes(GeoMath.distanceKm(from.coord, to.coord)).toLong()
+        val day = departs.atZone(to.zone).toLocalDate()
+        return (-1L..2L).map { day.plusDays(it).atTime(clock).atZone(to.zone).toInstant() }
+            .minBy { abs(Duration.between(departs, it).toMinutes() - typical) }
+            .takeIf { it > departs && abs(Duration.between(departs, it).toMinutes() - typical) <= 180 }
     }
 
     private fun flightNumbers(line: String): List<FlightNumber.Parts> = flightNumber.findAll(line).mapNotNull { m ->
