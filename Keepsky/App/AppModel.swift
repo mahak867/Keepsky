@@ -38,6 +38,8 @@ final class AppModel: ObservableObject {
     @Published var histories: [UUID: [Flight]] = [:]
     /// Set by the Keepsky Focus filter (hide friends' flights, silence their alerts).
     @Published var focusFilter = FocusFilterState.load()
+    /// False until the FAA's list has been read, so that no answer is never shown as "no delays".
+    @Published private(set) var faaLoaded = false
     private var faaFetchedAt: Date?
     private var weatherFetchedAt: [String: Date] = [:]
     private var statsFetchedAt: [String: Date] = [:]
@@ -268,7 +270,9 @@ final class AppModel: ObservableObject {
         }
         await batchingSaves {
             if settings.useFAA, faaFetchedAt.map({ now.timeIntervalSince($0) > 600 }) ?? true {
-                faaPrograms = await FAAStatus.current()
+                let programs = await FAAStatus.current()
+                faaLoaded = programs != nil
+                faaPrograms = programs ?? []
                 faaFetchedAt = now
             }
             for f in due { await refresh(id: f.id, force: true) }

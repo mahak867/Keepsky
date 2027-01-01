@@ -38,6 +38,7 @@ struct AirportsView: View {
     @State private var mapSelection: AirportRef?
     @State private var searching = false
     @State private var lastUpdated: Date?
+    @Environment(\.shell) private var shell
     @AppStorage("airports.viewMode") private var mode: ViewMode = .list
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -105,7 +106,7 @@ struct AirportsView: View {
             } header: { Text("Status map").accessibilityAddTraits(.isHeader) } footer: {
                 let legend = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 12))
                 legend {
-                    ForEach([AirportCondition.normal, .delays, .disrupted], id: \.label) { c in
+                    ForEach([AirportCondition.normal, .delays, .disrupted] + (pins.contains { condition($0) == .noData } ? [.noData] : []), id: \.label) { c in
                         Label(c.label, systemImage: c.symbol).foregroundStyle(c.color)
                     }
                 }
@@ -142,12 +143,14 @@ struct AirportsView: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16).padding(.vertical, 8)
-                .background(Theme.ground)
+                // Not up under the title bar: there it would hide the title and the search field.
+                .background(Theme.ground, ignoresSafeAreaEdges: [])
                 .sensoryFeedback(.selection, trigger: mode)
             }
         }
         .navigationTitle("Airports")
-        .searchable(text: $query, isPresented: $searching, prompt: "Search by code, city or name")
+        .navigationBarTitleDisplayMode(shell.isShell ? .inline : .automatic)
+        .searchable(text: $query, isPresented: $searching, placement: shell.isShell ? .navigationBarDrawer(displayMode: .always) : .automatic, prompt: "Search by code, city or name")
         .autocorrectionDisabled()
         .navigationDestination(item: $mapSelection) { AirportDetailView(airport: $0) }
     }
@@ -186,7 +189,9 @@ struct AirportsView: View {
                     }
                 }
                 Section {
-                    if model.faaPrograms.isEmpty {
+                    if !model.faaLoaded {
+                        Text("No data yet").foregroundStyle(Theme.muted).font(.subheadline)
+                    } else if model.faaPrograms.isEmpty {
                         Label("No ground stops or delay programs right now", systemImage: "checkmark.circle").foregroundStyle(Theme.ok).font(.subheadline)
                     }
                     ForEach(model.faaPrograms) { p in

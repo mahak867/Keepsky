@@ -116657,6 +116657,46 @@
           }
         }
       }
+    },
+    "Worked out from the flight's times and the direct route, not measured." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculado con los horarios del vuelo y la ruta directa, no medido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculé d'après les horaires du vol et la route directe, non mesuré."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus den Flugzeiten und der direkten Strecke berechnet, nicht gemessen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトの時刻と直行ルートから計算した値で、実測値ではありません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उड़ान के समय और सीधे मार्ग से निकाला गया, मापा हुआ नहीं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "根据航班时间和直飞航线推算，并非实测。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -323,7 +323,7 @@ struct FlightsView: View {
     private var demoRow: some View {
         HStack(alignment: .top, spacing: 12) {
             if model.provider.isDemo { DemoBadge() } else { Image(systemName: "clock").foregroundStyle(Theme.muted).accessibilityHidden(true) }
-            Text("These are the times you added.")
+            Text(model.provider.isDemo ? String(localized: "Sample trip. These flights are made up so you can look around.") : String(localized: "These are the times you added."))
                 .font(.footnote).foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
