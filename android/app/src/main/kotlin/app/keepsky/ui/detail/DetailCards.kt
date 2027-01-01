@@ -93,7 +93,7 @@ import app.keepsky.ui.theme.Space
 import java.time.Duration
 import java.time.Instant
 
-private val bigText: Boolean @Composable get() = LocalDensity.current.fontScale >= 1.4f
+internal val bigText: Boolean @Composable get() = LocalDensity.current.fontScale >= 1.4f
 
 /** Two or three facts side by side, or under each other when the letters are large. */
 @Composable

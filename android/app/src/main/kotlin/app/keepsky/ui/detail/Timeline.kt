@@ -158,14 +158,20 @@ private fun Step(m: Moment, first: Boolean, last: Boolean, here: Boolean, part: 
             }
         }
         Row(Modifier.weight(1f).padding(bottom = if (last) 0.dp else if (m.inTheAir) 30.dp else 18.dp), horizontalArrangement = Arrangement.spacedBy(Space.m)) {
+            // Huge letters need the whole line, so the time goes under the words.
+            val big = bigText
+            val hour: @Composable () -> Unit = {
+                Column(horizontalAlignment = if (big) Alignment.Start else Alignment.End) {
+                    if (time != null) Text(time, style = Keepsky.type.small, color = if (m.late) c.warn else if (m.done && !here) c.muted else c.ink, maxLines = 1)
+                    if (m.sure != null) Text(m.sure, style = MaterialTheme.typography.bodySmall, color = c.muted)
+                }
+            }
             Column(Modifier.weight(1f)) {
                 Text(m.label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (here) FontWeight.SemiBold else FontWeight.Normal), color = if (m.done && !here) c.muted else c.ink)
                 if (m.detail != null) Text(m.detail, style = MaterialTheme.typography.bodySmall, color = c.muted)
+                if (big) hour()
             }
-            Column(horizontalAlignment = Alignment.End) {
-                if (time != null) Text(time, style = Keepsky.type.small, color = if (m.late) c.warn else if (m.done && !here) c.muted else c.ink, maxLines = 1)
-                if (m.sure != null) Text(m.sure, style = MaterialTheme.typography.bodySmall, color = c.muted)
-            }
+            if (!big) hour()
         }
     }
 }
