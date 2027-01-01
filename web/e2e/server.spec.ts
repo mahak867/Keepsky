@@ -163,8 +163,9 @@ test("two people connect with a link, compare after both say yes, and stop", asy
 });
 
 test("pages ask Cloudflare not to add anything to them, and other files keep their own caching", async ({ request }) => {
-  for (const path of ["/", "/early-access", "/early-access-list", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
+  for (const path of ["/", "/early-access", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
     expect((await request.get(path)).headers()["cache-control"], path).toBe("public, max-age=0, must-revalidate, no-transform");
+  for (const path of ["/owner", "/early-access-list"]) expect((await request.get(path)).headers()["cache-control"], path).toBe("no-store, no-transform");
   const script = (await (await request.get("/")).text()).match(/\/assets\/[^"]+\.js/)![0];
   expect((await request.get(script)).headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
 });
