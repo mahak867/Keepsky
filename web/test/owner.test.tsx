@@ -10,7 +10,7 @@ import { toCsv } from "../src/owner/SignUps";
 const LIST = "sample-list-key-0123456789abcdefghij", MOD = "sample-mod-key-0123456789abcdefghijk";
 const now = Date.now(), who = (id: string, displayName: string, suspended = false) => ({ id, displayName, suspended });
 const why = (reason: string, note: string | null = null) => ({ reason, note, createdAt: now - 60_000 });
-const people = (n: number) => Array.from({ length: n }, (_, i) => ({ email: `person${i + 1}@example.com`, plan: i ? "free" : "premium", price: i ? null : "mid", currency: i ? null : "INR", joinedAt: 1_798_000_000 - i }));
+const people = (n: number) => Array.from({ length: n }, (_, i) => ({ email: `person${i + 1}@example.com`, plan: i ? "free" : "premium", price: i ? null : "mid", currency: i ? null : "INR", joinedAt: 1_798_000_000 - i, ...(i ? {} : { use: "maybe", chip: "monthly" }) }));
 const queue = () => ({
   posts: [
     { id: "p1", author: who("a1", "Sample Sam"), caption: '<img src=x onerror="alert(1)"> hello', hasPhoto: true, flight: "VL 12 MAA-LHR", heldBecause: "reports", createdAt: now - 7_200_000, reports: [why("spam", "<b>note</b>"), why("other")] },
@@ -25,7 +25,7 @@ let asked: Ask[], keys: { list: string | null; mod: string | null }, answers: Re
 
 beforeEach(() => {
   asked = []; keys = { list: LIST, mod: MOD }; made = []; revoked = [];
-  answers = { "/v1/early/list": () => ({ body: { count: 2, plans: { free: 2, premium: 0 }, answers: [{ price: "mid", currency: "INR", people: 1 }, { price: null, currency: null, people: 1 }], people: people(2) } }), "/v1/mod/queue": () => ({ body: queue() }) };
+  answers = { "/v1/early/list": () => ({ body: { count: 2, plans: { free: 2, premium: 0 }, uses: { yes: 0, maybe: 1, curious: 0 }, chips: { once: 0, monthly: 1 }, answers: [{ price: "mid", currency: "INR", people: 1 }, { price: null, currency: null, people: 1 }], people: people(2) } }), "/v1/mod/queue": () => ({ body: queue() }) };
   vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit = {}) => {
     const path = url.split("?")[0]!, ask: Ask = { path: url, init, auth: new Headers(init.headers).get("authorization"), body: init.body ? JSON.parse(String(init.body)) : undefined };
     asked.push(ask);
@@ -71,6 +71,8 @@ describe("the key", () => {
   it("opens the part it fits, and the other with a key of its own", async () => {
     await open();
     expect(screen.getByText("2").parentElement!.textContent).toBe("2 people want early access");
+    expect(screen.getByText(/^Would use it:/).textContent).toBe("Would use it: 0 yes, 1 maybe, 0 just curious. Would chip in: 0 once, 1 every month.");
+    expect(screen.getByText("person1@example.com").closest("li")!.textContent).toContain("Chips in every month");
     expect(screen.getByRole("link", { name: "Reports need their own key" })).toBeTruthy();
     await type("Your reports key", "wrong", "Open the reports");
     expect(screen.getByRole("alert").textContent).toBe("That key isn't right.");
@@ -125,7 +127,7 @@ describe("sign-ups", () => {
     expect(screen.queryByText("person21@example.com")).toBeNull();
     await press("Show all 23");
     expect(screen.getByText("person23@example.com")).toBeTruthy();
-    expect(toCsv(people(2)).split("\r\n")).toEqual(["Email,Version,Would pay a month,Joined", 'person1@example.com,Early Premium,"₹100 to ₹250",2026-12-23T04:26:40.000Z', 'person2@example.com,Free,"Didn\'t say",2026-12-23T04:26:39.000Z']);
+    expect(toCsv(people(2)).split("\r\n")).toEqual(["Email,Version,Would pay a month,Would use it,Would chip in,Joined", 'person1@example.com,Early Premium,"₹100 to ₹250",Maybe,Every month,2026-12-23T04:26:40.000Z', 'person2@example.com,Free,"Didn\'t say",,,2026-12-23T04:26:39.000Z']);
   });
   it("says when nobody has joined", async () => {
     answers["/v1/early/list"] = () => ({ body: { count: 0, plans: { free: 0, premium: 0 }, answers: [], people: [] } });

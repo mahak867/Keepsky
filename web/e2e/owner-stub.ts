@@ -18,11 +18,12 @@ export function sampleQueue(now: number) {
   };
 }
 export function sampleSignUps(shown = 24) {
-  const people = Array.from({ length: shown }, (_, i) => ({ email: `person${i + 1}@example.com`, plan: i % 3 ? "free" : "premium", price: ["mid", "low", null, "free"][i % 4], currency: i % 4 < 2 ? (i % 3 ? "INR" : "USD") : null, joinedAt: 1_798_000_000 - i * 5400 }));
+  const people = Array.from({ length: shown }, (_, i) => ({ email: `person${i + 1}@example.com`, plan: i % 3 ? "free" : "premium", price: ["mid", "low", null, "free"][i % 4], currency: i % 4 < 2 ? (i % 3 ? "INR" : "USD") : null, use: ["yes", "maybe", null, "yes", "curious"][i % 5], chip: ["monthly", null, null, "once"][i % 4], joinedAt: 1_798_000_000 - i * 5400 }));
   const kinds = [...new Set(people.map((p) => `${p.price}|${p.currency}`))].map((k) => people.filter((p) => `${p.price}|${p.currency}` === k));
   const answers = kinds.map((g) => ({ price: g[0]!.price, currency: g[0]!.currency, people: g.length }));
   const premium = people.filter((p) => p.plan === "premium").length;
-  return { count: shown, plans: { free: shown - premium, premium }, answers, people };
+  const tally = (key: "use" | "chip", kinds: string[]) => Object.fromEntries(kinds.map((k) => [k, people.filter((p) => p[key] === k).length]));
+  return { count: shown, plans: { free: shown - premium, premium }, uses: tally("use", ["yes", "maybe", "curious"]), chips: tally("chip", ["once", "monthly"]), answers, people };
 }
 
 /** A small picture made in the browser itself, as JPEG bytes. */

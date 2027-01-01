@@ -2,8 +2,8 @@
 // follows no redirect to anywhere else.
 import { ApiError, call, sayWhy } from "../early/api";
 
-export interface SignUp { email: string; plan: string; price: string | null; currency: string | null; joinedAt: number }
-export interface SignUps { count: number; plans: { free: number; premium: number }; answers: { price: string | null; currency: string | null; people: number }[]; people: SignUp[] }
+export interface SignUp { email: string; plan: string; price: string | null; currency: string | null; use?: string | null; chip?: string | null; joinedAt: number }
+export interface SignUps { count: number; plans: { free: number; premium: number }; uses?: Record<string, number>; chips?: Record<string, number>; answers: { price: string | null; currency: string | null; people: number }[]; people: SignUp[] }
 export interface Report { reason: string; note: string | null; createdAt: number }
 export interface Author { id: string; displayName: string; suspended: boolean }
 export interface HeldPost { id: string; author: Author; caption: string; hasPhoto: boolean; flight: string | null; heldBecause: string | null; createdAt: number; reports: Report[] }

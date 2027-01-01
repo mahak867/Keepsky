@@ -1,6 +1,14 @@
 # Keepsky
 
-Keepsky is a free, original flight tracker for iPhone, iPad and Apple Watch. There is no account, no sign-up and no server of ours: it works on any device you own. It is inspired by the category of premium flight trackers, but has its own name and design.
+Keepsky keeps every flight you take: a tracker for the day you fly, and a passport of everywhere you've been. It has its own name and design.
+
+**Where it runs today.** The web app is live at [keepsky.mahakf.xyz](https://keepsky.mahakf.xyz), free, in any browser. The iPhone, iPad, Apple Watch and Mac apps are built and tested here but not in the App Store yet; Android has a first version and is paused.
+
+**What works now:** adding flights by hand or from a booking email, the satellite Earth with day and night and the detailed map, the sky view, Passport with the year card, the flight feed with profiles, friends and comparing how far you've flown (with a name you pick, no email), and sharing a flight as a picture and a link. Your flights stay on your device unless you switch on sync.
+
+**Not on yet:** live flight data. Finding a flight by its number, live planes on the map, and gate, delay and boarding alerts need a paid data feed that isn't switched on; a self-hosted server can use your own data key. The [coming soon list](https://keepsky.mahakf.xyz/early-access#coming-soon) says what's next. Many features below are written for the day that data is on.
+
+Keepsky is source-available, not open source: see [LICENSE](LICENSE).
 
 ## Features
 

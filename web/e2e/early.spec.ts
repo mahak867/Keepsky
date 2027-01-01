@@ -1,6 +1,6 @@
 // The launch page's sign-up against the real server: joining, the price question, the owner's list and removing an email.
 import { expect, test, type Page } from "@playwright/test";
-import { EARLY_OFF, NAME } from "../src/early/brand";
+import { EARLY_OFF, FUND_URL, NAME } from "../src/early/brand";
 
 const KEY = "browser-tests-only-browser-tests-only";
 async function openForm(page: Page): Promise<void> {
@@ -14,6 +14,7 @@ test("someone joins, says what they'd pay, shows up in the owner's list and remo
   await page.goto("/early-access");
   await openForm(page);
   await page.getByLabel(/Leave your email/).fill(email);
+  await page.getByRole("group", { name: /Would you use it/ }).getByText("Maybe").click(); await expect(page.getByRole("group", { name: /Would you chip in/ })).toBeHidden();
   await page.getByRole("button", { name: "I want early access" }).click();
   await expect(page.getByRole("heading", { name: "You're on the list" })).toBeFocused();
   await expect(page.getByLabel("I'd stay on the free version")).toBeVisible();
@@ -35,7 +36,7 @@ test("someone joins, says what they'd pay, shows up in the owner's list and remo
   await tryKey("not-the-key-but-long-enough-to-try-it");
   await expect(owner.getByText("That key isn't right.")).toBeVisible();
   await tryKey(KEY);
-  await expect(owner.getByRole("list", { name: "Emails" }).getByRole("listitem").filter({ hasText: email })).toContainText("Early Premium, would pay: ₹100 to ₹250");
+  await expect(owner.getByRole("list", { name: "Emails" }).getByRole("listitem").filter({ hasText: email })).toContainText(/Early Premium, would pay: ₹100 to ₹250.*Maybe/);
   const saved = owner.waitForEvent("download");
   await owner.getByRole("button", { name: "Download for a spreadsheet" }).click();
   expect((await saved).suggestedFilename()).toBe(`${NAME.toLowerCase()}-early-access.csv`);
@@ -71,4 +72,16 @@ test("a mistyped email is caught, nothing scrolls sideways and the preview is on
   await page.locator("#menu summary").click(); await page.getByRole("navigation", { name: "Page" }).getByRole("link", { name: "Try the preview" }).click();
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeAttached();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("Fund it says what support pays for, opens the payment page, and keeps who would give every month", async ({ page, browser }) => {
+  await page.goto("/early-access"); await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });
+  const fund = page.locator("#fund"); await fund.scrollIntoViewIfNeeded(); await expect(fund).toContainText("isn't Premium, a subscription or a share"); const pay = fund.getByRole("link", { name: /^Support/ }); await expect(pay).toHaveAttribute("href", FUND_URL); await expect(pay).toHaveAttribute("rel", /noopener/);
+  await fund.getByRole("button", { name: "I'd give every month" }).click();
+  await expect(page.getByRole("radio", { name: "Every month" })).toBeChecked();
+  const email = someone(); await page.getByLabel(/Leave your email/).fill(email); await page.getByRole("button", { name: "I want early access" }).click();
+  await expect(page.getByRole("heading", { name: "You're on the list" })).toBeFocused();
+  const owner = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage(); await owner.goto("/owner");
+  await owner.getByLabel("Your owner key").fill(KEY); await owner.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(owner.getByRole("list", { name: "Emails" }).getByRole("listitem").filter({ hasText: email })).toContainText("Chips in every month"); await expect(owner.getByText(/Would chip in: .* every month/)).toBeVisible();
 });
