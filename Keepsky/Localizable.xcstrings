@@ -112094,126 +112094,6 @@
         }
       }
     },
-    "Check %@'s departures for the next %lld hours. Uses 1 of your monthly flight lookups." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consulta las salidas de %1$@ de las próximas %2$lld horas. Usa 1 de tus consultas de vuelos mensuales."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consultez les départs de %1$@ pour les %2$lld prochaines heures. Cela utilise 1 de vos recherches de vols mensuelles."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prüfe die Abflüge in %1$@ für die nächsten %2$lld Stunden. Das kostet 1 deiner monatlichen Flugabfragen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@の今後%2$lld時間の出発便を確認します。毎月のフライト照会を1回使います。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ से अगले %2$lld घंटों की उड़ानें देखें। इसमें आपके मासिक उड़ान लुकअप में से 1 लगता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看%1$@未来%2$lld小时的出发航班。这会使用每月航班查询次数中的 1 次。"
-          }
-        }
-      }
-    },
-    "Searches the departures board at the origin airport. Uses 2 of your monthly flight lookups." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busca en el panel de salidas del aeropuerto de origen. Usa 2 de tus consultas de vuelos mensuales."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche dans le tableau des départs de l'aéroport d'origine. Utilise 2 de vos recherches de vols mensuelles."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durchsucht die Abflugtafel des Startflughafens. Verbraucht 2 deiner monatlichen Flugabfragen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "出発空港の出発案内板を検索します。毎月のフライト照会を2回使用します。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मूल हवाई अड्डे के प्रस्थान बोर्ड में खोजता है। आपके मासिक उड़ान लुकअप में से 2 इस्तेमाल करता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在出发机场的出发信息屏中搜索。会使用每月航班查询次数中的 2 次。"
-          }
-        }
-      }
-    },
-    "See how %@ did on each of the last 7 days. Uses 7 of your monthly flight lookups." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mira cómo le fue a %@ en cada uno de los últimos 7 días. Usa 7 de tus consultas de vuelos mensuales."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voyez comment %@ s'est comporté chacun des 7 derniers jours. Utilise 7 de vos recherches de vols mensuelles."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sehen Sie, wie %@ an jedem der letzten 7 Tage abgeschnitten hat. Verbraucht 7 Ihrer monatlichen Flugabfragen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "過去7日間の%@の運航状況を日ごとに確認できます。毎月のフライト照会を7回使用します。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "देखें कि पिछले 7 दिनों में से हर दिन %@ का प्रदर्शन कैसा रहा। आपके मासिक उड़ान लुकअप में से 7 इस्तेमाल होते हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看%@在最近 7 天中每天的表现。会使用每月航班查询次数中的 7 次。"
-          }
-        }
-      }
-    },
     "%@ time" : {
       "localizations" : {
         "es" : {
@@ -116654,6 +116534,126 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按航班号查询航班。如果尚未收录，请填写机票上的时间。"
+          }
+        }
+      }
+    },
+    "Searches the departures board at the origin airport." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca en el panel de salidas del aeropuerto de origen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche dans le tableau des départs de l'aéroport d'origine."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchsucht die Abflugtafel des Startflughafens."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出発空港の出発案内板を検索します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मूल हवाई अड्डे के प्रस्थान बोर्ड में खोजता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在出发机场的出发信息屏中搜索。"
+          }
+        }
+      }
+    },
+    "Check %@'s departures for the next %lld hours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consulta las salidas de %1$@ de las próximas %2$lld horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultez les départs de %1$@ pour les %2$lld prochaines heures."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe die Abflüge in %1$@ für die nächsten %2$lld Stunden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の今後%2$lld時間の出発便を確認します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ से अगले %2$lld घंटों की उड़ानें देखें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看%1$@未来%2$lld小时的出发航班。"
+          }
+        }
+      }
+    },
+    "See how %@ did on each of the last 7 days." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira cómo le fue a %@ en cada uno de los últimos 7 días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez comment %@ s'est comporté chacun des 7 derniers jours."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehen Sie, wie %@ an jedem der letzten 7 Tage abgeschnitten hat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去7日間の%@の運航状況を日ごとに確認できます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "देखें कि पिछले 7 दिनों में से हर दिन %@ का प्रदर्शन कैसा रहा।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看%@在最近 7 天中每天的表现。"
           }
         }
       }

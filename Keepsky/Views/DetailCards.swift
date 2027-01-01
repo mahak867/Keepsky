@@ -906,7 +906,7 @@ struct HistoryCard: View {
             if h.isEmpty && !model.provider(for: flight).looksThingsUp {
                 Text(String(localized: "No on-time record for this flight.")).font(.footnote).foregroundStyle(Theme.muted)
             } else if h.isEmpty {
-                Text("See how \(flight.number) did on each of the last 7 days. Uses 7 of your monthly flight lookups.").font(.footnote).foregroundStyle(Theme.muted)
+                Text("See how \(flight.number) did on each of the last 7 days.").font(.footnote).foregroundStyle(Theme.muted)
                 Button {
                     loading = true
                     Task { await model.loadHistory(for: flight); loading = false }

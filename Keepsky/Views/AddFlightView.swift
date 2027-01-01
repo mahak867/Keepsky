@@ -342,7 +342,7 @@ struct RouteSearch: View {
                     }
                 }
                 .disabled(from == nil || to == nil || from?.code == to?.code || searching)
-            } footer: { Text("Searches the departures board at the origin airport. Uses 2 of your monthly flight lookups.") }
+            } footer: { Text("Searches the departures board at the origin airport.") }
             if searching { LookupSkeleton(rows: 3, label: String(localized: "Searching flights")).transition(.opacity) }
             if let message { Section { InlineNotice(text: message) } }
             if !rows.isEmpty {
@@ -392,7 +392,6 @@ struct AirportPicker: View {
                 Text(selection.map { "\($0.code) · \($0.city)" } ?? String(localized: "Choose")).foregroundStyle(Theme.muted)
             }
         }
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(selection.map { "\($0.city), \($0.code)" } ?? String(localized: "Not chosen"))
         .accessibilityHint("Opens an airport search")
@@ -410,7 +409,6 @@ struct AirportPicker: View {
                         }
                     }
                     .foregroundStyle(.primary)
-                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(a.city), \(a.name), \(a.code), \(a.country)")
                 }
                 .overlay {

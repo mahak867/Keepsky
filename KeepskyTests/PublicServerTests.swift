@@ -80,7 +80,7 @@ final class PublicServerTests: XCTestCase {
                     "The flight feed needs a Keepsky server. Choose one in Settings › Sync and email import.",
                     "Choose a Keepsky server in Settings › Sync and email import first.",
                     "Your flights are not synced, and server flight checks and email import stay off, until you turn sync on in Settings. There you can also use your own server instead, or none.",
-                    "The flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you open the flight feed or Friends, compare with a friend, or share a live page."]
+                    "Flight lookups, the flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you look up or follow a flight or use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date."]
         for lang in ["es", "fr", "de", "ja", "hi", "zh-Hans"] {
             let path = try XCTUnwrap(Bundle.main.path(forResource: lang, ofType: "lproj"), "\(lang).lproj missing")
             let b = try XCTUnwrap(Bundle(path: path))

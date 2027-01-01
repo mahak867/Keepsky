@@ -27,7 +27,7 @@ struct AlternatesCard: View {
                         .font(.caption2).foregroundStyle(Theme.muted)
                 }
             } else {
-                Text("Check \(from)'s departures for the next \(AlternateFlights.searchHours) hours. Uses 1 of your monthly flight lookups.")
+                Text("Check \(from)'s departures for the next \(AlternateFlights.searchHours) hours.")
                     .font(.footnote).foregroundStyle(Theme.muted)
                 Button { Task { await load() } } label: {
                     if loading { ProgressView() } else { Label("Find other flights", systemImage: "magnifyingglass") }
