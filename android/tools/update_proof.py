@@ -195,16 +195,22 @@ print("PROVEN: the flight and the setting survived")
 serve("app-102.apk")
 sh("input keyevent HOME"); time.sleep(2)
 adb("root"); time.sleep(3); adb("wait-for-device")
+subprocess.Popen(["adb", "logcat", "-v", "time", "-T", "1", "*:I"], stdout=open(shots / "log.txt", "a"), stderr=subprocess.STDOUT)
 sh("settings put global auto_time 0"); sh("cmd battery unplug; cmd battery set level 90")
 sh(f"date @{int(time.time()) + 7 * 3600}"); time.sleep(3)
 done = False
+tried = set()
 for _ in range(12):
-    for job in set(re.findall(r"JOB #u0a\d+/(?:@[^/]*/)?(\d+)[^\n]*" + re.escape(APP), sh("dumpsys jobscheduler"))) | set(re.findall(r"JOB #\S+/(\d+): \S+ " + re.escape(APP), sh("dumpsys jobscheduler"))):
-        sh(f"cmd jobscheduler run -f {APP} {job}"); sh(f"cmd jobscheduler run -f -n androidx.work.systemjobscheduler {APP} {job}")
+    # "JOB #u0a148/3: …", or with the name of who planned it in front, as WorkManager does from Android 14 on.
+    for line in [l for l in sh("dumpsys jobscheduler").splitlines() if re.search(r"^\s*JOB .*/\d+: ", l) and APP in l]:
+        job = re.search(r"/(\d+): ", line).group(1)
+        said = [sh(f"cmd jobscheduler run -f {who} {APP} {job}").strip() for who in ("", "-n androidx.work.systemjobscheduler")]
+        if line not in tried: tried.add(line); print(line.strip()[:160], "->", said)
     if wait_version(102, 12, helping=False): done = True; break
 shot("alone")
 if not done:
-    print(sh(f"dumpsys jobscheduler {APP}")[:5000])
+    print("\n".join(l for l in sh("dumpsys jobscheduler").splitlines() if APP in l)[:4000])
+    print("\n".join([l for l in (shots / "log.txt").read_text(errors="replace").splitlines() if "WM-" in l or "eepsky" in l][-40:]))
     fail("the next version didn't come by itself")
 print("PROVEN: the next version came by itself, without a tap")
 start(); still_there("after-alone")
