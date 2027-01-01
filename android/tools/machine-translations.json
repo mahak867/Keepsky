@@ -121,6 +121,14 @@
    "hi": "%@ उड़ानें नहीं मिलीं। नंबर और दिन जाँचें, या उन्हें हाथ से जोड़ें।",
    "zh-Hans": "有 %@ 个航班未找到。请检查航班号和日期，或手动添加。"
   },
+  "%@ has new times": {
+   "es": "%@ tiene nuevos horarios",
+   "fr": "%@ a de nouveaux horaires",
+   "de": "%@ hat neue Zeiten",
+   "ja": "%@の時刻が変わりました",
+   "hi": "%@ का समय बदल गया है",
+   "zh-Hans": "%@时刻有变"
+  },
   "%@ has to say yes too.": {
    "es": "%@ también tiene que aceptar.",
    "fr": "%@ doit aussi accepter.",
@@ -473,6 +481,14 @@
    "hi": "कोई उड़ान पहले से देर से या जल्दी निकल रही है।",
    "zh-Hans": "航班比之前更晚或更早出发。"
   },
+  "A gate change or a delay will look and sound like this.": {
+   "es": "Un cambio de puerta o un retraso se verá y sonará así.",
+   "fr": "Un changement de porte ou un retard aura cet aspect et ce son.",
+   "de": "So sieht ein Gate-Wechsel oder eine Verspätung aus, und so klingt es.",
+   "ja": "搭乗口の変更や遅延は、このような表示と音で届きます。",
+   "hi": "गेट बदलना या देरी ऐसी ही दिखेगी और सुनाई देगी।",
+   "zh-Hans": "登机口变更或延误会以这样的样式和声音提醒。"
+  },
   "A line about how you fly": {
    "es": "Una frase sobre cómo vuelas",
    "fr": "Une phrase sur votre façon de voler",
@@ -504,6 +520,14 @@
    "ja": "フライトの搭乗口またはターミナルの変更。",
    "hi": "आपकी किसी उड़ान का नया गेट या टर्मिनल।",
    "zh-Hans": "你的某个航班有新的登机口或航站楼。"
+  },
+  "A refund is up to the airline": {
+   "es": "El reembolso depende de la aerolínea",
+   "fr": "Le remboursement dépend de la compagnie",
+   "de": "Eine Erstattung liegt bei der Airline",
+   "ja": "返金は航空会社の判断です",
+   "hi": "रिफ़ंड एयरलाइन पर निर्भर है",
+   "zh-Hans": "是否退款由航空公司决定"
   },
   "A small mark beside your name": {
    "es": "Una pequeña marca junto a tu nombre",
@@ -809,6 +833,14 @@
    "hi": "पूछ लिया। %@ के हाँ कहने पर वे यहाँ दिखेंगे।",
    "zh-Hans": "已发送请求。%@ 同意后就会显示在这里。"
   },
+  "At 7 on the day: times, gate and when to leave": {
+   "es": "A las 7 del mismo día: horarios, puerta y cuándo salir",
+   "fr": "À 7 h le jour même : horaires, porte et heure de départ",
+   "de": "Um 7 Uhr am Tag: Zeiten, Gate und wann du los musst",
+   "ja": "当日の7時に、時刻、搭乗口、出かける時間をお知らせ",
+   "hi": "उसी दिन सुबह 7 बजे: समय, गेट और कब निकलना है",
+   "zh-Hans": "当天7点：时刻、登机口和出发时间"
+  },
   "Back": {
    "es": "Atrás",
    "fr": "Retour",
@@ -1016,6 +1048,14 @@
    "ja": "確認中",
    "hi": "जाँच रहा है",
    "zh-Hans": "正在检查"
+  },
+  "Choose by kind": {
+   "es": "Elegir por tipo",
+   "fr": "Choisir par type",
+   "de": "Nach Art wählen",
+   "ja": "種類ごとに選ぶ",
+   "hi": "प्रकार के अनुसार चुनें",
+   "zh-Hans": "按类型选择"
   },
   "Citizenship helps estimate passport control on connections. It is never shared or posted.": {
    "es": "La nacionalidad ayuda a calcular el control de pasaportes en las conexiones. Nunca se comparte ni se publica.",
@@ -1809,6 +1849,14 @@
    "hi": "आपकी सूची की हर उड़ान के गेट बदलाव, देरी, रद्द होना और उतरना। किसी एक उड़ान के अलर्ट उसके पेज पर कम कर सकते हैं।",
    "zh-Hans": "列表中每个航班的登机口变更、延误、取消和降落。你可以在单个航班的页面上减少它的提醒。"
   },
+  "Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.": {
+   "es": "Los cambios de puerta, retrasos, estado y recordatorios tienen cada uno su sonido y volumen en los ajustes del teléfono, y ahí se pueden desactivar por separado.",
+   "fr": "Changements de porte, retards, statut et rappels ont chacun leur son et leur volume dans les réglages du téléphone, où vous pouvez les désactiver un par un.",
+   "de": "Gate-Wechsel, Verspätungen, Status und Erinnerungen haben in den Handy-Einstellungen je eigenen Ton und Lautstärke und lassen sich dort einzeln abschalten.",
+   "ja": "搭乗口の変更、遅延、運航状況、リマインダーは、端末の設定でそれぞれ音と音量を選べ、個別にオフにできます。",
+   "hi": "गेट बदलाव, देरी, स्थिति और रिमाइंडर की अपनी-अपनी आवाज़ और वॉल्यूम फ़ोन की सेटिंग में है, और वहाँ उन्हें एक-एक करके बंद किया जा सकता है।",
+   "zh-Hans": "登机口变更、延误、状态和提醒在手机设置中各有声音和音量，并可在那里逐项关闭。"
+  },
   "Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.": {
    "es": "Las puertas y las horas cambian mientras vas de camino al aeropuerto. Keepsky sigue comprobando y te avisa, incluso con la app cerrada.",
    "fr": "Les portes et les horaires changent pendant que vous allez à l'aéroport. Keepsky continue de vérifier et vous prévient, même quand l'app est fermée.",
@@ -1984,6 +2032,14 @@
    "ja": "定刻に着陸した割合、平均の遅れ、失った時間。",
    "hi": "आप कितनी बार समय पर उतरे, आपकी औसत देरी और गँवाया समय।",
    "zh-Hans": "准点降落的频率、平均延误和损失的时间。"
+  },
+  "How they sound": {
+   "es": "Cómo suenan",
+   "fr": "Leur son",
+   "de": "Wie sie klingen",
+   "ja": "音",
+   "hi": "वे कैसे सुनाई देते हैं",
+   "zh-Hans": "提示音"
   },
   "I understand that all of this is deleted": {
    "es": "Entiendo que todo esto se elimina",
@@ -2609,6 +2665,14 @@
    "hi": "नए लाइक, टिप्पणियाँ और फ़ॉलोअर।",
    "zh-Hans": "新的点赞、评论和粉丝。"
   },
+  "New times": {
+   "es": "Nuevos horarios",
+   "fr": "Nouveaux horaires",
+   "de": "Neue Zeiten",
+   "ja": "時刻変更",
+   "hi": "नया समय",
+   "zh-Hans": "时刻变更"
+  },
   "Next flight, small": {
    "es": "Próximo vuelo, pequeño",
    "fr": "Prochain vol, petit",
@@ -2776,6 +2840,14 @@
    "ja": "登録は不要。フライトのリストはこのスマートフォンに保存されます。",
    "hi": "कोई साइन-अप नहीं। आपकी उड़ानों की सूची इसी फ़ोन पर रहती है।",
    "zh-Hans": "无需注册。你的航班列表只保存在这部手机上。"
+  },
+  "Noticed %@ day before departure": {
+   "es": "Detectado %@ día antes de la salida",
+   "fr": "Remarqué %@ jour avant le départ",
+   "de": "%@ Tag vor Abflug bemerkt",
+   "ja": "出発の%@日前に確認",
+   "hi": "प्रस्थान से %@ दिन पहले देखा गया",
+   "zh-Hans": "出发前%@天发现"
   },
   "Now going to": {
    "es": "Ahora va a",
@@ -3481,6 +3553,14 @@
    "hi": "अपनी दूरी, उड़ानें, देश और हवाई अड्डे मित्र के साथ देखें। हाँ कहने के लिए मित्र को Premium नहीं चाहिए।",
    "zh-Hans": "将你的距离、航班、国家和机场与好友并排查看。好友同意时不需要 Premium。"
   },
+  "Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.": {
+   "es": "Visto %@ días antes de la salida. Los nuevos horarios están lo bastante cerca de los reservados como para que no haya compensación.",
+   "fr": "Vu %@ jours avant le départ. Les nouveaux horaires sont assez proches de ceux réservés pour qu'aucune indemnisation ne soit due.",
+   "de": "%@ Tage vor Abflug gesehen. Die neuen Zeiten liegen so nah an den gebuchten, dass keine Entschädigung fällig ist.",
+   "ja": "出発の%@日前に確認しました。新しい時刻は予約時刻に近いため、補償の対象になりません。",
+   "hi": "प्रस्थान से %@ दिन पहले देखा गया। नया समय बुक किए गए समय के इतना करीब है कि कोई मुआवज़ा देय नहीं है।",
+   "zh-Hans": "于出发前%@天发现。新时刻与预订时刻相近，无需赔偿。"
+  },
   "Select all": {
    "es": "Seleccionar todo",
    "fr": "Tout sélectionner",
@@ -3504,6 +3584,14 @@
    "ja": "リンクを送って、お互いの飛行距離を比べましょう。まず、友だちに表示する名前を選んでください。",
    "hi": "लिंक भेजें, और देखें कि आप दोनों ने कितना उड़ान भरी है। पहले वह नाम चुनें जो आपके मित्रों को दिखेगा।",
    "zh-Hans": "发送链接，比比你们各自飞了多远。先选一个好友会看到的名字。"
+  },
+  "Send a test alert": {
+   "es": "Enviar una alerta de prueba",
+   "fr": "Envoyer une alerte test",
+   "de": "Testmeldung senden",
+   "ja": "テスト通知を送る",
+   "hi": "परीक्षण अलर्ट भेजें",
+   "zh-Hans": "发送测试提醒"
   },
   "Send or discard your waiting posts first.": {
    "es": "Envía o descarta primero tus publicaciones pendientes.",
@@ -4289,6 +4377,14 @@
    "hi": "यह उड़ान नहीं जाएगी",
    "zh-Hans": "此航班不会起飞"
   },
+  "This is a test": {
+   "es": "Esto es una prueba",
+   "fr": "Ceci est un test",
+   "de": "Das ist ein Test",
+   "ja": "これはテストです",
+   "hi": "यह एक परीक्षण है",
+   "zh-Hans": "这是一条测试"
+  },
   "This link doesn't hold a flight": {
    "es": "Este enlace no contiene ningún vuelo",
    "fr": "Ce lien ne contient pas de vol",
@@ -5000,6 +5096,14 @@
    "ja": "%@年はまだKeepskyを開いていないため、今年の比較はありません。",
    "hi": "आपने %@ में अभी Keepsky नहीं खोला, इसलिए इस साल के लिए तुलना करने को कुछ नहीं है।",
    "zh-Hans": "你在 %@ 年还没打开过 Keepsky，所以今年没有可比较的内容。"
+  },
+  "You may get a full refund": {
+   "es": "Puede que recibas un reembolso completo",
+   "fr": "Vous pouvez obtenir un remboursement intégral",
+   "de": "Du bekommst vielleicht den vollen Preis zurück",
+   "ja": "全額返金を受けられる場合があります",
+   "hi": "आपको पूरा रिफ़ंड मिल सकता है",
+   "zh-Hans": "您可能获得全额退款"
   },
   "You stop following them, and comparing ends for both of you. They may still follow you in the feed.": {
    "es": "Dejas de seguir a esta persona y la comparación termina para los dos. Puede que siga siguiéndote en el feed.",

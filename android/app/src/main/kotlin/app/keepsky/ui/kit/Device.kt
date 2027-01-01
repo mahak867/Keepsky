@@ -52,6 +52,8 @@ interface Device {
     fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit)
     fun requestAlerts(onResult: (AlertsAnswer) -> Unit)
     fun openAlertSettings()
+    /** Shows an alert like the ones to come, that says it is a test. */
+    fun testAlert()
     val alertsAllowed: State<Boolean>
     /** The countdown is a kind of its own in the phone's settings, and can be off there while alerts are on. */
     val countdownAllowed: State<Boolean> get() = alertsAllowed

@@ -15,6 +15,7 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.PassengerRights
+import app.keepsky.core.travel.ScheduleChange
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.core.flight.AlternateFlights
@@ -34,6 +35,7 @@ fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flig
     }
     val plans = Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles)
     val phase = FlightClock.phase(f, now)
+    if (!phase.hasDeparted) ScheduleChange.of(f)?.let { item(key = "changed") { ScheduleChangeCard(f, it) } }
     // A cancelled or diverted flight says so first, and what you're owed right after.
     if (!f.isTrouble && PassengerRights.assess(f).isNotEmpty()) item(key = "rights") { RightsCard(f) }
     if (!f.isTrouble && AlternateFlights.applies(f, phase)) item(key = "others") { AlternatesCard(f, now, flights) }

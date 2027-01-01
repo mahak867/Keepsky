@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AltRoute
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.EventRepeat
 import androidx.compose.material.icons.rounded.Flight
 import androidx.compose.material.icons.rounded.FlightLand
 import androidx.compose.material.icons.rounded.FlightTakeoff
@@ -43,6 +44,7 @@ import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
+import app.keepsky.core.travel.ScheduleChange
 import app.keepsky.ui.globe.GlobeMark
 import app.keepsky.ui.globe.GlobePlane
 import app.keepsky.ui.globe.GlobeRoute
@@ -77,6 +79,8 @@ fun statusLook(f: Flight, now: Instant): StatusLook {
         else -> {
             val late = f.departure.delayMinutes
             when {
+                // Moved weeks ahead: that is no delay, and being earlier is not being on time.
+                ScheduleChange.of(f) != null -> look(Icons.Rounded.EventRepeat, tr("New times")) { it.warn }
                 late >= LATE_MINUTES -> look(Icons.Rounded.Schedule, Fmt.delay(late), tr("%@ late", spokenDuration(late))) { it.warn }
                 // A flight typed by hand has nobody saying it is on time.
                 f.source == FlightSource.Manual -> look(Icons.Rounded.Schedule) { it.muted }

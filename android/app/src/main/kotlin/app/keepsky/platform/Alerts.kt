@@ -98,6 +98,12 @@ class Alerts(private val context: Context) {
         )
     }
 
+    fun test() = post(
+        tag = "test", id = 0,
+        notification = builder(id(AlertChannel.Gate), tr("This is a test"), tr("A gate change or a delay will look and sound like this."), Screen.Alerts)
+            .setPublicVersion(lockScreen(id(AlertChannel.Gate), tr("This is a test"))).build(),
+    )
+
     /** Says once that something is new in the feed, and again only when there is more than that. */
     fun showActivity(unread: ActivityUnread) {
         val told = notes.getInt(TOLD, 0)

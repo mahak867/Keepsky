@@ -48,6 +48,7 @@
 %@ ft	%@ ft
 %@ gate now %@	%@: puerta ahora %@
 %@ h · %@	%@ h · %@
+%@ has new times	%@ tiene nuevos horarios
 %@ has to say yes too.	%@ también tiene que aceptar.
 %@ hasn't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@ aún no ha abierto Keepsky en %@, así que no hay nada que comparar de este año.
 %@ hour ago	hace %@ hora
@@ -146,6 +147,7 @@
 %@: %@ hours in the air. %@.	%@: %@ horas en el aire. %@.
 %@: %@, %@	%1$@: %2$@, %3$@
 %@: %@, %@, %@% chance of rain	%1$@: %2$@, %3$@, %4$@ % de probabilidad de lluvia
+%@: was %@, now %@	%1$@: antes %2$@, ahora %3$@
 %@: you flew %@. %@.	%@: volaste %@. %@.
 %@: your longest flight was %@ to %@. %@.	%@: tu vuelo más largo fue de %@ a %@. %@.
 %@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@: tu vuelo más retrasado fue el %2$@ de %3$@ a %4$@, con %5$@ de retraso.
@@ -170,6 +172,7 @@ A bio can be up to 160 characters on 4 lines.	La biografía puede tener hasta 16
 A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	La tarjeta de embarque que fotografías, el archivo que abres y tu calendario se leen en este teléfono, solo cuando lo tocas. Nada de eso se guarda ni se envía.
 A code your friend can scan with their camera	Un código que tu amigo puede escanear con su cámara
 A day before you leave	Un día antes de salir
+A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	Según las normas de la UE, adelantar la salida más de 1 hora cuenta como cancelación.
 A flight I pick	Un vuelo que elijo
 A flight leaves later or earlier than before.	Un vuelo sale más tarde o más temprano que antes.
 A friend	Un amigo
@@ -177,12 +180,14 @@ A full refund if you choose not to fly, after 5 hours of delay.	Reembolso comple
 A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	Reembolso completo si decides no viajar, porque el retraso es de 3 horas o más en un vuelo nacional.
 A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	Reembolso completo si decides no viajar, porque el retraso es de 6 horas o más en un vuelo internacional.
 A full refund to your original payment if you turn down the rebooking or travel credit, whatever the reason for the cancellation.	Reembolso completo a tu forma de pago original si rechazas el cambio de vuelo o el crédito de viaje, sea cual sea el motivo de la cancelación.
+A gate change or a delay will look and sound like this.	Un cambio de puerta o un retraso se verá y sonará así.
 A hotel with transfers if you need one.	Un hotel con traslados si lo necesitas.
 A keepsake from Keepsky. Not valid for travel.	Un recuerdo de Keepsky. No válido para viajar.
 A line about how you fly	Una frase sobre cómo vuelas
 A link to follow this flight in a browser, without the app	Un enlace para seguir este vuelo en un navegador, sin la app
 A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	Una página en vivo y los dispositivos vinculados pasan por un servidor de Keepsky, solo cuando los activas. Todo se cifra antes en este teléfono y el servidor no puede leerlo. Quien tenga el enlace de una página en vivo ve el vuelo, nunca tu asiento, código de reserva ni notas.
 A new gate or terminal for one of your flights.	Una puerta o terminal nueva para uno de tus vuelos.
+A refund is up to the airline	El reembolso depende de la aerolínea
 A refund or a new flight, your choice.	Un reembolso o un vuelo nuevo, a tu elección.
 A small mark beside your name	Una pequeña marca junto a tu nombre
 A souvenir, not a boarding pass: an airport can't scan it. It never shows a booking code.	Es un recuerdo, no una tarjeta de embarque: el aeropuerto no puede escanearla. Nunca muestra un código de reserva.
@@ -293,8 +298,11 @@ Arrived at the gate	Llegó a la puerta
 Arrived at the gate %@	Llegó a la puerta %@
 Arrived early %@ times	Llegaste antes %@ veces
 Arrived early once	Llegaste antes una vez
+Arrives	Llega
 Arrives %@	Llega %@
 Arrives %@ %@	Llegada %@ %@
+Arrives %@ earlier than booked	Llega %@ antes de lo reservado
+Arrives %@ later than booked	Llega %@ más tarde de lo reservado
 Arrives %@ min early	Llega %@ min antes
 Arrives %@ min late	Llega con %@ min de retraso
 Arrives on time	Llega a tiempo
@@ -302,6 +310,7 @@ Arriving from %@	Llega desde %@
 Ask %@	Preguntar a %@
 Ask to connect	Pedir conexión
 Asked. %@ has to say yes, then you'll see them here.	Solicitud enviada. %@ tiene que aceptar y entonces aparecerá aquí.
+At 7 on the day: times, gate and when to leave	A las 7 del mismo día: horarios, puerta y cuándo salir
 At the airport	En el aeropuerto
 At the gate	En la puerta
 At the gate in	En la puerta en
@@ -326,6 +335,7 @@ Before that	Antes de eso
 Before the airline says so	Antes de que lo diga la aerolínea
 Before you fly	Antes de volar
 Before you join in	Antes de unirte
+Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	Por debajo del umbral de cambio importante de EE. UU. de %@ horas para este viaje, así que el reembolso depende de la aerolínea.
 Belt	Cinta
 Belt %@	Cinta %@
 Bio	Biografía
@@ -380,6 +390,7 @@ Checking	Comprobando
 Chennai based. Short hops, big views.	Desde Chennai. Vuelos cortos, grandes vistas.
 Choose a photo	Elegir una foto
 Choose another photo	Elegir otra foto
+Choose by kind	Elegir por tipo
 Choose two different airports	Elige dos aeropuertos distintos
 Chosen photo	Foto elegida
 Citizenship (country), for connection timing	Nacionalidad (país), para calcular las conexiones
@@ -405,6 +416,7 @@ Compare	Comparar
 Compare with %@	Compararte con %@
 Compare with %@?	¿Compararte con %@?
 Compare with friends	Compararte con amigos
+Compared with the schedule first saved for this flight. The airline may have told you sooner than Keepsky noticed. This is a guide to the published rules, not legal advice.	Comparado con el primer horario guardado para este vuelo. Puede que la aerolínea te avisara antes de que Keepsky lo detectara. Esto es una guía de las normas publicadas, no asesoría legal.
 Comparing	Comparando
 Comparing is part of Keepsky Premium	Compararse forma parte de Keepsky Premium
 Comparing never shares	Compararse nunca comparte
@@ -491,6 +503,9 @@ Departs	Sale
 Departs %@	Sale %@
 Departs %@ %@	Sale %@ %@
 Departs %@ %@ %@	Sale %@ %@ %@
+Departs %@ at %@.	Sale de %1$@ a las %2$@.
+Departs %@ earlier than booked	Sale %@ antes de lo reservado
+Departs %@ later than booked	Sale %@ más tarde de lo reservado
 Departs in	Sale en
 Departure	Salida
 Departure %@	Salida %@
@@ -646,6 +661,7 @@ For 3 days before, go to bed and wake up 1 hour earlier each day.	Durante 3 día
 For 3 days before, go to bed and wake up 1 hour later each day.	Durante 3 días antes, acuéstate y levántate 1 hora más tarde cada día.
 For You	Para ti
 For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	Para el tiempo, el teléfono pregunta al servicio meteorológico de EE. UU. y a Open-Meteo por los aeropuertos de tus vuelos. Reciben el aeropuerto, nunca tu vuelo ni quién eres.
+Forecast delay about %@ min.	Retraso previsto de unos %@ min.
 Forget your time to %@	Olvidar tu tiempo hasta %@
 Found %@	Encontrados: %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	Comidas y refrigerios gratis, a partir de %@ horas de retraso en un vuelo de esta duración.
@@ -671,6 +687,7 @@ Gate changed from %@ to %@	Puerta cambiada de %@ a %@
 Gate changes	Cambios de puerta
 Gate changes near departure, boarding, big delays, cancellations and diversions.	Cambios de puerta cerca de la salida, embarque, grandes retrasos, cancelaciones y desvíos.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	Cambios de puerta, retrasos, cancelaciones y aterrizajes de todos los vuelos de tu lista. Puedes reducir los de un vuelo en su propia página.
+Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	Los cambios de puerta, retrasos, estado y recordatorios tienen cada uno su sonido y volumen en los ajustes del teléfono, y ahí se pueden desactivar por separado.
 Gate closed	Puerta cerrada
 Gate, countdown and changes until you land.	Puerta, cuenta atrás y cambios hasta que aterrices.
 Gates	Puertas
@@ -714,6 +731,7 @@ Hours in the air	Horas en el aire
 How many countries and airports	Cuántos países y aeropuertos
 How much you hear about each person is on their page	Cuánto te avisamos de cada persona se elige en su página
 How often you landed on time, your average delay and the time you lost.	Con qué frecuencia aterrizaste a tiempo, tu retraso medio y el tiempo que perdiste.
+How they sound	Cómo suenan
 I agree	Acepto
 I understand that all of this is deleted	Entiendo que todo esto se elimina
 I was on the one after this. Same view!	Yo iba en el siguiente. ¡La misma vista!
@@ -736,6 +754,8 @@ It is signed out of this feed account. Its flights stay on it.	Se cierra la sesi
 It may have been cut short on the way. Ask for it again.	Puede que se cortara por el camino. Pídelo otra vez.
 It may have been deleted. Your other flights are where you left them.	Puede que se haya eliminado. Tus demás vuelos siguen donde los dejaste.
 It never counts as one of yours. Alerts and more about their flights	Nunca cuenta como uno de los tuyos. Avisos y más sobre sus vuelos
+It now arrives %@ hours or more later than booked.	Ahora llega %@ horas o más tarde de lo reservado.
+It now departs %@ hours or more earlier than booked.	Ahora sale %@ horas o más antes de lo reservado.
 It won't renew. Everything stays unlocked until then.	No se renovará. Todo sigue desbloqueado hasta entonces.
 It's here, in from %@	Ya está aquí, llegado de %@
 It's public	Es público
@@ -795,6 +815,7 @@ Latest print	Último print
 Leave at %@	Sal a las %@
 Leave between 4 and 7 am local time.	Sal entre las 4:00 y las 7:00 hora local.
 Leave by %@	Sal antes de las %@
+Leave by %@.	Sal antes de las %@.
 Leave for %@	Salir hacia %@
 Leave now to make %@ with your usual buffer.	Sal ahora para llegar a %@ con tu margen habitual.
 Leave the aircraft	Salir del avión
@@ -880,6 +901,7 @@ More about %@'s post	Más sobre la publicación de %@
 More feeds	Más feeds
 More statistics	Más estadísticas
 More than 99 new	Más de 99 nuevas
+Morning-of summary	Resumen del día del vuelo
 Most delayed	Más retrasado
 Most-flown route	Ruta más volada
 Most: %@ (%@)	Más: %@ (%@)
@@ -897,6 +919,7 @@ New in the feed	Novedades en el feed
 New likes, comments and followers.	Nuevos me gusta, comentarios y seguidores.
 New post	Nueva publicación
 New this year	Novedades de este año
+New times	Nuevos horarios
 Next card	Siguiente tarjeta
 Next month	Mes siguiente
 Next trip · %@	Próximo viaje · %@
@@ -966,6 +989,8 @@ Nothing on your routes yet	Aún no hay nada en tus rutas
 Nothing shared yet.	Aún no hay nada compartido.
 Nothing to count yet	Aún no hay nada que contar
 Nothing to sign up for. Your list of flights is kept on this phone.	No hay que registrarse. Tu lista de vuelos se guarda en este teléfono.
+Noticed %@ day before departure	Detectado %@ día antes de la salida
+Noticed %@ days before departure	Detectado %@ días antes de la salida
 Now %@, was %@	Ahora %@, antes %@
 Now going to	Ahora va a
 Number %@: %@, %@, %@ visits, most by %@, %@ times	Número %@: %@, %@, %@ visitas, la mayoría de %@, %@ veces
@@ -1125,6 +1150,7 @@ Ride to %@	Viaje a %@
 Risky	Arriesgada
 Risky connection	Conexión arriesgada
 Routes	Rutas
+Running %@ min late.	Con %@ min de retraso.
 Runs out in less than a minute	Caduca en menos de un minuto
 Runway regulars	Habituales
 Rush hour. The way there can take longer; check a map before you go.	Hora punta. El trayecto puede tardar más; mira un mapa antes de salir.
@@ -1168,10 +1194,14 @@ See Premium	Ver Premium
 See a delay coming	Anticípate a un retraso
 See everyone's posts	Ver las publicaciones de todos
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	Mira tu distancia, vuelos, países y aeropuertos junto a los de un amigo. Tu amigo no necesita Premium para aceptar.
+Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	Visto %@ días antes de la salida. Los nuevos horarios están lo bastante cerca de los reservados como para que no haya compensación.
+Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	Detectado %@ días antes de la salida. Con 14 días o más de aviso, no corresponde compensación.
+Seen %@ days before departure. You may be owed up to %@ unless the airline told you sooner or the cause was outside its control.	Detectado %1$@ días antes de la salida. Podrían deberte hasta %2$@, salvo que la aerolínea te avisara antes o la causa escapara a su control.
 Select all	Seleccionar todo
 Select none	No seleccionar ninguno
 Send	Enviar
 Send a link, and compare how far you've both flown. First, pick the name your friends will see.	Envía un enlace y comparad cuánto habéis volado. Primero, elige el nombre que verán tus amigos.
+Send a test alert	Enviar una alerta de prueba
 Send or discard your waiting posts first.	Envía o descarta primero tus publicaciones pendientes.
 Send the link again, or stop it	Envía el enlace otra vez o detenlo
 Send update now	Enviar actualización ahora
@@ -1403,7 +1433,9 @@ This flight is going to another airport	Este vuelo va a otro aeropuerto
 This flight isn't in your list	Este vuelo no está en tu lista
 This flight landed more than 6 hours ago, so its live page has ended.	Este vuelo aterrizó hace más de 6 horas, así que su página en directo ha terminado.
 This flight won't fly	Este vuelo no va a salir
+This is a test	Esto es una prueba
 This link doesn't hold a flight	Este enlace no contiene ningún vuelo
+This may be a significant change: you may get a full refund if you decide not to fly.	Puede ser un cambio importante: es posible que te reembolsen todo si decides no volar.
 This now lands after your next flight leaves %@	Ahora aterriza después de que salga tu siguiente vuelo de %@
 This only covers flights %@ shared with you, so their real totals are probably higher. Yours counts all of your completed flights.	Esto solo abarca los vuelos que %@ compartió contigo, así que sus totales reales probablemente sean mayores. Los tuyos cuentan todos tus vuelos completados.
 This phone	Este teléfono
@@ -1444,6 +1476,7 @@ To look a flight up, Keepsky sends its number and date, an airport code or a pla
 To the Moon and back	A la Luna y de vuelta
 Today	Hoy
 Today's trip	Viaje de hoy
+Today: %@ to %@	Hoy: %@ a %@
 Tomorrow	Mañana
 Too many people are waiting for them right now. Try again later.	Ahora mismo hay demasiadas personas esperando su respuesta. Inténtalo más tarde.
 Took off	Despegó
@@ -1583,6 +1616,8 @@ You land in daylight	Aterrizas de día
 You land in the dark	Aterrizas de noche
 You land in the evening. Stay awake for most of the flight so you can sleep on arrival.	Aterrizas por la tarde. Mantente despierto durante la mayor parte del vuelo para poder dormir al llegar.
 You land in the morning. Sleep in the second half of the flight and avoid a long nap on arrival.	Aterrizas por la mañana. Duerme en la segunda mitad del vuelo y evita una siesta larga al llegar.
+You may choose a refund or another flight.	Puedes elegir entre un reembolso u otro vuelo.
+You may get a full refund	Puede que recibas un reembolso completo
 You stop following them, and comparing ends for both of you. They may still follow you in the feed.	Dejas de seguir a esta persona y la comparación termina para los dos. Puede que siga siguiéndote en el feed.
 You two aren't comparing any more.	Ya no os estáis comparando.
 You two aren't connected any more.	Ya no estáis conectados.
@@ -1618,6 +1653,7 @@ Your feed account is deleted.	Tu cuenta del feed se ha eliminado.
 Your first dawn departure	Tu primera salida al alba
 Your first flight	Tu primer vuelo
 Your first red-eye	Tu primer vuelo nocturno
+Your flight changed	Tu vuelo cambió
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	Tu vuelo en la pantalla bloqueada: puerta, tiempo restante y progreso. Sin sonido.
 Your flight, step by step	Tu vuelo, paso a paso
 Your flights show up here once you add them.	Tus vuelos aparecen aquí cuando los añades.

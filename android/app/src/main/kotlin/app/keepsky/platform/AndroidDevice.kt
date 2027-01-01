@@ -286,6 +286,8 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     override fun openAlertSettings() =
         open(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName))
 
+    override fun testAlert() = alerts.test()
+
     /** The model. The name someone gave their phone often holds their own name, which has no need to travel. */
     override val deviceName: String
         get() {

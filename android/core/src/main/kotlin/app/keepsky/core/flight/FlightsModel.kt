@@ -18,6 +18,8 @@ data class Settings(
     val boardingReminder: Boolean = true,
     val checkInReminder: Boolean = true,
     val earlyWarnings: Boolean = true,
+    /** What the day holds, on the morning of a flight. */
+    val morningSummary: Boolean = true,
     val feedAlerts: Boolean = true,
     /** The countdown on the lock screen, for every flight you haven't chosen something else for. */
     val countdown: Boolean = true,

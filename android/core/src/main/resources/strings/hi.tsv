@@ -48,6 +48,7 @@
 %@ ft	%@ फ़ुट
 %@ gate now %@	%@ का गेट अब %@
 %@ h · %@	%@ घंटे · %@
+%@ has new times	%@ का समय बदल गया है
 %@ has to say yes too.	%@ को भी हाँ कहना होगा।
 %@ hasn't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@ ने %@ में अभी Keepsky नहीं खोला, इसलिए इस साल के लिए तुलना करने को कुछ नहीं है।
 %@ hour ago	%@ घंटा पहले
@@ -146,6 +147,7 @@
 %@: %@ hours in the air. %@.	%@: %@ घंटे हवा में। %@।
 %@: %@, %@	%1$@: %2$@, %3$@
 %@: %@, %@, %@% chance of rain	%1$@: %2$@, %3$@, बारिश की %4$@% संभावना
+%@: was %@, now %@	%1$@: पहले %2$@, अब %3$@
 %@: you flew %@. %@.	%@: आपने %@ उड़ान भरी। %@।
 %@: your longest flight was %@ to %@. %@.	%@: आपकी सबसे लंबी उड़ान %@ से %@ थी। %@।
 %@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@: आपकी सबसे ज़्यादा देरी वाली उड़ान %3$@ से %4$@ की %2$@ थी, %5$@ देर से।
@@ -170,6 +172,7 @@ A bio can be up to 160 characters on 4 lines.	बायो में 4 पंक
 A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	आपके खींचे बोर्डिंग पास की फ़ोटो, खोली गई फ़ाइल और आपका कैलेंडर इसी फ़ोन पर पढ़े जाते हैं, केवल आपके टैप करने पर। इनमें से कुछ भी रखा या भेजा नहीं जाता।
 A code your friend can scan with their camera	एक कोड जिसे आपका मित्र अपने कैमरे से स्कैन कर सकता है
 A day before you leave	निकलने से एक दिन पहले
+A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	EU नियमों में प्रस्थान 1 घंटे से ज़्यादा पहले करना रद्दीकरण माना जाता है।
 A flight I pick	मेरी चुनी हुई फ़्लाइट
 A flight leaves later or earlier than before.	कोई उड़ान पहले से देर से या जल्दी निकल रही है।
 A friend	एक दोस्त
@@ -177,12 +180,14 @@ A full refund if you choose not to fly, after 5 hours of delay.	5 घंटे �
 A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	घरेलू फ़्लाइट में 3 घंटे या ज़्यादा देरी है, इसलिए यात्रा न करने का फ़ैसला करें तो पूरा रिफ़ंड।
 A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	अंतरराष्ट्रीय फ़्लाइट में 6 घंटे या ज़्यादा देरी है, इसलिए यात्रा न करने का फ़ैसला करें तो पूरा रिफ़ंड।
 A full refund to your original payment if you turn down the rebooking or travel credit, whatever the reason for the cancellation.	रद्द होने की वजह जो भी हो, अगर आप दोबारा बुकिंग या ट्रैवल क्रेडिट नहीं लेते, तो आपके मूल भुगतान तरीके पर पूरा रिफ़ंड।
+A gate change or a delay will look and sound like this.	गेट बदलना या देरी ऐसी ही दिखेगी और सुनाई देगी।
 A hotel with transfers if you need one.	ज़रूरत हो तो आने-जाने के साथ होटल।
 A keepsake from Keepsky. Not valid for travel.	Keepsky की एक यादगार। यात्रा के लिए मान्य नहीं।
 A line about how you fly	आप कैसे उड़ते हैं, एक पंक्ति में
 A link to follow this flight in a browser, without the app	ऐप के बिना, ब्राउज़र में इस उड़ान को फ़ॉलो करने का लिंक
 A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	लाइव पेज और लिंक किए डिवाइस Keepsky सर्वर से होकर जाते हैं, सिर्फ़ तब जब आप उन्हें चालू करें। दोनों पहले इसी फ़ोन पर एन्क्रिप्ट होते हैं और सर्वर उन्हें पढ़ नहीं सकता। जिसके पास लाइव पेज का लिंक है, उसे उड़ान दिखती है, आपकी सीट, बुकिंग कोड या नोट्स कभी नहीं।
 A new gate or terminal for one of your flights.	आपकी किसी उड़ान का नया गेट या टर्मिनल।
+A refund is up to the airline	रिफ़ंड एयरलाइन पर निर्भर है
 A refund or a new flight, your choice.	रिफ़ंड या नई फ़्लाइट, आपकी पसंद।
 A small mark beside your name	आपके नाम के पास एक छोटा चिह्न
 A souvenir, not a boarding pass: an airport can't scan it. It never shows a booking code.	यह एक यादगार है, बोर्डिंग पास नहीं: एयरपोर्ट इसे स्कैन नहीं कर सकता। इस पर बुकिंग कोड कभी नहीं दिखता।
@@ -293,8 +298,11 @@ Arrived at the gate	गेट पर पहुँच गई
 Arrived at the gate %@	गेट %@ पर पहुँच गई
 Arrived early %@ times	%@ बार जल्दी पहुँचे
 Arrived early once	एक बार जल्दी पहुँचे
+Arrives	आगमन
 Arrives %@	%@ पर पहुँचेगी
 Arrives %@ %@	आगमन %@ %@
+Arrives %@ earlier than booked	बुकिंग से %@ पहले आगमन
+Arrives %@ later than booked	बुकिंग से %@ देर से आगमन
 Arrives %@ min early	%@ मिनट पहले पहुँचेगी
 Arrives %@ min late	%@ मिनट देरी से पहुँचेगी
 Arrives on time	समय पर पहुँचेगी
@@ -302,6 +310,7 @@ Arriving from %@	%@ से आ रही है
 Ask %@	%@ से पूछें
 Ask to connect	जुड़ने के लिए पूछें
 Asked. %@ has to say yes, then you'll see them here.	पूछ लिया। %@ के हाँ कहने पर वे यहाँ दिखेंगे।
+At 7 on the day: times, gate and when to leave	उसी दिन सुबह 7 बजे: समय, गेट और कब निकलना है
 At the airport	एयरपोर्ट पर
 At the gate	गेट पर
 At the gate in	गेट पर पहुँचने में
@@ -326,6 +335,7 @@ Before that	उससे पहले
 Before the airline says so	एयरलाइन के बताने से पहले
 Before you fly	उड़ान से पहले
 Before you join in	शामिल होने से पहले
+Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	इस यात्रा के लिए अमेरिका की बड़े बदलाव की सीमा %@ घंटे से कम है, इसलिए रिफ़ंड एयरलाइन पर निर्भर है।
 Belt	बेल्ट
 Belt %@	बेल्ट %@
 Bio	बायो
@@ -380,6 +390,7 @@ Checking	जाँच रहा है
 Chennai based. Short hops, big views.	चेन्नई से। छोटी उड़ानें, बड़े नज़ारे।
 Choose a photo	फ़ोटो चुनें
 Choose another photo	दूसरी फ़ोटो चुनें
+Choose by kind	प्रकार के अनुसार चुनें
 Choose two different airports	दो अलग-अलग हवाई अड्डे चुनें
 Chosen photo	चुनी गई फ़ोटो
 Citizenship (country), for connection timing	नागरिकता (देश), कनेक्शन के समय के लिए
@@ -405,6 +416,7 @@ Compare	तुलना करें
 Compare with %@	%@ से तुलना करें
 Compare with %@?	%@ से तुलना करें?
 Compare with friends	मित्रों से तुलना
+Compared with the schedule first saved for this flight. The airline may have told you sooner than Keepsky noticed. This is a guide to the published rules, not legal advice.	इस फ़्लाइट के पहली बार सहेजे गए समय से तुलना। हो सकता है एयरलाइन ने Keepsky से पहले आपको बताया हो। यह प्रकाशित नियमों की एक गाइड है, क़ानूनी सलाह नहीं।
 Comparing	तुलना जारी
 Comparing is part of Keepsky Premium	तुलना करना Keepsky Premium का हिस्सा है
 Comparing never shares	तुलना में कभी साझा नहीं होता
@@ -491,6 +503,9 @@ Departs	प्रस्थान
 Departs %@	%@ प्रस्थान
 Departs %@ %@	%@ %@ प्रस्थान
 Departs %@ %@ %@	%@ %@ %@ प्रस्थान
+Departs %@ at %@.	%1$@ से %2$@ पर प्रस्थान।
+Departs %@ earlier than booked	बुकिंग से %@ पहले प्रस्थान
+Departs %@ later than booked	बुकिंग से %@ देर से प्रस्थान
 Departs in	प्रस्थान में
 Departure	प्रस्थान
 Departure %@	प्रस्थान %@
@@ -646,6 +661,7 @@ For 3 days before, go to bed and wake up 1 hour earlier each day.	पहले �
 For 3 days before, go to bed and wake up 1 hour later each day.	पहले के 3 दिनों तक रोज़ 1 घंटा देर से सोएँ और देर से उठें।
 For You	आपके लिए
 For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	मौसम के लिए फ़ोन अमेरिकी मौसम सेवा और Open-Meteo से आपकी उड़ानों के हवाई अड्डों के बारे में पूछता है। उन्हें हवाई अड्डा पता चलता है, आपकी उड़ान या आपकी पहचान कभी नहीं।
+Forecast delay about %@ min.	पूर्वानुमानित देरी लगभग %@ मिनट।
 Forget your time to %@	%@ तक का आपका समय भूल जाएँ
 Found %@	मिले: %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	इतनी लंबी फ़्लाइट पर %@ घंटे की देरी से मुफ़्त भोजन और जलपान मिलना चाहिए।
@@ -671,6 +687,7 @@ Gate changed from %@ to %@	गेट %@ से बदलकर %@ हुआ
 Gate changes	गेट बदलाव
 Gate changes near departure, boarding, big delays, cancellations and diversions.	उड़ान से पहले गेट बदलाव, बोर्डिंग, बड़ी देरी, रद्द और डायवर्ज़न।
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	आपकी सूची की हर उड़ान के गेट बदलाव, देरी, रद्द होना और उतरना। किसी एक उड़ान के अलर्ट उसके पेज पर कम कर सकते हैं।
+Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	गेट बदलाव, देरी, स्थिति और रिमाइंडर की अपनी-अपनी आवाज़ और वॉल्यूम फ़ोन की सेटिंग में है, और वहाँ उन्हें एक-एक करके बंद किया जा सकता है।
 Gate closed	गेट बंद
 Gate, countdown and changes until you land.	उतरने तक गेट, काउंटडाउन और बदलाव।
 Gates	गेट
@@ -714,6 +731,7 @@ Hours in the air	हवा में घंटे
 How many countries and airports	कितने देश और हवाई अड्डे
 How much you hear about each person is on their page	हर व्यक्ति के बारे में कितना बताया जाए, यह उनके पेज पर है
 How often you landed on time, your average delay and the time you lost.	आप कितनी बार समय पर उतरे, आपकी औसत देरी और गँवाया समय।
+How they sound	वे कैसे सुनाई देते हैं
 I agree	मैं सहमत हूँ
 I understand that all of this is deleted	मैं समझता/समझती हूँ कि यह सब हटा दिया जाएगा
 I was on the one after this. Same view!	मैं इसके बाद वाली में था। वही नज़ारा!
@@ -736,6 +754,8 @@ It is signed out of this feed account. Its flights stay on it.	वह इस फ
 It may have been cut short on the way. Ask for it again.	शायद यह रास्ते में कट गया। इसे दोबारा माँगें।
 It may have been deleted. Your other flights are where you left them.	शायद इसे हटा दिया गया है। आपकी बाकी उड़ानें वहीं हैं।
 It never counts as one of yours. Alerts and more about their flights	यह आपकी उड़ानों में कभी नहीं गिनी जाती। अलर्ट और उनकी उड़ानों के बारे में और जानकारी
+It now arrives %@ hours or more later than booked.	अब यह बुकिंग से %@ घंटे या उससे ज़्यादा देर से पहुँचती है।
+It now departs %@ hours or more earlier than booked.	अब यह बुकिंग से %@ घंटे या उससे ज़्यादा पहले प्रस्थान करती है।
 It won't renew. Everything stays unlocked until then.	यह रिन्यू नहीं होगा। तब तक सब कुछ अनलॉक रहेगा।
 It's here, in from %@	यह आ गया है, %@ से
 It's public	यह सार्वजनिक है
@@ -795,6 +815,7 @@ Latest print	नवीनतम प्रिंट
 Leave at %@	%@ पर निकलें
 Leave between 4 and 7 am local time.	स्थानीय समय से सुबह 4 से 7 बजे के बीच निकलें।
 Leave by %@	%@ तक निकलें
+Leave by %@.	%@ तक निकल जाएँ।
 Leave for %@	%@ के लिए निकलें
 Leave now to make %@ with your usual buffer.	अपने सामान्य बफ़र के साथ %@ पकड़ने के लिए अभी निकलें।
 Leave the aircraft	विमान से बाहर निकलें
@@ -880,6 +901,7 @@ More about %@'s post	%@ की पोस्ट के और विकल्प
 More feeds	और फ़ीड
 More statistics	और आँकड़े
 More than 99 new	99 से ज़्यादा नए
+Morning-of summary	उसी दिन का सारांश
 Most delayed	सबसे ज़्यादा देरी
 Most-flown route	सबसे ज़्यादा उड़ान वाला रूट
 Most: %@ (%@)	सबसे ज़्यादा: %@ (%@)
@@ -897,6 +919,7 @@ New in the feed	फ़ीड में नया
 New likes, comments and followers.	नए लाइक, टिप्पणियाँ और फ़ॉलोअर।
 New post	नई पोस्ट
 New this year	इस साल नया
+New times	नया समय
 Next card	अगला कार्ड
 Next month	अगला महीना
 Next trip · %@	अगली यात्रा · %@
@@ -966,6 +989,8 @@ Nothing on your routes yet	आपके रूट पर अभी कुछ न
 Nothing shared yet.	अभी कुछ साझा नहीं किया गया है।
 Nothing to count yet	अभी गिनने को कुछ नहीं
 Nothing to sign up for. Your list of flights is kept on this phone.	कोई साइन-अप नहीं। आपकी उड़ानों की सूची इसी फ़ोन पर रहती है।
+Noticed %@ day before departure	प्रस्थान से %@ दिन पहले देखा गया
+Noticed %@ days before departure	प्रस्थान से %@ दिन पहले दिखा
 Now %@, was %@	अब %@, पहले %@
 Now going to	अब जा रही है
 Number %@: %@, %@, %@ visits, most by %@, %@ times	नंबर %@: %@, %@, %@ विज़िट, सबसे ज़्यादा %@ द्वारा, %@ बार
@@ -1125,6 +1150,7 @@ Ride to %@	%@ तक राइड
 Risky	जोखिम भरा
 Risky connection	जोखिम भरा कनेक्शन
 Routes	रूट
+Running %@ min late.	%@ मिनट देरी से चल रही है।
 Runs out in less than a minute	एक मिनट से कम में ख़त्म होगा
 Runway regulars	नियमित साथी
 Rush hour. The way there can take longer; check a map before you go.	भीड़ का समय। रास्ते में ज़्यादा समय लग सकता है; निकलने से पहले नक्शा देख लें।
@@ -1168,10 +1194,14 @@ See Premium	Premium देखें
 See a delay coming	देरी पहले ही जानें
 See everyone's posts	सबकी पोस्ट देखें
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	अपनी दूरी, उड़ानें, देश और हवाई अड्डे मित्र के साथ देखें। हाँ कहने के लिए मित्र को Premium नहीं चाहिए।
+Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	प्रस्थान से %@ दिन पहले देखा गया। नया समय बुक किए गए समय के इतना करीब है कि कोई मुआवज़ा देय नहीं है।
+Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	प्रस्थान से %@ दिन पहले दिखा। 14 या ज़्यादा दिन पहले सूचना मिलने पर मुआवज़ा नहीं बनता।
+Seen %@ days before departure. You may be owed up to %@ unless the airline told you sooner or the cause was outside its control.	प्रस्थान से %1$@ दिन पहले दिखा। जब तक एयरलाइन ने आपको पहले न बताया हो या वजह उसके नियंत्रण से बाहर न हो, आपको %2$@ तक मिल सकते हैं।
 Select all	सभी चुनें
 Select none	कोई न चुनें
 Send	भेजें
 Send a link, and compare how far you've both flown. First, pick the name your friends will see.	लिंक भेजें, और देखें कि आप दोनों ने कितना उड़ान भरी है। पहले वह नाम चुनें जो आपके मित्रों को दिखेगा।
+Send a test alert	परीक्षण अलर्ट भेजें
 Send or discard your waiting posts first.	पहले अपनी रुकी हुई पोस्ट भेजें या हटा दें।
 Send the link again, or stop it	लिंक दोबारा भेजें या बंद करें
 Send update now	अभी अपडेट भेजें
@@ -1403,7 +1433,9 @@ This flight is going to another airport	यह उड़ान किसी द�
 This flight isn't in your list	यह उड़ान आपकी सूची में नहीं है
 This flight landed more than 6 hours ago, so its live page has ended.	यह फ़्लाइट 6 घंटे से ज़्यादा पहले उतर चुकी है, इसलिए इसका लाइव पेज ख़त्म हो गया है।
 This flight won't fly	यह उड़ान नहीं जाएगी
+This is a test	यह एक परीक्षण है
 This link doesn't hold a flight	इस लिंक में कोई उड़ान नहीं है
+This may be a significant change: you may get a full refund if you decide not to fly.	यह बड़ा बदलाव हो सकता है: अगर आप उड़ान न भरने का फ़ैसला करते हैं, तो आपको पूरा रिफ़ंड मिल सकता है।
 This now lands after your next flight leaves %@	अब यह %@ से आपकी अगली उड़ान के निकलने के बाद उतरेगी
 This only covers flights %@ shared with you, so their real totals are probably higher. Yours counts all of your completed flights.	यह केवल उन उड़ानों को गिनता है जो %@ ने आपके साथ साझा कीं, इसलिए उनके असली कुल शायद अधिक हैं। आपके आँकड़ों में आपकी सभी पूरी हुई उड़ानें गिनी जाती हैं।
 This phone	यह फ़ोन
@@ -1444,6 +1476,7 @@ To look a flight up, Keepsky sends its number and date, an airport code or a pla
 To the Moon and back	चाँद तक जाकर वापस
 Today	आज
 Today's trip	आज की यात्रा
+Today: %@ to %@	आज: %@ से %@
 Tomorrow	कल
 Too many people are waiting for them right now. Try again later.	अभी बहुत ज़्यादा लोग उनके जवाब का इंतज़ार कर रहे हैं। बाद में फिर कोशिश करें।
 Took off	उड़ान भर चुकी
@@ -1583,6 +1616,8 @@ You land in daylight	आप दिन के उजाले में उतर
 You land in the dark	आप अंधेरे में उतरेंगे
 You land in the evening. Stay awake for most of the flight so you can sleep on arrival.	आप शाम को उतरेंगे। उड़ान के ज़्यादातर समय जागते रहें ताकि पहुँचकर सो सकें।
 You land in the morning. Sleep in the second half of the flight and avoid a long nap on arrival.	आप सुबह उतरेंगे। उड़ान के दूसरे हिस्से में सोएँ और पहुँचकर लंबी झपकी से बचें।
+You may choose a refund or another flight.	आप रिफ़ंड या दूसरी फ़्लाइट चुन सकते हैं।
+You may get a full refund	आपको पूरा रिफ़ंड मिल सकता है
 You stop following them, and comparing ends for both of you. They may still follow you in the feed.	आप उन्हें फ़ॉलो करना बंद कर देंगे, और तुलना आप दोनों के लिए ख़त्म हो जाएगी। वे फ़ीड में आपको फ़ॉलो करते रह सकते हैं।
 You two aren't comparing any more.	अब आप दोनों तुलना नहीं कर रहे हैं।
 You two aren't connected any more.	अब आप दोनों जुड़े हुए नहीं हैं।
@@ -1618,6 +1653,7 @@ Your feed account is deleted.	आपका फ़ीड खाता हटा �
 Your first dawn departure	आपकी पहली भोर की उड़ान
 Your first flight	आपकी पहली उड़ान
 Your first red-eye	आपकी पहली रात की उड़ान
+Your flight changed	आपकी फ़्लाइट बदल गई
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	लॉक स्क्रीन पर आपकी उड़ान: गेट, बचा समय और प्रगति। कोई आवाज़ नहीं।
 Your flight, step by step	आपकी उड़ान, कदम दर कदम
 Your flights show up here once you add them.	उड़ानें जोड़ने पर वे यहाँ दिखेंगी।
