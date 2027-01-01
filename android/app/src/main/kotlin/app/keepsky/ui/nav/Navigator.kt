@@ -13,6 +13,7 @@ enum class Tab { Flights, Feed, Passport }
 /** A screen on top of a tab. Each one is a line of text, so the stack survives the app being closed by the system. */
 sealed class Screen(val key: String) {
     data class FlightDetail(val id: String) : Screen("flight/$id")
+    data class EditFlight(val id: String) : Screen("edit/$id")
     data object AddFlight : Screen("add")
     /** Reads what is in the import inbox, or asks for text. */
     data object ImportFlights : Screen("import")
@@ -68,6 +69,7 @@ sealed class Screen(val key: String) {
             val p = key.split('/')
             return when (p[0]) {
                 "flight" -> FlightDetail(p.getOrNull(1) ?: return null)
+                "edit" -> EditFlight(p.getOrNull(1) ?: return null)
                 "add" -> AddFlight
                 "import" -> ImportFlights
                 "post" -> Post(p.getOrNull(1) ?: return null)

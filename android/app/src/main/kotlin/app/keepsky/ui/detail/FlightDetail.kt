@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddAPhoto
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.TravelExplore
@@ -232,6 +233,7 @@ fun FlightPane(
                 }
                 SourceLine(f, now, checking, check.takeIf { !f.isSample })
             }
+            if (!f.isSample && !f.isFriend) item(key = "edit") { SoftButton(tr("Edit times and gates"), { nav.open(Screen.EditFlight(f.id)) }, Modifier.fillMaxWidth(), Icons.Rounded.Edit) }
             item(key = "delete") {
                 SoftButton(tr("Delete flight"), {
                     JustRemoved.flight = f

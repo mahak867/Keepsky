@@ -281,16 +281,13 @@ class FlightStore(
     }
 
     override fun addManual(input: ManualFlight): FlightProblem? {
-        fun refuse(why: String) = FlightProblem(FlightProblem.Kind.NotFound, why)
         val departs = input.departure.atZone(input.from.zone).toInstant()
         val arrives = input.arrival.atZone(input.to.zone).toInstant()
         val number = FlightNumber.parse(input.number)
         val problem = when {
             number == null -> Problems.badNumber()
             input.from.code == input.to.code -> refuse(tr("Choose two different airports"))
-            arrives <= departs -> refuse(tr("Arrival must be after departure"))
-            Duration.between(departs, arrives) > LONGEST_FLIGHT -> refuse(tr("That is more than 24 hours in the air. Check the dates and times."))
-            else -> null
+            else -> wrongTimes(departs, arrives)
         }
         if (number == null || problem != null) return problem
         val flight = Flight(
@@ -305,6 +302,33 @@ class FlightStore(
         )
         if (synchronized(lock) { saved.flights.any { isSameFlight(it, flight) } }) return refuse(tr("Already in your flights"))
         add(flight)
+        return null
+    }
+
+    private fun refuse(why: String) = FlightProblem(FlightProblem.Kind.NotFound, why)
+
+    private fun wrongTimes(departs: Instant, arrives: Instant): FlightProblem? = when {
+        arrives <= departs -> refuse(tr("Arrival must be after departure"))
+        Duration.between(departs, arrives) > LONGEST_FLIGHT -> refuse(tr("That is more than 24 hours in the air. Check the dates and times."))
+        else -> null
+    }
+
+    override fun edit(id: String, edit: FlightEdit): FlightProblem? {
+        val before = state.value.find(id) ?: return Problems.notFound()
+        val departs = edit.departure?.atZone(before.departure.airport.zone)?.toInstant() ?: before.departure.scheduled
+        val arrives = edit.arrival?.atZone(before.arrival.airport.zone)?.toInstant() ?: before.arrival.scheduled
+        wrongTimes(departs, arrives)?.let { return it }
+        fun clean(text: String?) = text?.trim()?.ifEmpty { null }
+        // A new time takes the place of whatever was worked out from the old one.
+        fun Endpoint.at(time: Instant) = if (time == scheduled) this else copy(scheduled = time, revised = null, actual = null, runway = null)
+        editFlight(id) { f ->
+            f.copy(
+                departure = f.departure.at(departs).copy(terminal = clean(edit.departureTerminal), gate = clean(edit.departureGate)),
+                arrival = f.arrival.at(arrives).copy(terminal = clean(edit.arrivalTerminal), baggageBelt = clean(edit.baggageBelt)),
+                phase = when { edit.cancelled == true -> FlightPhase.Cancelled; edit.cancelled == false && f.phase == FlightPhase.Cancelled -> FlightPhase.Scheduled; else -> f.phase },
+                phaseIsReported = edit.cancelled ?: f.phaseIsReported, cabin = clean(edit.cabin),
+            )
+        }
         return null
     }
 

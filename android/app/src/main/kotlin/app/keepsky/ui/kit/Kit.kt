@@ -286,7 +286,7 @@ fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) Icon(icon, null, Modifier.size(16.dp), tint = ink)
-            Text(text, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1)
+            Text(text, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 2)
             if (count != null) Text(count, style = MaterialTheme.typography.labelMedium, color = ink.copy(alpha = 0.7f), maxLines = 1)
         }
     }

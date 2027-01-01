@@ -89,6 +89,18 @@ data class ManualFlight(
     val arrival: java.time.LocalDateTime,
 )
 
+/** What you put right on a flight. Times are local to each airport; null leaves them, and whether it is cancelled, as they are. */
+data class FlightEdit(
+    val departure: java.time.LocalDateTime? = null,
+    val arrival: java.time.LocalDateTime? = null,
+    val cancelled: Boolean? = null,
+    val departureTerminal: String? = null,
+    val departureGate: String? = null,
+    val arrivalTerminal: String? = null,
+    val baggageBelt: String? = null,
+    val cabin: String? = null,
+)
+
 sealed interface LookupResult {
     /** More than one when the number flies several legs that day. */
     data class Found(val flights: List<Flight>) : LookupResult
@@ -113,6 +125,8 @@ interface FlightsModel {
     /** Forgets someone whose flights you follow, and removes the flights they shared. */
     fun removeFriend(name: String)
     fun restore(flight: Flight)
+    /** Puts [edit] in place, or says why not. */
+    fun edit(id: String, edit: FlightEdit): FlightProblem?
     fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?)
     fun setAlerts(id: String, level: AlertLevel)
     /** Shows or hides this flight's countdown whatever the setting says; null follows the setting again. */

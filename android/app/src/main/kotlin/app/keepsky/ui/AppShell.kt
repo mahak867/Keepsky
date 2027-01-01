@@ -66,6 +66,7 @@ import app.keepsky.ui.feed.NewPostScreen
 import app.keepsky.ui.feed.NoticeDesk
 import app.keepsky.ui.feed.PostScreen
 import app.keepsky.ui.flights.AddFlightScreen
+import app.keepsky.ui.flights.EditFlightScreen
 import app.keepsky.ui.flights.FlightsHome
 import app.keepsky.ui.friends.AgreeScreen
 import app.keepsky.ui.friends.CompareScreen
@@ -302,6 +303,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
             Tab.Passport -> PassportHome(flights = flights, plan = plan, nav = nav, bottomInset = bottomInset)
         }
         is Screen.FlightDetail -> FlightDetailScreen(id = screen.id, flights = flights, plan = plan, feedAvailable = feedAvailable(feed), nav = nav)
+        is Screen.EditFlight -> EditFlightScreen(id = screen.id, flights = flights, nav = nav)
         Screen.AddFlight -> AddFlightScreen(flights = flights, nav = nav)
         Screen.ImportFlights -> ImportScreen(flights = flights, nav = nav)
         is Screen.Post -> PostScreen(id = screen.id, feed = feed, nav = nav)
