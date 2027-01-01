@@ -134,7 +134,7 @@ print(sh("pm install -i com.google.android.packageinstaller /data/local/tmp/firs
 if version() != 100: fail("the first version didn't install")
 start(); shot("first-start")
 tap("Skip", exact=True); tap("Skip", exact=True, tries=3, must=False)
-sh("am start -n " + f"{APP}/app.keepsky.MainActivity" + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'BA\\ 117\\ LHR\\ to\\ JFK\\ Sun\\ 14\\ Mar\\ 2027,\\ 11:25\\ Arrives\\ 14:20'")
+sh("am start -n " + f"{APP}/app.keepsky.MainActivity" + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20'")
 time.sleep(3); shot("sharing")
 tap("Add 1 flight")
 time.sleep(2)

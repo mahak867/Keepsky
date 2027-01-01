@@ -54,6 +54,9 @@ class ImportTest {
         assertEquals("31K", found[1].seat)
     }
 
+    /** The words that tools/update_proof.py shares with the app on an emulator. */
+    @Test fun oneLineIsEnough() = assertEquals(listOf("BA 117 LHR-JFK 2027-03-14"), parser.text("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20").map { it.route() })
+
     @Test fun flightsUnderEachOtherDoNotTradeDetails() {
         val under = parser.text("BA 117   LHR to JFK\nMon 15 March 2027\nSeat 31K\n\nFlight UA 841 departs SFO on 2 April 2027\nAI 2805 BLR DEL 3 Dec 2026 06:10")
         assertEquals(listOf("BA 117 LHR-JFK 2027-03-15", "UA 841 SFO-null 2027-04-02", "AI 2805 BLR-DEL 2026-12-03"), under.map { it.route() })
