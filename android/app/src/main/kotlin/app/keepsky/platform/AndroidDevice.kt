@@ -144,6 +144,9 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         open(Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE))
     }
 
+    override fun writeMail(to: String, subject: String) =
+        open(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(to) + "?subject=" + Uri.encode(subject))))
+
     override fun openMap(at: Coord, name: String) {
         // Always with a dot, whatever the phone's language.
         val spot = String.format(Locale.US, "%.5f,%.5f", at.lat, at.lon)

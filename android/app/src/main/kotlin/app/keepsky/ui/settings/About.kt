@@ -2,6 +2,8 @@ package app.keepsky.ui.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,9 +13,11 @@ import app.keepsky.core.i18n.tr
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LinkRow
 import app.keepsky.ui.kit.LocalDevice
+import app.keepsky.ui.kit.PillButton
 import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.kit.Wordmark
 import app.keepsky.ui.nav.Navigator
+import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
 
@@ -28,15 +32,8 @@ fun AboutScreen(version: String, nav: Navigator) {
         }
         KeepskyCard {
             SectionTitle(tr("Privacy"))
-            for (line in listOf(
-                tr("Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics."),
-                tr("A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent."),
-                tr("To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked."),
-                tr("For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are."),
-                tr("A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes."),
-                tr("The feed is separate, on a Keepsky server. It gets your profile, what you post and who you follow, never your seat, booking code or notes."),
-                tr("\u201cYour routes\u201d and people to follow send the server up to 40 airport pairs you have flown, without dates or flight numbers. Linking a device sends your phone's model name."),
-            )) Text(line, style = MaterialTheme.typography.bodyMedium, color = c.ink)
+            Text(tr("Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed."), style = MaterialTheme.typography.bodyMedium, color = c.ink)
+            PillButton(tr("Read the privacy policy"), { nav.open(Screen.Privacy) }, icon = Icons.Rounded.Lock)
         }
         Group(tr("Where the data comes from"), tr("Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.")) {
             LinkRow("AeroDataBox", { device.openUrl("https://aerodatabox.com") }, detail = tr("Schedules, gates and aircraft"))

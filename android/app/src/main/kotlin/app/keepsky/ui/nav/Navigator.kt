@@ -35,6 +35,7 @@ sealed class Screen(val key: String) {
     data object Devices : Screen("settings/devices")
     data object Blocked : Screen("settings/blocked")
     data object About : Screen("settings/about")
+    data object Privacy : Screen("settings/privacy")
     data object Server : Screen("settings/server")
     data object Premium : Screen("premium")
     data object Stats : Screen("stats")
@@ -90,6 +91,7 @@ sealed class Screen(val key: String) {
                     "devices" -> Devices
                     "blocked" -> Blocked
                     "about" -> About
+                    "privacy" -> Privacy
                     "server" -> Server
                     "sync" -> Sync
                     else -> null

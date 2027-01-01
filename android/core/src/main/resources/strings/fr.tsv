@@ -173,10 +173,10 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Un abonnement Keepsky Premium de Google Play n'est pas concerné. Il continue de se renouveler jusqu'à son annulation dans Google Play, sous Paiements et abonnements.
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	Une marque Premium à côté de votre nom, si vous le souhaitez, et jusqu'à 100 publications par jour au lieu de 30.
 A bio can be up to 160 characters on 4 lines.	La bio peut compter jusqu'à 160 caractères sur 4 lignes.
-A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	La carte d'embarquement que vous photographiez, le fichier que vous ouvrez et votre calendrier sont lus sur ce téléphone, seulement quand vous le demandez. Rien n'est conservé ni envoyé.
 A code your friend can scan with their camera	Un code que votre ami peut scanner avec son appareil photo
 A day before you leave	La veille de votre départ
 A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	Selon les règles de l'UE, un départ avancé de plus d'une heure compte comme une annulation.
+A feed account belongs to the device that made it and any devices you link to it; for those, the server also keeps the name each one gives itself, which only your own devices see. Delete the account in the app before you delete the app from all of them. If you can't, write to the address below with your display name and the posts, and they will be removed.	Un compte du fil appartient à l'appareil qui l'a créé et à ceux que vous y associez ; pour ces derniers, le serveur conserve aussi le nom que chacun se donne, visible uniquement sur vos propres appareils. Supprimez le compte dans l'app avant de supprimer l'app de tous ces appareils. Si vous ne le pouvez pas, écrivez à l'adresse ci-dessous en indiquant votre nom d'affichage et les publications, et elles seront supprimées.
 A flight I pick	Un vol que je choisis
 A flight leaves later or earlier than before.	Un vol part plus tard ou plus tôt que prévu.
 A friend	Un ami
@@ -189,7 +189,6 @@ A hotel with transfers if you need one.	Un hôtel avec transferts si nécessaire
 A keepsake from Keepsky. Not valid for travel.	Un souvenir de Keepsky. Non valable pour voyager.
 A line about how you fly	Une phrase sur votre façon de voler
 A link to follow this flight in a browser, without the app	Un lien pour suivre ce vol dans un navigateur, sans l'app
-A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	Une page en direct et les appareils reliés passent par un serveur Keepsky, uniquement une fois que vous les activez. Tout est d'abord chiffré sur ce téléphone, et le serveur ne peut pas le lire. Toute personne qui a le lien d'une page en direct voit le vol, jamais votre siège, votre code de réservation ni vos notes.
 A new gate or terminal for one of your flights.	Une nouvelle porte ou un nouveau terminal pour l'un de vos vols.
 A refund is up to the airline	Le remboursement dépend de la compagnie
 A refund or a new flight, your choice.	Un remboursement ou un nouveau vol, au choix.
@@ -287,6 +286,7 @@ Another device saved at the same time. Try again.	Un autre appareil a enregistr�
 Anyone who scans this can follow the flight, so show it only to people you'd send the link to.	Toute personne qui le scanne peut suivre le vol : ne le montrez qu'aux personnes à qui vous enverriez le lien.
 Anyone with the key can read and change them, so share it only between your own devices.	Toute personne qui a la clé peut les lire et les modifier : ne la partagez qu'entre vos propres appareils.
 Anyone with the link can follow %@ in a web browser, without the app.	Toute personne ayant le lien peut suivre %@ dans un navigateur, sans l'app.
+Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	Ce qui est sur votre appareil y reste jusqu'à ce que vous le supprimiez, ou que vous supprimiez l'app. Les données synchronisées sont supprimées après 400 jours sans mise à jour, ou aussitôt avec Supprimer mes données du serveur dans Réglages. Les pages en direct prennent fin 6 heures après l'atterrissage, ou quand vous arrêtez le partage.
 Appearance	Apparence
 Approaching	En approche
 Arrival	Arrivée
@@ -382,6 +382,7 @@ Card refunds are due within 7 business days.	Les remboursements par carte sont d
 Care while you wait	Prise en charge pendant l'attente
 Cash refund if you don't fly	Remboursement si vous ne volez pas
 Change from Terminal %@ to Terminal %@	Changement du terminal %1$@ au terminal %2$@
+Changes to this policy	Modifications de cette politique
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	À la poursuite des levers de soleil à 35 000 pieds.\nPhotos de long-courriers, surtout au-dessus des nuages.
 Chasing the sun	À la poursuite du soleil
 Check %@'s departures for the next %@ hours.	Consultez les départs de %@ des %@ prochaines heures.
@@ -396,6 +397,7 @@ Check-in opens, time to leave and boarding.	Ouverture de l'enregistrement, heure
 Checked %@	Vérifié à %@
 Checking	Vérification
 Chennai based. Short hops, big views.	Basé à Chennai. Vols courts, grandes vues.
+Children	Enfants
 Choose a photo	Choisir une photo
 Choose another photo	Choisir une autre photo
 Choose by kind	Choisir par type
@@ -437,6 +439,8 @@ Connect to see your friends.	Connectez-vous pour voir vos amis.
 Connect with your friends	Retrouvez vos amis
 Connection at %@	Correspondance à %@
 Connections	Correspondances
+Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	Les connexions sont chiffrées et les clés de l'app sont conservées dans le stockage protégé du téléphone.
+Contact	Contact
 Contact the airline	Contactez la compagnie
 Continental Drift	Dérive des continents
 Continue	Continuer
@@ -524,11 +528,13 @@ Departure moved %@ min earlier, now %@	Le départ a avancé de %1$@ min, il est 
 Departure moved %@ min later, now %@	Le départ a été repoussé de %1$@ min, il est maintenant à %2$@
 Departure terminal	Terminal de départ
 Departure terminal changed to %@	Terminal de départ changé pour %@
+Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	Selon l'endroit où vous vivez, vous pouvez avoir le droit d'accéder à vos données, de les corriger ou de les supprimer, ou de vous opposer à leur utilisation. La plupart sont sur votre appareil, entre vos mains. Pour ce qui est sur un serveur, utilisez les options de suppression de l'app ou écrivez à l'adresse ci-dessous ; vous aurez une réponse sous 30 jours. Vous pouvez aussi saisir votre autorité locale de protection des données.
 Desk %@	Comptoir %@
 Detailed statistics	Statistiques détaillées
 Devices	Appareils
 Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	Les appareils avec la même clé partagent vos vols et réglages. Sur iPhone, c'est dans Réglages, Synchronisation et import d'e-mails.
 DigiYatra for faster entry	DigiYatra pour entrer plus vite
+Directions and events open in the map and calendar apps you have, under those apps' own policies.	Les itinéraires et événements s'ouvrent dans vos apps de cartes et de calendrier, selon leurs propres politiques.
 Directions to %@	Itinéraire vers %@
 Discard	Abandonner
 Discard this post?	Abandonner cette publication ?
@@ -554,6 +560,7 @@ Dust or sand	Poussière ou sable
 EU rules (EU261)	Règles de l'UE (EU261)
 Each flight you finish becomes a print.	Chaque vol terminé devient un print.
 Each of these opens another app or site, and only when you tap it.	Chacun ouvre une autre app ou un autre site, et seulement quand vous le touchez.
+Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	Chacun ne voit que ce dont la requête a besoin (codes d'aéroport ou une zone de carte) et votre adresse IP, comme n'importe quel site web. Keepsky ne leur envoie aucun nom, compte, identifiant d'appareil ni identifiant publicitaire. Chaque service a sa propre politique de confidentialité.
 Each server has its own accounts. Your flights stay on this phone when you change it.	Chaque serveur a ses propres comptes. Vos vols restent sur ce téléphone quand vous en changez.
 Earlier	Précédents
 Early delay warnings	Alertes de retard précoces
@@ -606,6 +613,7 @@ Extras in the feed	Des plus dans le fil
 Feed	Fil
 Feed account	Compte du fil
 Feed activity	Activité du fil
+Feed posts and comments stay until you delete them. Delete my feed account, in Settings, removes your account and everything it posted at once. Content removed by a moderator is deleted within 30 days, and photos uploaded but never posted within a day.	Les publications et commentaires restent jusqu'à ce que vous les supprimiez. Supprimer mon compte du fil, dans les Réglages, supprime aussitôt votre compte et tout ce qu'il a publié. Le contenu retiré par un modérateur est supprimé sous 30 jours, et les photos envoyées mais jamais publiées sous un jour.
 Feed rules	Règles du fil
 Fifteen hours, and every one of them worth it.	Quinze heures, et chacune en valait la peine.
 Find %@ check-in	Trouver l’enregistrement %@
@@ -632,6 +640,7 @@ Flight alerts	Alertes de vol
 Flight data	Données du vol
 Flight lookups are on	La recherche de vols est activée
 Flight lookups aren't on yet	La recherche de vols n'est pas encore activée
+Flight lookups, the flight feed, friends, live pages and sync need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you look up or follow a flight or use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date.	La recherche de vols, le fil, les amis, les pages en direct et la synchronisation ont besoin d'un serveur Keepsky. L'app est réglée sur le serveur du développeur, %@. Elle ne le contacte que lorsque vous recherchez ou suivez un vol ou utilisez le fil, les amis, la comparaison, une page en direct ou la synchronisation, puis pour envoyer une publication en attente et tenir à jour les totaux partagés, les pages en direct et les vols synchronisés.
 Flight number	Numéro de vol
 Flight removed	Vol supprimé
 Flight status	Statut du vol
@@ -671,13 +680,13 @@ Follows you	Vous suit
 For 3 days before, go to bed and wake up 1 hour earlier each day.	Pendant les 3 jours précédents, couchez-vous et levez-vous 1 heure plus tôt chaque jour.
 For 3 days before, go to bed and wake up 1 hour later each day.	Pendant les 3 jours précédents, couchez-vous et levez-vous 1 heure plus tard chaque jour.
 For You	Pour vous
-For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	Pour la météo, le téléphone interroge le service météo américain et Open-Meteo sur les aéroports de vos vols. Ils reçoivent l'aéroport, jamais votre vol ni votre identité.
 Forecast delay about %@ min.	Retard prévu d'environ %@ min.
 Forget your time to %@	Oublier votre temps de trajet vers %@
 Found %@	Trouvés : %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	Repas et rafraîchissements gratuits, dus à partir de %@ heures de retard pour un vol de cette durée.
 Friend	Ami
 Friends	Amis
+Friends are people who follow each other. Your invite link works for 7 days and shows your name and picture to whoever opens it. When you ask a friend to compare, or say yes to one who asks, your device sends totals it worked out (flights, distance, hours, airports, countries and longest flight) and the names of the countries, never the flights themselves. Neither of you sees the other's until both have said yes. Those totals are deleted when you stop comparing with everyone.	Les amis sont des personnes qui se suivent mutuellement. Votre lien d'invitation fonctionne 7 jours et montre votre nom et votre photo à qui l'ouvre. Quand vous proposez une comparaison à un ami, ou acceptez la sienne, votre appareil envoie les totaux qu'il a calculés (vols, distance, heures, aéroports, pays et vol le plus long) et les noms des pays, jamais les vols eux-mêmes. Aucun de vous ne voit ceux de l'autre avant que vous ayez tous deux accepté. Ces totaux sont supprimés quand vous arrêtez de comparer avec tout le monde.
 Friends need a Keepsky server. Add its address in Settings.	Les amis ont besoin d'un serveur Keepsky. Ajoutez son adresse dans Réglages.
 Friends' flights	Vols des amis
 From	De
@@ -750,9 +759,12 @@ I understand that all of this is deleted	Je comprends que tout cela sera supprim
 I was on the one after this. Same view!	J'étais dans le suivant. Même vue !
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Je suis mes vols avec Keepsky. Envoyez-moi les vôtres et je les suivrai.
 If the flight moves by 15 minutes or more, the alarm moves with it.	Si le vol bouge de 15 minutes ou plus, l'alarme suit.
+If this policy changes, the online copy is updated, and significant changes are mentioned in the app's release notes.	Si cette politique change, la version en ligne est mise à jour, et les changements importants sont signalés dans les notes de version de l'app.
+If you buy Premium, Google Play handles the payment. Keepsky never sees your card. The server gets the purchase's number from Google Play, to check it and to open Premium on your linked devices.	Si vous achetez Premium, Google Play gère le paiement. Keepsky ne voit jamais votre carte. Le serveur reçoit le numéro d'achat de Google Play, pour le vérifier et ouvrir Premium sur vos appareils associés.
 Ignored an update that didn't add up: %@. Kept the previous times.	Une mise à jour incohérente a été ignorée : %@. Les horaires précédents ont été conservés.
 Import flights	Importer des vols
 Import past flights (CSV)	Importer des vols passés (CSV)
+In short	En bref
 In the air	En l'air
 In the air now	En vol en ce moment
 In the air, lands %@	En vol, atterrit %@
@@ -790,6 +802,8 @@ Keep caffeine to the local morning and drink water through the flight.	Limitez l
 Keep editing	Continuer à modifier
 Keep writing	Continuer à écrire
 Keep your booking code ready, and keep receipts for food and a hotel.	Gardez votre code de réservation sous la main et conservez les reçus de repas et d'hôtel.
+Keeping and deleting data	Conservation et suppression des données
+Keeping data safe	Protection des données
 Keepsake pass	Carte souvenir
 Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	Carte souvenir du %1$@, de %2$@ à %3$@. Départ %4$@, arrivée %5$@.
 Keepsky Premium	Keepsky Premium
@@ -798,10 +812,13 @@ Keepsky can't look flights up right now. You can enter the times from your ticke
 Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky ne peut pas voir votre calendrier. Vous pouvez l'autoriser dans les réglages du téléphone, sous Autorisations.
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	Keepsky ne peut pas vous prévenir des retards, changements de porte ou de l'embarquement tant que vous n'autorisez pas les notifications.
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky n'a pas pu joindre le service de données de vol. Vérifiez votre connexion et réessayez.
+Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepsky n'a ni publicité, ni statistiques d'usage, ni pistage, ni connexion. Vos vols restent sur votre appareil. L'app contacte des services publics de météo pour afficher des données en direct, et un serveur Keepsky pour rechercher des vols et pour la synchronisation, les pages en direct et le fil des vols.
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky a utilisé toutes les recherches de vols de ce mois. Elles reviennent le %@. D'ici là, saisissez les horaires de votre billet.
+Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepsky n'est pas destinée aux enfants de moins de 13 ans, et le fil des vols ne doit pas être utilisé par des personnes de moins de 13 ans. Si vous pensez qu'un enfant a publié sur le fil, écrivez à l'adresse ci-dessous et le compte sera supprimé.
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky n'est affilié à aucune compagnie ni aucun fournisseur de données. Pour tout ce qui compte, suivez votre compagnie.
 Keepsky print	Tirage Keepsky
 Keepsky print number %@: %@, %@ to %@, %@.	Tirage Keepsky numéro %1$@ : %2$@, de %3$@ à %4$@, %5$@.
+Keepsky privacy question	Question de confidentialité sur Keepsky
 Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky lit les textes, images, PDF, CSV et fichiers de calendrier jusqu'à 10 Mo. Un PDF protégé par mot de passe doit être ouvert ailleurs : copiez son texte et collez-le ici.
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky envoie une copie plus légère, sans la position ni les détails de l'appareil photo.
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	Keepsky envoie le vol à la page après chaque actualisation où il a changé. Entre deux mises à jour, la page fait avancer l'avion à sa dernière vitesse et l'indique comme estimé.
@@ -1021,6 +1038,7 @@ On the device that already has your feed account, open Settings, then Feed accou
 On the other device: Settings, Feed account, Devices, then type it in.	Sur l'autre appareil : Réglages, Compte du fil, Appareils, puis saisissez-le.
 On this account	Sur ce compte
 On time	À l'heure
+On your device	Sur votre appareil
 On your lock screen	Sur l'écran verrouillé
 Once a flight %@ shared with you has landed, you can compare it with your own here.	Une fois qu'un vol que %@ a partagé avec vous a atterri, vous pouvez le comparer ici avec le vôtre.
 Once around the Earth	Un tour de la Terre
@@ -1125,19 +1143,24 @@ Preparing the photo…	Préparation de la photo…
 Previous card	Carte précédente
 Previous month	Mois précédent
 Privacy	Confidentialité
+Privacy policy	Politique de confidentialité
 Privacy, data sources and version	Confidentialité, sources des données et version
 Private profile	Profil privé
 Private##profile	Privé
 Profile	Profil
 Public holidays	Jours fériés
+Public services the app contacts	Services publics contactés par l'app
 Punctuality	Ponctualité
 Put it back as it was	Remettre comme avant
 QR code	Code QR
 QR code of the live page link	Code QR du lien de la page en direct
 QR code of your sync key	Code QR de votre clé de synchronisation
+Questions and deletion requests go to the developer at this address.	Envoyez vos questions et demandes de suppression au développeur à cette adresse.
 Rain	Pluie
 Reach the gate 10 minutes or more ahead of schedule.	Arrivez à la porte 10 minutes ou plus en avance.
 Read on this phone only. Nothing is added until you tap Add.	Lu uniquement sur ce téléphone. Rien n'est ajouté tant que vous ne touchez pas Ajouter.
+Read the policy online	Lire la politique en ligne
+Read the privacy policy	Lire la politique de confidentialité
 Reading the text on this device	Lecture du texte sur cet appareil
 Reason: %@	Motif : %@
 Red-eye	Vol de nuit
@@ -1253,6 +1276,7 @@ Shared air time	Temps partagé dans les airs
 Shared by %@	Partagé par %@
 Shared link	Lien partagé
 Sharing	Partage
+Sharing and selling	Partage et vente
 Sharing your flights between your own devices needs a Keepsky server, and none is set up in this app. Your flights are kept on this phone.	Partager vos vols entre vos propres appareils demande un serveur Keepsky, et aucun n'est configuré dans cette app. Vos vols restent sur ce téléphone.
 Sheet	Panneau
 Short hop, long sunset.	Vol court, long coucher de soleil.
@@ -1378,6 +1402,7 @@ That text can't be posted.	Ce texte ne peut pas être publié.
 That's %@ times around the Earth	Cela fait %@ fois le tour de la Terre
 That's %@% of the way around the Earth	C'est %@ % du tour de la Terre
 That's your own code. Send it to a friend.	C'est votre propre code. Envoyez-le à un ami.
+The Keepsky server	Le serveur Keepsky
 The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	L'adresse reste sur ce téléphone et s'affiche telle que vous l'avez saisie. Les phrases ont été traduites par ordinateur.
 The airline already shows %@ min late.	La compagnie indique déjà %@ min de retard.
 The best posts from the last few days show here, with more from people and places you follow and fly.	Les meilleures publications des derniers jours s’affichent ici, avec davantage de personnes que vous suivez et de lieux où vous volez.
@@ -1389,12 +1414,12 @@ The date is missing. Add this one by hand.	La date manque. Ajoutez celui-ci à l
 The departure time is missing. Type it from your booking.	L'heure de départ manque. Saisissez-la d'après votre réservation.
 The earlier flights of the plane coming for you, and whether it's losing time.	Les vols précédents de l'avion qui vient vous chercher, et s'il perd du temps.
 The feed is people's own flights. A few rules keep it that way.	Le fil, ce sont les vols des gens eux-mêmes. Quelques règles le préservent.
-The feed is separate, on a Keepsky server. It gets your profile, what you post and who you follow, never your seat, booking code or notes.	Le fil est à part, sur un serveur Keepsky. Il reçoit votre profil, ce que vous publiez et qui vous suivez, jamais votre siège, code de réservation ou notes.
 The feed is turned off	Le fil est désactivé
 The feed needs a Keepsky server. Add its address in Settings.	Le fil a besoin d'un serveur Keepsky. Ajoutez son adresse dans Réglages.
 The feed's server is having trouble. Try again in a few minutes.	Le serveur du fil rencontre un problème. Réessayez dans quelques minutes.
 The feed, linked devices and Premium live on a Keepsky server. Leave this alone unless someone gave you an address for another one.	Le fil, les appareils associés et Premium vivent sur un serveur Keepsky. N'y touchez pas, sauf si quelqu'un vous a donné l'adresse d'un autre.
 The file needs From and To columns.	Le fichier doit contenir des colonnes From et To.
+The flight feed is public to everyone on the same server. The server keeps your display name and a random account ID (no email, phone number or password), the bio, home airport and picture you add to your profile, your posts with their photo, caption and flight, and your comments, likes, follows, blocks and reports. Photos are re-encoded on your device first, which removes their camera details and where they were taken. Your seat, booking code and notes are never sent.	Le fil des vols est public pour tous les utilisateurs du même serveur. Le serveur garde votre nom affiché et un identifiant de compte aléatoire (ni e-mail, ni téléphone, ni mot de passe), la bio, l'aéroport d'attache et la photo que vous ajoutez à votre profil, vos publications avec leur photo, légende et vol, ainsi que vos commentaires, j'aime, abonnements, blocages et signalements. Les photos sont d'abord réencodées sur votre appareil, ce qui retire les données de l'appareil photo et le lieu de prise de vue. Votre siège, votre code de réservation et vos notes ne sont jamais envoyés.
 The flight feed isn't turned on.	Le fil des vols n'est pas activé.
 The flight is encrypted on this device. The server stores only ciphertext; the key is part of the link.	Le vol est chiffré sur cet appareil. Le serveur ne stocke que des données chiffrées ; la clé fait partie du lien.
 The flight number is missing. Add this one by hand.	Le numéro de vol manque. Ajoutez celui-ci à la main.
@@ -1503,7 +1528,10 @@ Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	Conseil de l'équipage : si votre correspondance est de moins d'une heure, dites-le-nous avant l'atterrissage. Nous pouvons souvent vous laisser sortir en premier, et l'agent à la porte est en général déjà au courant.\n\nEt buvez de l'eau. Plus que vous ne pensez.
 To	À
 To come	À venir
+To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	Pour que le fil reste sûr, les nouvelles publications peuvent être vérifiées automatiquement contre le spam et les mots offensants, le développeur examine les publications signalées, et un assistant facultatif peut créer des miniatures des nouvelles photos sur un serveur cloud loué. Pour éviter les abus, le serveur compte les requêtes par adresse IP et par clé d'appareil et garde ces compteurs environ 2 jours. Le serveur est hébergé chez Cloudflare.
 To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	Pour rechercher un vol, Keepsky envoie son numéro et sa date, un code d'aéroport ou l'immatriculation d'un avion à son propre serveur, avec une clé aléatoire créée uniquement pour cela. Le serveur interroge AeroDataBox, qui ne sait pas qui a demandé.
+To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	Pour rechercher ou suivre un vol, l'app envoie au serveur Keepsky son numéro et sa date, un code d'aéroport ou l'immatriculation d'un avion, avec une clé aléatoire créée uniquement pour cela. Le serveur interroge AeroDataBox, qui ne sait pas qui demande. Il garde la réponse 7 jours au plus pour d'autres personnes qui posent la même question, sans noter qui a demandé. Il compte les demandes de chaque clé et adresse IP : les compteurs du jour sont effacés après environ 2 jours, ceux du mois à la fin du mois.
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.	Pour afficher des données en direct, Keepsky interroge ces services directement depuis votre appareil : la NOAA et la FAA pour la météo et les retards aux États-Unis ; Open-Meteo pour la météo à l'atterrissage ; et Nager.Date pour les jours fériés.
 To the Moon and back	Jusqu'à la Lune et retour
 Today	Aujourd'hui
 Today's trip	Voyage du jour
@@ -1681,9 +1709,11 @@ You: %@	Vous : %@
 You: %@. %@: %@.	Vous : %@. %@ : %@.
 Your Keepsky server can't connect friends yet. Update it to the latest version.	Votre serveur Keepsky ne peut pas encore connecter des amis. Mettez-le à jour vers la dernière version.
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	Votre serveur Keepsky est là, mais son fil n'est pas activé. Vos vols fonctionnent comme d'habitude.
+Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	Votre calendrier, une carte d'embarquement que vous photographiez, les fichiers que vous ouvrez et le texte que vous partagez avec Keepsky sont lus uniquement sur l'appareil, pour trouver des vols. Rien n'est conservé ni envoyé. Keepsky ne demande jamais votre position.
 Your comment goes out right after.	Votre commentaire part juste après.
 Your connection is at risk	Votre correspondance est menacée
 Your data	Vos données
+Your data is never sold, shared for advertising, or used to track you across apps or websites. It is shared only with the companies that run the server for the app (Cloudflare, and Oracle Cloud if the optional helper is on), with those that carry our email if you write to us, and when the law requires it.	Vos données ne sont jamais vendues, partagées à des fins publicitaires ni utilisées pour vous suivre d'une app ou d'un site à l'autre. Elles ne sont partagées qu'avec les entreprises qui hébergent le serveur de l'app (Cloudflare, et Oracle Cloud si l'assistant facultatif est actif), avec celles qui acheminent nos e-mails si vous nous écrivez, et lorsque la loi l'exige.
 Your delays, aircraft and busiest months show here after your first finished flight.	Vos retards, appareils et mois les plus chargés s'affichent ici après votre premier vol terminé.
 Your delays, on-time share, aircraft and busiest months.	Vos retards, votre ponctualité, vos appareils et vos mois les plus chargés.
 Your details	Vos informations
@@ -1696,10 +1726,12 @@ Your first red-eye	Votre premier vol de nuit
 Your flight changed	Votre vol a changé
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	Votre vol sur l'écran verrouillé : porte, temps restant et progression. Sans aucun son.
 Your flight, step by step	Votre vol, étape par étape
+Your flights are not synced until you turn sync on in Settings. Synced flights and live pages are encrypted on your device with keys the server never has, so it can't read them.	Vos vols ne sont pas synchronisés tant que vous n'activez pas la synchronisation dans les Réglages. Les vols synchronisés et les pages en direct sont chiffrés sur votre appareil avec des clés que le serveur n'a jamais ; il ne peut donc pas les lire.
 Your flights show up here once you add them.	Vos vols s'affichent ici une fois ajoutés.
 Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	Vos vols restent sur cet appareil et vos autres appareils continuent la synchronisation. Pour rejoindre à nouveau, scannez ou collez la clé.
 Your flights, dates or seats	Vos vols, dates ou sièges
 Your flights, passport and settings on this phone	Vos vols, votre passeport et vos réglages sur ce téléphone
+Your flights, trips, notes, seat numbers, booking codes, hotel addresses, badges and prints stay on your device, with your settings. They leave it only for what you look up, share or sync, and the address never does. Deleting the app deletes them.	Vos vols, voyages, notes, sièges, codes de réservation, adresses d'hôtel, badges et tirages restent sur votre appareil, avec vos réglages. Ils ne le quittent que pour ce que vous recherchez, partagez ou synchronisez, et l'adresse jamais. Supprimer l'app les supprime.
 Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	Votre ami voit votre nom et votre photo. Vous acceptez avant son ajout, puis vous vous suivez mutuellement dans le fil.
 Your friend types this code	Votre ami saisit ce code
 Your friend's code	Code de votre ami
@@ -1708,7 +1740,6 @@ Your last payment didn't go through	Votre dernier paiement n'a pas abouti
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	Votre dernier paiement n'a pas abouti et peut encore être prélevé. Mettez à jour votre moyen de paiement, ou annulez, là où vous avez souscrit cette formule.
 Your like counts right after.	Votre J'aime est pris en compte juste après.
 Your likes and comments on other people's posts	Vos J'aime et commentaires sur les publications des autres
-Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics.	Votre liste de vols, vos sièges, codes de réservation et notes sont conservés sur ce téléphone, et sur vos autres appareils si vous les reliez avec une clé de synchronisation. Il n'y a ni publicité ni mesure d'audience.
 Your longest flight's distance	La distance de votre vol le plus long
 Your map starts empty	Votre carte commence vide
 Your name on shared flights	Votre nom sur les vols partagés
@@ -1732,11 +1763,13 @@ Your posts show here. Start with a photo from one of your flights.	Vos publicati
 Your posts with their photos, likes and comments	Vos publications avec leurs photos, J'aime et commentaires
 Your print is ready	Votre tirage est prêt
 Your profile	Votre profil
+Your profile shows the totals and routes your posts add up to, and who follows whom. A private profile shows them only to the people you follow.	Votre profil affiche les totaux et les itinéraires issus de vos publications, et qui suit qui. Un profil privé ne les montre qu'aux personnes que vous suivez.
 Your profile stays as it was.	Votre profil reste tel qu'il était.
 Your purchase is safe with Google Play. Keepsky turns Premium on as soon as it reaches the server.	Votre achat est bien enregistré chez Google Play. Keepsky active Premium dès qu'il parvient au serveur.
 Your report is anonymous.	Votre signalement est anonyme.
 Your rights	Vos droits
 Your routes	Vos lignes
+Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	« Vos lignes », dans le fil, envoie au serveur jusqu'à 40 paires d'aéroports que vous avez reliés, sans dates ni numéros de vol, pour trouver des publications à leur sujet. Le serveur ne les conserve pas. Une fois votre compte du fil créé, l'app demande aussi au serveur les nouveautés sur vos publications.
 Your time to %@, in minutes	Votre temps de trajet vers %@, en minutes
 Your totals in Passport stay free. Premium adds the longer look:	Vos totaux dans Passeport restent gratuits. Premium ajoute une vue plus détaillée :
 Your way to the airport	Votre trajet vers l'aéroport
@@ -1793,4 +1826,3 @@ to %@	vers %@
 under 1%	moins de 1 %
 upcoming	à venir
 was %@	avant %@
-“Your routes” and people to follow send the server up to 40 airport pairs you have flown, without dates or flight numbers. Linking a device sends your phone's model name.	« Vos lignes » et les suggestions de personnes envoient au serveur jusqu'à 40 paires d'aéroports parcourues, sans dates ni numéros de vol. Associer un appareil envoie le modèle de votre téléphone.

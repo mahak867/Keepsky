@@ -173,10 +173,10 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Google Play की Keepsky Premium सदस्यता इसमें शामिल नहीं है। वह तब तक रिन्यू होती रहेगी जब तक आप उसे Google Play में, भुगतान और सदस्यताएँ के तहत, रद्द नहीं करते।
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	चाहें तो आपके नाम के पास Premium चिह्न, और दिन में 30 की जगह 100 पोस्ट तक।
 A bio can be up to 160 characters on 4 lines.	बायो में 4 पंक्तियों में अधिकतम 160 अक्षर हो सकते हैं।
-A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	आपके खींचे बोर्डिंग पास की फ़ोटो, खोली गई फ़ाइल और आपका कैलेंडर इसी फ़ोन पर पढ़े जाते हैं, केवल आपके टैप करने पर। इनमें से कुछ भी रखा या भेजा नहीं जाता।
 A code your friend can scan with their camera	एक कोड जिसे आपका मित्र अपने कैमरे से स्कैन कर सकता है
 A day before you leave	निकलने से एक दिन पहले
 A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	EU नियमों में प्रस्थान 1 घंटे से ज़्यादा पहले करना रद्दीकरण माना जाता है।
+A feed account belongs to the device that made it and any devices you link to it; for those, the server also keeps the name each one gives itself, which only your own devices see. Delete the account in the app before you delete the app from all of them. If you can't, write to the address below with your display name and the posts, and they will be removed.	फ़ीड खाता उस डिवाइस का होता है जिसने उसे बनाया, और उन डिवाइसों का भी जिन्हें आप उससे लिंक करते हैं; उनके लिए सर्वर हर डिवाइस का अपना बताया नाम भी रखता है, जो सिर्फ़ आपके अपने डिवाइसों पर दिखता है। सभी डिवाइसों से ऐप हटाने से पहले ऐप में ही खाता हटा दें। अगर ऐसा न कर सकें, तो अपने डिस्प्ले नाम और पोस्ट के साथ नीचे दिए पते पर लिखें, और उन्हें हटा दिया जाएगा।
 A flight I pick	मेरी चुनी हुई फ़्लाइट
 A flight leaves later or earlier than before.	कोई उड़ान पहले से देर से या जल्दी निकल रही है।
 A friend	एक दोस्त
@@ -189,7 +189,6 @@ A hotel with transfers if you need one.	ज़रूरत हो तो आन�
 A keepsake from Keepsky. Not valid for travel.	Keepsky की एक यादगार। यात्रा के लिए मान्य नहीं।
 A line about how you fly	आप कैसे उड़ते हैं, एक पंक्ति में
 A link to follow this flight in a browser, without the app	ऐप के बिना, ब्राउज़र में इस उड़ान को फ़ॉलो करने का लिंक
-A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	लाइव पेज और लिंक किए डिवाइस Keepsky सर्वर से होकर जाते हैं, सिर्फ़ तब जब आप उन्हें चालू करें। दोनों पहले इसी फ़ोन पर एन्क्रिप्ट होते हैं और सर्वर उन्हें पढ़ नहीं सकता। जिसके पास लाइव पेज का लिंक है, उसे उड़ान दिखती है, आपकी सीट, बुकिंग कोड या नोट्स कभी नहीं।
 A new gate or terminal for one of your flights.	आपकी किसी उड़ान का नया गेट या टर्मिनल।
 A refund is up to the airline	रिफ़ंड एयरलाइन पर निर्भर है
 A refund or a new flight, your choice.	रिफ़ंड या नई फ़्लाइट, आपकी पसंद।
@@ -287,6 +286,7 @@ Another device saved at the same time. Try again.	दूसरे डिवा�
 Anyone who scans this can follow the flight, so show it only to people you'd send the link to.	जो भी इसे स्कैन करेगा वह उड़ान देख सकेगा, इसलिए इसे सिर्फ़ उन्हीं को दिखाएँ जिन्हें आप लिंक भेजते।
 Anyone with the key can read and change them, so share it only between your own devices.	जिसके पास कुंजी है वह इन्हें पढ़ और बदल सकता है, इसलिए इसे सिर्फ़ अपने डिवाइस के बीच साझा करें।
 Anyone with the link can follow %@ in a web browser, without the app.	लिंक वाला कोई भी व्यक्ति ऐप के बिना ब्राउज़र में %@ को फ़ॉलो कर सकता है।
+Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	डिवाइस पर मौजूद हर चीज़ तब तक रहती है जब तक आप उसे या ऐप को हटा नहीं देते। सिंक किया गया डेटा 400 दिन तक अपडेट न होने पर हट जाता है, या सेटिंग्स में सर्वर से मेरा डेटा हटाएँ से तुरंत। लाइव पेज लैंडिंग के 6 घंटे बाद, या शेयर करना बंद करने पर ख़त्म हो जाते हैं।
 Appearance	दिखावट
 Approaching	नज़दीक आ रहा है
 Arrival	आगमन
@@ -382,6 +382,7 @@ Card refunds are due within 7 business days.	कार्ड रिफ़ंड 
 Care while you wait	इंतज़ार के दौरान देखभाल
 Cash refund if you don't fly	न उड़ने पर नकद रिफ़ंड
 Change from Terminal %@ to Terminal %@	टर्मिनल %1$@ से टर्मिनल %2$@ में बदलें
+Changes to this policy	इस नीति में बदलाव
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	35,000 फ़ीट से सूर्योदय का पीछा।\nलंबी उड़ानों की तस्वीरें, ज़्यादातर बादलों के ऊपर से।
 Chasing the sun	सूरज का पीछा
 Check %@'s departures for the next %@ hours.	%1$@ से अगले %2$@ घंटों के प्रस्थान देखें।
@@ -396,6 +397,7 @@ Check-in opens, time to leave and boarding.	चेक-इन खुलना, �
 Checked %@	%@ पर जाँचा
 Checking	जाँच रहा है
 Chennai based. Short hops, big views.	चेन्नई से। छोटी उड़ानें, बड़े नज़ारे।
+Children	बच्चे
 Choose a photo	फ़ोटो चुनें
 Choose another photo	दूसरी फ़ोटो चुनें
 Choose by kind	प्रकार के अनुसार चुनें
@@ -437,6 +439,8 @@ Connect to see your friends.	अपने मित्रों को देख
 Connect with your friends	अपने मित्रों से जुड़ें
 Connection at %@	%@ पर कनेक्शन
 Connections	कनेक्शन
+Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	कनेक्शन एन्क्रिप्टेड होते हैं, और ऐप की अपनी कुंजियाँ फ़ोन के सुरक्षित स्टोरेज में रखी जाती हैं।
+Contact	संपर्क
 Contact the airline	एयरलाइन से संपर्क करें
 Continental Drift	महाद्वीपीय बहाव
 Continue	जारी रखें
@@ -524,11 +528,13 @@ Departure moved %@ min earlier, now %@	प्रस्थान %1$@ मिन�
 Departure moved %@ min later, now %@	प्रस्थान %1$@ मिनट देरी से हो गया, अब %2$@
 Departure terminal	प्रस्थान टर्मिनल
 Departure terminal changed to %@	प्रस्थान टर्मिनल बदलकर %@ हुआ
+Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	आप कहाँ रहते हैं, इसके आधार पर आपको अपना डेटा देखने, सुधारने या हटवाने, या उसके इस्तेमाल पर आपत्ति करने का अधिकार हो सकता है। ज़्यादातर डेटा आपके डिवाइस पर और आपके हाथ में है। सर्वर पर मौजूद किसी भी चीज़ के लिए ऐप के हटाने वाले विकल्प इस्तेमाल करें या नीचे दिए पते पर लिखें; 30 दिन के भीतर जवाब मिलेगा। आप अपने स्थानीय डेटा संरक्षण प्राधिकरण से शिकायत भी कर सकते हैं।
 Desk %@	डेस्क %@
 Detailed statistics	विस्तृत आँकड़े
 Devices	डिवाइस
 Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	एक ही कुंजी वाले डिवाइस आपकी उड़ानें और सेटिंग्स साझा करते हैं। iPhone पर यह सेटिंग्स में सिंक और ईमेल इंपोर्ट के अंदर है।
 DigiYatra for faster entry	तेज़ प्रवेश के लिए DigiYatra
+Directions and events open in the map and calendar apps you have, under those apps' own policies.	रास्ते और इवेंट आपके अपने मैप और कैलेंडर ऐप में खुलते हैं, जिन पर उन ऐप की नीतियाँ लागू होती हैं।
 Directions to %@	%@ के लिए रास्ता
 Discard	छोड़ दें
 Discard this post?	यह पोस्ट छोड़ दें?
@@ -554,6 +560,7 @@ Dust or sand	धूल या रेत
 EU rules (EU261)	EU नियम (EU261)
 Each flight you finish becomes a print.	हर पूरी हुई फ़्लाइट एक प्रिंट बनती है।
 Each of these opens another app or site, and only when you tap it.	इनमें से हर एक कोई दूसरा ऐप या साइट खोलता है, और केवल टैप करने पर।
+Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	हर सेवा को सिर्फ़ वही दिखता है जो अनुरोध के लिए ज़रूरी है (एयरपोर्ट कोड या मैप का एक हिस्सा) और किसी भी वेबसाइट की तरह आपका IP पता। Keepsky उन्हें कोई नाम, खाता, डिवाइस ID या विज्ञापन ID नहीं भेजता। हर सेवा की अपनी गोपनीयता नीति है।
 Each server has its own accounts. Your flights stay on this phone when you change it.	हर सर्वर के अपने खाते होते हैं। इसे बदलने पर आपकी उड़ानें इसी फ़ोन पर रहती हैं।
 Earlier	पिछली
 Early delay warnings	देरी की शुरुआती चेतावनी
@@ -606,6 +613,7 @@ Extras in the feed	फ़ीड में अतिरिक्त सुवि�
 Feed	फ़ीड
 Feed account	फ़ीड खाता
 Feed activity	फ़ीड गतिविधि
+Feed posts and comments stay until you delete them. Delete my feed account, in Settings, removes your account and everything it posted at once. Content removed by a moderator is deleted within 30 days, and photos uploaded but never posted within a day.	फ़ीड की पोस्ट और टिप्पणियाँ तब तक रहती हैं जब तक आप उन्हें न हटाएँ। सेटिंग में अपना फ़ीड अकाउंट हटाने से आपका अकाउंट और उसकी हर पोस्ट तुरंत हट जाती है। मॉडरेटर की हटाई सामग्री 30 दिनों के भीतर और अपलोड की गई पर कभी पोस्ट न की गई फ़ोटो एक दिन के भीतर हटा दी जाती हैं।
 Feed rules	फ़ीड के नियम
 Fifteen hours, and every one of them worth it.	पंद्रह घंटे, और हर एक घंटा क़ीमती।
 Find %@ check-in	%@ चेक-इन खोजें
@@ -632,6 +640,7 @@ Flight alerts	उड़ान अलर्ट
 Flight data	उड़ान डेटा
 Flight lookups are on	उड़ान खोज चालू है
 Flight lookups aren't on yet	उड़ान खोज अभी चालू नहीं है
+Flight lookups, the flight feed, friends, live pages and sync need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you look up or follow a flight or use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date.	उड़ान खोज, फ़ीड, दोस्त, लाइव पेज और सिंक के लिए Keepsky सर्वर चाहिए। ऐप में डेवलपर का सर्वर %@ पहले से चुना होता है। ऐप उससे तभी जुड़ता है जब आप कोई उड़ान खोजते या फ़ॉलो करते हैं या फ़ीड, दोस्त, तुलना, लाइव पेज या सिंक इस्तेमाल करते हैं, और उसके बाद रुकी हुई पोस्ट भेजने और साझा योग, लाइव पेज और सिंक की गई उड़ानों को ताज़ा रखने के लिए।
 Flight number	उड़ान संख्या
 Flight removed	उड़ान हटा दी गई
 Flight status	उड़ान की स्थिति
@@ -671,13 +680,13 @@ Follows you	आपको फ़ॉलो करते हैं
 For 3 days before, go to bed and wake up 1 hour earlier each day.	पहले के 3 दिनों तक रोज़ 1 घंटा जल्दी सोएँ और जल्दी उठें।
 For 3 days before, go to bed and wake up 1 hour later each day.	पहले के 3 दिनों तक रोज़ 1 घंटा देर से सोएँ और देर से उठें।
 For You	आपके लिए
-For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	मौसम के लिए फ़ोन अमेरिकी मौसम सेवा और Open-Meteo से आपकी उड़ानों के हवाई अड्डों के बारे में पूछता है। उन्हें हवाई अड्डा पता चलता है, आपकी उड़ान या आपकी पहचान कभी नहीं।
 Forecast delay about %@ min.	पूर्वानुमानित देरी लगभग %@ मिनट।
 Forget your time to %@	%@ तक का आपका समय भूल जाएँ
 Found %@	मिले: %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	इतनी लंबी फ़्लाइट पर %@ घंटे की देरी से मुफ़्त भोजन और जलपान मिलना चाहिए।
 Friend	मित्र
 Friends	मित्र
+Friends are people who follow each other. Your invite link works for 7 days and shows your name and picture to whoever opens it. When you ask a friend to compare, or say yes to one who asks, your device sends totals it worked out (flights, distance, hours, airports, countries and longest flight) and the names of the countries, never the flights themselves. Neither of you sees the other's until both have said yes. Those totals are deleted when you stop comparing with everyone.	मित्र वे लोग हैं जो एक-दूसरे को फ़ॉलो करते हैं। आपका आमंत्रण लिंक 7 दिन चलता है और जो भी उसे खोलता है उसे आपका नाम और तस्वीर दिखती है। जब आप किसी मित्र से तुलना के लिए कहते हैं या उसे हाँ कहते हैं, तो आपका डिवाइस अपने निकाले हुए कुल आँकड़े (फ़्लाइट, दूरी, घंटे, एयरपोर्ट, देश और सबसे लंबी फ़्लाइट) और देशों के नाम भेजता है, खुद फ़्लाइट कभी नहीं। जब तक दोनों हाँ न कहें, कोई दूसरे के आँकड़े नहीं देखता। सबके साथ तुलना बंद करने पर ये आँकड़े मिटा दिए जाते हैं।
 Friends need a Keepsky server. Add its address in Settings.	मित्रों के लिए Keepsky सर्वर चाहिए। उसका पता सेटिंग में जोड़ें।
 Friends' flights	मित्रों की उड़ानें
 From	से
@@ -750,9 +759,12 @@ I understand that all of this is deleted	मैं समझता/समझत�
 I was on the one after this. Same view!	मैं इसके बाद वाली में था। वही नज़ारा!
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	मैं Keepsky से अपनी उड़ानें ट्रैक करता/करती हूँ। अपनी उड़ानें भेजें, मैं भी साथ में देखूँगा/देखूँगी।
 If the flight moves by 15 minutes or more, the alarm moves with it.	अगर उड़ान 15 मिनट या उससे ज़्यादा बदले, तो अलार्म भी साथ बदलता है।
+If this policy changes, the online copy is updated, and significant changes are mentioned in the app's release notes.	अगर यह नीति बदलती है, तो ऑनलाइन कॉपी अपडेट की जाती है, और बड़े बदलाव ऐप के रिलीज़ नोट्स में बताए जाते हैं।
+If you buy Premium, Google Play handles the payment. Keepsky never sees your card. The server gets the purchase's number from Google Play, to check it and to open Premium on your linked devices.	Premium खरीदने पर भुगतान Google Play सँभालता है। Keepsky आपका कार्ड कभी नहीं देखता। सर्वर को Google Play से खरीद का नंबर मिलता है, ताकि उसकी जाँच हो सके और आपके जुड़े डिवाइस पर Premium खुल सके।
 Ignored an update that didn't add up: %@. Kept the previous times.	एक असंगत अपडेट को अनदेखा किया गया: %@। पिछले समय बरकरार रखे गए।
 Import flights	उड़ानें इम्पोर्ट करें
 Import past flights (CSV)	पिछली उड़ानें इम्पोर्ट करें (CSV)
+In short	संक्षेप में
 In the air	हवा में
 In the air now	अभी हवा में
 In the air, lands %@	हवा में, %@ पर उतरेगी
@@ -790,6 +802,8 @@ Keep caffeine to the local morning and drink water through the flight.	कैफ
 Keep editing	संपादन जारी रखें
 Keep writing	लिखते रहें
 Keep your booking code ready, and keep receipts for food and a hotel.	अपना बुकिंग कोड तैयार रखें, और खाने व होटल की रसीदें सँभालकर रखें।
+Keeping and deleting data	डेटा कितने समय रहता है और कैसे हटाएँ
+Keeping data safe	डेटा की सुरक्षा
 Keepsake pass	यादगार पास
 Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@ का यादगार पास, %2$@ से %3$@। रवानगी %4$@, आगमन %5$@।
 Keepsky Premium	Keepsky Premium
@@ -798,10 +812,13 @@ Keepsky can't look flights up right now. You can enter the times from your ticke
 Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky आपका कैलेंडर नहीं देख सकता। आप फ़ोन की सेटिंग में अनुमतियाँ के तहत इसकी अनुमति दे सकते हैं।
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	जब तक आप सूचनाओं की अनुमति नहीं देते, Keepsky आपको देरी, गेट बदलने या बोर्डिंग के बारे में चेतावनी नहीं दे सकता।
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky फ़्लाइट-डेटा सेवा तक नहीं पहुँच सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।
+Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepsky में कोई विज्ञापन, एनालिटिक्स, ट्रैकिंग या साइन-इन नहीं है। आपकी फ़्लाइट्स आपके डिवाइस पर रहती हैं। लाइव डेटा दिखाने के लिए ऐप सार्वजनिक मौसम सेवाओं से जुड़ता है, और फ़्लाइट खोजने, सिंक, लाइव पेज और फ़्लाइट फ़ीड के लिए Keepsky सर्वर से।
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky ने इस महीने की उड़ान खोजें पूरी कर ली हैं। वे %@ को फिर से शुरू होंगी। तब तक अपने टिकट से समय लिखें।
+Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepsky 13 साल से कम उम्र के बच्चों के लिए नहीं बना है, और 13 साल से कम उम्र का कोई भी फ़्लाइट फ़ीड इस्तेमाल न करे। अगर आपको लगता है कि किसी बच्चे ने फ़ीड पर पोस्ट किया है, तो नीचे दिए पते पर लिखें और वह खाता हटा दिया जाएगा।
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky किसी एयरलाइन या डेटा प्रदाता से संबद्ध नहीं है। हर ज़रूरी बात के लिए अपनी एयरलाइन की मानें।
 Keepsky print	Keepsky प्रिंट
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky प्रिंट नंबर %1$@: %2$@, %3$@ से %4$@, %5$@।
+Keepsky privacy question	Keepsky गोपनीयता से जुड़ा सवाल
 Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky 10 MB तक के टेक्स्ट, तस्वीरें, PDF, CSV और कैलेंडर फ़ाइलें पढ़ता है। पासवर्ड वाली PDF को कहीं और खोलें; उसका टेक्स्ट कॉपी करके यहाँ पेस्ट करें।
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky फ़ोटो की जगह या कैमरा की जानकारी के बिना छोटी कॉपी भेजता है।
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	हर रिफ़्रेश में उड़ान बदलने पर Keepsky उसे पेज पर भेजता है। अपडेट के बीच पेज विमान को उसकी आख़िरी गति से आगे बढ़ाता है और उसे अनुमानित दिखाता है।
@@ -1021,6 +1038,7 @@ On the device that already has your feed account, open Settings, then Feed accou
 On the other device: Settings, Feed account, Devices, then type it in.	दूसरे डिवाइस पर: सेटिंग, फ़ीड खाता, डिवाइस, फिर इसे लिखें।
 On this account	इस खाते पर
 On time	समय पर
+On your device	आपके डिवाइस पर
 On your lock screen	लॉक स्क्रीन पर
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@ द्वारा आपके साथ साझा की गई उड़ान के उतरने के बाद, आप उसकी तुलना यहाँ अपनी उड़ान से कर सकते हैं।
 Once around the Earth	पृथ्वी का एक चक्कर
@@ -1125,19 +1143,24 @@ Preparing the photo…	फ़ोटो तैयार हो रही है�
 Previous card	पिछला कार्ड
 Previous month	पिछला महीना
 Privacy	गोपनीयता
+Privacy policy	गोपनीयता नीति
 Privacy, data sources and version	गोपनीयता, डेटा स्रोत और संस्करण
 Private profile	निजी प्रोफ़ाइल
 Private##profile	निजी
 Profile	प्रोफ़ाइल
 Public holidays	सार्वजनिक छुट्टियाँ
+Public services the app contacts	ऐप किन सार्वजनिक सेवाओं से जुड़ता है
 Punctuality	समय की पाबंदी
 Put it back as it was	पहले जैसा करें
 QR code	QR कोड
 QR code of the live page link	लाइव पेज लिंक का QR कोड
 QR code of your sync key	आपकी सिंक कुंजी का QR कोड
+Questions and deletion requests go to the developer at this address.	सवाल और डेटा हटाने के अनुरोध इस पते पर डेवलपर को भेजें।
 Rain	बारिश
 Reach the gate 10 minutes or more ahead of schedule.	तय समय से 10 मिनट या ज़्यादा पहले गेट पर पहुँचें।
 Read on this phone only. Nothing is added until you tap Add.	सिर्फ़ इसी फ़ोन पर पढ़ा जाता है। जब तक आप जोड़ें पर टैप न करें, कुछ नहीं जुड़ता।
+Read the policy online	नीति ऑनलाइन पढ़ें
+Read the privacy policy	गोपनीयता नीति पढ़ें
 Reading the text on this device	इस डिवाइस पर टेक्स्ट पढ़ा जा रहा है
 Reason: %@	कारण: %@
 Red-eye	रेड-आई
@@ -1253,6 +1276,7 @@ Shared air time	साझा हवाई समय
 Shared by %@	%@ द्वारा साझा
 Shared link	साझा लिंक
 Sharing	साझा करना
+Sharing and selling	साझा करना और बेचना
 Sharing your flights between your own devices needs a Keepsky server, and none is set up in this app. Your flights are kept on this phone.	अपने डिवाइस के बीच उड़ानें साझा करने के लिए Keepsky सर्वर चाहिए, और इस ऐप में कोई सेट नहीं है। आपकी उड़ानें इसी फ़ोन पर रहती हैं।
 Sheet	शीट
 Short hop, long sunset.	छोटी उड़ान, लंबा सूर्यास्त।
@@ -1378,6 +1402,7 @@ That text can't be posted.	यह टेक्स्ट पोस्ट नह�
 That's %@ times around the Earth	यह पृथ्वी के %@ चक्कर के बराबर है
 That's %@% of the way around the Earth	यह पृथ्वी की परिक्रमा का %@% है
 That's your own code. Send it to a friend.	यह आपका अपना कोड है। इसे किसी मित्र को भेजें।
+The Keepsky server	Keepsky सर्वर
 The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	पता इसी फ़ोन पर रहता है और वैसा ही दिखता है जैसा आपने टाइप किया। वाक्यों का अनुवाद कंप्यूटर ने किया है।
 The airline already shows %@ min late.	एयरलाइन पहले ही %@ मिनट की देरी दिखा रही है।
 The best posts from the last few days show here, with more from people and places you follow and fly.	पिछले कुछ दिनों की सबसे अच्छी पोस्ट यहाँ दिखती हैं, जिनमें आपके फ़ॉलो किए लोगों और आपकी उड़ानों की जगहों की पोस्ट ज़्यादा होती हैं।
@@ -1389,12 +1414,12 @@ The date is missing. Add this one by hand.	तारीख़ नहीं ह�
 The departure time is missing. Type it from your booking.	प्रस्थान का समय नहीं है। उसे अपनी बुकिंग से लिखें।
 The earlier flights of the plane coming for you, and whether it's losing time.	आपके लिए आ रहे विमान की पिछली उड़ानें, और क्या वह पिछड़ रहा है।
 The feed is people's own flights. A few rules keep it that way.	फ़ीड लोगों की अपनी उड़ानों की है। कुछ नियम उसे ऐसा ही रखते हैं।
-The feed is separate, on a Keepsky server. It gets your profile, what you post and who you follow, never your seat, booking code or notes.	फ़ीड अलग है, एक Keepsky सर्वर पर। उसे आपकी प्रोफ़ाइल, आपकी पोस्ट और आप किसे फ़ॉलो करते हैं यह मिलता है, आपकी सीट, बुकिंग कोड या नोट्स कभी नहीं।
 The feed is turned off	फ़ीड बंद है
 The feed needs a Keepsky server. Add its address in Settings.	फ़ीड के लिए Keepsky सर्वर चाहिए। उसका पता सेटिंग में जोड़ें।
 The feed's server is having trouble. Try again in a few minutes.	फ़ीड के सर्वर में दिक्कत है। कुछ मिनट बाद फिर कोशिश करें।
 The feed, linked devices and Premium live on a Keepsky server. Leave this alone unless someone gave you an address for another one.	फ़ीड, लिंक किए डिवाइस और Premium एक Keepsky सर्वर पर रहते हैं। जब तक किसी ने आपको दूसरे सर्वर का पता न दिया हो, इसे न छेड़ें।
 The file needs From and To columns.	फ़ाइल में From और To कॉलम होने चाहिए।
+The flight feed is public to everyone on the same server. The server keeps your display name and a random account ID (no email, phone number or password), the bio, home airport and picture you add to your profile, your posts with their photo, caption and flight, and your comments, likes, follows, blocks and reports. Photos are re-encoded on your device first, which removes their camera details and where they were taken. Your seat, booking code and notes are never sent.	फ़्लाइट फ़ीड उसी सर्वर के सभी लोगों के लिए सार्वजनिक है। सर्वर आपका दिखने वाला नाम और एक रैंडम अकाउंट आईडी (कोई ईमेल, फ़ोन नंबर या पासवर्ड नहीं), प्रोफ़ाइल में जोड़ा गया आपका परिचय, होम एयरपोर्ट और तस्वीर, फ़ोटो, कैप्शन और फ़्लाइट के साथ आपकी पोस्ट, और आपके कमेंट, लाइक, फ़ॉलो, ब्लॉक और रिपोर्ट रखता है। फ़ोटो पहले आपके डिवाइस पर फिर से एन्कोड होती हैं, जिससे कैमरे की जानकारी और फ़ोटो लेने की जगह हट जाती है। आपकी सीट, बुकिंग कोड और नोट्स कभी नहीं भेजे जाते।
 The flight feed isn't turned on.	फ़्लाइट फ़ीड चालू नहीं है।
 The flight is encrypted on this device. The server stores only ciphertext; the key is part of the link.	उड़ान इसी डिवाइस पर एन्क्रिप्ट होती है। सर्वर सिर्फ़ एन्क्रिप्टेड डेटा रखता है; कुंजी लिंक का हिस्सा है।
 The flight number is missing. Add this one by hand.	उड़ान नंबर नहीं है। इसे हाथ से जोड़ें।
@@ -1503,7 +1528,10 @@ Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	क्रू की ओर से सलाह: अगर आपका कनेक्शन एक घंटे से कम का है, तो उतरने से पहले हमें बताएँ। हम अक्सर आपको पहले उतरने दे सकते हैं, और गेट के कर्मचारी को आम तौर पर पहले से पता होता है।\n\nऔर पानी पीते रहें। जितना लगता है उससे ज़्यादा।
 To	तक
 To come	बाद में
+To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	फ़ीड को सुरक्षित रखने के लिए नई पोस्ट स्पैम और आपत्तिजनक शब्दों के लिए अपने-आप जाँची जा सकती हैं, रिपोर्ट की गई पोस्ट डेवलपर देखता है, और एक वैकल्पिक हेल्पर किराए के क्लाउड सर्वर पर नई फ़ोटो के थंबनेल बना सकता है। दुरुपयोग रोकने के लिए सर्वर हर IP पते और डिवाइस कुंजी से आए अनुरोध गिनता है और यह गिनती लगभग 2 दिन रखता है। सर्वर Cloudflare पर होस्ट है।
 To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	उड़ान खोजने के लिए Keepsky उसका नंबर और तारीख, हवाई अड्डे का कोड या विमान का पंजीकरण अपने सर्वर को भेजता है, सिर्फ़ इसी के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा।
+To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	कोई फ़्लाइट खोजने या फ़ॉलो करने के लिए ऐप उसका नंबर और तारीख, एयरपोर्ट कोड या विमान का रजिस्ट्रेशन Keepsky सर्वर को भेजता है, सिर्फ़ इसी काम के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा। वही बात पूछने वाले दूसरों के लिए वह जवाब ज़्यादा से ज़्यादा 7 दिन रखता है, बिना यह दर्ज किए कि किसने पूछा। वह गिनता है कि हर कुंजी और IP पता कितना पूछता है: रोज़ की गिनती लगभग 2 दिन बाद और महीने की गिनती महीना ख़त्म होने पर मिटती है।
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; and Nager.Date for public holidays.	लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से पूछता है: मौसम और अमेरिका की देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; और सार्वजनिक छुट्टियों के लिए Nager.Date।
 To the Moon and back	चाँद तक जाकर वापस
 Today	आज
 Today's trip	आज की यात्रा
@@ -1681,9 +1709,11 @@ You: %@	आप: %@
 You: %@. %@: %@.	आप: %@। %@: %@।
 Your Keepsky server can't connect friends yet. Update it to the latest version.	आपका Keepsky सर्वर अभी मित्रों को नहीं जोड़ सकता। उसे नवीनतम संस्करण पर अपडेट करें।
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	आपका Keepsky सर्वर मौजूद है, पर उसकी फ़ीड चालू नहीं है। आपकी उड़ानें पहले की तरह काम करती हैं।
+Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	आपका कैलेंडर, बोर्डिंग पास की फ़ोटो, खोली गई फ़ाइलें और Keepsky के साथ साझा किया गया टेक्स्ट सिर्फ़ डिवाइस पर पढ़े जाते हैं, ताकि उड़ानें मिल सकें। इनमें से कुछ भी रखा या भेजा नहीं जाता। Keepsky कभी आपकी लोकेशन नहीं माँगता।
 Your comment goes out right after.	इसके ठीक बाद आपकी टिप्पणी चली जाएगी।
 Your connection is at risk	आपकी कनेक्टिंग फ़्लाइट छूटने का ख़तरा है
 Your data	आपका डेटा
+Your data is never sold, shared for advertising, or used to track you across apps or websites. It is shared only with the companies that run the server for the app (Cloudflare, and Oracle Cloud if the optional helper is on), with those that carry our email if you write to us, and when the law requires it.	आपका डेटा कभी बेचा नहीं जाता, विज्ञापन के लिए साझा नहीं किया जाता, और ऐप्स या वेबसाइटों पर आपको ट्रैक करने के लिए इस्तेमाल नहीं होता। यह सिर्फ़ उन कंपनियों के साथ साझा होता है जो ऐप का सर्वर चलाती हैं (Cloudflare, और वैकल्पिक हेल्पर चालू हो तो Oracle Cloud), हमें लिखने पर हमारी ईमेल सेवाओं के साथ, और तब जब क़ानून इसकी माँग करे।
 Your delays, aircraft and busiest months show here after your first finished flight.	पहली उड़ान पूरी होने के बाद आपकी देरी, विमान और सबसे व्यस्त महीने यहाँ दिखेंगे।
 Your delays, on-time share, aircraft and busiest months.	आपकी देरी, समय पर उतरने का हिस्सा, विमान और सबसे व्यस्त महीने।
 Your details	आपका विवरण
@@ -1696,10 +1726,12 @@ Your first red-eye	आपकी पहली रात की उड़ान
 Your flight changed	आपकी फ़्लाइट बदल गई
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	लॉक स्क्रीन पर आपकी उड़ान: गेट, बचा समय और प्रगति। कोई आवाज़ नहीं।
 Your flight, step by step	आपकी उड़ान, कदम दर कदम
+Your flights are not synced until you turn sync on in Settings. Synced flights and live pages are encrypted on your device with keys the server never has, so it can't read them.	जब तक आप सेटिंग में सिंक चालू नहीं करते, आपकी उड़ानें सिंक नहीं होतीं। सिंक की गई उड़ानें और लाइव पेज आपके डिवाइस पर ऐसी कुंजियों से एन्क्रिप्ट होते हैं जो सर्वर के पास कभी नहीं होतीं, इसलिए वह उन्हें पढ़ नहीं सकता।
 Your flights show up here once you add them.	उड़ानें जोड़ने पर वे यहाँ दिखेंगी।
 Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	आपकी उड़ानें इस डिवाइस पर रहेंगी और आपके दूसरे डिवाइस सिंक करते रहेंगे। फिर से जुड़ने के लिए कुंजी स्कैन या पेस्ट करें।
 Your flights, dates or seats	आपकी उड़ानें, तारीख़ें या सीटें
 Your flights, passport and settings on this phone	इस फ़ोन पर आपकी उड़ानें, पासपोर्ट और सेटिंग
+Your flights, trips, notes, seat numbers, booking codes, hotel addresses, badges and prints stay on your device, with your settings. They leave it only for what you look up, share or sync, and the address never does. Deleting the app deletes them.	आपकी उड़ानें, यात्राएँ, नोट, सीट नंबर, बुकिंग कोड, होटल के पते, बैज और प्रिंट आपकी सेटिंग के साथ आपके डिवाइस पर ही रहते हैं। वे तभी बाहर जाते हैं जब आप कुछ खोजते, साझा या सिंक करते हैं, और पता कभी नहीं जाता। ऐप हटाने पर ये भी हट जाते हैं।
 Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	आपके मित्र को आपका नाम और तस्वीर दिखती है। जोड़े जाने से पहले आप हाँ कहते हैं, और फिर फ़ीड में आप एक-दूसरे को फ़ॉलो करते हैं।
 Your friend types this code	आपका मित्र यह कोड लिखे
 Your friend's code	आपके मित्र का कोड
@@ -1708,7 +1740,6 @@ Your last payment didn't go through	आपका पिछला भुगता
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	आपका पिछला भुगतान पूरा नहीं हुआ और अब भी लिया जा सकता है। जहाँ से यह प्लान शुरू किया था, वहीं भुगतान का तरीका अपडेट करें या रद्द करें।
 Your like counts right after.	इसके ठीक बाद आपका लाइक गिना जाएगा।
 Your likes and comments on other people's posts	दूसरों की पोस्ट पर आपके लाइक और टिप्पणियाँ
-Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics.	आपकी उड़ानों की सूची, सीटें, बुकिंग कोड और नोट्स इसी फ़ोन पर रहते हैं, और सिंक कुंजी से लिंक करने पर आपके दूसरे डिवाइस पर भी। कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं।
 Your longest flight's distance	आपकी सबसे लंबी उड़ान की दूरी
 Your map starts empty	आपका नक्शा अभी ख़ाली है
 Your name on shared flights	साझा उड़ानों पर आपका नाम
@@ -1732,11 +1763,13 @@ Your posts show here. Start with a photo from one of your flights.	आपकी 
 Your posts with their photos, likes and comments	आपकी पोस्ट, उनकी फ़ोटो, लाइक और टिप्पणियों के साथ
 Your print is ready	आपका प्रिंट तैयार है
 Your profile	आपकी प्रोफ़ाइल
+Your profile shows the totals and routes your posts add up to, and who follows whom. A private profile shows them only to the people you follow.	आपकी प्रोफ़ाइल पर आपकी पोस्ट से बने योग और रूट, और कौन किसे फ़ॉलो करता है, यह दिखता है। निजी प्रोफ़ाइल इन्हें सिर्फ़ उन्हें दिखाती है जिन्हें आप फ़ॉलो करते हैं।
 Your profile stays as it was.	आपकी प्रोफ़ाइल पहले जैसी रहेगी।
 Your purchase is safe with Google Play. Keepsky turns Premium on as soon as it reaches the server.	आपकी ख़रीदारी Google Play के पास सुरक्षित है। सर्वर तक पहुँचते ही Keepsky Premium चालू कर देगा।
 Your report is anonymous.	आपकी रिपोर्ट गुमनाम है।
 Your rights	आपके अधिकार
 Your routes	आपके रूट
+Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	फ़ीड में आपके रूट, आपकी उड़ी हुई अधिकतम 40 एयरपोर्ट जोड़ियाँ, बिना तारीख या फ़्लाइट नंबर के, सर्वर को भेजता है ताकि उन पर पोस्ट मिल सकें। सर्वर उन्हें सेव नहीं करता। फ़ीड अकाउंट बनने के बाद ऐप आपकी पोस्ट पर नई गतिविधि के लिए भी सर्वर से पूछता है।
 Your time to %@, in minutes	%@ तक आपका समय, मिनटों में
 Your totals in Passport stay free. Premium adds the longer look:	पासपोर्ट में आपके कुल आँकड़े मुफ़्त रहेंगे। Premium और गहराई से दिखाता है:
 Your way to the airport	हवाई अड्डे तक आपका रास्ता
@@ -1793,4 +1826,3 @@ to %@	%@ तक
 under 1%	1% से कम
 upcoming	आगामी
 was %@	पहले %@
-“Your routes” and people to follow send the server up to 40 airport pairs you have flown, without dates or flight numbers. Linking a device sends your phone's model name.	“आपके रूट” और फ़ॉलो करने के सुझाव सर्वर को आपके उड़े 40 तक हवाई अड्डा जोड़े भेजते हैं, बिना तारीख़ या उड़ान नंबर के। डिवाइस लिंक करने पर आपके फ़ोन का मॉडल नाम भेजा जाता है।

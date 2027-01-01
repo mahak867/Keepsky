@@ -59,6 +59,8 @@ interface Device {
     val countdownAllowed: State<Boolean> get() = alertsAllowed
     /** Keepsky may ring at an exact minute, which the phone has a switch of its own for. */
     val ringingAllowed: State<Boolean> get() = alertsAllowed
+    /** Opens a new mail in the person's own mail app. */
+    fun writeMail(to: String, subject: String) = Unit
     /** Opens the phone's own page with that switch, or the one for alerts when those are off. */
     fun allowRinging() = Unit
     /** What this device calls itself, for the list of linked devices. */
