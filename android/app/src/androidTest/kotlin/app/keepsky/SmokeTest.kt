@@ -98,14 +98,21 @@ class SmokeTest {
         press(tab("Sky"))
         waitForPage("Nearest first")
         waitForPage("Live positions aren't switched on yet.")
-        // Without a graphics card the land, the clouds and the planes come one after the other.
-        letTheScreenMove(25_000)
+        // Without a graphics chip the land, the clouds and the planes come one after the other, and slowly.
+        waitForSky("the land", "document.querySelector('.sky3[data-ready]')")
+        waitForSky("the planes in the list", "document.querySelector('.sky-list [data-ready]')")
+        letTheScreenMove(15_000)
         shot("8-sky")
+        compose.activityRule.scenario.onActivity {
+            val at = IntArray(2).also(it.window.decorView::getLocationOnScreen)
+            val insets = it.window.decorView.rootWindowInsets
+            android.util.Log.i("KeepskyWalk", "window at ${at.toList()}, ${it.window.decorView.height} high, cutout mode ${it.window.attributes.layoutInDisplayCutoutMode}, $insets")
+        }
         check(onPage("Use my location") == null) { "the app has no location to give" }
 
         val plane = waitForPage("a plane in the list") { it.isClickable && LIST_ROW.containsMatchIn(said(it)) }
         plane.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-        letTheScreenMove(12_000)
+        letTheScreenMove(30_000)
         shot("9-sky-plane")
         // With a plane open, Back closes it. Were none open, this would leave the sky.
         goBack()
@@ -144,6 +151,33 @@ class SmokeTest {
         }
         shot("sky-missing")
         error("The sky page never showed: $words")
+    }
+
+    /** Waits until the page has what [found] looks for. */
+    private fun waitForSky(name: String, found: String) {
+        val until = SystemClock.uptimeMillis() + 180_000
+        while (askPage("!!($found)") != "true") {
+            if (SystemClock.uptimeMillis() > until) {
+                shot("sky-missing")
+                error("The sky never showed $name: ${askPage(ABOUT_SKY)}")
+            }
+            letTheScreenMove(1_000)
+        }
+        android.util.Log.i("KeepskyWalk", "$name: ${askPage(ABOUT_SKY)}")
+    }
+
+    /** The answer of the sky's page to a line of JavaScript. Null when it is too busy to answer. */
+    private fun askPage(line: String): String? {
+        val answer = java.util.concurrent.LinkedBlockingQueue<String>()
+        compose.activityRule.scenario.onActivity { activity ->
+            fun find(view: android.view.View): android.webkit.WebView? = when (view) {
+                is android.webkit.WebView -> view
+                is android.view.ViewGroup -> (0 until view.childCount).firstNotNullOfOrNull { find(view.getChildAt(it)) }
+                else -> null
+            }
+            find(activity.window.decorView)?.evaluateJavascript(line) { answer.offer(it ?: "null") }
+        }
+        return answer.poll(20, java.util.concurrent.TimeUnit.SECONDS)
     }
 
     private val back = hasContentDescription("Back") and hasClickAction()
@@ -201,6 +235,9 @@ class SmokeTest {
     private companion object {
         /** The sample trip that is always on its way. */
         const val IN_THE_AIR = "XX 12"
+        /** What to say of the sky's page when it isn't there. */
+        const val ABOUT_SKY = "JSON.stringify({page:[innerWidth,innerHeight,devicePixelRatio],top:getComputedStyle(document.documentElement).getPropertyValue('--in-top'),sky:document.querySelector('.sky3')?.className,ready:!!document.querySelector('.sky3[data-ready]'),canvas:[document.querySelector('.sky3 canvas')?.width,document.querySelector('.sky3 canvas')?.height],pictures:document.querySelectorAll('.sky-list [data-ready]').length,plain:document.documentElement.dataset.plain,chart:!!document.querySelector('.sky-why'),seconds:Math.round(performance.now()/1000)})"
+
         /** A plane in the sky's list says how far away it is. */
         val LIST_ROW = Regex("""\d (km|mi)\b""")
         val app: KeepskyApp get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as KeepskyApp

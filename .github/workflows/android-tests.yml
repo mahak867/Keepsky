@@ -115,12 +115,12 @@ jobs:
       - name: Print the sky's pictures into the log
         if: ${{ !cancelled() }}
         run: |
-          grep -aE "chromium|cr_|WebView|GL|ANR|KeepskyWalk" out/logcat.txt | tail -60 | cut -c1-300 || true
+          grep -aE "chromium|KeepskyWalk|ANR in" out/logcat.txt | tail -60 | cut -c1-900 || true
           python3 -m pip install -q --disable-pip-version-check pillow
           python3 - <<'PY'
           import base64, glob, io
           from PIL import Image
-          for f in sorted(glob.glob("out/shots/*sky*.png")):
+          for f in sorted(glob.glob("out/shots/*sky*.png") + glob.glob("out/shots/1-home.png") + glob.glob("out/shots/7-passport.png")):
               out = io.BytesIO(); p = Image.open(f).convert("RGB"); p.thumbnail((700, 1600)); p.save(out, "JPEG", quality=82)
               print(f"=====BEGIN {f.rsplit('/', 1)[1][:-4]}.jpg====="); print(base64.encodebytes(out.getvalue()).decode(), end=""); print("=====END=====")
           PY
