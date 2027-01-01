@@ -55,7 +55,7 @@ The [privacy policy](PRIVACY.md) lists everything that is kept, and for how long
 It belongs to the demo trip, which you can add to look around. Remove the whole trip in one tap on the banner in Flights. Keepsky never makes up times for a flight you add yourself: it shows the times you entered.
 
 **Why can't Keepsky look up my flight?**
-Three reasons are possible. The airline may not have published it yet, or it flies under another number. Or this month's lookups are used up: Keepsky pays for a fixed number, shares them between everyone and says on which day they come back. Until then, choose Enter it by hand and copy the times from your ticket.
+On January 1, 2027, lookups aren't switched on yet, so for now enter the times by hand. Once they are, three reasons are possible. The airline may not have published it yet, or it flies under another number. Or this month's lookups are used up: Keepsky pays for a fixed number, shares them between everyone and says on which day they come back. Until then, choose Enter it by hand and copy the times from your ticket.
 
 **Do I need an account?**
 No. Posting, commenting, liking, following, friends, reporting and blocking in the app need a feed account, and that is just a display name. Without one, you can report something by email.
