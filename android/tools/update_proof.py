@@ -72,8 +72,17 @@ def tap(words, exact=False, tries=20, must=True):
     return True
 
 
+def alive(): return "emulator" in adb("devices").split("attached")[-1]
+
+
+def last_words():
+    """What the phone and the machine under it said last, when the emulator is gone."""
+    print("".join((shots / "log.txt").read_text(errors="replace").splitlines(keepends=True)[-120:]))
+    print(subprocess.run("sudo dmesg | tail -15", shell=True, capture_output=True, text=True).stdout)
+
+
 def fail(why):
-    if "emulator" not in adb("devices").split("attached")[-1]: sys.exit(f"NOT PROVEN: the emulator itself stopped. {why}")
+    if not alive(): last_words(); sys.exit(f"NOT PROVEN: the emulator itself stopped. {why}")
     shot("failed")
     print("On screen:", [t for t, _, _ in screen() if t][:60])
     print(sh("logcat -d -t 300 '*:W'")[-6000:])
@@ -132,6 +141,7 @@ handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8099), handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 
+subprocess.Popen(["adb", "logcat", "-v", "time", "*:I"], stdout=open(shots / "log.txt", "w"), stderr=subprocess.STDOUT)
 sh("settings put global hide_error_dialogs 1")
 time.sleep(15)
 for k in ("animator_duration_scale", "window_animation_scale", "transition_animation_scale"): sh(f"settings put global {k} 0")
@@ -142,9 +152,9 @@ print(sh("pm install -i com.google.android.packageinstaller /data/local/tmp/firs
 if version() != 100: fail("the first version didn't install")
 start(); shot("first-start")
 tap("Skip", exact=True); tap("Skip", exact=True, tries=3, must=False)
-sh("am start -n " + f"{APP}/app.keepsky.MainActivity" + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20'")
+sh("am start -n " + f"{APP}/app.keepsky.MainActivity" + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20\nBA 178 JFK to LHR Sun 21 Mar 2027, 08:00 Arrives 19:55'")
 time.sleep(3); shot("sharing")
-tap("Add 1 flight")
+tap("Add 2 flights")
 time.sleep(4); shot("added")
 if not find("BA 117"): fail("the flight wasn't added")
 start()
@@ -194,3 +204,8 @@ if not done:
 print("PROVEN: the next version came by itself, without a tap")
 start(); still_there("after-alone")
 print("PROVEN: the flight and the setting survived again")
+
+# Not part of the proof: a planned flight's own page, where this emulator has stopped before.
+tap("BA 117", must=False); time.sleep(6)
+if alive(): shot("flight-page"); print("The page of a planned flight opened")
+else: print("The emulator stopped on a planned flight's page"); last_words()

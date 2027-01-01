@@ -55,7 +55,10 @@ class ImportTest {
     }
 
     /** The words that tools/update_proof.py shares with the app on an emulator. */
-    @Test fun oneLineIsEnough() = assertEquals(listOf("BA 117 LHR-JFK 2027-03-14"), parser.text("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20").map { it.route() })
+    @Test fun oneLineEachIsEnough() = assertEquals(
+        listOf("BA 117 LHR-JFK 2027-03-14", "BA 178 JFK-LHR 2027-03-21"),
+        parser.text("BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20\nBA 178 JFK to LHR Sun 21 Mar 2027, 08:00 Arrives 19:55").map { it.route() },
+    )
 
     @Test fun flightsUnderEachOtherDoNotTradeDetails() {
         val under = parser.text("BA 117   LHR to JFK\nMon 15 March 2027\nSeat 31K\n\nFlight UA 841 departs SFO on 2 April 2027\nAI 2805 BLR DEL 3 Dec 2026 06:10")
