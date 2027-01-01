@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Only the build for testers, which comes from a web page and not from Google Play, may bring itself up to date. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- From Android 12 on an app may replace itself without asking each time. -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
-    <application android:usesCleartextTraffic="${cleartext}">
+    <application
+        android:usesCleartextTraffic="${cleartext}"
+        tools:replace="android:usesCleartextTraffic">
         <receiver
             android:name="app.keepsky.platform.UpdateReceiver"
             android:exported="false">
