@@ -654,7 +654,7 @@ struct ManualEntry: View {
                 if model.provider.looksThingsUp {
                     Text("Enter each time in that airport's local time. Use this for past flights or private and charter flights.")
                 } else {
-                    Text(OwnKey.hint(after: String(localized: "Copy the times from your ticket, each in that airport's local time.")))
+                    Text(String(localized: "Copy the times from your ticket, each in that airport's local time."))
                 }
             }
             Button("Add flight") {

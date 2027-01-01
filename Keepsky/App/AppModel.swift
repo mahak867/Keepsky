@@ -34,8 +34,6 @@ final class AppModel: ObservableObject {
     @Published var weather: [String: AirportWeather] = [:]
     @Published var airportStats: [String: AirportDelayStats] = [:]
     @Published var faaPrograms: [FAAProgram] = []
-    /// Plain-word NOTAMs per airport code; only filled when FAA NOTAM API credentials are set.
-    @Published var notams: [String: [PlainNOTAM]] = [:]
     @Published var leavePlans: [UUID: LeavePlan] = [:]
     @Published var histories: [UUID: [Flight]] = [:]
     /// Set by the Keepsky Focus filter (hide friends' flights, silence their alerts).
@@ -43,47 +41,27 @@ final class AppModel: ObservableObject {
     private var faaFetchedAt: Date?
     private var weatherFetchedAt: [String: Date] = [:]
     private var statsFetchedAt: [String: Date] = [:]
-    private var notamsFetchedAt: [String: Date] = [:]
     /// Registrations already looked up this launch (hit or miss), so a missing record is not requested on every refresh.
     private var aircraftLookedUp: Set<String> = []
     private var inboundFetchedAt: [UUID: Date] = [:]
 
-    var apiKey: String? {
-        get { Keychain.get("aerodatabox.key") }
-        set { Keychain.set(newValue, for: "aerodatabox.key"); objectWillChange.send() }
-    }
-
-    /// The user's own free FAA NOTAM API credentials (https://api.faa.gov), kept in the Keychain like the AeroDataBox key.
-    var notamClientID: String? {
-        get { Keychain.get("faa.notam.clientID") }
-        set { Keychain.set(newValue, for: "faa.notam.clientID"); resetNOTAMs() }
-    }
-
-    var notamClientSecret: String? {
-        get { Keychain.get("faa.notam.clientSecret") }
-        set { Keychain.set(newValue, for: "faa.notam.clientSecret"); resetNOTAMs() }
-    }
-
-    var hasNOTAMCredentials: Bool { notamClientID?.isEmpty == false && notamClientSecret?.isEmpty == false }
-
-    /// New or removed credentials: drop what was fetched so the next load asks again (or shows nothing).
-    private func resetNOTAMs() {
-        notams = [:]
-        notamsFetchedAt = [:]
-        objectWillChange.send()
-    }
-
-    /// Where flights are looked up. Without a key nothing is: made-up data is only for the demo trip, pictures and tests.
+    /// Where flights are looked up: through the Keepsky server. With no server, or one without lookups, nothing is:
+    /// made-up data is only for the demo trip, pictures and tests.
     var provider: FlightDataProvider {
-        if let k = apiKey, !k.isEmpty { return AeroDataBoxProvider(apiKey: k) }
         if ScreenshotScenario.usesDemoData || LaunchEnvironment.isUnitTestHost { return DemoProvider() }
-        return EnteredTimesProvider()
+        guard let server = BackendClient.normalizedBaseURL(BackendSync.shared.serverURL), !LookupRefusal.areOff else { return EnteredTimesProvider() }
+        return AeroDataBoxProvider(server: server, token: LookupKey.token)
+    }
+
+    /// Keys that earlier versions asked people for. Nothing uses them any more, so they don't stay in the Keychain.
+    static func forgetOldKeys() {
+        for k in ["aerodatabox.key", "faa.notam.clientID", "faa.notam.clientSecret"] { Keychain.set(nil, for: k) }
     }
 
     /// The demo trip keeps its own made-up source, whatever the key: its numbers are never looked up for real.
     func provider(for f: Flight) -> FlightDataProvider { isSample(f) ? DemoProvider() : provider }
 
-    /// True with a flight-data key: a number can be looked up, and gates and delays are real.
+    /// True when a number can be looked up, and gates and delays are real.
     var looksUpForReal: Bool { provider.looksThingsUp && !provider.isDemo }
 
     private init() {
@@ -369,9 +347,9 @@ final class AppModel: ObservableObject {
             f.aircraft = FlightReconciler.mergeAircraft(f.aircraft, info)
             f.setStamp(.aircraft, source: p.displayName, at: .now, changed: false)
         }
-        // Where's my plane: 25 hours before departure until we leave.
+        // Where's my plane: 8 hours before departure until we leave (the demo trip: 25).
         // At most every 10 minutes: the inbound lookup costs up to two requests.
-        if hoursToDep < 25 && !FlightClock.phase(f).hasDeparted,
+        if hoursToDep < (p.isDemo ? 25 : 8) && !FlightClock.phase(f).hasDeparted,
            inboundFetchedAt[id].map({ Date().timeIntervalSince($0) > 10 * 60 }) ?? true {
             inboundFetchedAt[id] = Date()
             if let inb = try? await p.inbound(for: f) {
@@ -473,14 +451,6 @@ final class AppModel: ObservableObject {
         if statsFetchedAt[a.code].map({ now.timeIntervalSince($0) > 900 }) ?? true {
             if let s = try? await provider.airportDelays(a) { airportStats[a.code] = s }
             statsFetchedAt[a.code] = now
-        }
-        // NOTAMs only with the user's own FAA credentials, at most every 30 minutes per airport.
-        if let id = notamClientID, let secret = notamClientSecret, !id.isEmpty, !secret.isEmpty,
-           notamsFetchedAt[a.code].map({ now.timeIntervalSince($0) > 1800 }) ?? true {
-            notamsFetchedAt[a.code] = now
-            if let raws = await FAANOTAMs.texts(for: a, clientID: id, clientSecret: secret) {
-                notams[a.code] = raws.compactMap { NOTAMDecoder.decode($0, airport: a) }
-            }
         }
     }
 

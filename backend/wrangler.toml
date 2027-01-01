@@ -28,6 +28,10 @@ DATE_ORDER = "DMY"
 NEAR_POLL_MINUTES = "15"
 # AeroDataBox calls per key per UTC day. The free RapidAPI tier is small, so keep this low.
 DAILY_POLL_BUDGET = "25"
+# Flight lookups for every app (README.md, "Flight lookups"). Off until the secret AERODATABOX_KEY is set.
+# LOOKUP_UNITS_PER_MONTH = "4800"  # the month's cap in AeroDataBox units; keep it a little under the plan you bought
+# LOOKUP_RESET_DAY = "1"           # the day of the month your plan renews (1 to 28)
+# LOOKUP_SHOP = "apimarket"        # only when the plan was bought at API.Market instead of RapidAPI
 # Optional: only accept email from these senders (comma separated). Empty = anyone who knows the address.
 ALLOWED_SENDERS = ""
 # Flight feed: different people's reports that hide a post or comment until it is reviewed.

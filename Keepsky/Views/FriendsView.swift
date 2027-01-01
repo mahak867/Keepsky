@@ -718,14 +718,14 @@ struct SettingsView: View {
                     FlightDataSettingsView()
                 } label: {
                     LabeledContent {
-                        Text(SettingsSummary.flightDataValue(hasKey: model.looksUpForReal))
+                        Text(SettingsSummary.flightDataValue(live: model.looksUpForReal))
                     } label: {
                         Label("Flight data", systemImage: "antenna.radiowaves.left.and.right")
                     }
                 }
                 .accessibilityIdentifier("settings.flightData")
             } footer: {
-                Text(SettingsSummary.flightDataFooter(hasKey: model.looksUpForReal,
+                Text(SettingsSummary.flightDataFooter(live: model.looksUpForReal,
                                                       providerName: model.provider.displayName))
             }
 

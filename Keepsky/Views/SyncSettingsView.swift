@@ -227,12 +227,8 @@ struct SyncSettingsView: View {
         Section {
             Toggle("Let my server check my flights", isOn: $sync.watchEnabled)
                 .disabled(sync.info?.features.watch != true)
-            if sync.info?.features.watchNeedsKey == true {
-                Toggle("Share my AeroDataBox key with my server", isOn: $sync.shareProviderKey)
-                    .disabled(!sync.watchEnabled || model.apiKey?.isEmpty != false)
-            }
         } header: { Text("Faster flight checks").accessibilityAddTraits(.isHeader) } footer: {
-            Text("Your server checks each flight on a schedule (every 15 minutes around departure) and all your devices read the same fresh copy, so updates don't wait for iOS to wake each phone. It isn't instant push: that needs Apple's push service and a paid developer account. The server sees flight numbers and dates, never your seat or booking code.")
+            Text("Your server checks each flight on a schedule (every 15 minutes around departure) and all your devices read the same fresh copy, so updates don't wait for iOS to wake each phone. It isn't instant push. The server sees flight numbers and dates, never your seat or booking code.")
         }
     }
 

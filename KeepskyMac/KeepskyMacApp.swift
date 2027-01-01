@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Keepsky for Mac: the next flight in the menu bar, a small window with every flight, desktop widgets and
 /// Notification Center alerts. Flights come from your own sync server (the same one your iPhone uses) or from a
-/// lookup on this Mac with your own free AeroDataBox key.
+/// lookup on this Mac through the Keepsky server.
 @main
 struct KeepskyMacApp: App {
     @StateObject private var store = MacStore()

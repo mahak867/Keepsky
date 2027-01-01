@@ -50,7 +50,7 @@ struct AirportBoard: Hashable {
 protocol FlightDataProvider {
     var displayName: String { get }
     var isDemo: Bool { get }
-    /// False when there is nothing to ask (no key): only what someone entered is known.
+    /// False when there is nothing to ask: only what someone entered is known.
     var looksThingsUp: Bool { get }
     /// Flights with this number departing on this local calendar day (as printed on a ticket).
     func flights(number: String, day: DateComponents) async throws -> [Flight]

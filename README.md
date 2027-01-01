@@ -134,7 +134,7 @@ Requirements: Xcode 26+ to build (the app uses iOS 26 APIs behind availability c
 2. Edit `Config/Base.xcconfig`: set `BUNDLE_PREFIX` to something unique (e.g. `com.yourname`) and set `DEVELOPMENT_TEAM`, or pick a team in Signing & Capabilities.
 3. Choose an iPhone simulator or device and press Run.
 
-Without a key the app shows the times you add, and "Try a demo trip" has made-up flights to look around with. For live data, get a free AeroDataBox key on RapidAPI and paste it in Settings > Flight data.
+Without a key the app shows the times you add, and "Try a demo trip" has made-up flights to look around with. Real flights are looked up through the Keepsky server ([backend/README.md](backend/README.md), "Flight lookups").
 
 **Windows:** there is no iPhone simulator for Windows, but you can build in WSL with xtool and install on a real iPhone. See [WINDOWS.md](WINDOWS.md).
 

@@ -436,7 +436,7 @@ struct AirportDetailView: View {
                     } else if let boardError {
                         Label(boardError, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(Theme.warn)
                     } else if !model.provider.looksThingsUp {
-                        Text(OwnKey.hint(after: String(localized: "No departure and arrival boards for this airport.")))
+                        Text(String(localized: "No departure and arrival boards for this airport."))
                             .font(.footnote).foregroundStyle(Theme.muted)
                     } else {
                         Button {

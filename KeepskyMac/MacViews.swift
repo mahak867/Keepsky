@@ -448,10 +448,6 @@ struct LookupSheet: View {
                     .keyboardShortcut(.defaultAction)
                     .disabled(busy || FlightNumber.parse(number) == nil)
             }
-            if !store.hasProviderKey {
-                Text("Add your free AeroDataBox key in Settings to look up flights on this Mac.")
-                    .font(.callout).foregroundStyle(.secondary)
-            }
             if busy { ProgressView().controlSize(.small) }
             if let message { Text(verbatim: message).foregroundStyle(.secondary) }
             ForEach(results) { f in
@@ -495,7 +491,6 @@ struct MacSettingsView: View {
     @EnvironmentObject private var store: MacStore
     @State private var server = ""
     @State private var syncKey = ""
-    @State private var providerKey = ""
     @State private var syncMessage: String?
     @AppStorage(MacAppearance.key) private var appearance: MacAppearance = .black
 
@@ -523,28 +518,6 @@ struct MacSettingsView: View {
                 }
                 if let syncMessage { Text(verbatim: syncMessage).font(.caption).foregroundStyle(MacTheme.bad) }
                 if store.isSyncConfigured { SyncStatusText() }
-            }
-            Section("Flight lookup") {
-                SecureField("AeroDataBox API key", text: $providerKey)
-                Link("Get a free key (RapidAPI › AeroDataBox)", destination: URL(string: "https://rapidapi.com/aedbx-aedbx/api/aerodatabox")!)
-                HStack {
-                    Button("Save") {
-                        store.setProviderKey(providerKey)
-                        providerKey = ""
-                    }
-                    .disabled(providerKey.isEmpty)
-                    if store.hasProviderKey {
-                        Button("Remove", role: .destructive) { store.setProviderKey("") }
-                    }
-                }
-                Group {
-                    if store.hasProviderKey {
-                        Text("Your key is saved in the Keychain on this Mac.")
-                    } else {
-                        Text("Only needed to look up flights on this Mac. Synced flights work without it.")
-                    }
-                }
-                .font(.caption).foregroundStyle(.secondary)
             }
             Section("Alerts") {
                 Toggle("Gate changes, delays and boarding", isOn: $store.alertsOn)

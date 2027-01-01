@@ -35,7 +35,6 @@ final class BackendSync: ObservableObject {
     private static let keychainKey = "backend.syncKey"
     private static let syncOnKey = "backend.syncOn"
     private static let watchKey = "backend.watch"
-    private static let shareKeyKey = "backend.shareProviderKey"
     private static let ledgerKey = "backend.ledger"
     private static let versionKey = "backend.syncVersion"
     private static let feedSinceKey = "backend.feedSince"
@@ -53,7 +52,6 @@ final class BackendSync: ObservableObject {
     /// Let the server check your flights on a schedule and keep one fresh copy for all your devices.
     @Published var watchEnabled: Bool { didSet { defaults.set(watchEnabled, forKey: Self.watchKey) } }
     /// Send your AeroDataBox key to your server, only when the server has no key of its own.
-    @Published var shareProviderKey: Bool { didSet { defaults.set(shareProviderKey, forKey: Self.shareKeyKey) } }
     @Published private(set) var info: BackendInfo?
     @Published private(set) var importAddress: String?
     @Published private(set) var lastSync: Date?
@@ -69,7 +67,6 @@ final class BackendSync: ObservableObject {
                                          || LaunchEnvironment.isUnitTestHost)
         syncOn = ServerChoice.syncIsOn(stored: d.object(forKey: Self.syncOnKey) as? Bool, storedAddress: stored)
         watchEnabled = d.object(forKey: Self.watchKey) as? Bool ?? true
-        shareProviderKey = d.bool(forKey: Self.shareKeyKey)
         identity = Keychain.get(Self.keychainKey).flatMap { SyncIdentity(exported: $0) }
         importAddress = d.string(forKey: Self.addressKey)
         lastSync = d.object(forKey: Self.lastSyncKey) as? Date
@@ -211,7 +208,7 @@ final class BackendSync: ObservableObject {
 
         // 2. Statuses the server already fetched, applied on top of the merged list as if this device had refreshed,
         // alerts included.
-        if watchEnabled, !model.settings.useDemoData {
+        if watchEnabled {
             var newest = since
             for s in feed.statuses {
                 newest = max(newest, s.fetchedAt)
@@ -271,21 +268,18 @@ final class BackendSync: ObservableObject {
     }
 
     private func syncWatches(_ c: BackendClient, info: BackendInfo, model: AppModel) async throws {
-        let items = watchEnabled && !model.settings.useDemoData ? BackendClient.watchItems(for: model.flights) : []
+        let items = watchEnabled ? BackendClient.watchItems(for: model.flights) : []
         let fingerprint = (try? JSONEncoder().encode(items)).map(sha256Hex) ?? ""
         if defaults.string(forKey: Self.watchSentKey) != fingerprint {
             struct Watching: Decodable { var watching: [String] }
             _ = try await c.send(c.putWatchRequest(items), as: Watching.self)
             defaults.set(fingerprint, forKey: Self.watchSentKey)
         }
-        // The user's own key goes to the server only when the server has none and they turned sharing on.
-        let key = model.apiKey ?? ""
-        let wantKey = watchEnabled && shareProviderKey && info.features.watchNeedsKey && !key.isEmpty
-        let keyPrint = wantKey ? sha256Hex(Data(key.utf8)) : ""
-        if defaults.string(forKey: Self.providerKeySentKey) ?? "" != keyPrint {
+        // Earlier versions could share a person's own key with the server. Take it back there once.
+        if defaults.string(forKey: Self.providerKeySentKey) ?? "" != "" {
             struct OK: Decodable {}
-            if wantKey { _ = try await c.send(c.putProviderKeyRequest(key), as: OK.self) } else { _ = try await c.send(c.deleteProviderKeyRequest(), as: OK.self) }
-            defaults.set(keyPrint, forKey: Self.providerKeySentKey)
+            _ = try await c.send(c.deleteProviderKeyRequest(), as: OK.self)
+            defaults.removeObject(forKey: Self.providerKeySentKey)
         }
     }
 

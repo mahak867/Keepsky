@@ -1,6 +1,6 @@
 import Foundation
 
-/// No flight-data key: Keepsky shows the times someone entered or imported, and looks nothing up. It never makes
+/// No server to ask: Keepsky shows the times someone entered or imported, and looks nothing up. It never makes
 /// anything up for a real flight: no times, gates, boards or delays. The demo trip has a source of its own (DemoProvider).
 struct EnteredTimesProvider: FlightDataProvider {
     let displayName = "You"
@@ -40,16 +40,6 @@ enum Edition {
 /// back is an update that Apple reviews, with the privacy policy, location question, store words and App Privacy answers.
 enum LivePlanes {
     static var allowed: Bool { !Edition.isStore }
-}
-
-/// Whether someone can add a flight-data key of their own, and the sentence that says what it is for.
-enum OwnKey {
-    static let allowed = true
-
-    static func hint(after text: String) -> String {
-        guard allowed else { return text }
-        return text + " " + String(localized: "With your own free flight-data key (Settings > Flight data), Keepsky looks up times, gates and delays.")
-    }
 }
 
 /// Aircraft photos come as an address and a name, without a licence, so they are neither asked for nor shown.

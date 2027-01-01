@@ -558,33 +558,6 @@ struct ConditionsCard: View {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// NOTAMs are shown when in force at some point from 3 hours before departure to 3 hours after arrival.
-    static func noticeWindow(_ f: Flight) -> DateInterval {
-        let start = f.departure.best.addingTimeInterval(-3 * 3600)
-        return DateInterval(start: start, end: max(start, f.arrival.best.addingTimeInterval(3 * 3600)))
-    }
-
-    /// When a NOTAM applies, in the airport's time zone: "Until Sat 13 Dec 6:00 AM", "From … to …", "Until further notice".
-    /// nil when it is already in force and has no end date.
-    static func noticeTimes(_ n: PlainNOTAM, tz: TimeZone, now: Date = .now) -> String? {
-        func stamp(_ d: Date) -> String { "\(Fmt.day(d, tz: tz)) \(Fmt.time(d, tz: tz))" }
-        let upcoming = n.start.map { $0 > now } ?? false
-        if n.permanent {
-            if upcoming, let s = n.start { return String(localized: "From \(stamp(s)) until further notice") }
-            return String(localized: "Until further notice")
-        }
-        switch (upcoming ? n.start : nil, n.end) {
-        case let (s?, e?):
-            return n.estimatedEnd ? String(localized: "From \(stamp(s)) to about \(stamp(e))") : String(localized: "From \(stamp(s)) to \(stamp(e))")
-        case let (s?, nil):
-            return String(localized: "From \(stamp(s))")
-        case let (nil, e?):
-            return n.estimatedEnd ? String(localized: "Until about \(stamp(e))") : String(localized: "Until \(stamp(e))")
-        case (nil, nil):
-            return nil
-        }
-    }
-
     var body: some View {
         let f = flight
         DetailCard(title: String(localized: "Airport conditions"), systemImage: "cloud.sun") {
@@ -602,22 +575,6 @@ struct ConditionsCard: View {
                     ForEach(programs) { p in
                         Label(p.plain, systemImage: "exclamationmark.octagon.fill").font(.footnote).foregroundStyle(Theme.bad)
                     }
-                    let notices = NOTAMDecoder.rank(model.notams[a.code] ?? [], during: Self.noticeWindow(f))
-                    ForEach(notices) { n in
-                        Label {
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(n.text)
-                                if let when = Self.noticeTimes(n, tz: a.timeZone) {
-                                    Text(when).font(.caption2).foregroundStyle(Theme.muted)
-                                }
-                            }
-                        } icon: {
-                            Image(systemName: n.systemImage)
-                        }
-                        .font(.footnote)
-                        .foregroundStyle(n.severity == .closure ? Theme.bad : Theme.warn)
-                        .accessibilityElement(children: .combine)
-                    }
                     if let w = model.weather[a.code], !w.concerns.isEmpty {
                         Label(w.concerns.joined(separator: " · "), systemImage: "cloud.bolt.rain").font(.footnote).foregroundStyle(Theme.warn)
                     }
@@ -626,7 +583,7 @@ struct ConditionsCard: View {
                             .font(.footnote).foregroundStyle(m >= 15 ? Theme.warn : Theme.muted)
                         if !model.provider.isDemo { AeroDataBoxCredit() }
                     }
-                    if model.weather[a.code] == nil && programs.isEmpty && notices.isEmpty && model.airportStats[a.code] == nil {
+                    if model.weather[a.code] == nil && programs.isEmpty && model.airportStats[a.code] == nil {
                         Text(checked ? String(localized: "No source has reported on this airport yet. That is not the same as running normally.")
                                      : String(localized: "Loading weather…"))
                             .font(.footnote).foregroundStyle(Theme.muted)
@@ -947,7 +904,7 @@ struct HistoryCard: View {
                     .font(.footnote)
             }
             if h.isEmpty && !model.provider(for: flight).looksThingsUp {
-                Text(OwnKey.hint(after: String(localized: "No on-time record for this flight."))).font(.footnote).foregroundStyle(Theme.muted)
+                Text(String(localized: "No on-time record for this flight.")).font(.footnote).foregroundStyle(Theme.muted)
             } else if h.isEmpty {
                 Text("See how \(flight.number) did on each of the last 7 days. Uses 7 of your monthly flight lookups.").font(.footnote).foregroundStyle(Theme.muted)
                 Button {

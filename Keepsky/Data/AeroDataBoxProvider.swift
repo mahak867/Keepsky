@@ -1,25 +1,44 @@
 import Foundation
 
-/// Live flight data from AeroDataBox (via RapidAPI). Bring your own key: https://rapidapi.com/aedbx-aedbx/api/aerodatabox
-/// Gives schedules, revised times, gates, terminals, baggage belts, aircraft, positions and airport delays.
+/// Live flight data from AeroDataBox: schedules, revised times, gates, terminals, baggage belts, aircraft and boards.
+/// Asked through the Keepsky server (backend/src/lookup.ts), which holds the key, shares answers between people and keeps
+/// the month's plan whole. So an answer can be a little old: every one comes with the time it was fetched, and that time is
+/// what the app shows.
 struct AeroDataBoxProvider: FlightDataProvider {
-    let apiKey: String
+    let server: URL
+    /// This device's own random key for lookups (`LookupKey`). It is not the feed's key or the sync key, so lookups can't
+    /// be matched to posts or to synced flights.
+    let token: String
     var displayName: String { "AeroDataBox" }
     var isDemo: Bool { false }
 
-    private let host = "aerodatabox.p.rapidapi.com"
-    /// A flight looked up again within this many seconds (the detail view and a refresh-all, or a codeshare and its
-    /// operating leg) is answered from memory instead of spending another request from the user's monthly quota.
-    static let flightTTL: TimeInterval = 45
-    private var headers: [String: String] { ["X-RapidAPI-Key": apiKey, "X-RapidAPI-Host": host] }
+    struct Answer {
+        var data: Any
+        var fetchedAt: Date
+    }
 
-    private func url(_ path: String, _ query: [String: String] = [:]) -> URL {
-        var c = URLComponents()
-        c.scheme = "https"
-        c.host = host
-        c.path = path
-        if !query.isEmpty { c.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }.sorted { $0.name < $1.name } }
-        return c.url!
+    /// One question to the server, such as "flights/BA117/2027-02-03". An answer is used again until the server would
+    /// ask for a new one.
+    func ask(_ question: String) async throws -> Answer {
+        let url = server.appendingPathComponent("v1/lookup/" + question)
+        if let kept = await LookupMemory.shared.answer(url) { return try Self.read(kept) }
+        do {
+            let data = try await HTTP.get(url, headers: ["Authorization": "Bearer " + token])
+            let answer = try Self.read(data)
+            await LookupMemory.shared.keep(data, for: url)
+            return answer
+        } catch NetError.http(let code, let body) {
+            let error = LookupRefusal.error(status: code, body: body, now: .now)
+            if case .lookupsOff = error { LookupRefusal.offUntil = Date().addingTimeInterval(3600) }
+            throw error
+        }
+    }
+
+    static func read(_ data: Data) throws -> Answer {
+        guard let j = try? JSONSerialization.jsonObject(with: data) as? JSONDict, let inner = j["data"], let at = j.num("fetchedAt") else {
+            throw NetError.decoding("lookup")
+        }
+        return Answer(data: inner, fetchedAt: Date(timeIntervalSince1970: at))
     }
 
     private static func dayString(_ d: DateComponents) -> String {
@@ -29,10 +48,9 @@ struct AeroDataBoxProvider: FlightDataProvider {
     // MARK: Flights
 
     func flights(number: String, day: DateComponents) async throws -> [Flight] {
-        let path = "/flights/number/\(FlightNumber.compact(number).urlCode)/\(Self.dayString(day))"
-        let json = try await HTTP.json(url(path, ["withAircraftImage": AircraftPhotos.permitted ? "true" : "false", "withLocation": "true", "dateLocalRole": "Departure"]), headers: headers, ttl: Self.flightTTL)
-        let items = (json as? [JSONDict]) ?? ((json as? JSONDict).map { [$0] } ?? [])
-        let flights = items.compactMap(Self.parseFlight)
+        let answer = try await ask("flights/\(FlightNumber.compact(number).urlCode)/\(Self.dayString(day))")
+        let items = (answer.data as? [JSONDict]) ?? ((answer.data as? JSONDict).map { [$0] } ?? [])
+        let flights = items.compactMap { Self.parseFlight($0, at: answer.fetchedAt) }
         if flights.isEmpty { throw NetError.notFound }
         return flights
     }
@@ -95,9 +113,8 @@ struct AeroDataBoxProvider: FlightDataProvider {
         for offset in [0, -1] {
             guard let d = cal.date(byAdding: .day, value: offset, to: flight.departure.scheduled) else { continue }
             let day = cal.dateComponents([.year, .month, .day], from: d)
-            let path = "/flights/reg/\(reg.urlCode)/\(Self.dayString(day))"
-            if let json = try? await HTTP.json(url(path, ["withAircraftImage": "false", "withLocation": "true"]), headers: headers, ttl: 300) {
-                legs += ((json as? [JSONDict]) ?? []).compactMap(Self.parseFlight)
+            if let answer = try? await ask("plane/\(reg.urlCode)/\(Self.dayString(day))") {
+                legs += ((answer.data as? [JSONDict]) ?? []).compactMap { Self.parseFlight($0, at: answer.fetchedAt) }
             }
             if legs.contains(where: { isInbound($0, to: flight) }) { break }
         }
@@ -120,8 +137,7 @@ struct AeroDataBoxProvider: FlightDataProvider {
     // MARK: Aircraft
 
     func aircraft(registration: String) async throws -> AircraftInfo? {
-        let path = "/aircrafts/reg/\(registration.urlCode)"
-        guard let j = try await HTTP.json(url(path, ["withImage": AircraftPhotos.permitted ? "true" : "false"]), headers: headers, ttl: 24 * 3600) as? JSONDict else { return nil }
+        guard let j = try await ask("aircraft/\(registration.urlCode)").data as? JSONDict else { return nil }
         var a = AircraftInfo()
         a.registration = j.str("reg")
         a.icao24 = j.str("hexIcao")?.lowercased()
@@ -133,38 +149,34 @@ struct AeroDataBoxProvider: FlightDataProvider {
         a.seats = j.num("numSeats").map { Int($0) }
         if let n = j.num("numEngines"), let t = j.str("engineType") { a.engines = "\(Int(n)) × \(t.lowercased())" }
         a.operatorName = j.str("airlineName")
-        if let img = j.dict("image") {
-            a.photoURL = img.str("url").flatMap(URL.init(string:))
-            a.photoCredit = img.str("author")
-        }
         return a
     }
 
     // MARK: Airports
 
-    func airportDelays(_ airport: AirportRef) async throws -> AirportDelayStats? {
-        let icao = airport.icao.urlCode
-        guard !icao.isEmpty else { return nil }
-        let json = try await HTTP.json(url("/airports/icao/\(icao)/delays"), headers: headers, ttl: 600)
-        let j: JSONDict? = (json as? JSONDict) ?? (json as? [JSONDict])?.last
-        guard let j else { return nil }
-        let dep = j.dict("departuresDelayInformation"), arr = j.dict("arrivalsDelayInformation")
-        return AirportDelayStats(
-            departureMedianMin: dep?.str("medianDelay").flatMap(DateParse.parseHHMMSS),
-            arrivalMedianMin: arr?.str("medianDelay").flatMap(DateParse.parseHHMMSS),
-            departureIndex: dep?.num("delayIndex"), arrivalIndex: arr?.num("delayIndex"),
-            cancelledDepartures: dep?.num("numCancelled").map { Int($0) }, totalDepartures: dep?.num("numTotal").map { Int($0) })
+    /// Not asked for: one airport's delay figures cost as much as three flights, and the month's plan is for flights.
+    func airportDelays(_ airport: AirportRef) async throws -> AirportDelayStats? { nil }
+
+    /// The server gives 12 hours from a whole local hour, the same for everyone who looks in that hour.
+    func board(_ airport: AirportRef, from: Date, hours: Int) async throws -> AirportBoard {
+        let hour = DateParse.localMinute(from, tz: airport.timeZone).prefix(13)
+        guard let j = try await ask("board/\(airport.iata.urlCode)/\(hour)").data as? JSONDict else { return AirportBoard(departures: [], arrivals: []) }
+        let end = from.addingTimeInterval(Double(hours) * 3600)
+        func rows(_ key: String) -> [BoardRow] { j.arr(key).compactMap(Self.parseBoardRow).filter { $0.best >= from.addingTimeInterval(-3600) && $0.scheduled < end } }
+        return AirportBoard(departures: rows("departures"), arrivals: rows("arrivals"))
     }
 
-    func board(_ airport: AirportRef, from: Date, hours: Int) async throws -> AirportBoard {
-        let tz = airport.timeZone
-        let to = from.addingTimeInterval(Double(min(hours, 12)) * 3600 - 60)
-        let path = "/flights/airports/iata/\(airport.iata.urlCode)/\(DateParse.localMinute(from, tz: tz))/\(DateParse.localMinute(to, tz: tz))"
-        let q = ["withLeg": "false", "direction": "Both", "withCancelled": "true", "withCodeshared": "false",
-                 "withCargo": "false", "withPrivate": "false", "withLocation": "false"]
-        guard let j = try await HTTP.json(url(path, q), headers: headers, ttl: 60) as? JSONDict else { return AirportBoard(departures: [], arrivals: []) }
-        return AirportBoard(departures: j.arr("departures").compactMap(Self.parseBoardRow),
-                            arrivals: j.arr("arrivals").compactMap(Self.parseBoardRow))
+    /// The last days of this number, in one question.
+    func history(of flight: Flight, days: Int) async -> [Flight] {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = flight.departure.airport.timeZone
+        let last = min(flight.departure.scheduled, Date())
+        guard let to = cal.date(byAdding: .day, value: -1, to: last), let from = cal.date(byAdding: .day, value: -min(max(days, 1), 7), to: last) else { return [] }
+        let day = { (d: Date) in Self.dayString(cal.dateComponents([.year, .month, .day], from: d)) }
+        guard let answer = try? await ask("history/\(FlightNumber.compact(flight.number).urlCode)/\(day(from))/\(day(to))") else { return [] }
+        return ((answer.data as? [JSONDict]) ?? []).compactMap { Self.parseFlight($0, at: answer.fetchedAt) }
+            .filter { $0.departure.airport.code == flight.departure.airport.code }
+            .sorted { $0.departure.scheduled > $1.departure.scheduled }
     }
 
     // MARK: Parsing
@@ -196,7 +208,10 @@ struct AeroDataBoxProvider: FlightDataProvider {
         }
     }
 
-    static func parseFlight(_ j: JSONDict) -> Flight? {
+    static func parseFlight(_ j: JSONDict) -> Flight? { parseFlight(j, at: .now) }
+
+    /// `at` is when the answer was fetched, which is how old its facts are.
+    static func parseFlight(_ j: JSONDict, at fetchedAt: Date) -> Flight? {
         guard let d = j.dict("departure"), let a = j.dict("arrival") else { return nil }
         let depAirport = airport(d.dict("airport")), arrAirport = airport(a.dict("airport"))
         guard let depSched = time(d, "scheduledTime") ?? time(d, "revisedTime") else { return nil }
@@ -222,17 +237,13 @@ struct AeroDataBoxProvider: FlightDataProvider {
         f.phase = ph
         f.phaseIsReported = true
         f.source = .live
-        f.lastUpdated = .now
+        f.lastUpdated = fetchedAt
         parseCodeshare(j, into: &f)
         if let ac = j.dict("aircraft") {
             var info = AircraftInfo()
             info.registration = ac.str("reg")
             info.icao24 = ac.str("modeS")?.lowercased()
             info.model = ac.str("model")
-            if let img = ac.dict("image") {
-                info.photoURL = img.str("url").flatMap(URL.init(string:))
-                info.photoCredit = img.str("author")
-            }
             f.aircraft = info
         }
         if let loc = j.dict("location"), let lat = loc.num("lat"), let lon = loc.num("lon") {
@@ -241,7 +252,7 @@ struct AeroDataBoxProvider: FlightDataProvider {
                                       verticalRateFpm: nil, onGround: false,
                                       reportedAt: DateParse.parse(loc.str("reportedAtUtc")) ?? .now, source: "AeroDataBox")
         }
-        Provenance.stampProvided(&f, source: "AeroDataBox", at: .now)
+        Provenance.stampProvided(&f, source: "AeroDataBox", at: fetchedAt)
         return f
     }
 
@@ -278,5 +289,63 @@ struct AeroDataBoxProvider: FlightDataProvider {
                         other: airport(m.dict("airport")), scheduled: sched, revised: time(m, "revisedTime"),
                         status: j.str("status") ?? "", terminal: m.str("terminal"), gate: m.str("gate"),
                         aircraft: j.dict("aircraft")?.str("model"))
+    }
+}
+
+// MARK: - Asking the server
+
+/// This device's own key for lookups: 32 random bytes, made on the first one. The server keeps only a hash of it, beside a
+/// count, so that one device can't use up everybody's lookups.
+enum LookupKey {
+    static let keychainKey = "lookup.deviceKey"
+
+    nonisolated(unsafe) private static var known: String?
+
+    static var token: String {
+        if let known { return known }
+        if let t = Keychain.get(keychainKey), t.count == 64 {
+            known = t
+            return t
+        }
+        var random = SystemRandomNumberGenerator()
+        let t = (0..<32).map { _ in String(format: "%02x", UInt8.random(in: 0...255, using: &random)) }.joined()
+        Keychain.set(t, for: keychainKey)
+        known = t
+        return t
+    }
+}
+
+/// Answers kept in memory until the time the server named, so that reopening a flight asks nothing.
+actor LookupMemory {
+    static let shared = LookupMemory()
+    private var kept: [URL: (data: Data, until: Date)] = [:]
+
+    func answer(_ url: URL, now: Date = .now) -> Data? {
+        guard let k = kept[url], k.until > now else { return nil }
+        return k.data
+    }
+
+    func keep(_ data: Data, for url: URL, now: Date = .now) {
+        guard let j = try? JSONSerialization.jsonObject(with: data) as? JSONDict, let until = j.num("freshUntil") else { return }
+        if kept.count > 60 { kept = kept.filter { $0.value.until > now } }
+        kept[url] = (data, Date(timeIntervalSince1970: until))
+    }
+}
+
+/// What the server answers when it won't look something up.
+enum LookupRefusal {
+    /// Set when this server has no lookups: until then the app goes straight to typing the times in.
+    nonisolated(unsafe) static var offUntil: Date?
+    static var areOff: Bool { offUntil.map { $0 > .now } ?? false }
+
+    static func error(status: Int, body: String, now: Date) -> NetError {
+        let j = (try? JSONSerialization.jsonObject(with: Data(body.utf8))) as? JSONDict
+        let back = now.addingTimeInterval(j?.num("retryAfter") ?? 24 * 3600)
+        switch j?.str("error") {
+        case "lookup_off": return .lookupsOff
+        case "lookup_month_limit": return .lookupsUsedUp(until: back)
+        case "lookup_person_limit": return .lookupLimit(until: back)
+        default: return .http(status, body)
+        }
     }
 }

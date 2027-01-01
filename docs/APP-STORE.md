@@ -13,7 +13,7 @@ In this order. Nobody else can do these, and no workflow does them.
 1. **Join the Apple Developer Program.** 99 USD a year, at developer.apple.com/programs/enroll, from a browser or the Apple Developer app (section 2).
 2. **Reserve the name.** App Store Connect › Apps › + › New App: platform iOS, name Keepsky, your bundle ID, SKU `keepsky-ios`. The form says at once if the name is taken (section 5).
 3. **Make the API key.** App Store Connect › Users and Access › Integrations › Team Keys, role Admin; download the `.p8` once and save it as a GitHub secret with its two IDs (section 4).
-4. **Decide how real flights get in** (the first open point in the checklist): Keepsky's own data plan, or a logbook first. The live planes need no decision: the App Store version is built without them, and they come back in an update once adsb.fi and OpenSky say yes in writing ([DATA-SOURCES.md](DATA-SOURCES.md)).
+4. **Buy the flight-data plan and switch lookups on.** AeroDataBox, from $7.50 a month; the steps are in [backend/README.md](../backend/README.md), "Flight lookups". Ask AeroDataBox in writing whether one plan may serve all users, and keep the reply. Do this before you submit: without it Apple sees an app that can't look anything up. The live planes need nothing: this version is built without them, and they come back in an update once adsb.fi and OpenSky say yes in writing ([DATA-SOURCES.md](DATA-SOURCES.md)).
 5. **Put the pages online.** The website's build turns [PRIVACY.md](PRIVACY.md) and [SUPPORT.md](SUPPORT.md) into keepsky.mahakf.xyz/privacy and /support. Read them, say yes, open both on a phone, and send a test mail to keepsky@mahakf.xyz.
 6. **Try the app on a real iPhone.** This has never been done. Run the release workflow, install the build through TestFlight and go through the list in section 5.
 7. **Fill in App Store Connect and press Submit.** Paste section 6, upload the pictures from section 7, answer the EU trader question, choose "Manually release this version".
@@ -25,8 +25,9 @@ In this order. Nobody else can do these, and no workflow does them.
 
 - [x] **(code) A server from the first start.** A new install uses `AppLinks.publicServer` (`https://keepsky.mahakf.xyz`) for the feed, friends, comparing and live pages. Sync stays off until someone turns it on.
 - [x] **(code) The app is let through on that address.** `web/worker/index.ts` accepts `/v1/` requests that carry the device's own key and nothing a browser adds. Once it is online, test a post, a report and a live page from a real iPhone.
-- [ ] **How real flights get in (guideline 3.1.1): waits for the owner.** The app asks people to paste in their own AeroDataBox key. In November 2026 a developer reported three rejections for that in a free app. Either Keepsky's server looks flights up on a plan of its own, or 1.0 is a logbook without live times. In both cases `OwnKey.allowed` becomes false, and the key fields, the AeroDataBox link, "Share my AeroDataBox key with my server" and the sentences about keys go out of the app, the policy, the support page and the texts below.
-- [x] **(code) Nothing is made up (2.1, 2.2, 2.3.1).** Without a key a flight shows the times someone entered (`EnteredTimesProvider`). Only the demo trip, which a person adds themselves, is made up, and it says Demo.
+- [x] **(code) Nobody pastes in a key (3.1.1).** Flights are looked up through Keepsky's server with one plan of its own, with a limit per person and a cap per month. The key boxes, the links to key shops and the FAA notices that needed a key are gone.
+- [ ] **Lookups are switched on** (section 1, point 4), and a real flight works in the build you submit. Look at the plan's use once a week.
+- [x] **(code) Nothing is made up (2.1, 2.2, 2.3.1).** When a flight can't be looked up, the app says why and shows the times someone enters (`EnteredTimesProvider`). Only the demo trip, which a person adds themselves, is made up, and it says Demo.
 - [x] **(code) No live planes in this version (5.2.2, 2.5.19).** The release workflow builds with `KEEPSKY_STORE`: no Sky page, no adsb.fi, OpenSky, adsb.lol or adsbdb, and Airports stands in the dock instead. It is decided when the app is built, not by a switch, and the workflow stops if the build still has them.
 - [x] **(code) No owners' names (5.1.1(viii)) and no aircraft photos without a licence (5.2.1).**
 - [x] **(code) No word about Premium.** `PLAN_MODE` must stay unset on the server while Apple reviews. Never switch Premium on from the server later: it comes in an app update with Apple's own in-app purchase.
@@ -42,7 +43,7 @@ In this order. Nobody else can do these, and no workflow does them.
 - [x] Public holidays come from the service's new version; the old one ends on January 31, 2027.
 - [ ] **An age check for the feed and friends** (section 11): the law in California from January 1, 2027, and in Texas since June 2026. Not one of Apple's review rules.
 - [ ] Look at photos before others see them. The word filter reads text only, in English, Hindi and Tamil. Apple's on-device SensitiveContentAnalysis can check a photo before it is posted.
-- [ ] Ask for a 30-minute video appointment with App Review (developer.apple.com/distribute/app-review) before submitting, about the key and the individual account.
+- [ ] Ask for a 30-minute video appointment with App Review (developer.apple.com/distribute/app-review) before submitting, about the individual account.
 - [ ] Pricing and Availability: untick mainland China, where Flightradar24 was taken off the store over flight data in 2021.
 - [ ] Store pictures: take them again, now that the sample flights use codes no airline holds (XX, YY, ZZ, X0).
 
@@ -103,7 +104,7 @@ The workflow [ios-release.yml](../.github/workflows/ios-release.yml) builds the 
 
 - [ ] A clean install: the welcome, "Try a demo trip", and removing it in one tap
 - [ ] Every place in the dock: Feed, Flights, Airports, Passport, and + (post a photo); Friends from the feed; black, light and automatic
-- [ ] A flight of your own, entered from the ticket, with its reminders arriving while the app is closed (and one with a key, if keys stay)
+- [ ] A real flight, looked up and followed for a day, with its alerts arriving while the app is closed; and one typed in from the ticket
 - [ ] Scanning a real boarding pass, on paper and from a screenshot; import from the calendar and from a confirmation email
 - [ ] The Lock Screen, Dynamic Island, Home Screen widgets, StandBy, Control Center
 - [ ] Every permission refused, one by one: location (When to leave), camera, calendar, notifications, Photos
@@ -153,7 +154,7 @@ The name and subtitle are searched already, so their words aren't repeated. No n
 ### Description (4000)
 
 <!-- store:description -->
-> Keepsky keeps every flight you take. Each one becomes a pass you can turn in your hand, a plane in 3D, a line on your globe and a page in your passport. Add a flight by scanning your boarding pass, from your calendar, from a confirmation email or by hand.
+> Keepsky keeps every flight you take. Each one becomes a pass you can turn in your hand, a plane in 3D, a line on your globe and a page in your passport. Add a flight by its number, by scanning your boarding pass, from your calendar, from a confirmation email or by hand.
 >
 > KEEP IT
 > • A keepsake pass for each flight, stamped when you land. A souvenir, not a boarding pass
@@ -166,15 +167,13 @@ The name and subtitle are searched already, so their words aren't repeated. No n
 > • What the airline may owe you after a long delay or a cancellation, under Indian, EU, UK and US rules
 >
 > ON THE DAY
+> • Look your flight up by its number for its times, gate and delays, with where each fact came from and how old it is
 > • A countdown to check-in, boarding, takeoff and landing, in each airport's own time
 > • When to leave for the airport, with the traffic now
 > • A connection check: how long you have, and the walk from gate to gate
 > • Which side of the plane gets the sun, and when it rises or sets
 > • Airport weather in plain words
 > • Your next flight on the Lock Screen, in the Dynamic Island, in widgets and in Control Center
->
-> GOOD TO KNOW FIRST
-> Keepsky shows the times on your ticket. For live schedules, gates and delays, add your own AeroDataBox key in Settings. AeroDataBox is a separate service.
 >
 > SHARE IT, IF YOU LIKE
 > • A live page for one flight that family can open in any browser. It ends by itself after landing
@@ -188,9 +187,9 @@ The name and subtitle are searched already, so their words aren't repeated. No n
 >
 > For iPhone and iPad. In English, Spanish, French, German, Japanese, Hindi and Simplified Chinese.
 >
-> Keepsky sells no tickets and isn't connected to any airline or airport. On the day, go by what they tell you.
+> Keepsky sells no tickets and isn't connected to any airline or airport. Flight data comes from AeroDataBox, can be late or missing for some flights, and the number of lookups a month is limited. On the day, go by what the airline and airport tell you.
 
-"GOOD TO KNOW FIRST" changes with the decision about real flights (the checklist). The first lines and pictures say what only Keepsky does, because guideline 4.3(b) turns away apps that look like what is already there; a flight tracker was sent back twice for it in September 2026.
+The first lines and pictures say what only Keepsky does, because guideline 4.3(b) turns away apps that look like what is already there; a flight tracker was sent back twice for it in September 2026.
 
 **Add this only in the update that brings live planes back** (after "ON THE DAY"):
 
@@ -234,7 +233,7 @@ Answer **Yes, we collect data from this app**. This must match PRIVACY.md and `K
 | Data type | What it is here | Linked to the person | In `Keepsky/PrivacyInfo.xcprivacy` |
 | --- | --- | --- | --- |
 | Identifiers › User ID | Feed display name and account number | Yes | Yes |
-| Identifiers › Device ID | Counters per IP address and device key, against abuse, about 2 days | No | Yes |
+| Identifiers › Device ID | Counters per IP address and device key, against abuse and for a fair share of lookups: about 2 days, a month for lookups | No | Yes |
 | Location › Precise Location | Where a photo was taken, to about 10 metres, only if the person switches it on for that photo | Yes | Yes |
 | Contacts | Who you follow, block and are friends with. Apple's definition includes a "social graph". The address book is never read | Yes | Yes |
 | User Content › Photos or Videos | Feed photos, profile picture | Yes | Yes |
@@ -244,6 +243,7 @@ Answer **Yes, we collect data from this app**. This must match PRIVACY.md and `K
 **Not collected, and why:**
 
 - *Where the person is.* Used on the device and by Apple Maps to work out when to leave. It never goes to our server. This version has no sky view, which would send it to adsb.fi.
+- *Flights someone looks up.* The server keeps the answers up to 7 days for others who ask the same, with nothing that says who asked. Apple's definition is about data of a person; if you would rather be on the safe side, declare Search History, App Functionality, not linked, in both places.
 - *Synced flights, live pages and email import results.* Encrypted so that the server can't read them.
 - *Email address.* The app never asks for one. The early access list is on the web page only.
 - *Health, financial, browsing, search history, usage data, diagnostics.* Not sent.
@@ -273,7 +273,7 @@ The manifests of the widgets, the Mac app and the watch app declare no collected
 > - Passport (dock): totals, year in review, prints.
 > - Airports (dock): weather, map and guide.
 >
-> ADD A REAL FLIGHT. Search button > type a number > enter the times on the ticket. The app never makes up times for a real flight. Live schedules come from AeroDataBox, a separate service, if the person adds a key in Settings > Flight data. We sell no keys.
+> ADD A REAL FLIGHT. Search button > type a number and pick the day. Schedules, gates and delays come from AeroDataBox through our own server, under our paid plan; each person has a fair share a month. If a flight isn't found, the times can be typed in from the ticket. The app never makes up times for a real flight.
 >
 > FEED (user content). Tap Feed in the dock. Reading needs no account. The first post, comment or name shows the rules with I agree; then pick a name. No email or password: the account is a random key in this device's Keychain.
 > - Report and Block: the ... menu on a post, touch and hold on a comment, the ... menu on a profile.
@@ -285,7 +285,7 @@ The manifests of the widgets, the Mac app and the watch app declare no collected
 >
 > PERMISSIONS are asked for only when used: camera (boarding pass), location (When to leave), calendar, notifications, add to Photos. Everything else works if they are refused.
 >
-> OTHER SERVICES: Apple Maps; Open-Meteo, aviationweather.gov and the FAA (weather, US delays); OpenStreetMap (airport places); Nager.Date (holidays). Airlines appear as two-letter tiles, with no logos.
+> OTHER SERVICES: AeroDataBox (flight data, our plan); Apple Maps; Open-Meteo, aviationweather.gov and the FAA (weather, US delays); OpenStreetMap (airport places); Nager.Date (holidays). Airlines appear as two-letter tiles, with no logos.
 >
 > Tested on: [iPhone model, iPad model, iOS version]. Contact: keepsky@mahakf.xyz
 

@@ -11,7 +11,7 @@ import { handleLive } from "./live";
 export interface Env {
   /** The Keepsky server (backend/), bound as a service. */
   BACKEND: Fetcher;
-  /** Where live flights come from: unset (off) or "aerodatabox". */
+  /** Where live flights come from: unset (off), "keepsky" (the server's own lookups, no key needed here) or "aerodatabox". */
   FLIGHT_SOURCE?: string;
   /** Secret, optional. Without it each person uses their own key. */
   FLIGHT_SOURCE_KEY?: string;

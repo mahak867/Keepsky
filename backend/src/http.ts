@@ -22,7 +22,9 @@ export function json(body: unknown, status = 200, extra: Record<string, string> 
 
 export function errorResponse(e: HttpError): Response {
   const extra: Record<string, string> = e.status === 429 || e.retryAfter !== undefined ? { "retry-after": String(Math.max(1, Math.ceil(e.retryAfter ?? 60))) } : {};
-  return json({ error: e.code }, e.status, extra);
+  // The apps show the day lookups come back, so that goes in the answer too.
+  const more = e.code.startsWith("lookup_") && e.retryAfter !== undefined ? { retryAfter: Math.ceil(e.retryAfter) } : {};
+  return json({ error: e.code, ...more }, e.status, extra);
 }
 
 /**

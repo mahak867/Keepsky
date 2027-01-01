@@ -8,8 +8,8 @@ The short version:
 
 - No ads, no analytics, no tracking. We don't sell your data.
 - You can use the flight tracker without an account. Your flights are kept on your device.
-- To show live data, the app asks public flight, plane and weather services directly.
-- The flight feed, friends, comparing, sync and live pages use a Keepsky server. What you post in the feed is public. Synced flights and live pages are encrypted first, so the server can't read them.
+- To look a flight up, the app asks a Keepsky server, which asks a flight-data company for it. For weather, holidays and airport places, it asks public services directly.
+- The flight feed, friends, comparing, sync and live pages use the Keepsky server too. What you post in the feed is public. Synced flights and live pages are encrypted first, so the server can't read them.
 
 Questions or deletion requests: [keepsky@mahakf.xyz](mailto:keepsky@mahakf.xyz).
 
@@ -17,11 +17,11 @@ Not every app has every feature. Where something exists only in some of them, th
 
 ## 1. What stays on your device
 
-These stay on your device, except the details a service in section 2 needs to look a flight up, and what you share, sync (section 3) or back up:
+These stay on your device, except the details needed to look a flight up (section 3), and what you share, sync or back up:
 
 - Your flights, trips, notes, seat numbers, booking codes, Passport totals, badges, prints, keepsake passes and recorded flight tracks.
 - Your settings and alert history. Alerts are made on the device.
-- Keys you enter (AeroDataBox, FAA NOTAM) and the app's own sync and feed keys. On iPhone, iPad and Mac they are in the Keychain, where they may stay after you delete the app. Remove them in the app first if you don't want that. On Android they are encrypted with a key held in the phone's own key store. On the web, the sync key and an AeroDataBox key are in the browser's storage for this site, and the feed key is in a cookie (section 5).
+- The app's own random keys, for lookups, the feed and sync. On iPhone, iPad and Mac they are in the Keychain, where they may stay after you delete the app. On Android they are encrypted with a key held in the phone's own key store. On the web, the sync key is in the browser's storage for this site, and the key for the feed and lookups is in a cookie (section 5).
 
 If you use iCloud Backup or a computer backup, Apple's backup can include the app's data, under your own settings. The Android app is left out of Android's backups.
 
@@ -48,25 +48,25 @@ To show live data, the apps ask these services directly from your device. Each o
 
 | Service | What is sent | Why | Which apps |
 | --- | --- | --- | --- |
-| AeroDataBox (through RapidAPI), with your own key | Flight numbers, dates, airport codes, aircraft registrations, your key | Schedules, gates, delays, aircraft | iPhone, iPad, Mac, Android |
 | adsb.fi and OpenSky Network (on by default), adsb.lol (off by default) | A plane's transponder code or a map area; for the sky view, your position and a search radius, to adsb.fi only | Live plane positions | Test versions for iPhone, iPad and Android, not the App Store version |
 | adsbdb.com (can be switched off in Settings) | A plane's transponder code | Aircraft type and airline | Test versions for iPhone and iPad, not the App Store version |
-| aviationweather.gov, FAA NAS Status, and the FAA NOTAM API with your own keys | Airport codes or an area along the route | Weather, hazards, airport delays, notices | iPhone, iPad |
+| aviationweather.gov and FAA NAS Status | Airport codes or an area along the route | Weather, hazards, US airport delays | iPhone, iPad |
 | Open-Meteo | The arrival airport's position | Weather when you land | iPhone, iPad |
 | OpenStreetMap server overpass.private.coffee | An airport's code or the area around it | Gates and places in the airport guide | iPhone, iPad |
 | nagerholidays.com (Nager.Date) | A country code and a year | Public holiday warnings | iPhone, iPad |
-| The website that hosts an aircraft photo (the address comes from AeroDataBox) | A request for that picture | Photo on the aircraft card | Web |
 | A calendar address you paste (for example an airline's or TripIt's) | A request for that calendar | New flights from that calendar | iPhone, iPad |
 
 Maps, directions and travel times come from Apple Maps, and phrase translation from Apple's Translation framework, on iPhone and iPad. Apple handles those under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-The web app draws its own maps, so no map company sees what you look at. If live lookups are switched on for the site, a flight number and date go through our server to AeroDataBox, with your own key if you entered one; the server passes the key on and doesn't store it. Airport codes go through our server to aviationweather.gov for the weather.
+The web app draws its own maps, so no map company sees what you look at. Airport codes go through our server to aviationweather.gov for the weather.
 
 Each service has its own privacy policy. Links you tap (a ride app, an airline's site, a web search, WhatsApp or Telegram) open that app or site only when you tap them.
 
 ## 3. The Keepsky server
 
-The feed, friends, comparing, sync, server flight checks, email import and live pages need a Keepsky server. We run one at keepsky.mahakf.xyz, hosted on Cloudflare. The web app uses it. The iPhone and iPad app comes set to it, and contacts the server only when you use the feed, friends, comparing, a live page or sync, and for what follows from that: to send a post that was waiting for a connection, to look for news on your posts, and to keep shared totals, live pages and synced flights up to date. In the iPhone, iPad, Mac and Android apps you can enter the address of a server you run yourself instead; then you control that data, and this section describes what the software does. With no server address set, nothing is sent to one.
+Flight lookups, the feed, friends, comparing, sync, server flight checks, email import and live pages need a Keepsky server. We run one at keepsky.mahakf.xyz, hosted on Cloudflare. The web app uses it. The iPhone and iPad app comes set to it, and contacts the server only when you look up or follow a flight, or use the feed, friends, comparing, a live page or sync, and for what follows from that: to send a post that was waiting for a connection, to look for news on your posts, and to keep shared totals, live pages and synced flights up to date. In the iPhone, iPad, Mac and Android apps you can enter the address of a server you run yourself instead; then you control that data, and this section describes what the software does. With no server address set, nothing is sent to one.
+
+**Flight lookups.** When you look up or follow a flight, open an airport's board or see where your plane is coming from, the app sends the flight's number and date, an airport code or an aircraft registration to our server, with a random key that your device made for this only (on the web, the browser's feed key). Our server asks AeroDataBox, a flight-data company, for the answer. AeroDataBox gets the question, never who asked, your IP address or your key. The server keeps the answer for at most 7 days, so that it can give it to others who ask the same. Nothing in it says who asked. So that the lookups last for everyone, the server counts how many each key (as a hash) and each IP address uses: the daily counts are deleted after about 2 days, the monthly count when the month is over. If lookups aren't switched on, or are used up for the month, the app says so and you can type the times in.
 
 **Your feed account.** Reading the feed needs no account. Your device makes a random feed key and sends it with each request; the server never stores the key itself, only a one-way hash of it: for about 2 days in its counters (below), and with your account once you make one. There is no email address, phone number or password. When you pick a display name, the server stores:
 
@@ -93,7 +93,7 @@ Your profile shows your follower lists and the totals and routes that your posts
 
 **Sync (iPhone, iPad, Mac and web).** Off until you turn it on. Your flights and settings are encrypted on your device before upload, with a key the server never gets. The server stores the encrypted copy, its size and time, filed under a one-way hash. It can't read it. Anyone you give your sync key can. The Mac app only reads the synced copy.
 
-**Server flight checks (iPhone and iPad, only with sync on).** When you turn sync on, the server can check your upcoming flights for you. "Let my server check my flights" starts switched on; switch it off if you don't want this. While it is on, the server stores, for each of those flights, the flight number, the date and the departure and arrival times in readable form, with the answers it gets from AeroDataBox. Unlike the synced copy, these can be read by the server. They are deleted 6 hours after the scheduled landing. If you turn on "Share my AeroDataBox key with my server", your key is stored there encrypted. The server can use it, because it has to make the checks. It is deleted when you turn the switch off or delete your server data.
+**Server flight checks (iPhone and iPad, only with sync on).** When you turn sync on, the server can check your upcoming flights for you. "Let my server check my flights" starts switched on; switch it off if you don't want this. While it is on, the server stores, for each of those flights, the flight number, the date and the departure and arrival times in readable form, with the answers it gets from AeroDataBox. Unlike the synced copy, these can be read by the server. They are deleted 6 hours after the scheduled landing.
 
 **Email import (where the server offers it).** A booking email you forward to your import address reaches the server as ordinary email, through Cloudflare. The server reads it in memory, takes out the flights (which can include a seat and booking code), encrypts them so that only your devices can open them, and doesn't keep the email. The encrypted result is deleted when your app imports it, and after 30 days at most.
 
@@ -113,9 +113,11 @@ A link made in the web app also stores a picture of the flight (its route, times
 
 | Data | Kept | How to delete it |
 | --- | --- | --- |
-| Anything on your device | Until you delete it. Keys in the iPhone's Keychain may outlast the app | In the app, or delete the app; remove your keys in the app first. On the web: Settings › Erase flights from this browser |
+| Anything on your device | Until you delete it. The app's keys in the iPhone's Keychain may outlast it | In the app, or delete the app. On the web: Settings › Erase flights from this browser |
 | Synced flights and settings | Until you delete them, or 400 days without an update | iPhone and iPad: Settings › Sync and email import › Delete my data from the server. If you sync only on the web, email us |
-| A shared AeroDataBox key, an import address | Until you turn it off or delete it. These two don't expire by themselves | Turn off the switch, or Delete my data from the server |
+| An import address | Until you delete it. It doesn't expire by itself | Delete my data from the server |
+| Answers to flight lookups, without who asked | 7 days at most | They go by themselves |
+| How many lookups a key or an IP address used | About 2 days; the count per key for a month, until the month is over | They go by themselves |
 | Watched flights | Until 6 hours after the scheduled landing | Turn off server checks, or as above |
 | Flights found in forwarded emails | Until your app imports them, 30 days at most | As above |
 | Live pages, and their preview pictures | Until 6 hours after landing | Stop sharing (on the web: Switch off) |
@@ -143,6 +145,7 @@ We don't sell your data, share it for advertising, or use it to track you across
 - Cloudflare, which hosts the server and the web app;
 - Oracle Cloud, if the optional helper is running (section 3);
 - the companies that carry and keep our email, if you write to us;
+- AeroDataBox, which gets the flights and airports our server looks up, without who asked;
 - the services in section 2, which get only the request described there;
 - authorities, when the law requires it.
 

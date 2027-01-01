@@ -11131,46 +11131,6 @@
         }
       }
     },
-    "A key is stored in your Keychain. Data now comes from %@." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hay una clave guardada en tu Llavero. Los datos ahora provienen de %@."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une clé est enregistrée dans votre trousseau. Les données proviennent désormais de %@."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Schlüssel ist in Ihrem Schlüsselbund gespeichert. Die Daten stammen jetzt von %@."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キーはキーチェーンに保存されています。データの取得元は現在%@です。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी Keychain में एक कुंजी सहेजी गई है। अब डेटा %@ से आ रहा है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "密钥已存储在你的钥匙串中。数据现在来自%@。"
-          }
-        }
-      }
-    },
     "A refund or a new flight, your choice." : {
       "localizations" : {
         "es" : {
@@ -11211,126 +11171,6 @@
         }
       }
     },
-    "A runway is closed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una pista está cerrada"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une piste est fermée"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Piste ist gesperrt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路の1本が閉鎖されています"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक रनवे बंद है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有一条跑道已关闭"
-          }
-        }
-      }
-    },
-    "A runway is closed %@–%@ UTC during this period" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una pista está cerrada de %1$@ a %2$@ UTC durante este periodo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une piste est fermée de %1$@ à %2$@ UTC pendant cette période"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Piste ist in diesem Zeitraum von %1$@ bis %2$@ UTC gesperrt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この期間、滑走路の1本が%1$@〜%2$@ UTCに閉鎖されます"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस अवधि में एक रनवे %1$@–%2$@ UTC बंद रहता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此期间有一条跑道于 UTC %1$@–%2$@ 关闭"
-          }
-        }
-      }
-    },
-    "A runway is partly closed or restricted, which can slow departures and arrivals" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una pista está parcialmente cerrada o restringida, lo que puede ralentizar salidas y llegadas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une piste est partiellement fermée ou restreinte, ce qui peut ralentir les départs et les arrivées"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Piste ist teilweise gesperrt oder eingeschränkt, was Abflüge und Ankünfte verlangsamen kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路の1本が一部閉鎖または制限中のため、出発・到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक रनवे आंशिक रूप से बंद या प्रतिबंधित है, जिससे प्रस्थान और आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有一条跑道部分关闭或受限，可能导致起降变慢"
-          }
-        }
-      }
-    },
     "A short briefing on the day of your flight, a nudge when it's time to leave for the airport, then check-in, boarding, each milestone in the air, and which belt your bags arrive on." : {
       "localizations" : {
         "es" : {
@@ -11367,126 +11207,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "航班当天的简要提示、该出发去机场时的提醒，随后是值机、登机、空中各个节点，以及你的行李将在哪个转盘领取。"
-          }
-        }
-      }
-    },
-    "A tall crane stands near a runway, which can limit how it is used" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hay una grúa alta cerca de una pista, lo que puede limitar su uso"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une grande grue se trouve près d'une piste, ce qui peut limiter son utilisation"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In der Nähe einer Piste steht ein hoher Kran, der ihre Nutzung einschränken kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路の近くに背の高いクレーンがあり、滑走路の使い方が制限されることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक रनवे के पास ऊँची क्रेन खड़ी है, जिससे उसके उपयोग पर रोक लग सकती है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "某条跑道附近有一台高大的起重机，可能限制其使用"
-          }
-        }
-      }
-    },
-    "A tall crane stands near runway %@, which can limit how that runway is used" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hay una grúa alta cerca de la pista %@, lo que puede limitar el uso de esa pista"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une grande grue se trouve près de la piste %@, ce qui peut limiter son utilisation"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In der Nähe der Piste %@ steht ein hoher Kran, der die Nutzung dieser Piste einschränken kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@の近くに背の高いクレーンがあり、その滑走路の使い方が制限されることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ के पास एक ऊँची क्रेन खड़ी है, जिससे उस रनवे के उपयोग पर रोक लग सकती है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 附近有一台高大的起重机，可能限制该跑道的使用"
-          }
-        }
-      }
-    },
-    "A taxiway is closed, so planes may take longer to reach or leave the runway" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una calle de rodaje está cerrada, así que los aviones pueden tardar más en llegar a la pista o salir de ella"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une voie de circulation est fermée, les avions peuvent donc mettre plus de temps à rejoindre ou quitter la piste"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Rollweg ist gesperrt, daher brauchen Flugzeuge eventuell länger zur Piste oder von ihr weg"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "誘導路が閉鎖されているため、滑走路への出入りに時間がかかることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक टैक्सीवे बंद है, इसलिए विमानों को रनवे तक पहुँचने या उससे निकलने में ज़्यादा समय लग सकता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有一条滑行道关闭，飞机进出跑道可能需要更长时间"
           }
         }
       }
@@ -12571,46 +12291,6 @@
         }
       }
     },
-    "Add a flight-data API key in Settings to get live data." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añade una clave de API de datos de vuelo en Ajustes para obtener datos en vivo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez une clé API de données de vol dans Réglages pour obtenir des données en direct."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fügen Sie in den Einstellungen einen Flugdaten-API-Schlüssel hinzu, um Live-Daten zu erhalten."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブデータを取得するには、設定でフライトデータのAPIキーを追加してください。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लाइव डेटा पाने के लिए सेटिंग्स में फ़्लाइट-डेटा API कुंजी जोड़ें।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在“设置”中添加航班数据 API 密钥，即可获取实时数据。"
-          }
-        }
-      }
-    },
     "Add a whole-trip event" : {
       "localizations" : {
         "es" : {
@@ -13127,46 +12807,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加你的第一个航班"
-          }
-        }
-      }
-    },
-    "Add your free AeroDataBox key in Settings to look up flights on this Mac." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añade tu clave gratuita de AeroDataBox en Ajustes para buscar vuelos en este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez votre clé AeroDataBox gratuite dans Réglages pour rechercher des vols sur ce Mac."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Füge deinen kostenlosen AeroDataBox-Schlüssel in den Einstellungen hinzu, um auf diesem Mac Flüge zu suchen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このMacでフライトを検索するには、設定で無料のAeroDataBoxキーを追加してください。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस Mac पर उड़ानें खोजने के लिए सेटिंग्स में अपनी मुफ़्त AeroDataBox कुंजी जोड़ें।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在设置中添加免费的 AeroDataBox 密钥，即可在这台 Mac 上查询航班。"
           }
         }
       }
@@ -13801,46 +13441,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加此航班"
-          }
-        }
-      }
-    },
-    "AeroDataBox API key" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clave de API de AeroDataBox"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clé API AeroDataBox"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox-API-Schlüssel"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox APIキー"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox API कुंजी"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox API 密钥"
           }
         }
       }
@@ -15239,46 +14839,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Airport notices (NOTAMs)" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avisos del aeropuerto (NOTAM)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avis aux aéroports (NOTAM)"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flughafenhinweise (NOTAMs)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空港の通知（NOTAM）"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई अड्डा सूचनाएँ (NOTAM)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "机场通告（NOTAM）"
           }
         }
       }
@@ -20199,46 +19759,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚未分配转盘"
-          }
-        }
-      }
-    },
-    "Bird activity is reported around the airport, which can briefly hold up takeoffs and landings" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se ha detectado actividad de aves en el aeropuerto, lo que puede retrasar brevemente despegues y aterrizajes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une activité aviaire est signalée autour de l'aéroport, ce qui peut retarder brièvement les décollages et atterrissages"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rund um den Flughafen wird Vogelaktivität gemeldet, was Starts und Landungen kurz aufhalten kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空港周辺で鳥の活動が報告されており、離着陸が一時的に遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई अड्डे के आसपास पक्षियों की गतिविधि की सूचना है, जिससे उड़ान भरने और उतरने में थोड़ी देर हो सकती है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "机场周边报告有鸟类活动，可能短暂耽误起降"
           }
         }
       }
@@ -31763,46 +31283,6 @@
         }
       }
     },
-    "Drone activity is reported near the airport, which can briefly hold up takeoffs and landings" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se ha detectado actividad de drones cerca del aeropuerto, lo que puede retrasar brevemente despegues y aterrizajes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une activité de drones est signalée près de l'aéroport, ce qui peut retarder brièvement les décollages et atterrissages"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In der Nähe des Flughafens wird Drohnenaktivität gemeldet, was Starts und Landungen kurz aufhalten kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空港付近でドローンの活動が報告されており、離着陸が一時的に遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई अड्डे के पास ड्रोन गतिविधि की सूचना है, जिससे उड़ान भरने और उतरने में थोड़ी देर हो सकती है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "机场附近报告有无人机活动，可能短暂耽误起降"
-          }
-        }
-      }
-    },
     "Dust or sand" : {
       "localizations" : {
         "es" : {
@@ -34077,86 +33557,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出所有航班（CSV）"
-          }
-        }
-      }
-    },
-    "FAA NOTAM client ID" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ID de cliente de NOTAM de la FAA"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Identifiant client NOTAM de la FAA"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA-NOTAM-Client-ID"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA NOTAM クライアントID"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA NOTAM क्लाइंट ID"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA NOTAM 客户端 ID"
-          }
-        }
-      }
-    },
-    "FAA NOTAM client secret" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secreto de cliente de NOTAM de la FAA"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secret client NOTAM de la FAA"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA-NOTAM-Client-Secret"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA NOTAM クライアントシークレット"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA NOTAM क्लाइंट सीक्रेट"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAA NOTAM 客户端密钥"
           }
         }
       }
@@ -38799,46 +38199,6 @@
         }
       }
     },
-    "From %@ until further notice" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desde %@ hasta nuevo aviso"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À partir du %@ jusqu'à nouvel ordre"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ab %@ bis auf Weiteres"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@から当面の間"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ से अगली सूचना तक"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自 %@ 起，直至另行通知"
-          }
-        }
-      }
-    },
     "From %lld kt ground speed with %@ to go · %@" : {
       "localizations" : {
         "es" : {
@@ -40399,46 +39759,6 @@
         }
       }
     },
-    "Get a free key (RapidAPI › AeroDataBox)" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obtén una clave gratuita (RapidAPI › AeroDataBox)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obtenez une clé gratuite (RapidAPI › AeroDataBox)"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kostenlosen Schlüssel holen (RapidAPI › AeroDataBox)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料のキーを取得（RapidAPI › AeroDataBox）"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मुफ़्त कुंजी पाएँ (RapidAPI › AeroDataBox)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获取免费密钥（RapidAPI › AeroDataBox）"
-          }
-        }
-      }
-    },
     "Get alerts for %@?" : {
       "localizations" : {
         "es" : {
@@ -40475,46 +39795,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要接收 %@ 的提醒吗？"
-          }
-        }
-      }
-    },
-    "Get free FAA API keys" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obtener claves gratuitas de la API de la FAA"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obtenir des clés API FAA gratuites"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kostenlose FAA-API-Schlüssel holen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料のFAA APIキーを取得"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मुफ़्त FAA API कुंजियाँ पाएँ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获取免费的 FAA API 密钥"
           }
         }
       }
@@ -57479,46 +56759,6 @@
         }
       }
     },
-    "Only needed to look up flights on this Mac. Synced flights work without it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo hace falta para buscar vuelos en este Mac. Los vuelos sincronizados funcionan sin ella."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nécessaire uniquement pour rechercher des vols sur ce Mac. Les vols synchronisés fonctionnent sans."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur nötig, um auf diesem Mac Flüge zu suchen. Synchronisierte Flüge funktionieren ohne."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このMacでフライトを検索する場合にのみ必要です。同期されたフライトはキーなしで使えます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सिर्फ़ इस Mac पर उड़ानें खोजने के लिए ज़रूरी है। सिंक की गई उड़ानें इसके बिना भी काम करती हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅在这台 Mac 上查询航班时需要。同步的航班无需密钥即可使用。"
-          }
-        }
-      }
-    },
     "Only today's flights" : {
       "localizations" : {
         "es" : {
@@ -58479,86 +57719,6 @@
         }
       }
     },
-    "Opens the AeroDataBox page in your browser" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre la página de AeroDataBox en tu navegador"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre la page AeroDataBox dans votre navigateur"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnet die AeroDataBox-Seite in Ihrem Browser"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ブラウザでAeroDataBoxのページを開きます"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके ब्राउज़र में AeroDataBox पृष्ठ खोलता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在浏览器中打开 AeroDataBox 页面"
-          }
-        }
-      }
-    },
-    "Opens the FAA API portal in your browser" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre el portal de la API de la FAA en el navegador"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre le portail API de la FAA dans votre navigateur"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnet das FAA-API-Portal in Ihrem Browser"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ブラウザでFAA APIポータルを開きます"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके ब्राउज़र में FAA API पोर्टल खोलता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在浏览器中打开 FAA API 门户"
-          }
-        }
-      }
-    },
     "Opens the adsb.fi website in your browser" : {
       "localizations" : {
         "es" : {
@@ -58835,46 +57995,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keepsky 自带服务器，用于航班动态、好友和实时页面。只有在你使用这些功能时，App 才会联系它；在你于下方开启同步之前，航班不会被同步。你也可以粘贴自己服务器的地址（步骤见 backend/README.md），或断开连接、不使用任何服务器。"
-          }
-        }
-      }
-    },
-    "Optional. With your own free FAA NOTAM API keys, Keepsky shows runway closures, landing-aid outages and other notices that matter in plain words under Airport conditions. Without keys, no notices are requested." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional. Con tus propias claves gratuitas de la API de NOTAM de la FAA, Keepsky muestra cierres de pista, averías de las ayudas al aterrizaje y otros avisos importantes en palabras sencillas en Condiciones del aeropuerto. Sin claves, no se solicita ningún aviso."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Facultatif. Avec vos propres clés gratuites de l'API NOTAM de la FAA, Keepsky affiche en termes simples les fermetures de piste, les pannes d'aides à l'atterrissage et les autres avis importants dans Conditions de l'aéroport. Sans clés, aucun avis n'est demandé."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Optional. Mit Ihren eigenen kostenlosen FAA-NOTAM-API-Schlüsseln zeigt Keepsky Pistensperrungen, Ausfälle von Landehilfen und andere wichtige Hinweise in einfachen Worten unter Flughafenlage. Ohne Schlüssel werden keine Hinweise abgerufen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "任意。無料のFAA NOTAM APIキーを入力すると、滑走路閉鎖や着陸援助施設の停止など重要な通知を「空港の状況」にわかりやすい言葉で表示します。キーがなければ通知は取得しません。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "वैकल्पिक। अपनी मुफ़्त FAA NOTAM API कुंजियों के साथ, Keepsky रनवे बंद होना, लैंडिंग सहायता का बंद होना और अन्य ज़रूरी सूचनाएँ हवाई अड्डे की स्थिति में आसान शब्दों में दिखाता है। कुंजियों के बिना कोई सूचना नहीं माँगी जाती।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "可选。填入你自己的免费 FAA NOTAM API 密钥后，Keepsky 会在“机场状况”中以通俗语言显示跑道关闭、着陆辅助设备停用等重要通告。没有密钥时不会请求任何通告。"
           }
         }
       }
@@ -59355,86 +58475,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停车或接送点"
-          }
-        }
-      }
-    },
-    "Part of the landing guidance (ILS) for runway %@ is out of service, so arrivals may be slower in bad weather" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parte del sistema de guiado para el aterrizaje (ILS) de la pista %@ está fuera de servicio, así que las llegadas pueden ser más lentas con mal tiempo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une partie du guidage d'atterrissage (ILS) de la piste %@ est hors service, les arrivées peuvent donc être plus lentes par mauvais temps"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Teil der Landehilfe (ILS) für Piste %@ ist außer Betrieb, daher können Landungen bei schlechtem Wetter länger dauern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@の着陸誘導装置（ILS）の一部が使用できないため、悪天候時は到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ के लैंडिंग मार्गदर्शन (ILS) का एक हिस्सा काम नहीं कर रहा है, इसलिए खराब मौसम में आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 的着陆引导系统（ILS）部分停用，恶劣天气下到达可能变慢"
-          }
-        }
-      }
-    },
-    "Part of the landing guidance (ILS) is out of service, so arrivals may be slower in bad weather" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parte del sistema de guiado para el aterrizaje (ILS) está fuera de servicio, así que las llegadas pueden ser más lentas con mal tiempo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une partie du guidage d'atterrissage (ILS) est hors service, les arrivées peuvent donc être plus lentes par mauvais temps"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Teil der Landehilfe (ILS) ist außer Betrieb, daher können Landungen bei schlechtem Wetter länger dauern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "着陸誘導装置（ILS）の一部が使用できないため、悪天候時は到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लैंडिंग मार्गदर्शन (ILS) का एक हिस्सा काम नहीं कर रहा है, इसलिए खराब मौसम में आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "着陆引导系统（ILS）部分停用，恶劣天气下到达可能变慢"
           }
         }
       }
@@ -65159,126 +64199,6 @@
         }
       }
     },
-    "Runway %@ is closed %@–%@ UTC during this period" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La pista %1$@ está cerrada de %2$@ a %3$@ UTC durante este periodo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La piste %1$@ est fermée de %2$@ à %3$@ UTC pendant cette période"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Piste %1$@ ist in diesem Zeitraum von %2$@ bis %3$@ UTC gesperrt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この期間、滑走路%1$@は%2$@〜%3$@ UTCに閉鎖されます"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस अवधि में रनवे %1$@ %2$@–%3$@ UTC बंद रहता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此期间跑道 %1$@ 于 UTC %2$@–%3$@ 关闭"
-          }
-        }
-      }
-    },
-    "Runway %@ is closed for works" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La pista %@ está cerrada por obras"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La piste %@ est fermée pour travaux"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Piste %@ ist wegen Bauarbeiten gesperrt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@は工事のため閉鎖されています"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ निर्माण कार्य के कारण बंद है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 因施工关闭"
-          }
-        }
-      }
-    },
-    "Runway %@ is partly closed or restricted, which can slow departures and arrivals" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La pista %@ está parcialmente cerrada o restringida, lo que puede ralentizar salidas y llegadas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La piste %@ est partiellement fermée ou restreinte, ce qui peut ralentir les départs et les arrivées"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Piste %@ ist teilweise gesperrt oder eingeschränkt, was Abflüge und Ankünfte verlangsamen kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@は一部閉鎖または制限中のため、出発・到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ आंशिक रूप से बंद या प्रतिबंधित है, जिससे प्रस्थान और आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 部分关闭或受限，可能导致起降变慢"
-          }
-        }
-      }
-    },
     "Runway regulars" : {
       "localizations" : {
         "es" : {
@@ -65315,86 +64235,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "常客"
-          }
-        }
-      }
-    },
-    "Runways %@ are closed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las pistas %@ están cerradas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les pistes %@ sont fermées"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Pisten %@ sind gesperrt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@は閉鎖されています"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ बंद हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 已关闭"
-          }
-        }
-      }
-    },
-    "Runways %@ are closed %@–%@ UTC during this period" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las pistas %1$@ están cerradas de %2$@ a %3$@ UTC durante este periodo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les pistes %1$@ sont fermées de %2$@ à %3$@ UTC pendant cette période"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Pisten %1$@ sind in diesem Zeitraum von %2$@ bis %3$@ UTC gesperrt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この期間、滑走路%1$@は%2$@〜%3$@ UTCに閉鎖されます"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस अवधि में रनवे %1$@ %2$@–%3$@ UTC बंद रहते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此期间跑道 %1$@ 于 UTC %2$@–%3$@ 关闭"
           }
         }
       }
@@ -65795,86 +64635,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存储"
-          }
-        }
-      }
-    },
-    "Save NOTAM keys" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar claves de NOTAM"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer les clés NOTAM"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NOTAM-Schlüssel speichern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NOTAMキーを保存"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NOTAM कुंजियाँ सहेजें"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存 NOTAM 密钥"
-          }
-        }
-      }
-    },
-    "Save key" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar clave"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer la clé"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schlüssel sichern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キーを保存"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कुंजी सहेजें"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "存储密钥"
           }
         }
       }
@@ -66595,46 +65355,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "时刻变更"
-          }
-        }
-      }
-    },
-    "Schedule changes: the airline moves your flight's time, number or airports, checked up to 120 days ahead with your own data key. Holding and go-arounds: the flight's ADS-B track shows it circling, climbing away from a low approach or flying well below cruise speed near the arrival." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cambios de horario: la aerolínea cambia la hora, el número o los aeropuertos de tu vuelo; se revisa hasta 120 días antes con tu propia clave de datos. Esperas y motor y al aire: la trayectoria ADS-B muestra el vuelo dando vueltas, subiendo tras una aproximación baja o volando muy por debajo de la velocidad de crucero cerca del destino."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changements d'horaire : la compagnie modifie l'heure, le numéro ou les aéroports de votre vol, vérifiés jusqu'à 120 jours à l'avance avec votre propre clé de données. Attentes et remises des gaz : la trace ADS-B montre le vol en train de tourner, de remonter après une approche basse ou de voler bien sous sa vitesse de croisière près de l'arrivée."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flugplanänderungen: Die Airline ändert Zeit, Nummer oder Flughäfen deines Flugs, geprüft bis 120 Tage im Voraus mit deinem eigenen Datenschlüssel. Warteschleifen und Durchstarts: Der ADS-B-Track zeigt, dass der Flug nahe dem Ziel kreist, nach einem tiefen Anflug wieder steigt oder deutlich unter Reisegeschwindigkeit fliegt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スケジュール変更：航空会社が便の時刻・便名・空港を変更した場合。ご自身のデータキーで最大120日先まで確認します。待機旋回と着陸復行：ADS-Bの航跡で、到着地付近での旋回、低い進入からの上昇、巡航速度を大きく下回る飛行が見られた場合。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "समय-सारणी में बदलाव: एयरलाइन आपकी फ़्लाइट का समय, नंबर या हवाई अड्डे बदलती है; आपकी अपनी डेटा कुंजी से 120 दिन पहले तक जाँचा जाता है। होल्डिंग और गो-अराउंड: फ़्लाइट का ADS-B ट्रैक पहुँचने की जगह के पास चक्कर लगाना, नीची अप्रोच से फिर चढ़ना या क्रूज़ गति से काफ़ी धीमा उड़ना दिखाता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "时刻变更：航空公司更改了你航班的时间、航班号或机场，使用你自己的数据密钥最多提前 120 天检查。盘旋等待和复飞：航班的 ADS-B 航迹显示其在到达地附近盘旋、低空进近后重新爬升，或以远低于巡航的速度飞行。"
           }
         }
       }
@@ -69159,46 +67879,6 @@
         }
       }
     },
-    "Share my AeroDataBox key with my server" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartir mi clave de AeroDataBox con mi servidor"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partager ma clé AeroDataBox avec mon serveur"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meinen AeroDataBox-Schlüssel mit meinem Server teilen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox のキーをサーバーと共有"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मेरी AeroDataBox कुंजी मेरे सर्वर के साथ साझा करें"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "与我的服务器共享 AeroDataBox 密钥"
-          }
-        }
-      }
-    },
     "Share replay as an image" : {
       "localizations" : {
         "es" : {
@@ -71115,86 +69795,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "降雪或结冰（除冰）"
-          }
-        }
-      }
-    },
-    "Some lights for runway %@ are out of service, which can slow arrivals at night or in poor visibility" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algunas luces de la pista %@ están fuera de servicio, lo que puede ralentizar las llegadas de noche o con poca visibilidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Certains feux de la piste %@ sont hors service, ce qui peut ralentir les arrivées de nuit ou par faible visibilité"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einige Lichter der Piste %@ sind außer Betrieb, was Landungen nachts oder bei schlechter Sicht verlangsamen kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@の灯火の一部が使用できないため、夜間や視界不良時は到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ की कुछ लाइटें काम नहीं कर रही हैं, जिससे रात में या कम दृश्यता में आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 的部分灯光停用，夜间或低能见度时到达可能变慢"
-          }
-        }
-      }
-    },
-    "Some runway lights are out of service, which can slow arrivals at night or in poor visibility" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algunas luces de pista están fuera de servicio, lo que puede ralentizar las llegadas de noche o con poca visibilidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Certains feux de piste sont hors service, ce qui peut ralentir les arrivées de nuit ou par faible visibilité"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einige Pistenlichter sind außer Betrieb, was Landungen nachts oder bei schlechter Sicht verlangsamen kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路灯火の一部が使用できないため、夜間や視界不良時は到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कुछ रनवे लाइटें काम नहीं कर रही हैं, जिससे रात में या कम दृश्यता में आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "部分跑道灯光停用，夜间或低能见度时到达可能变慢"
           }
         }
       }
@@ -74399,86 +72999,6 @@
         }
       }
     },
-    "Taxiway %@ is closed, so planes may take longer to reach or leave the runway" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La calle de rodaje %@ está cerrada, así que los aviones pueden tardar más en llegar a la pista o salir de ella"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La voie de circulation %@ est fermée, les avions peuvent donc mettre plus de temps à rejoindre ou quitter la piste"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Rollweg %@ ist gesperrt, daher brauchen Flugzeuge eventuell länger zur Piste oder von ihr weg"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "誘導路%@が閉鎖されているため、滑走路への出入りに時間がかかることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "टैक्सीवे %@ बंद है, इसलिए विमानों को रनवे तक पहुँचने या उससे निकलने में ज़्यादा समय लग सकता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑行道 %@ 已关闭，飞机进出跑道可能需要更长时间"
-          }
-        }
-      }
-    },
-    "Taxiways %@ are closed, so planes may take longer to reach or leave the runway" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las calles de rodaje %@ están cerradas, así que los aviones pueden tardar más en llegar a la pista o salir de ella"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les voies de circulation %@ sont fermées, les avions peuvent donc mettre plus de temps à rejoindre ou quitter la piste"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Rollwege %@ sind gesperrt, daher brauchen Flugzeuge eventuell länger zur Piste oder von ihr weg"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "誘導路%@が閉鎖されているため、滑走路への出入りに時間がかかることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "टैक्सीवे %@ बंद हैं, इसलिए विमानों को रनवे तक पहुँचने या उससे निकलने में ज़्यादा समय लग सकता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑行道 %@ 已关闭，飞机进出跑道可能需要更长时间"
-          }
-        }
-      }
-    },
     "Tells you about your next or current flight, and hands it to the next action." : {
       "localizations" : {
         "es" : {
@@ -75559,46 +74079,6 @@
         }
       }
     },
-    "The %@ navigation beacon is out of service, so some approaches may take longer" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La radiobaliza de navegación %@ está fuera de servicio, así que algunas aproximaciones pueden tardar más"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La balise de navigation %@ est hors service, certaines approches peuvent donc prendre plus de temps"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Funkfeuer %@ ist außer Betrieb, daher können manche Anflüge länger dauern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航法援助施設%@が使用できないため、一部の進入に時間がかかることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ नेविगेशन बीकन काम नहीं कर रहा है, इसलिए कुछ अप्रोच में ज़्यादा समय लग सकता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 导航信标停用，部分进近可能需要更长时间"
-          }
-        }
-      }
-    },
     "The ADS-B estimate is newer." : {
       "localizations" : {
         "es" : {
@@ -75795,166 +74275,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当该航班号当天有多个航段时，填写机场代码。"
-          }
-        }
-      }
-    },
-    "The airport has reduced opening hours, so very early or late flights may be affected" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El aeropuerto tiene un horario reducido, así que los vuelos muy tempranos o tardíos pueden verse afectados"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'aéroport a des horaires d'ouverture réduits, les vols très tôt ou très tard peuvent donc être touchés"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Flughafen hat verkürzte Öffnungszeiten, sehr frühe oder späte Flüge können betroffen sein"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空港の運用時間が短縮されているため、早朝・深夜の便に影響する可能性があります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई अड्डे के खुलने के घंटे कम किए गए हैं, इसलिए बहुत सुबह या देर रात की उड़ानें प्रभावित हो सकती हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "机场缩短了开放时间，过早或过晚的航班可能受影响"
-          }
-        }
-      }
-    },
-    "The airport is closed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El aeropuerto está cerrado"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'aéroport est fermé"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Flughafen ist geschlossen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空港は閉鎖されています"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई अड्डा बंद है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "机场已关闭"
-          }
-        }
-      }
-    },
-    "The airport is closed %@–%@ UTC during this period" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El aeropuerto cierra de %1$@ a %2$@ UTC durante este periodo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'aéroport est fermé de %1$@ à %2$@ UTC pendant cette période"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Flughafen ist in diesem Zeitraum von %1$@ bis %2$@ UTC geschlossen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この期間、空港は%1$@〜%2$@ UTCに閉鎖されます"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस अवधि में हवाई अड्डा %1$@–%2$@ UTC बंद रहता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此期间机场于 UTC %1$@–%2$@ 关闭"
-          }
-        }
-      }
-    },
-    "The airport is open only %@–%@ UTC, so very early or late flights may be affected" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El aeropuerto solo abre de %1$@ a %2$@ UTC, así que los vuelos muy tempranos o tardíos pueden verse afectados"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'aéroport n'est ouvert que de %1$@ à %2$@ UTC, les vols très tôt ou très tard peuvent donc être touchés"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Flughafen ist nur von %1$@ bis %2$@ UTC geöffnet, sehr frühe oder späte Flüge können betroffen sein"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空港の運用時間は%1$@〜%2$@ UTCのみのため、早朝・深夜の便に影響する可能性があります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई अड्डा केवल %1$@–%2$@ UTC खुला है, इसलिए बहुत सुबह या देर रात की उड़ानें प्रभावित हो सकती हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "机场仅于 UTC %1$@–%2$@ 开放，过早或过晚的航班可能受影响"
           }
         }
       }
@@ -76515,86 +74835,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@在%@的登机口尚未公布。"
-          }
-        }
-      }
-    },
-    "The landing guidance (ILS) for runway %@ is out of service, so arrivals may be slower in bad weather" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El sistema de guiado para el aterrizaje (ILS) de la pista %@ está fuera de servicio, así que las llegadas pueden ser más lentas con mal tiempo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le guidage d'atterrissage (ILS) de la piste %@ est hors service, les arrivées peuvent donc être plus lentes par mauvais temps"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Landehilfe (ILS) für Piste %@ ist außer Betrieb, daher können Landungen bei schlechtem Wetter länger dauern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滑走路%@の着陸誘導装置（ILS）が使用できないため、悪天候時は到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रनवे %@ का लैंडिंग मार्गदर्शन (ILS) काम नहीं कर रहा है, इसलिए खराब मौसम में आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跑道 %@ 的着陆引导系统（ILS）停用，恶劣天气下到达可能变慢"
-          }
-        }
-      }
-    },
-    "The landing guidance (ILS) is out of service, so arrivals may be slower in bad weather" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El sistema de guiado para el aterrizaje (ILS) está fuera de servicio, así que las llegadas pueden ser más lentas con mal tiempo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le guidage d'atterrissage (ILS) est hors service, les arrivées peuvent donc être plus lentes par mauvais temps"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Landehilfe (ILS) ist außer Betrieb, daher können Landungen bei schlechtem Wetter länger dauern"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "着陸誘導装置（ILS）が使用できないため、悪天候時は到着が遅れることがあります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लैंडिंग मार्गदर्शन (ILS) काम नहीं कर रहा है, इसलिए खराब मौसम में आगमन धीमे हो सकते हैं"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "着陆引导系统（ILS）停用，恶劣天气下到达可能变慢"
           }
         }
       }
@@ -81679,86 +79919,6 @@
         }
       }
     },
-    "Until about %@" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hasta aproximadamente %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu'à environ %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bis etwa %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ごろまで"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लगभग %@ तक"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "至约 %@"
-          }
-        }
-      }
-    },
-    "Until further notice" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hasta nuevo aviso"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu'à nouvel ordre"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bis auf Weiteres"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当面の間"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अगली सूचना तक"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "直至另行通知"
-          }
-        }
-      }
-    },
     "Up %@ ft a minute" : {
       "localizations" : {
         "es" : {
@@ -82635,46 +80795,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "火山灰"
-          }
-        }
-      }
-    },
-    "Volcanic ash is reported in the area, which can cause delays or cancellations" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se ha detectado ceniza volcánica en la zona, lo que puede causar retrasos o cancelaciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Des cendres volcaniques sont signalées dans la région, ce qui peut entraîner des retards ou des annulations"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In der Region wird Vulkanasche gemeldet, was zu Verspätungen oder Annullierungen führen kann"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "周辺で火山灰が報告されています。遅延や欠航の可能性があります"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस क्षेत्र में ज्वालामुखी राख की सूचना है, जिससे देरी या रद्दीकरण हो सकता है"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "该地区报告有火山灰，可能导致延误或取消"
           }
         }
       }
@@ -86355,46 +84475,6 @@
         }
       }
     },
-    "Your FAA keys are stored in your Keychain. Runway closures, landing-aid outages and other notices that matter appear in plain words under Airport conditions." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus claves de la FAA se guardan en tu Llavero. Los cierres de pista, las averías de las ayudas al aterrizaje y otros avisos importantes aparecen en palabras sencillas en Condiciones del aeropuerto."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos clés FAA sont stockées dans votre trousseau. Les fermetures de piste, les pannes d'aides à l'atterrissage et les autres avis importants apparaissent en termes simples dans Conditions de l'aéroport."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ihre FAA-Schlüssel sind in Ihrem Schlüsselbund gespeichert. Pistensperrungen, Ausfälle von Landehilfen und andere wichtige Hinweise erscheinen in einfachen Worten unter Flughafenlage."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAAキーはキーチェーンに保存されています。滑走路閉鎖や着陸援助施設の停止など重要な通知が、「空港の状況」にわかりやすい言葉で表示されます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी FAA कुंजियाँ आपकी Keychain में सहेजी गई हैं। रनवे बंद होना, लैंडिंग सहायता का बंद होना और अन्य ज़रूरी सूचनाएँ हवाई अड्डे की स्थिति में आसान शब्दों में दिखती हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的 FAA 密钥已存储在钥匙串中。跑道关闭、着陆辅助设备停用等重要通告会以通俗语言显示在“机场状况”中。"
-          }
-        }
-      }
-    },
     "Your Passport is empty" : {
       "localizations" : {
         "es" : {
@@ -87235,46 +85315,6 @@
         }
       }
     },
-    "Your key is saved in the Keychain on this Mac." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu clave está guardada en el llavero de este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre clé est enregistrée dans le trousseau de ce Mac."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Schlüssel ist im Schlüsselbund dieses Mac gesichert."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キーはこのMacのキーチェーンに保存されています。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी कुंजी इस Mac के Keychain में सहेजी गई है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的密钥已保存在这台 Mac 的钥匙串中。"
-          }
-        }
-      }
-    },
     "Your name on shared flights" : {
       "localizations" : {
         "es" : {
@@ -87951,46 +85991,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "服务器"
-          }
-        }
-      }
-    },
-    "Your server checks each flight on a schedule (every 15 minutes around departure) and all your devices read the same fresh copy, so updates don't wait for iOS to wake each phone. It isn't instant push: that needs Apple's push service and a paid developer account. The server sees flight numbers and dates, never your seat or booking code." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu servidor comprueba cada vuelo según un horario (cada 15 minutos cerca de la salida) y todos tus dispositivos leen la misma copia actualizada, así las novedades no esperan a que iOS despierte cada teléfono. No es una notificación instantánea: eso requiere el servicio push de Apple y una cuenta de desarrollador de pago. El servidor ve números de vuelo y fechas, nunca tu asiento ni tu código de reserva."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre serveur vérifie chaque vol selon un calendrier (toutes les 15 minutes autour du départ) et tous vos appareils lisent la même copie à jour : les nouvelles n’attendent pas qu’iOS réveille chaque téléphone. Ce n’est pas une notification instantanée : il faudrait le service push d’Apple et un compte développeur payant. Le serveur voit les numéros de vol et les dates, jamais votre siège ni votre code de réservation."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Server prüft jeden Flug nach Zeitplan (rund um den Abflug alle 15 Minuten), und alle deine Geräte lesen dieselbe aktuelle Kopie, sodass Neuigkeiten nicht darauf warten, dass iOS jedes Telefon weckt. Das ist kein sofortiger Push: Dafür bräuchte es Apples Push-Dienst und ein kostenpflichtiges Entwicklerkonto. Der Server sieht Flugnummern und Daten, nie deinen Sitzplatz oder Buchungscode."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サーバーが各フライトを定期的に確認し(出発前後は 15 分ごと)、すべてのデバイスが同じ最新のコピーを読み込むため、iOS が各端末を起こすのを待つ必要がありません。即時プッシュではありません。それには Apple のプッシュサービスと有料の開発者アカウントが必要です。サーバーが見るのは便名と日付だけで、座席や予約番号は見えません。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपका सर्वर हर उड़ान को तय समय पर जाँचता है (प्रस्थान के आसपास हर 15 मिनट) और आपके सभी डिवाइस एक ही ताज़ा कॉपी पढ़ते हैं, ताकि अपडेट iOS के हर फ़ोन को जगाने का इंतज़ार न करें। यह तुरंत पुश नहीं है: उसके लिए Apple की पुश सेवा और भुगतान वाला डेवलपर खाता चाहिए। सर्वर केवल फ़्लाइट नंबर और तारीख़ें देखता है, आपकी सीट या बुकिंग कोड कभी नहीं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的服务器按计划检查每个航班(起飞前后每 15 分钟一次),你的所有设备读取同一份最新副本,无需等待 iOS 逐个唤醒手机。这不是即时推送:那需要 Apple 推送服务和付费开发者账户。服务器只能看到航班号和日期,看不到你的座位或预订代码。"
           }
         }
       }
@@ -103421,86 +101421,6 @@
         }
       }
     },
-    "Flight schedules, status, gates and aircraft: AeroDataBox via RapidAPI, with your own key. Aircraft photos belong to their photographers and are credited under each photo." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horarios, estado, puertas y aviones: AeroDataBox a través de RapidAPI, con tu propia clave. Las fotos de los aviones pertenecen a sus fotógrafos, que se citan debajo de cada foto."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horaires, statut, portes et avions : AeroDataBox via RapidAPI, avec votre propre clé. Les photos d’avions appartiennent à leurs photographes, cités sous chaque photo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flugpläne, Status, Gates und Flugzeuge: AeroDataBox über RapidAPI, mit deinem eigenen Schlüssel. Flugzeugfotos gehören ihren Fotografen, die unter jedem Foto genannt werden."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトスケジュール、状況、ゲート、機体：RapidAPI経由のAeroDataBox（ご自身のキーを使用）。機体の写真の著作権は撮影者にあり、各写真の下に撮影者を記載しています。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "उड़ान समय-सारणी, स्थिति, गेट और विमान: RapidAPI के ज़रिए AeroDataBox, आपकी अपनी कुंजी से। विमानों की तस्वीरें उनके फ़ोटोग्राफ़रों की हैं, जिनका नाम हर तस्वीर के नीचे दिया जाता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航班时刻、状态、登机口和飞机：通过 RapidAPI 提供的 AeroDataBox，使用你自己的密钥。飞机照片归摄影师所有，每张照片下方都注明了摄影师。"
-          }
-        }
-      }
-    },
-    "Air traffic programs: FAA National Airspace System Status. NOTAMs: FAA NOTAM API, with your own free keys. Aviation weather: NOAA Aviation Weather Center." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Programas de tráfico aéreo: FAA National Airspace System Status. NOTAM: FAA NOTAM API, con tus propias claves gratuitas. Meteorología aeronáutica: NOAA Aviation Weather Center."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Programmes de trafic aérien : FAA National Airspace System Status. NOTAM : FAA NOTAM API, avec vos propres clés gratuites. Météo aéronautique : NOAA Aviation Weather Center."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flugverkehrsprogramme: FAA National Airspace System Status. NOTAMs: FAA NOTAM API, mit deinen eigenen kostenlosen Schlüsseln. Flugwetter: NOAA Aviation Weather Center."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航空交通プログラム：FAA National Airspace System Status。NOTAM：FAA NOTAM API（ご自身の無料キーを使用）。航空気象：NOAA Aviation Weather Center。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हवाई यातायात कार्यक्रम: FAA National Airspace System Status। NOTAM: FAA NOTAM API, आपकी अपनी मुफ़्त कुंजियों से। विमानन मौसम: NOAA Aviation Weather Center।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "空中交通计划：FAA National Airspace System Status。NOTAM：FAA NOTAM API，使用你自己的免费密钥。航空天气：NOAA Aviation Weather Center。"
-          }
-        }
-      }
-    },
     "Arrival forecasts: Open-Meteo, under CC BY 4.0. Public holidays: Nager.Date." : {
       "localizations" : {
         "es" : {
@@ -103661,46 +101581,6 @@
         }
       }
     },
-    "Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public flight and weather services to show live data, and to a Keepsky server only if you use sync, live pages or the flight feed." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky no tiene anuncios, análisis, rastreo ni inicio de sesión. Tus vuelos se quedan en tu dispositivo. La app se conecta a servicios públicos de vuelos y meteorología para mostrar datos en vivo, y a un servidor de Keepsky solo si usas la sincronización, las páginas en vivo o el feed de vuelos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky n'a ni publicité, ni statistiques d'usage, ni pistage, ni connexion. Vos vols restent sur votre appareil. L'app contacte des services publics de vols et de météo pour afficher des données en direct, et un serveur Keepsky seulement si vous utilisez la synchronisation, les pages en direct ou le fil des vols."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky hat keine Werbung, keine Analyse, kein Tracking und keine Anmeldung. Deine Flüge bleiben auf deinem Gerät. Die App fragt öffentliche Flug- und Wetterdienste nach Live-Daten und einen Keepsky-Server nur, wenn du Sync, Live-Seiten oder den Flug-Feed nutzt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepskyには広告、分析、トラッキング、サインインがありません。フライト情報はデバイス内に保存されます。ライブデータの表示には公開のフライト・気象サービスに接続し、Keepskyサーバーには同期、ライブページ、フライトフィードを使う場合にのみ接続します。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky में कोई विज्ञापन, एनालिटिक्स, ट्रैकिंग या साइन-इन नहीं है। आपकी फ़्लाइट्स आपके डिवाइस पर रहती हैं। लाइव डेटा दिखाने के लिए ऐप सार्वजनिक फ़्लाइट और मौसम सेवाओं से जुड़ता है, और Keepsky सर्वर से सिर्फ़ तब, जब आप सिंक, लाइव पेज या फ़्लाइट फ़ीड इस्तेमाल करते हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keepsky 没有广告、分析、跟踪，也无需登录。你的航班保存在你的设备上。App 会连接公共的航班和天气服务来显示实时数据，只有在你使用同步、实时页面或航班动态时才会连接 Keepsky 服务器。"
-          }
-        }
-      }
-    },
     "On your device" : {
       "localizations" : {
         "es" : {
@@ -103737,46 +101617,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在你的设备上"
-          }
-        }
-      }
-    },
-    "Your flights, trips, notes, seat numbers, booking codes, Passport stats, badges, prints and recorded flight tracks stay on your device, with your settings and alert history. Keys you enter are kept in the iOS Keychain." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus vuelos, viajes, notas, asientos, códigos de reserva, estadísticas del Pasaporte, insignias, láminas y trayectorias grabadas se quedan en tu dispositivo, junto con tus ajustes y el historial de alertas. Las claves que introduces se guardan en el llavero de iOS."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos vols, voyages, notes, numéros de siège, codes de réservation, statistiques du Passeport, badges, tirages et trajectoires enregistrées restent sur votre appareil, avec vos réglages et l'historique des alertes. Les clés que vous saisissez sont conservées dans le trousseau iOS."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Flüge, Reisen, Notizen, Sitzplätze, Buchungscodes, Passport-Statistiken, Abzeichen, Prints und aufgezeichneten Flugspuren bleiben auf deinem Gerät, ebenso deine Einstellungen und der Verlauf der Hinweise. Schlüssel, die du eingibst, liegen im iOS-Schlüsselbund."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライト、旅程、メモ、座席番号、予約番号、パスポートの統計、バッジ、プリント、記録した飛行経路は、設定や通知の履歴とともにデバイス内に保存されます。入力したキーはiOSのキーチェーンに保存されます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी फ़्लाइट्स, ट्रिप, नोट्स, सीट नंबर, बुकिंग कोड, पासपोर्ट के आँकड़े, बैज, प्रिंट और रिकॉर्ड किए गए फ़्लाइट ट्रैक आपकी सेटिंग्स और अलर्ट हिस्ट्री के साथ आपके डिवाइस पर रहते हैं। आपकी डाली गई कुंजियाँ iOS कीचेन में रखी जाती हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的航班、行程、备注、座位号、订座编号、护照统计、徽章、印记和记录的飞行轨迹，以及你的设置和提醒记录，都保存在你的设备上。你输入的密钥保存在 iOS 钥匙串中。"
           }
         }
       }
@@ -113092,46 +110932,6 @@
         }
       }
     },
-    "Your flight-data key wasn't accepted. Check it in Settings > Flight data." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu clave de datos de vuelos no fue aceptada. Revísala en Ajustes > Datos del vuelo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre clé de données de vol n'a pas été acceptée. Vérifiez-la dans Réglages > Données du vol."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ihr Flugdaten-Schlüssel wurde nicht akzeptiert. Prüfen Sie ihn unter Einstellungen > Flugdaten."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトデータキーが受け付けられませんでした。設定 > フライトデータで確認してください。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपकी फ़्लाइट-डेटा कुंजी स्वीकार नहीं हुई। सेटिंग्स > उड़ान डेटा में इसे जाँचें।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的航班数据密钥未被接受。请在“设置 > 航班数据”中检查。"
-          }
-        }
-      }
-    },
     "The flight-data service isn't answering right now. Keepsky will try again shortly." : {
       "localizations" : {
         "es" : {
@@ -113529,46 +111329,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当天未找到 %@。它可能在前一天或后一天执飞，或使用其他航班号。"
-          }
-        }
-      }
-    },
-    "You're seeing demo data. Add a free flight-data key in Settings > Flight data to track real flights." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estás viendo datos de demostración. Añade una clave gratuita de datos de vuelos en Ajustes > Datos del vuelo para seguir vuelos reales."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous voyez des données de démonstration. Ajoutez une clé de données de vol gratuite dans Réglages > Données du vol pour suivre de vrais vols."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sie sehen Demodaten. Fügen Sie unter Einstellungen > Flugdaten einen kostenlosen Flugdaten-Schlüssel hinzu, um echte Flüge zu verfolgen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デモデータを表示しています。実際のフライトを追跡するには、設定 > フライトデータで無料のフライトデータキーを追加してください。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आप डेमो डेटा देख रहे हैं। असली उड़ानें ट्रैक करने के लिए सेटिंग्स > उड़ान डेटा में मुफ़्त फ़्लाइट-डेटा कुंजी जोड़ें।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你正在查看演示数据。在“设置 > 航班数据”中添加免费的航班数据密钥，即可跟踪真实航班。"
           }
         }
       }
@@ -114054,46 +111814,6 @@
         }
       }
     },
-    "Get a free key from AeroDataBox" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obtener una clave gratuita de AeroDataBox"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obtenir une clé gratuite d'AeroDataBox"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kostenlosen Schlüssel von AeroDataBox holen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox で無料のキーを取得"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AeroDataBox से मुफ़्त कुंजी पाएँ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从 AeroDataBox 获取免费密钥"
-          }
-        }
-      }
-    },
     "Also ask OpenSky" : {
       "localizations" : {
         "es" : {
@@ -114330,46 +112050,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "时刻与到达提醒"
-          }
-        }
-      }
-    },
-    "Hear when the airline moves your flight, weeks ahead with a flight-data key, and when it's holding near the arrival." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entérate cuando la aerolínea cambie tu vuelo, con semanas de antelación si tienes una clave de datos de vuelos, y cuando esté en espera cerca de la llegada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Soyez prévenu quand la compagnie modifie votre vol, des semaines à l'avance avec une clé de données de vol, et quand il est en attente près de l'arrivée."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erfahren Sie, wenn die Airline Ihren Flug verschiebt, mit einem Flugdaten-Schlüssel schon Wochen vorher, und wenn er vor der Ankunft in der Warteschleife ist."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航空会社がフライトを変更したとき（フライトデータキーがあれば数週間前から）と、到着地付近で待機しているときに知らせます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जब एयरलाइन आपकी उड़ान बदले (फ़्लाइट-डेटा कुंजी के साथ हफ़्तों पहले) और जब वह आगमन के पास होल्डिंग में हो, तब पता चले।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航空公司调整你的航班时（有航班数据密钥时可提前数周）以及航班在到达地附近盘旋等待时，都会通知你。"
           }
         }
       }
@@ -117258,86 +114938,6 @@
         }
       }
     },
-    "To show live data, Keepsky calls these services directly from your device: AeroDataBox, with your own key, for schedules and gates; NOAA and the FAA for weather, delays and notices; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para mostrar datos en vivo, Keepsky llama a estos servicios directamente desde tu dispositivo: AeroDataBox, con tu propia clave, para horarios y puertas; NOAA y la FAA para meteorología, retrasos y avisos; Open-Meteo para el tiempo a tu llegada; servidores de OpenStreetMap para puertas y lugares del aeropuerto; y Nager.Date para los días festivos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour afficher des données en direct, Keepsky appelle ces services directement depuis votre appareil : AeroDataBox, avec votre propre clé, pour les horaires et les portes ; la NOAA et la FAA pour la météo, les retards et les avis ; Open-Meteo pour la météo à l'arrivée ; des serveurs OpenStreetMap pour les portes et les lieux de l'aéroport ; et Nager.Date pour les jours fériés."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Für Live-Daten fragt Keepsky diese Dienste direkt von deinem Gerät aus: AeroDataBox mit deinem eigenen Schlüssel für Flugpläne und Gates, NOAA und FAA für Wetter, Verspätungen und Hinweise, Open-Meteo für das Wetter bei der Landung, OpenStreetMap-Server für Gates und Orte am Flughafen und Nager.Date für Feiertage."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。時刻表とゲートにはAeroDataBox（ご自身のキーを使用）、天気・遅延・ノータムにはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: शेड्यूल और गेट के लिए AeroDataBox, आपकी अपनी कुंजी के साथ; मौसम, देरी और सूचनाओं के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为显示实时数据，Keepsky 会从你的设备直接连接以下服务：使用你自己密钥的 AeroDataBox（时刻表和登机口）；NOAA 和 FAA（天气、延误和通告）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。"
-          }
-        }
-      }
-    },
-    "Each one sees only what the request needs (flight numbers, airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada uno solo ve lo que necesita la solicitud (números de vuelo, códigos de aeropuerto o una zona del mapa) y tu dirección IP, como cualquier sitio web. Keepsky no les envía ningún nombre, cuenta, identificador del dispositivo ni identificador publicitario. Cada servicio tiene su propia política de privacidad."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chacun ne voit que ce dont la requête a besoin (numéros de vol, codes d'aéroport ou une zone de carte) et votre adresse IP, comme n'importe quel site web. Keepsky ne leur envoie aucun nom, compte, identifiant d'appareil ni identifiant publicitaire. Chaque service a sa propre politique de confidentialité."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeder Dienst sieht nur, was die Anfrage braucht (Flugnummern, Flughafencodes oder einen Kartenausschnitt), und wie bei jeder Website deine IP-Adresse. Keepsky sendet keinen Namen, kein Konto, keine Geräte-ID und keine Werbe-ID. Jeder Dienst hat seine eigene Datenschutzrichtlinie."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "各サービスが受け取るのは、リクエストに必要な情報（便名、空港コード、地図の範囲）と、一般的なウェブサイトと同様にIPアドレスだけです。Keepskyは名前、アカウント、デバイスID、広告IDを送信しません。各サービスには独自のプライバシーポリシーがあります。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "हर सेवा को सिर्फ़ वही दिखता है जो अनुरोध के लिए ज़रूरी है (फ़्लाइट नंबर, एयरपोर्ट कोड या मैप का एक हिस्सा) और किसी भी वेबसाइट की तरह आपका IP पता। Keepsky उन्हें कोई नाम, खाता, डिवाइस ID या विज्ञापन ID नहीं भेजता। हर सेवा की अपनी गोपनीयता नीति है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每个服务只能看到请求所需的信息（航班号、机场代码或一片地图区域），以及与访问任何网站一样的 IP 地址。Keepsky 不会向它们发送姓名、账号、设备 ID 或广告 ID。每个服务都有自己的隐私政策。"
-          }
-        }
-      }
-    },
     "A calendar address you paste is asked for new flights. That site sees your IP address too." : {
       "localizations" : {
         "es" : {
@@ -117374,46 +114974,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你粘贴的日历地址会被查询是否有新航班。该网站也会看到你的 IP 地址。"
-          }
-        }
-      }
-    },
-    "The flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El feed de vuelos, los amigos, las páginas en directo, la sincronización, las comprobaciones de vuelos en el servidor y la importación por correo necesitan un servidor de Keepsky. La app viene configurada con el servidor del desarrollador, %@. Solo se comunica con él cuando usas el feed, los amigos, la comparación, una página en directo o la sincronización, y después para enviar una publicación en espera y mantener al día los totales compartidos, las páginas en directo y los vuelos sincronizados."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le fil des vols, les amis, les pages en direct, la synchronisation, les vérifications de vols par le serveur et l'import par e-mail nécessitent un serveur Keepsky. L'app est réglée au départ sur le serveur du développeur, %@. Elle ne le contacte que lorsque vous utilisez le fil, les amis, la comparaison, une page en direct ou la synchronisation, puis pour envoyer une publication en attente et tenir à jour les totaux partagés, les pages en direct et les vols synchronisés."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flug-Feed, Freunde, Live-Seiten, Sync, Flugprüfungen auf dem Server und E-Mail-Import brauchen einen Keepsky-Server. Voreingestellt ist der Server des Entwicklers, %@. Die App kontaktiert ihn nur, wenn du Feed, Freunde, Vergleich, eine Live-Seite oder Sync nutzt, und danach, um einen wartenden Beitrag zu senden und geteilte Summen, Live-Seiten und synchronisierte Flüge aktuell zu halten."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトフィード、友だち、ライブページ、同期、サーバーでのフライト確認、メール取り込みにはKeepskyサーバーが必要です。最初は開発者のサーバー %@ に設定されています。アプリがこのサーバーと通信するのは、フィード、友だち、比較、ライブページ、同期を使うときと、その後、送信待ちの投稿を送るときや、共有中の合計、ライブページ、同期したフライトを最新に保つときだけです。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़्लाइट फ़ीड, मित्र, लाइव पेज, सिंक, सर्वर पर फ़्लाइट जाँच और ईमेल इम्पोर्ट के लिए Keepsky सर्वर चाहिए। ऐप में शुरू से डेवलपर का सर्वर %@ चुना होता है। ऐप उससे तभी संपर्क करता है जब आप फ़ीड, मित्र, तुलना, लाइव पेज या सिंक इस्तेमाल करते हैं, और उसके बाद रुकी हुई पोस्ट भेजने तथा साझा आँकड़े, लाइव पेज और सिंक की गई फ़्लाइट अपडेट रखने के लिए।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航班动态、好友、实时页面、同步、服务器航班检查和邮件导入都需要 Keepsky 服务器。App 默认使用开发者的服务器 %@。只有在你使用动态、好友、比较、实时页面或同步时，以及之后为了发送等待中的帖子、更新共享总数、实时页面和同步航班时，App 才会联系它。"
           }
         }
       }
@@ -117618,46 +115178,6 @@
         }
       }
     },
-    "They leave it only for what you look up, share, sync or back up. Keys can stay in the Keychain after you delete the app, so remove them in the app first." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo salen de él para lo que buscas, compartes, sincronizas o copias. Las claves pueden seguir en el llavero después de borrar la app, así que quítalas antes en la app."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ils ne le quittent que pour ce que vous recherchez, partagez, synchronisez ou sauvegardez. Les clés peuvent rester dans le trousseau après la suppression de l'app ; retirez-les d'abord dans l'app."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sie verlassen es nur für das, was du nachschlägst, teilst, synchronisierst oder sicherst. Schlüssel können nach dem Löschen der App im Schlüsselbund bleiben; entferne sie vorher in der App."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デバイスの外に出るのは、検索、共有、同期、バックアップをしたものだけです。キーはアプリを削除してもキーチェーンに残ることがあるので、先にアプリ内で削除してください。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ये डिवाइस से तभी बाहर जाते हैं जब आप कुछ खोजते, साझा करते, सिंक करते या बैकअप लेते हैं। ऐप हटाने के बाद भी कुंजियाँ कीचेन में रह सकती हैं, इसलिए पहले उन्हें ऐप में हटाएँ।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "只有在你查询、分享、同步或备份时，它们才会离开设备。删除 App 后，密钥可能仍留在钥匙串中，请先在 App 内移除。"
-          }
-        }
-      }
-    },
     "Your profile shows the totals and routes your posts add up to, and who follows whom. A private profile shows them only to the people you follow. If you switch on Share where it was taken for a photo, the place, to about 10 metres, goes with it and anyone can see it." : {
       "localizations" : {
         "es" : {
@@ -117694,46 +115214,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的个人资料会显示由帖子汇总的总数和航线，以及关注关系。私密个人资料只向你关注的人显示这些内容。如果你为照片开启分享拍摄地点，精确到约 10 米的地点会随照片一起发布，任何人都能看到。"
-          }
-        }
-      }
-    },
-    "While sync is on, the server also checks your upcoming flights, unless you switch off Let my server check my flights. An AeroDataBox key you share with it is stored there encrypted until you switch that off. Flights found in emails can hold a seat or booking code; they are deleted once your app has them, or after 30 days." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con la sincronización activada, el servidor también comprueba tus próximos vuelos, salvo que desactives esa opción en Ajustes. Si compartes con él tu clave de AeroDataBox, se guarda cifrada hasta que lo desactives. Los vuelos encontrados en correos pueden incluir un asiento o un código de reserva; se borran cuando tu app los recibe, o a los 30 días."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quand la synchronisation est active, le serveur vérifie aussi vos prochains vols, sauf si vous désactivez cette option dans Réglages. Une clé AeroDataBox partagée avec lui y est conservée chiffrée jusqu'à ce que vous désactiviez le partage. Les vols trouvés dans les e-mails peuvent contenir un siège ou un code de réservation ; ils sont supprimés dès que votre app les a reçus, ou après 30 jours."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei aktivem Sync prüft der Server auch deine kommenden Flüge, außer du schaltest das in den Einstellungen aus. Ein mit ihm geteilter AeroDataBox-Schlüssel liegt dort verschlüsselt, bis du das Teilen ausschaltest. In E-Mails gefundene Flüge können Sitzplatz oder Buchungscode enthalten; sie werden gelöscht, sobald deine App sie hat, oder nach 30 Tagen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同期がオンの間は、設定でオフにしない限り、サーバーが今後のフライトも確認します。サーバーと共有したAeroDataBoxのキーは、共有をオフにするまで暗号化して保存されます。メールから見つけたフライトには座席や予約番号が含まれることがあり、アプリが受け取った時点、または30日後に削除されます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सिंक चालू रहने पर सर्वर आपकी आने वाली फ़्लाइट भी जाँचता है, जब तक आप इसे सेटिंग्स में बंद न करें। उसके साथ साझा की गई AeroDataBox कुंजी वहाँ एन्क्रिप्ट होकर रहती है, जब तक आप साझा करना बंद न करें। ईमेल में मिली फ़्लाइट में सीट या बुकिंग कोड हो सकता है; आपके ऐप को मिलते ही, या 30 दिन बाद, वे मिटा दी जाती हैं।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "同步开启时，服务器还会检查你即将出行的航班，除非你在设置中关闭此项。你与它共享的 AeroDataBox 密钥会加密保存在那里，直到你关闭共享。从邮件中找到的航班可能含有座位号或预订代码；你的 App 收到后即删除，最迟 30 天后删除。"
           }
         }
       }
@@ -117934,46 +115414,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些是你添加的时间。"
-          }
-        }
-      }
-    },
-    "With your own free flight-data key (Settings > Flight data), Keepsky looks up times, gates and delays." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con tu propia clave gratuita de datos de vuelo (Ajustes > Datos del vuelo), Keepsky consulta horas, puertas y retrasos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avec votre propre clé gratuite de données de vol (Réglages > Données du vol), Keepsky recherche les horaires, les portes et les retards."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit deinem eigenen kostenlosen Flugdaten-Schlüssel (Einstellungen > Flugdaten) schlägt Keepsky Zeiten, Gates und Verspätungen nach."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料のフライトデータのキーを自分で追加すると（設定 > フライトデータ）、時刻、ゲート、遅延をKeepskyが調べます。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपनी मुफ़्त फ़्लाइट-डेटा कुंजी (सेटिंग्स > उड़ान डेटा) के साथ Keepsky समय, गेट और देरी खोजता है।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加你自己的免费航班数据密钥（设置 > 航班数据）后，Keepsky 会查询时间、登机口和延误。"
           }
         }
       }
@@ -118458,46 +115898,6 @@
         }
       }
     },
-    "Flight schedules, status, gates and aircraft: AeroDataBox via RapidAPI, with your own key." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horarios, estado, puertas y aviones: AeroDataBox a través de RapidAPI, con tu propia clave."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horaires, statut, portes et avions : AeroDataBox via RapidAPI, avec votre propre clé."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flugpläne, Status, Gates und Flugzeuge: AeroDataBox über RapidAPI, mit deinem eigenen Schlüssel."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フライトスケジュール、状況、ゲート、機体：RapidAPI経由のAeroDataBox（ご自身のキーを使用）。"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "उड़ान समय-सारणी, स्थिति, गेट और विमान: RapidAPI के ज़रिए AeroDataBox, आपकी अपनी कुंजी से।"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "航班时刻、状态、登机口和飞机：通过 RapidAPI 提供的 AeroDataBox，使用你自己的密钥。"
-          }
-        }
-      }
-    },
     "Post a photo from a flight with its route and plane filled in, and see what others are flying. Tap Feed in the dock." : {
       "localizations" : {
         "es" : {
@@ -118534,6 +115934,726 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "发布航班照片，航线和机型会自动填好，还能看看别人在飞哪里。点按底部的“动态”。"
+          }
+        }
+      }
+    },
+    "Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky no tiene anuncios, análisis, rastreo ni inicio de sesión. Tus vuelos se quedan en tu dispositivo. La app se conecta a servicios públicos de meteorología para mostrar datos en vivo, y a un servidor de Keepsky para consultar vuelos y para la sincronización, las páginas en vivo y el feed de vuelos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky n'a ni publicité, ni statistiques d'usage, ni pistage, ni connexion. Vos vols restent sur votre appareil. L'app contacte des services publics de météo pour afficher des données en direct, et un serveur Keepsky pour rechercher des vols et pour la synchronisation, les pages en direct et le fil des vols."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky hat keine Werbung, keine Analyse, kein Tracking und keine Anmeldung. Deine Flüge bleiben auf deinem Gerät. Die App fragt öffentliche Wetterdienste nach Live-Daten und einen Keepsky-Server für Flugabfragen, Sync, Live-Seiten und den Flug-Feed."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepskyには広告、分析、トラッキング、サインインがありません。フライト情報はデバイス内に保存されます。ライブデータの表示には公開の気象サービスに接続し、Keepskyサーバーにはフライトの検索、同期、ライブページ、フライトフィードのために接続します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky में कोई विज्ञापन, एनालिटिक्स, ट्रैकिंग या साइन-इन नहीं है। आपकी फ़्लाइट्स आपके डिवाइस पर रहती हैं। लाइव डेटा दिखाने के लिए ऐप सार्वजनिक मौसम सेवाओं से जुड़ता है, और फ़्लाइट खोजने, सिंक, लाइव पेज और फ़्लाइट फ़ीड के लिए Keepsky सर्वर से।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky 没有广告、分析、跟踪，也无需登录。你的航班保存在你的设备上。App 会连接公共天气服务来显示实时数据，并连接 Keepsky 服务器来查询航班以及用于同步、实时页面和航班动态。"
+          }
+        }
+      }
+    },
+    "To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para mostrar datos en vivo, Keepsky llama a estos servicios directamente desde tu dispositivo: NOAA y la FAA para meteorología y retrasos en EE. UU.; Open-Meteo para el tiempo a tu llegada; servidores de OpenStreetMap para puertas y lugares del aeropuerto; y Nager.Date para los días festivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour afficher des données en direct, Keepsky appelle ces services directement depuis votre appareil : la NOAA et la FAA pour la météo et les retards aux États-Unis ; Open-Meteo pour la météo à l'arrivée ; des serveurs OpenStreetMap pour les portes et les lieux de l'aéroport ; et Nager.Date pour les jours fériés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Live-Daten fragt Keepsky diese Dienste direkt von deinem Gerät aus: NOAA und FAA für Wetter und Verspätungen in den USA, Open-Meteo für das Wetter bei der Landung, OpenStreetMap-Server für Gates und Orte am Flughafen und Nager.Date für Feiertage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブデータを表示するため、Keepskyはデバイスから次のサービスに直接接続します。天気と米国の遅延情報にはNOAAとFAA、到着時の天気にはOpen-Meteo、ゲートと空港内の施設にはOpenStreetMapのサーバー、祝日にはNager.Dateを使います。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइव डेटा दिखाने के लिए Keepsky आपके डिवाइस से सीधे इन सेवाओं से जुड़ता है: मौसम और अमेरिकी देरी के लिए NOAA और FAA; उतरते समय के मौसम के लिए Open-Meteo; गेट और एयरपोर्ट की जगहों के लिए OpenStreetMap सर्वर; और सार्वजनिक छुट्टियों के लिए Nager.Date।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为显示实时数据，Keepsky 会从你的设备直接连接以下服务：NOAA 和 FAA（天气和美国延误）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。"
+          }
+        }
+      }
+    },
+    "Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada uno solo ve lo que necesita la solicitud (códigos de aeropuerto o una zona del mapa) y tu dirección IP, como cualquier sitio web. Keepsky no les envía ningún nombre, cuenta, identificador del dispositivo ni identificador publicitario. Cada servicio tiene su propia política de privacidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chacun ne voit que ce dont la requête a besoin (codes d'aéroport ou une zone de carte) et votre adresse IP, comme n'importe quel site web. Keepsky ne leur envoie aucun nom, compte, identifiant d'appareil ni identifiant publicitaire. Chaque service a sa propre politique de confidentialité."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Dienst sieht nur, was die Anfrage braucht (Flughafencodes oder einen Kartenausschnitt), und wie bei jeder Website deine IP-Adresse. Keepsky sendet keinen Namen, kein Konto, keine Geräte-ID und keine Werbe-ID. Jeder Dienst hat seine eigene Datenschutzrichtlinie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各サービスが受け取るのは、リクエストに必要な情報（空港コード、地図の範囲）と、一般的なウェブサイトと同様にIPアドレスだけです。Keepskyは名前、アカウント、デバイスID、広告IDを送信しません。各サービスには独自のプライバシーポリシーがあります。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर सेवा को सिर्फ़ वही दिखता है जो अनुरोध के लिए ज़रूरी है (एयरपोर्ट कोड या मैप का एक हिस्सा) और किसी भी वेबसाइट की तरह आपका IP पता। Keepsky उन्हें कोई नाम, खाता, डिवाइस ID या विज्ञापन ID नहीं भेजता। हर सेवा की अपनी गोपनीयता नीति है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个服务只能看到请求所需的信息（机场代码或一片地图区域），以及与访问任何网站一样的 IP 地址。Keepsky 不会向它们发送姓名、账号、设备 ID 或广告 ID。每个服务都有自己的隐私政策。"
+          }
+        }
+      }
+    },
+    "Your flights, trips, notes, seat numbers, booking codes, Passport stats, badges, prints and recorded flight tracks stay on your device, with your settings and alert history. The app's own random keys are kept in the iOS Keychain." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus vuelos, viajes, notas, asientos, códigos de reserva, estadísticas del Pasaporte, insignias, láminas y trayectorias grabadas se quedan en tu dispositivo, junto con tus ajustes y el historial de alertas. Las claves aleatorias de la app se guardan en el llavero de iOS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos vols, voyages, notes, numéros de siège, codes de réservation, statistiques du Passeport, badges, tirages et trajectoires enregistrées restent sur votre appareil, avec vos réglages et l'historique des alertes. Les clés aléatoires de l'app sont conservées dans le trousseau iOS."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Flüge, Reisen, Notizen, Sitzplätze, Buchungscodes, Passport-Statistiken, Abzeichen, Prints und aufgezeichneten Flugspuren bleiben auf deinem Gerät, ebenso deine Einstellungen und der Verlauf der Hinweise. Die zufälligen Schlüssel der App liegen im iOS-Schlüsselbund."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライト、旅程、メモ、座席番号、予約番号、パスポートの統計、バッジ、プリント、記録した飛行経路は、設定や通知の履歴とともにデバイス内に保存されます。アプリが作るランダムなキーはiOSのキーチェーンに保存されます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी फ़्लाइट्स, ट्रिप, नोट्स, सीट नंबर, बुकिंग कोड, पासपोर्ट के आँकड़े, बैज, प्रिंट और रिकॉर्ड किए गए फ़्लाइट ट्रैक आपकी सेटिंग्स और अलर्ट हिस्ट्री के साथ आपके डिवाइस पर रहते हैं। ऐप की अपनी रैंडम कुंजियाँ iOS कीचेन में रखी जाती हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的航班、行程、备注、座位号、订座编号、护照统计、徽章、印记和记录的飞行轨迹，以及你的设置和提醒记录，都保存在你的设备上。App 自己的随机密钥保存在 iOS 钥匙串中。"
+          }
+        }
+      }
+    },
+    "They leave it only for what you look up, share, sync or back up. The keys can stay in the Keychain after you delete the app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo salen de él para lo que buscas, compartes, sincronizas o copias. Las claves pueden seguir en el llavero después de borrar la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils ne le quittent que pour ce que vous recherchez, partagez, synchronisez ou sauvegardez. Les clés peuvent rester dans le trousseau après la suppression de l'app."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie verlassen es nur für das, was du nachschlägst, teilst, synchronisierst oder sicherst. Die Schlüssel können nach dem Löschen der App im Schlüsselbund bleiben."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスの外に出るのは、検索、共有、同期、バックアップをしたものだけです。キーはアプリを削除してもキーチェーンに残ることがあります。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये डिवाइस से तभी बाहर जाते हैं जब आप कुछ खोजते, साझा करते, सिंक करते या बैकअप लेते हैं। ऐप हटाने के बाद भी कुंजियाँ कीचेन में रह सकती हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你查询、分享、同步或备份时，它们才会离开设备。删除 App 后，密钥可能仍留在钥匙串中。"
+          }
+        }
+      }
+    },
+    "Flight lookups, the flight feed, friends, live pages, sync, server flight checks and email import need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you look up or follow a flight or use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las consultas de vuelos, el feed de vuelos, los amigos, las páginas en directo, la sincronización, las comprobaciones de vuelos en el servidor y la importación por correo necesitan un servidor de Keepsky. La app viene configurada con el servidor del desarrollador, %@. Solo se comunica con él cuando buscas o sigues un vuelo o usas el feed, los amigos, la comparación, una página en directo o la sincronización, y después para enviar una publicación en espera y mantener al día los totales compartidos, las páginas en directo y los vuelos sincronizados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les recherches de vols, le fil des vols, les amis, les pages en direct, la synchronisation, les vérifications de vols par le serveur et l'import par e-mail nécessitent un serveur Keepsky. L'app est réglée au départ sur le serveur du développeur, %@. Elle ne le contacte que lorsque vous recherchez ou suivez un vol ou utilisez le fil, les amis, la comparaison, une page en direct ou la synchronisation, puis pour envoyer une publication en attente et tenir à jour les totaux partagés, les pages en direct et les vols synchronisés."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flugabfragen, Flug-Feed, Freunde, Live-Seiten, Sync, Flugprüfungen auf dem Server und E-Mail-Import brauchen einen Keepsky-Server. Voreingestellt ist der Server des Entwicklers, %@. Die App kontaktiert ihn nur, wenn du einen Flug nachschlägst oder verfolgst oder Feed, Freunde, Vergleich, eine Live-Seite oder Sync nutzt, und danach, um einen wartenden Beitrag zu senden und geteilte Summen, Live-Seiten und synchronisierte Flüge aktuell zu halten."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトの検索、フライトフィード、友だち、ライブページ、同期、サーバーでのフライト確認、メール取り込みにはKeepskyサーバーが必要です。最初は開発者のサーバー %@ に設定されています。アプリがこのサーバーと通信するのは、フライトを検索・追跡するとき、フィード、友だち、比較、ライブページ、同期を使うときと、その後、送信待ちの投稿を送るときや、共有中の合計、ライブページ、同期したフライトを最新に保つときだけです。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्लाइट खोज, फ़्लाइट फ़ीड, मित्र, लाइव पेज, सिंक, सर्वर पर फ़्लाइट जाँच और ईमेल इम्पोर्ट के लिए Keepsky सर्वर चाहिए। ऐप में शुरू से डेवलपर का सर्वर %@ चुना होता है। ऐप उससे तभी संपर्क करता है जब आप कोई फ़्लाइट खोजते या फ़ॉलो करते हैं या फ़ीड, मित्र, तुलना, लाइव पेज या सिंक इस्तेमाल करते हैं, और उसके बाद रुकी हुई पोस्ट भेजने तथा साझा आँकड़े, लाइव पेज और सिंक की गई फ़्लाइट अपडेट रखने के लिए।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航班查询、航班动态、好友、实时页面、同步、服务器航班检查和邮件导入都需要 Keepsky 服务器。App 默认使用开发者的服务器 %@。只有在你查询或关注航班，或使用动态、好友、比较、实时页面或同步时，以及之后为了发送等待中的帖子、更新共享总数、实时页面和同步航班时，App 才会联系它。"
+          }
+        }
+      }
+    },
+    "While sync is on, the server also checks your upcoming flights, unless you switch off Let my server check my flights. Flights found in emails can hold a seat or booking code; they are deleted once your app has them, or after 30 days." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la sincronización activada, el servidor también comprueba tus próximos vuelos, salvo que desactives esa opción en Ajustes. Los vuelos encontrados en correos pueden incluir un asiento o un código de reserva; se borran cuando tu app los recibe, o a los 30 días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand la synchronisation est active, le serveur vérifie aussi vos prochains vols, sauf si vous désactivez cette option dans Réglages. Les vols trouvés dans les e-mails peuvent contenir un siège ou un code de réservation ; ils sont supprimés dès que votre app les a reçus, ou après 30 jours."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei aktivem Sync prüft der Server auch deine kommenden Flüge, außer du schaltest das in den Einstellungen aus. In E-Mails gefundene Flüge können Sitzplatz oder Buchungscode enthalten; sie werden gelöscht, sobald deine App sie hat, oder nach 30 Tagen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期がオンの間は、設定でオフにしない限り、サーバーが今後のフライトも確認します。メールから見つけたフライトには座席や予約番号が含まれることがあり、アプリが受け取った時点、または30日後に削除されます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंक चालू रहने पर सर्वर आपकी आने वाली फ़्लाइट भी जाँचता है, जब तक आप इसे सेटिंग्स में बंद न करें। ईमेल में मिली फ़्लाइट में सीट या बुकिंग कोड हो सकता है; आपके ऐप को मिलते ही, या 30 दिन बाद, वे मिटा दी जाती हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步开启时，服务器还会检查你即将出行的航班，除非你在设置中关闭此项。从邮件中找到的航班可能含有座位号或预订代码；你的 App 收到后即删除，最迟 30 天后删除。"
+          }
+        }
+      }
+    },
+    "To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para buscar o seguir un vuelo, la app envía al servidor de Keepsky su número y fecha, un código de aeropuerto o la matrícula de un avión, con una clave aleatoria creada solo para esto. El servidor pregunta a AeroDataBox, que no sabe quién lo pide. Guarda la respuesta 7 días como máximo para otras personas que pregunten lo mismo, sin anotar quién preguntó. Cuenta cuánto pregunta cada clave y dirección IP: los recuentos diarios se borran a los 2 días aproximadamente y los mensuales al acabar el mes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour rechercher ou suivre un vol, l'app envoie au serveur Keepsky son numéro et sa date, un code d'aéroport ou l'immatriculation d'un avion, avec une clé aléatoire créée uniquement pour cela. Le serveur interroge AeroDataBox, qui ne sait pas qui demande. Il garde la réponse 7 jours au plus pour d'autres personnes qui posent la même question, sans noter qui a demandé. Il compte les demandes de chaque clé et adresse IP : les compteurs du jour sont effacés après environ 2 jours, ceux du mois à la fin du mois."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um einen Flug nachzuschlagen oder zu verfolgen, sendet die App dem Keepsky-Server Flugnummer und Datum, einen Flughafencode oder ein Flugzeugkennzeichen, mit einem zufälligen Schlüssel nur für diesen Zweck. Der Server fragt AeroDataBox, das nicht erfährt, wer fragt. Er behält die Antwort höchstens 7 Tage für andere, die dasselbe fragen, ohne festzuhalten, wer gefragt hat. Er zählt, wie viel jeder Schlüssel und jede IP-Adresse fragt: Tageszähler werden nach etwa 2 Tagen gelöscht, Monatszähler am Monatsende."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトの検索や追跡のため、アプリは便名と日付、空港コード、または機体の登録記号を、この目的だけのランダムなキーとともにKeepskyサーバーに送ります。サーバーはAeroDataBoxに問い合わせますが、誰が尋ねたかは伝わりません。同じ内容を尋ねる人のために回答を最長7日間保存し、誰が尋ねたかは記録しません。キーとIPアドレスごとに利用量を数え、日ごとの記録は約2日後、月ごとの記録は月末に削除します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई फ़्लाइट खोजने या फ़ॉलो करने के लिए ऐप उसका नंबर और तारीख, एयरपोर्ट कोड या विमान का रजिस्ट्रेशन Keepsky सर्वर को भेजता है, सिर्फ़ इसी काम के लिए बनी एक रैंडम कुंजी के साथ। सर्वर AeroDataBox से पूछता है, जिसे पता नहीं चलता कि किसने पूछा। वही बात पूछने वाले दूसरों के लिए वह जवाब ज़्यादा से ज़्यादा 7 दिन रखता है, बिना यह दर्ज किए कि किसने पूछा। वह गिनता है कि हर कुंजी और IP पता कितना पूछता है: रोज़ की गिनती लगभग 2 दिन बाद और महीने की गिनती महीना ख़त्म होने पर मिटती है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为查询或关注航班，App 会把航班号和日期、机场代码或飞机注册号发送给 Keepsky 服务器，并附上仅用于此目的的随机密钥。服务器会向 AeroDataBox 查询，对方不知道是谁在查询。服务器最多保留答案 7 天，供查询相同内容的其他人使用，不记录是谁查询的。它会统计每个密钥和 IP 地址的查询量：每日计数约 2 天后删除，每月计数在月底删除。"
+          }
+        }
+      }
+    },
+    "Keepsky can't look flights up right now. You can enter the times from your ticket." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky no puede consultar vuelos ahora mismo. Puedes introducir las horas de tu billete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky ne peut pas rechercher de vols pour le moment. Vous pouvez saisir les horaires de votre billet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky kann gerade keine Flüge nachschlagen. Du kannst die Zeiten von deinem Ticket eintragen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在、フライトを検索できません。航空券の時刻を入力できます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky अभी फ़्लाइट नहीं खोज सकता। आप अपने टिकट से समय डाल सकते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky 目前无法查询航班。你可以填写机票上的时间。"
+          }
+        }
+      }
+    },
+    "Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky ha agotado las consultas de vuelos de este mes. Vuelven el %@. Hasta entonces, introduce las horas de tu billete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky a épuisé ses recherches de vols pour ce mois-ci. Elles reviennent le %@. D'ici là, saisissez les horaires de votre billet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky hat die Flugabfragen für diesen Monat aufgebraucht. Ab %@ geht es wieder. Trage bis dahin die Zeiten von deinem Ticket ein."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今月のフライト検索の上限に達しました。%@に再開します。それまでは航空券の時刻を入力してください。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky की इस महीने की फ़्लाइट खोजें ख़त्म हो गई हैं। ये %@ से फिर मिलेंगी। तब तक अपने टिकट से समय डालें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keepsky 本月的航班查询次数已用完，%@ 恢复。在此之前，请填写机票上的时间。"
+          }
+        }
+      }
+    },
+    "You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has llegado a tu cupo de consultas de vuelos. Podrás volver a consultar a partir del %@. Hasta entonces, introduce las horas de tu billete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez atteint votre part de recherches de vols. Vous pourrez en refaire à partir du %@. D'ici là, saisissez les horaires de votre billet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast deinen Anteil an Flugabfragen erreicht. Ab %@ kannst du wieder nachschlagen. Trage bis dahin die Zeiten von deinem Ticket ein."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライト検索の利用上限に達しました。%@からまた検索できます。それまでは航空券の時刻を入力してください。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप अपने हिस्से की फ़्लाइट खोजें इस्तेमाल कर चुके हैं। %@ से फिर खोज सकते हैं। तब तक अपने टिकट से समय डालें।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的航班查询次数已用完，%@ 起可再次查询。在此之前，请填写机票上的时间。"
+          }
+        }
+      }
+    },
+    "Live times from %@, looked up through the Keepsky server." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horas en directo de %@, consultadas a través del servidor de Keepsky."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horaires en direct de %@, demandés par l'intermédiaire du serveur Keepsky."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Zeiten von %@, abgefragt über den Keepsky-Server."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ のライブ時刻（Keepskyサーバー経由）。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ से लाइव समय, Keepsky सर्वर के ज़रिए।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时时间来自 %@，通过 Keepsky 服务器查询。"
+          }
+        }
+      }
+    },
+    "Flight schedules, status, gates and aircraft: AeroDataBox." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horarios, estado, puertas y aviones: AeroDataBox."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horaires, statut, portes et avions : AeroDataBox."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flugpläne, Status, Gates und Flugzeuge: AeroDataBox."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フライトスケジュール、状況、ゲート、機体：AeroDataBox。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उड़ान समय-सारणी, स्थिति, गेट और विमान: AeroDataBox।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航班时刻、状态、登机口和飞机：AeroDataBox。"
+          }
+        }
+      }
+    },
+    "Air traffic programs: FAA National Airspace System Status. Aviation weather: NOAA Aviation Weather Center." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programas de tráfico aéreo: FAA National Airspace System Status. Meteorología aeronáutica: NOAA Aviation Weather Center."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programmes de trafic aérien : FAA National Airspace System Status. Météo aéronautique : NOAA Aviation Weather Center."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flugverkehrsprogramme: FAA National Airspace System Status. Flugwetter: NOAA Aviation Weather Center."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航空交通プログラム：FAA National Airspace System Status。航空気象：NOAA Aviation Weather Center。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हवाई यातायात कार्यक्रम: FAA National Airspace System Status। विमानन मौसम: NOAA Aviation Weather Center।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空中交通计划：FAA National Airspace System Status。航空天气：NOAA Aviation Weather Center。"
+          }
+        }
+      }
+    },
+    "Schedule changes: the airline moves your flight's time, number or airports, checked up to 120 days ahead. Holding and go-arounds: the flight's ADS-B track shows it circling, climbing away from a low approach or flying well below cruise speed near the arrival." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambios de horario: la aerolínea cambia la hora, el número o los aeropuertos de tu vuelo; se revisa hasta 120 días antes. Esperas y motor y al aire: la trayectoria ADS-B muestra el vuelo dando vueltas, subiendo tras una aproximación baja o volando muy por debajo de la velocidad de crucero cerca del destino."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changements d'horaire : la compagnie modifie l'heure, le numéro ou les aéroports de votre vol, vérifiés jusqu'à 120 jours à l'avance. Attentes et remises des gaz : la trace ADS-B montre le vol en train de tourner, de remonter après une approche basse ou de voler bien sous sa vitesse de croisière près de l'arrivée."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flugplanänderungen: Die Airline ändert Zeit, Nummer oder Flughäfen deines Flugs, geprüft bis 120 Tage im Voraus. Warteschleifen und Durchstarts: Der ADS-B-Track zeigt, dass der Flug nahe dem Ziel kreist, nach einem tiefen Anflug wieder steigt oder deutlich unter Reisegeschwindigkeit fliegt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケジュール変更：航空会社が便の時刻・便名・空港を変更した場合。最大120日先まで確認します。待機旋回と着陸復行：ADS-Bの航跡で、到着地付近での旋回、低い進入からの上昇、巡航速度を大きく下回る飛行が見られた場合。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समय-सारणी में बदलाव: एयरलाइन आपकी फ़्लाइट का समय, नंबर या हवाई अड्डे बदलती है; 120 दिन पहले तक जाँचा जाता है। होल्डिंग और गो-अराउंड: फ़्लाइट का ADS-B ट्रैक पहुँचने की जगह के पास चक्कर लगाना, नीची अप्रोच से फिर चढ़ना या क्रूज़ गति से काफ़ी धीमा उड़ना दिखाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时刻变更：航空公司更改了你航班的时间、航班号或机场，最多提前 120 天检查。盘旋等待和复飞：航班的 ADS-B 航迹显示其在到达地附近盘旋、低空进近后重新爬升，或以远低于巡航的速度飞行。"
+          }
+        }
+      }
+    },
+    "Schedule changes: the airline moves your flight's time, number or airports, checked up to 120 days ahead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambios de horario: la aerolínea cambia la hora, el número o los aeropuertos de tu vuelo; se revisa hasta 120 días antes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changements d'horaire : la compagnie modifie l'heure, le numéro ou les aéroports de votre vol, vérifiés jusqu'à 120 jours à l'avance."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flugplanänderungen: Die Airline ändert Zeit, Nummer oder Flughäfen deines Flugs, geprüft bis 120 Tage im Voraus."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケジュール変更：航空会社が便の時刻・便名・空港を変更した場合。最大120日先まで確認します。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समय-सारणी में बदलाव: एयरलाइन आपकी फ़्लाइट का समय, नंबर या हवाई अड्डे बदलती है; 120 दिन पहले तक जाँचा जाता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时刻变更：航空公司更改了你航班的时间、航班号或机场，最多提前 120 天检查。"
+          }
+        }
+      }
+    },
+    "Hear when the airline moves your flight, weeks ahead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entérate cuando la aerolínea cambie tu vuelo, con semanas de antelación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soyez prévenu quand la compagnie modifie votre vol, des semaines à l'avance."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfahre schon Wochen vorher, wenn die Airline deinen Flug verschiebt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航空会社がフライトを変更したとき、数週間前から知らせます。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब एयरलाइन आपकी उड़ान बदले, तो हफ़्तों पहले पता चले।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航空公司调整你的航班时，可提前数周通知你。"
+          }
+        }
+      }
+    },
+    "Your server checks each flight on a schedule (every 15 minutes around departure) and all your devices read the same fresh copy, so updates don't wait for iOS to wake each phone. It isn't instant push. The server sees flight numbers and dates, never your seat or booking code." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu servidor comprueba cada vuelo según un horario (cada 15 minutos cerca de la salida) y todos tus dispositivos leen la misma copia actualizada, así las novedades no esperan a que iOS despierte cada teléfono. No es una notificación instantánea. El servidor ve números de vuelo y fechas, nunca tu asiento ni tu código de reserva."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre serveur vérifie chaque vol selon un calendrier (toutes les 15 minutes autour du départ) et tous vos appareils lisent la même copie à jour : les nouvelles n’attendent pas qu’iOS réveille chaque téléphone. Ce n’est pas une notification instantanée. Le serveur voit les numéros de vol et les dates, jamais votre siège ni votre code de réservation."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Server prüft jeden Flug nach Zeitplan (rund um den Abflug alle 15 Minuten), und alle deine Geräte lesen dieselbe aktuelle Kopie, sodass Neuigkeiten nicht darauf warten, dass iOS jedes Telefon weckt. Das ist kein sofortiger Push. Der Server sieht Flugnummern und Daten, nie deinen Sitzplatz oder Buchungscode."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーが各フライトを定期的に確認し(出発前後は 15 分ごと)、すべてのデバイスが同じ最新のコピーを読み込むため、iOS が各端末を起こすのを待つ必要がありません。即時プッシュではありません。サーバーが見るのは便名と日付だけで、座席や予約番号は見えません。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका सर्वर हर उड़ान को तय समय पर जाँचता है (प्रस्थान के आसपास हर 15 मिनट) और आपके सभी डिवाइस एक ही ताज़ा कॉपी पढ़ते हैं, ताकि अपडेट iOS के हर फ़ोन को जगाने का इंतज़ार न करें। यह तुरंत पुश नहीं है। सर्वर केवल फ़्लाइट नंबर और तारीख़ें देखता है, आपकी सीट या बुकिंग कोड कभी नहीं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的服务器按计划检查每个航班(起飞前后每 15 分钟一次),你的所有设备读取同一份最新副本,无需等待 iOS 逐个唤醒手机。这不是即时推送。服务器只能看到航班号和日期,看不到你的座位或预订代码。"
           }
         }
       }

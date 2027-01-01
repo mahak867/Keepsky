@@ -26,13 +26,13 @@ enum SettingsSummary {
     }
 
     /// Where flight times come from, in one or two words for the Flight data row.
-    static func flightDataValue(hasKey: Bool) -> String {
-        hasKey ? String(localized: "Live") : String(localized: "Your own times")
+    static func flightDataValue(live: Bool) -> String {
+        live ? String(localized: "Live") : String(localized: "Your own times")
     }
 
     /// One line under the Flight data row: what the person gets now, and the one step that changes it.
-    static func flightDataFooter(hasKey: Bool, providerName: String) -> String {
-        if hasKey { return String(localized: "Live times from \(providerName).") }
-        return OwnKey.hint(after: String(localized: "Flights show the times you add."))
+    static func flightDataFooter(live: Bool, providerName: String) -> String {
+        if live { return String(localized: "Live times from \(providerName), looked up through the Keepsky server.") }
+        return String(localized: "Flights show the times you add.")
     }
 }

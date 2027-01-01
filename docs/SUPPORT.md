@@ -45,14 +45,17 @@ Do this before you delete the app. The account has no email or password, so once
 
 **The early access list.** Use **Remove my email** on the early access page.
 
-**Flights on your device.** Delete them in the app, or delete the app. Keys you entered may stay in the iPhone's Keychain, so remove those in the app first. On the web: Settings › **Erase flights from this browser**.
+**Flights on your device.** Delete them in the app, or delete the app. On the web: Settings › **Erase flights from this browser**.
 
 The [privacy policy](PRIVACY.md) lists everything that is kept, and for how long.
 
 ## Common questions
 
 **Why does a flight say Demo?**
-It belongs to the demo trip, which you can add to look around. Remove the whole trip in one tap on the banner in Flights. Keepsky never makes up times for a flight you add yourself: it shows the times you entered. For live schedules, gates and delays, paste your own AeroDataBox key (it has a free plan) in Settings › Flight data.
+It belongs to the demo trip, which you can add to look around. Remove the whole trip in one tap on the banner in Flights. Keepsky never makes up times for a flight you add yourself: it shows the times you entered.
+
+**Why can't Keepsky look up my flight?**
+Three reasons are possible. The airline may not have published it yet, or it flies under another number. Or this month's lookups are used up: Keepsky pays for a fixed number, shares them between everyone and says on which day they come back. Until then, choose Enter it by hand and copy the times from your ticket.
 
 **Do I need an account?**
 No. Posting, commenting, liking, following, friends, reporting and blocking in the app need a feed account, and that is just a display name. Without one, you can report something by email.

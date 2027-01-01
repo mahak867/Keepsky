@@ -270,7 +270,7 @@ final class PhoneFlowUITests: KeepskyUITestCase {
             XCTAssertTrue(self.reveal(self.button("Send test alert")), "Alerts has no Send test alert")
         }
         openSettingsPage(element("settings.flightData"), title: "Flight data") {
-            for header in ["Flight data", "Live positions", "Plane details", "Airport notices (NOTAMs)"] {
+            for header in ["Flight data", "Live positions", "Plane details"] {
                 XCTAssertTrue(self.reveal(self.text(header)), "Flight data has no \(header) section")
             }
         }

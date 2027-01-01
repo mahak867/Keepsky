@@ -91,7 +91,7 @@ struct OnboardingView: View {
             PromiseRow(symbol: "clock.badge.checkmark", title: "Source and age on every time",
                        detail: "If we don't know, we say so. Never shown as on time.")
             PromiseRow(symbol: "key", title: "Live times with a free key",
-                       detail: OwnKey.hint(after: String(localized: "Keepsky starts from the times on your ticket.")))
+                       detail: String(localized: "Keepsky starts from the times on your ticket."))
         }
     }
 

@@ -121,7 +121,7 @@ enum FirstRun {
                     detail: String(localized: "Your gate, the walk to it and the nearest lounge, food and charging, in each flight's details.")),
             Feature(id: "scheduleAlerts", symbol: "calendar.badge.exclamationmark",
                     title: String(localized: "Schedule and arrival alerts"),
-                    detail: String(localized: "Hear when the airline moves your flight, weeks ahead with a flight-data key, and when it's holding near the arrival.")),
+                    detail: String(localized: "Hear when the airline moves your flight, weeks ahead.")),
         ]
     }
 }

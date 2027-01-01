@@ -56,6 +56,16 @@ describe("the web Worker", () => {
     const on = setup({ FLIGHT_SOURCE: "aerodatabox" }), mine = { headers: { cookie: `__Host-contrail=${KEY}` } };
     expect(await (await on.send("/data/live/config")).json()).toMatchObject({ flights: { name: "AeroDataBox", needsKey: true } }); expect((await on.send("/data/live/flights?number=AI302&day=2026-12-24", mine)).status).toBe(401); expect((await on.send("/data/live/flights?number=../x&day=2026-12-24", mine)).status).toBe(400);
   });
+  it("looks flights up through the server when told to, and passes on how old the answer is and why there is none", async () => {
+    const q = "/data/live/flights?number=XX12&day=2027-02-03", mine = { headers: { cookie: `__Host-contrail=${KEY}` } }, on = (status: number, body: object) => setup({ FLIGHT_SOURCE: "keepsky" }, () => new Response(JSON.stringify(body), { status }));
+    const w = on(200, { source: "AeroDataBox", fetchedAt: 1_800_000_000, data: [{ number: "XX 12" }] });
+    expect(await (await w.send("/data/live/config")).json()).toMatchObject({ flights: { name: "AeroDataBox", needsKey: false } });
+    expect((await w.send(q)).status).toBe(401); expect(await (await w.send(q, mine)).json()).toEqual({ source: "aerodatabox", items: [{ number: "XX 12" }], fetchedAt: 1_800_000_000 });
+    expect([w.seen.length, new URL(w.seen[0]!.url).pathname, w.seen[0]!.headers.get("authorization")]).toEqual([1, "/v1/lookup/flights/XX12/2027-02-03", `Bearer ${KEY}`]);
+    for (const [status, error, told, says] of [[404, "not_found", 404, "not_found"], [403, "lookup_month_limit", 503, "used_up"], [403, "lookup_person_limit", 503, "used_up"], [501, "lookup_off", 501, "off"], [503, "lookup_busy", 503, "busy"]] as const) {
+      const r = await on(status, { error }).send(q, mine); expect([r.status, await r.json()], error).toEqual([told, { error: says }]);
+    }
+  });
   it("never spends the shared key on a script, or without a limit", async () => {
     const q = "/data/live/flights?number=AI302&day=2026-12-24", mine = { headers: { cookie: `__Host-contrail=${KEY}`, "cf-connecting-ip": "203.0.113.9" } }, asked: string[] = [];
     const over = setup({ FLIGHT_SOURCE: "aerodatabox", FLIGHT_SOURCE_KEY: "k".repeat(20), LIVE_LIMIT: { limit: async (o) => { asked.push(o.key); return { success: false }; } } });

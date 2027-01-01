@@ -18,7 +18,6 @@ final class FirstTenMinutesTests: XCTestCase {
     }
 
     func testARefusedKeyPointsToFlightData() {
-        XCTAssertTrue(FriendlyError.httpMessage(401).contains("Settings > Flight data"))
         XCTAssertEqual(FriendlyError.httpMessage(401), FriendlyError.httpMessage(403))
         XCTAssertNotEqual(FriendlyError.httpMessage(503), FriendlyError.httpMessage(401))
     }
@@ -95,9 +94,9 @@ final class FirstTenMinutesTests: XCTestCase {
     }
 
     func testFlightDataFooterNamesTheNextStep() {
-        XCTAssertTrue(SettingsSummary.flightDataFooter(hasKey: true, providerName: "AeroDataBox").contains("AeroDataBox"))
-        XCTAssertFalse(SettingsSummary.flightDataFooter(hasKey: false, providerName: "You").contains("You."))
-        XCTAssertNotEqual(SettingsSummary.flightDataValue(hasKey: true), SettingsSummary.flightDataValue(hasKey: false))
+        XCTAssertTrue(SettingsSummary.flightDataFooter(live: true, providerName: "AeroDataBox").contains("AeroDataBox"))
+        XCTAssertFalse(SettingsSummary.flightDataFooter(live: false, providerName: "You").contains("You."))
+        XCTAssertNotEqual(SettingsSummary.flightDataValue(live: true), SettingsSummary.flightDataValue(live: false))
     }
 
     // MARK: Widget gallery

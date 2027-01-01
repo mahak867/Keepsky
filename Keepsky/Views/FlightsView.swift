@@ -319,32 +319,16 @@ struct FlightsView: View {
         return tracked.min { $0.departure.best < $1.departure.best }
     }
 
-    /// Says the times are your own (or simulated, in pictures), and (on iPhone) opens Settings, where the key goes, in one tap.
-    @ViewBuilder
+    /// Says the times are someone's own, when nothing can be looked up.
     private var demoRow: some View {
-        let row = HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             if model.provider.isDemo { DemoBadge() } else { Image(systemName: "clock").foregroundStyle(Theme.muted).accessibilityHidden(true) }
-            Text(model.provider.isDemo
-                 ? String(localized: "You're seeing demo data. Add a free flight-data key in Settings > Flight data to track real flights.")
-                 : OwnKey.hint(after: String(localized: "These are the times you added.")))
+            Text("These are the times you added.")
                 .font(.footnote).foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
-            if shell.isShell {
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
-                    .accessibilityHidden(true)
-            }
         }
-        if shell.isShell {
-            Button { shell.openSettings() } label: { row.contentShape(Rectangle()) }
-                .buttonStyle(.plain)
-                .accessibilityHint("Opens Settings")
-                .listRowInsets(rowInsets).listRowSeparator(.hidden).listRowBackground(Color.clear)
-        } else {
-            row
-                .listRowInsets(rowInsets).listRowSeparator(.hidden).listRowBackground(Color.clear)
-        }
+        .listRowInsets(rowInsets).listRowSeparator(.hidden).listRowBackground(Color.clear)
     }
 
     /// The demo trip is offered only to someone with nothing saved yet.
