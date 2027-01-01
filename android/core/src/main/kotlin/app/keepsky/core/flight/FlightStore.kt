@@ -16,6 +16,7 @@ import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.TravelReason
+import app.keepsky.core.model.ValueStamp
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
@@ -331,7 +332,7 @@ class FlightStore(
                 arrival = f.arrival.at(arrives).copy(terminal = clean(edit.arrivalTerminal), baggageBelt = clean(edit.baggageBelt)),
                 phase = when { edit.cancelled == true -> FlightPhase.Cancelled; edit.cancelled == false && f.phase == FlightPhase.Cancelled -> FlightPhase.Scheduled; else -> f.phase },
                 phaseIsReported = edit.cancelled ?: f.phaseIsReported, cabin = clean(edit.cabin),
-            )
+            ).let { it.copy(stamps = ValueStamp.after(f, it, it.copy(source = FlightSource.Manual, sourceName = tr("You")), clock.now())) }
         }
         return null
     }

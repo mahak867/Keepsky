@@ -209,6 +209,8 @@ data class Flight(
     val divertedTo: Airport? = null,
     /** Whose flight this is, when someone shared it with you. Null for your own. */
     val friendName: String? = null,
+    /** Who said each value and when, by the name of [ValueStamp.Value]. Values without one are as old as the flight. */
+    val stamps: Map<String, ValueStamp> = emptyMap(),
 ) {
     /** A friend's flight is followed and never counted as yours. */
     val isFriend: Boolean get() = friendName != null

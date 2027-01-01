@@ -19,6 +19,7 @@ import app.keepsky.core.model.Inbound
 import app.keepsky.core.model.KeepskyJson
 import app.keepsky.core.model.LivePosition
 import app.keepsky.core.model.PlaneLeg
+import app.keepsky.core.model.ValueStamp
 import app.keepsky.core.net.flag
 import app.keepsky.core.net.list
 import app.keepsky.core.net.num
@@ -67,6 +68,7 @@ internal object FlightWire {
             seat = j.str("seat"), cabin = j.str("cabin"), bookingCode = j.str("bookingCode"), notes = j.str("notes"), reason = named<TravelReason>(j.str("travelReason")),
             source = if (source == "live") FlightSource.Live else FlightSource.Manual, sourceName = stamp.str("source") ?: if (source == "live") "AeroDataBox" else tr("You"),
             lastUpdated = j.time("lastUpdated"), operatingNumber = j.str("operatingNumber"), divertedTo = j.obj("divertedTo")?.let(::airport), friendName = j.str("friendName"),
+            stamps = ValueStamp.Value.entries.mapNotNull { v -> j.obj("stamps").obj(v.wire)?.let { s -> s.time("observedAt")?.let { v.wire to ValueStamp(s.str("source").orEmpty(), it, s.time("changedAt")) } } }.toMap(),
         )
     }.getOrNull()
 

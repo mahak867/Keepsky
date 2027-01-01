@@ -305,9 +305,11 @@ Approaching	Im Anflug
 Arrival	Ankunft
 Arrival delays	Ankunftsverspätungen
 Arrival forecast	Ankunftsprognose
+Arrival gate	Ankunftsgate
 Arrival is before departure	Die Ankunft liegt vor dem Abflug
 Arrival must be after departure	Die Ankunft muss nach dem Abflug liegen
 Arrival terminal	Ankunftsterminal
+Arrival time	Ankunftszeit
 Arrival/departure delays	Ankunfts-/Abflugverspätungen
 Arrive 3 hours or more behind schedule. You made it anyway.	Komm 3 Stunden oder mehr zu spät an. Du hast es trotzdem geschafft.
 Arrived	Angekommen
@@ -554,6 +556,7 @@ Departure moved %@ min earlier, now %@	Abflug %1$@ Min. früher, jetzt %2$@
 Departure moved %@ min later, now %@	Abflug %1$@ Min. später, jetzt %2$@
 Departure terminal	Abflugterminal
 Departure terminal changed to %@	Abflugterminal geändert auf %@
+Departure time	Abflugzeit
 Departures	Abflüge
 Departures appear here once flight lookups are on.	Abflüge erscheinen hier, sobald die Flugsuche an ist.
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	Je nachdem, wo du lebst, hast du möglicherweise das Recht, deine Daten einzusehen, berichtigen oder löschen zu lassen oder ihrer Nutzung zu widersprechen. Das meiste liegt auf deinem Gerät und in deiner Hand. Für alles auf einem Server nutze die Löschoptionen in der App oder schreib an die Adresse unten; du bekommst innerhalb von 30 Tagen eine Antwort. Du kannst dich auch bei deiner Datenschutzaufsichtsbehörde beschweren.
@@ -590,6 +593,7 @@ Each flight you finish becomes a print.	Jeder Flug, den du beendest, wird zu ein
 Each of these opens another app or site, and only when you tap it.	Jeder davon öffnet eine andere App oder Website, und nur wenn du darauf tippst.
 Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	Jeder Dienst sieht nur, was die Anfrage braucht (Flughafencodes oder einen Kartenausschnitt), und wie bei jeder Website deine IP-Adresse. Keepsky sendet keinen Namen, kein Konto, keine Geräte-ID und keine Werbe-ID. Jeder Dienst hat seine eigene Datenschutzrichtlinie.
 Each server has its own accounts. Your flights stay on this phone when you change it.	Jeder Server hat eigene Konten. Deine Flüge bleiben auf diesem Handy, wenn du ihn wechselst.
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	Jeder Wert zeigt, welche Quelle ihn gemeldet hat und wann er zuletzt bestätigt wurde. Ein Wert kann erneut bestätigt werden, ohne sich zu ändern.
 Earlier	Früher
 Early delay warnings	Frühe Verspätungswarnungen
 Early delay warnings, full statistics and more	Frühe Verspätungswarnungen, volle Statistiken und mehr
@@ -880,7 +884,10 @@ Lands %@	Landung %@
 Lands %@. Gate to gate %@.	Landet am %@. Von Gate zu Gate %@.
 Lands at %@	Landung um %@
 Lands in	Landung in
+Last changed %@ (%@)	Zuletzt geändert %@ (%@)
 Last checked %@	Zuletzt geprüft %@
+Last confirmed %@ (%@)	Zuletzt bestätigt %@ (%@)
+Last fix %@	Letzte Position %@
 Last sent	Zuletzt gesendet
 Last synced %@	Zuletzt synchronisiert: %@
 Last updated %@ ago, may be out of date	Zuletzt aktualisiert vor %@, möglicherweise veraltet
@@ -1050,6 +1057,7 @@ No posts yet.	Noch keine Beiträge.
 No prints yet	Noch keine Prints
 No report yet	Noch kein Bericht
 No source has reported on this airport yet. That is not the same as running normally.	Für diesen Flughafen liegt noch keine Meldung einer Quelle vor. Das ist nicht dasselbe wie normaler Betrieb.
+No source has reported this yet.	Bisher hat keine Quelle dies gemeldet.
 No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	Auf dem Bild wurde kein Sync-Schlüssel gefunden. Halte das Handy näher heran, damit der Code das Bild füllt, oder füge den Schlüssel ein.
 No thanks	Nein danke
 No trip coming up	Keine Reise geplant
@@ -1189,6 +1197,7 @@ Please take me to this address by taxi.	Bitte bringen Sie mich zu dieser Adresse
 Polar	Polar
 Polar Route	Polarroute
 Popular on the feed	Beliebt im Feed
+Position	Position
 Post	Posten
 Post a photo	Foto posten
 Post deleted.	Beitrag gelöscht.
@@ -1393,6 +1402,7 @@ Someone	Jemand
 Something else	Etwas anderes
 Something went wrong getting flight data. Try again in a few minutes.	Beim Abrufen der Flugdaten ist etwas schiefgelaufen. Versuchen Sie es in ein paar Minuten erneut.
 Soon after takeoff	Kurz nach dem Start
+Source: %@	Quelle: %@
 Spam or a scam	Spam oder Betrug
 Speak up	Sag etwas
 Split here	Hier trennen
@@ -1745,6 +1755,7 @@ Where is baggage claim?	Wo ist die Gepäckausgabe?
 Where is the train to the city?	Wo fährt der Zug in die Stadt?
 Where the data comes from	Woher die Daten kommen
 Where the feed lives	Wo der Feed liegt
+Where this comes from	Woher das stammt
 Where you are now	Wo du gerade bist
 Which flight is next?	Welcher Flug ist der nächste?
 Who you follow, who follows you and who you blocked	Wem du folgst, wer dir folgt und wen du blockiert hast

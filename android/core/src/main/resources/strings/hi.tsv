@@ -305,9 +305,11 @@ Approaching	नज़दीक आ रहा है
 Arrival	आगमन
 Arrival delays	आगमन में देरी
 Arrival forecast	आगमन पूर्वानुमान
+Arrival gate	आगमन गेट
 Arrival is before departure	आगमन प्रस्थान से पहले है
 Arrival must be after departure	आगमन प्रस्थान के बाद होना चाहिए
 Arrival terminal	आगमन टर्मिनल
+Arrival time	आगमन का समय
 Arrival/departure delays	आगमन/प्रस्थान में देरी
 Arrive 3 hours or more behind schedule. You made it anyway.	तय समय से 3 घंटे या ज़्यादा देर से पहुँचें। फिर भी आप पहुँच गए।
 Arrived	पहुँच गई
@@ -554,6 +556,7 @@ Departure moved %@ min earlier, now %@	प्रस्थान %1$@ मिन�
 Departure moved %@ min later, now %@	प्रस्थान %1$@ मिनट देरी से हो गया, अब %2$@
 Departure terminal	प्रस्थान टर्मिनल
 Departure terminal changed to %@	प्रस्थान टर्मिनल बदलकर %@ हुआ
+Departure time	प्रस्थान का समय
 Departures	प्रस्थान
 Departures appear here once flight lookups are on.	उड़ान खोज चालू होने पर प्रस्थान यहाँ दिखेंगे।
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	आप कहाँ रहते हैं, इसके आधार पर आपको अपना डेटा देखने, सुधारने या हटवाने, या उसके इस्तेमाल पर आपत्ति करने का अधिकार हो सकता है। ज़्यादातर डेटा आपके डिवाइस पर और आपके हाथ में है। सर्वर पर मौजूद किसी भी चीज़ के लिए ऐप के हटाने वाले विकल्प इस्तेमाल करें या नीचे दिए पते पर लिखें; 30 दिन के भीतर जवाब मिलेगा। आप अपने स्थानीय डेटा संरक्षण प्राधिकरण से शिकायत भी कर सकते हैं।
@@ -590,6 +593,7 @@ Each flight you finish becomes a print.	हर पूरी हुई फ़्�
 Each of these opens another app or site, and only when you tap it.	इनमें से हर एक कोई दूसरा ऐप या साइट खोलता है, और केवल टैप करने पर।
 Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	हर सेवा को सिर्फ़ वही दिखता है जो अनुरोध के लिए ज़रूरी है (एयरपोर्ट कोड या मैप का एक हिस्सा) और किसी भी वेबसाइट की तरह आपका IP पता। Keepsky उन्हें कोई नाम, खाता, डिवाइस ID या विज्ञापन ID नहीं भेजता। हर सेवा की अपनी गोपनीयता नीति है।
 Each server has its own accounts. Your flights stay on this phone when you change it.	हर सर्वर के अपने खाते होते हैं। इसे बदलने पर आपकी उड़ानें इसी फ़ोन पर रहती हैं।
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	हर मान दिखाता है कि उसे किस स्रोत ने बताया और आख़िरी बार कब पुष्टि हुई। कोई मान बदले बिना भी दोबारा पुष्टि हो सकता है।
 Earlier	पिछली
 Early delay warnings	देरी की शुरुआती चेतावनी
 Early delay warnings, full statistics and more	देरी की शुरुआती चेतावनी, पूरे आँकड़े और बहुत कुछ
@@ -880,7 +884,10 @@ Lands %@	%@ पर लैंडिंग
 Lands %@. Gate to gate %@.	%@ को उतरेगी। गेट से गेट तक %@।
 Lands at %@	%@ पर लैंडिंग
 Lands in	लैंडिंग में
+Last changed %@ (%@)	आख़िरी बदलाव %@ (%@)
 Last checked %@	आख़िरी जाँच %@
+Last confirmed %@ (%@)	आख़िरी पुष्टि %@ (%@)
+Last fix %@	आख़िरी लोकेशन %@
 Last sent	आख़िरी बार भेजा
 Last synced %@	आख़िरी सिंक: %@
 Last updated %@ ago, may be out of date	%@ पहले अपडेट हुआ, पुराना हो सकता है
@@ -1050,6 +1057,7 @@ No posts yet.	अभी कोई पोस्ट नहीं।
 No prints yet	अभी कोई प्रिंट नहीं
 No report yet	अभी कोई रिपोर्ट नहीं
 No source has reported on this airport yet. That is not the same as running normally.	इस हवाई अड्डे के बारे में अभी किसी स्रोत ने जानकारी नहीं दी है। इसका मतलब यह नहीं कि सब कुछ सामान्य है।
+No source has reported this yet.	अभी तक किसी स्रोत ने इसकी जानकारी नहीं दी है।
 No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	तस्वीर में कोई सिंक कुंजी नहीं मिली। फ़ोन को पास लाएँ ताकि कोड पूरी तस्वीर में आए, या कुंजी पेस्ट करें।
 No thanks	नहीं, धन्यवाद
 No trip coming up	कोई आगामी यात्रा नहीं
@@ -1189,6 +1197,7 @@ Please take me to this address by taxi.	कृपया मुझे टैक�
 Polar	ध्रुवीय
 Polar Route	ध्रुवीय मार्ग
 Popular on the feed	फ़ीड पर लोकप्रिय
+Position	स्थिति
 Post	पोस्ट करें
 Post a photo	फ़ोटो पोस्ट करें
 Post deleted.	पोस्ट हटा दी गई।
@@ -1393,6 +1402,7 @@ Someone	कोई
 Something else	कुछ और
 Something went wrong getting flight data. Try again in a few minutes.	फ़्लाइट डेटा लाने में कुछ गड़बड़ हुई। कुछ मिनट बाद फिर कोशिश करें।
 Soon after takeoff	टेकऑफ़ के तुरंत बाद
+Source: %@	स्रोत: %@
 Spam or a scam	स्पैम या धोखाधड़ी
 Speak up	आवाज़ उठाएँ
 Split here	यहाँ से अलग करें
@@ -1745,6 +1755,7 @@ Where is baggage claim?	बैगेज क्लेम कहाँ है?
 Where is the train to the city?	शहर जाने वाली ट्रेन कहाँ है?
 Where the data comes from	डेटा कहाँ से आता है
 Where the feed lives	जहाँ फ़ीड रहती है
+Where this comes from	यह कहाँ से आता है
 Where you are now	आप अभी कहाँ हैं
 Which flight is next?	अगली उड़ान कौन सी है?
 Who you follow, who follows you and who you blocked	आप किसे फ़ॉलो करते हैं, कौन आपको फ़ॉलो करता है और आपने किसे ब्लॉक किया

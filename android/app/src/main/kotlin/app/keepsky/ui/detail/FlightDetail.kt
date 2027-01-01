@@ -65,6 +65,7 @@ import app.keepsky.ui.keepsake.WindowBackdrop
 import app.keepsky.ui.keepsake.glowOf
 import app.keepsky.ui.keepsake.rememberOpening
 import app.keepsky.ui.keepsake.windowFits
+import app.keepsky.ui.kit.PillButton
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.IconTap
@@ -231,7 +232,12 @@ fun FlightPane(
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {
                     { checking = true; scope.launch { try { flights.refreshOne(f.id) } finally { checking = false } } }
                 }
-                SourceLine(f, now, checking, check.takeIf { !f.isSample })
+                var open by rememberSaveable(f.id) { mutableStateOf(false) }
+                Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+                    SourceLine(f, now, checking, check.takeIf { !f.isSample })
+                    if (f.lastUpdated != null) PillButton(tr(if (open) "Hide" else "Where this comes from"), { open = !open }, quiet = true)
+                    if (open) SourcesCard(f, now)
+                }
             }
             if (!f.isSample && !f.isFriend) item(key = "edit") { SoftButton(tr("Edit times and gates"), { nav.open(Screen.EditFlight(f.id)) }, Modifier.fillMaxWidth(), Icons.Rounded.Edit) }
             item(key = "delete") {

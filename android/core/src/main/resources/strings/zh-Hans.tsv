@@ -305,9 +305,11 @@ Approaching	正在接近
 Arrival	到达
 Arrival delays	到达延误
 Arrival forecast	到达预测
+Arrival gate	到达口
 Arrival is before departure	到达时间早于出发时间
 Arrival must be after departure	到达时间必须晚于出发时间
 Arrival terminal	到达航站楼
+Arrival time	到达时间
 Arrival/departure delays	到达/出发延误
 Arrive 3 hours or more behind schedule. You made it anyway.	比计划晚3小时或更久到达。但你还是到了。
 Arrived	已到达
@@ -554,6 +556,7 @@ Departure moved %@ min earlier, now %@	起飞提前 %1$@ 分钟，现为%2$@
 Departure moved %@ min later, now %@	起飞推迟 %1$@ 分钟，现为%2$@
 Departure terminal	出发航站楼
 Departure terminal changed to %@	出发航站楼已改为%@
+Departure time	出发时间
 Departures	出发航班
 Departures appear here once flight lookups are on.	开启航班查询后，出发航班会显示在这里。
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	根据你所在的地区，你可能有权访问、更正或删除你的数据，或反对数据的使用方式。大部分数据都在你的设备上，由你掌控。对于服务器上的数据，请使用 App 中的删除选项，或写信到下方地址；你会在 30 天内收到答复。你也可以向当地的数据保护机构投诉。
@@ -590,6 +593,7 @@ Each flight you finish becomes a print.	每完成一次飞行就会生成一张�
 Each of these opens another app or site, and only when you tap it.	每一项都会打开其他应用或网站，且仅在你点按时打开。
 Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	每个服务只能看到请求所需的信息（机场代码或一片地图区域），以及与访问任何网站一样的 IP 地址。Keepsky 不会向它们发送姓名、账号、设备 ID 或广告 ID。每个服务都有自己的隐私政策。
 Each server has its own accounts. Your flights stay on this phone when you change it.	每台服务器都有各自的账号。更换服务器时，你的航班仍保留在这部手机上。
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	每个值都会显示由哪个来源报告以及最近一次确认的时间。数值即使没有变化，也可能被再次确认。
 Earlier	更早
 Early delay warnings	延误提前预警
 Early delay warnings, full statistics and more	延误提前预警、完整统计等
@@ -880,7 +884,10 @@ Lands %@	%@降落
 Lands %@. Gate to gate %@.	%@降落。登机口到登机口 %@。
 Lands at %@	%@降落
 Lands in	距降落
+Last changed %@ (%@)	最后变更 %@（%@）
 Last checked %@	最后检查 %@
+Last confirmed %@ (%@)	最后确认 %@（%@）
+Last fix %@	最后定位 %@
 Last sent	上次发送
 Last synced %@	上次同步:%@
 Last updated %@ ago, may be out of date	%@前更新，可能已过时
@@ -1050,6 +1057,7 @@ No posts yet.	还没有帖子。
 No prints yet	还没有印记
 No report yet	暂无报告
 No source has reported on this airport yet. That is not the same as running normally.	目前还没有任何来源报告该机场的情况。这并不等同于运行正常。
+No source has reported this yet.	尚无来源报告此项。
 No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	照片中没有找到同步密钥。请将手机靠近，让代码占满画面，或粘贴密钥。
 No thanks	不用了
 No trip coming up	没有即将到来的行程
@@ -1189,6 +1197,7 @@ Please take me to this address by taxi.	请送我到这个地址。
 Polar	极地
 Polar Route	极地航线
 Popular on the feed	动态热门
+Position	位置
 Post	发布
 Post a photo	发布照片
 Post deleted.	帖子已删除。
@@ -1393,6 +1402,7 @@ Someone	有人
 Something else	其他
 Something went wrong getting flight data. Try again in a few minutes.	获取航班数据时出错。请过几分钟再试。
 Soon after takeoff	起飞后不久
+Source: %@	来源：%@
 Spam or a scam	垃圾信息或诈骗
 Speak up	及时举报
 Split here	在此拆分
@@ -1745,6 +1755,7 @@ Where is baggage claim?	行李提取处在哪里？
 Where is the train to the city?	去市区的火车在哪里？
 Where the data comes from	数据来源
 Where the feed lives	动态所在的位置
+Where this comes from	数据来源
 Where you are now	你现在的位置
 Which flight is next?	下一个航班是哪班？
 Who you follow, who follows you and who you blocked	你关注的人、关注你的人和你屏蔽的人

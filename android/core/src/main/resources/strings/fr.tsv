@@ -305,9 +305,11 @@ Approaching	En approche
 Arrival	Arrivée
 Arrival delays	Retards à l'arrivée
 Arrival forecast	Prévision d'arrivée
+Arrival gate	Porte d'arrivée
 Arrival is before departure	L'arrivée est avant le départ
 Arrival must be after departure	L'arrivée doit être après le départ
 Arrival terminal	Terminal d'arrivée
+Arrival time	Heure d'arrivée
 Arrival/departure delays	Retards arrivée/départ
 Arrive 3 hours or more behind schedule. You made it anyway.	Arrivez avec 3 heures de retard ou plus. Vous êtes arrivé quand même.
 Arrived	Arrivé
@@ -554,6 +556,7 @@ Departure moved %@ min earlier, now %@	Le départ a avancé de %1$@ min, il est 
 Departure moved %@ min later, now %@	Le départ a été repoussé de %1$@ min, il est maintenant à %2$@
 Departure terminal	Terminal de départ
 Departure terminal changed to %@	Terminal de départ changé pour %@
+Departure time	Heure de départ
 Departures	Départs
 Departures appear here once flight lookups are on.	Les départs s'afficheront ici une fois la recherche de vols activée.
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	Selon l'endroit où vous vivez, vous pouvez avoir le droit d'accéder à vos données, de les corriger ou de les supprimer, ou de vous opposer à leur utilisation. La plupart sont sur votre appareil, entre vos mains. Pour ce qui est sur un serveur, utilisez les options de suppression de l'app ou écrivez à l'adresse ci-dessous ; vous aurez une réponse sous 30 jours. Vous pouvez aussi saisir votre autorité locale de protection des données.
@@ -590,6 +593,7 @@ Each flight you finish becomes a print.	Chaque vol terminé devient un print.
 Each of these opens another app or site, and only when you tap it.	Chacun ouvre une autre app ou un autre site, et seulement quand vous le touchez.
 Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	Chacun ne voit que ce dont la requête a besoin (codes d'aéroport ou une zone de carte) et votre adresse IP, comme n'importe quel site web. Keepsky ne leur envoie aucun nom, compte, identifiant d'appareil ni identifiant publicitaire. Chaque service a sa propre politique de confidentialité.
 Each server has its own accounts. Your flights stay on this phone when you change it.	Chaque serveur a ses propres comptes. Vos vols restent sur ce téléphone quand vous en changez.
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	Chaque valeur indique quelle source l'a signalée et quand elle a été confirmée pour la dernière fois. Une valeur peut être reconfirmée sans changer.
 Earlier	Précédents
 Early delay warnings	Alertes de retard précoces
 Early delay warnings, full statistics and more	Alertes de retard précoces, statistiques complètes et plus
@@ -880,7 +884,10 @@ Lands %@	Atterrit %@
 Lands %@. Gate to gate %@.	Atterrit le %@. De porte à porte : %@.
 Lands at %@	Atterrit à %@
 Lands in	Atterrit dans
+Last changed %@ (%@)	Dernier changement %@ (%@)
 Last checked %@	Dernière vérification %@
+Last confirmed %@ (%@)	Dernière confirmation %@ (%@)
+Last fix %@	Dernière position %@
 Last sent	Dernier envoi
 Last synced %@	Dernière synchronisation : %@
 Last updated %@ ago, may be out of date	Mis à jour il y a %@, peut-être périmé
@@ -1050,6 +1057,7 @@ No posts yet.	Pas encore de publications.
 No prints yet	Aucun tirage pour l'instant
 No report yet	Pas encore de bulletin
 No source has reported on this airport yet. That is not the same as running normally.	Aucune source n'a encore fourni d'information sur cet aéroport. Ce n'est pas la même chose qu'un fonctionnement normal.
+No source has reported this yet.	Aucune source ne l'a encore signalé.
 No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	Aucune clé de synchronisation n'a été trouvée sur la photo. Rapprochez le téléphone pour que le code la remplisse, ou collez la clé.
 No thanks	Non merci
 No trip coming up	Aucun voyage à venir
@@ -1189,6 +1197,7 @@ Please take me to this address by taxi.	Pouvez-vous m'emmener à cette adresse, 
 Polar	Polaire
 Polar Route	Route polaire
 Popular on the feed	Populaire sur le fil
+Position	Position
 Post	Publier
 Post a photo	Publier une photo
 Post deleted.	Publication supprimée.
@@ -1393,6 +1402,7 @@ Someone	Quelqu'un
 Something else	Autre chose
 Something went wrong getting flight data. Try again in a few minutes.	Un problème est survenu lors de la récupération des données de vol. Réessayez dans quelques minutes.
 Soon after takeoff	Peu après le décollage
+Source: %@	Source : %@
 Spam or a scam	Spam ou arnaque
 Speak up	Signalez
 Split here	Séparer ici
@@ -1745,6 +1755,7 @@ Where is baggage claim?	Où se trouve la livraison des bagages ?
 Where is the train to the city?	Où est le train pour le centre-ville ?
 Where the data comes from	D'où viennent les données
 Where the feed lives	Là où vit le fil
+Where this comes from	D'où cela provient
 Where you are now	Où vous êtes en ce moment
 Which flight is next?	Quel est votre prochain vol ?
 Who you follow, who follows you and who you blocked	Qui vous suivez, qui vous suit et qui vous avez bloqué

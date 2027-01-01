@@ -305,9 +305,11 @@ Approaching	接近中
 Arrival	到着
 Arrival delays	到着の遅延
 Arrival forecast	到着予測
+Arrival gate	到着ゲート
 Arrival is before departure	到着が出発より前になっています
 Arrival must be after departure	到着は出発より後にしてください
 Arrival terminal	到着ターミナル
+Arrival time	到着時刻
 Arrival/departure delays	到着・出発の遅延
 Arrive 3 hours or more behind schedule. You made it anyway.	予定より3時間以上遅れて到着。それでもたどり着きました。
 Arrived	到着済み
@@ -554,6 +556,7 @@ Departure moved %@ min earlier, now %@	出発が%1$@分早まり、%2$@になり
 Departure moved %@ min later, now %@	出発が%1$@分遅れ、%2$@になりました
 Departure terminal	出発ターミナル
 Departure terminal changed to %@	出発ターミナルが%@に変更されました
+Departure time	出発時刻
 Departures	出発便
 Departures appear here once flight lookups are on.	便の検索が使えるようになると、出発便がここに表示されます。
 Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	お住まいの地域によっては、データへのアクセス、訂正、削除を求めたり、利用方法に異議を申し立てたりする権利があります。データの大半はあなたのデバイス内にあり、あなた自身が管理しています。サーバー上のデータについては、アプリ内の削除オプションを使うか、下記のアドレスにご連絡ください。30日以内に回答します。お住まいの地域のデータ保護当局に苦情を申し立てることもできます。
@@ -590,6 +593,7 @@ Each flight you finish becomes a print.	フライトを終えるたびにプリ�
 Each of these opens another app or site, and only when you tap it.	どれも、タップしたときだけ別のアプリやサイトを開きます。
 Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	各サービスが受け取るのは、リクエストに必要な情報（空港コード、地図の範囲）と、一般的なウェブサイトと同様にIPアドレスだけです。Keepskyは名前、アカウント、デバイスID、広告IDを送信しません。各サービスには独自のプライバシーポリシーがあります。
 Each server has its own accounts. Your flights stay on this phone when you change it.	アカウントはサーバごとに別です。サーバを変えても、フライトはこのスマートフォンに残ります。
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	各値には、どのソースが報告したか、いつ最後に確認されたかが表示されます。値が変わらなくても、再確認されることがあります。
 Earlier	過去
 Early delay warnings	遅延の早期警告
 Early delay warnings, full statistics and more	遅延の早期警告、詳しい統計など
@@ -880,7 +884,10 @@ Lands %@	%@着陸
 Lands %@. Gate to gate %@.	%@着陸。ゲートからゲートまで%@。
 Lands at %@	%@に着陸
 Lands in	着陸まで
+Last changed %@ (%@)	最終変更 %@（%@）
 Last checked %@	最終確認 %@
+Last confirmed %@ (%@)	最終確認 %@（%@）
+Last fix %@	最終位置 %@
 Last sent	最終送信
 Last synced %@	最終同期: %@
 Last updated %@ ago, may be out of date	%@前に更新、情報が古い可能性があります
@@ -1050,6 +1057,7 @@ No posts yet.	まだ投稿はありません。
 No prints yet	プリントはまだありません
 No report yet	まだ報告がありません
 No source has reported on this airport yet. That is not the same as running normally.	この空港についてはまだどの情報源からも報告がありません。通常運航とは限りません。
+No source has reported this yet.	まだどのソースからも報告されていません。
 No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	写真に同期キーが見つかりませんでした。コードが画面いっぱいになるように近づけるか、キーを貼り付けてください。
 No thanks	今回はしない
 No trip coming up	予定の旅程はありません
@@ -1189,6 +1197,7 @@ Please take me to this address by taxi.	この住所までお願いします。
 Polar	極地
 Polar Route	極ルート
 Popular on the feed	フィードで人気
+Position	位置
 Post	投稿
 Post a photo	写真を投稿
 Post deleted.	投稿を削除しました。
@@ -1393,6 +1402,7 @@ Someone	誰か
 Something else	その他
 Something went wrong getting flight data. Try again in a few minutes.	フライトデータの取得中に問題が発生しました。数分後にもう一度お試しください。
 Soon after takeoff	離陸直後
+Source: %@	ソース：%@
 Spam or a scam	スパムまたは詐欺
 Speak up	報告する
 Split here	ここで分ける
@@ -1745,6 +1755,7 @@ Where is baggage claim?	手荷物受取所はどこですか？
 Where is the train to the city?	市内へ行く電車はどこですか？
 Where the data comes from	データの出どころ
 Where the feed lives	フィードの保存先
+Where this comes from	情報の出どころ
 Where you are now	現在地
 Which flight is next?	次のフライトは？
 Who you follow, who follows you and who you blocked	フォロー中の人、フォロワー、ブロックした人

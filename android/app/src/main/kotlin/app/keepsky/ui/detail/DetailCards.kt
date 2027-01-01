@@ -48,6 +48,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.keepsky.core.model.ValueStamp
 import app.keepsky.core.model.TravelReason
 import app.keepsky.core.plane.PlaneShape
 import app.keepsky.core.flight.Countdown
@@ -91,6 +92,7 @@ import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
 import java.time.Duration
+import java.time.ZoneId
 import java.time.Instant
 
 internal val bigText: Boolean @Composable get() = LocalDensity.current.fontScale >= 1.4f
@@ -383,6 +385,46 @@ fun SourceLine(f: Flight, now: Instant, busy: Boolean, onCheck: (() -> Unit)?, m
         }
         Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = if (stale) c.warn else c.muted)
         if (onCheck != null) PillButton(if (busy) tr("Checking") else tr("Check now"), { if (!busy) onCheck() }, quiet = true)
+    }
+}
+
+/** Each value with who said it, when they last did, and since when it is so. */
+@Composable
+fun SourcesCard(f: Flight, now: Instant) {
+    val c = Keepsky.colors
+    val here = ZoneId.systemDefault()
+    fun at(t: Instant) = if (Duration.between(t, now).abs() < Duration.ofHours(20)) Fmt.time(t, here) else "${Fmt.day(t, here)} ${Fmt.time(t, here)}"
+    @Composable fun Row(title: String, value: String, stamp: ValueStamp) = Column(Modifier.semantics(mergeDescendants = true) {}) {
+        Text(title, style = MaterialTheme.typography.bodySmall, color = c.muted)
+        Text(value, style = MaterialTheme.typography.bodyLarge, color = c.ink)
+        Text(tr("Source: %@", stamp.source), style = MaterialTheme.typography.bodySmall, color = c.muted)
+        Text(tr("Last confirmed %@ (%@)", at(stamp.seen), Fmt.ago(stamp.seen, now)), style = MaterialTheme.typography.bodySmall, color = c.muted)
+        stamp.changed?.let { Text(tr("Last changed %@ (%@)", at(it), Fmt.ago(it, now)), style = MaterialTheme.typography.bodySmall, color = c.muted) }
+    }
+    KeepskyCard {
+        SectionTitle(tr("Where this comes from"))
+        Text(tr("Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        val silent = mutableListOf<String>()
+        for (v in ValueStamp.Value.entries) {
+            val (title, value) = when (v) {
+                ValueStamp.Value.Departure -> tr("Departure time") to Fmt.time(f.departure.best, f.departure.airport.zone)
+                ValueStamp.Value.Arrival -> tr("Arrival time") to Fmt.time(f.arrival.best, f.arrival.airport.zone)
+                ValueStamp.Value.DepartureGate -> tr("Departure gate") to f.departure.gate.orEmpty()
+                ValueStamp.Value.ArrivalGate -> tr("Arrival gate") to f.arrival.gate.orEmpty()
+                ValueStamp.Value.DepartureTerminal -> tr("Departure terminal") to f.departure.terminal.orEmpty()
+                ValueStamp.Value.ArrivalTerminal -> tr("Arrival terminal") to f.arrival.terminal.orEmpty()
+                ValueStamp.Value.Belt -> tr("Baggage belt") to f.arrival.baggageBelt.orEmpty()
+                ValueStamp.Value.Status -> tr("Flight status") to f.phase.label
+                ValueStamp.Value.Plane -> tr("Aircraft") to listOfNotNull(f.aircraft?.model, f.aircraft?.registration).joinToString(" · ")
+            }
+            val stamp = v.stamp(f)
+            if (stamp == null) silent += title else Row(title, value, stamp)
+        }
+        f.position?.let { Row(tr("Position"), tr("Last fix %@", Fmt.ago(it.reportedAt, now)), ValueStamp(it.source, it.reportedAt)) } ?: run { silent += tr("Position") }
+        Column {
+            Text(tr("No source has reported this yet."), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            Text(silent.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        }
     }
 }
 
