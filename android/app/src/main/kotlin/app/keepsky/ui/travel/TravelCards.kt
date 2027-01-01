@@ -15,11 +15,14 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.PassengerRights
+import app.keepsky.core.travel.Phrasebook
+import app.keepsky.core.travel.ScheduleChange
 import app.keepsky.ui.nav.Navigator
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.core.flight.AlternateFlights
 import app.keepsky.ui.share.AlternatesCard
 import app.keepsky.ui.share.PickupCard
+import java.time.Duration
 import java.time.Instant
 
 // What helps you make this flight and the next one. The flight's page shows [travelFirst] before its own cards and
@@ -33,6 +36,7 @@ fun LazyListScope.travelFirst(f: Flight, now: Instant, state: FlightsState, flig
     }
     val plans = Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles)
     val phase = FlightClock.phase(f, now)
+    if (!phase.hasDeparted) ScheduleChange.of(f)?.let { item(key = "changed") { ScheduleChangeCard(f, it) } }
     // A cancelled or diverted flight says so first, and what you're owed right after.
     if (!f.isTrouble && PassengerRights.assess(f).isNotEmpty()) item(key = "rights") { RightsCard(f) }
     if (!f.isTrouble && AlternateFlights.applies(f, phase)) item(key = "others") { AlternatesCard(f, now, flights) }
@@ -47,9 +51,28 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
     if (f.isFriend) return
     val phase = FlightClock.phase(f, now)
     if (phase < FlightPhase.TaxiOut && phase != FlightPhase.CheckIn) item(key = "leave") { LeaveCard(f, now, state, flights, nav) }
-    if (phase < FlightPhase.Landed) item(key = "window side") { WindowSideCard(f) }
+    if (f.isTrouble) return
+    if (phase < FlightPhase.Landed) {
+        // Nobody reports on a made-up flight's day.
+        if (!f.isSample && Duration.between(now, f.departure.best) < WEATHER_AHEAD) {
+            item(key = "conditions") { ConditionsCard(f, now) }
+            item(key = "outlook") { OutlookCard(f, now) }
+        }
+        item(key = "arrival forecast") { ArrivalForecastCard(f, now) }
+        item(key = "window side") { WindowSideCard(f) }
+        item(key = "on arrival") { ArrivalCard(f) }
+    }
+    Phrasebook.language(f, now)?.let { language ->
+        item(key = "phrases") { PhrasebookCard(language, state.settings.addresses[f.id].orEmpty(), { typed -> flights.updateSettings { s -> s.copy(addresses = (s.addresses - f.id).let { if (typed.isBlank()) it else it + (f.id to typed) }) } }) }
+    }
+    // Nobody rides to a made-up flight, or from one that landed hours ago.
+    if (!f.isSample && now < f.arrival.best + Duration.ofHours(3)) item(key = "helpers") { TripHelpersCard(f, now, state.settings.displayName) }
     if (phase < FlightPhase.TaxiOut) item(key = "calendar") { CalendarButton(f, now) }
+    item(key = "footprint") { FootprintCard(f, state.settings.useMiles) }
 }
+
+/** Further ahead, today's weather says nothing about your day. */
+private val WEATHER_AHEAD: Duration = Duration.ofHours(48)
 
 private val Flight.isTrouble get() = phase == FlightPhase.Cancelled || phase == FlightPhase.Diverted
 

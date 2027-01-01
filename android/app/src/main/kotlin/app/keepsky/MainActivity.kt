@@ -48,6 +48,7 @@ import app.keepsky.ui.sky.LocalSkySource
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.KeepskyTheme
 import app.keepsky.ui.travel.ImportInbox
+import app.keepsky.ui.travel.LocalSkies
 import app.keepsky.ui.update.LocalUpdates
 import kotlinx.coroutines.launch
 
@@ -147,7 +148,7 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(
                 LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos,
                 LocalWindowPictures provides window, LocalHandTilt provides tilt, LocalEarthSource provides earth, LocalFriends provides graph.friends,
-                LocalSharing provides graph.sharing, LocalUpdates provides graph.updates,
+                LocalSharing provides graph.sharing, LocalUpdates provides graph.updates, LocalSkies provides graph.skies,
                 LocalSkySource provides sky,
             ) {
                 AppShell(

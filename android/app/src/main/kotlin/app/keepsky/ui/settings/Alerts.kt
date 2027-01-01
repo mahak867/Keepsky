@@ -6,7 +6,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,6 +25,7 @@ import app.keepsky.core.plan.PlanModel
 import app.keepsky.core.plan.PremiumFeature
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.KeepskyCard
+import app.keepsky.ui.kit.LinkRow
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.kit.SoftButton
@@ -69,6 +72,7 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
             SwitchRow(tr("Friends' flights"), s.alertFriends, { v -> change { it.copy(alertFriends = v) } }, detail = tr("How much you hear about each person is on their page"), enabled = on)
         }
         Group(tr("Reminders")) {
+            SwitchRow(tr("Morning-of summary"), s.morningSummary, { v -> change { it.copy(morningSummary = v) } }, detail = tr("At 7 on the day: times, gate and when to leave"), enabled = on)
             SwitchRow(tr("Check-in opens"), s.checkInReminder, { v -> change { it.copy(checkInReminder = v) } }, detail = tr("A day before you leave"), enabled = on)
             SwitchRow(tr("Time to leave"), s.leaveReminder, { v -> change { it.copy(leaveReminder = v) } }, detail = tr("Once you've typed how long you need to the airport"), enabled = on)
             SwitchRow(tr("Boarding soon"), s.boardingReminder, { v -> change { it.copy(boardingReminder = v) } }, detail = tr("With the gate, when boarding usually starts"), enabled = on)
@@ -79,6 +83,10 @@ fun AlertsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, feedAva
                 detail = tr("When the plane coming for you is running late. Keepsky's own estimate."), enabled = on,
             )
         } else PremiumLock(PremiumFeature.EarlyWarnings, premium, { nav.open(Screen.Premium) })
+        if (allowed) Group(tr("How they sound"), tr("Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.")) {
+            LinkRow(tr("Choose by kind"), device::openAlertSettings, icon = Icons.Rounded.Tune)
+            LinkRow(tr("Send a test alert"), device::testAlert, icon = Icons.Rounded.NotificationsActive, arrow = false)
+        }
         if (feedAvailable) Group(tr("Feed")) {
             SwitchRow(tr("Likes, comments and followers"), s.feedAlerts, { v -> change { it.copy(feedAlerts = v) } }, enabled = allowed)
         }

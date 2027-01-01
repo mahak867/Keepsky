@@ -376,7 +376,7 @@ fun SourceLine(f: Flight, now: Instant, busy: Boolean, onCheck: (() -> Unit)?, m
 }
 
 /** The classes that Keepsky names itself when it reads a boarding pass or a logbook. Any other is shown as the airline wrote it. */
-private fun cabinName(cabin: String): String = when (cabin) {
+internal fun cabinName(cabin: String): String = when (cabin) {
     "First" -> tr("First")
     "Business" -> tr("Business")
     "Premium economy" -> tr("Premium economy")

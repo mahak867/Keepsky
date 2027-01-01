@@ -247,6 +247,26 @@ class FlightStoreTest {
         assertEquals("2F", s.flights.single().seat)
     }
 
+    // Put right by hand
+
+    @Test fun `what was typed wrong can be put right`() = runTest {
+        val s = store()
+        assertNull(s.addManual(manual))
+        val id = s.flights.single().id
+        val edit = FlightEdit(LocalDateTime.of(2026, 6, 4, 3, 0), LocalDateTime.of(2026, 6, 4, 9, 0), cancelled = false, departureTerminal = " 3 ", departureGate = "", arrivalTerminal = "4", baggageBelt = "7", cabin = "Business")
+        assertNull(s.edit(id, edit))
+        val f = s.flights.single()
+        assertEquals("local to Delhi", at("2026-06-03T21:30:00Z"), f.departure.scheduled)
+        assertEquals("local to New York", at("2026-06-04T13:00:00Z"), f.arrival.best)
+        assertEquals(listOf("3", null, "4", "7", "Business"), listOf(f.departure.terminal, f.departure.gate, f.arrival.terminal, f.arrival.baggageBelt, f.cabin))
+        assertEquals("Arrival must be after departure", s.edit(id, edit.copy(arrival = LocalDateTime.of(2026, 6, 3, 9, 0)))?.message)
+        assertEquals("a refused change changes nothing", f, s.flights.single())
+        s.edit(id, edit.copy(cancelled = true))
+        assertEquals(app.keepsky.core.model.FlightPhase.Cancelled, s.flights.single().phase)
+        s.edit(id, edit)
+        assertEquals("and it can be taken back", app.keepsky.core.model.FlightPhase.Scheduled, s.flights.single().phase)
+    }
+
     // Whether lookups are on
 
     @Test fun `without lookups nothing is asked, and it says why`() = runTest {

@@ -38,8 +38,12 @@ interface Device {
     fun copy(text: String)
     /** Asks where to keep a CSV file, on the phone's own screen for that. Says true once it is written and false when it couldn't be; nothing when the person goes back. */
     fun saveCsv(name: String, text: String, onResult: (Boolean) -> Unit)
-    /** The phone's own file picker, for text, CSV and calendar files. Null when the file can't be read; nothing when the person goes back. */
+    /** The phone's own file picker, for text, CSV, calendar files, PDFs and pictures. Null when the file can't be read; nothing when the person goes back. */
     fun openText(onResult: (SharedText?) -> Unit)
+    /** Takes a photo of a boarding pass with the phone's own camera app, which needs no permission, and reads it. Null when it can't be read; nothing when the person goes back. */
+    fun photographPass(onResult: (SharedText?) -> Unit)
+    /** Looks for flights in the phone's calendar. The phone asks first, the first time. */
+    fun readCalendar(onResult: (CalendarAnswer) -> Unit)
     /** Opens the phone's clock with an alarm filled in, for the next time it is [at] there. Setting it is up to the person. */
     fun setAlarm(at: LocalTime, label: String) = Unit
     /** Opens the calendar with the event filled in. Saving it is up to the person, so this needs no permission. */
@@ -48,6 +52,8 @@ interface Device {
     fun pickPhoto(square: Boolean, onResult: (PickedPhoto) -> Unit)
     fun requestAlerts(onResult: (AlertsAnswer) -> Unit)
     fun openAlertSettings()
+    /** Shows an alert like the ones to come, that says it is a test. */
+    fun testAlert()
     val alertsAllowed: State<Boolean>
     /** The countdown is a kind of its own in the phone's settings, and can be off there while alerts are on. */
     val countdownAllowed: State<Boolean> get() = alertsAllowed
@@ -56,6 +62,12 @@ interface Device {
     fun tap(kind: Tap = Tap.Light)
 
     enum class Tap { Light, Success, Warning }
+}
+
+sealed interface CalendarAnswer {
+    data class Read(val shared: SharedText) : CalendarAnswer
+    data object Refused : CalendarAnswer
+    data object Unreadable : CalendarAnswer
 }
 
 sealed interface PickedPhoto {

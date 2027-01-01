@@ -152,8 +152,8 @@ class AlertPolicyTest {
     }
 
     @Test fun `reminders come for what is still ahead`() {
-        fun ids(f: Flight, now: Instant = T0 - hours(30), s: Settings = Settings()) = AlertPolicy.reminders(f, s, now, LHR.zone).map { it.id }
-        val both = AlertPolicy.reminders(flight(gate = "B12"), Settings(), T0 - hours(30), LHR.zone)
+        fun ids(f: Flight, now: Instant = T0 - hours(30), s: Settings = Settings(morningSummary = false)) = AlertPolicy.reminders(f, s, now, LHR.zone).map { it.id }
+        val both = AlertPolicy.reminders(flight(gate = "B12"), Settings(morningSummary = false), T0 - hours(30), LHR.zone)
         assertEquals(listOf(T0 - hours(24), T0 - min(35)), both.map { it.at })
         assertEquals("said too late they'd mislead", listOf(T0, T0 - min(10)), both.map { it.until })
         assertEquals("LHR → JFK, departs 11:00.", both[0].body)
@@ -161,7 +161,7 @@ class AlertPolicyTest {
         assertEquals("late, check-in is still of use", listOf("f1-checkin", "f1-boarding"), ids(flight(), T0 - hours(5)))
         assertEquals(listOf("f1-checkin"), ids(flight(), T0 - min(10)))
         assertEquals(listOf("f1-boarding"), ids(flight().copy(alerts = AlertLevel.Important)))
-        assertEquals(listOf("f1-checkin"), ids(flight(), s = Settings(boardingReminder = false)))
+        assertEquals(listOf("f1-checkin"), ids(flight(), s = Settings(boardingReminder = false, morningSummary = false)))
         listOf(flight().copy(alerts = AlertLevel.Off), flight(source = FlightSource.Sample), flight().reported(FlightPhase.Cancelled)).forEach { assertTrue(ids(it).isEmpty()) }
         assertTrue(ids(flight(), s = Settings(alertsOn = false)).isEmpty())
         assertEquals("a delay moves boarding", T0 + min(5), AlertPolicy.reminders(flight(delay = 40), Settings(), now, LHR.zone).single { it.id == "f1-boarding" }.at)

@@ -15,6 +15,7 @@
 %@ bags on belt %@	%@ : bagages sur le tapis %@
 %@ before yours	%@ avant le vôtre
 %@ boarding now	%@ : embarquement en cours
+%@ can mean busy roads and queues.	%@ peut entraîner des routes chargées et de longues files d'attente.
 %@ cancelled	%@ annulés
 %@ characters left	%@ caractères restants
 %@ characters too many	%@ caractères en trop
@@ -35,6 +36,7 @@
 %@ delayed %@ min	%@ retardé de %@ min
 %@ diverted	%@ a été dérouté
 %@ diverted to %@	%@ dérouté vers %@
+%@ doesn't publish a forecast.	%@ ne publie pas de prévision.
 %@ early	%@ d'avance
 %@ flight	%@ vol
 %@ flight couldn't be found. Check the number and the day, or add it by hand.	%@ vol introuvable. Vérifiez le numéro et le jour, ou ajoutez-le à la main.
@@ -43,8 +45,11 @@
 %@ flights couldn't be found. Check the numbers and the days, or add them by hand.	%@ vols introuvables. Vérifiez les numéros et les jours, ou ajoutez-les à la main.
 %@ flights shared	%@ vols partagés
 %@ flown	%@ parcourus
+%@ forecast around %@: %@.	Prévisions à %1$@ vers %2$@ : %3$@.
 %@ ft	%@ ft
 %@ gate now %@	%@ : nouvelle porte %@
+%@ h · %@	%@ h · %@
+%@ has new times	%@ a de nouveaux horaires
 %@ has to say yes too.	%@ doit aussi accepter.
 %@ hasn't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@ n'a pas encore ouvert Keepsky en %@, il n'y a donc rien à comparer pour cette année.
 %@ hour ago	il y a %@ heure
@@ -120,6 +125,7 @@
 %@ update	Mise à jour %@
 %@ visit	%@ visite
 %@ visits	%@ visites
+%@ weather: %@.	Météo à %@ : %@.
 %@ year	%@ an
 %@ years	%@ ans
 %@ · Checked %@	%@ · Vérifié %@
@@ -130,13 +136,19 @@
 %@, %@ minutes less	%@, %@ minutes de moins
 %@, %@ minutes more	%@, %@ minutes de plus
 %@, %@ to %@	%@, %@ vers %@
+%@, %@% chance	%1$@, %2$@ % de risque
+%@, at times	%@, par moments
 %@, departs %@	%1$@, départ à %2$@
 %@, departs %@.	%@, départ à %@.
 %@, from its speed and distance	%@, d'après sa vitesse et sa distance
+%@, possible	%@, possible
 %@, sample	%@, exemple
 %@: %@	%@: %@
 %@: %@ %@, you %@	%@ : %@ %@, vous %@
 %@: %@ hours in the air. %@.	%@ : %@ heures en vol. %@.
+%@: %@, %@	%1$@ : %2$@, %3$@
+%@: %@, %@, %@% chance of rain	%1$@ : %2$@, %3$@, %4$@ % de risque de pluie
+%@: was %@, now %@	%1$@ : avant %2$@, maintenant %3$@
 %@: you flew %@. %@.	%@ : vous avez parcouru %@. %@.
 %@: your longest flight was %@ to %@. %@.	%@ : votre vol le plus long était %@ vers %@. %@.
 %@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@ : votre vol le plus retardé était le %2$@ de %3$@ à %4$@, avec %5$@ de retard.
@@ -158,8 +170,10 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Un abonnement Keepsky Premium de Google Play n'est pas concerné. Il continue de se renouveler jusqu'à son annulation dans Google Play, sous Paiements et abonnements.
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	Une marque Premium à côté de votre nom, si vous le souhaitez, et jusqu'à 100 publications par jour au lieu de 30.
 A bio can be up to 160 characters on 4 lines.	La bio peut compter jusqu'à 160 caractères sur 4 lignes.
+A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	La carte d'embarquement que vous photographiez, le fichier que vous ouvrez et votre calendrier sont lus sur ce téléphone, seulement quand vous le demandez. Rien n'est conservé ni envoyé.
 A code your friend can scan with their camera	Un code que votre ami peut scanner avec son appareil photo
 A day before you leave	La veille de votre départ
+A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	Selon les règles de l'UE, un départ avancé de plus d'une heure compte comme une annulation.
 A flight I pick	Un vol que je choisis
 A flight leaves later or earlier than before.	Un vol part plus tard ou plus tôt que prévu.
 A friend	Un ami
@@ -167,12 +181,14 @@ A full refund if you choose not to fly, after 5 hours of delay.	Remboursement in
 A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	Remboursement intégral si vous décidez de ne pas voyager, car le retard atteint 3 heures ou plus sur un vol intérieur.
 A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	Remboursement intégral si vous décidez de ne pas voyager, car le retard atteint 6 heures ou plus sur un vol international.
 A full refund to your original payment if you turn down the rebooking or travel credit, whatever the reason for the cancellation.	Remboursement intégral sur votre moyen de paiement d'origine si vous refusez le réacheminement ou l'avoir, quelle que soit la raison de l'annulation.
+A gate change or a delay will look and sound like this.	Un changement de porte ou un retard aura cet aspect et ce son.
 A hotel with transfers if you need one.	Un hôtel avec transferts si nécessaire.
 A keepsake from Keepsky. Not valid for travel.	Un souvenir de Keepsky. Non valable pour voyager.
 A line about how you fly	Une phrase sur votre façon de voler
 A link to follow this flight in a browser, without the app	Un lien pour suivre ce vol dans un navigateur, sans l'app
 A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	Une page en direct et les appareils reliés passent par un serveur Keepsky, uniquement une fois que vous les activez. Tout est d'abord chiffré sur ce téléphone, et le serveur ne peut pas le lire. Toute personne qui a le lien d'une page en direct voit le vol, jamais votre siège, votre code de réservation ni vos notes.
 A new gate or terminal for one of your flights.	Une nouvelle porte ou un nouveau terminal pour l'un de vos vols.
+A refund is up to the airline	Le remboursement dépend de la compagnie
 A refund or a new flight, your choice.	Un remboursement ou un nouveau vol, au choix.
 A small mark beside your name	Une petite marque à côté de votre nom
 A souvenir, not a boarding pass: an airport can't scan it. It never shows a booking code.	Un souvenir, pas une carte d’embarquement : un aéroport ne peut pas la scanner. Elle n’affiche jamais de code de réservation.
@@ -209,10 +225,14 @@ Added %@##date	Ajouté le %@
 Added to your flights	Ajouté à vos vols
 Adding this route to my list.	J'ajoute cette ligne à ma liste.
 After each of your flights lands, Keepsky draws its print from the real path and the sky outside.	Après l'atterrissage de chacun de vos vols, Keepsky dessine son tirage à partir de la trajectoire réelle et du ciel au-dehors.
+After landing, get bright light in the morning and avoid it after about 6 pm local time.	Après l'atterrissage, exposez-vous à une lumière vive le matin et évitez-la après 18 h, heure locale.
+After landing, get light in the late afternoon and stay up until local bedtime.	Après l'atterrissage, exposez-vous à la lumière en fin d'après-midi et restez éveillé jusqu'à l'heure du coucher locale.
+Against the scheduled %@. This is our own estimate, not the airline's.	Par rapport à l'heure prévue de %@. C'est notre propre estimation, pas celle de la compagnie.
 Age	Âge
 Agree to the feed rules first.	Acceptez d'abord les règles du fil.
 Ahead of Schedule	En avance
 Ahead of schedule	En avance
+Air time	Temps de vol
 Aircraft	Appareil
 Aircraft %@	Appareil %@
 Aircraft %@ (%@) assigned	Appareil %1$@ (%2$@) affecté
@@ -230,6 +250,8 @@ Airlines often publish a flight's details only a few days ahead. Try again close
 Airlines usually offer another flight or your money back. Their app is often the fastest way to choose.	Les compagnies proposent en général un autre vol ou un remboursement. Leur app est souvent le moyen le plus rapide de choisir.
 Airport %@, %@ posts in the last day	Aéroport %@, %@ publications au cours du dernier jour
 Airport cities and time zones, Open Database License	Villes et fuseaux horaires des aéroports, Open Database License
+Airport closure	Fermeture de l'aéroport
+Airport conditions	Conditions de l'aéroport
 Airport routine	Routine à l'aéroport
 Airports	Aéroports
 Airports missing: will look up by number	Aéroports manquants : recherche par numéro
@@ -263,8 +285,12 @@ Anyone with the link can follow %@ in a web browser, without the app.	Toute pers
 Appearance	Apparence
 Approaching	En approche
 Arrival	Arrivée
+Arrival delays	Retards à l'arrivée
+Arrival forecast	Prévision d'arrivée
 Arrival is before departure	L'arrivée est avant le départ
 Arrival must be after departure	L'arrivée doit être après le départ
+Arrival terminal	Terminal d'arrivée
+Arrival/departure delays	Retards arrivée/départ
 Arrive 3 hours or more behind schedule. You made it anyway.	Arrivez avec 3 heures de retard ou plus. Vous êtes arrivé quand même.
 Arrived	Arrivé
 Arrived %@	Arrivé %@
@@ -273,12 +299,19 @@ Arrived at the gate	Arrivé à la porte
 Arrived at the gate %@	Arrivé à la porte %@
 Arrived early %@ times	Arrivé en avance %@ fois
 Arrived early once	Arrivé en avance une fois
+Arrives	Arrivée
 Arrives %@	Arrive %@
 Arrives %@ %@	Arrivée %@ %@
+Arrives %@ earlier than booked	Arrive %@ plus tôt que prévu à la réservation
+Arrives %@ later than booked	Arrive %@ plus tard que prévu à la réservation
+Arrives %@ min early	Arrive %@ min en avance
+Arrives %@ min late	Arrive avec %@ min de retard
+Arrives on time	Arrive à l'heure
 Arriving from %@	Arrive de %@
 Ask %@	Demander à %@
 Ask to connect	Demander la connexion
 Asked. %@ has to say yes, then you'll see them here.	Demande envoyée. %@ doit accepter, puis s'affichera ici.
+At 7 on the day: times, gate and when to leave	À 7 h le jour même : horaires, porte et heure de départ
 At the airport	À l’aéroport
 At the gate	À la porte
 At the gate in	À la porte dans
@@ -291,6 +324,7 @@ Badges	Badges
 Badges come only from your own flights once they land. Past flights you import earn them too.	Les badges viennent uniquement de vos propres vols, une fois atterris. Les vols passés que vous importez en gagnent aussi.
 Bag drop	Dépôt des bagages
 Bag drop, who to call	Dépose des bagages, qui appeler
+Baggage belt	Tapis à bagages
 Bags	Bagages
 Bags belt %@	Tapis bagages %@
 Bags on belt %@	Bagages sur le tapis %@
@@ -300,7 +334,9 @@ Be kind, and careful	Bienveillance et prudence
 Be the first: post a photo from one of your flights.	Soyez le premier : publiez une photo d'un de vos vols.
 Before that	Avant cela
 Before the airline says so	Avant que la compagnie ne l'annonce
+Before you fly	Avant le départ
 Before you join in	Avant de participer
+Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	En dessous du seuil américain de changement important de %@ heures pour ce trajet : le remboursement dépend de la compagnie.
 Belt	Tapis
 Belt %@	Tapis %@
 Bio	Bio
@@ -324,8 +360,10 @@ Booking code	Code de réservation
 Border Crosser	Passe-frontières
 Buffers are the minutes you want at the airport before departure.	Les marges sont les minutes que vous voulez à l'aéroport avant le départ.
 Business	Affaires
+CO₂ per passenger	CO₂ par passager
 CSV import	Import CSV
 CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	L'import CSV fonctionne avec les exports de myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty et la plupart des tableurs.
+Cabin	Cabine
 Cabin crew. Views from the jump seat.	Personnel de cabine. Vues depuis le strapontin.
 Calendar	Calendrier
 Cancel	Annuler
@@ -353,6 +391,7 @@ Checking	Vérification
 Chennai based. Short hops, big views.	Basé à Chennai. Vols courts, grandes vues.
 Choose a photo	Choisir une photo
 Choose another photo	Choisir une autre photo
+Choose by kind	Choisir par type
 Choose two different airports	Choisissez deux aéroports différents
 Chosen photo	Photo choisie
 Citizenship (country), for connection timing	Nationalité (pays), pour le calcul des correspondances
@@ -367,6 +406,7 @@ Clockwork	Réglé comme une horloge
 Close	Fermer
 Closed##window blind	Fermé
 Clouds building all the way to London.	Des nuages qui s’amoncellent jusqu’à Londres.
+Cloudy	Nuageux
 Coast to coast, window seat.	D'une côte à l'autre, côté hublot.
 Coastlines on the globe, public domain	Côtes du globe, domaine public
 Code from the other device	Code de l'autre appareil
@@ -377,6 +417,7 @@ Compare	Comparer
 Compare with %@	Vous comparer avec %@
 Compare with %@?	Vous comparer avec %@ ?
 Compare with friends	Comparaison avec des amis
+Compared with the schedule first saved for this flight. The airline may have told you sooner than Keepsky noticed. This is a guide to the published rules, not legal advice.	Comparé avec le premier horaire enregistré pour ce vol. La compagnie a pu vous prévenir avant que Keepsky ne le remarque. Ceci est un guide des règles publiées, pas un conseil juridique.
 Comparing	Comparaison en cours
 Comparing is part of Keepsky Premium	La comparaison fait partie de Keepsky Premium
 Comparing never shares	La comparaison ne partage jamais
@@ -411,6 +452,8 @@ Couldn't load your devices.	Impossible de charger vos appareils.
 Couldn't post	Publication impossible
 Couldn't reach the server.	Impossible de joindre le serveur.
 Couldn't read that file.	Impossible de lire ce fichier.
+Couldn't read the calendar on this phone.	Impossible de lire le calendrier de ce téléphone.
+Couldn't read the forecast for %@.	Impossible de lire la prévision pour %@.
 Couldn't refresh. %@	Actualisation impossible. %@
 Couldn't save the file.	Impossible d'enregistrer le fichier.
 Couldn't send. %@	Envoi impossible. %@
@@ -455,21 +498,30 @@ Delete this comment?	Supprimer ce commentaire ?
 Delete this post?	Supprimer cette publication ?
 Delete waiting post	Supprimer la publication en attente
 Deleted from the server	Supprimé du serveur
+Dense fog	Brouillard dense
 Departed	Parti
 Departs	Départ
 Departs %@	Départ %@
 Departs %@ %@	Départ %@ %@
 Departs %@ %@ %@	Départ %@ %@ %@
+Departs %@ at %@.	Départ de %1$@ à %2$@.
+Departs %@ earlier than booked	Part %@ plus tôt que prévu à la réservation
+Departs %@ later than booked	Part %@ plus tard que prévu à la réservation
 Departs in	Départ dans
 Departure	Départ
+Departure %@	Départ %@
+Departure delays	Retards au départ
+Departure gate	Porte de départ
 Departure gate assigned: %@	Porte de départ attribuée : %@
 Departure moved %@ min earlier, now %@	Le départ a avancé de %1$@ min, il est maintenant à %2$@
 Departure moved %@ min later, now %@	Le départ a été repoussé de %1$@ min, il est maintenant à %2$@
+Departure terminal	Terminal de départ
 Departure terminal changed to %@	Terminal de départ changé pour %@
 Desk %@	Comptoir %@
 Detailed statistics	Statistiques détaillées
 Devices	Appareils
 Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	Les appareils avec la même clé partagent vos vols et réglages. Sur iPhone, c'est dans Réglages, Synchronisation et import d'e-mails.
+DigiYatra for faster entry	DigiYatra pour entrer plus vite
 Directions to %@	Itinéraire vers %@
 Discard	Abandonner
 Discard this post?	Abandonner cette publication ?
@@ -477,6 +529,7 @@ Discard your changes?	Abandonner vos modifications ?
 Display	Affichage
 Display name	Nom affiché
 Distance	Distance
+Distance and footprint	Distance et empreinte
 Distance left	Distance restante
 Diverted	Dérouté
 Diverted to %@	Dérouté vers %@
@@ -488,8 +541,11 @@ Doors close in	Portes fermées dans
 Doors closing	Fermeture des portes
 Drag to turn	Faites glisser pour tourner
 Drawn from each flight's real path and the sky along the way.	Dessiné à partir de la trajectoire réelle de chaque vol et du ciel en route.
+Drizzle	Bruine
+Dust or sand	Poussière ou sable
 EU rules (EU261)	Règles de l'UE (EU261)
 Each flight you finish becomes a print.	Chaque vol terminé devient un print.
+Each of these opens another app or site, and only when you tap it.	Chacun ouvre une autre app ou un autre site, et seulement quand vous le touchez.
 Each server has its own accounts. Your flights stay on this phone when you change it.	Chaque serveur a ses propres comptes. Vos vols restent sur ce téléphone quand vous en changez.
 Earlier	Précédents
 Early delay warnings	Alertes de retard précoces
@@ -498,11 +554,14 @@ Early start, good coffee, better view.	Départ tôt, bon café, vue encore meill
 Early warnings	Alertes précoces
 Earned %@	Obtenu le %@
 Earned %@ on %@	Obtenu le %@ sur %@
+East	Est
 Economy	Économique
 Edit	Modifier
+Edit %@	Modifier %@
 Edit how long you need to %@	Modifier votre temps de trajet vers %@
 Edit profile	Modifier le profil
 Edit seat, booking code and notes	Modifier le siège, le code de réservation et les notes
+Edit times and gates	Modifier les horaires et les portes
 Either of you can stop at any time, and your totals are then deleted from the server.	Chacun peut arrêter à tout moment, et vos totaux sont alors supprimés du serveur.
 En route	En route
 Ends %@.	Prend fin %@.
@@ -510,8 +569,10 @@ Enter a three-letter airport code, like MAA.	Saisissez un code d'aéroport à tr
 Enter an airline code and number, like BA 117	Saisissez un code et un numéro de compagnie, par ex. BA 117
 Enter the whole address, starting with https.	Saisissez l'adresse complète, en commençant par https.
 Equator	Équateur
+Estimate for %@ using typical per-km factors; your airline's own figure may differ.	Estimation pour %@ avec des facteurs typiques par km ; le chiffre de votre compagnie peut différer.
 Estimated	Estimé
 Estimated along the planned route, because the plane has no recent signal.	Estimé sur la route prévue, car l'avion n'a pas de signal récent.
+Estimated from the airline's times, our delay forecast and typical taxi times. It updates as the flight progresses.	Estimé d'après les horaires de la compagnie, notre prévision de retard et les temps de roulage habituels. Mis à jour au fil du vol.
 Estimated · last signal %@	Estimé · dernier signal %@
 Estimated · no live signal	Estimé · pas de signal en direct
 Every airport this year was one you had been to before	Tous les aéroports de cette année, vous les connaissiez déjà
@@ -526,8 +587,11 @@ Everyone on this Keepsky server's feed can see what you post.	Tout le monde sur 
 Everyone on this Keepsky server's feed can see your post.	Tout le monde sur le fil de ce serveur Keepsky peut voir votre publication.
 Everything	Tout
 Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	Tout est d'abord chiffré sur l'appareil : le serveur ne stocke que des données chiffrées et ne voit jamais la clé.
+Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.	Tout est lu sur ce téléphone uniquement. Fonctionne avec les e-mails de compagnies et d'agences, les invitations de calendrier et les discussions.
 Example	Exemple
 Expand	Développer
+Expect about %@ day to adjust.	Prévoyez environ %@ jour pour vous adapter.
+Expect about %@ days to adjust.	Prévoyez environ %@ jours pour vous adapter.
 Expected	Prévu
 Export all flights (CSV)	Exporter tous les vols (CSV)
 Extras in the feed	Des plus dans le fil
@@ -536,10 +600,12 @@ Feed account	Compte du fil
 Feed activity	Activité du fil
 Feed rules	Règles du fil
 Fifteen hours, and every one of them worth it.	Quinze heures, et chacune en valait la peine.
+Find %@ check-in	Trouver l’enregistrement %@
 Find a flight	Trouver un vol
 Find flight	Trouver le vol
 Find flights	Trouver des vols
 Find other flights	Trouver d'autres vols
+Finds flights airlines and mail apps put there	Trouve les vols ajoutés par les compagnies et les applis de messagerie
 First	Première
 First light	Premières lueurs
 First snow on the peaks, right under the wing.	Première neige sur les sommets, juste sous l'aile.
@@ -579,6 +645,8 @@ Fly inside the Arctic or Antarctic Circle.	Volez à l'intérieur du cercle polai
 Fly the same route in both directions.	Volez la même route dans les deux sens.
 Fly to airports on different continents.	Volez vers des aéroports de continents différents.
 Fly with different airlines.	Volez avec des compagnies différentes.
+Fog	Brouillard
+Fog or very low cloud	Brouillard ou nuages très bas
 Follow	Suivre
 Follow %@	Suivre %@
 Follow %@ live	Suivez %@ en direct
@@ -590,7 +658,11 @@ Followers	Abonnés
 Following	Abonnements
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	Suivre vos vols sur la carte, avec portes, tapis et correspondances. Des alertes pour chaque retard, changement de porte et annulation annoncés par la compagnie. Votre Passeport, et lire et publier dans le fil.
 Follows you	Vous suit
+For 3 days before, go to bed and wake up 1 hour earlier each day.	Pendant les 3 jours précédents, couchez-vous et levez-vous 1 heure plus tôt chaque jour.
+For 3 days before, go to bed and wake up 1 hour later each day.	Pendant les 3 jours précédents, couchez-vous et levez-vous 1 heure plus tard chaque jour.
 For You	Pour vous
+For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	Pour la météo, le téléphone interroge le service météo américain et Open-Meteo sur les aéroports de vos vols. Ils reçoivent l'aéroport, jamais votre vol ni votre identité.
+Forecast delay about %@ min.	Retard prévu d'environ %@ min.
 Forget your time to %@	Oublier votre temps de trajet vers %@
 Found %@	Trouvés : %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	Repas et rafraîchissements gratuits, dus à partir de %@ heures de retard pour un vol de cette durée.
@@ -601,6 +673,7 @@ Friends' flights	Vols des amis
 From	De
 From 4 hours before you leave until you have landed	De 4 heures avant votre départ jusqu'à l'atterrissage
 From another app or a spreadsheet	Depuis une autre app ou un tableur
+From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	D'après la prévision officielle de chaque aéroport (TAF). Le repère sur la barre est votre heure. Une prévision peut changer : vérifiez à nouveau à l'approche du jour.
 From your airport	De votre aéroport
 From your flights	Parmi vos vols
 From your ticket	D'après votre billet
@@ -615,8 +688,10 @@ Gate changed from %@ to %@	Porte changée de %@ à %@
 Gate changes	Changements de porte
 Gate changes near departure, boarding, big delays, cancellations and diversions.	Changements de porte avant le départ, embarquement, gros retards, annulations et déroutements.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	Changements de porte, retards, annulations et atterrissages, pour chaque vol de votre liste. Vous pouvez en réduire un seul sur sa propre page.
+Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	Changements de porte, retards, statut et rappels ont chacun leur son et leur volume dans les réglages du téléphone, où vous pouvez les désactiver un par un.
 Gate closed	Porte fermée
 Gate, countdown and changes until you land.	Porte, compte à rebours et changements jusqu'à l'atterrissage.
+Gates	Portes
 Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	Les portes et les horaires changent pendant que vous allez à l'aéroport. Keepsky continue de vérifier et vous prévient, même quand l'app est fermée.
 Get ready to set off at %@ for %@.	Préparez-vous à partir à %1$@ pour le %2$@.
 Globe	Globe
@@ -626,30 +701,41 @@ Globe with the %@ route you have flown	Globe avec la %@ ligne que vous avez parc
 Globe with the %@ routes you have flown	Globe avec les %@ lignes que vous avez parcourues
 Go back	Revenir
 Golden hour at the gate.	L'heure dorée à la porte d'embarquement.
+Good visibility	Bonne visibilité
 Google Play couldn't be reached. Try again in a moment.	Google Play est injoignable. Réessayez dans un instant.
 Google Play couldn't start the purchase. You haven't been charged.	Google Play n'a pas pu lancer l'achat. Vous n'avez pas été débité.
 Google Play couldn't take your last payment and may still try again. Update how you pay in Google Play, or cancel the plan there.	Google Play n'a pas pu prélever votre dernier paiement et peut encore réessayer. Mettez à jour votre moyen de paiement dans Google Play, ou annulez-y la formule.
 Google Play hasn't received it yet. Premium turns on by itself as soon as it does, and you can close this page.	Google Play ne l'a pas encore reçu. Premium s'active tout seul dès réception, vous pouvez fermer cette page.
+Ground delay program	Programme de retard au sol
 Ground speed	Vitesse sol
+Ground stop	Arrêt au sol
+Gusts to %@ kt	Rafales jusqu'à %@ kt
 Haneda at night never gets old.	Haneda de nuit, on ne s'en lasse jamais.
 Have a code from another device?	Vous avez un code d'un autre appareil ?
 Have a friend's code?	Vous avez le code d'un ami ?
+Haze or mist	Brume ou brouillard léger
 Heading to %@ instead	Se dirige plutôt vers %@
 Heading to %@, not %@	Se dirige vers %@, pas %@
+Heavy rain	Fortes pluies
 Held for review	En attente de vérification
 Hide	Masquer
 Hide QR code	Masquer le code QR
 Hide exact dates	Masquer les dates exactes
+Hide the original report	Masquer le bulletin d'origine
 High confidence	Confiance élevée
 Holding pattern	Circuit d'attente
+Holds on flights at airports in the United States	Retenues de vols dans les aéroports des États-Unis
 Home airport	Aéroport d'attache
 Home airport: %@	Aéroport d'attache : %@
+Hotel or address for the taxi	Hôtel ou adresse pour le taxi
 Hours	Heures
 Hours in the air	Heures en vol
 How many countries and airports	Combien de pays et d'aéroports
 How much you hear about each person is on their page	Ce que vous recevez pour chaque personne se règle sur sa page
 How often you landed on time, your average delay and the time you lost.	La fréquence de vos atterrissages à l'heure, votre retard moyen et le temps perdu.
+How they sound	Leur son
 I agree	J'accepte
+I have a connecting flight	J'ai un vol en correspondance
 I understand that all of this is deleted	Je comprends que tout cela sera supprimé
 I was on the one after this. Same view!	J'étais dans le suivant. Même vue !
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Je suis mes vols avec Keepsky. Envoyez-moi les vôtres et je les suivrai.
@@ -672,11 +758,15 @@ It is signed out of this feed account. Its flights stay on it.	Il est déconnect
 It may have been cut short on the way. Ask for it again.	Il a peut-être été coupé en route. Redemandez-le.
 It may have been deleted. Your other flights are where you left them.	Il a peut-être été supprimé. Vos autres vols sont là où vous les avez laissés.
 It never counts as one of yours. Alerts and more about their flights	Il ne compte jamais parmi les vôtres. Alertes et plus sur les vols de cette personne
+It now arrives %@ hours or more later than booked.	Il arrive désormais %@ heures ou plus après l'heure réservée.
+It now departs %@ hours or more earlier than booked.	Il part désormais %@ heures ou plus avant l'heure réservée.
 It won't renew. Everything stays unlocked until then.	Il ne sera pas renouvelé. Tout reste débloqué jusque-là.
 It's here, in from %@	Il est là, arrivé de %@
 It's public	C'est public
 Its author deleted it, or it was taken down.	Son auteur l'a supprimée, ou elle a été retirée.
+Its barcode has the flight, the day and your seat	Son code-barres contient le vol, le jour et votre siège
 Its live page ends too.	Sa page en direct prend fin aussi.
+Jet lag	Décalage horaire
 Join	Rejoindre
 Join the feed	Rejoindre le fil
 Join the feed first	Rejoignez d'abord le fil
@@ -685,6 +775,7 @@ Journeys	Voyages
 Just for fun	Pour le plaisir
 Just landed	Vient d'atterrir
 Just now	À l'instant
+Keep caffeine to the local morning and drink water through the flight.	Limitez la caféine au matin local et buvez de l'eau pendant le vol.
 Keep editing	Continuer à modifier
 Keep writing	Continuer à écrire
 Keep your booking code ready, and keep receipts for food and a hotel.	Gardez votre code de réservation sous la main et conservez les reçus de repas et d'hôtel.
@@ -693,24 +784,27 @@ Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	Carte souvenir du %1$@, d
 Keepsky Premium	Keepsky Premium
 Keepsky Prints	Tirages Keepsky
 Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky ne peut pas rechercher de vols pour le moment. Vous pouvez saisir les horaires de votre billet.
+Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky ne peut pas voir votre calendrier. Vous pouvez l'autoriser dans les réglages du téléphone, sous Autorisations.
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	Keepsky ne peut pas vous prévenir des retards, changements de porte ou de l'embarquement tant que vous n'autorisez pas les notifications.
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky n'a pas pu joindre le service de données de vol. Vérifiez votre connexion et réessayez.
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky a utilisé toutes les recherches de vols de ce mois. Elles reviennent le %@. D'ici là, saisissez les horaires de votre billet.
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky n'est affilié à aucune compagnie ni aucun fournisseur de données. Pour tout ce qui compte, suivez votre compagnie.
 Keepsky print	Tirage Keepsky
 Keepsky print number %@: %@, %@ to %@, %@.	Tirage Keepsky numéro %1$@ : %2$@, de %3$@ à %4$@, %5$@.
-Keepsky reads text, CSV and calendar files up to 10 MB. For a PDF, open it, copy its text and paste it here.	Keepsky lit les fichiers texte, CSV et de calendrier jusqu'à 10 Mo. Pour un PDF, ouvrez-le, copiez son texte et collez-le ici.
+Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky lit les textes, images, PDF, CSV et fichiers de calendrier jusqu'à 10 Mo. Un PDF protégé par mot de passe doit être ouvert ailleurs : copiez son texte et collez-le ici.
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky envoie une copie plus légère, sans la position ni les détails de l'appareil photo.
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	Keepsky envoie le vol à la page après chaque actualisation où il a changé. Entre deux mises à jour, la page fait avancer l'avion à sa dernière vitesse et l'indique comme estimé.
 Keepsky's own estimate of a delay, and an alert when your plane is running late.	L'estimation de retard de Keepsky, et une alerte quand votre avion prend du retard.
 Keepsky's own estimate, not the airline's.	Estimation de Keepsky, pas de la compagnie.
 Keepsky's own warning when your plane is running late, before the airline says so.	L'alerte de Keepsky quand votre avion prend du retard, avant que la compagnie ne l'annonce.
+Land	Atterrissage
 Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	Atterrissez à l'heure (15 minutes de retard au plus) vol après vol. Votre meilleure série est conservée : un retard ne retire jamais un badge.
 Landed	Atterri
 Landed %@	Atterri %@
 Landed at %@	Atterri à %@
 Landed somewhere other than planned.	A atterri ailleurs que prévu.
 Landing	Atterrissage
+Landing %@	Atterrissage %@
 Landing estimate	Atterrissage estimé
 Lands	Atterrit
 Lands %@	Atterrit %@
@@ -725,10 +819,12 @@ Latest print	Dernier print
 Leave at %@	Partez à %@
 Leave between 4 and 7 am local time.	Partez entre 4 h et 7 h, heure locale.
 Leave by %@	Partez avant %@
+Leave by %@.	Partez avant %@.
 Leave for %@	Partir pour %@
 Leave now to make %@ with your usual buffer.	Partez maintenant pour %@ avec votre marge habituelle.
 Leave the aircraft	Quitter l'avion
 Leaves	Départ
+Leaves %@	Départ %@
 Leaves the gate	Quitte la porte
 Left an hour or more late.	Parti avec une heure de retard ou plus.
 Left late at night and flew more than 4 hours.	Parti tard le soir, plus de 4 heures de vol.
@@ -758,13 +854,16 @@ Loading	Chargement
 Loading activity	Chargement de l'activité
 Loading posts	Chargement des publications
 Loading the comparison	Chargement de la comparaison
+Loading the forecast…	Chargement de la prévision…
 Loading the sky	Chargement du ciel
+Loading weather…	Chargement de la météo…
 Loading your friends	Chargement de vos amis
 Long Hauler	Long-courrier
 Long Way Round	Le grand tour
 Long haul	Long-courrier
 Longest flight	Vol le plus long
 Look at what %@ asks	Voir ce que demande %@
+Look in your calendar	Chercher dans votre calendrier
 Look it up instead	Le rechercher plutôt
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Cherchez le trajet vers %@ dans votre app de cartes et saisissez sa durée. Keepsky calcule quand partir, avec %@ à l'aéroport avant le départ.
 Look##open	Voir
@@ -772,11 +871,15 @@ Looks up %@ flight for live times.	Recherche les horaires en direct de %@ vol.
 Looks up %@ flights for live times.	Recherche les horaires en direct de %@ vols.
 Lounge	Salon
 Lounge or food	Salon ou restauration
+Low cloud	Nuages bas
+Low cloud or poor visibility	Nuages bas ou faible visibilité
 Low confidence	Confiance faible
+Low visibility	Faible visibilité
 Made it through a 3-hour delay	Vous avez survécu à 3 heures de retard
 Made on this phone from your own flights. No names, seats or booking codes on it.	Créée sur ce téléphone à partir de vos propres vols. Sans nom, siège ni code de réservation.
 Made-up flights to try things with. Always marked.	Vols inventés pour essayer. Toujours signalés.
 Made-up trips to try out.	Voyages inventés pour essayer.
+Major weather delays likely	Gros retards météo probables
 Make a code here, then type it on the other device. It works once, for a few minutes.	Créez un code ici, puis saisissez-le sur l'autre appareil. Il fonctionne une fois, pendant quelques minutes.
 Make a new code	Créer un nouveau code
 Make a new link to stop this one	Créer un nouveau lien pour désactiver celui-ci
@@ -791,6 +894,8 @@ Medium confidence	Confiance moyenne
 Meet around %@ at %@	Rendez-vous vers %@ à %@
 Miles instead of kilometres	Milles au lieu de kilomètres
 Minimum %@ min	Minimum %@ min
+Minor weather impact	Faible impact météo
+Mixed weather	Temps variable
 Monthly	Mensuel
 Monthly plan.	Formule mensuelle.
 Months	Mois
@@ -801,11 +906,13 @@ More about %@'s post	Plus sur la publication de %@
 More feeds	Autres fils
 More statistics	Plus de statistiques
 More than 99 new	Plus de 99 nouveautés
+Morning-of summary	Résumé du jour du vol
 Most delayed	Le plus retardé
 Most-flown route	Trajet le plus emprunté
 Most: %@ (%@)	Le plus : %@ (%@)
 Mountains first, everything else after.	Les montagnes d'abord, le reste ensuite.
 Moves on to the one after it by itself	Passe tout seul au suivant
+My bag didn't arrive	Mon bagage n'est pas arrivé
 My flights	Mes vols
 My next flight	Mon prochain vol
 Names can be up to %@ characters.	Les noms peuvent comporter jusqu'à %@ caractères.
@@ -818,6 +925,7 @@ New in the feed	Du nouveau dans le fil
 New likes, comments and followers.	Nouveaux J'aime, commentaires et abonnés.
 New post	Nouvelle publication
 New this year	Nouveau cette année
+New times	Nouveaux horaires
 Next card	Carte suivante
 Next month	Mois suivant
 Next trip · %@	Prochain voyage · %@
@@ -830,10 +938,12 @@ Night departure. One last look at the bay.	Départ de nuit. Un dernier regard su
 No activity yet	Pas encore d'activité
 No alerts	Aucune alerte
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	Pas d'indemnisation financière, car l'annulation a été annoncée au moins 24 heures à l'avance.
+No change	Aucun changement
 No comments yet	Pas encore de commentaires
 No compensation, because the cancellation was announced at least 14 days ahead.	Pas d'indemnisation, car l'annulation a été annoncée au moins 14 jours à l'avance.
 No date	Pas de date
 No e-mail and no password: this phone gets its own feed account, and others see only this name.	Ni e-mail ni mot de passe : ce téléphone a son propre compte du fil, et les autres ne voient que ce nom.
+No event in your calendar from last month to a year ahead has a flight number and a date.	Aucun événement de votre calendrier, du mois dernier à dans un an, ne contient de numéro de vol et de date.
 No feed account yet	Pas encore de compte du fil
 No feed yet	Pas encore de fil
 No flight	Aucun vol
@@ -844,6 +954,7 @@ No flights shared yet	Aucun vol partagé pour l'instant
 No flights this year yet.	Aucun vol cette année pour l'instant.
 No flights yet	Pas encore de vols
 No followers yet.	Pas encore d'abonnés.
+No forecast for %@ right now.	Pas de prévision pour %@ pour le moment.
 No friends' flights yet	Aucun vol d'ami pour l'instant
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	Pas de haine, de harcèlement, de menaces, de nudité, de violence ni de spam, ni de données personnelles, cartes d'embarquement ou codes de réservation d'autres personnes.
 No map: an airport's location is unknown	Pas de carte : l'emplacement d'un aéroport est inconnu
@@ -852,10 +963,14 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	Aucun autre vol dir
 No posts yet	Aucune publication pour l'instant
 No posts yet.	Pas encore de publications.
 No prints yet	Aucun tirage pour l'instant
+No source has reported on this airport yet. That is not the same as running normally.	Aucune source n'a encore fourni d'information sur cet aéroport. Ce n'est pas la même chose qu'un fonctionnement normal.
 No thanks	Non merci
 No trip coming up	Aucun voyage à venir
 No upcoming flights	Aucun vol à venir
+No warning signs in what the airports report. We don't know yet where your plane is.	Aucun signe d'alerte dans ce que signalent les aéroports. Nous ne savons pas encore où est votre avion.
 No warning signs: your plane is due in with time to spare.	Aucun signe d'alerte : votre avion doit arriver avec de la marge.
+No weather concerns around then	Pas de souci météo à ce moment-là
+No weather delays expected	Aucun retard météo prévu
 Nobody followed yet	Vous ne suivez personne
 Nobody posted about %@ lately.	Personne n'a publié sur %@ récemment.
 None	Aucun
@@ -875,10 +990,13 @@ Not now, %@	Pas maintenant, %@
 Not synced yet	Pas encore synchronisé
 Notes	Notes
 Nothing for you yet	Rien pour vous pour l’instant
+Nothing in the forecast that usually slows flights.	Rien dans la prévision qui ralentit habituellement les vols.
 Nothing on your routes yet	Rien sur vos lignes pour l'instant
 Nothing shared yet.	Rien n'a encore été partagé.
 Nothing to count yet	Rien à compter pour l'instant
 Nothing to sign up for. Your list of flights is kept on this phone.	Aucune inscription. Votre liste de vols est conservée sur ce téléphone.
+Noticed %@ day before departure	Remarqué %@ jour avant le départ
+Noticed %@ days before departure	Repéré %@ jours avant le départ
 Now %@, was %@	Maintenant %@, au lieu de %@
 Now going to	Va désormais à
 Number %@: %@, %@, %@ visits, most by %@, %@ times	Numéro %@ : %@, %@, %@ visites, surtout %@, %@ fois
@@ -887,6 +1005,7 @@ Off	Désactivé
 Off. Turn it on to compare with %@.	Désactivé. Activez-le pour vous comparer avec %@.
 Offensive or hateful	Offensant ou haineux
 On	Activé
+On arrival	À l'arrivée
 On the device that already has your feed account, open Settings, then Feed account, then Devices, and make a code. Type it here.	Sur l'appareil qui a déjà votre compte du fil, ouvrez Réglages, puis Compte du fil, puis Appareils, et créez un code. Saisissez-le ici.
 On the other device: Settings, Feed account, Devices, then type it in.	Sur l'autre appareil : Réglages, Compte du fil, Appareils, puis saisissez-le.
 On this account	Sur ce compte
@@ -909,7 +1028,7 @@ Only you can see this post until it's checked.	Vous seul voyez cette publication
 Open	Ouvrir
 Open AeroDataBox	Ouvrir AeroDataBox
 Open Google Play	Ouvrir Google Play
-Open a file	Ouvrir un fichier
+Open a file or picture	Ouvrir un fichier ou une image
 Open another file	Ouvrir un autre fichier
 Open flight	Ouvrir le vol
 Open terminal map	Ouvrir le plan du terminal
@@ -920,13 +1039,16 @@ Opened your link	A ouvert votre lien
 Opens the next flight	Ouvre le vol suivant
 Operated as %@	Opéré sous le numéro %@
 Or a calendar invite, a boarding pass's text or a CSV file	Ou une invitation de calendrier, le texte d'une carte d'embarquement ou un fichier CSV
+Original weather report	Bulletin météo d'origine
 Other nonstop flights	Autres vols directs
 Over 12,000 km.	Plus de 12 000 km.
 Over 6,000 km.	Plus de 6 000 km.
+PDF, screenshot, calendar file or CSV	PDF, capture d'écran, fichier de calendrier ou CSV
 PM	PM
 Page %@ of %@	Page %@ sur %@
 Parking	Parking
 Parking or drop-off	Parking ou dépose-minute
+Partly cloudy	Partiellement nuageux
 Passport	Passeport
 Passport control	Contrôle des passeports
 Passport control (citizen lanes / e-gates)	Contrôle des passeports (voies citoyens / sas e-gates)
@@ -945,6 +1067,7 @@ People who follow this account show here.	Les personnes qui suivent ce compte s'
 People whose flights you follow	Personnes dont vous suivez les vols
 Photo	Photo
 Photo from %@	Photo de %@
+Photograph a boarding pass	Photographier une carte d'embarquement
 Photos in your phone's gallery	Les photos de la galerie de votre téléphone
 Pick a display name	Choisir un nom affiché
 Pick a display name first.	Choisissez d'abord un nom affiché.
@@ -959,6 +1082,7 @@ Places	Lieux
 Plane %@ min late	L'avion a %@ min de retard
 Plane spotter at Changi on weekends.	Spotteuse à Changi le week-end.
 Play	Lecture
+Please take me to this address by taxi.	Pouvez-vous m'emmener à cette adresse, s'il vous plaît ?
 Polar	Polaire
 Polar Route	Route polaire
 Popular on the feed	Populaire sur le fil
@@ -994,13 +1118,16 @@ Privacy, data sources and version	Confidentialité, sources des données et vers
 Private profile	Profil privé
 Private##profile	Privé
 Profile	Profil
+Public holidays	Jours fériés
 Punctuality	Ponctualité
 QR code	Code QR
 QR code of the live page link	Code QR du lien de la page en direct
 QR code of your sync key	Code QR de votre clé de synchronisation
+Rain	Pluie
 Reach the gate 10 minutes or more ahead of schedule.	Arrivez à la porte 10 minutes ou plus en avance.
 Read on this phone only. Nothing is added until you tap Add.	Lu uniquement sur ce téléphone. Rien n'est ajouté tant que vous ne touchez pas Ajouter.
 Reading the text on this device	Lecture du texte sur cet appareil
+Reason: %@	Motif : %@
 Red-eye	Vol de nuit
 Ref %@	Réf. %@
 Refresh flights	Actualiser les vols
@@ -1023,17 +1150,22 @@ Report %@	Signaler %@
 Report a post or a comment from its menu. Block anyone you don't want to see: you won't see their posts or comments, and they won't see yours.	Signalez une publication ou un commentaire depuis son menu. Bloquez qui vous ne voulez pas voir : vous ne verrez plus ses publications ni ses commentaires, et cette personne ne verra plus les vôtres.
 Report comment	Signaler le commentaire
 Report post	Signaler la publication
+Reported %@	Signalé %@
 Reported by %@	Signalé par %@
 Restore a purchase	Restaurer un achat
+Ride from %@	Trajet depuis %@
+Ride to %@	Trajet vers %@
 Risky	Risquée
 Risky connection	Correspondance risquée
 Routes	Lignes
+Running %@ min late.	Avec %@ min de retard.
 Runs out in less than a minute	Expire dans moins d'une minute
 Runway regulars	Les habitués
 Rush hour. The way there can take longer; check a map before you go.	Heure de pointe. Le trajet peut être plus long ; consultez une carte avant de partir.
 SAMPLE	EXEMPLE
 SAMPLE TRIPS	VOYAGES D'EXEMPLE
 Same airline	Même compagnie
+Same time zone	Même fuseau horaire
 Sample	Exemple
 Sample data	Données d'exemple
 Sample data. This trip is made up, so you can look around.	Données d'exemple. Ce voyage est inventé pour vous laisser découvrir l'app.
@@ -1044,6 +1176,7 @@ Save	Enregistrer
 Save to Photos	Enregistrer dans Photos
 Saved to Photos.	Enregistré dans Photos.
 Saved. It holds your seats and notes too, so keep it to yourself.	Enregistré. Il contient aussi vos sièges et vos notes, gardez-le pour vous.
+Say it in %@	Dites-le en %@
 Say something about the flight	Dites quelque chose sur le vol
 Say something nice.	Dites quelque chose de sympa.
 Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	Scannez-le depuis Keepsky sur un iPhone, ou copiez la clé et collez-la sur l'autre appareil.
@@ -1070,13 +1203,18 @@ See Premium	Voir Premium
 See a delay coming	Voir venir un retard
 See everyone's posts	Voir les publications de tout le monde
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	Voyez votre distance, vos vols, pays et aéroports à côté de ceux d'un ami. Votre ami n'a pas besoin de Premium pour accepter.
+Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	Vu %@ jours avant le départ. Les nouveaux horaires sont assez proches de ceux réservés pour qu'aucune indemnisation ne soit due.
+Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	Repéré %@ jours avant le départ. Avec un préavis de 14 jours ou plus, aucune indemnisation n'est due.
+Seen %@ days before departure. You may be owed up to %@ unless the airline told you sooner or the cause was outside its control.	Repéré %1$@ jours avant le départ. Une indemnisation jusqu'à %2$@ peut vous être due, sauf si la compagnie vous a prévenu plus tôt ou si la cause échappait à son contrôle.
 Select all	Tout sélectionner
 Select none	Ne rien sélectionner
 Send	Envoyer
 Send a link, and compare how far you've both flown. First, pick the name your friends will see.	Envoyez un lien et comparez vos distances de vol. D'abord, choisissez le nom que verront vos amis.
+Send a test alert	Envoyer une alerte test
 Send or discard your waiting posts first.	Envoyez ou abandonnez d'abord vos publications en attente.
 Send the link again, or stop it	Renvoyer le lien, ou l'arrêter
 Send update now	Envoyer une mise à jour
+Send your flight	Envoyer votre vol
 Send your link	Envoyer votre lien
 Send your link or show the code. Once you're connected, you can compare how far you've both flown.	Envoyez votre lien ou montrez le code. Une fois connectés, vous pouvez comparer vos distances de vol.
 Sending…	Envoi…
@@ -1119,10 +1257,15 @@ Showing flights %@	Vols affichés : %@
 Shown on your profile, and helps people near you find you.	Affiché sur votre profil, il aide les gens près de chez vous à vous trouver.
 Shown round, cropped to the middle. It's public, like your posts.	Affichée en rond, recadrée au centre. Elle est publique, comme vos publications.
 Shows how to earn it	Montre comment l'obtenir
+Shows the phrase full screen	Affiche la phrase en plein écran
 Side by side	Côte à côte
 Skip	Passer
 Sky	Ciel
+Snow	Neige
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	De la neige sur les Alpes, jusqu'à Londres. Nous avons quitté Rome sous la pluie, percé les nuages quelques minutes après le décollage, et ensuite une montagne après l'autre : les Dolomites au loin sur la droite, le mont Blanc presque sous nos pieds, puis les lacs dans la dernière lumière. Le commandant l'a annoncé au micro, j'adore ça. Si vous prenez cette ligne en hiver, asseyez-vous à droite et gardez votre appareil photo à portée de main.
+Snow or freezing precipitation (de-icing likely)	Neige ou précipitations verglaçantes (dégivrage probable)
+Snow or ice (de-icing)	Neige ou glace (dégivrage)
+Some low cloud	Quelques nuages bas
 Someone	Quelqu'un
 Something else	Autre chose
 Something went wrong getting flight data. Try again in a few minutes.	Un problème est survenu lors de la récupération des données de vol. Réessayez dans quelques minutes.
@@ -1144,6 +1287,9 @@ Stop sharing	Arrêter le partage
 Stop syncing	Arrêter la synchronisation
 Stop syncing on this device	Arrêter la synchronisation sur cet appareil
 Stop syncing on this device?	Arrêter la synchronisation sur cet appareil ?
+Stops the countdown and the reminders	Arrête le compte à rebours et les rappels
+Strong wind	Vent fort
+Strong wind %@ kt	Vent fort %@ kt
 Subscribe	S'abonner
 Sun mostly on the left side	Soleil surtout du côté gauche
 Sun mostly on the right side	Soleil surtout du côté droit
@@ -1154,12 +1300,14 @@ Sunrise	Lever du soleil
 Sunrise about %@ after takeoff	Lever du soleil environ %@ après le décollage
 Sunrise about %@ after takeoff, on the left	Lever du soleil environ %@ après le décollage, à gauche
 Sunrise about %@ after takeoff, on the right	Lever du soleil environ %@ après le décollage, à droite
+Sunrise at %@: %@	Lever du soleil à %@ : %@
 Sunrise flight	Vol au lever du soleil
 Sunrise from seat 12A. Worth the 5 a.m. alarm.	Lever de soleil depuis le siège 12A. Ça valait le réveil à 5 h.
 Sunset	Coucher du soleil
 Sunset about %@ after takeoff	Coucher du soleil environ %@ après le décollage
 Sunset about %@ after takeoff, on the left	Coucher du soleil environ %@ après le décollage, à gauche
 Sunset about %@ after takeoff, on the right	Coucher du soleil environ %@ après le décollage, à droite
+Sunset at %@: %@	Coucher du soleil à %@ : %@
 Sunset flight	Vol au coucher du soleil
 Sync key	Clé de synchronisation
 Sync now	Synchroniser maintenant
@@ -1174,6 +1322,8 @@ Takeoff in	Décollage dans
 Takes off	Décolle
 Taking a short break	Petite pause
 Tap Follow on a post or a profile and their posts show here.	Touchez Suivre sur une publication ou un profil, et ses publications s'afficheront ici.
+Taxi in	Roulage à l'arrivée
+Taxi out	Roulage au départ
 Taxiing	En roulage
 Terminal	Terminal
 Terminal %@	Terminal %@
@@ -1182,7 +1332,7 @@ Terminal %@, gate %@	Terminal %@, porte %@
 Terminal Tourist	Touriste de terminal
 Test mode. Nothing here costs real money.	Mode test. Rien ici ne coûte de l'argent réel.
 Test purchases don't work with this server.	Les achats de test ne fonctionnent pas avec ce serveur.
-Text is read on this device only. Works with airline and travel-agency emails, calendar invites and chats.	Le texte n'est lu que sur cet appareil. Fonctionne avec les e-mails de compagnies aériennes et d'agences de voyages, les invitations de calendrier et les discussions.
+Thank you	Merci
 Thank you for keeping Keepsky going.	Merci de faire vivre Keepsky.
 Thanks. Comments reported by several people are hidden until they're checked.	Merci. Les commentaires signalés par plusieurs personnes sont masqués jusqu'à leur vérification.
 Thanks. Posts reported by several people are hidden until they're checked.	Merci. Les publications signalées par plusieurs personnes sont masquées jusqu'à leur vérification.
@@ -1212,6 +1362,7 @@ That text can't be posted.	Ce texte ne peut pas être publié.
 That's %@ times around the Earth	Cela fait %@ fois le tour de la Terre
 That's %@% of the way around the Earth	C'est %@ % du tour de la Terre
 That's your own code. Send it to a friend.	C'est votre propre code. Envoyez-le à un ami.
+The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	L'adresse reste sur ce téléphone et s'affiche telle que vous l'avez saisie. Les phrases ont été traduites par ordinateur.
 The airline already shows %@ min late.	La compagnie indique déjà %@ min de retard.
 The best posts from the last few days show here, with more from people and places you follow and fly.	Les meilleures publications des derniers jours s’affichent ici, avec davantage de personnes que vous suivez et de lieux où vous volez.
 The card shows only the months and year of your flights.	La carte n'affiche que les mois et l'année de vos vols.
@@ -1236,6 +1387,7 @@ The flight-data service isn't answering right now. Keepsky will try again shortl
 The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.	Le service de données de vol a envoyé une réponse que Keepsky n'a pas pu lire. Réessayez dans quelques minutes.
 The flight-data service took too long to answer. Try again in a moment.	Le service de données de vol a mis trop de temps à répondre. Réessayez dans un instant.
 The flight-data service's rate limit was reached. Try again in a minute.	La limite de requêtes du service de données de vol a été atteinte. Réessayez dans une minute.
+The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.	La prévision pour %1$@ va jusqu'à %2$@ et n'atteint pas encore votre heure. Elle est mise à jour toutes les quelques heures.
 The left side wins on this route.	Sur cette ligne, le côté gauche gagne.
 The link to every other device on this account	Le lien avec tous les autres appareils de ce compte
 The names of countries you've both flown to	Les noms des pays où vous êtes tous les deux allés
@@ -1267,6 +1419,7 @@ The sun set during the flight.	Le soleil s'est couché pendant le vol.
 The sun stays mostly ahead of or behind the plane	Le soleil reste surtout devant ou derrière l'avion
 The times you typed on a flight's page.	Les durées que vous avez saisies sur la page d'un vol.
 The typeface for codes and times, SIL Open Font License	La police des codes et des heures, SIL Open Font License
+The weather where you land, CC BY 4.0	La météo à l'atterrissage, CC BY 4.0
 The words are %@ characters too long.	Le texte dépasse de %@ caractères.
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	Ses abonnés, ses lignes et ses statistiques de voyage ne sont visibles que par les personnes suivies par ce compte. Ses publications sont publiques.
 Their shared flights are deleted from this device too. They come back if they share them again.	Leurs vols partagés sont aussi supprimés de cet appareil. Ils reviennent s'ils les partagent à nouveau.
@@ -1275,6 +1428,7 @@ Then your posts, followers and routes show here.	Vos publications, abonnés et l
 There and Back	Aller-retour
 There is no Keepsky server at this address.	Il n'y a pas de serveur Keepsky à cette adresse.
 There is no Keepsky server set up in this app now, so nothing is being synced.	Aucun serveur Keepsky n'est configuré dans cette app pour le moment, rien n'est donc synchronisé.
+There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.	Aucun code-barres de carte d'embarquement lisible. Tenez le téléphone à plat au-dessus du code entier, avec une bonne lumière et sans reflet.
 There is no subscription to restore on this Google account.	Il n'y a aucun abonnement à restaurer sur ce compte Google.
 There is no text on the clipboard.	Il n'y a pas de texte dans le presse-papiers.
 They say yes, then you follow each other	Votre ami accepte, puis vous vous suivez mutuellement
@@ -1293,7 +1447,9 @@ This flight is going to another airport	Ce vol se dirige vers un autre aéroport
 This flight isn't in your list	Ce vol n'est pas dans votre liste
 This flight landed more than 6 hours ago, so its live page has ended.	Ce vol a atterri il y a plus de 6 heures : sa page en direct est terminée.
 This flight won't fly	Ce vol ne partira pas
+This is a test	Ceci est un test
 This link doesn't hold a flight	Ce lien ne contient pas de vol
+This may be a significant change: you may get a full refund if you decide not to fly.	Il peut s'agir d'un changement important : vous pouvez être remboursé intégralement si vous renoncez au vol.
 This now lands after your next flight leaves %@	Il atterrit désormais après le départ de votre prochain vol de %@
 This only covers flights %@ shared with you, so their real totals are probably higher. Yours counts all of your completed flights.	Cela ne couvre que les vols que %@ a partagés avec vous ; ses totaux réels sont donc probablement plus élevés. Les vôtres comptent tous vos vols effectués.
 This phone	Ce téléphone
@@ -1314,6 +1470,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	Ce serveur ne peut pas encore créer de pages en direct. Il a besoin d'une mise à jour.
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	Cet abonnement appartient à un autre compte Keepsky. Touchez Restaurer pour le transférer vers celui-ci.
 This week	Cette semaine
+Thunderstorms	Orages
 Tight	Serrée
 Tight connection	Correspondance serrée
 Tight: %@ to change planes in %@	Serré : %@ pour changer d'avion à %@
@@ -1323,6 +1480,7 @@ Time lost to delays	Temps perdu en retards
 Time to leave	Heure de partir
 Time to leave for %@	Il est temps de partir pour %@
 Timekeeping	Ponctualité
+Times	Horaires
 Times shown here may be out of date until the airline publishes new ones.	Les horaires affichés ici peuvent être dépassés tant que la compagnie n'en publie pas de nouveaux.
 Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.	Les horaires, portes et retards viennent d'AeroDataBox via le serveur de Keepsky. Tous ceux qui suivent le même vol partagent une réponse, qui peut donc dater un peu. Chaque vol indique de quand elle date.
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	Conseil de l'équipage : si votre correspondance est de moins d'une heure, dites-le-nous avant l'atterrissage. Nous pouvons souvent vous laisser sortir en premier, et l'agent à la porte est en général déjà au courant.\n\nEt buvez de l'eau. Plus que vous ne pensez.
@@ -1332,6 +1490,7 @@ To look a flight up, Keepsky sends its number and date, an airport code or a pla
 To the Moon and back	Jusqu'à la Lune et retour
 Today	Aujourd'hui
 Today's trip	Voyage du jour
+Today: %@ to %@	Aujourd'hui : %@ à %@
 Tomorrow	Demain
 Too many people are waiting for them right now. Try again later.	Trop de personnes attendent déjà sa réponse. Réessayez plus tard.
 Took off	A décollé
@@ -1346,11 +1505,13 @@ Tracked with Keepsky	Suivi avec Keepsky
 Transfer security screening	Contrôle de sûreté en transfert
 Travel to %@ (%@) and check in again	Rendez-vous à %@ (%@) et enregistrez-vous à nouveau
 Trending	Tendances
+Trip helpers	Aides au voyage
 Trip planning	Préparation du voyage
 Trips you have coming up	Vos voyages à venir
 Try a sample trip	Essayer un voyage d'exemple
 Try again	Réessayer
 Try again in %@ min	Réessayez dans %@ min
+Try another photo	Essayer une autre photo
 Try “longest flight this year” or “to Tokyo”	Essayez « longest flight this year » ou « to Tokyo »
 Turn left	Tourner à gauche
 Turn off	Désactiver
@@ -1369,6 +1530,7 @@ US rules don't require cash compensation for delays.	Les règles américaines n'
 Ultra long haul	Ultra long-courrier
 Unblock	Débloquer
 Unblock %@	Débloquer %@
+Under 3 hours of change. Most people feel normal within a day.	Moins de 3 heures de décalage. La plupart des gens se sentent normalement en un jour.
 Undo	Annuler
 Unfollow %@	Ne plus suivre %@
 Unknown	Inconnu
@@ -1398,8 +1560,14 @@ Want to connect	Demandes de connexion
 Wants to compare with you	Veut se comparer avec vous
 Wants to connect	Demande de connexion
 Was %@ to %@	Prévu à %@ pour %@
+Weather around landing	Météo autour de l’atterrissage
+Weather data by %@	Données météo de %@
+Weather delays likely	Retards météo probables
+Weather outlook	Prévisions météo
+Weather reports and forecasts for airports, public domain	Bulletins et prévisions météo des aéroports, domaine public
 Web addresses can't be posted, to keep spam out.	Les adresses web ne peuvent pas être publiées, pour éviter le spam.
 Welcome to %@	Bienvenue à %@
+West	Ouest
 What changed	Ce qui a changé
 What the page shows now	Ce que la page affiche maintenant
 What the page will show	Ce que la page affichera
@@ -1408,6 +1576,7 @@ What's wrong with this account?	Quel est le problème avec ce compte ?
 What's wrong with this comment?	Quel est le problème avec ce commentaire ?
 What's wrong with this post?	Quel est le problème avec cette publication ?
 Wheels Up	Train rentré
+When a check brings another gate or belt, that one takes the place of yours.	Si une vérification indique une autre porte ou un autre tapis, elle remplace votre saisie.
 When in the year you fly most.	Les moments de l'année où vous volez le plus.
 When on, the total below replaces the domestic and international buffers in When to Leave.	Lorsque cette option est activée, le total ci-dessous remplace les marges nationale et internationale de Quand partir.
 When people like or comment on your posts, follow you or mention you, it shows here.	Quand quelqu'un aime ou commente vos publications, vous suit ou vous mentionne, cela s'affiche ici.
@@ -1415,6 +1584,9 @@ When someone shares a Keepsky flight link with you, open it and the flight lands
 When the plane coming for you is running late. Keepsky's own estimate.	Quand l'avion qui vient vous chercher prend du retard. Estimation de Keepsky.
 When to leave	Quand partir
 When to leave, and time to change planes	Quand partir, et le temps pour changer d'avion
+When you land, %@	À l’atterrissage, %@
+Where is baggage claim?	Où se trouve la livraison des bagages ?
+Where is the train to the city?	Où est le train pour le centre-ville ?
 Where the data comes from	D'où viennent les données
 Where the feed lives	Là où vit le fil
 Where you are now	Où vous êtes en ce moment
@@ -1456,6 +1628,12 @@ You have agreed to these rules.	Vous avez accepté ces règles.
 You haven't blocked anyone.	Vous n'avez bloqué personne.
 You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	Vous n'avez pas encore ouvert Keepsky en %@, il n'y a donc rien à comparer pour cette année.
 You haven't posted yet	Vous n'avez rien publié
+You land in daylight	Vous atterrissez de jour
+You land in the dark	Vous atterrissez de nuit
+You land in the evening. Stay awake for most of the flight so you can sleep on arrival.	Vous atterrissez en soirée. Restez éveillé la majeure partie du vol pour pouvoir dormir à l'arrivée.
+You land in the morning. Sleep in the second half of the flight and avoid a long nap on arrival.	Vous atterrissez le matin. Dormez durant la seconde moitié du vol et évitez une longue sieste à l'arrivée.
+You may choose a refund or another flight.	Vous pouvez choisir entre un remboursement et un autre vol.
+You may get a full refund	Vous pouvez obtenir un remboursement intégral
 You stop following them, and comparing ends for both of you. They may still follow you in the feed.	Vous ne suivez plus cette personne, et la comparaison s'arrête pour vous deux. Elle peut encore vous suivre dans le fil.
 You two aren't comparing any more.	Vous ne vous comparez plus.
 You two aren't connected any more.	Vous n'êtes plus connectés.
@@ -1491,6 +1669,7 @@ Your feed account is deleted.	Votre compte du fil est supprimé.
 Your first dawn departure	Votre premier départ à l'aube
 Your first flight	Votre premier vol
 Your first red-eye	Votre premier vol de nuit
+Your flight changed	Votre vol a changé
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	Votre vol sur l'écran verrouillé : porte, temps restant et progression. Sans aucun son.
 Your flight, step by step	Votre vol, étape par étape
 Your flights show up here once you add them.	Vos vols s'affichent ici une fois ajoutés.
@@ -1548,6 +1727,7 @@ a month	par mois
 a year	par an
 above the clouds	au-dessus des nuages
 ask the airline about next steps	demandez à la compagnie la marche à suivre
+averaging %@	en moyenne %@
 boarding %@	embarquement %@
 cancelled	annulé
 contact the airline to rebook	contactez la compagnie pour être réacheminé

@@ -182,7 +182,7 @@ internal object SettingsWire {
         return over(
             base?.let(::parse), "displayName" to text(s.displayName), "usesMiles" to JsonPrimitive(s.useMiles), "citizenship" to text(s.citizenship),
             "alertCheckIn" to JsonPrimitive(s.checkInReminder), "alertBoarding" to JsonPrimitive(s.boardingReminder), "alertWhenToLeave" to JsonPrimitive(s.leaveReminder),
-            "alertInbound" to JsonPrimitive(s.earlyWarnings), "alertFriends" to JsonPrimitive(s.alertFriends),
+            "alertInbound" to JsonPrimitive(s.earlyWarnings), "alertFriends" to JsonPrimitive(s.alertFriends), "alertMorningBrief" to JsonPrimitive(s.morningSummary),
             "bufferDomestic" to number(s.bufferDomestic), "bufferInternational" to number(s.bufferInternational), "useRoutine" to JsonPrimitive(s.useRoutine),
             "routine" to over(null, "parking" to number(r.parking), "bagDrop" to number(r.bagDrop), "security" to number(r.security), "lounge" to number(r.lounge), "walkToGate" to number(r.walkToGate)),
             "friends" to JsonArray(s.friends.map { over(null, "name" to text(it.name), "alertLevel" to text(it.alerts.wire)) }),
@@ -199,7 +199,7 @@ internal object SettingsWire {
             displayName = if ("displayName" in j) j.str("displayName").orEmpty() else mine.displayName, useMiles = on("usesMiles", mine.useMiles),
             citizenship = if ("citizenship" in j) j.str("citizenship").orEmpty() else mine.citizenship,
             checkInReminder = on("alertCheckIn", mine.checkInReminder), boardingReminder = on("alertBoarding", mine.boardingReminder), leaveReminder = on("alertWhenToLeave", mine.leaveReminder),
-            earlyWarnings = on("alertInbound", mine.earlyWarnings), alertFriends = on("alertFriends", mine.alertFriends),
+            earlyWarnings = on("alertInbound", mine.earlyWarnings), alertFriends = on("alertFriends", mine.alertFriends), morningSummary = on("alertMorningBrief", mine.morningSummary),
             bufferDomestic = minutes(j, "bufferDomestic", mine.bufferDomestic), bufferInternational = minutes(j, "bufferInternational", mine.bufferInternational), useRoutine = on("useRoutine", mine.useRoutine),
             routine = mine.routine.copy(
                 parking = minutes(r, "parking", mine.routine.parking), bagDrop = minutes(r, "bagDrop", mine.routine.bagDrop), security = minutes(r, "security", mine.routine.security),

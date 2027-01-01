@@ -1,5 +1,7 @@
 package app.keepsky.core.flight
 
+import app.keepsky.core.weather.FaaProgram
+import app.keepsky.core.weather.AirportWeather
 import app.keepsky.core.model.Aircraft
 import app.keepsky.core.model.Confidence
 import app.keepsky.core.model.Inbound
@@ -12,6 +14,28 @@ class PlaneTest {
     // Delay forecast
 
     @Test fun `no plane, no forecast`() = assertNull(DelayPredictor.forecast(flight(delay = 30), T0 - hours(3)))
+
+    @Test fun `what the airports report counts too, even before the plane is known`() {
+        val f = flight()
+        val storm = AirportWeather("METAR", "IFR", 20.0, 10.0, weather = "+TSRA")
+        val soon = DelayPredictor.forecast(f, T0 - hours(3), DelayPredictor.Around(departure = storm))!!
+        assertEquals("0.7 of 45 minutes, and 0.7 as we don't know of a base delay", 22, soon.expectedMinutes)
+        assertEquals(Confidence.Low, soon.confidence)
+        assertEquals(1, soon.reasons.size)
+        assertEquals(1.0, soon.buckets.sum(), 1e-9)
+        assertEquals("a storm now says nothing about the day after tomorrow", 0, DelayPredictor.forecast(f, T0 - hours(40), DelayPredictor.Around(departure = storm))!!.expectedMinutes)
+        val calm = DelayPredictor.forecast(f, T0 - hours(3), DelayPredictor.Around(departure = AirportWeather("METAR", "VFR")))!!
+        assertEquals(0, calm.expectedMinutes)
+        assertEquals("No warning signs in what the airports report. We don't know yet where your plane is.", calm.reasons.single())
+    }
+
+    @Test fun `a hold at either airport is a reason of its own, one elsewhere isn't`() {
+        val f = flight()
+        fun with(airport: String) = DelayPredictor.forecast(f, T0 - hours(3), DelayPredictor.Around(AirportWeather("METAR", "VFR"), null, listOf(FaaProgram(FaaProgram.Kind.GroundStop, airport, "WIND", null))))!!
+        assertEquals(35, with(f.arrival.airport.iata).expectedMinutes)
+        assertTrue(with(f.arrival.airport.iata).buckets.last() > 0.08)
+        assertEquals(0, with("SFO").expectedMinutes)
+    }
 
     @Test fun `a plane that lands too late to turn around delays yours`() {
         val f = flight().withInbound(late = 60, before = min(70))

@@ -8,6 +8,7 @@ import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.travel.ScheduleChange
 import app.keepsky.core.travel.WhenToLeave
 import java.time.Duration
 import java.time.Instant
@@ -91,12 +92,14 @@ object AlertPolicy {
         if (!allowed) return null
 
         fresh.forEach { lastSent[key(flight, it.kind)] = fact(it.kind, flight) }
-        val headline = headline(top, flight, previous)
+        // Weeks ahead a later departure is no delay: the airline changed its schedule.
+        val retimed = top.kind in setOf(EventKind.Delay, EventKind.Earlier) && !ScheduleChange.isSoon(flight, now)
+        val headline = if (retimed) tr("%@ has new times", flight.number) else headline(top, flight, previous)
         val title = if (fresh.size == 1) headline else tr("%@ (+%@)", headline, fresh.size - 1)
         return Alert(
             flightId = flight.id,
             title = flight.friendName?.let { tr("%@: %@", it, title) } ?: title,
-            body = if (fresh.size == 1) singleBody(top, flight, previous, now, device) else combinedBody(fresh, flight, now, device, critical),
+            body = if (retimed && fresh.size == 1) newTimes(flight, previous, device) else if (fresh.size == 1) singleBody(top, flight, previous, now, device) else combinedBody(fresh, flight, now, device, critical),
             channel = channel(top.kind),
             urgency = urgency,
         )
@@ -152,6 +155,7 @@ object AlertPolicy {
         if (f.isSample || f.isFriend || !settings.alertsOn || f.alerts == AlertLevel.Off || FlightClock.phase(f, now).let { it.isFinished || it.hasDeparted }) return emptyList()
         val departs = timeText(f.departure.best, f, device)
         return buildList {
+            if (settings.morningSummary && f.alerts == AlertLevel.All) morning(f, settings, device)?.let(::add)
             if (settings.checkInReminder && f.alerts == AlertLevel.All) {
                 add(
                     Reminder(
@@ -188,6 +192,25 @@ object AlertPolicy {
                 )
             }
         }.filter { it.until > now }
+    }
+
+    /** At seven on the day, or three hours before a flight that leaves earlier. */
+    private fun morning(f: Flight, settings: Settings, device: ZoneId): Reminder? {
+        val from = f.departure
+        val seven = from.best.atZone(from.airport.zone).toLocalDate().atTime(7, 0).atZone(from.airport.zone).toInstant()
+        val at = minOf(seven, from.best - Duration.ofHours(3))
+        val place = listOfNotNull(from.terminal?.let { tr("Terminal %@", it) }, from.gate?.let { tr("Gate %@", it) }).joinToString(", ")
+        val late = f.forecast?.expectedMinutes ?: 0
+        val leave = WhenToLeave.plan(f, settings)
+        return Reminder(
+            "${f.id}-morning", f.id, at, tr("Today: %@ to %@", f.number, f.arrival.airport.place),
+            listOfNotNull(
+                tr("Departs %@ at %@.", from.airport.code, timeText(from.best, f, device)), "$place.".takeIf { place.isNotEmpty() },
+                if (from.delayMinutes >= 10) tr("Running %@ min late.", from.delayMinutes) else if (late >= 10) tr("Forecast delay about %@ min.", late) else null,
+                leave?.let { tr("Leave by %@.", WhenToLeave.leaveTime(it.leaveAt, f, device)) },
+            ).joinToString(" "),
+            Urgency.Normal, until = minOf(at + Duration.ofHours(3), from.best - Duration.ofMinutes(45)),
+        )
     }
 
     // Once per fact
@@ -292,6 +315,14 @@ object AlertPolicy {
         val movesYou = events.any { it.kind in setOf(EventKind.GateChange, EventKind.TerminalChange, EventKind.Delay, EventKind.Earlier) }
         val next = if (movesYou && !critical) nextStep(f, now, device) else null
         return (shown + listOfNotNull(next)).joinToString(" · ")
+    }
+
+    /** "Thu, Mar 18 · leaves 14:25, was 11:25". */
+    private fun newTimes(f: Flight, p: Flight, device: ZoneId): String {
+        val zone = f.departure.airport.zone
+        val day = Fmt.day(f.departure.best, zone)
+        val move = tr("Now %@, was %@", timeText(f.departure.best, f, device), if (Fmt.day(p.departure.best, zone) == day) timeText(p.departure.best, f, device) else "${Fmt.day(p.departure.best, zone)} ${timeText(p.departure.best, f, device)}")
+        return "$day · $move"
     }
 
     private fun nextStep(f: Flight, now: Instant, device: ZoneId): String? {

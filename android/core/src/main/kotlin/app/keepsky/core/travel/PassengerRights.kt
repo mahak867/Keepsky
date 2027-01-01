@@ -85,7 +85,7 @@ object PassengerRights {
         "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "NO", "CH",
     )
     private const val UK = "United Kingdom"
-    private val usCountries = setOf("United States", "Puerto Rico", "Guam", "Virgin Islands", "American Samoa", "Northern Mariana Islands")
+    internal val usCountries = setOf("United States", "Puerto Rico", "Guam", "Virgin Islands", "American Samoa", "Northern Mariana Islands")
 
     /** Minutes late from which any of the rules can matter. */
     private const val MINIMUM_DELAY = 120
@@ -109,8 +109,8 @@ object PassengerRights {
         )
     }
 
-    /** Every set of rules that covers this flight and gives the passenger something now. */
-    fun assess(f: Flight): List<Finding> = if (f.isFriend) emptyList() else assess(situation(f))
+    /** Every set of rules that covers this flight and gives the passenger something now. A flight moved well ahead isn't late: [ScheduleChange] has the rules for that. */
+    fun assess(f: Flight): List<Finding> = if (f.isFriend || ScheduleChange.of(f) != null) emptyList() else assess(situation(f))
 
     fun assess(s: Situation): List<Finding> =
         if (!s.cancelled && maxOf(s.arrivalDelay, s.departureDelay) < MINIMUM_DELAY) emptyList() else listOfNotNull(india(s), eu(s), uk(s), us(s))
@@ -152,12 +152,20 @@ object PassengerRights {
     /** Short, medium or long: 0, 1 or 2. */
     private fun band(km: Double, within: Boolean): Int = if (km <= 1500) 0 else if (within || km <= 3500) 1 else 2
 
-    private fun eu(s: Situation): Finding? {
+    private fun euBand(s: Situation): Int? {
         val from = s.fromCountry in euCountries
         val to = s.toCountry in euCountries
-        if (!from && !(to && s.airlineCountry in euAirlineCountries)) return null
-        val band = band(s.distanceKm, from && to)
-        return europe(s, Regime.Eu261, band, listOf(250, 400, 600)[band], if (band == 2) 300 else null, "€", "EUR")
+        return if (from || to && s.airlineCountry in euAirlineCountries) band(s.distanceKm, from && to) else null
+    }
+
+    private val euAmounts = listOf(250, 400, 600)
+
+    /** What EU rules set for a flight this far, or null when they don't cover it. */
+    internal fun euAmount(s: Situation): Int? = euBand(s)?.let(euAmounts::get)
+
+    private fun eu(s: Situation): Finding? {
+        val band = euBand(s) ?: return null
+        return europe(s, Regime.Eu261, band, euAmounts[band], if (band == 2) 300 else null, "€", "EUR")
     }
 
     private fun uk(s: Situation): Finding? {

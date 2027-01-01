@@ -66,10 +66,6 @@ sealed interface UpdateState {
 /** Null in the builds that Google Play keeps up to date. */
 val LocalUpdates = staticCompositionLocalOf<UpdateCenter?> { null }
 
-/** True while [UpdateNotice] has something to say. */
-@Composable
-fun hasUpdateNotice(): Boolean = LocalUpdates.current?.state?.value.let { it is UpdateState.Ready || it is UpdateState.Fetching || it is UpdateState.Installing }
-
 /** At the top of your flights while there is something new, and nowhere to be seen otherwise. */
 @Composable
 fun UpdateNotice(modifier: Modifier = Modifier) {
