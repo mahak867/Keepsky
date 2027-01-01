@@ -2,7 +2,9 @@ package app.keepsky.core.weather
 
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.data.AirportDatabase
 import app.keepsky.core.model.Airport
+import app.keepsky.core.model.Flight
 import app.keepsky.core.net.answer
 import app.keepsky.core.net.list
 import app.keepsky.core.net.num
@@ -173,11 +175,13 @@ interface Skies {
     suspend fun landing(airport: Airport, landing: Instant): List<HourWeather>
     /** The public holiday there on the day of [at], or on the day before. */
     suspend fun holiday(airport: Airport, at: Instant): String? = null
+    /** What pilots are warned of along the way of [f]. */
+    suspend fun hazards(f: Flight): RouteHazards? = null
 }
 
 /**
  * The services themselves, asked from the phone: the US weather service for reports from stations all over the world,
- * the FAA, and Open-Meteo. Each only gets the airport. Answers are kept for a while, so that several cards ask once.
+ * the FAA, and Open-Meteo. Each only gets the airport, or for pilots' reports the part of the world the flight crosses. Answers are kept for a while, so that several cards ask once.
  */
 class WebSkies(client: OkHttpClient, private val clock: Clock = Clock.system, private val landingHours: Boolean = true, private val base: (String) -> String = { "https://$it" }) : Skies {
     private val http = client.newBuilder().callTimeout(Duration.ofSeconds(10)).build()
@@ -212,6 +216,25 @@ class WebSkies(client: OkHttpClient, private val clock: Clock = Clock.system, pr
         fun at(v: Double) = "%.4f".format(Locale.ROOT, v)
         val url = "$OPEN_METEO?latitude=${at(airport.coord.lat)}&longitude=${at(airport.coord.lon)}&hourly=temperature_2m,precipitation_probability,weather_code&timeformat=unixtime&forecast_days=16"
         return json(base(url), Duration.ofMinutes(30))?.let { HourWeather.around(HourWeather.read(it), landing) }.orEmpty()
+    }
+
+    override suspend fun hazards(f: Flight): RouteHazards? {
+        val now = clock.now()
+        val here = RouteHazards.pilotsReport(f)
+        val keep = Duration.ofMinutes(30)
+        suspend fun ask(what: String, read: (JsonElement) -> List<HazardReport>) = (get(base("aviationweather.gov/api/data/$what"), keep))?.let { body ->
+            // Nothing to report comes as an answer without words.
+            if (body.isBlank()) emptyList() else runCatching { read(Json.parseToJsonElement(body)) }.getOrNull()
+        }
+        val lists = buildList {
+            add(ask("isigmet?format=json") { RouteHazards.warnings(it, now) })
+            if (here) add(ask("airsigmet?format=json") { RouteHazards.warnings(it, now) })
+            if (RouteHazards.overTheStates(f)) for (type in listOf("tango", "zulu")) add(ask("gairmet?type=$type&format=json", RouteHazards::forecasts))
+            if (here) RouteHazards.box(f)?.let { box -> add(ask("pirep?format=json&age=3&bbox=$box", RouteHazards::pilots)) }
+        }
+        if (lists.all { it == null }) return null
+        val met = RouteHazards.meet(lists.filterNotNull().flatten(), f, now).map { it.copy(place = RouteHazards.near(it.at, AirportDatabase.shared.value.all)) }
+        return RouteHazards(met, now, here, lists.any { it == null })
     }
 
     override suspend fun holiday(airport: Airport, at: Instant): String? {

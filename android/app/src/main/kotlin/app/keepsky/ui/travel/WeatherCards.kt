@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Thunderstorm
 import androidx.compose.material.icons.rounded.Umbrella
+import androidx.compose.material.icons.rounded.Volcano
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbCloudy
@@ -67,7 +68,9 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.travel.Daylight
 import app.keepsky.core.weather.AirportWeather
 import app.keepsky.core.weather.FaaProgram
+import app.keepsky.core.weather.HazardReport
 import app.keepsky.core.weather.HourWeather
+import app.keepsky.core.weather.RouteHazards
 import app.keepsky.core.weather.Skies
 import app.keepsky.core.weather.Taf
 import app.keepsky.core.weather.isAmerican
@@ -202,6 +205,37 @@ internal fun Outlook(a: Airport, moment: Instant?, title: String, now: Instant) 
         val worth = all.filter { it.assessment.impact > Taf.Impact.Clear }
         if (worth.isEmpty()) Text(tr("Nothing in the forecast that usually slows flights."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
         for (w in worth.take(4)) Said(w.assessment.hazard.icon, w.assessment.impact.tint, w.assessment.phrase, "${Fmt.day(w.start, a.zone)} ${Fmt.time(w.start, a.zone)} – ${Fmt.time(w.end, a.zone)}")
+    }
+}
+
+/** What pilots are warned of along the way, in the order you would meet it. */
+@Composable
+fun HazardsCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
+    val skies = LocalSkies.current ?: return
+    val c = Keepsky.colors
+    val soon = now >= FlightClock.takeoff(f) - RouteHazards.REACH
+    var asked by remember(f.id) { mutableStateOf(false) }
+    val found by produceState<RouteHazards?>(null, f.id, f.departure.best, soon, now.epochSecond / LOOK_AGAIN) { if (soon) { value = skies.hazards(f); asked = true } }
+    KeepskyCard(modifier) {
+        SectionTitle(tr("Turbulence and hazards"))
+        val r = found
+        when {
+            !soon -> Text(tr("Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            r == null -> Text(tr(if (asked) "Forecasts and pilot reports can't be reached right now." else "Checking forecasts and pilot reports along your route…"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            else -> {
+                if (r.ahead.isEmpty()) Text(tr("No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride."), style = MaterialTheme.typography.bodyLarge, color = c.ink)
+                for (h in r.ahead.take(5)) Column(Modifier.semantics(mergeDescendants = true) {}) {
+                    val tint = when (h.report.severity) { HazardReport.Severity.Light -> c.sky; HazardReport.Severity.Moderate -> c.warn; HazardReport.Severity.Severe -> c.bad }
+                    val icon = when (h.report.kind) { HazardReport.Kind.Turbulence -> Icons.Rounded.Air; HazardReport.Kind.Icing -> Icons.Rounded.AcUnit; HazardReport.Kind.Thunderstorms -> Icons.Rounded.Thunderstorm; HazardReport.Kind.Ash -> Icons.Rounded.Volcano }
+                    val seen = if (h.report.source == HazardReport.Source.Pilot) Fmt.ago(h.report.from, now) else null
+                    Said(icon, tint, h.report.title, h.timing(f, now) + "\n" + listOfNotNull(h.place?.let { tr("Near %@", it) }, h.report.height, h.said, seen).joinToString(" · "))
+                }
+                if (r.ahead.size > 5) Text(tr("and %@ more", r.ahead.size - 5), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                if (r.partly) Text(tr("Some of the lists couldn't be loaded this time."), style = MaterialTheme.typography.bodySmall, color = c.warn)
+                if (!r.pilotsReportHere) Text(tr("Pilot reports come mainly from the US and the North Atlantic, so this route has none to check."), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                Text(tr("From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest."), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            }
+        }
     }
 }
 

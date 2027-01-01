@@ -108,6 +108,8 @@
 %@ of %@ arrived within 15 minutes of schedule	%@ 次航班（共 %@ 次）在计划时间 15 分钟内到达
 %@ of %@ earned	已获得 %1$@ / %2$@
 %@ on time in a row	连续 %@ 次准点
+%@ pilot report	%@ 条飞行员报告
+%@ pilot reports	%@ 条飞行员报告
 %@ red-eyes	%@ 趟红眼航班
 %@ removed	已移除 %@
 %@ routes both ways	%@ 条航线往返
@@ -143,6 +145,7 @@
 %@, at times	%@，间歇性
 %@, departs %@	%1$@，%2$@ 起飞
 %@, departs %@.	%@，%@出发。
+%@, for about %@	%1$@，持续约 %2$@
 %@, from its speed and distance	%@（根据速度和距离）
 %@, possible	%@，可能出现
 %@, sample	%@（示例）
@@ -199,6 +202,7 @@ A souvenir, not a boarding pass: an airport can't scan it. It never shows a book
 A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	这是纪念品，不是登机牌：机场无法扫描。分享的图片不含您的座位号。
 AM	上午
 About	关于
+About %@ after takeoff	起飞后约 %@
 About %@ days aloft	在空中约 %@ 天
 About %@ late	约延误%@
 About %@ min from gate %@ to gate %@, changing terminals	从%2$@号登机口到%3$@号登机口约%1$@分钟，需换航站楼
@@ -207,6 +211,7 @@ About %@ min from security to gate %@, likely by train or walkway	从安检到%2
 About %@ min walk from gate %@ to gate %@	从%2$@号登机口步行到%3$@号登机口约%1$@分钟
 About %@ min walk from security to gate %@	从安检步行到%2$@号登机口约%1$@分钟
 About Keepsky	关于 Keepsky
+Above %@ ft	%@ ft 以上
 Accept	接受
 Accept %@	接受 %@
 Activity	动态
@@ -326,6 +331,7 @@ As on the phone	与手机一致
 Ask %@	邀请 %@
 Ask to connect	请求添加好友
 Asked. %@ has to say yes, then you'll see them here.	已发送请求。%@ 同意后就会显示在这里。
+At %@ ft	高度 %@ ft
 At 7 on the day: times, gate and when to leave	当天7点：时刻、登机口和出发时间
 At the airport	在机场
 At the gate	已停靠
@@ -357,6 +363,7 @@ Before you join in	加入之前
 Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	低于美国对此行程的重大变更标准（%@ 小时），是否退款由航空公司决定。
 Belt	行李转盘
 Belt %@	转盘 %@
+Between %@ and %@ ft	%1$@ 至 %2$@ ft 之间
 Bio	简介
 Black	黑色
 Block	屏蔽
@@ -408,6 +415,7 @@ Check-in opens	值机开放
 Check-in opens, time to leave and boarding.	值机开放、该出发的时间和登机。
 Checked %@	%@ 已检查
 Checking	正在检查
+Checking forecasts and pilot reports along your route…	正在检查航线上的预报和飞行员报告…
 Chennai based. Short hops, big views.	常驻金奈。短途航班，壮阔风景。
 Children	儿童
 Choose a photo	选择照片
@@ -705,6 +713,7 @@ For 3 days before, go to bed and wake up 1 hour earlier each day.	出发前 3 �
 For 3 days before, go to bed and wake up 1 hour later each day.	出发前 3 天，每天推迟 1 小时睡觉、推迟 1 小时起床。
 For You	为你推荐
 Forecast delay about %@ min.	预测延误约 %@ 分钟。
+Forecasts and pilot reports can't be reached right now.	目前无法获取预报和飞行员报告。
 Forget your time to %@	清除前往%@的时间
 Found %@	找到 %@ 个
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	此航程的航班延误%@小时起，应免费提供餐食和饮料。
@@ -717,6 +726,7 @@ From	出发地
 From 4 hours before you leave until you have landed	从出发前 4 小时到降落为止
 From another app or a spreadsheet	来自其他应用或电子表格
 From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	来自各机场的官方预报（TAF）。条上的标记是您的时间。预报可能变化，请临近出行时再查看。
+From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest.	来自 Aviation Weather Center（aviationweather.gov）。预报会变化，很多颠簸也不会被报告，最新情况以机组为准。
 From your airport	来自你的机场
 From your flights	来自你的航班
 From your ticket	照机票填写
@@ -760,6 +770,7 @@ Gusts to %@ kt	阵风达 %@ kt
 Haneda at night never gets old.	夜晚的羽田永远看不腻。
 Have a code from another device?	有另一台设备的代码？
 Have a friend's code?	有好友的代码？
+Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff.	危险天气预报只覆盖未来几小时。此卡片会在起飞前约 12 小时开始显示。
 Haze or mist	霾或轻雾
 Heading to %@ instead	改飞%@
 Heading to %@, not %@	飞往 %@，不是 %@
@@ -793,6 +804,7 @@ Ignored an update that didn't add up: %@. Kept the previous times.	已忽略一�
 Import flights	导入航班
 Import past flights (CSV)	导入过去的航班（CSV）
 In Terminal %@	在%@号航站楼
+In about %@	约 %@ 后
 In short	简而言之
 In the air	空中
 In the air now	正在飞行
@@ -893,6 +905,8 @@ Level %@	%@层
 Level %@ of %@	等级 %1$@ / %2$@
 Levels	等级
 Light	浅色
+Light icing	轻度积冰
+Light turbulence	轻度颠簸
 Like	点赞
 Liked	已点赞
 Likely delay of about %@ min before the airline says so	在航空公司通报之前，预计可能延误约 %@ 分钟
@@ -959,6 +973,8 @@ Miles instead of kilometres	使用英里而非公里
 Minimum %@ min	最少 %@ 分钟
 Minor weather impact	天气影响较小
 Mixed weather	天气多变
+Moderate icing	中度积冰
+Moderate turbulence	中度颠簸
 Monthly	按月
 Monthly plan.	按月方案。
 Months	月份
@@ -980,6 +996,7 @@ My flights	我的航班
 My next flight	我的下一个航班
 Name	名称
 Names can be up to %@ characters.	名称最多 %@ 个字符。
+Near %@	%@ 附近
 Neither of you sees the other's totals any more. You stay connected.	你们将不再看到对方的总计。你们仍是好友。
 Never shared	绝不分享
 New	新
@@ -1021,6 +1038,7 @@ No flights this year yet.	今年还没有航班。
 No flights yet	还没有航班
 No followers yet.	还没有粉丝。
 No forecast for %@ right now.	目前没有%@的预报。
+No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	没有预报的危险区域或近期飞行员报告穿过你的计划航线。这并不保证飞行平稳。
 No friends' flights yet	暂无好友的航班
 No ground stops or delay programs right now	目前没有地面停止或延误计划
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	禁止仇恨、骚扰、威胁、裸露、暴力或垃圾信息，也不得发布他人的个人信息、登机牌或订座编号。
@@ -1081,6 +1099,7 @@ On this account	此账号的设备
 On time	准点
 On your device	在你的设备上
 On your lock screen	锁定屏幕
+On your route now	现在就在你的航线上
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@与你共享的航班降落后，你可以在这里将它与你自己的航班进行对比。
 Once around the Earth	绕地球一圈
 Once flight lookups are on, Keepsky can look through %@'s departures for you.	航班查询开启后，Keepsky 可以为你查看%@的出发航班。
@@ -1156,6 +1175,9 @@ Pick another date	选择其他日期
 Pick your name	选择你的名字
 Picking them up	接人
 Pictures of the Earth by day and its lights at night	白天的地球与夜间灯光的图像
+Pilot forecast	飞行员预报
+Pilot reports come mainly from the US and the North Atlantic, so this route has none to check.	飞行员报告主要来自美国和北大西洋，因此这条航线没有可查的报告。
+Pilot warning	飞行员警告
 Places	地点
 Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	场所 © OpenStreetMap 贡献者。步行时间为 Keepsky 自行估算。
 Plane %@ min late	飞机晚点 %@ 分钟
@@ -1315,6 +1337,8 @@ Server address	服务器地址
 Set an alarm	设置闹钟
 Set up	设置
 Settings	设置
+Severe icing	严重积冰
+Severe turbulence	强烈颠簸
 Share	分享
 Share a claim summary	分享索赔摘要
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	从航班自己的页面共享航班。链接只包含航班和时间，绝不包含你的座位或预订编号。没有该 App 的人也能在信息中看到可读的状态。
@@ -1362,9 +1386,11 @@ Snow on the Alps, all the way to London. We left Rome in rain, broke through the
 Snow or freezing precipitation (de-icing likely)	降雪或冻结性降水（可能需要除冰）
 Snow or ice (de-icing)	降雪或结冰（除冰）
 Some low cloud	有些低云
+Some of the lists couldn't be loaded this time.	这次有部分列表未能加载。
 Someone	有人
 Something else	其他
 Something went wrong getting flight data. Try again in a few minutes.	获取航班数据时出错。请过几分钟再试。
+Soon after takeoff	起飞后不久
 Spam or a scam	垃圾信息或诈骗
 Speak up	及时举报
 Split here	在此拆分
@@ -1628,6 +1654,7 @@ Try again	重试
 Try again in %@ min	%@ 分钟后重试
 Try another photo	换一张照片
 Try “longest flight this year” or “to Tokyo”	试试“longest flight this year”或“to Tokyo”
+Turbulence and hazards	颠簸与天气危险
 Turn left	向左转
 Turn off	关闭
 Turn off sample trips	关闭示例行程
@@ -1655,6 +1682,7 @@ Unknown airport	未知机场
 Unlock your phone to see it.	解锁手机即可查看。
 Unnamed device	未命名设备
 Unsafe or private information	不安全或隐私信息
+Up to %@ ft	最高 %@ ft
 Up to %@%@ compensation	最高%1$@%2$@赔偿
 Up to ₹%@ compensation	最高₹%@赔偿
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	也可在另一部手机或平板上使用 %@。航班保留在各自设备上，只共享动态。
@@ -1664,6 +1692,7 @@ Use this account on another phone or tablet	在另一部手机或平板上使用
 Use your other device's account	使用你另一台设备上的账号
 Usual time	通常时间
 Version %@	版本 %@
+Volcanic ash	火山灰
 Wait 2 hours or more between two flights at the same airport.	在同一机场的两个航班之间等待2小时或更久。
 Waiting for %@ to say yes	等待 %@ 同意
 Waiting for your payment	正在等待你的付款

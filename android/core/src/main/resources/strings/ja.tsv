@@ -108,6 +108,8 @@
 %@ of %@ arrived within 15 minutes of schedule	%@便が予定の15分以内に到着（全%@便中）
 %@ of %@ earned	%2$@ 個中 %1$@ 個獲得
 %@ on time in a row	%@ 回連続で定刻
+%@ pilot report	パイロットの報告%@件
+%@ pilot reports	パイロット報告%@件
 %@ red-eyes	夜行便 %@ 回
 %@ removed	%@を削除しました
 %@ routes both ways	%@ ルートを往復
@@ -143,6 +145,7 @@
 %@, at times	%@（ときどき）
 %@, departs %@	%1$@、%2$@ 出発
 %@, departs %@.	%@、%@出発。
+%@, for about %@	%1$@、約%2$@続く
 %@, from its speed and distance	%@（速度と距離から）
 %@, possible	%@（可能性あり）
 %@, sample	%@（サンプル）
@@ -199,6 +202,7 @@ A souvenir, not a boarding pass: an airport can't scan it. It never shows a book
 A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	搭乗券ではなく記念品です。空港では読み取れません。共有する画像に座席は入りません。
 AM	午前
 About	情報
+About %@ after takeoff	離陸の約%@後
 About %@ days aloft	空の上で約%@日
 About %@ late	約%@遅れ
 About %@ min from gate %@ to gate %@, changing terminals	ゲート%2$@からゲート%3$@まで約%1$@分（ターミナル移動あり）
@@ -207,6 +211,7 @@ About %@ min from security to gate %@, likely by train or walkway	保安検査�
 About %@ min walk from gate %@ to gate %@	ゲート%2$@からゲート%3$@まで徒歩約%1$@分
 About %@ min walk from security to gate %@	保安検査場からゲート%2$@まで徒歩約%1$@分
 About Keepsky	Keepskyについて
+Above %@ ft	高度%@ ft以上
 Accept	承認
 Accept %@	%@を承認
 Activity	アクティビティ
@@ -326,6 +331,7 @@ As on the phone	端末と同じ
 Ask %@	%@に依頼
 Ask to connect	つながりを依頼
 Asked. %@ has to say yes, then you'll see them here.	依頼しました。%@が承認すると、ここに表示されます。
+At %@ ft	高度%@ ft
 At 7 on the day: times, gate and when to leave	当日の7時に、時刻、搭乗口、出かける時間をお知らせ
 At the airport	空港で
 At the gate	ゲートに到着
@@ -357,6 +363,7 @@ Before you join in	参加する前に
 Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	この旅程の米国の「重大な変更」の基準（%@時間）未満のため、返金は航空会社次第です。
 Belt	ターンテーブル
 Belt %@	ベルト%@
+Between %@ and %@ ft	高度%1$@〜%2$@ ft
 Bio	自己紹介
 Black	ブラック
 Block	ブロック
@@ -408,6 +415,7 @@ Check-in opens	チェックイン開始
 Check-in opens, time to leave and boarding.	チェックイン開始、出発する時刻、搭乗。
 Checked %@	%@に確認
 Checking	確認中
+Checking forecasts and pilot reports along your route…	ルート上の予報とパイロット報告を確認中…
 Chennai based. Short hops, big views.	チェンナイ拠点。短い便でも絶景。
 Children	お子様
 Choose a photo	写真を選ぶ
@@ -705,6 +713,7 @@ For 3 days before, go to bed and wake up 1 hour earlier each day.	出発前の3�
 For 3 days before, go to bed and wake up 1 hour later each day.	出発前の3日間は、毎日1時間ずつ遅く寝て遅く起きましょう。
 For You	おすすめ
 Forecast delay about %@ min.	予測される遅延は約%@分です。
+Forecasts and pilot reports can't be reached right now.	予報とパイロットの報告を現在取得できません。
 Forget your time to %@	%@までの所要時間を消去
 Found %@	%@件見つかりました
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	この長さの便では、%@時間以上の遅延で無料の食事と飲み物が提供されます。
@@ -717,6 +726,7 @@ From	出発地
 From 4 hours before you leave until you have landed	出発の4時間前から着陸まで
 From another app or a spreadsheet	別のアプリや表計算ソフトから
 From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	各空港の公式予報（TAF）によるものです。バーの印がお客様の時刻です。予報は変わることがあるため、当日が近づいたらもう一度ご確認ください。
+From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest.	Aviation Weather Center（aviationweather.gov）より。予報は変わり、多くの揺れは報告されないため、最新情報は乗務員が把握しています。
 From your airport	あなたの空港から
 From your flights	あなたのフライトから
 From your ticket	航空券から入力
@@ -760,6 +770,7 @@ Gusts to %@ kt	突風 最大%@ kt
 Haneda at night never gets old.	夜の羽田は何度見ても飽きません。
 Have a code from another device?	別のデバイスのコードをお持ちですか？
 Have a friend's code?	友だちのコードをお持ちですか？
+Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff.	気象の危険の予報は数時間先までです。このカードは離陸の約12時間前から表示されます。
 Haze or mist	もや・かすみ
 Heading to %@ instead	代わりに%@へ向かっています
 Heading to %@, not %@	%@へ向かっています（%@ではありません）
@@ -793,6 +804,7 @@ Ignored an update that didn't add up: %@. Kept the previous times.	辻褄の合�
 Import flights	フライトを取り込む
 Import past flights (CSV)	過去のフライトを取り込む（CSV）
 In Terminal %@	ターミナル%@内
+In about %@	約%@後
 In short	概要
 In the air	上空
 In the air now	現在飛行中
@@ -893,6 +905,8 @@ Level %@	%@階
 Level %@ of %@	レベル %1$@ / %2$@
 Levels	レベル
 Light	ライト
+Light icing	弱い着氷
+Light turbulence	弱い揺れ
 Like	いいね
 Liked	いいね済み
 Likely delay of about %@ min before the airline says so	航空会社の発表より前に、約%@分の遅延が見込まれます
@@ -959,6 +973,8 @@ Miles instead of kilometres	キロメートルではなくマイル
 Minimum %@ min	最小%@分
 Minor weather impact	天候の影響は軽微
 Mixed weather	変わりやすい天気
+Moderate icing	中程度の着氷
+Moderate turbulence	中程度の揺れ
 Monthly	月額
 Monthly plan.	月額プラン。
 Months	月別
@@ -980,6 +996,7 @@ My flights	マイフライト
 My next flight	次のフライト
 Name	名前
 Names can be up to %@ characters.	名前は%@文字以内で入力してください。
+Near %@	%@付近
 Neither of you sees the other's totals any more. You stay connected.	お互いの合計は見えなくなります。つながりはそのままです。
 Never shared	共有されないもの
 New	新着
@@ -1021,6 +1038,7 @@ No flights this year yet.	今年のフライトはまだありません。
 No flights yet	フライトはまだありません
 No followers yet.	まだフォロワーはいません。
 No forecast for %@ right now.	現在、%@の予報はありません。
+No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	予報された危険域や最近のパイロット報告は予定ルートにかかっていません。揺れないことを保証するものではありません。
 No friends' flights yet	友だちのフライトはまだありません
 No ground stops or delay programs right now	現在、グラウンドストップやディレイプログラムはありません
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	憎悪表現、嫌がらせ、脅迫、ヌード、暴力、スパムは禁止です。他人の個人情報、搭乗券、予約番号も投稿しないでください。
@@ -1081,6 +1099,7 @@ On this account	このアカウントのデバイス
 On time	定刻
 On your device	デバイス上のデータ
 On your lock screen	ロック画面
+On your route now	現在ルート上
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@が共有したフライトが着陸すると、ここで自分のフライトと比較できます。
 Once around the Earth	地球1周
 Once flight lookups are on, Keepsky can look through %@'s departures for you.	フライト検索が使えるようになると、Keepskyが%@の出発便を探せます。
@@ -1156,6 +1175,9 @@ Pick another date	別の日付を選ぶ
 Pick your name	名前を選ぶ
 Picking them up	迎え
 Pictures of the Earth by day and its lights at night	昼の地球と夜の明かりの写真
+Pilot forecast	パイロット向け予報
+Pilot reports come mainly from the US and the North Atlantic, so this route has none to check.	パイロット報告は主に米国と北大西洋のものなので、このルートには確認できる報告がありません。
+Pilot warning	パイロット向け警報
 Places	訪問先
 Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	場所 © OpenStreetMap協力者。徒歩時間はKeepskyの推定です。
 Plane %@ min late	機材は%@分遅れ
@@ -1315,6 +1337,8 @@ Server address	サーバのアドレス
 Set an alarm	アラームを設定
 Set up	設定する
 Settings	設定
+Severe icing	強い着氷
+Severe turbulence	強い揺れ
 Share	共有
 Share a claim summary	請求の要約を共有
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	フライトはそのページから共有できます。リンクに含まれるのはフライトと時刻だけで、座席や予約番号は含まれません。アプリがない人にも、メッセージで状況が読めます。
@@ -1362,9 +1386,11 @@ Snow on the Alps, all the way to London. We left Rome in rain, broke through the
 Snow or freezing precipitation (de-icing likely)	雪または着氷性の降水（除氷の可能性あり）
 Snow or ice (de-icing)	雪や氷（除氷）
 Some low cloud	やや低い雲
+Some of the lists couldn't be loaded this time.	今回は一部のリストを読み込めませんでした。
 Someone	誰か
 Something else	その他
 Something went wrong getting flight data. Try again in a few minutes.	フライトデータの取得中に問題が発生しました。数分後にもう一度お試しください。
+Soon after takeoff	離陸直後
 Spam or a scam	スパムまたは詐欺
 Speak up	報告する
 Split here	ここで分ける
@@ -1628,6 +1654,7 @@ Try again	もう一度試す
 Try again in %@ min	%@分後にもう一度お試しください
 Try another photo	別の写真で試す
 Try “longest flight this year” or “to Tokyo”	「longest flight this year」や「to Tokyo」を試してみてください
+Turbulence and hazards	揺れと気象の危険
 Turn left	左に回す
 Turn off	オフにする
 Turn off sample trips	サンプルの旅をオフにする
@@ -1655,6 +1682,7 @@ Unknown airport	不明な空港
 Unlock your phone to see it.	ロックを解除すると表示されます。
 Unnamed device	名前のないデバイス
 Unsafe or private information	危険な内容や個人情報
+Up to %@ ft	高度%@ ftまで
 Up to %@%@ compensation	最大%1$@%2$@の補償
 Up to ₹%@ compensation	最大₹%@の補償
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	%@を別のスマートフォンやタブレットでも使えます。フライトは各デバイスに残り、共有されるのはフィードだけです。
@@ -1664,6 +1692,7 @@ Use this account on another phone or tablet	このアカウントを別のスマ
 Use your other device's account	もう一方のデバイスのアカウントを使う
 Usual time	通常の時刻
 Version %@	バージョン%@
+Volcanic ash	火山灰
 Wait 2 hours or more between two flights at the same airport.	同じ空港で2つのフライトの間に2時間以上待ちましょう。
 Waiting for %@ to say yes	%@の承認待ち
 Waiting for your payment	お支払いを待っています

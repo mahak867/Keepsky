@@ -108,6 +108,8 @@
 %@ of %@ arrived within 15 minutes of schedule	%@ von %@ kamen höchstens 15 Minuten nach Plan an
 %@ of %@ earned	%1$@ von %2$@ erreicht
 %@ on time in a row	%@ pünktlich in Folge
+%@ pilot report	%@ Pilotenmeldung
+%@ pilot reports	%@ Pilotenmeldungen
 %@ red-eyes	%@ Nachtflüge
 %@ removed	%@ entfernt
 %@ routes both ways	%@ Strecken in beide Richtungen
@@ -143,6 +145,7 @@
 %@, at times	%@, zeitweise
 %@, departs %@	%1$@, Abflug %2$@
 %@, departs %@.	%@, Abflug um %@.
+%@, for about %@	%1$@, etwa %2$@ lang
 %@, from its speed and distance	%@, aus Geschwindigkeit und Entfernung
 %@, possible	%@, möglich
 %@, sample	%@, Beispiel
@@ -199,6 +202,7 @@ A souvenir, not a boarding pass: an airport can't scan it. It never shows a book
 A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	Ein Andenken, keine Bordkarte: Am Flughafen lässt es sich nicht scannen. Auf dem geteilten Bild fehlt dein Sitzplatz.
 AM	AM
 About	Info
+About %@ after takeoff	Etwa %@ nach dem Start
 About %@ days aloft	Etwa %@ Tage in der Luft
 About %@ late	Etwa %@ Verspätung
 About %@ min from gate %@ to gate %@, changing terminals	Etwa %1$@ Min. von Gate %2$@ zu Gate %3$@, mit Terminalwechsel
@@ -207,6 +211,7 @@ About %@ min from security to gate %@, likely by train or walkway	Etwa %1$@ Min.
 About %@ min walk from gate %@ to gate %@	Etwa %1$@ Min. zu Fuß von Gate %2$@ zu Gate %3$@
 About %@ min walk from security to gate %@	Etwa %1$@ Min. zu Fuß von der Sicherheitskontrolle zu Gate %2$@
 About Keepsky	Über Keepsky
+Above %@ ft	Über %@ ft
 Accept	Annehmen
 Accept %@	%@ annehmen
 Activity	Aktivität
@@ -326,6 +331,7 @@ As on the phone	Wie am Telefon
 Ask %@	%@ fragen
 Ask to connect	Verbindung anfragen
 Asked. %@ has to say yes, then you'll see them here.	Gefragt. %@ muss zustimmen, dann steht der Kontakt hier.
+At %@ ft	In %@ ft
 At 7 on the day: times, gate and when to leave	Um 7 Uhr am Tag: Zeiten, Gate und wann du los musst
 At the airport	Am Flughafen
 At the gate	Am Gate
@@ -357,6 +363,7 @@ Before you join in	Bevor du mitmachst
 Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	Unter der US-Schwelle für erhebliche Änderungen von %@ Stunden auf dieser Strecke, daher entscheidet die Airline über eine Erstattung.
 Belt	Band
 Belt %@	Band %@
+Between %@ and %@ ft	Zwischen %1$@ und %2$@ ft
 Bio	Bio
 Black	Schwarz
 Block	Blockieren
@@ -408,6 +415,7 @@ Check-in opens	Check-in öffnet
 Check-in opens, time to leave and boarding.	Check-in öffnet, Zeit zum Losfahren und Boarding.
 Checked %@	Geprüft um %@
 Checking	Wird geprüft
+Checking forecasts and pilot reports along your route…	Vorhersagen und Pilotenmeldungen entlang deiner Route werden geprüft …
 Chennai based. Short hops, big views.	Aus Chennai. Kurze Hüpfer, große Aussichten.
 Children	Kinder
 Choose a photo	Foto auswählen
@@ -705,6 +713,7 @@ For 3 days before, go to bed and wake up 1 hour earlier each day.	Gehen Sie in d
 For 3 days before, go to bed and wake up 1 hour later each day.	Gehen Sie in den 3 Tagen vorher jeden Tag 1 Stunde später ins Bett und stehen Sie 1 Stunde später auf.
 For You	Für dich
 Forecast delay about %@ min.	Prognostizierte Verspätung etwa %@ Min.
+Forecasts and pilot reports can't be reached right now.	Vorhersagen und Pilotenmeldungen sind gerade nicht erreichbar.
 Forget your time to %@	Deine Zeit nach %@ vergessen
 Found %@	Gefunden: %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	Kostenlose Mahlzeiten und Erfrischungen ab %@ Stunden Verspätung bei einem Flug dieser Länge.
@@ -717,6 +726,7 @@ From	Von
 From 4 hours before you leave until you have landed	Ab 4 Stunden vor dem Abflug, bis du gelandet bist
 From another app or a spreadsheet	Aus einer anderen App oder Tabelle
 From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	Aus der amtlichen Vorhersage jedes Flughafens (TAF). Die Markierung im Balken ist deine Zeit. Vorhersagen können sich ändern, schau kurz vorher noch einmal nach.
+From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest.	Vom Aviation Weather Center (aviationweather.gov). Vorhersagen ändern sich und viele Erschütterungen werden nie gemeldet, deine Crew hat immer den neuesten Stand.
 From your airport	Von deinem Flughafen
 From your flights	Aus deinen Flügen
 From your ticket	Von deinem Ticket
@@ -760,6 +770,7 @@ Gusts to %@ kt	Böen bis %@ kt
 Haneda at night never gets old.	Haneda bei Nacht wird nie langweilig.
 Have a code from another device?	Hast du einen Code von einem anderen Gerät?
 Have a friend's code?	Hast du den Code eines Freundes?
+Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff.	Gefahrenvorhersagen reichen nur wenige Stunden voraus. Diese Karte füllt sich etwa 12 Stunden vor dem Start.
 Haze or mist	Dunst oder feuchter Dunst
 Heading to %@ instead	Fliegt stattdessen nach %@
 Heading to %@, not %@	Ziel jetzt %@ statt %@
@@ -793,6 +804,7 @@ Ignored an update that didn't add up: %@. Kept the previous times.	Ein nicht pla
 Import flights	Flüge importieren
 Import past flights (CSV)	Vergangene Flüge importieren (CSV)
 In Terminal %@	In Terminal %@
+In about %@	In etwa %@
 In short	Kurz gesagt
 In the air	In der Luft
 In the air now	Gerade in der Luft
@@ -893,6 +905,8 @@ Level %@	Ebene %@
 Level %@ of %@	Stufe %1$@ von %2$@
 Levels	Stufen
 Light	Hell
+Light icing	Leichte Vereisung
+Light turbulence	Leichte Turbulenzen
 Like	Gefällt mir
 Liked	Gefällt dir
 Likely delay of about %@ min before the airline says so	Wahrscheinliche Verspätung von etwa %@ Min., noch bevor die Airline sie meldet
@@ -959,6 +973,8 @@ Miles instead of kilometres	Meilen statt Kilometer
 Minimum %@ min	Mindestens %@ Min.
 Minor weather impact	Geringe Wetterauswirkung
 Mixed weather	Wechselhaft
+Moderate icing	Mäßige Vereisung
+Moderate turbulence	Mäßige Turbulenzen
 Monthly	Monatlich
 Monthly plan.	Monatsabo.
 Months	Monate
@@ -980,6 +996,7 @@ My flights	Meine Flüge
 My next flight	Mein nächster Flug
 Name	Name
 Names can be up to %@ characters.	Namen dürfen bis zu %@ Zeichen lang sein.
+Near %@	Bei %@
 Neither of you sees the other's totals any more. You stay connected.	Ihr seht die Summen des anderen nicht mehr. Ihr bleibt verbunden.
 Never shared	Wird nie geteilt
 New	Neu
@@ -1021,6 +1038,7 @@ No flights this year yet.	Dieses Jahr noch keine Flüge.
 No flights yet	Noch keine Flüge
 No followers yet.	Noch keine Follower.
 No forecast for %@ right now.	Gerade keine Vorhersage für %@.
+No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	Keine vorhergesagten Gefahrengebiete oder aktuellen Pilotenmeldungen kreuzen deine geplante Route. Das ist kein Versprechen für einen ruhigen Flug.
 No friends' flights yet	Noch keine Flüge von Freunden
 No ground stops or delay programs right now	Derzeit keine Ground Stops oder Verzögerungsprogramme
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	Kein Hass, keine Belästigung, keine Drohungen, Nacktheit, Gewalt oder Spam und keine persönlichen Daten, Bordkarten oder Buchungscodes anderer Menschen.
@@ -1081,6 +1099,7 @@ On this account	Auf diesem Konto
 On time	Pünktlich
 On your device	Auf deinem Gerät
 On your lock screen	Auf dem Sperrbildschirm
+On your route now	Jetzt auf deiner Route
 Once a flight %@ shared with you has landed, you can compare it with your own here.	Sobald ein von %@ mit Ihnen geteilter Flug gelandet ist, können Sie ihn hier mit Ihrem eigenen vergleichen.
 Once around the Earth	Einmal um die Erde
 Once flight lookups are on, Keepsky can look through %@'s departures for you.	Sobald Flugabfragen an sind, kann Keepsky die Abflüge von %@ für dich durchsuchen.
@@ -1156,6 +1175,9 @@ Pick another date	Anderes Datum wählen
 Pick your name	Namen wählen
 Picking them up	Abholen
 Pictures of the Earth by day and its lights at night	Bilder der Erde bei Tag und ihrer Lichter bei Nacht
+Pilot forecast	Pilotenvorhersage
+Pilot reports come mainly from the US and the North Atlantic, so this route has none to check.	Pilotenmeldungen kommen vor allem aus den USA und vom Nordatlantik, für diese Route gibt es also keine.
+Pilot warning	Pilotenwarnung
 Places	Orte
 Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	Orte © OpenStreetMap-Mitwirkende. Die Gehzeiten schätzt Keepsky selbst.
 Plane %@ min late	Flugzeug %@ Min. verspätet
@@ -1315,6 +1337,8 @@ Server address	Serveradresse
 Set an alarm	Wecker stellen
 Set up	Einrichten
 Settings	Einstellungen
+Severe icing	Starke Vereisung
+Severe turbulence	Starke Turbulenzen
 Share	Teilen
 Share a claim summary	Anspruchsübersicht teilen
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	Teile einen Flug von seiner eigenen Seite aus. Links enthalten nur Flug und Zeiten, nie deinen Sitz oder Buchungscode. Wer die App nicht hat, bekommt trotzdem einen lesbaren Status in der Nachricht.
@@ -1362,9 +1386,11 @@ Snow on the Alps, all the way to London. We left Rome in rain, broke through the
 Snow or freezing precipitation (de-icing likely)	Schnee oder gefrierender Niederschlag (Enteisung wahrscheinlich)
 Snow or ice (de-icing)	Schnee oder Eis (Enteisung)
 Some low cloud	Einige tiefe Wolken
+Some of the lists couldn't be loaded this time.	Einige der Listen konnten diesmal nicht geladen werden.
 Someone	Jemand
 Something else	Etwas anderes
 Something went wrong getting flight data. Try again in a few minutes.	Beim Abrufen der Flugdaten ist etwas schiefgelaufen. Versuchen Sie es in ein paar Minuten erneut.
+Soon after takeoff	Kurz nach dem Start
 Spam or a scam	Spam oder Betrug
 Speak up	Sag etwas
 Split here	Hier trennen
@@ -1628,6 +1654,7 @@ Try again	Erneut versuchen
 Try again in %@ min	Erneut versuchen in %@ Min.
 Try another photo	Anderes Foto versuchen
 Try “longest flight this year” or “to Tokyo”	Versuchen Sie „longest flight this year“ oder „to Tokyo“
+Turbulence and hazards	Turbulenzen und Gefahren
 Turn left	Nach links drehen
 Turn off	Ausschalten
 Turn off sample trips	Beispielreisen ausschalten
@@ -1655,6 +1682,7 @@ Unknown airport	Unbekannter Flughafen
 Unlock your phone to see it.	Entsperre dein Handy, um es zu sehen.
 Unnamed device	Unbenanntes Gerät
 Unsafe or private information	Gefährlich oder private Daten
+Up to %@ ft	Bis %@ ft
 Up to %@%@ compensation	Bis zu %1$@%2$@ Entschädigung
 Up to ₹%@ compensation	Bis zu ₹%@ Entschädigung
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	Nutze %@ auch auf einem anderen Handy oder Tablet. Deine Flüge bleiben auf jedem Gerät; nur der Feed wird geteilt.
@@ -1664,6 +1692,7 @@ Use this account on another phone or tablet	Dieses Konto auf einem anderen Handy
 Use your other device's account	Konto deines anderen Geräts verwenden
 Usual time	Übliche Zeit
 Version %@	Version %@
+Volcanic ash	Vulkanasche
 Wait 2 hours or more between two flights at the same airport.	Warte 2 Stunden oder länger zwischen zwei Flügen am selben Flughafen.
 Waiting for %@ to say yes	Warten auf Zusage von %@
 Waiting for your payment	Warten auf deine Zahlung

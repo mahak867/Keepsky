@@ -68,6 +68,7 @@ fun LazyListScope.travelLater(f: Flight, now: Instant, state: FlightsState, flig
         if (!f.isSample && Duration.between(now, f.departure.best) < WEATHER_AHEAD) {
             item(key = "conditions") { ConditionsCard(f, now) }
             item(key = "outlook") { OutlookCard(f, now) }
+            item(key = "hazards") { HazardsCard(f, now) }
         }
         if (!f.isSample && AirportStop.isNear(f, now)) item(key = "guide") {
             val stops = stopsOf(f, Connections.plans(Connections.active(state.flights, now), state.settings.citizenship, state.settings.useMiles))

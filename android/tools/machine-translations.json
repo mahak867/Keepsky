@@ -289,6 +289,14 @@
    "hi": "%@ को अब नहीं दिखेगा कि आपने पूछा था। आप जुड़े रहेंगे।",
    "zh-Hans": "%@ 将不再看到你的请求。你们仍是好友。"
   },
+  "%@ pilot report": {
+   "es": "%@ informe de piloto",
+   "fr": "%@ signalement de pilote",
+   "de": "%@ Pilotenmeldung",
+   "ja": "パイロットの報告%@件",
+   "hi": "%@ पायलट रिपोर्ट",
+   "zh-Hans": "%@ 条飞行员报告"
+  },
   "%@ removed": {
    "es": "%@ se ha quitado",
    "fr": "%@ supprimé",
@@ -1888,6 +1896,14 @@
    "ja": "搭乗口、ターンテーブル、乗り継ぎを含む、地図でのフライト追跡。航空会社が発表する遅延、ゲート変更、欠航の通知。パスポート、そしてフィードの閲覧と投稿。",
    "hi": "नक्शे पर आपकी उड़ानें, गेट, बेल्ट और कनेक्शन के साथ। एयरलाइन की बताई हर देरी, गेट बदलाव और रद्द होने के अलर्ट। आपका पासपोर्ट, और फ़ीड पढ़ना व उसमें पोस्ट करना।",
    "zh-Hans": "在地图上跟踪你的航班，包括登机口、行李转盘和转机。航空公司公布的每次延误、登机口变更和取消都会提醒。你的护照，以及浏览和发布动态。"
+  },
+  "Forecasts and pilot reports can't be reached right now.": {
+   "es": "Ahora mismo no se puede acceder a las previsiones ni a los informes de pilotos.",
+   "fr": "Les prévisions et les signalements de pilotes sont inaccessibles pour le moment.",
+   "de": "Vorhersagen und Pilotenmeldungen sind gerade nicht erreichbar.",
+   "ja": "予報とパイロットの報告を現在取得できません。",
+   "hi": "अभी पूर्वानुमान और पायलट रिपोर्ट नहीं मिल पा रही हैं।",
+   "zh-Hans": "目前无法获取预报和飞行员报告。"
   },
   "Forget your time to %@": {
    "es": "Olvidar tu tiempo hasta %@",
@@ -4024,6 +4040,14 @@
    "ja": "ロンドンまでずっと、アルプスは雪景色。雨のローマを出発し、離陸の数分後に雲を抜けると、そこからは山また山。右のはるか遠くにドロミテ、ほぼ真下にモンブラン、そして最後の光を映す湖。機長がアナウンスで教えてくれたのも最高でした。冬にこの路線に乗るなら、右側に座って、カメラを手元に。",
    "hi": "लंदन तक पूरे रास्ते आल्प्स पर बर्फ़। रोम से बारिश में निकले, उड़ान भरने के कुछ मिनट बाद बादलों के पार पहुँचे, और फिर एक के बाद एक पहाड़: दाईं ओर दूर डोलोमाइट्स, लगभग हमारे नीचे मों ब्लां, और फिर आख़िरी रोशनी में चमकती झीलें। कैप्टन ने ख़ुद बताया, जो मुझे बहुत अच्छा लगता है। अगर कभी सर्दियों में यह रूट लें, तो दाईं तरफ़ बैठें और कैमरा पास रखें।",
    "zh-Hans": "一路到伦敦，阿尔卑斯山都覆着雪。我们冒雨离开罗马，起飞几分钟后穿出云层，接着便是一座又一座山：右侧远处是多洛米蒂，勃朗峰几乎就在脚下，然后是映着最后一抹光的湖泊。机长还专门广播提醒大家，我很喜欢这样。如果你冬天飞这条航线，请坐右侧，相机别放太远。"
+  },
+  "Some of the lists couldn't be loaded this time.": {
+   "es": "Esta vez no se pudieron cargar algunas de las listas.",
+   "fr": "Certaines listes n'ont pas pu être chargées cette fois.",
+   "de": "Einige der Listen konnten diesmal nicht geladen werden.",
+   "ja": "今回は一部のリストを読み込めませんでした。",
+   "hi": "इस बार कुछ सूचियाँ लोड नहीं हो सकीं।",
+   "zh-Hans": "这次有部分列表未能加载。"
   },
   "Speak up": {
    "es": "Avisa",

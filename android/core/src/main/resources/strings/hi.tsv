@@ -108,6 +108,8 @@
 %@ of %@ arrived within 15 minutes of schedule	%@ उड़ानें (कुल %@ में से) शेड्यूल के 15 मिनट के भीतर पहुँचीं
 %@ of %@ earned	%2$@ में से %1$@ हासिल
 %@ on time in a row	लगातार %@ बार समय पर
+%@ pilot report	%@ पायलट रिपोर्ट
+%@ pilot reports	%@ पायलट रिपोर्ट
 %@ red-eyes	%@ रात की उड़ानें
 %@ removed	%@ हटाया गया
 %@ routes both ways	%@ मार्ग दोनों दिशाओं में
@@ -143,6 +145,7 @@
 %@, at times	%@, बीच-बीच में
 %@, departs %@	%1$@, प्रस्थान %2$@
 %@, departs %@.	%@, %@ पर प्रस्थान।
+%@, for about %@	%1$@, लगभग %2$@ तक
 %@, from its speed and distance	%@, इसकी गति और दूरी से
 %@, possible	%@, संभव
 %@, sample	%@, नमूना
@@ -199,6 +202,7 @@ A souvenir, not a boarding pass: an airport can't scan it. It never shows a book
 A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	यह एक यादगार है, बोर्डिंग पास नहीं: एयरपोर्ट इसे स्कैन नहीं कर सकता। शेयर की गई तस्वीर में आपकी सीट नहीं होती।
 AM	AM
 About	जानकारी
+About %@ after takeoff	टेकऑफ़ के लगभग %@ बाद
 About %@ days aloft	लगभग %@ दिन हवा में
 About %@ late	लगभग %@ की देरी
 About %@ min from gate %@ to gate %@, changing terminals	गेट %2$@ से गेट %3$@ तक लगभग %1$@ मिनट, टर्मिनल बदलकर
@@ -207,6 +211,7 @@ About %@ min from security to gate %@, likely by train or walkway	सुरक�
 About %@ min walk from gate %@ to gate %@	गेट %2$@ से गेट %3$@ तक पैदल लगभग %1$@ मिनट
 About %@ min walk from security to gate %@	सुरक्षा जाँच से गेट %2$@ तक पैदल लगभग %1$@ मिनट
 About Keepsky	Keepsky के बारे में
+Above %@ ft	%@ ft से ऊपर
 Accept	स्वीकार करें
 Accept %@	%@ को स्वीकार करें
 Activity	गतिविधि
@@ -326,6 +331,7 @@ As on the phone	फ़ोन जैसा
 Ask %@	%@ से पूछें
 Ask to connect	जुड़ने के लिए पूछें
 Asked. %@ has to say yes, then you'll see them here.	पूछ लिया। %@ के हाँ कहने पर वे यहाँ दिखेंगे।
+At %@ ft	%@ ft पर
 At 7 on the day: times, gate and when to leave	उसी दिन सुबह 7 बजे: समय, गेट और कब निकलना है
 At the airport	एयरपोर्ट पर
 At the gate	गेट पर
@@ -357,6 +363,7 @@ Before you join in	शामिल होने से पहले
 Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	इस यात्रा के लिए अमेरिका की बड़े बदलाव की सीमा %@ घंटे से कम है, इसलिए रिफ़ंड एयरलाइन पर निर्भर है।
 Belt	बेल्ट
 Belt %@	बेल्ट %@
+Between %@ and %@ ft	%1$@ से %2$@ ft के बीच
 Bio	बायो
 Black	काला
 Block	ब्लॉक करें
@@ -408,6 +415,7 @@ Check-in opens	चेक-इन खुलता है
 Check-in opens, time to leave and boarding.	चेक-इन खुलना, निकलने का समय और बोर्डिंग।
 Checked %@	%@ पर जाँचा
 Checking	जाँच रहा है
+Checking forecasts and pilot reports along your route…	आपके रास्ते के पूर्वानुमान और पायलट रिपोर्ट जाँची जा रही हैं…
 Chennai based. Short hops, big views.	चेन्नई से। छोटी उड़ानें, बड़े नज़ारे।
 Children	बच्चे
 Choose a photo	फ़ोटो चुनें
@@ -705,6 +713,7 @@ For 3 days before, go to bed and wake up 1 hour earlier each day.	पहले �
 For 3 days before, go to bed and wake up 1 hour later each day.	पहले के 3 दिनों तक रोज़ 1 घंटा देर से सोएँ और देर से उठें।
 For You	आपके लिए
 Forecast delay about %@ min.	पूर्वानुमानित देरी लगभग %@ मिनट।
+Forecasts and pilot reports can't be reached right now.	अभी पूर्वानुमान और पायलट रिपोर्ट नहीं मिल पा रही हैं।
 Forget your time to %@	%@ तक का आपका समय भूल जाएँ
 Found %@	मिले: %@
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	इतनी लंबी फ़्लाइट पर %@ घंटे की देरी से मुफ़्त भोजन और जलपान मिलना चाहिए।
@@ -717,6 +726,7 @@ From	से
 From 4 hours before you leave until you have landed	निकलने से 4 घंटे पहले से उतरने तक
 From another app or a spreadsheet	किसी दूसरे ऐप या स्प्रेडशीट से
 From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	हर हवाई अड्डे के आधिकारिक पूर्वानुमान (TAF) से। पट्टी पर निशान आपका समय है। पूर्वानुमान बदल सकता है, इसलिए दिन नज़दीक आने पर फिर देखें।
+From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest.	Aviation Weather Center (aviationweather.gov) से। पूर्वानुमान बदलते हैं और कई झटकों की रिपोर्ट नहीं होती, इसलिए ताज़ा जानकारी आपके क्रू के पास होती है।
 From your airport	आपके हवाई अड्डे से
 From your flights	आपकी उड़ानों से
 From your ticket	आपके टिकट से
@@ -760,6 +770,7 @@ Gusts to %@ kt	झोंके %@ kt तक
 Haneda at night never gets old.	रात में हानेदा कभी पुराना नहीं लगता।
 Have a code from another device?	दूसरे डिवाइस का कोड है?
 Have a friend's code?	किसी मित्र का कोड है?
+Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff.	ख़तरों का पूर्वानुमान कुछ ही घंटे आगे तक होता है। यह कार्ड टेकऑफ़ से लगभग 12 घंटे पहले भरता है।
 Haze or mist	धुंध या कुहासा
 Heading to %@ instead	इसके बजाय %@ जा रही है
 Heading to %@, not %@	%@ की ओर, %@ नहीं
@@ -793,6 +804,7 @@ Ignored an update that didn't add up: %@. Kept the previous times.	एक अस
 Import flights	उड़ानें इम्पोर्ट करें
 Import past flights (CSV)	पिछली उड़ानें इम्पोर्ट करें (CSV)
 In Terminal %@	टर्मिनल %@ में
+In about %@	लगभग %@ में
 In short	संक्षेप में
 In the air	हवा में
 In the air now	अभी हवा में
@@ -893,6 +905,8 @@ Level %@	लेवल %@
 Level %@ of %@	स्तर %2$@ में से %1$@
 Levels	स्तर
 Light	हल्का
+Light icing	हल्की आइसिंग
+Light turbulence	हल्की टर्बुलेंस
 Like	लाइक करें
 Liked	लाइक किया
 Likely delay of about %@ min before the airline says so	एयरलाइन के बताने से पहले ही लगभग %@ मिनट की संभावित देरी
@@ -959,6 +973,8 @@ Miles instead of kilometres	किलोमीटर की जगह मील
 Minimum %@ min	न्यूनतम %@ मिनट
 Minor weather impact	मौसम का हल्का असर
 Mixed weather	मिला-जुला मौसम
+Moderate icing	मध्यम आइसिंग
+Moderate turbulence	मध्यम टर्बुलेंस
 Monthly	मासिक
 Monthly plan.	मासिक प्लान।
 Months	महीने
@@ -980,6 +996,7 @@ My flights	मेरी उड़ानें
 My next flight	मेरी अगली फ़्लाइट
 Name	नाम
 Names can be up to %@ characters.	नाम ज़्यादा से ज़्यादा %@ अक्षरों का हो सकता है।
+Near %@	%@ के पास
 Neither of you sees the other's totals any more. You stay connected.	अब आप दोनों को एक-दूसरे के कुल आँकड़े नहीं दिखेंगे। आप जुड़े रहेंगे।
 Never shared	कभी साझा नहीं होता
 New	नया
@@ -1021,6 +1038,7 @@ No flights this year yet.	इस साल अभी कोई उड़ान �
 No flights yet	अभी कोई उड़ान नहीं
 No followers yet.	अभी कोई फ़ॉलोअर नहीं।
 No forecast for %@ right now.	अभी %@ का पूर्वानुमान नहीं है।
+No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	कोई पूर्वानुमानित ख़तरा क्षेत्र या हाल की पायलट रिपोर्ट आपके तय रास्ते को नहीं काटती। यह शांत उड़ान का वादा नहीं है।
 No friends' flights yet	अभी कोई मित्र की उड़ान नहीं
 No ground stops or delay programs right now	अभी कोई ग्राउंड स्टॉप या डिले प्रोग्राम नहीं है
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	नफ़रत, उत्पीड़न, धमकी, नग्नता, हिंसा या स्पैम नहीं, और दूसरों की निजी जानकारी, बोर्डिंग पास या बुकिंग कोड भी नहीं।
@@ -1081,6 +1099,7 @@ On this account	इस खाते पर
 On time	समय पर
 On your device	आपके डिवाइस पर
 On your lock screen	लॉक स्क्रीन पर
+On your route now	अभी आपके रास्ते पर
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@ द्वारा आपके साथ साझा की गई उड़ान के उतरने के बाद, आप उसकी तुलना यहाँ अपनी उड़ान से कर सकते हैं।
 Once around the Earth	पृथ्वी का एक चक्कर
 Once flight lookups are on, Keepsky can look through %@'s departures for you.	उड़ान खोज चालू होने पर Keepsky आपके लिए %@ के प्रस्थान देख सकता है।
@@ -1156,6 +1175,9 @@ Pick another date	दूसरी तारीख़ चुनें
 Pick your name	अपना नाम चुनें
 Picking them up	उन्हें लेने जाना
 Pictures of the Earth by day and its lights at night	दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें
+Pilot forecast	पायलट पूर्वानुमान
+Pilot reports come mainly from the US and the North Atlantic, so this route has none to check.	पायलट रिपोर्ट मुख्य रूप से अमेरिका और उत्तरी अटलांटिक से आती हैं, इसलिए इस रास्ते के लिए कोई नहीं है।
+Pilot warning	पायलट चेतावनी
 Places	जगहें
 Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	जगहें © OpenStreetMap योगदानकर्ता। पैदल समय Keepsky का अपना अनुमान है।
 Plane %@ min late	विमान %@ मिनट देरी से
@@ -1315,6 +1337,8 @@ Server address	सर्वर का पता
 Set an alarm	अलार्म लगाएँ
 Set up	सेट अप करें
 Settings	सेटिंग्स
+Severe icing	तेज़ आइसिंग
+Severe turbulence	तेज़ टर्बुलेंस
 Share	साझा करें
 Share a claim summary	दावे का सारांश शेयर करें
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	उड़ान को उसके अपने पेज से साझा करें। लिंक में सिर्फ़ उड़ान और समय होते हैं, आपकी सीट या बुकिंग कोड कभी नहीं। जिनके पास ऐप नहीं है, उन्हें भी संदेश में पढ़ने लायक स्थिति मिलती है।
@@ -1362,9 +1386,11 @@ Snow on the Alps, all the way to London. We left Rome in rain, broke through the
 Snow or freezing precipitation (de-icing likely)	बर्फ़ या जमने वाली वर्षा (डी-आइसिंग की संभावना)
 Snow or ice (de-icing)	बर्फ़ या पाला (डी-आइसिंग)
 Some low cloud	कुछ नीचे बादल
+Some of the lists couldn't be loaded this time.	इस बार कुछ सूचियाँ लोड नहीं हो सकीं।
 Someone	कोई
 Something else	कुछ और
 Something went wrong getting flight data. Try again in a few minutes.	फ़्लाइट डेटा लाने में कुछ गड़बड़ हुई। कुछ मिनट बाद फिर कोशिश करें।
+Soon after takeoff	टेकऑफ़ के तुरंत बाद
 Spam or a scam	स्पैम या धोखाधड़ी
 Speak up	आवाज़ उठाएँ
 Split here	यहाँ से अलग करें
@@ -1628,6 +1654,7 @@ Try again	फिर से कोशिश करें
 Try again in %@ min	%@ मिनट बाद फिर कोशिश करें
 Try another photo	दूसरी फ़ोटो आज़माएँ
 Try “longest flight this year” or “to Tokyo”	“longest flight this year” या “to Tokyo” आज़माएँ
+Turbulence and hazards	टर्बुलेंस और ख़तरे
 Turn left	बाईं ओर घुमाएँ
 Turn off	बंद करें
 Turn off sample trips	नमूना यात्राएँ बंद करें
@@ -1655,6 +1682,7 @@ Unknown airport	अज्ञात हवाई अड्डा
 Unlock your phone to see it.	देखने के लिए फ़ोन अनलॉक करें।
 Unnamed device	बिना नाम का डिवाइस
 Unsafe or private information	असुरक्षित या निजी जानकारी
+Up to %@ ft	%@ ft तक
 Up to %@%@ compensation	%1$@%2$@ तक मुआवज़ा
 Up to ₹%@ compensation	₹%@ तक मुआवज़ा
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	%@ को किसी दूसरे फ़ोन या टैबलेट पर भी इस्तेमाल करें। आपकी उड़ानें हर डिवाइस पर ही रहती हैं; सिर्फ़ फ़ीड साझा होती है।
@@ -1664,6 +1692,7 @@ Use this account on another phone or tablet	यह खाता दूसरे 
 Use your other device's account	अपने दूसरे डिवाइस का खाता इस्तेमाल करें
 Usual time	आम समय
 Version %@	संस्करण %@
+Volcanic ash	ज्वालामुखी राख
 Wait 2 hours or more between two flights at the same airport.	एक ही हवाई अड्डे पर दो उड़ानों के बीच 2 घंटे या ज़्यादा प्रतीक्षा करें।
 Waiting for %@ to say yes	%@ के हाँ कहने का इंतज़ार
 Waiting for your payment	आपके भुगतान का इंतज़ार
