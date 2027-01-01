@@ -64,6 +64,7 @@ const SHOTS: Shot[] = [
   ["35-invite", "/f/HR7M2QXK"],
   ["10-sky", "/sky"], ["11-passport", "/passport"], ["12-settings", "/settings"], ["13-connect", "/link"], ["14-premium", "/premium"],
   ["16-early", "/early-access"],
+  ["40-android-download", "/android"],
   ["17-early-joined", "/early-access", async (p) => { await p.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await p.getByLabel(/Leave your email/).fill("asha@example.com"); await p.getByRole("button", { name: "I want early access" }).click(); await p.getByLabel(/100 to/).check(); }],
   ["18-early-list", "/early-access-list", async (p) => {
     const people = Array.from({ length: 8 }, (_, i) => ({ email: `person${i + 1}@example.com`, plan: i % 3 ? "free" : "premium", price: ["mid", "low", null, "free"][i % 4], currency: i % 4 < 2 ? (i % 3 ? "INR" : "USD") : null, joinedAt: 1798000000 - i * 5400 }));
