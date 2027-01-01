@@ -43,6 +43,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
@@ -127,6 +128,9 @@ class Graph(private val app: Context, val alerts: Alerts) {
         }
         background.launch {
             devices.follow(whenLoaded().map { Triple(it.flights, it.friendFlights, it.settings) }.distinctUntilChanged())
+        }
+        background.launch {
+            whenLoaded().map { it.settings.clock24 }.distinctUntilChanged().drop(1).collect { setReminders(); glance() }
         }
         background.launch {
             whenLoaded().map { remindersFor(it) }.distinctUntilChanged().collect { reminders.set(it) }
@@ -311,7 +315,10 @@ class Graph(private val app: Context, val alerts: Alerts) {
     }
 
     /** 12 or 24 hours. Unlike the language, this changes without the app being told. */
-    private fun readClock() { Fmt.clock24 = DateFormat.is24HourFormat(app) }
+    private fun readClock() {
+        Fmt.clock24 = DateFormat.is24HourFormat(app)
+        flights.state.value.let { if (it.loaded) Fmt.chosen24 = it.settings.clock24 }
+    }
 
     private suspend fun followConnection() {
         var online = connectivity.isOnline()

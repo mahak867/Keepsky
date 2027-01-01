@@ -45,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
@@ -57,6 +58,7 @@ import app.keepsky.core.feed.FeedModel
 import app.keepsky.core.feed.FeedProblem
 import app.keepsky.core.flight.FlightPick
 import app.keepsky.core.flight.FlightsModel
+import app.keepsky.core.flight.Fmt
 import app.keepsky.core.i18n.tr
 import app.keepsky.core.plan.PlanModel
 import app.keepsky.ui.detail.FlightDetailScreen
@@ -149,6 +151,9 @@ internal fun <S, T> StateFlow<S>.pick(read: (S) -> T): State<T> {
     return remember(this) { derivedStateOf { read(whole.value) } }
 }
 
+/** Nobody reads it: another value draws everything again, and with it every time on the screen. */
+private val LocalClock24 = staticCompositionLocalOf<Boolean?> { null }
+
 /**
  * The tabs, the screen on top of them, the way between them, and short messages at the bottom.
  *
@@ -170,16 +175,18 @@ fun AppShell(
     val loaded by flights.state.pick { it.loaded }
     val onboarded by flights.state.pick { it.settings.onboarded }
     val satellite by flights.state.pick { it.settings.mapStyle != "standard" }
+    val clock24 by flights.state.pick { it.settings.clock24 }
+    Fmt.chosen24 = clock24
     // "Add a flight" on the last welcome page: the add screen opens once the tabs are there.
     var first by remember { mutableStateOf<Screen?>(null) }
-    WithEarth(satellite) { Box(Modifier.fillMaxSize().background(Keepsky.colors.ground)) {
+    CompositionLocalProvider(LocalClock24 provides clock24) { WithEarth(satellite) { Box(Modifier.fillMaxSize().background(Keepsky.colors.ground)) {
         when {
             // The splash screen covers this moment.
             !loaded -> Unit
             !onboarded -> OnboardingScreen(flights = flights, onDone = {}, onAddFlight = { first = Screen.AddFlight })
             else -> Tabs(flights, feed, plan, version, backHandler, first ?: asked, { if (first != null) first = null else onShown() }, onTop, start)
         }
-    } }
+    } } }
     if (loaded && !onboarded) LaunchedEffect(Unit) { onTop(null, false) }
 }
 

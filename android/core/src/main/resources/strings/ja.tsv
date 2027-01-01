@@ -165,7 +165,9 @@
 +%@ more	他%@件
 1 hour	1時間
 1 minute	1分
+12-hour	12時間
 15–29 min	15〜29分
+24-hour	24時間
 30–59 min	30〜59分
 60+ min	60分以上
 8 letters and numbers	英数字8文字
@@ -313,6 +315,7 @@ Arrives %@ min early	%@分早く到着
 Arrives %@ min late	%@分遅れて到着
 Arrives on time	定刻に到着予定
 Arriving from %@	%@から到着
+As on the phone	端末と同じ
 Ask %@	%@に依頼
 Ask to connect	つながりを依頼
 Asked. %@ has to say yes, then you'll see them here.	依頼しました。%@が承認すると、ここに表示されます。
@@ -411,8 +414,10 @@ Clear	晴れ
 Clear %@	%@を消去
 Clear search	検索をクリア
 Cliffs and surf from the window seat.	窓側の席から見た断崖と白波。
+Clock	時計
 Clockwork	時計じかけ
 Close	閉じる
+Close the tip	ヒントを閉じる
 Closed##window blind	閉
 Clouds building all the way to London.	ロンドンまでずっと、雲がわき上がっていました。
 Cloudy	曇り
@@ -1285,6 +1290,7 @@ Share a claim summary	請求の要約を共有
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	フライトはそのページから共有できます。リンクに含まれるのはフライトと時刻だけで、座席や予約番号は含まれません。アプリがない人にも、メッセージで状況が読めます。
 Share card	カードを共有
 Share flight	フライトを共有
+Share it, choose its alerts or delete it.	共有、通知の選択、削除ができます。
 Share link	リンクを共有
 Share live page	ライブページを共有
 Share my totals	自分の合計を共有
@@ -1574,6 +1580,7 @@ Top airports	よく使う空港
 Top route	いちばん飛んだ路線
 Top routes	よく飛ぶルート
 Total at the airport	空港での合計
+Touch and hold a flight	フライトを長押し
 Track it in Keepsky: 	Keepskyで追跡：
 Tracked with Keepsky	Keepskyで追跡中
 Transfer security screening	乗り継ぎ保安検査

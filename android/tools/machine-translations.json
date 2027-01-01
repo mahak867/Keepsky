@@ -433,6 +433,22 @@
    "hi": "1 मिनट",
    "zh-Hans": "1 分钟"
   },
+  "12-hour": {
+   "es": "12 horas",
+   "fr": "12 heures",
+   "de": "12 Stunden",
+   "ja": "12時間",
+   "hi": "12 घंटे",
+   "zh-Hans": "12小时制"
+  },
+  "24-hour": {
+   "es": "24 horas",
+   "fr": "24 heures",
+   "de": "24 Stunden",
+   "ja": "24時間",
+   "hi": "24 घंटे",
+   "zh-Hans": "24小时制"
+  },
   "8 letters and numbers": {
    "es": "8 letras y números",
    "fr": "8 lettres et chiffres",
@@ -825,6 +841,14 @@
    "hi": "%@ पर पहुँचेगी",
    "zh-Hans": "%@到达"
   },
+  "As on the phone": {
+   "es": "Como en el teléfono",
+   "fr": "Comme sur le téléphone",
+   "de": "Wie am Telefon",
+   "ja": "端末と同じ",
+   "hi": "फ़ोन जैसा",
+   "zh-Hans": "与手机一致"
+  },
   "Ask %@": {
    "es": "Preguntar a %@",
    "fr": "Demander à %@",
@@ -1096,6 +1120,22 @@
    "ja": "%@を消去",
    "hi": "%@ मिटाएँ",
    "zh-Hans": "清除%@"
+  },
+  "Clock": {
+   "es": "Reloj",
+   "fr": "Horloge",
+   "de": "Uhr",
+   "ja": "時計",
+   "hi": "घड़ी",
+   "zh-Hans": "时钟"
+  },
+  "Close the tip": {
+   "es": "Cerrar el consejo",
+   "fr": "Fermer l'astuce",
+   "de": "Tipp schließen",
+   "ja": "ヒントを閉じる",
+   "hi": "सुझाव बंद करें",
+   "zh-Hans": "关闭提示"
   },
   "Closed##window blind": {
    "es": "Cerrada",
@@ -3832,6 +3872,14 @@
    "ja": "フライトはそのページから共有できます。リンクに含まれるのはフライトと時刻だけで、座席や予約番号は含まれません。アプリがない人にも、メッセージで状況が読めます。",
    "hi": "उड़ान को उसके अपने पेज से साझा करें। लिंक में सिर्फ़ उड़ान और समय होते हैं, आपकी सीट या बुकिंग कोड कभी नहीं। जिनके पास ऐप नहीं है, उन्हें भी संदेश में पढ़ने लायक स्थिति मिलती है।",
    "zh-Hans": "从航班自己的页面共享航班。链接只包含航班和时间，绝不包含你的座位或预订编号。没有该 App 的人也能在信息中看到可读的状态。"
+  },
+  "Share it, choose its alerts or delete it.": {
+   "es": "Compártelo, elige sus alertas o elimínalo.",
+   "fr": "Partagez-le, choisissez ses alertes ou supprimez-le.",
+   "de": "Teile ihn, wähle seine Mitteilungen oder lösche ihn.",
+   "ja": "共有、通知の選択、削除ができます。",
+   "hi": "इसे साझा करें, इसके अलर्ट चुनें या हटाएँ।",
+   "zh-Hans": "可以分享、选择提醒或删除。"
   },
   "Share my totals": {
    "es": "Compartir mis totales",

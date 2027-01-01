@@ -89,7 +89,7 @@ private fun Form(f: Flight, flights: FlightsModel, nav: Navigator) {
     val clock = LocalClock.current
     val from = f.departure.airport
     val to = f.arrival.airport
-    val use24 = Fmt.clock24 ?: Fmt.uses24Hour()
+    val use24 = Fmt.is24 ?: Fmt.uses24Hour()
     val typed = f.source == FlightSource.Manual
     val leftAt = f.departure.scheduled.atZone(from.zone)
     val inAt = f.arrival.scheduled.atZone(to.zone)

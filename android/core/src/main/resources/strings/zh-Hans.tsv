@@ -165,7 +165,9 @@
 +%@ more	另有 %@ 项
 1 hour	1小时
 1 minute	1 分钟
+12-hour	12小时制
 15–29 min	15–29 分钟
+24-hour	24小时制
 30–59 min	30–59 分钟
 60+ min	60 分钟以上
 8 letters and numbers	8 位字母和数字
@@ -313,6 +315,7 @@ Arrives %@ min early	提前 %@ 分钟到达
 Arrives %@ min late	晚 %@ 分钟到达
 Arrives on time	准点到达
 Arriving from %@	来自%@
+As on the phone	与手机一致
 Ask %@	邀请 %@
 Ask to connect	请求添加好友
 Asked. %@ has to say yes, then you'll see them here.	已发送请求。%@ 同意后就会显示在这里。
@@ -411,8 +414,10 @@ Clear	晴
 Clear %@	清除%@
 Clear search	清除搜索
 Cliffs and surf from the window seat.	靠窗座位看到的悬崖与浪花。
+Clock	时钟
 Clockwork	分秒不差
 Close	关闭
+Close the tip	关闭提示
 Closed##window blind	已关闭
 Clouds building all the way to London.	飞往伦敦的一路上，云越积越多。
 Cloudy	多云
@@ -1285,6 +1290,7 @@ Share a claim summary	分享索赔摘要
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	从航班自己的页面共享航班。链接只包含航班和时间，绝不包含你的座位或预订编号。没有该 App 的人也能在信息中看到可读的状态。
 Share card	分享卡片
 Share flight	分享航班
+Share it, choose its alerts or delete it.	可以分享、选择提醒或删除。
 Share link	分享链接
 Share live page	分享实时页面
 Share my totals	分享我的总计
@@ -1574,6 +1580,7 @@ Top airports	最常去的机场
 Top route	最热门航线
 Top routes	热门航线
 Total at the airport	机场总用时
+Touch and hold a flight	长按航班
 Track it in Keepsky: 	在 Keepsky 中跟踪：
 Tracked with Keepsky	通过 Keepsky 跟踪
 Transfer security screening	中转安检

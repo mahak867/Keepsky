@@ -130,7 +130,7 @@ fun ImportScreen(flights: FlightsModel, nav: Navigator) {
     val mine = remember(state.flights) { state.flights.filter { !it.isSample }.flatMapTo(HashSet(), ::sameFlightKeys) }
     fun known(f: ImportCandidate) = Import.key(f) in mine
     /** With the time typed here, when the text gave none. */
-    fun whole(i: Int, f: ImportCandidate) = times[i]?.time(Fmt.clock24 ?: Fmt.uses24Hour())?.let { Import.withTime(f, it) } ?: f
+    fun whole(i: Int, f: ImportCandidate) = times[i]?.time(Fmt.is24 ?: Fmt.uses24Hour())?.let { Import.withTime(f, it) } ?: f
     fun canAdd(i: Int, f: ImportCandidate) = !known(f) && Import.state(whole(i, f), today, canLookUp).let { it == Import.State.Ready || it == Import.State.LookUp }
 
     LaunchedEffect(item) {

@@ -165,7 +165,9 @@
 +%@ more	+%@ weitere
 1 hour	1 Stunde
 1 minute	1 Minute
+12-hour	12 Stunden
 15–29 min	15–29 Min.
+24-hour	24 Stunden
 30–59 min	30–59 Min.
 60+ min	60+ Min.
 8 letters and numbers	8 Buchstaben und Ziffern
@@ -313,6 +315,7 @@ Arrives %@ min early	Kommt %@ Min. früher an
 Arrives %@ min late	Kommt %@ Min. später an
 Arrives on time	Kommt pünktlich an
 Arriving from %@	Kommt aus %@
+As on the phone	Wie am Telefon
 Ask %@	%@ fragen
 Ask to connect	Verbindung anfragen
 Asked. %@ has to say yes, then you'll see them here.	Gefragt. %@ muss zustimmen, dann steht der Kontakt hier.
@@ -411,8 +414,10 @@ Clear	Klar
 Clear %@	%@ leeren
 Clear search	Suche löschen
 Cliffs and surf from the window seat.	Klippen und Brandung vom Fensterplatz aus.
+Clock	Uhr
 Clockwork	Wie ein Uhrwerk
 Close	Schließen
+Close the tip	Tipp schließen
 Closed##window blind	Geschlossen
 Clouds building all the way to London.	Immer mehr Wolken auf dem ganzen Weg nach London.
 Cloudy	Bewölkt
@@ -1285,6 +1290,7 @@ Share a claim summary	Anspruchsübersicht teilen
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	Teile einen Flug von seiner eigenen Seite aus. Links enthalten nur Flug und Zeiten, nie deinen Sitz oder Buchungscode. Wer die App nicht hat, bekommt trotzdem einen lesbaren Status in der Nachricht.
 Share card	Karte teilen
 Share flight	Flug teilen
+Share it, choose its alerts or delete it.	Teile ihn, wähle seine Mitteilungen oder lösche ihn.
 Share link	Link teilen
 Share live page	Live-Seite teilen
 Share my totals	Meine Summen teilen
@@ -1574,6 +1580,7 @@ Top airports	Top-Flughäfen
 Top route	Top-Strecke
 Top routes	Top-Routen
 Total at the airport	Gesamt am Flughafen
+Touch and hold a flight	Flug gedrückt halten
 Track it in Keepsky: 	Verfolgen Sie ihn in Keepsky: 
 Tracked with Keepsky	Verfolgt mit Keepsky
 Transfer security screening	Sicherheitskontrolle beim Umsteigen

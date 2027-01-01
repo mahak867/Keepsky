@@ -165,7 +165,9 @@
 +%@ more	+%@ más
 1 hour	1 hora
 1 minute	1 minuto
+12-hour	12 horas
 15–29 min	15–29 min
+24-hour	24 horas
 30–59 min	30–59 min
 60+ min	60+ min
 8 letters and numbers	8 letras y números
@@ -313,6 +315,7 @@ Arrives %@ min early	Llega %@ min antes
 Arrives %@ min late	Llega con %@ min de retraso
 Arrives on time	Llega a tiempo
 Arriving from %@	Llega desde %@
+As on the phone	Como en el teléfono
 Ask %@	Preguntar a %@
 Ask to connect	Pedir conexión
 Asked. %@ has to say yes, then you'll see them here.	Solicitud enviada. %@ tiene que aceptar y entonces aparecerá aquí.
@@ -411,8 +414,10 @@ Clear	Despejado
 Clear %@	Borrar %@
 Clear search	Borrar búsqueda
 Cliffs and surf from the window seat.	Acantilados y olas desde la ventanilla.
+Clock	Reloj
 Clockwork	Como un reloj
 Close	Cerrar
+Close the tip	Cerrar el consejo
 Closed##window blind	Cerrada
 Clouds building all the way to London.	Nubes creciendo durante todo el camino a Londres.
 Cloudy	Nublado
@@ -1285,6 +1290,7 @@ Share a claim summary	Compartir resumen de reclamación
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	Comparte un vuelo desde su propia página. Los enlaces solo incluyen el vuelo y los horarios, nunca tu asiento ni tu código de reserva. Quien no tenga la app recibe igualmente un estado legible en el mensaje.
 Share card	Compartir tarjeta
 Share flight	Compartir vuelo
+Share it, choose its alerts or delete it.	Compártelo, elige sus alertas o elimínalo.
 Share link	Compartir enlace
 Share live page	Compartir página en directo
 Share my totals	Compartir mis totales
@@ -1574,6 +1580,7 @@ Top airports	Aeropuertos principales
 Top route	Ruta principal
 Top routes	Rutas principales
 Total at the airport	Total en el aeropuerto
+Touch and hold a flight	Mantén pulsado un vuelo
 Track it in Keepsky: 	Síguelo en Keepsky: 
 Tracked with Keepsky	Seguido con Keepsky
 Transfer security screening	Control de seguridad en tránsito

@@ -29,10 +29,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CenterFocusStrong
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FlightTakeoff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
@@ -50,6 +53,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -224,6 +228,7 @@ private fun FlightList(
                 state.problem?.let { ProblemNotice(it, flights, nav, Modifier.padding(bottom = Space.m)) }
                 UpdateNotice(Modifier.padding(bottom = Space.s))
                 if (state.settings.sampleTrips && state.flights.any { it.isSample }) SampleNotice(flights, Modifier.padding(bottom = Space.s))
+                else if (!state.settings.knowsHold && state.flights.isNotEmpty() && state.problem == null) HoldTip(flights, Modifier.padding(bottom = Space.s))
             }
         }
 
@@ -315,6 +320,19 @@ fun SampleNotice(flights: FlightsModel, modifier: Modifier = Modifier) {
             PillButton(tr("Turn off"), { flights.updateSettings { it.copy(sampleTrips = false) } }, quiet = true, description = tr("Turn off sample trips"))
         }
     }
+}
+
+/** Said once: nothing on a row shows that it can be held. */
+@Composable
+private fun HoldTip(flights: FlightsModel, modifier: Modifier = Modifier) = Row(
+    modifier.fillMaxWidth().clip(Corner.inner).background(Keepsky.colors.raised).padding(start = 14.dp, top = Space.xs, bottom = Space.xs), Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
+) {
+    Icon(Icons.Rounded.TouchApp, null, Modifier.size(20.dp), tint = Keepsky.colors.route)
+    Column(Modifier.weight(1f).padding(vertical = Space.xs)) {
+        Text(tr("Touch and hold a flight"), style = MaterialTheme.typography.titleSmall, color = Keepsky.colors.ink)
+        Text(tr("Share it, choose its alerts or delete it."), style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted)
+    }
+    IconTap(Icons.Rounded.Close, tr("Close the tip"), { flights.updateSettings { it.copy(knowsHold = true) } }, tint = Keepsky.colors.muted)
 }
 
 @Composable

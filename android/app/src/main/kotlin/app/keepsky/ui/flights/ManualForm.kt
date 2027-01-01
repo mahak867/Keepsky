@@ -78,7 +78,7 @@ fun ManualForm(number: String, day: LocalDate, flights: FlightsModel, onAdded: (
     var problem by rememberSaveable { mutableStateOf<String?>(null) }
     val from = remember(fromCode) { fromCode?.let(flights::airport) }
     val to = remember(toCode) { toCode?.let(flights::airport) }
-    val use24 = Fmt.clock24 ?: Fmt.uses24Hour()
+    val use24 = Fmt.is24 ?: Fmt.uses24Hour()
     val known = remember(number) { Airlines.name(number, flights.state.value.flights) }
     val leaves = out.time(use24)?.let { day.atTime(it) }
     val lands = into.time(use24)?.let { at -> if (from != null && to != null && leaves != null && from.code != to.code) arrival(from, to, leaves, at) else null }

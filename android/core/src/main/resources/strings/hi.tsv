@@ -165,7 +165,9 @@
 +%@ more	+%@ और
 1 hour	1 घंटा
 1 minute	1 मिनट
+12-hour	12 घंटे
 15–29 min	15–29 मिनट
+24-hour	24 घंटे
 30–59 min	30–59 मिनट
 60+ min	60+ मिनट
 8 letters and numbers	8 अक्षर और अंक
@@ -313,6 +315,7 @@ Arrives %@ min early	%@ मिनट पहले पहुँचेगी
 Arrives %@ min late	%@ मिनट देरी से पहुँचेगी
 Arrives on time	समय पर पहुँचेगी
 Arriving from %@	%@ से आ रही है
+As on the phone	फ़ोन जैसा
 Ask %@	%@ से पूछें
 Ask to connect	जुड़ने के लिए पूछें
 Asked. %@ has to say yes, then you'll see them here.	पूछ लिया। %@ के हाँ कहने पर वे यहाँ दिखेंगे।
@@ -411,8 +414,10 @@ Clear	साफ़
 Clear %@	%@ मिटाएँ
 Clear search	खोज साफ़ करें
 Cliffs and surf from the window seat.	खिड़की वाली सीट से चट्टानें और लहरें।
+Clock	घड़ी
 Clockwork	घड़ी की सुई
 Close	बंद करें
+Close the tip	सुझाव बंद करें
 Closed##window blind	बंद
 Clouds building all the way to London.	लंदन तक पूरे रास्ते घने होते बादल।
 Cloudy	बादल
@@ -1285,6 +1290,7 @@ Share a claim summary	दावे का सारांश शेयर कर
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	उड़ान को उसके अपने पेज से साझा करें। लिंक में सिर्फ़ उड़ान और समय होते हैं, आपकी सीट या बुकिंग कोड कभी नहीं। जिनके पास ऐप नहीं है, उन्हें भी संदेश में पढ़ने लायक स्थिति मिलती है।
 Share card	कार्ड शेयर करें
 Share flight	उड़ान साझा करें
+Share it, choose its alerts or delete it.	इसे साझा करें, इसके अलर्ट चुनें या हटाएँ।
 Share link	लिंक साझा करें
 Share live page	लाइव पेज साझा करें
 Share my totals	मेरे कुल आँकड़े साझा करें
@@ -1574,6 +1580,7 @@ Top airports	प्रमुख हवाई अड्डे
 Top route	प्रमुख रूट
 Top routes	सबसे ज़्यादा उड़े रास्ते
 Total at the airport	हवाई अड्डे पर कुल
+Touch and hold a flight	किसी उड़ान को दबाकर रखें
 Track it in Keepsky: 	Keepsky में ट्रैक करें: 
 Tracked with Keepsky	Keepsky से ट्रैक किया गया
 Transfer security screening	ट्रांज़िट सुरक्षा जाँच

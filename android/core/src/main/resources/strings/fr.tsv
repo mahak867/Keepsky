@@ -165,7 +165,9 @@
 +%@ more	+%@ de plus
 1 hour	1 heure
 1 minute	1 minute
+12-hour	12 heures
 15–29 min	15–29 min
+24-hour	24 heures
 30–59 min	30–59 min
 60+ min	60+ min
 8 letters and numbers	8 lettres et chiffres
@@ -313,6 +315,7 @@ Arrives %@ min early	Arrive %@ min en avance
 Arrives %@ min late	Arrive avec %@ min de retard
 Arrives on time	Arrive à l'heure
 Arriving from %@	Arrive de %@
+As on the phone	Comme sur le téléphone
 Ask %@	Demander à %@
 Ask to connect	Demander la connexion
 Asked. %@ has to say yes, then you'll see them here.	Demande envoyée. %@ doit accepter, puis s'affichera ici.
@@ -411,8 +414,10 @@ Clear	Dégagé
 Clear %@	Effacer %@
 Clear search	Effacer la recherche
 Cliffs and surf from the window seat.	Falaises et vagues depuis le hublot.
+Clock	Horloge
 Clockwork	Réglé comme une horloge
 Close	Fermer
+Close the tip	Fermer l'astuce
 Closed##window blind	Fermé
 Clouds building all the way to London.	Des nuages qui s’amoncellent jusqu’à Londres.
 Cloudy	Nuageux
@@ -1285,6 +1290,7 @@ Share a claim summary	Partager un résumé de réclamation
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	Partagez un vol depuis sa propre page. Les liens contiennent seulement le vol et les horaires, jamais votre siège ni votre code de réservation. Sans l'app, on reçoit quand même un statut lisible dans le message.
 Share card	Partager la carte
 Share flight	Partager le vol
+Share it, choose its alerts or delete it.	Partagez-le, choisissez ses alertes ou supprimez-le.
 Share link	Partager le lien
 Share live page	Partager une page en direct
 Share my totals	Partager mes totaux
@@ -1574,6 +1580,7 @@ Top airports	Principaux aéroports
 Top route	Ligne principale
 Top routes	Routes principales
 Total at the airport	Total à l'aéroport
+Touch and hold a flight	Maintenez le doigt sur un vol
 Track it in Keepsky: 	Suivez-le dans Keepsky : 
 Tracked with Keepsky	Suivi avec Keepsky
 Transfer security screening	Contrôle de sûreté en transfert

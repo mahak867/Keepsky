@@ -15,6 +15,10 @@ import java.time.LocalDate
 @Serializable
 data class Settings(
     val useMiles: Boolean = false,
+    /** 12 or 24 hours whatever the phone uses; null goes with the phone. */
+    val clock24: Boolean? = null,
+    /** The hint about holding a flight was read. */
+    val knowsHold: Boolean = false,
     val alertsOn: Boolean = true,
     val boardingReminder: Boolean = true,
     val checkInReminder: Boolean = true,
