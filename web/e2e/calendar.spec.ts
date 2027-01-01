@@ -12,7 +12,8 @@ const add = async (page: Page, flight: RegExp) => {
 
 test("a flight goes into a calendar as a file or through Google, and nothing is sent before", async ({ page }) => {
   const sent: string[] = [];
-  page.on("request", (r) => { if (r.method() !== "GET" || r.url().includes("google")) sent.push(r.url()); });
+  // The app's own start, /session, has nothing to do with a flight.
+  page.on("request", (r) => { if ((r.method() !== "GET" && !r.url().endsWith("/session")) || r.url().includes("google")) sent.push(r.url()); });
   const box = await add(page, /HY 702/);
   await expect(box.getByRole("heading", { name: "Sample: ✈︎ HY 702 AMS → BCN" })).toBeVisible();
   const google = box.getByRole("link", { name: "Google Calendar" }), q = new URL((await google.getAttribute("href"))!);

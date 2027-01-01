@@ -92,7 +92,7 @@ const SHOTS: Shot[] = [
   ["60-sharp-night", "/", europe(0)], ["61-sharp-night-closer", "/", europe(1)], ["62-sharp-day", "/", europe(0)], ["63-sharp-day-closer", "/", europe(1)],
   ["67-sharp-america", "/", america], ["64-share", "/", share(/HY 702/)], ["65-share-night", "/", share(/VL 12/)], ["66-share-cancelled", "/", share(/CB 515/)],
   ["71-calendar-menu", "/", async (p) => { await p.getByRole("link", { name: /VL 3 / }).first().click(); await p.getByRole("button", { name: "More for this flight" }).click(); await p.waitForTimeout(900); }], ["72-calendar", "/", calendar],
-  ["73-calendar-moved", "/", async (p) => { await calendar(p); await p.evaluate(() => localStorage.setItem("contrail.calendar", JSON.stringify({ [location.pathname.split("/").pop()!]: [4e9, 4e9] }))); await p.reload(); await p.waitForTimeout(2500); }],
+  ["73-calendar-moved", "/", async (p) => { await calendar(p); await p.evaluate(() => localStorage.setItem("contrail.calendar", JSON.stringify({ [location.pathname.split("/").pop()!]: [4e9, 4e9] }))); await p.reload(); await p.getByText(/The times have moved/).evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(2500); }],
   ["68-link-box", "/", async (p) => { await linked(p); await p.waitForTimeout(3500); }], ["69-link-page", "/", async (p) => { await p.goto(await linked(p)); await p.waitForTimeout(2500); }], ["70-link-chat", "/", chat],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
   // The black gloss feed. Its sample photos are the app's own window views, so a picture shows real light and not a drawing.
