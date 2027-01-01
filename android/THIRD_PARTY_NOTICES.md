@@ -19,6 +19,8 @@ What the Android app ships with that others made. The iPhone app and the server 
   `tools/basemap/android.py` from the web app's copies. NASA's pictures aren't under copyright in the United States; NASA
   asks to be named as the source, and doesn't endorse Keepsky.
 
+The 3D planes (`core/src/main/resources/planes`) are our own, made by `tools/planes` from the makers' published sizes.
+
 ## Libraries
 
 These are under the Apache License 2.0, which is at <https://www.apache.org/licenses/LICENSE-2.0>:

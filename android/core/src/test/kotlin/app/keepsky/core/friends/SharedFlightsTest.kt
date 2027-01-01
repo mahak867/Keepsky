@@ -54,11 +54,11 @@ class SharedFlightsTest {
     // The link
 
     @Test fun `a link carries the flight and a name, and nothing personal`() {
-        val f = flight(number = "VL 12", gate = "B2").copy(seat = "42K", bookingCode = "QX7PZB", notes = "x")
+        val f = flight(number = "XX 12", gate = "B2").copy(seat = "42K", bookingCode = "QX7PZB", notes = "x")
         val link = FollowLink.make(f, " Sam & Mei ")
-        assertEquals("keepsky://flight?n=VL%2012&from=LHR&to=JFK&dep=${T0.epochSecond}&arr=${(T0 + hours(8)).epochSecond}&by=Sam%20%26%20Mei", link)
+        assertEquals("keepsky://flight?n=XX%2012&from=LHR&to=JFK&dep=${T0.epochSecond}&arr=${(T0 + hours(8)).epochSecond}&by=Sam%20%26%20Mei", link)
         val back = read(link)!!
-        assertEquals("VL 12", back.number); assertEquals("LHR", back.departure.airport.code); assertEquals("JFK", back.arrival.airport.code)
+        assertEquals("XX 12", back.number); assertEquals("LHR", back.departure.airport.code); assertEquals("JFK", back.arrival.airport.code)
         assertEquals(T0, back.departure.scheduled); assertEquals("Sam & Mei", back.friendName)
         assertNull(back.departure.gate)
         assertEquals("A friend", read(FollowLink.make(f, ""))!!.friendName)

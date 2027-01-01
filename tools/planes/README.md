@@ -8,3 +8,5 @@ One set for every app: `web/public/planes/TYPE.glb` for the browser, `Keepsky/Re
 - Made by `build.py` from the makers' published measurements. No outside models, no airline names or logos.
 
 Make one again: `pip install bpy pillow`, then `python3 tools/planes/build.py B789 out/`. A new type is one more entry in `SPECS`.
+
+The Android app has its own copies of the airliners, in a small format that it draws without a graphics library: run `python3 tools/planes/android.py` after changing a model.

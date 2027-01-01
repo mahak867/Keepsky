@@ -48,7 +48,7 @@ class HttpFeedApiTest {
 
     @Test fun `reads a page the way the server writes it`() = runBlocking {
         answer(
-            """{"posts":[{"id":"$post","author":{"id":"a","displayName":"Ana","avatar":null},"caption":"Hi","flight":{"number":"VL 12","airline":null,"from":"LHR","to":"DEL","date":"2026-12-20","aircraft":null,"registration":null},"photo":{"url":"$origin/ph/x/full?exp=1&sig=2","thumbURL":null,"width":1600,"height":1200,"tint":null},"likes":3,"comments":1,"likedByMe":true,"mine":false,"status":"visible","createdAt":1798000000000,"added_later":{"x":1}},{"id":"b","author":{"id":"a","displayName":"Ana"},"caption":"","flight":null,"photo":null,"likes":0,"comments":0,"likedByMe":false,"mine":true,"status":"held","createdAt":1798000000001}],"next":"cursor_1"}""",
+            """{"posts":[{"id":"$post","author":{"id":"a","displayName":"Ana","avatar":null},"caption":"Hi","flight":{"number":"XX 12","airline":null,"from":"LHR","to":"DEL","date":"2026-12-20","aircraft":null,"registration":null},"photo":{"url":"$origin/ph/x/full?exp=1&sig=2","thumbURL":null,"width":1600,"height":1200,"tint":null},"likes":3,"comments":1,"likedByMe":true,"mine":false,"status":"visible","createdAt":1798000000000,"added_later":{"x":1}},{"id":"b","author":{"id":"a","displayName":"Ana"},"caption":"","flight":null,"photo":null,"likes":0,"comments":0,"likedByMe":false,"mine":true,"status":"held","createdAt":1798000000001}],"next":"cursor_1"}""",
         )
         val page = api.posts(FeedScope.ForYou, FeedTopic(FeedTopic.Kind.Airport, "DEL"), emptyList(), "c 0")
         assertEquals("LHR", page.posts[0].flight!!.from)
@@ -170,10 +170,10 @@ class HttpFeedApiTest {
 
     @Test fun `writes send what the server expects`() = runBlocking {
         answer("""{"post":{"id":"$post","author":{"id":"a","displayName":"Ana"},"createdAt":1}}""")
-        api.createPost("Hi", "p1", FeedFlightTag("VL 12", null, "LHR", "DEL", "2026-12-20"), "item")
+        api.createPost("Hi", "p1", FeedFlightTag("XX 12", null, "LHR", "DEL", "2026-12-20"), "item")
         val made = server.takeRequest()
         assertEquals("item", made.getHeader("Idempotency-Key"))
-        assertEquals("""{"caption":"Hi","photoId":"p1","flight":{"number":"VL 12","from":"LHR","to":"DEL","date":"2026-12-20"}}""", made.body.readUtf8())
+        assertEquals("""{"caption":"Hi","photoId":"p1","flight":{"number":"XX 12","from":"LHR","to":"DEL","date":"2026-12-20"}}""", made.body.readUtf8())
 
         val profile = """{"profile":{"id":"a","displayName":"Ana","bio":"","homeAirport":null,"avatar":null,"isPrivate":true,"createdAt":1,"stats":{"posts":0,"followers":0,"following":0,"flights":null,"airports":null,"routes":null,"countries":null},"viewer":{"isMe":true,"following":false,"followsMe":false,"blockedByMe":false,"canSeeDetails":true}}}"""
         answer(profile)

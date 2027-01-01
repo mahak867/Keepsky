@@ -50,6 +50,7 @@
 %@ hour ago	vor %@ Stunde
 %@ hours	%@ Stunden
 %@ hours ago	vor %@ Stunden
+%@ in 3D	%@ in 3D
 %@ in one flight	%@ in einem Flug
 %@ in review.	%@ im Rückblick.
 %@ in your collection	%@ in deiner Sammlung
@@ -490,6 +491,7 @@ Doors close	Türen schließen
 Doors close %@	Türen schließen %@
 Doors close in	Türen schließen in
 Doors closing	Türen schließen
+Drag to turn	Zum Drehen ziehen
 Drawn from each flight's real path and the sky along the way.	Gezeichnet aus der echten Route jedes Flugs und dem Himmel unterwegs.
 EU rules (EU261)	EU-Regeln (EU261)
 Each server has its own accounts. Your flights stay on this phone when you change it.	Jeder Server hat eigene Konten. Deine Flüge bleiben auf diesem Handy, wenn du ihn wechselst.
@@ -1351,10 +1353,12 @@ Try a sample trip	Beispielreise ausprobieren
 Try again	Erneut versuchen
 Try again in %@ min	Erneut versuchen in %@ Min.
 Try “longest flight this year” or “to Tokyo”	Versuchen Sie „longest flight this year“ oder „to Tokyo“
+Turn left	Nach links drehen
 Turn off	Ausschalten
 Turn off sample trips	Beispielreisen ausschalten
 Turn on	Einschalten
 Turn on alerts	Meldungen einschalten
+Turn right	Nach rechts drehen
 Twilight	Dämmerung
 Type a number of minutes, such as 45.	Gib eine Minutenzahl ein, etwa 45.
 Type both times as printed. Each is local to its airport.	Gib beide Zeiten wie gedruckt ein. Jede ist die Ortszeit ihres Flughafens.

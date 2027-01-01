@@ -20,8 +20,8 @@ class FeedRulesTest {
 
     private fun airport(code: String, tz: String = "UTC") = Airport(code, "", code, code, "XX", 0.0, 0.0, tz)
 
-    private fun flight(from: String, to: String, daysAgo: Long, number: String = "VL 12", source: FlightSource = FlightSource.Manual) = Flight(
-        number = number, airlineName = "Vela Airlines", airlineIata = "VL",
+    private fun flight(from: String, to: String, daysAgo: Long, number: String = "XX 12", source: FlightSource = FlightSource.Manual) = Flight(
+        number = number, airlineName = "Vela Airlines", airlineIata = "XX",
         departure = Endpoint(airport(from), now.minus(Duration.ofDays(daysAgo))),
         arrival = Endpoint(airport(to), now.minus(Duration.ofDays(daysAgo)).plusSeconds(7200)),
         source = source,
@@ -51,12 +51,12 @@ class FeedRulesTest {
 
     @Test fun `a tag never carries the seat, cabin, booking code or notes`() {
         val tag = FeedRules.tagFor(
-            flight("lhr", "del", 1, "vl0012").copy(
+            flight("lhr", "del", 1, "xx0012").copy(
                 seat = "SEAT12A", cabin = "CABINJ", bookingCode = "PNR123", notes = "NOTESECRET",
                 aircraft = Aircraft(registration = " g-vlaa", model = "Airbus A350-900"),
             ),
         )!!
-        assertEquals("VL 12", tag.number)
+        assertEquals("XX 12", tag.number)
         assertEquals("G-VLAA", tag.registration)
         val sent = KeepskyJson.encodeToString(tag)
         for (secret in listOf("SEAT12A", "CABINJ", "PNR123", "NOTESECRET")) assertFalse(sent.contains(secret))

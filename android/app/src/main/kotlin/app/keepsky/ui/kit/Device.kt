@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import app.keepsky.core.feed.PreparedPhoto
 import app.keepsky.core.model.Coord
+import app.keepsky.core.plane.Paint
 import app.keepsky.core.travel.CalendarEvent
 import app.keepsky.core.travel.SharedText
 import kotlinx.coroutines.delay
@@ -23,6 +24,10 @@ interface Device {
     val canSaveImages: Boolean get() = false
     /** Keeps a picture made in the app among the phone's photos. */
     fun saveImage(image: ImageBitmap, name: String, onDone: (Boolean) -> Unit) = onDone(false)
+    /** A picture from the app's own files as plain pixels, or null when this phone can't read it. */
+    fun paint(bytes: ByteArray): Paint? = null
+    /** Opaque pixels as a picture to show. */
+    fun picture(pixels: IntArray, width: Int, height: Int): ImageBitmap? = null
     /** True while a screen reader is on: then nothing moves on by itself. */
     val screenReaderOn: Boolean get() = false
     /** Opens a page in the browser. Only for addresses written in the app. */

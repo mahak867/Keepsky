@@ -5280,6 +5280,22 @@
    "ja": "昼の地球と夜の明かりの写真",
    "hi": "दिन में पृथ्वी और रात में उसकी रोशनी की तस्वीरें",
    "zh-Hans": "白天的地球与夜间灯光的图像"
+  },
+  "Turn left": {
+   "es": "Girar a la izquierda",
+   "fr": "Tourner à gauche",
+   "de": "Nach links drehen",
+   "ja": "左に回す",
+   "hi": "बाईं ओर घुमाएँ",
+   "zh-Hans": "向左转"
+  },
+  "Turn right": {
+   "es": "Girar a la derecha",
+   "fr": "Tourner à droite",
+   "de": "Nach rechts drehen",
+   "ja": "右に回す",
+   "hi": "दाईं ओर घुमाएँ",
+   "zh-Hans": "向右转"
   }
  }
 }

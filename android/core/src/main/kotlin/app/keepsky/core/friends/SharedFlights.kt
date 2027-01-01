@@ -70,7 +70,7 @@ internal fun FriendAlerts.allows(kind: EventKind, f: Flight): Boolean = when (th
 }
 
 /**
- * `keepsky://flight?n=VL+12&from=LHR&to=DEL&dep=…&arr=…&by=Sam`: the number, the route, the scheduled times in seconds
+ * `keepsky://flight?n=XX+12&from=LHR&to=DEL&dep=…&arr=…&by=Sam`: the number, the route, the scheduled times in seconds
  * and your name if you gave one. Never the seat or the booking code. The iPhone app makes and opens the same link.
  */
 object FollowLink {

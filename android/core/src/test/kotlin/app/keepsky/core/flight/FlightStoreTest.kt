@@ -519,13 +519,13 @@ class FlightStoreTest {
         assertTrue(s.state.value.source.isSample)
         assertFalse("Vela" in files.read("flights.json")!!)
 
-        val trip = s.flights.first { it.number == "HY 431" }
+        val trip = s.flights.first { it.number == "YY 431" }
         s.setDetails(trip.id, "1A", null, null)
-        s.remove("sample-VL 3")
+        s.remove("sample-XX 3")
         runCurrent()
         assertEquals("1A", s.flights.first { it.id == trip.id }.seat)
         assertEquals(14, store(key = null).flights.count { it.isSample })
-        s.restore(trip.copy(id = "sample-VL 3"))
+        s.restore(trip.copy(id = "sample-XX 3"))
         assertEquals(15, s.flights.count { it.isSample })
 
         now += hours(9)
@@ -544,7 +544,7 @@ class FlightStoreTest {
         s.updateSettings { it.copy(sampleTrips = true) }
         now += min(11)
         s.refresh(); runCurrent()
-        s.refreshOne("sample-VL 12")
+        s.refreshOne("sample-XX 12")
         assertTrue(source.refreshed.isEmpty())
         assertEquals(0, source.inboundAsked)
         assertEquals("AeroDataBox", s.state.value.source.name)

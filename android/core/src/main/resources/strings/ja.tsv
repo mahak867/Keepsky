@@ -50,6 +50,7 @@
 %@ hour ago	%@時間前
 %@ hours	%@時間
 %@ hours ago	%@時間前
+%@ in 3D	%@の3D表示
 %@ in one flight	1回のフライトで %@
 %@ in review.	%@年のまとめ。
 %@ in your collection	コレクションに %@ 枚
@@ -490,6 +491,7 @@ Doors close	ドアクローズ
 Doors close %@	ドアクローズ%@
 Doors close in	ドア閉鎖まで
 Doors closing	まもなくドア閉鎖
+Drag to turn	ドラッグして回す
 Drawn from each flight's real path and the sky along the way.	各フライトの実際の航路と道中の空から描いています。
 EU rules (EU261)	EU規則（EU261）
 Each server has its own accounts. Your flights stay on this phone when you change it.	アカウントはサーバごとに別です。サーバを変えても、フライトはこのスマートフォンに残ります。
@@ -1351,10 +1353,12 @@ Try a sample trip	サンプルの旅を試す
 Try again	もう一度試す
 Try again in %@ min	%@分後にもう一度お試しください
 Try “longest flight this year” or “to Tokyo”	「longest flight this year」や「to Tokyo」を試してみてください
+Turn left	左に回す
 Turn off	オフにする
 Turn off sample trips	サンプルの旅をオフにする
 Turn on	オンにする
 Turn on alerts	通知をオンにする
+Turn right	右に回す
 Twilight	薄明
 Type a number of minutes, such as 45.	45のように分数を入力してください。
 Type both times as printed. Each is local to its airport.	両方の時刻を印刷のとおりに入力してください。それぞれの空港の現地時刻です。

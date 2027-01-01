@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.keepsky.core.plane.PlaneShape
 import app.keepsky.core.flight.Countdown
 import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.Fmt
@@ -177,6 +178,7 @@ fun PlaneCard(f: Flight, now: Instant, plan: PlanState, onPremium: () -> Unit, m
     val inbound = f.inbound?.takeIf { waiting }
     KeepskyCard(modifier) {
         SectionTitle(tr("Your plane"))
+        PlaneShape.typeOf(plane)?.let { type -> PlaneStage(type, plane?.model ?: tr("Aircraft"), f.airlineIata) }
         if (plane?.model != null || plane?.registration != null) Facts(
             listOfNotNull(
                 plane.model?.let { tr("Aircraft") to it },

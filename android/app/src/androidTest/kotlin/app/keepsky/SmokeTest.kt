@@ -115,7 +115,7 @@ class SmokeTest {
         android.util.Log.i("KeepskyWalk", "at $name")
         compose.waitForIdle()
         // Photos and the globe are drawn off the main thread.
-        SystemClock.sleep(700)
+        SystemClock.sleep(2_500)
         val picture = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
         val folder = File(app.getExternalFilesDir(null), "shots").apply { mkdirs() }
         File(folder, "$name.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -142,7 +142,7 @@ class SmokeTest {
 
     private companion object {
         /** The sample trip that is always on its way. */
-        const val IN_THE_AIR = "VL 12"
+        const val IN_THE_AIR = "XX 12"
         val app: KeepskyApp get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as KeepskyApp
     }
 }

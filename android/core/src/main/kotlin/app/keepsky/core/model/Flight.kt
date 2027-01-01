@@ -170,7 +170,7 @@ enum class AlertLevel { All, Important, Off }
 @Serializable
 data class Flight(
     val id: String = UUID.randomUUID().toString(),
-    /** Display number, such as "VL 12". */
+    /** Display number, such as "XX 12". */
     val number: String,
     val airlineName: String,
     val airlineIata: String,

@@ -50,6 +50,7 @@
 %@ hour ago	%@小时前
 %@ hours	%@小时
 %@ hours ago	%@小时前
+%@ in 3D	%@ 3D 视图
 %@ in one flight	单次飞行 %@
 %@ in review.	%@ 年度回顾。
 %@ in your collection	收藏中有 %@ 张
@@ -490,6 +491,7 @@ Doors close	关舱门
 Doors close %@	舱门%@关闭
 Doors close in	距舱门关闭
 Doors closing	即将关闭舱门
+Drag to turn	拖动旋转
 Drawn from each flight's real path and the sky along the way.	根据每趟航班的真实航线和沿途的天空绘制。
 EU rules (EU261)	欧盟规则（EU261）
 Each server has its own accounts. Your flights stay on this phone when you change it.	每台服务器都有各自的账号。更换服务器时，你的航班仍保留在这部手机上。
@@ -1351,10 +1353,12 @@ Try a sample trip	试试示例行程
 Try again	重试
 Try again in %@ min	%@ 分钟后重试
 Try “longest flight this year” or “to Tokyo”	试试“longest flight this year”或“to Tokyo”
+Turn left	向左转
 Turn off	关闭
 Turn off sample trips	关闭示例行程
 Turn on	开启
 Turn on alerts	打开提醒
+Turn right	向右转
 Twilight	暮光
 Type a number of minutes, such as 45.	请输入分钟数，例如 45。
 Type both times as printed. Each is local to its airport.	请按印刷内容输入两个时间。均为各自机场的当地时间。

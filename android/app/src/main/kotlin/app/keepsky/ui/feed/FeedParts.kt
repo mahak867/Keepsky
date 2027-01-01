@@ -113,7 +113,7 @@ private val AVATAR_COLOURS = listOf(
 
 // Flights
 
-/** "VL 12  LHR ✈ DEL": the flight a post is about, said once per post. */
+/** "XX 12  LHR ✈ DEL": the flight a post is about, said once per post. */
 @Composable
 private fun FlightWords(tag: FeedFlightTag, number: Color, route: Color) {
     val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)

@@ -71,7 +71,7 @@ class ConnectionsTest {
     private val nrt = place("NRT", "Japan")
 
     private fun change(from: Airport, hub: Airport, to: Airport, layover: Int, out: Airport = hub, citizenship: String = ""): ConnectionPlan =
-        Connections.plan(leg("HY 1", from, hub, 0, 240), leg("HY 2", out, to, 240 + layover, 180), citizenship)
+        Connections.plan(leg("YY 1", from, hub, 0, 240), leg("YY 2", out, to, 240 + layover, 180), citizenship)
 
     @Test fun withinACountryItIsTheAircraftTheWalkAndTheDoors() {
         val p = change(sfo, ord, bos, 95)
@@ -98,14 +98,14 @@ class ConnectionsTest {
     }
 
     @Test fun terminalsAndAirportsAddTheirs() {
-        val a = leg("HY 1", sfo, ord, 0, 240).arrival { copy(terminal = "1") }
-        val b = leg("HY 2", ord, bos, 360, 180).departure { copy(terminal = "3") }
+        val a = leg("YY 1", sfo, ord, 0, 240).arrival { copy(terminal = "1") }
+        val b = leg("YY 2", ord, bos, 360, 180).departure { copy(terminal = "3") }
         assertEquals(45, Connections.plan(a, b).neededMinutes)
         val p = change(sfo, jfk, bos, 120, out = lga)
         assertTrue(p.differentAirport)
         assertTrue(p.neededMinutes > 60 + 25)
         assertTrue("LGA" in p.steps[1].title)
-        assertEquals("same city, another airport", listOf("HY 1>HY 2"), Connections.plans(listOf(p.first, p.next)).pairs())
+        assertEquals("same city, another airport", listOf("YY 1>YY 2"), Connections.plans(listOf(p.first, p.next)).pairs())
     }
 
     @Test fun landingAfterTheNextOneLeavesIsBelowZero() {

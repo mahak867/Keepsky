@@ -7,6 +7,7 @@ import android.content.ClipboardManager
 import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -24,10 +25,12 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import app.keepsky.core.model.Coord
+import app.keepsky.core.plane.Paint
 import app.keepsky.core.travel.CalendarEvent
 import app.keepsky.core.travel.SharedText
 import app.keepsky.ui.kit.AlertsAnswer
@@ -239,6 +242,13 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
             val model = Build.MODEL.orEmpty()
             return (if (model.startsWith(maker, ignoreCase = true)) model else "$maker $model").trim().ifEmpty { "Android" }.take(40)
         }
+
+    override fun paint(bytes: ByteArray): Paint? = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { b ->
+        Paint(b.width, b.height, IntArray(b.width * b.height).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height) }).also { b.recycle() }
+    }
+
+    override fun picture(pixels: IntArray, width: Int, height: Int): ImageBitmap =
+        Bitmap.createBitmap(pixels, 0, width, width, height, Bitmap.Config.ARGB_8888).asImageBitmap()
 
     override fun tap(kind: Device.Tap) {
         val new = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R

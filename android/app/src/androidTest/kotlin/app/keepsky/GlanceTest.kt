@@ -77,13 +77,16 @@ class GlanceTest {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) assertTrue("Android 16 can make it a Live Update", note.hasPromotableCharacteristics())
 
         shell("cmd statusbar expand-notifications")
-        SystemClock.sleep(2_000)
+        // A slow emulator first shows the card empty.
+        SystemClock.sleep(8_000)
         shot("8-countdown-shade")
         shell("cmd statusbar collapse")
+        // Emulators come without a lock screen.
+        shell("locksettings set-disabled false")
         shell("input keyevent KEYCODE_SLEEP")
         SystemClock.sleep(1_500)
         shell("input keyevent KEYCODE_WAKEUP")
-        SystemClock.sleep(2_500)
+        SystemClock.sleep(8_000)
         shot("9-countdown-lock-screen")
         shell("wm dismiss-keyguard")
 
@@ -105,7 +108,7 @@ class GlanceTest {
             draw("countdown-$name-folded", 330, 56, wants = null, frame = Color.WHITE) { lock.folded(card) }
             draw("countdown-$name-open", 330, 190, wants = f.arrival.airport.code, frame = Color.WHITE) { lock.open(card) }
         }
-        val off = flights.state.value.flights.first { it.number == "CB 515" }
+        val off = flights.state.value.flights.first { it.number == "ZZ 515" }
         draw("countdown-cancelled-open", 330, 190, wants = "cancelled", frame = Color.WHITE) { lock.open(Countdown.card(off, Instant.now())) }
         report()
     }
@@ -128,7 +131,7 @@ class GlanceTest {
             if (look == WidgetLook.Auto) continue
             next("next-smallest", soon, 110, 110)
             next("next-low", soon, 250, 110)
-            val trip = WidgetFaces.trip(listOf(soon, flight("sample-HY 88")), now)
+            val trip = WidgetFaces.trip(listOf(soon, flight("sample-YY 88")), now)
             if (trip == null) problems += "widget-trip-$name: no trip in the sample flights" else {
                 draw("widget-trip-$name", 346, 280, wants = trip.route, frame = ground) { drawing.trip(trip, 346f, 280f) }
                 draw("widget-trip-low-$name", 250, 130, wants = trip.route, frame = ground) { drawing.trip(trip, 250f, 130f) }
@@ -216,9 +219,9 @@ class GlanceTest {
     }
 
     private companion object {
-        const val IN_THE_AIR = "sample-VL 12"
+        const val IN_THE_AIR = "sample-XX 12"
         /** Leaves in a bit over an hour, so its countdown is due. */
-        const val BOARDING_SOON = "sample-HY 431"
+        const val BOARDING_SOON = "sample-YY 431"
         val app: KeepskyApp get() = (InstrumentationRegistry.getInstrumentation().targetContext as Context).applicationContext as KeepskyApp
     }
 }

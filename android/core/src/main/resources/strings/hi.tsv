@@ -50,6 +50,7 @@
 %@ hour ago	%@ घंटा पहले
 %@ hours	%@ घंटे
 %@ hours ago	%@ घंटे पहले
+%@ in 3D	%@ 3D में
 %@ in one flight	एक उड़ान में %@
 %@ in review.	%@ की झलक।
 %@ in your collection	आपके संग्रह में %@
@@ -490,6 +491,7 @@ Doors close	दरवाज़े बंद
 Doors close %@	दरवाज़े %@ बंद होंगे
 Doors close in	दरवाज़े बंद होंगे
 Doors closing	दरवाज़े बंद हो रहे हैं
+Drag to turn	घुमाने के लिए खींचें
 Drawn from each flight's real path and the sky along the way.	हर उड़ान के असली रास्ते और राह के आसमान से बनाया गया।
 EU rules (EU261)	EU नियम (EU261)
 Each server has its own accounts. Your flights stay on this phone when you change it.	हर सर्वर के अपने खाते होते हैं। इसे बदलने पर आपकी उड़ानें इसी फ़ोन पर रहती हैं।
@@ -1351,10 +1353,12 @@ Try a sample trip	नमूना यात्रा आज़माएँ
 Try again	फिर से कोशिश करें
 Try again in %@ min	%@ मिनट बाद फिर कोशिश करें
 Try “longest flight this year” or “to Tokyo”	“longest flight this year” या “to Tokyo” आज़माएँ
+Turn left	बाईं ओर घुमाएँ
 Turn off	बंद करें
 Turn off sample trips	नमूना यात्राएँ बंद करें
 Turn on	चालू करें
 Turn on alerts	अलर्ट चालू करें
+Turn right	दाईं ओर घुमाएँ
 Twilight	गोधूलि
 Type a number of minutes, such as 45.	मिनटों की संख्या लिखें, जैसे 45।
 Type both times as printed. Each is local to its airport.	दोनों समय वैसे ही लिखें जैसे छपे हैं। हर समय अपने हवाई अड्डे का स्थानीय समय है।

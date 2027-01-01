@@ -1,5 +1,8 @@
 package app.keepsky.ui.kit
 
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -156,7 +159,16 @@ fun countdown(left: Duration): String {
 fun Countdown(to: Instant, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
     val now by rememberNow()
     val left = Duration.between(now, to)
-    Text(countdown(left), modifier.clearAndSetSemantics { contentDescription = Fmt.duration(left) }, style = style, color = color, maxLines = 1, softWrap = false)
+    Text(countdown(left), modifier.shrinkToFit().clearAndSetSemantics { contentDescription = Fmt.duration(left) }, style = style, color = color, maxLines = 1, softWrap = false)
+}
+
+/** Draws one line of text smaller where there isn't room for all of it: a clock must never lose its last digits. */
+fun Modifier.shrinkToFit(): Modifier = layout { text, limits ->
+    val whole = text.measure(limits.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+    val fit = if (limits.hasBoundedWidth && whole.width > limits.maxWidth) limits.maxWidth / whole.width.toFloat() else 1f
+    layout((whole.width * fit).toInt().coerceAtLeast(limits.minWidth), (whole.height * fit).toInt()) {
+        whole.placeWithLayer(0, 0) { scaleX = fit; scaleY = fit; transformOrigin = TransformOrigin(0f, 0f) }
+    }
 }
 
 /** A value that rolls to its next one: a new gate, a new time. */

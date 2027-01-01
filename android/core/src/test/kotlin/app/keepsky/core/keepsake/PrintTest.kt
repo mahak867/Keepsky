@@ -35,7 +35,7 @@ private fun mins(n: Int) = Duration.ofMinutes(n.toLong())
 private fun flight(a: Airport, b: Airport, departs: String, delay: Int = 0, early: Int = 0, id: String = "$a$departs"): Flight {
     val out = at(departs)
     val into = out + mins(GeoMath.typicalBlockMinutes(GeoMath.distanceKm(a.coord, b.coord)))
-    return Flight(id = id, number = "CT 1", airlineName = "Test", airlineIata = "CT", source = FlightSource.Live,
+    return Flight(id = id, number = "X0 1", airlineName = "Test", airlineIata = "CT", source = FlightSource.Live,
         departure = Endpoint(a, out, actual = out + mins(delay)), arrival = Endpoint(b, into, actual = into + mins(delay - early)))
 }
 

@@ -57,28 +57,28 @@ class SampleFlightSource(
     fun sampleTrips(now: Instant): List<Flight> {
         val base = Instant.ofEpochSecond((now.epochSecond + 150) / 300 * 300)
         fun trip(number: String, airline: String, from: String, to: String, departs: Instant, delay: Int = 0, seat: String? = null) =
-            make(number, airline, airport(from), airport(to), departs, delay, hash(number), now).copy(id = "sample-$number", seat = seat, cabin = "Economy")
+            make(number, airline, airport(from), airport(to), departs, delay, hash(seedOf(number)), now).copy(id = "sample-$number", seat = seat, cabin = "Economy")
 
-        val inTheAir = trip("VL 12", "Vela Airlines", "LHR", "JFK", base - minutes(190), delay = 18, seat = "31K")
-        val boardingSoon = trip("HY 431", "Halcyon", "SFO", "ORD", base + minutes(55), delay = 25, seat = "14A").let {
+        val inTheAir = trip("XX 12", "Vela Airlines", "LHR", "JFK", base - minutes(190), delay = 18, seat = "31K")
+        val boardingSoon = trip("YY 431", "Hyperion Air", "SFO", "ORD", base + minutes(55), delay = 25, seat = "14A").let {
             it.copy(arrival = it.arrival.copy(terminal = "1", gate = "C18"))
         }
-        val connection = trip("HY 88", "Halcyon", "ORD", "FRA", boardingSoon.arrival.scheduled + minutes(95), seat = "22C").let {
+        val connection = trip("YY 88", "Hyperion Air", "ORD", "FRA", boardingSoon.arrival.scheduled + minutes(95), seat = "22C").let {
             it.copy(departure = it.departure.copy(terminal = "5", gate = "M11"))
         }
-        val cancelled = trip("CB 515", "Cobalt Air", "BLR", "DEL", base + minutes(300), seat = "12C").let {
+        val cancelled = trip("ZZ 515", "Cobalt", "BLR", "DEL", base + minutes(300), seat = "12C").let {
             it.copy(
                 phase = FlightPhase.Cancelled, phaseIsReported = true, departure = it.departure.copy(revised = null), arrival = it.arrival.copy(revised = null),
                 events = listOf(FlightEvent(base - minutes(20), EventKind.Cancelled, tr("%@ is cancelled", it.number), tr("Cancelled"), id = "sample-event-${it.id}")),
             )
         }
-        val veryLate = trip("HY 702", "Halcyon", "AMS", "BCN", base + minutes(120), delay = 205, seat = "8F")
-        val landed = trip("CB 907", "Cobalt Air", "SIN", "SYD", base - minutes(600), seat = "41D")
-        val tomorrow = trip("VL 3", "Vela Airlines", "JFK", "HND", base + minutes(26 * 60), seat = "54A")
+        val veryLate = trip("YY 702", "Hyperion Air", "AMS", "BCN", base + minutes(120), delay = 205, seat = "8F")
+        val landed = trip("ZZ 907", "Cobalt", "SIN", "SYD", base - minutes(600), seat = "41D")
+        val tomorrow = trip("XX 3", "Vela Airlines", "JFK", "HND", base + minutes(26 * 60), seat = "54A")
         val past = listOf(
-            listOf("CT 211", "BLR", "DXB") to 18.0, listOf("CT 4", "DXB", "LHR") to 17.7, listOf("CT 77", "DEL", "BOM") to 40.0,
-            listOf("CT 610", "BOM", "SIN") to 75.0, listOf("CT 19", "LHR", "SFO") to 120.0, listOf("CT 905", "SFO", "HNL") to 200.0,
-            listOf("CT 300", "CDG", "FCO") to 260.0, listOf("CT 52", "HKG", "NRT") to 330.0,
+            listOf("X0 211", "BLR", "DXB") to 18.0, listOf("X0 4", "DXB", "LHR") to 17.7, listOf("X0 77", "DEL", "BOM") to 40.0,
+            listOf("X0 610", "BOM", "SIN") to 75.0, listOf("X0 19", "LHR", "SFO") to 120.0, listOf("X0 905", "SFO", "HNL") to 200.0,
+            listOf("X0 300", "CDG", "FCO") to 260.0, listOf("X0 52", "HKG", "NRT") to 330.0,
         ).map { (f, daysAgo) -> trip(f[0], "Keepsky Demo", f[1], f[2], base - minutes((daysAgo * 24 * 60).toLong())) }
 
         return (listOf(withDelayEvent(inTheAir, minutes(120)), boardingSoon, connection, cancelled, withDelayEvent(veryLate, minutes(150)), landed, tomorrow) + past)
@@ -145,7 +145,7 @@ class SampleFlightSource(
     }
 
     private fun inbound(f: Flight, now: Instant): Inbound? {
-        val seed = hash(f.number + "in")
+        val seed = hash(seedOf(f.number) + "in")
         val here = f.departure.airport
         val turn = minutes(if (f.aircraft?.isWidebody == true) 110 else 70)
         val late = minutes(if (f.departure.delayMinutes > 0) f.departure.delayMinutes + 25L else (seed % 20u).toLong())
@@ -175,6 +175,13 @@ class SampleFlightSource(
         fun minutes(count: Long): Duration = Duration.ofMinutes(count)
 
         /** FNV-1a, so a number always gives the same made-up flight. */
+        /**
+         * The invented airlines fly under codes that no airline holds, the same as on the iPhone. They used to have
+         * others, and a sample flight's gates and plane still come from those, so that the samples stay as they were.
+         */
+        private val oldCodes = mapOf("XX" to "VL", "YY" to "HY", "ZZ" to "CB", "X0" to "CT")
+        fun seedOf(number: String) = oldCodes[number.substringBefore(' ')]?.let { it + number.drop(2) } ?: number
+
         fun hash(text: String): ULong = text.encodeToByteArray().fold(1469598103934665603uL) { h, b -> (h xor b.toUByte().toULong()) * 1099511628211uL }
 
         val clockMinutes = listOf(0, 10, 25, 40, 55)

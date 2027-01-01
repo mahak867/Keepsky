@@ -58,13 +58,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: "", target: google_apis, more: "-feature -Vulkan" }
-          - { name: "-plain", target: default, more: "" }
-          - { name: "-talk", target: google_apis, more: "-verbose" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -81,8 +74,9 @@ jobs:
         with:
           api-level: 35
           arch: x86_64
-          target: ${{ matrix.target }}
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none ${{ matrix.more }}
+          target: google_apis
+          # Without Vulkan: with it the emulator itself stopped halfway through the walk, every time.
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -feature -Vulkan
           profile: pixel_7
           disable-animations: true
           ram-size: 4096M
@@ -92,7 +86,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: keepsky-android-screens${{ matrix.name }}
+          name: keepsky-android-screens
           path: android/out/shots
           if-no-files-found: ignore
 

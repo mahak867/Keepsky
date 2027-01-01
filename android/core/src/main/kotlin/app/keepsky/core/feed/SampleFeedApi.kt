@@ -341,43 +341,43 @@ private class SampleWorld(private val now: Instant) {
 
     val posts: List<FeedPost> = listOf(
         post("1", "ana", 2.0, 0, tr("Sunrise from seat 12A. Worth the 5 a.m. alarm."),
-            flight("VL 12", "Vela Airlines", "LHR", "DEL", 5.0, "Airbus A350-900", "G-VLAA"), 42, liked = true),
+            flight("XX 12", "Vela Airlines", "LHR", "DEL", 5.0, "Airbus A350-900", "G-VLAA"), 42, liked = true),
         post("2", "kenji", 9.0, 1, tr("Night arrival into Haneda. The whole bay lit up."),
-            flight("HY 431", "Hyperion Air", "SFO", "HND", 20.0, "Boeing 787-9", "N431HY"), 18),
+            flight("YY 431", "Hyperion Air", "SFO", "HND", 20.0, "Boeing 787-9", "N431HY"), 18),
         post("3", "me", 22.0, 5, tr("First time on the A321neo. Quiet cabin, great views of the coast."),
-            flight("CB 515", "Cobalt", "MAA", "BOM", 24.0, "Airbus A321neo", "VT-CBA"), 7),
+            flight("ZZ 515", "Cobalt", "MAA", "BOM", 24.0, "Airbus A321neo", "VT-CBA"), 7),
         post("4", "priya", 6.0, 3, tr("Delayed two hours but the sunset made up for it."),
-            flight("VL 3", "Vela Airlines", "DEL", "NRT", 8.0, "Boeing 777-300ER"), 25),
+            flight("XX 3", "Vela Airlines", "DEL", "NRT", 8.0, "Boeing 777-300ER"), 25),
         post("5", "nora", 4.0, 4, tr("First snow on the peaks, right under the wing."),
-            flight("HY 77", "Hyperion Air", "OSL", "ZRH", 7.0, "Airbus A320neo"), 133),
+            flight("YY 77", "Hyperion Air", "OSL", "ZRH", 7.0, "Airbus A320neo"), 133),
         post("6", "sam", 11.0, 2, tr("Window seat, clouds all the way across."),
-            flight("HY 88", "Hyperion Air", "JFK", "LAX", 14.0, "Airbus A220-300"), 11),
+            flight("YY 88", "Hyperion Air", "JFK", "LAX", 14.0, "Airbus A220-300"), 11),
         post("7", "grace", 13.0, null, tr(
             "Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off " +
                 "first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.",
-        ), flight("VL 205", "Vela Airlines", "LOS", "LHR", 16.0, "Airbus A350-900"), 1240),
+        ), flight("XX 205", "Vela Airlines", "LOS", "LHR", 16.0, "Airbus A350-900"), 1240),
         post("8", "mei", 5.0, 2, tr("The clouds opened just before we started down."),
-            flight("VL 241", "Vela Airlines", "BOM", "DEL", 7.0, "Airbus A350-900"), 31),
+            flight("XX 241", "Vela Airlines", "BOM", "DEL", 7.0, "Airbus A350-900"), 31),
         post("9", "luca", 15.0, 4, tr(
             "Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after " +
                 "takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc " +
                 "almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, " +
                 "which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.",
-        ), flight("CB 88", "Cobalt", "FCO", "LHR", 18.0, "Airbus A320neo"), 58),
+        ), flight("ZZ 88", "Cobalt", "FCO", "LHR", 18.0, "Airbus A320neo"), 58),
         post("10", "arjun", 26.0, 3, tr("Short hop, long sunset."),
-            flight("CB 602", "Cobalt", "MAA", "BLR", 28.0, "Airbus A321neo"), 15),
+            flight("ZZ 602", "Cobalt", "MAA", "BLR", 28.0, "Airbus A321neo"), 15),
         post("11", "kenji", 30.0, 1, tr("Night departure. One last look at the bay."),
-            flight("HY 12", "Hyperion Air", "HND", "SIN", 34.0, "Boeing 787-9"), 22),
+            flight("YY 12", "Hyperion Air", "HND", "SIN", 34.0, "Boeing 787-9"), 22),
         post("12", "ana", 50.0, 0, tr("Fifteen hours, and every one of them worth it."),
-            flight("VL 90", "Vela Airlines", "LHR", "SIN", 66.0, "Airbus A350-1000"), 19),
+            flight("XX 90", "Vela Airlines", "LHR", "SIN", 66.0, "Airbus A350-1000"), 19),
         post("13", "mei", 74.0, 2, tr("Clouds building all the way to London."),
-            flight("VL 77", "Vela Airlines", "SIN", "LHR", 90.0, "Airbus A350-900"), 87),
+            flight("XX 77", "Vela Airlines", "SIN", "LHR", 90.0, "Airbus A350-900"), 87),
         post("14", "me", 98.0, 0, tr("Early start, good coffee, better view."),
-            flight("VL 21", "Vela Airlines", "DEL", "MAA", 101.0, "Airbus A320neo"), 12),
+            flight("XX 21", "Vela Airlines", "DEL", "MAA", 101.0, "Airbus A320neo"), 12),
         post("15", "me", 1.0, 3, tr("Golden hour at the gate."),
-            flight("CB 207", "Cobalt", "BOM", "MAA", 3.0, "Airbus A321neo"), 0, held = true),
+            flight("ZZ 207", "Cobalt", "BOM", "MAA", 3.0, "Airbus A321neo"), 0, held = true),
         post("16", "sam", 120.0, 5, tr("Cliffs and surf from the window seat."),
-            flight("HY 301", "Hyperion Air", "LAX", "SFO", 122.0, "Airbus A220-300"), 8),
+            flight("YY 301", "Hyperion Air", "LAX", "SFO", 122.0, "Airbus A220-300"), 8),
     )
 
     val people: List<FeedProfile> = seeds.map { p -> p.copy(stats = p.stats.copy(posts = posts.count { it.author.id == p.id && it.status == "visible" })) }

@@ -50,7 +50,7 @@ data class ConnectionPlan(
             }
     }
 
-    /** "VL 3 arrives at gate 8 (Terminal 4). VL 5 leaves from gate 31." */
+    /** "XX 3 arrives at gate 8 (Terminal 4). XX 5 leaves from gate 31." */
     val gatesSentence: String
         get() {
             val a = first.arrival
