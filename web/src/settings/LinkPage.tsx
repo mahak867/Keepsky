@@ -32,7 +32,7 @@ function FlightsLink() {
   };
   if (s.connected) return (
     <Card title="Your flights" icon="flights">
-      <div className="spread"><div><b>{s.problem === "wrong_key" ? "This key doesn't open the synced flights" : "In step with your devices"}</b><p className="foot muted">{s.syncing ? "Syncing now" : s.problem === "offline" ? "Waiting for a connection" : s.problem === "server" ? "The server had a problem. It tries again by itself." : s.last ? `Synced ${fmt.ago(s.last, t)}` : "Not synced yet"}</p></div>
+      <div className="spread"><div><b>{s.problem === "wrong_key" ? "This key doesn't open the synced flights" : s.last ? "In step with your devices" : s.problem ? "Connected, not in step yet" : "Getting your flights"}</b><p className="foot muted">{s.syncing ? "Syncing now" : s.problem === "offline" ? "Waiting for a connection" : s.problem === "server" ? "The server had a problem. It tries again by itself." : s.last ? `Synced ${fmt.ago(s.last, t)}` : "Not synced yet"}</p></div>
         <IconButton icon="refresh" label="Sync now" look="filled" disabled={s.syncing} onClick={() => void syncNow(true)} /></div>
       <div className="row" style={{ flexWrap: "wrap" }}><Button kind="quiet" small icon="phone" onClick={() => void exportedKey().then(setShowing)}>Add another device</Button><Button kind="plain" small onClick={() => setLeave(true)}>Stop syncing here</Button></div>
       {showing && <ShowKey value={showing} onClose={() => setShowing(null)} />}
