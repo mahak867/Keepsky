@@ -494,6 +494,7 @@ Doors closing	即将关闭舱门
 Drag to turn	拖动旋转
 Drawn from each flight's real path and the sky along the way.	根据每趟航班的真实航线和沿途的天空绘制。
 EU rules (EU261)	欧盟规则（EU261）
+Each flight you finish becomes a print.	每完成一次飞行就会生成一张印记。
 Each server has its own accounts. Your flights stay on this phone when you change it.	每台服务器都有各自的账号。更换服务器时，你的航班仍保留在这部手机上。
 Earlier	更早
 Early delay warnings	延误提前预警
@@ -725,9 +726,11 @@ Last checked %@	最后检查 %@
 Last sent	上次发送
 Last synced %@	上次同步:%@
 Last updated %@ ago, may be out of date	%@前更新，可能已过时
+Latest print	最新印记
 Leave at %@	%@出发
 Leave between 4 and 7 am local time.	在当地时间早上4点至7点之间出发。
 Leave by %@	请在 %@ 前出发
+Leave for %@	出发去 %@
 Leave now to make %@ with your usual buffer.	现在出发，按你惯常的预留时间赶上%@。
 Leave the aircraft	离开飞机
 Leaves	出发
@@ -1088,6 +1091,7 @@ Sending…	正在发送…
 Sent by %@	由 %@ 发送
 Server	服务器
 Server address	服务器地址
+Set an alarm	设置闹钟
 Set up	设置
 Settings	设置
 Share	分享
@@ -1303,6 +1307,7 @@ This phone	这部手机
 This phone already has a feed account. Delete it first under Feed account, then enter the code.	这部手机已有动态账号。请先在“动态账号”中删除它，再输入代码。
 This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.	这部手机已有动态账号。要在这里使用另一台设备的账号，请先在“动态账号”中删除当前账号。
 This phone can't open its saved keys right now. Try again in a moment.	此手机目前无法打开已保存的密钥。请稍后再试。
+This phone has no clock app to set an alarm with.	此手机没有可设置闹钟的时钟应用。
 This phone has no landed flights of yours, so your side starts at zero.	这部手机上没有你已降落的航班，所以你这边从零开始。
 This phone is linked.	这部手机已关联。
 This phone is syncing	此手机正在同步
@@ -1479,6 +1484,7 @@ You: %@. %@: %@.	你：%@。%@：%@。
 Your Keepsky server can't connect friends yet. Update it to the latest version.	你的 Keepsky 服务器尚不支持添加好友。请将其更新到最新版本。
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	你的 Keepsky 服务器可用，但没有开启动态。你的航班一切照常。
 Your comment goes out right after.	随后就会发布你的评论。
+Your connection is at risk	你的转机可能赶不上
 Your data	你的数据
 Your delays, aircraft and busiest months show here after your first finished flight.	完成第一趟航班后，这里会显示你的延误、机型和最繁忙的月份。
 Your delays, on-time share, aircraft and busiest months.	你的延误、准点率、机型和最繁忙的月份。
@@ -1553,6 +1559,8 @@ ask the airline about next steps	请向航空公司询问后续安排
 boarding %@	登机 %@
 cancelled	已取消
 contact the airline to rebook	请联系航空公司改签
+day to go	天后出发
+days to go	天后出发
 delayed	延误
 delayed 15+ min	延误 15 分钟以上
 departing in darkness	夜间出发

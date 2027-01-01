@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.Edit
@@ -58,7 +59,9 @@ import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
 import app.keepsky.ui.theme.Motion
 import app.keepsky.ui.theme.Space
+import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 
 /** The steps between the kerb and the gate, without the ones you skip. */
 @Suppress("DEPRECATION")
@@ -103,6 +106,10 @@ fun LeaveCard(f: Flight, now: Instant, state: FlightsState, flights: FlightsMode
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s)) {
             PillButton(tr("Directions to %@", Places.shortTarget(airport, f.departure.terminal)), { device.openMap(airport.coord, Places.destinationName(airport, f.departure.terminal)) }, icon = Icons.Rounded.Map)
+            // An alarm knows no date, so only for the next one that rings.
+            if (plan != null && !editing && plan.leaveAt > now && plan.leaveAt < now + Duration.ofHours(23)) PillButton(
+                tr("Set an alarm"), { device.setAlarm(plan.leaveAt.atZone(ZoneId.systemDefault()).toLocalTime(), tr("Leave for %@", airport.code)) }, icon = Icons.Rounded.Alarm,
+            )
             PillButton(tr("Trip planning"), { nav.open(Screen.TripPlanning) }, quiet = true)
         }
     }

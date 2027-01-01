@@ -494,6 +494,7 @@ Doors closing	दरवाज़े बंद हो रहे हैं
 Drag to turn	घुमाने के लिए खींचें
 Drawn from each flight's real path and the sky along the way.	हर उड़ान के असली रास्ते और राह के आसमान से बनाया गया।
 EU rules (EU261)	EU नियम (EU261)
+Each flight you finish becomes a print.	हर पूरी हुई फ़्लाइट एक प्रिंट बनती है।
 Each server has its own accounts. Your flights stay on this phone when you change it.	हर सर्वर के अपने खाते होते हैं। इसे बदलने पर आपकी उड़ानें इसी फ़ोन पर रहती हैं।
 Earlier	पिछली
 Early delay warnings	देरी की शुरुआती चेतावनी
@@ -725,9 +726,11 @@ Last checked %@	आख़िरी जाँच %@
 Last sent	आख़िरी बार भेजा
 Last synced %@	आख़िरी सिंक: %@
 Last updated %@ ago, may be out of date	%@ पहले अपडेट हुआ, पुराना हो सकता है
+Latest print	नवीनतम प्रिंट
 Leave at %@	%@ पर निकलें
 Leave between 4 and 7 am local time.	स्थानीय समय से सुबह 4 से 7 बजे के बीच निकलें।
 Leave by %@	%@ तक निकलें
+Leave for %@	%@ के लिए निकलें
 Leave now to make %@ with your usual buffer.	अपने सामान्य बफ़र के साथ %@ पकड़ने के लिए अभी निकलें।
 Leave the aircraft	विमान से बाहर निकलें
 Leaves	प्रस्थान
@@ -1088,6 +1091,7 @@ Sending…	भेजा जा रहा है…
 Sent by %@	%@ ने भेजा
 Server	सर्वर
 Server address	सर्वर का पता
+Set an alarm	अलार्म लगाएँ
 Set up	सेट अप करें
 Settings	सेटिंग्स
 Share	साझा करें
@@ -1303,6 +1307,7 @@ This phone	यह फ़ोन
 This phone already has a feed account. Delete it first under Feed account, then enter the code.	इस फ़ोन पर पहले से एक फ़ीड खाता है। पहले उसे फ़ीड खाता में जाकर हटाएँ, फिर कोड डालें।
 This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.	इस फ़ोन पर पहले से एक फ़ीड खाता है। दूसरे डिवाइस का खाता यहाँ इस्तेमाल करने के लिए पहले इसे फ़ीड खाता में जाकर हटाएँ।
 This phone can't open its saved keys right now. Try again in a moment.	यह फ़ोन अभी अपनी सहेजी हुई कुंजियाँ नहीं खोल पा रहा। थोड़ी देर में फिर कोशिश करें।
+This phone has no clock app to set an alarm with.	इस फ़ोन में अलार्म लगाने के लिए कोई घड़ी ऐप नहीं है।
 This phone has no landed flights of yours, so your side starts at zero.	इस फ़ोन पर आपकी कोई उतर चुकी उड़ान नहीं है, इसलिए आपकी तरफ़ शून्य से शुरू होगी।
 This phone is linked.	यह फ़ोन लिंक हो गया।
 This phone is syncing	यह फ़ोन सिंक हो रहा है
@@ -1479,6 +1484,7 @@ You: %@. %@: %@.	आप: %@। %@: %@।
 Your Keepsky server can't connect friends yet. Update it to the latest version.	आपका Keepsky सर्वर अभी मित्रों को नहीं जोड़ सकता। उसे नवीनतम संस्करण पर अपडेट करें।
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	आपका Keepsky सर्वर मौजूद है, पर उसकी फ़ीड चालू नहीं है। आपकी उड़ानें पहले की तरह काम करती हैं।
 Your comment goes out right after.	इसके ठीक बाद आपकी टिप्पणी चली जाएगी।
+Your connection is at risk	आपकी कनेक्टिंग फ़्लाइट छूटने का ख़तरा है
 Your data	आपका डेटा
 Your delays, aircraft and busiest months show here after your first finished flight.	पहली उड़ान पूरी होने के बाद आपकी देरी, विमान और सबसे व्यस्त महीने यहाँ दिखेंगे।
 Your delays, on-time share, aircraft and busiest months.	आपकी देरी, समय पर उतरने का हिस्सा, विमान और सबसे व्यस्त महीने।
@@ -1553,6 +1559,8 @@ ask the airline about next steps	आगे के कदम के लिए ए
 boarding %@	बोर्डिंग %@
 cancelled	रद्द
 contact the airline to rebook	दोबारा बुकिंग के लिए एयरलाइन से संपर्क करें
+day to go	दिन बाकी
+days to go	दिन बाकी
 delayed	देरी से
 delayed 15+ min	15+ मिनट देरी से
 departing in darkness	अंधेरे में प्रस्थान

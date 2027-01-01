@@ -552,6 +552,7 @@ class FlightStore(
             val next = checked.withEvents(events).withYours(current)
             val sent = data.lastSent.toMutableMap()
             alert = AlertPolicy.alert(events, next, before, data.settings, data.settings.earlyWarnings && unlocked, sent, now)
+                .let { AlertPolicy.withConnection(it, next, before, data.flights, data.settings, sent, now) }
             data.copy(flights = data.flights.map { if (it.id == next.id) next else it }, lastSent = sent)
         }
         return alert

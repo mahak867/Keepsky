@@ -494,6 +494,7 @@ Doors closing	まもなくドア閉鎖
 Drag to turn	ドラッグして回す
 Drawn from each flight's real path and the sky along the way.	各フライトの実際の航路と道中の空から描いています。
 EU rules (EU261)	EU規則（EU261）
+Each flight you finish becomes a print.	フライトを終えるたびにプリントになります。
 Each server has its own accounts. Your flights stay on this phone when you change it.	アカウントはサーバごとに別です。サーバを変えても、フライトはこのスマートフォンに残ります。
 Earlier	過去
 Early delay warnings	遅延の早期警告
@@ -725,9 +726,11 @@ Last checked %@	最終確認 %@
 Last sent	最終送信
 Last synced %@	最終同期: %@
 Last updated %@ ago, may be out of date	%@前に更新、情報が古い可能性があります
+Latest print	最新のプリント
 Leave at %@	%@に出発
 Leave between 4 and 7 am local time.	現地時間の4時から7時の間に出発しましょう。
 Leave by %@	%@ までに出発
+Leave for %@	%@へ出発
 Leave now to make %@ with your usual buffer.	いつもの余裕を持って%@に間に合うよう、今すぐ出発してください。
 Leave the aircraft	機体を降りる
 Leaves	出発
@@ -1088,6 +1091,7 @@ Sending…	送信中…
 Sent by %@	%@ から送信
 Server	サーバ
 Server address	サーバのアドレス
+Set an alarm	アラームを設定
 Set up	設定する
 Settings	設定
 Share	共有
@@ -1303,6 +1307,7 @@ This phone	このスマートフォン
 This phone already has a feed account. Delete it first under Feed account, then enter the code.	このスマートフォンにはすでにフィードアカウントがあります。先に「フィードアカウント」で削除してから、コードを入力してください。
 This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.	このスマートフォンにはすでにフィードアカウントがあります。もう一方のデバイスのアカウントを使うには、先に「フィードアカウント」でこのアカウントを削除してください。
 This phone can't open its saved keys right now. Try again in a moment.	この端末は今、保存済みのキーを開けません。少ししてからもう一度お試しください。
+This phone has no clock app to set an alarm with.	このスマートフォンにはアラームを設定できる時計アプリがありません。
 This phone has no landed flights of yours, so your side starts at zero.	このスマートフォンには着陸済みのフライトがないため、あなたの側は0から始まります。
 This phone is linked.	このスマートフォンをリンクしました。
 This phone is syncing	この端末は同期しています
@@ -1479,6 +1484,7 @@ You: %@. %@: %@.	あなた：%@。%@：%@。
 Your Keepsky server can't connect friends yet. Update it to the latest version.	お使いのKeepskyサーバはまだ友だちとの接続に対応していません。最新バージョンに更新してください。
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	Keepskyサーバには接続できますが、フィードがオンになっていません。フライトは通常どおり使えます。
 Your comment goes out right after.	このあとすぐにコメントが送信されます。
+Your connection is at risk	乗り継ぎに間に合わない恐れがあります
 Your data	あなたのデータ
 Your delays, aircraft and busiest months show here after your first finished flight.	最初のフライトを終えると、遅延、機材、いちばん飛んだ月がここに表示されます。
 Your delays, on-time share, aircraft and busiest months.	遅延、定刻率、機材、いちばん飛んだ月。
@@ -1553,6 +1559,8 @@ ask the airline about next steps	今後の対応は航空会社に確認して�
 boarding %@	搭乗%@
 cancelled	欠航
 contact the airline to rebook	航空会社に連絡して振替を手配してください
+day to go	日後に出発
+days to go	日後に出発
 delayed	遅延
 delayed 15+ min	15分以上遅延
 departing in darkness	暗い中の出発

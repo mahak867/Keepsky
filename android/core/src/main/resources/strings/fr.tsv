@@ -494,6 +494,7 @@ Doors closing	Fermeture des portes
 Drag to turn	Faites glisser pour tourner
 Drawn from each flight's real path and the sky along the way.	Dessiné à partir de la trajectoire réelle de chaque vol et du ciel en route.
 EU rules (EU261)	Règles de l'UE (EU261)
+Each flight you finish becomes a print.	Chaque vol terminé devient un print.
 Each server has its own accounts. Your flights stay on this phone when you change it.	Chaque serveur a ses propres comptes. Vos vols restent sur ce téléphone quand vous en changez.
 Earlier	Précédents
 Early delay warnings	Alertes de retard précoces
@@ -725,9 +726,11 @@ Last checked %@	Dernière vérification %@
 Last sent	Dernier envoi
 Last synced %@	Dernière synchronisation : %@
 Last updated %@ ago, may be out of date	Mis à jour il y a %@, peut-être périmé
+Latest print	Dernier print
 Leave at %@	Partez à %@
 Leave between 4 and 7 am local time.	Partez entre 4 h et 7 h, heure locale.
 Leave by %@	Partez avant %@
+Leave for %@	Partir pour %@
 Leave now to make %@ with your usual buffer.	Partez maintenant pour %@ avec votre marge habituelle.
 Leave the aircraft	Quitter l'avion
 Leaves	Départ
@@ -1088,6 +1091,7 @@ Sending…	Envoi…
 Sent by %@	Envoyé par %@
 Server	Serveur
 Server address	Adresse du serveur
+Set an alarm	Régler une alarme
 Set up	Configurer
 Settings	Réglages
 Share	Partager
@@ -1303,6 +1307,7 @@ This phone	Ce téléphone
 This phone already has a feed account. Delete it first under Feed account, then enter the code.	Ce téléphone a déjà un compte du fil. Supprimez-le d'abord dans Compte du fil, puis saisissez le code.
 This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.	Ce téléphone a déjà un compte du fil. Pour utiliser ici celui de l'autre appareil, supprimez d'abord celui-ci dans Compte du fil.
 This phone can't open its saved keys right now. Try again in a moment.	Ce téléphone ne peut pas ouvrir ses clés enregistrées pour le moment. Réessayez dans un instant.
+This phone has no clock app to set an alarm with.	Ce téléphone n’a pas d’app d’horloge pour régler une alarme.
 This phone has no landed flights of yours, so your side starts at zero.	Ce téléphone n'a aucun de vos vols atterris, votre côté part donc de zéro.
 This phone is linked.	Ce téléphone est associé.
 This phone is syncing	Ce téléphone se synchronise
@@ -1479,6 +1484,7 @@ You: %@. %@: %@.	Vous : %@. %@ : %@.
 Your Keepsky server can't connect friends yet. Update it to the latest version.	Votre serveur Keepsky ne peut pas encore connecter des amis. Mettez-le à jour vers la dernière version.
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	Votre serveur Keepsky est là, mais son fil n'est pas activé. Vos vols fonctionnent comme d'habitude.
 Your comment goes out right after.	Votre commentaire part juste après.
+Your connection is at risk	Votre correspondance est menacée
 Your data	Vos données
 Your delays, aircraft and busiest months show here after your first finished flight.	Vos retards, appareils et mois les plus chargés s'affichent ici après votre premier vol terminé.
 Your delays, on-time share, aircraft and busiest months.	Vos retards, votre ponctualité, vos appareils et vos mois les plus chargés.
@@ -1553,6 +1559,8 @@ ask the airline about next steps	demandez à la compagnie la marche à suivre
 boarding %@	embarquement %@
 cancelled	annulé
 contact the airline to rebook	contactez la compagnie pour être réacheminé
+day to go	jour avant le départ
+days to go	jours avant le départ
 delayed	en retard
 delayed 15+ min	retardé de 15+ min
 departing in darkness	départ de nuit

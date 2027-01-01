@@ -102,6 +102,29 @@ object AlertPolicy {
         )
     }
 
+    /**
+     * Adds to [alert] that a change of planes has become tight or can't be made any more, or makes an alert of its own of
+     * it. Our own estimate, rated as on the flight's page; said once for each step for the worse.
+     */
+    fun withConnection(alert: Alert?, flight: Flight, previous: Flight, flights: List<Flight>, settings: Settings, lastSent: MutableMap<String, String>, now: Instant): Alert? {
+        if (flight.isSample || flight.isFriend || !settings.alertsOn || flight.alerts == AlertLevel.Off || flight.phase == FlightPhase.Cancelled) return alert
+        val (tight, leaves) = flights.filter { it.id != flight.id && !it.isSample && !it.isFriend && it.phase != FlightPhase.Cancelled }.firstNotNullOfOrNull { other ->
+            val before = flight.departure.scheduled < other.departure.scheduled
+            fun change(f: Flight) = if (before) Connection.between(f, other, settings.citizenship) else Connection.between(other, f, settings.citizenship)
+            val next = change(flight)
+            val last = change(previous)
+            val worse = next != null && next.tight && (last == null || !last.tight || next.minutes < 0 && last.minutes >= 0)
+            if (worse) next!! to (if (before) other else flight) else null
+        } ?: return alert
+        if (FlightClock.phase(leaves, now).hasDeparted || leaves.departure.best <= now) return alert
+        val key = "${flight.id}|Connection"
+        val fact = if (tight.minutes < 0) "missed" else "tight"
+        if (lastSent[key] == fact) return alert
+        lastSent[key] = fact
+        return alert?.copy(body = listOf(alert.body, tight.text).filter { it.isNotBlank() }.joinToString("\n"))
+            ?: Alert(flight.id, tr("Your connection is at risk"), tight.text, AlertChannel.Early, Urgency.Normal)
+    }
+
     /** Gate and terminal changes within two hours of leaving, and delays of 30 minutes or more within six, can't wait. */
     fun urgency(kind: EventKind, f: Flight, now: Instant): Urgency {
         val left = Duration.between(now, f.departure.best)

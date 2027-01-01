@@ -14,9 +14,11 @@ import android.widget.RemoteViews
 import androidx.core.os.BundleCompat
 import app.keepsky.R
 import app.keepsky.core.flight.EmptyFace
+import app.keepsky.core.flight.FlightPick
 import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.flight.WidgetFaces
 import app.keepsky.core.flight.WidgetPick
+import app.keepsky.core.i18n.tr
 import app.keepsky.graph
 import app.keepsky.ui.nav.Screen
 import kotlinx.coroutines.CoroutineScope
@@ -45,8 +47,23 @@ class Widgets(private val context: Context) {
     fun draw(state: FlightsState, now: Instant) {
         val drawing = WidgetDrawing(context, WidgetLook.of(state.settings.appearance))
         for (id in NEXT.flatMap { ids(it).toList() }) update(id) { width, height -> next(drawing, id, state, now, width, height) }
+        for (id in ids(CountdownWidget::class.java)) update(id) { width, height -> days(drawing, state, now, width, height) }
+        val print = if (ids(PrintWidget::class.java).isEmpty()) null else drawing.newestPrint(state, now)
+        for (id in ids(PrintWidget::class.java)) update(id) { width, height -> print(drawing, print, width, height) }
         for (id in ids(TripWidget::class.java)) update(id) { width, height -> trip(drawing, state, now, width, height) }
     }
+
+    private fun days(drawing: WidgetDrawing, state: FlightsState, now: Instant, width: Float, height: Float): RemoteViews {
+        WidgetFaces.days(state.flights, now)?.let { face ->
+            return drawing.days(face, height).apply { setOnClickPendingIntent(android.R.id.background, opening(context, Screen.FlightDetail(face.flightId))) }
+        }
+        val flight = FlightPick.featured(state.flights, now) ?: return empty(drawing, WidgetFaces.noTrip, null, width, height)
+        return drawing.next(WidgetFaces.next(flight, now, canLookUp = false), width, height).apply { setOnClickPendingIntent(android.R.id.background, opening(context, Screen.FlightDetail(flight.id))) }
+    }
+
+    private fun print(drawing: WidgetDrawing, print: WidgetDrawing.PrintPicture?, width: Float, height: Float): RemoteViews = if (print == null) empty(
+        drawing, EmptyFace(tr("No prints yet"), tr("Each flight you finish becomes a print."), EmptyFace.Opens.AddFlight), null, width, height,
+    ) else drawing.print(print).apply { setOnClickPendingIntent(android.R.id.background, opening(context, Screen.PrintOf(print.flightId))) }
 
     private fun next(drawing: WidgetDrawing, id: Int, state: FlightsState, now: Instant, width: Float, height: Float): RemoteViews {
         val pick = pick(id)
@@ -88,7 +105,7 @@ class Widgets(private val context: Context) {
 
     private companion object {
         val NEXT: List<Class<out KeepskyWidget>> = listOf(NextFlightWidget::class.java, NextFlightSmallWidget::class.java)
-        val KINDS: List<Class<out KeepskyWidget>> = listOf(NextFlightWidget::class.java, NextFlightSmallWidget::class.java, TripWidget::class.java)
+        val KINDS: List<Class<out KeepskyWidget>> = listOf(NextFlightWidget::class.java, NextFlightSmallWidget::class.java, TripWidget::class.java, CountdownWidget::class.java, PrintWidget::class.java)
         /** For a launcher that doesn't say how large a widget is. */
         const val UNKNOWN = 160f
         /** Android takes no more than 16. */
@@ -128,3 +145,5 @@ class NextFlightWidget : KeepskyWidget()
 /** The same widget, offered at two by two. */
 class NextFlightSmallWidget : KeepskyWidget()
 class TripWidget : KeepskyWidget()
+class CountdownWidget : KeepskyWidget()
+class PrintWidget : KeepskyWidget()

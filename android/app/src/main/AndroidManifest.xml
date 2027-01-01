@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only to hand a time to the clock app, which shows it before anything is set. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -122,6 +124,40 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_trip" />
         </receiver>
+        <receiver
+            android:name="app.keepsky.platform.CountdownWidget"
+            android:exported="false"
+            android:label="@string/widget_countdown">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.PrintWidget"
+            android:exported="false"
+            android:label="@string/widget_print">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_print" />
+        </receiver>
+
+        <!-- A tile for the quick settings: the next flight at a glance. Only the phone itself may bind to it. -->
+        <service
+            android:name="app.keepsky.platform.NextFlightTile"
+            android:exported="true"
+            android:icon="@drawable/plane_black"
+            android:label="@string/widget_next"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
         <!-- Some launchers open this themselves, so it is exported. It takes no widget but its own app's. -->
         <activity

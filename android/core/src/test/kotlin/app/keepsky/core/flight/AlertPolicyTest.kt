@@ -38,6 +38,28 @@ class AlertPolicyTest {
         assertEquals("Gate C3 assigned · departs 11:00", alert(flight(id = "x"), flight(gate = "C3", id = "x"), now = T0 - min(20))!!.body)
     }
 
+    @Test fun `a change of planes that gets too short is said once, and again when it can't be made`() {
+        val onward = flight("BA 9", JFK, BOS, T0 + hours(11), hours(1), id = "f2")
+        val first = flight()
+        fun late(minutes: Int) = first.arrival { copy(revised = scheduled + min(minutes)) }
+        fun said(next: Flight, before: Flight = first, alert: Alert? = null, settings: Settings = Settings()) =
+            AlertPolicy.withConnection(alert, next, before, listOf(before, onward), settings, sent, now)
+        assertNull(said(late(5)))
+        assertNull("Alerts are off", said(late(140), settings = Settings(alertsOn = false)))
+        val tight = said(late(140))!!
+        assertEquals("Your connection is at risk", tight.title)
+        assertEquals("Tight: 40m to change planes in New York", tight.body)
+        assertNull("Twice", said(late(140)))
+        val missed = said(late(200), late(140), Alert("f1", "BA 117 delayed", "Now later", AlertChannel.Time, Urgency.Urgent))!!
+        assertEquals("BA 117 delayed", missed.title)
+        assertEquals("Now later\nThis now lands after your next flight leaves New York", missed.body)
+        // The onward flight now leaves earlier.
+        sent.clear()
+        val sooner = onward.copy(departure = onward.departure.copy(revised = T0 + hours(9)))
+        assertEquals("f2", AlertPolicy.withConnection(null, sooner, onward, listOf(first, onward), Settings(), sent, now)!!.flightId)
+        assertNull("Too late to matter", AlertPolicy.withConnection(null, late(140), first, listOf(first, onward), Settings(), mutableMapOf(), T0 + hours(12)))
+    }
+
     @Test fun `urgency depends on how soon you leave`() {
         assertEquals(Urgency.Normal, AlertPolicy.urgency(EventKind.GateChange, flight(), T0 - hours(3)))
         assertEquals(Urgency.Urgent, AlertPolicy.urgency(EventKind.Delay, flight(delay = 30), T0 - hours(4)))

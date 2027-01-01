@@ -30,7 +30,7 @@
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:text="VL 12 · Sample"
+                android:text="XX 12 · Sample"
                 android:textColor="@color/black_ink"
                 android:textSize="12sp" />
 

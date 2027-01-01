@@ -183,4 +183,20 @@ class WidgetFacesTest {
         assertEquals(WidgetFaces.digest(listOf(f.copy(lastUpdated = T0))), WidgetFaces.digest(listOf(moved)))
         assertNotEquals(WidgetFaces.digest(listOf(f)), WidgetFaces.digest(listOf(flight(gate = "C3"))))
     }
+
+    @Test fun `the days count down to the day itself, where you leave from`() {
+        val trip = flight(from = JFK, to = LHR, departs = at("2026-06-12T02:00:00Z"))
+        val days = WidgetFaces.days(listOf(trip), at("2026-06-01T12:00:00Z"))!!
+        // 10 PM on the 11th in New York.
+        assertEquals(10, days.days)
+        assertEquals("days to go", days.label)
+        assertEquals("JFK → LHR", days.route)
+        val eve = WidgetFaces.days(listOf(trip), at("2026-06-11T03:00:00Z"))!!
+        assertEquals(1, eve.days)
+        assertEquals("day to go", eve.label)
+        assertNull("The day itself belongs to the flight", WidgetFaces.days(listOf(trip), at("2026-06-11T12:00:00Z")))
+        assertNull(WidgetFaces.days(emptyList(), T0))
+        assertNull("In the air now", WidgetFaces.days(listOf(flight(id = "up"), trip), T0 + hours(2)))
+        assertNull(WidgetFaces.days(listOf(trip.reported(FlightPhase.Cancelled)), at("2026-06-01T12:00:00Z")))
+    }
 }

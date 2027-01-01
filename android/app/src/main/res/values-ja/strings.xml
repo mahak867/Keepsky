@@ -6,6 +6,10 @@
     <string name="widget_next_about">次のフライト、または選んだフライト：搭乗口、時刻、遅延、進行状況。</string>
     <string name="widget_trip">今日の旅程</string>
     <string name="widget_trip_about">旅の全区間と、乗り継ぎ時間。</string>
+    <string name="widget_countdown">旅行カウントダウン</string>
+    <string name="widget_countdown_about">次の旅行までの日数。当日はフライトそのものを表示します。</string>
+    <string name="widget_print">最新のプリント</string>
+    <string name="widget_print_about">最新のフライトの Keepsky Print。</string>
     <string name="shortcut_add">フライトを追加</string>
     <string name="shortcut_next">次のフライト</string>
 </resources>

@@ -5296,6 +5296,54 @@
    "ja": "右に回す",
    "hi": "दाईं ओर घुमाएँ",
    "zh-Hans": "向右转"
+  },
+  "Your connection is at risk": {
+   "es": "Tu conexión está en riesgo",
+   "fr": "Votre correspondance est menacée",
+   "de": "Dein Anschluss ist gefährdet",
+   "ja": "乗り継ぎに間に合わない恐れがあります",
+   "hi": "आपकी कनेक्टिंग फ़्लाइट छूटने का ख़तरा है",
+   "zh-Hans": "你的转机可能赶不上"
+  },
+  "day to go": {
+   "es": "día para salir",
+   "fr": "jour avant le départ",
+   "de": "Tag bis zum Abflug",
+   "ja": "日後に出発",
+   "hi": "दिन बाकी",
+   "zh-Hans": "天后出发"
+  },
+  "days to go": {
+   "es": "días para salir",
+   "fr": "jours avant le départ",
+   "de": "Tage bis zum Abflug",
+   "ja": "日後に出発",
+   "hi": "दिन बाकी",
+   "zh-Hans": "天后出发"
+  },
+  "This phone has no clock app to set an alarm with.": {
+   "es": "Este teléfono no tiene una app de reloj para poner una alarma.",
+   "fr": "Ce téléphone n’a pas d’app d’horloge pour régler une alarme.",
+   "de": "Auf diesem Handy gibt es keine Uhr-App, um einen Wecker zu stellen.",
+   "ja": "このスマートフォンにはアラームを設定できる時計アプリがありません。",
+   "hi": "इस फ़ोन में अलार्म लगाने के लिए कोई घड़ी ऐप नहीं है।",
+   "zh-Hans": "此手机没有可设置闹钟的时钟应用。"
+  },
+  "Set an alarm": {
+   "es": "Poner una alarma",
+   "fr": "Régler une alarme",
+   "de": "Wecker stellen",
+   "ja": "アラームを設定",
+   "hi": "अलार्म लगाएँ",
+   "zh-Hans": "设置闹钟"
+  },
+  "Leave for %@": {
+   "es": "Salir hacia %@",
+   "fr": "Partir pour %@",
+   "de": "Aufbrechen nach %@",
+   "ja": "%@へ出発",
+   "hi": "%@ के लिए निकलें",
+   "zh-Hans": "出发去 %@"
   }
  }
 }

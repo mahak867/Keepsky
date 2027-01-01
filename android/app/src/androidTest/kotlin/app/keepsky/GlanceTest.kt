@@ -136,6 +136,11 @@ class GlanceTest {
                 draw("widget-trip-$name", 346, 280, wants = trip.route, frame = ground) { drawing.trip(trip, 346f, 280f) }
                 draw("widget-trip-low-$name", 250, 130, wants = trip.route, frame = ground) { drawing.trip(trip, 250f, 130f) }
             }
+            val days = WidgetFaces.days(listOf(flight("sample-XX 3")), now)
+            if (days == null) problems += "widget-days-$name: no days to count" else for ((w, h) in listOf(172 to 182, 110 to 110, 346 to 182))
+                draw("widget-days-${w}x$h-$name", w, h, wants = days.label, frame = ground) { drawing.days(days, h.toFloat()) }
+            val print = drawing.newestPrint(flights.state.value, now)
+            if (print == null) problems += "widget-print-$name: no print of the sample flights" else draw("widget-print-$name", 172, 220, wants = null, frame = ground) { drawing.print(print) }
             draw("widget-empty-$name", 172, 182, wants = "No upcoming flights", frame = ground) { drawing.empty(WidgetFaces.empty(WidgetPick.Next), 172f, 182f) }
         }
         assertTrue("The sample trips have a next flight", WidgetFaces.flight(all, WidgetPick.Next, now) != null)
@@ -145,11 +150,11 @@ class GlanceTest {
     @Test
     fun thePhoneKnowsTheWidgets() {
         val known = AppWidgetManager.getInstance(app).getInstalledProvidersForPackage(app.packageName, null)
-        assertEquals(setOf("NextFlightWidget", "NextFlightSmallWidget", "TripWidget"), known.map { it.provider.className.substringAfterLast('.') }.toSet())
+        assertEquals(setOf("NextFlightWidget", "NextFlightSmallWidget", "TripWidget", "CountdownWidget", "PrintWidget"), known.map { it.provider.className.substringAfterLast('.') }.toSet())
         for (info in known) {
             val name = info.provider.className.substringAfterLast('.')
             draw("$name-waiting", 172, 182, wants = "Keepsky", frame = Color.GRAY) { RemoteViews(app.packageName, info.initialLayout) }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) draw("$name-preview", if (name == "NextFlightSmallWidget") 172 else 346, 200, wants = "Sample", frame = Color.GRAY) { RemoteViews(app.packageName, info.previewLayout) }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.previewLayout != 0) draw("$name-preview", if (name == "NextFlightSmallWidget" || name == "CountdownWidget") 172 else 346, 200, wants = "Sample", frame = Color.GRAY) { RemoteViews(app.packageName, info.previewLayout) }
         }
         report()
     }

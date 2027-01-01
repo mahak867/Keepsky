@@ -70,6 +70,9 @@ data class TripFace(
     fun hidden(limit: Int): String? = (legs.size - rows(limit).size).takeIf { it > 0 }?.let { trCount(it, "%@ more leg in Keepsky", "%@ more legs in Keepsky") }
 }
 
+/** The "Trip countdown" widget until the day itself: how many nights are left. */
+data class DaysFace(val flightId: String, val number: String, val days: Int, val label: String, val route: String, val date: String, val isSample: Boolean, val spoken: String)
+
 /** Which flight a "Next flight" widget follows: the next one, moving on by itself, or one you picked. */
 sealed interface WidgetPick {
     data object Next : WidgetPick
@@ -149,6 +152,23 @@ object WidgetFaces {
     internal fun daysUntil(f: Flight, now: Instant): Int {
         val zone = f.departure.airport.zone
         return maxOf(1, ChronoUnit.DAYS.between(now.atZone(zone).toLocalDate(), f.departure.best.atZone(zone).toLocalDate()).toInt())
+    }
+
+    // Trip countdown
+
+    /** Null without a trip ahead, and on the day you travel: then the flight itself says more. */
+    fun days(flights: List<Flight>, now: Instant): DaysFace? {
+        val f = flights.filter { it.departure.best > now && FlightClock.phase(it, now) != FlightPhase.Cancelled && !FlightClock.phase(it, now).hasDeparted }.minByOrNull { it.departure.best } ?: return null
+        // A trip that has begun comes before the next one.
+        if (FlightPick.featured(flights, now)?.let { it.id != f.id && it.departure.best <= now } == true) return null
+        val zone = f.departure.airport.zone
+        if (f.departure.best.atZone(zone).toLocalDate() <= now.atZone(zone).toLocalDate()) return null
+        val days = daysUntil(f, now)
+        val date = Fmt.day(f.departure.best, zone)
+        return DaysFace(
+            f.id, f.number, days, if (days == 1) tr("day to go") else tr("days to go"), "${f.departure.airport.code} → ${f.arrival.airport.code}", date, f.isSample,
+            listOfNotNull(if (f.isSample) tr("Sample data") else null, tr("%@ to %@", f.number, f.arrival.airport.place), trCount(days, "%@ day", "%@ days"), date).joinToString(". "),
+        )
     }
 
     // Today's trip

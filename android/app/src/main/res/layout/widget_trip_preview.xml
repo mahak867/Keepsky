@@ -103,7 +103,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="HY 431"
+                        android:text="YY 431"
                         android:textColor="@color/black_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -175,7 +175,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="HY 88"
+                        android:text="YY 88"
                         android:textColor="@color/black_muted"
                         android:textSize="12sp" />
                 </LinearLayout>

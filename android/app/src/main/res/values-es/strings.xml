@@ -6,6 +6,10 @@
     <string name="widget_next_about">Tu próximo vuelo o uno que elijas: puerta, horarios, retraso y progreso.</string>
     <string name="widget_trip">Viaje de hoy</string>
     <string name="widget_trip_about">Todos los tramos de tu viaje, con el tiempo para cambiar de avión.</string>
+    <string name="widget_countdown">Cuenta atrás del viaje</string>
+    <string name="widget_countdown_about">Días que faltan para tu próximo viaje y, ese día, el propio vuelo.</string>
+    <string name="widget_print">Último print</string>
+    <string name="widget_print_about">El Keepsky Print de tu vuelo más reciente.</string>
     <string name="shortcut_add">Añadir un vuelo</string>
     <string name="shortcut_next">Próximo vuelo</string>
 </resources>

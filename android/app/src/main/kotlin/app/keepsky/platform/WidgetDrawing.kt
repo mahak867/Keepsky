@@ -2,20 +2,32 @@ package app.keepsky.platform
 
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.os.Build
 import android.os.SystemClock
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.ColorRes
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.createFontFamilyResolver
 import app.keepsky.R
+import app.keepsky.core.flight.DaysFace
 import app.keepsky.core.flight.EmptyFace
+import app.keepsky.core.flight.FlightsState
 import app.keepsky.core.flight.NextFace
 import app.keepsky.core.flight.Tone
 import app.keepsky.core.flight.TripFace
 import app.keepsky.core.flight.WidgetFit
 import app.keepsky.core.i18n.sentences
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.keepsake.Print
+import app.keepsky.ui.keepsake.Letters
+import app.keepsky.ui.keepsake.PrintFormat
+import app.keepsky.ui.keepsake.printPicture
 import java.time.Duration
 import java.time.Instant
 
@@ -146,6 +158,32 @@ class WidgetDrawing(private val context: Context, private val look: WidgetLook) 
             }
         }
     }
+
+    fun days(face: DaysFace, height: Float): RemoteViews = views(R.layout.widget_days, face.spoken).apply {
+        val room = height / fontScale
+        tint(R.id.icon, "setColorFilter", Tone.Route)
+        ink(R.id.number, (if (face.isSample) "${face.number} · ${tr("Sample")}" else face.number).takeIf { room >= 110 }, Tone.Muted)
+        ink(R.id.value, face.days.toString(), Tone.Ink)
+        ink(R.id.label, face.label, Tone.Muted)
+        ink(R.id.route, face.route.takeIf { room >= 90 }, Tone.Ink)
+        ink(R.id.status, face.date.takeIf { room >= 130 }, Tone.Route)
+    }
+
+    class PrintPicture(val flightId: String, val picture: Bitmap, val spoken: String)
+
+    /** The print of the flight you finished last; a sample trip's only while there is none of your own. */
+    fun newestPrint(state: FlightsState, now: Instant): PrintPicture? {
+        fun newest(sample: Boolean) = Print.all(state.flights.filter { it.isSample == sample }, now).maxByOrNull { it.date }
+        val own = newest(false)
+        val print = own ?: newest(true) ?: return null
+        val font = FontFamily(Font(R.font.nunito_bold, FontWeight.Bold), Font(R.font.nunito_extrabold, FontWeight.ExtraBold))
+        val whole = printPicture(print, PrintFormat.Tile, Letters(createFontFamilyResolver(context), font), state.settings.useMiles).asAndroidBitmap()
+        // All of a widget's pictures together may be no larger than one and a half screens.
+        val small = Bitmap.createScaledBitmap(whole, 480, 600, true)
+        return PrintPicture(print.flightId, small, listOfNotNull(if (own == null) tr("Sample data") else null, tr("%@ to %@", print.fromCity, print.toCity), tr("Latest print")).joinToString(". "))
+    }
+
+    fun print(print: PrintPicture): RemoteViews = views(R.layout.widget_print, print.spoken).apply { setImageViewBitmap(R.id.picture, print.picture) }
 
     fun empty(face: EmptyFace, width: Float, height: Float): RemoteViews = views(R.layout.widget_empty, sentences(listOf(face.title, face.hint))).apply {
         tint(R.id.icon, "setColorFilter", Tone.Route)

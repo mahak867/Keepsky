@@ -14,6 +14,7 @@ import app.keepsky.core.travel.CalendarEvent
 import app.keepsky.core.travel.SharedText
 import kotlinx.coroutines.delay
 import java.time.Instant
+import java.time.LocalTime
 
 /** What a screen may ask of the phone. Screens hold no Android types, so they can also be drawn on a desktop. */
 interface Device {
@@ -39,6 +40,8 @@ interface Device {
     fun saveCsv(name: String, text: String, onResult: (Boolean) -> Unit)
     /** The phone's own file picker, for text, CSV and calendar files. Null when the file can't be read; nothing when the person goes back. */
     fun openText(onResult: (SharedText?) -> Unit)
+    /** Opens the phone's clock with an alarm filled in, for the next time it is [at] there. Setting it is up to the person. */
+    fun setAlarm(at: LocalTime, label: String) = Unit
     /** Opens the calendar with the event filled in. Saving it is up to the person, so this needs no permission. */
     fun addToCalendar(event: CalendarEvent)
     /** The phone's own photo picker, which needs no permission. */

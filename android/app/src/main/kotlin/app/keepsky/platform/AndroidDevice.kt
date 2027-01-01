@@ -12,12 +12,14 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.SystemClock
+import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import android.view.accessibility.AccessibilityManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -40,6 +42,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.LocalTime
 import java.util.Locale
 
 /** What the screens ask of the phone. Make it in onCreate: Android takes the picker and the permission question only then. */
@@ -242,6 +245,17 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
             val model = Build.MODEL.orEmpty()
             return (if (model.startsWith(maker, ignoreCase = true)) model else "$maker $model").trim().ifEmpty { "Android" }.take(40)
         }
+
+    override fun setAlarm(at: LocalTime, label: String) {
+        val clock = Intent(AlarmClock.ACTION_SET_ALARM).putExtra(AlarmClock.EXTRA_HOUR, at.hour).putExtra(AlarmClock.EXTRA_MINUTES, at.minute).putExtra(AlarmClock.EXTRA_MESSAGE, label)
+        try {
+            activity.startActivity(clock)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(activity, tr("This phone has no clock app to set an alarm with."), Toast.LENGTH_LONG).show()
+        } catch (_: SecurityException) {
+            Toast.makeText(activity, tr("This phone has no clock app to set an alarm with."), Toast.LENGTH_LONG).show()
+        }
+    }
 
     override fun paint(bytes: ByteArray): Paint? = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { b ->
         Paint(b.width, b.height, IntArray(b.width * b.height).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height) }).also { b.recycle() }
