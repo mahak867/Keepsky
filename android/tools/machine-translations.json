@@ -873,6 +873,14 @@
    "hi": "एयरलाइन के बताने से पहले",
    "zh-Hans": "早于航空公司通知"
   },
+  "Before you fly": {
+   "es": "Antes de volar",
+   "fr": "Avant le départ",
+   "de": "Vor dem Flug",
+   "ja": "出発の前に",
+   "hi": "उड़ान से पहले",
+   "zh-Hans": "出发前"
+  },
   "Before you join in": {
    "es": "Antes de unirte",
    "fr": "Avant de participer",
@@ -1385,6 +1393,14 @@
    "hi": "हर उड़ान के असली रास्ते और राह के आसमान से बनाया गया।",
    "zh-Hans": "根据每趟航班的真实航线和沿途的天空绘制。"
   },
+  "Each of these opens another app or site, and only when you tap it.": {
+   "es": "Cada uno abre otra app o sitio, y solo cuando lo tocas.",
+   "fr": "Chacun ouvre une autre app ou un autre site, et seulement quand vous le touchez.",
+   "de": "Jeder davon öffnet eine andere App oder Website, und nur wenn du darauf tippst.",
+   "ja": "どれも、タップしたときだけ別のアプリやサイトを開きます。",
+   "hi": "इनमें से हर एक कोई दूसरा ऐप या साइट खोलता है, और केवल टैप करने पर।",
+   "zh-Hans": "每一项都会打开其他应用或网站，且仅在你点按时打开。"
+  },
   "Each server has its own accounts. Your flights stay on this phone when you change it.": {
    "es": "Cada servidor tiene sus propias cuentas. Tus vuelos se quedan en este teléfono cuando lo cambias.",
    "fr": "Chaque serveur a ses propres comptes. Vos vols restent sur ce téléphone quand vous en changez.",
@@ -1448,6 +1464,14 @@
    "ja": "座席、予約番号、メモを編集",
    "hi": "सीट, बुकिंग कोड और नोट्स संपादित करें",
    "zh-Hans": "编辑座位、预订代码和备注"
+  },
+  "Edit times and gates": {
+   "es": "Editar horarios y puertas",
+   "fr": "Modifier les horaires et les portes",
+   "de": "Zeiten und Gates bearbeiten",
+   "ja": "時刻とゲートを編集",
+   "hi": "समय और गेट बदलें",
+   "zh-Hans": "编辑时间和登机口"
   },
   "Either of you can stop at any time, and your totals are then deleted from the server.": {
    "es": "Cualquiera de los dos puede parar cuando quiera, y entonces tus totales se eliminan del servidor.",
@@ -3553,6 +3577,14 @@
    "hi": "%@ से तुलना बंद करें?",
    "zh-Hans": "停止和 %@ 比较？"
   },
+  "Stops the countdown and the reminders": {
+   "es": "Detiene la cuenta atrás y los avisos",
+   "fr": "Arrête le compte à rebours et les rappels",
+   "de": "Beendet den Countdown und die Erinnerungen",
+   "ja": "カウントダウンとお知らせを止めます",
+   "hi": "उलटी गिनती और रिमाइंडर रोकता है",
+   "zh-Hans": "停止倒计时和提醒"
+  },
   "Subscribe": {
    "es": "Suscribirse",
    "fr": "S'abonner",
@@ -4233,6 +4265,14 @@
    "hi": "निकलने का समय",
    "zh-Hans": "该出发的时间"
   },
+  "Times": {
+   "es": "Horarios",
+   "fr": "Horaires",
+   "de": "Zeiten",
+   "ja": "時刻",
+   "hi": "समय",
+   "zh-Hans": "时间"
+  },
   "Times shown here may be out of date until the airline publishes new ones.": {
    "es": "Las horas que ves aquí pueden no estar al día hasta que la aerolínea publique otras.",
    "fr": "Les horaires affichés ici peuvent être dépassés tant que la compagnie n'en publie pas de nouveaux.",
@@ -4520,6 +4560,14 @@
    "ja": "この投稿の問題は何ですか？",
    "hi": "इस पोस्ट में क्या ग़लत है?",
    "zh-Hans": "这条帖子有什么问题？"
+  },
+  "When a check brings another gate or belt, that one takes the place of yours.": {
+   "es": "Si una comprobación trae otra puerta o cinta, sustituirá a la tuya.",
+   "fr": "Si une vérification indique une autre porte ou un autre tapis, elle remplace votre saisie.",
+   "de": "Bringt eine Abfrage ein anderes Gate oder Band, ersetzt das deine Angabe.",
+   "ja": "確認で別のゲートや手荷物受取所が分かると、入力した内容と置き換わります。",
+   "hi": "जाँच में दूसरा गेट या बेल्ट मिलने पर वह आपके लिखे की जगह ले लेता है।",
+   "zh-Hans": "如果查询到其他登机口或行李转盘，会替换你填写的内容。"
   },
   "When in the year you fly most.": {
    "es": "En qué época del año vuelas más.",

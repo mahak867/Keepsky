@@ -43,6 +43,12 @@ def screen():
         sh("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml", timeout=60)
         text = adb("exec-out", "cat", "/sdcard/ui.xml")
         if "<hierarchy" in text:
+            # A slow emulator's own launcher stalls now and then, and says so over everything else.
+            if "isn't responding" in text:
+                box = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', text)
+                if box: a, b, c, d = map(int, box.groups()); sh(f"input tap {(a + c) // 2} {(b + d) // 2}")
+                time.sleep(3)
+                continue
             return [(n.get("text") or n.get("content-desc") or "", [int(v) for v in re.findall(r"\d+", n.get("bounds"))], n.get("checked")) for n in ET.fromstring(text[text.index("<?xml"):text.rindex(">") + 1]).iter("node")]
         time.sleep(1)
     return []
@@ -127,6 +133,7 @@ server = http.server.ThreadingHTTPServer(("0.0.0.0", 8099), handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 
 sh("settings put global hide_error_dialogs 1")
+time.sleep(15)
 for k in ("animator_duration_scale", "window_animation_scale", "transition_animation_scale"): sh(f"settings put global {k} 0")
 
 # As from a browser: installed by hand, and not by the app itself.

@@ -45,6 +45,7 @@
 %@ flown	%@ 飛行
 %@ ft	%@ ft
 %@ gate now %@	%@のゲートは%@に変更
+%@ h · %@	%@時間・%@
 %@ has to say yes too.	%@の承認も必要です。
 %@ hasn't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@は%@年にまだKeepskyを開いていないため、今年の比較はありません。
 %@ hour ago	%@時間前
@@ -209,10 +210,14 @@ Added %@##date	%@に追加
 Added to your flights	フライトに追加しました
 Adding this route to my list.	この路線、リストに追加します。
 After each of your flights lands, Keepsky draws its print from the real path and the sky outside.	各フライトの着陸後、Keepsky は実際の航路と窓の外の空からプリントを描きます。
+After landing, get bright light in the morning and avoid it after about 6 pm local time.	着陸後は、午前中に明るい光を浴び、現地時間の午後6時以降は避けましょう。
+After landing, get light in the late afternoon and stay up until local bedtime.	着陸後は、夕方に光を浴び、現地の就寝時間まで起きていましょう。
+Against the scheduled %@. This is our own estimate, not the airline's.	予定の%@と比較しています。これはKeepsky独自の推定であり、航空会社の情報ではありません。
 Age	機齢
 Agree to the feed rules first.	先にフィードのルールに同意してください。
 Ahead of Schedule	予定より早く
 Ahead of schedule	予定より早く
+Air time	飛行時間
 Aircraft	機材
 Aircraft %@	機体 %@
 Aircraft %@ (%@) assigned	機体%1$@（%2$@）が割り当てられました
@@ -263,8 +268,10 @@ Anyone with the link can follow %@ in a web browser, without the app.	リンク�
 Appearance	外観
 Approaching	接近中
 Arrival	到着
+Arrival forecast	到着予測
 Arrival is before departure	到着が出発より前になっています
 Arrival must be after departure	到着は出発より後にしてください
+Arrival terminal	到着ターミナル
 Arrive 3 hours or more behind schedule. You made it anyway.	予定より3時間以上遅れて到着。それでもたどり着きました。
 Arrived	到着済み
 Arrived %@	%@に到着
@@ -275,6 +282,9 @@ Arrived early %@ times	%@ 回早着
 Arrived early once	1回早着
 Arrives %@	%@到着
 Arrives %@ %@	到着 %@ %@
+Arrives %@ min early	%@分早く到着
+Arrives %@ min late	%@分遅れて到着
+Arrives on time	定刻に到着予定
 Arriving from %@	%@から到着
 Ask %@	%@に依頼
 Ask to connect	つながりを依頼
@@ -291,6 +301,7 @@ Badges	バッジ
 Badges come only from your own flights once they land. Past flights you import earn them too.	バッジは自分のフライトが着陸したときにだけ獲得できます。インポートした過去のフライトも対象です。
 Bag drop	手荷物預け
 Bag drop, who to call	手荷物を預ける場所、連絡先など
+Baggage belt	手荷物ベルト
 Bags	手荷物
 Bags belt %@	手荷物ベルト%@
 Bags on belt %@	手荷物はベルト%@
@@ -300,6 +311,7 @@ Be kind, and careful	思いやりと注意を
 Be the first: post a photo from one of your flights.	最初の投稿をしよう：フライトの写真を投稿。
 Before that	その前
 Before the airline says so	航空会社の発表より先に
+Before you fly	出発の前に
 Before you join in	参加する前に
 Belt	ターンテーブル
 Belt %@	ベルト%@
@@ -324,8 +336,10 @@ Booking code	予約番号
 Border Crosser	国境越え
 Buffers are the minutes you want at the airport before departure.	バッファは、出発前に空港で確保したい時間（分）です。
 Business	ビジネス
+CO₂ per passenger	乗客1人あたりのCO₂
 CSV import	CSVインポート
 CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	CSVインポートは、myFlightradar24、OpenFlights、App in the Air、FlightMemory、Logmyflight、JetLovers、Flighty、およびほとんどの表計算ソフトのエクスポートに対応しています。
+Cabin	客室クラス
 Cabin crew. Views from the jump seat.	客室乗務員。ジャンプシートからの眺め。
 Calendar	カレンダー
 Cancel	キャンセル
@@ -462,14 +476,17 @@ Departs %@ %@	%@ %@出発
 Departs %@ %@ %@	%@ %@ %@出発
 Departs in	出発まで
 Departure	出発
+Departure gate	出発ゲート
 Departure gate assigned: %@	出発ゲートが決まりました：%@
 Departure moved %@ min earlier, now %@	出発が%1$@分早まり、%2$@になりました
 Departure moved %@ min later, now %@	出発が%1$@分遅れ、%2$@になりました
+Departure terminal	出発ターミナル
 Departure terminal changed to %@	出発ターミナルが%@に変更されました
 Desk %@	カウンター%@
 Detailed statistics	詳しい統計
 Devices	デバイス
 Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	同じキーを持つデバイスは、フライトと設定を共有します。iPhoneでは、設定の「同期とメールの読み込み」にあります。
+DigiYatra for faster entry	DigiYatraでスムーズに入場
 Directions to %@	%@への経路
 Discard	破棄
 Discard this post?	この投稿を破棄しますか？
@@ -477,6 +494,7 @@ Discard your changes?	変更を破棄しますか？
 Display	画面表示
 Display name	表示名
 Distance	距離
+Distance and footprint	距離とフットプリント
 Distance left	残りの距離
 Diverted	ダイバート
 Diverted to %@	%@にダイバート
@@ -490,6 +508,7 @@ Drag to turn	ドラッグして回す
 Drawn from each flight's real path and the sky along the way.	各フライトの実際の航路と道中の空から描いています。
 EU rules (EU261)	EU規則（EU261）
 Each flight you finish becomes a print.	フライトを終えるたびにプリントになります。
+Each of these opens another app or site, and only when you tap it.	どれも、タップしたときだけ別のアプリやサイトを開きます。
 Each server has its own accounts. Your flights stay on this phone when you change it.	アカウントはサーバごとに別です。サーバを変えても、フライトはこのスマートフォンに残ります。
 Earlier	過去
 Early delay warnings	遅延の早期警告
@@ -498,11 +517,14 @@ Early start, good coffee, better view.	早起き、おいしいコーヒー、�
 Early warnings	早期の警告
 Earned %@	%@ に獲得
 Earned %@ on %@	%@、%@ で獲得
+East	東
 Economy	エコノミー
 Edit	編集
+Edit %@	%@を編集
 Edit how long you need to %@	%@までの所要時間を編集
 Edit profile	プロフィールを編集
 Edit seat, booking code and notes	座席、予約番号、メモを編集
+Edit times and gates	時刻とゲートを編集
 Either of you can stop at any time, and your totals are then deleted from the server.	どちらからでもいつでもやめられ、その時点であなたの合計はサーバから削除されます。
 En route	飛行中
 Ends %@.	%@に終了します。
@@ -510,8 +532,10 @@ Enter a three-letter airport code, like MAA.	MAAのような3文字の空港コ�
 Enter an airline code and number, like BA 117	航空会社コードと便名を入力してください（例：BA 117）
 Enter the whole address, starting with https.	httpsから始まる完全なアドレスを入力してください。
 Equator	赤道
+Estimate for %@ using typical per-km factors; your airline's own figure may differ.	%@の推定値は、1kmあたりの一般的な係数に基づいています。航空会社の公表値とは異なる場合があります。
 Estimated	推定
 Estimated along the planned route, because the plane has no recent signal.	機体からの最近の信号がないため、予定航路に沿った推定です。
+Estimated from the airline's times, our delay forecast and typical taxi times. It updates as the flight progresses.	航空会社の時刻、遅延予測、一般的な地上走行時間から推定しています。フライトの進行に合わせて更新されます。
 Estimated · last signal %@	推定・最終信号 %@
 Estimated · no live signal	推定・ライブ信号なし
 Every airport this year was one you had been to before	今年訪れた空港はすべて、以前にも行ったことがある空港でした
@@ -528,6 +552,8 @@ Everything	すべて
 Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	すべて先にデバイスで暗号化されます。サーバには暗号化されたデータだけが保存され、キーは見えません。
 Example	例
 Expand	展開
+Expect about %@ day to adjust.	慣れるまでに約%@日かかります。
+Expect about %@ days to adjust.	慣れるまでに約%@日かかります。
 Expected	予想
 Export all flights (CSV)	すべてのフライトを書き出す（CSV）
 Extras in the feed	フィードの特典
@@ -536,6 +562,7 @@ Feed account	フィードアカウント
 Feed activity	フィードのアクティビティ
 Feed rules	フィードのルール
 Fifteen hours, and every one of them worth it.	15時間、そのすべてに価値があった。
+Find %@ check-in	%@のチェックインを探す
 Find a flight	フライトを探す
 Find flight	フライトを探す
 Find flights	フライトを探す
@@ -590,6 +617,8 @@ Followers	フォロワー
 Following	フォロー中
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	搭乗口、ターンテーブル、乗り継ぎを含む、地図でのフライト追跡。航空会社が発表する遅延、ゲート変更、欠航の通知。パスポート、そしてフィードの閲覧と投稿。
 Follows you	フォローされています
+For 3 days before, go to bed and wake up 1 hour earlier each day.	出発前の3日間は、毎日1時間ずつ早く寝て早く起きましょう。
+For 3 days before, go to bed and wake up 1 hour later each day.	出発前の3日間は、毎日1時間ずつ遅く寝て遅く起きましょう。
 For You	おすすめ
 Forget your time to %@	%@までの所要時間を消去
 Found %@	%@件見つかりました
@@ -617,6 +646,7 @@ Gate changes near departure, boarding, big delays, cancellations and diversions.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	リストにある全フライトのゲート変更、遅延、欠航、着陸。フライトごとのページで個別に減らせます。
 Gate closed	ゲートクローズ
 Gate, countdown and changes until you land.	着陸までゲート、カウントダウン、変更を表示します。
+Gates	ゲート
 Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	空港へ向かう間にも、搭乗口や時刻は変わります。アプリを閉じていてもKeepskyが確認を続け、お知らせします。
 Get ready to set off at %@ for %@.	%2$@に向けて%1$@に出発する準備を。
 Globe	地球儀
@@ -676,6 +706,7 @@ It's here, in from %@	%@から到着しています
 It's public	公開されます
 Its author deleted it, or it was taken down.	投稿者が削除したか、取り下げられました。
 Its live page ends too.	ライブページも終了します。
+Jet lag	時差ぼけ
 Join	参加
 Join the feed	フィードに参加
 Join the feed first	先にフィードに参加してください
@@ -684,6 +715,7 @@ Journeys	旅路
 Just for fun	おまけ
 Just landed	着陸したばかり
 Just now	たった今
+Keep caffeine to the local morning and drink water through the flight.	カフェインは現地の午前中にとどめ、フライト中は水を飲みましょう。
 Keep editing	編集を続ける
 Keep writing	入力を続ける
 Keep your booking code ready, and keep receipts for food and a hotel.	予約番号を手元に用意し、食事やホテルの領収書を保管してください。
@@ -728,6 +760,7 @@ Leave for %@	%@へ出発
 Leave now to make %@ with your usual buffer.	いつもの余裕を持って%@に間に合うよう、今すぐ出発してください。
 Leave the aircraft	機体を降りる
 Leaves	出発
+Leaves %@	%@ 出発予定
 Leaves the gate	ゲートを出発
 Left an hour or more late.	1時間以上遅れて出発しました。
 Left late at night and flew more than 4 hours.	深夜に出発し、4時間以上飛びました。
@@ -828,6 +861,7 @@ Night departure. One last look at the bay.	夜の出発。最後にもう一度�
 No activity yet	まだアクティビティはありません
 No alerts	通知なし
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	欠航が24時間以上前に通知されたため、金銭補償はありません。
+No change	変更なし
 No comments yet	まだコメントはありません
 No compensation, because the cancellation was announced at least 14 days ahead.	欠航が14日以上前に通知されたため、補償はありません。
 No date	日付なし
@@ -885,6 +919,7 @@ Off	オフ
 Off. Turn it on to compare with %@.	オフです。オンにすると%@と比較できます。
 Offensive or hateful	攻撃的・差別的
 On	オン
+On arrival	到着時
 On the device that already has your feed account, open Settings, then Feed account, then Devices, and make a code. Type it here.	フィードアカウントがあるデバイスで「設定」「フィードアカウント」「デバイス」の順に開き、コードを作成してください。それをここに入力します。
 On the other device: Settings, Feed account, Devices, then type it in.	もう一方のデバイスで「設定」「フィードアカウント」「デバイス」の順に開き、入力してください。
 On this account	このアカウントのデバイス
@@ -1023,6 +1058,8 @@ Report comment	コメントを報告
 Report post	投稿を報告
 Reported by %@	%@による情報
 Restore a purchase	購入を復元
+Ride from %@	%@から配車
+Ride to %@	%@へ配車
 Risky	危険
 Risky connection	危うい乗り継ぎ
 Routes	路線
@@ -1032,6 +1069,7 @@ Rush hour. The way there can take longer; check a map before you go.	ラッシ�
 SAMPLE	サンプル
 SAMPLE TRIPS	サンプルの旅
 Same airline	同じ航空会社
+Same time zone	同じタイムゾーン
 Sample	サンプル
 Sample data	サンプルデータ
 Sample data. This trip is made up, so you can look around.	サンプルデータです。この旅は、アプリを試すための架空のものです。
@@ -1075,6 +1113,7 @@ Send a link, and compare how far you've both flown. First, pick the name your fr
 Send or discard your waiting posts first.	先に、送信待ちの投稿を送信するか破棄してください。
 Send the link again, or stop it	リンクをもう一度送る、または停止する
 Send update now	今すぐ更新を送信
+Send your flight	フライトを送る
 Send your link	リンクを送る
 Send your link or show the code. Once you're connected, you can compare how far you've both flown.	リンクを送るか、コードを見せてください。つながると、お互いの飛行距離を比べられます。
 Sending…	送信中…
@@ -1141,6 +1180,7 @@ Stop sharing	共有を停止
 Stop syncing	同期を停止
 Stop syncing on this device	このデバイスで同期を停止
 Stop syncing on this device?	このデバイスで同期を停止しますか?
+Stops the countdown and the reminders	カウントダウンとお知らせを止めます
 Subscribe	登録する
 Sun mostly on the left side	日差しは主に左側
 Sun mostly on the right side	日差しは主に右側
@@ -1151,12 +1191,14 @@ Sunrise	日の出
 Sunrise about %@ after takeoff	離陸の約%@後に日の出
 Sunrise about %@ after takeoff, on the left	離陸の約%@後に左側で日の出
 Sunrise about %@ after takeoff, on the right	離陸の約%@後に右側で日の出
+Sunrise at %@: %@	%@の日の出：%@
 Sunrise flight	日の出フライト
 Sunrise from seat 12A. Worth the 5 a.m. alarm.	12A席から日の出。朝5時起きの価値ありでした。
 Sunset	日没
 Sunset about %@ after takeoff	離陸の約%@後に日の入り
 Sunset about %@ after takeoff, on the left	離陸の約%@後に左側で日の入り
 Sunset about %@ after takeoff, on the right	離陸の約%@後に右側で日の入り
+Sunset at %@: %@	%@の日の入り：%@
 Sunset flight	夕日フライト
 Sync key	同期キー
 Sync now	今すぐ同期
@@ -1171,6 +1213,8 @@ Takeoff in	離陸まで
 Takes off	離陸
 Taking a short break	少し休憩中
 Tap Follow on a post or a profile and their posts show here.	投稿やプロフィールで「フォロー」をタップすると、その人の投稿がここに表示されます。
+Taxi in	到着後の地上走行
+Taxi out	出発前の地上走行
 Taxiing	地上走行中
 Terminal	ターミナル
 Terminal %@	ターミナル%@
@@ -1319,6 +1363,7 @@ Time lost to delays	遅延で失った時間
 Time to leave	出発する時刻
 Time to leave for %@	%@へ出発する時間です
 Timekeeping	時間厳守
+Times	時刻
 Times shown here may be out of date until the airline publishes new ones.	航空会社が新しい時刻を発表するまで、ここの時刻は古い場合があります。
 Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.	時刻、ゲート、遅延はKeepskyのサーバー経由でAeroDataBoxから届きます。同じ便を追う人は1つの回答を共有するため、少し古いことがあります。どれくらい前の情報かは各フライトに表示されます。
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	乗務員からのヒント：乗り継ぎが1時間未満なら、着陸前に教えてください。先に降りていただけることも多く、ゲートの係員もたいてい把握しています。\n\nそれから水を飲んで。思っているより多めに。
@@ -1342,6 +1387,7 @@ Tracked with Keepsky	Keepskyで追跡中
 Transfer security screening	乗り継ぎ保安検査
 Travel to %@ (%@) and check in again	%@（%@）へ移動し、再度チェックインしてください
 Trending	トレンド
+Trip helpers	旅行のお助け
 Trip planning	旅行の計画
 Trips you have coming up	これからの旅の予定
 Try a sample trip	サンプルの旅を試す
@@ -1365,6 +1411,7 @@ US rules don't require cash compensation for delays.	米国の規則では遅延
 Ultra long haul	超長距離
 Unblock	ブロック解除
 Unblock %@	%@のブロックを解除
+Under 3 hours of change. Most people feel normal within a day.	時差は3時間未満です。ほとんどの人は1日以内に普段どおりに戻ります。
 Undo	取り消す
 Unfollow %@	%@のフォローをやめる
 Unknown	不明
@@ -1396,6 +1443,7 @@ Wants to connect	つながりの依頼
 Was %@ to %@	%@発%@行きでした
 Web addresses can't be posted, to keep spam out.	スパム防止のため、ウェブアドレスは投稿できません。
 Welcome to %@	%@へようこそ
+West	西
 What changed	変更点
 What the page shows now	ページの現在の表示
 What the page will show	ページに表示される内容
@@ -1404,6 +1452,7 @@ What's wrong with this account?	このアカウントの問題は何ですか？
 What's wrong with this comment?	このコメントの問題は何ですか？
 What's wrong with this post?	この投稿の問題は何ですか？
 Wheels Up	車輪アップ
+When a check brings another gate or belt, that one takes the place of yours.	確認で別のゲートや手荷物受取所が分かると、入力した内容と置き換わります。
 When in the year you fly most.	1年のうちで最もよく飛ぶ時期。
 When on, the total below replaces the domestic and international buffers in When to Leave.	オンにすると、下の合計が「出発のタイミング」の国内線・国際線バッファの代わりに使われます。
 When people like or comment on your posts, follow you or mention you, it shows here.	誰かがあなたの投稿にいいねやコメントをしたり、あなたをフォローやメンションしたりすると、ここに表示されます。
@@ -1452,6 +1501,10 @@ You have agreed to these rules.	これらのルールに同意済みです。
 You haven't blocked anyone.	ブロックしている人はいません。
 You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@年はまだKeepskyを開いていないため、今年の比較はありません。
 You haven't posted yet	まだ投稿していません
+You land in daylight	日中に着陸します
+You land in the dark	暗くなってから着陸します
+You land in the evening. Stay awake for most of the flight so you can sleep on arrival.	夜に着陸します。到着後に眠れるよう、フライトの大半は起きていましょう。
+You land in the morning. Sleep in the second half of the flight and avoid a long nap on arrival.	朝に着陸します。フライトの後半に眠り、到着後の長い昼寝は避けましょう。
 You stop following them, and comparing ends for both of you. They may still follow you in the feed.	フォローが解除され、比較は両者とも終了します。相手はフィードであなたをフォローし続ける場合があります。
 You two aren't comparing any more.	もう比較していません。
 You two aren't connected any more.	もうつながっていません。
