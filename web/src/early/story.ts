@@ -23,8 +23,10 @@ const seen = () => { try { const s = sessionStorage.getItem("early.seen"); sessi
 const KEPT = "early.phone", kept = (key = KEPT) => { try { return sessionStorage.getItem(key); } catch { return null; } };
 /** Whether there is a graphics card to try the 3D phone on. Without one it isn't even loaded. */
 function hasCard(): boolean {
-  const k = kept(), ask = (o?: WebGLContextAttributes) => Boolean(document.createElement("canvas").getContext("webgl2", o));
-  return k === "3d" ? ask() : k !== "flat" && kept("keepsky.graphics") !== "no" && ask({ failIfMajorPerformanceCaveat: true });
+  const k = kept(); if (k === "flat" || (k !== "3d" && kept("keepsky.graphics") === "no")) return false;
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: k !== "3d" }); if (!gl) return false;
+  const info = gl.getExtension("WEBGL_debug_renderer_info"), name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return k === "3d" || !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name); // those are the processor pretending to be one
 }
 /** Whether that card keeps up: the phone is drawn a few times behind the shade. A good one takes a few milliseconds; at sixty
     or more the story would stutter and the sign-up would answer late, so the flat phone takes its place. */
@@ -57,7 +59,7 @@ export async function start(): Promise<void> {
   if (!root.classList.contains("loading")) return;
   // The opening is for someone who is looking.
   while (document.hidden) await wait(200);
-  if (solid && !keepsUp(solid)) { solid.gl.dispose(); solid = undefined; }
+  if (solid && !keepsUp(solid)) { solid.gl.forceContextLoss(); solid.gl.dispose(); solid = undefined; }
   if (!root.classList.contains("loading")) return;
   if (!solid) root.classList.add("simple");
   run(solid ?? createFlatPhone(canvas));
