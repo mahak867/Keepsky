@@ -38,6 +38,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -222,12 +223,14 @@ private fun Tabs(
             val underBars = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             val wide = maxWidth >= RAIL_FROM
             var covered by remember { mutableStateOf(false) }
+            // Turning the phone changes the bars, not the screen: it is moved, so the sky needn't load again.
+            val places = remember { movableContentOf<Place, Dp> { at, inset -> Places(at, nav, flights, feed, plan, version, inset) } }
             // A screen reader stays on the badge while it is up.
             Box(Modifier.fillMaxSize().then(if (covered) Modifier.clearAndSetSemantics {} else Modifier)) { if (wide) {
                 Row(Modifier.fillMaxSize()) {
                     Rail(nav, feed, feedAvailable(feed))
                     Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))) {
-                        Places(place, nav, flights, feed, plan, version, underBars)
+                        places(place, underBars)
                         Snackbars(snackbars, underBars)
                         FlightOpeningOverlay(opener)
                     }
@@ -235,7 +238,7 @@ private fun Tabs(
             } else {
                 val density = LocalDensity.current
                 var barHeight by remember { mutableStateOf(92.dp + underBars) }
-                Places(place, nav, flights, feed, plan, version, barHeight)
+                places(place, barHeight)
                 Dock(place.screen == null, nav, feed, feedAvailable(feed), Modifier.align(Alignment.BottomCenter).onSizeChanged { if (it.height > 0) barHeight = with(density) { it.height.toDp() } })
                 Snackbars(snackbars, if (place.screen == null) barHeight else underBars)
                 FlightOpeningOverlay(opener)

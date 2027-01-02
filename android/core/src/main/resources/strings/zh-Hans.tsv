@@ -1404,6 +1404,7 @@ Shows the phrase full screen	全屏显示这句话
 Side by side	并排对比
 Skip	跳过
 Sky	天空
+Sky is a page of Keepsky's website, shown inside the app and loaded when you open it. The page gets the code of the airport your next trip starts from, and whether you use miles, to show the sky and the weather there. It gets none of your flights, and Keepsky doesn't ask where you are.	“天空”是 Keepsky 网站的一个页面，在应用内显示，打开时加载。页面会收到你下一次行程出发机场的代码，以及你是否使用英里，用来显示那里的天空和天气。它不会收到你的任何航班，Keepsky 也不会询问你在哪里。
 Snooze 10 min	10分钟后再响
 Snow	雪
 Snow in %@	%@有雪

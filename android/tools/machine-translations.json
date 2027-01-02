@@ -4113,6 +4113,14 @@
    "hi": "आमने-सामने",
    "zh-Hans": "并排对比"
   },
+  "Sky is a page of Keepsky's website, shown inside the app and loaded when you open it. The page gets the code of the airport your next trip starts from, and whether you use miles, to show the sky and the weather there. It gets none of your flights, and Keepsky doesn't ask where you are.": {
+   "es": "Cielo es una página del sitio web de Keepsky que se muestra dentro de la app y se carga cuando la abres. La página recibe el código del aeropuerto del que sale tu próximo viaje y si usas millas, para mostrar el cielo y el tiempo que hace allí. No recibe ninguno de tus vuelos, y Keepsky no pregunta dónde estás.",
+   "fr": "Ciel est une page du site web de Keepsky, affichée dans l'app et chargée quand vous l'ouvrez. La page reçoit le code de l'aéroport d'où part votre prochain voyage, et si vous utilisez les miles, pour montrer le ciel et la météo sur place. Elle ne reçoit aucun de vos vols, et Keepsky ne demande pas où vous êtes.",
+   "de": "Himmel ist eine Seite der Website von Keepsky, die in der App gezeigt und beim Öffnen geladen wird. Die Seite erhält den Code des Flughafens, an dem deine nächste Reise beginnt, und ob du Meilen verwendest, um den Himmel und das Wetter dort zu zeigen. Sie erhält keinen deiner Flüge, und Keepsky fragt nicht, wo du bist.",
+   "ja": "「空」はKeepskyのウェブサイトのページで、アプリ内に表示され、開いたときに読み込まれます。ページには、次の旅の出発空港のコードと、マイル表示を使っているかどうかが渡され、そこの空と天気を表示します。フライトの情報は渡されず、Keepskyが現在地を尋ねることもありません。",
+   "hi": "आसमान Keepsky की वेबसाइट का एक पेज है, जो ऐप के अंदर दिखता है और खोलने पर लोड होता है। वहाँ का आसमान और मौसम दिखाने के लिए पेज को उस हवाई अड्डे का कोड मिलता है जहाँ से आपकी अगली यात्रा शुरू होती है, और यह कि आप मील इस्तेमाल करते हैं या नहीं। उसे आपकी कोई उड़ान नहीं मिलती, और Keepsky यह नहीं पूछता कि आप कहाँ हैं।",
+   "zh-Hans": "“天空”是 Keepsky 网站的一个页面，在应用内显示，打开时加载。页面会收到你下一次行程出发机场的代码，以及你是否使用英里，用来显示那里的天空和天气。它不会收到你的任何航班，Keepsky 也不会询问你在哪里。"
+  },
   "Snooze 10 min": {
    "es": "Posponer 10 min",
    "fr": "Rappel dans 10 min",

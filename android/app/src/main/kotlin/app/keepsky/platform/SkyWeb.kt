@@ -19,6 +19,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -47,8 +48,10 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
         LaunchedEffect(web) { web.loadUrl(address(first)) }
         // The dock is measured a moment later than the page starts.
         LaunchedEffect(web, room, state.phase) {
-            if (state.phase == SkyState.Phase.Shown && room != first) web.evaluateJavascript(fit(room), null)
+            if (state.phase == SkyState.Phase.Shown) web.evaluateJavascript(fit(room), null)
         }
+        val scale = LocalConfiguration.current.fontScale
+        LaunchedEffect(web, scale) { web.settings.textZoom = (100 * scale).roundToInt().coerceIn(85, 160) }
         DisposableEffect(web) {
             val watch = LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_PAUSE) web.onPause() else if (event == Lifecycle.Event.ON_RESUME) web.onResume()
@@ -89,25 +92,17 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
             allowFileAccess = false
             allowContentAccess = false
             setGeolocationEnabled(false)
-            // The page sizes its own text, as the browser does.
-            textZoom = (100 * activity.resources.configuration.fontScale).roundToInt().coerceIn(85, 160)
         }
         addJavascriptInterface(Bridge(state), "KeepskyApp")
         webViewClient = Client(state)
     }
 
     private inner class Client(private val state: SkyState) : WebViewClient() {
-        private var failed = false
-
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val to = request.url
             if (isSky(to)) return false
             if (request.isForMainFrame && request.hasGesture() && to.scheme == "https") device.openUrl(to.toString())
             return true
-        }
-
-        override fun onPageFinished(view: WebView, url: String) {
-            if (!failed) state.phase = SkyState.Phase.Shown
         }
 
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) = gone(request)
@@ -116,13 +111,12 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
 
         private fun gone(request: WebResourceRequest) {
             if (!request.isForMainFrame) return
-            failed = true
             state.phase = SkyState.Phase.Failed
         }
 
         /** The 3D drawing ran out of memory. Without this the whole app would close with it. */
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-            failed = true
+            state.cutShort = !detail.didCrash()
             state.phase = SkyState.Phase.Failed
             return true
         }
@@ -131,9 +125,14 @@ class SkyWeb(private val activity: ComponentActivity, private val device: Device
     private class Bridge(private val state: SkyState) {
         private val main = Handler(Looper.getMainLooper())
 
-        /** Called by the page, on a thread of its own. */
+        /** Called by the page, on a thread of its own: for the first time when it has started, then whenever something opens or closes. */
         @JavascriptInterface
-        fun covers(something: Boolean) { main.post { state.covered = something } }
+        fun covers(something: Boolean) {
+            main.post {
+                state.covered = something
+                if (state.phase == SkyState.Phase.Loading) state.phase = SkyState.Phase.Shown
+            }
+        }
     }
 
     companion object {

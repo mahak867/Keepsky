@@ -1404,6 +1404,7 @@ Shows the phrase full screen	フレーズを全画面で表示します
 Side by side	並べて比較
 Skip	スキップ
 Sky	空
+Sky is a page of Keepsky's website, shown inside the app and loaded when you open it. The page gets the code of the airport your next trip starts from, and whether you use miles, to show the sky and the weather there. It gets none of your flights, and Keepsky doesn't ask where you are.	「空」はKeepskyのウェブサイトのページで、アプリ内に表示され、開いたときに読み込まれます。ページには、次の旅の出発空港のコードと、マイル表示を使っているかどうかが渡され、そこの空と天気を表示します。フライトの情報は渡されず、Keepskyが現在地を尋ねることもありません。
 Snooze 10 min	10分スヌーズ
 Snow	雪
 Snow in %@	%@で雪
