@@ -1,4 +1,4 @@
-// Which of a plane's lights are behind its own body. No three.js and no page: it runs in a worker.
+// Where a plane's lights are, and which of them are behind its own body. No three.js and no page: it runs in a worker.
 import type { SoftMesh, V3 } from "../../soft/model";
 /** For each point of the model, whether something of the model is between it and the eye. `place` takes the model into the world. */
 export function hidden(mesh: SoftMesh, place: Float32Array, eye: V3, points: V3[]): boolean[] {
@@ -17,4 +17,14 @@ export function hidden(mesh: SoftMesh, place: Float32Array, eye: V3, points: V3[
     }
   });
   return out;
+}
+/** What the scene has to know of a model: metres from nose to tail, the wider of that and its wings, and its lights as in planes.ts: left and right wing tip, tail, and the top of its back. */
+export interface Shape { length: number; reach: number; lamps: V3[] }
+export function shapeFrom(mesh: SoftMesh, rotors: boolean): Shape {
+  const p = mesh.positions, low = [1e9, 1e9, 1e9], high = [-1e9, -1e9, -1e9]; for (let i = 0; i < p.length; i++) { const k = i % 3, v = p[i]!; if (v < low[k]!) low[k] = v; if (v > high[k]!) high[k] = v; }
+  const mid = (low[0]! + high[0]!) / 2, length = high[0]! - low[0]!; let left: V3 = [0, 0, 0], right: V3 = [0, 0, 0], tail: V3 = [-1e9, 0, 0], top: V3 = [0, -1e9, 0];
+  for (let i = 0; i < p.length; i += 3) { const v: V3 = [p[i]!, p[i + 1]!, p[i + 2]!]; if (v[2] > left[2]) left = v; if (v[2] < right[2]) right = v; if (v[0] > tail[0]) tail = v; if (v[1] > top[1] && Math.abs(v[0] - mid) < length * 0.08 && Math.abs(v[2]) < 1.5) top = v; }
+  // A helicopter's widest points are its blades, and its lights sit on the body.
+  if (rotors) { const y = low[1]! + (high[1]! - low[1]!) * 0.4; left = [mid, y, 1]; right = [mid, y, -1]; }
+  return { length, reach: Math.max(length, high[2]! - low[2]!), lamps: [left, right, tail, top] };
 }

@@ -1,7 +1,8 @@
 // Works out the sky scene's land and planes away from the page, so that the page stays quick. Several of these run at
 // once for the land, and one more for the planes.
 import { drawModel, type SoftLight, type SoftMesh, type V3 } from "../../soft/model";
-import { hidden } from "./sight";
+import { loadGlb } from "../../soft/glb";
+import { hidden, shapeFrom, type Shape } from "./sight";
 import { Painter, type Air, type Eye, type Ground, type Patch } from "./paint";
 
 export type Given = "far" | "near" | "high" | "lamps";
@@ -14,10 +15,10 @@ export type Ask =
   | { do: "start"; land: Ground }
   | { do: "give"; what: Given; file?: Blob; bytes?: Uint8ClampedArray<ArrayBuffer>; n?: number }
   | { do: "band"; job: number; eye: Eye; air: Air; w: number; from: number; to: number; quick: boolean }
-  | { do: "mesh"; model: string; mesh: SoftMesh }
+  | { do: "load"; model: string }
   | { do: "planes"; eye: Eye; air: Air; list: PlaneJob[] };
 export type Answer =
-  | { got: Given } | { lacks: Given }
+  | { got: Given } | { lacks: Given } | ({ model: string } & Shape) | { noModel: string }
   | { job: number; from: number; to: number; bytes: Uint8ClampedArray<ArrayBuffer> }
   | { plane: string; last: boolean; w: number; h: number; bytes: Uint8ClampedArray<ArrayBuffer>; hidden: boolean[]; shade: Uint8ClampedArray<ArrayBuffer> | null };
 
@@ -40,7 +41,7 @@ self.onmessage = async ({ data: m }: MessageEvent<Ask>) => {
       painter!.give(m.what, bytes!, n); post({ got: m.what });
     } catch { post({ lacks: m.what }); }
   } else if (m.do === "band") { const bytes = new Uint8ClampedArray(m.w * (m.to - m.from) * 4); painter!.band(m.eye, m.air, m.w, m.from, m.to, bytes, m.quick); post({ job: m.job, from: m.from, to: m.to, bytes }, [bytes.buffer]); }
-  else if (m.do === "mesh") meshes.set(m.model, { mesh: m.mesh, shape: null });
+  else if (m.do === "load") { try { const mesh = await loadGlb(`/planes/${m.model}.glb`); meshes.set(m.model, { mesh, shape: null }); post({ model: m.model, ...shapeFrom(mesh, m.model === "EC35") }); } catch { post({ noModel: m.model }); } }
   else m.list.forEach((p, i) => {
     const has = meshes.get(p.model)!, { box } = p, bytes = drawModel(has.mesh, p.place, p.camera, p.eye, p.light, box.w, box.h, { livery: p.livery }, p.finish) as Uint8ClampedArray<ArrayBuffer>;
     if (p.away) { const veil = painter!.veil(m.eye, m.air, box, p.away); if (veil) over(bytes, veil); }

@@ -2,15 +2,14 @@
 // (soft/model.ts), and here they are put together on a plain 2D canvas with the trails, lights and rain. A rough picture
 // comes first and while something moves, then the sharp one, and nothing is worked out again until something changes.
 import { Color, Matrix4, Quaternion, Vector3, Vector4, PerspectiveCamera } from "three";
-import { softMesh } from "../../soft/mesh";
 import type { SoftLight, V3 } from "../../soft/model";
 import { cutOut, lampsOut } from "./anywhere";
 import { Drizzle } from "./drizzle";
 import { lightFor, type Light } from "./light";
 import type { Air, Eye } from "./paint";
 import { pictures, pose } from "./pictures";
-import { loadModel, type Model } from "./planes";
 import { DEG, HALF, INNER } from "./reach";
+import type { Shape } from "./sight";
 import type { Answer, Ask, Given, PlaneJob } from "./soft.worker";
 import { fovOf, Stand, type Craft, type Pack, type Seen, type Shot } from "./stand";
 
@@ -20,7 +19,7 @@ const paper = (w = 1, h = 1): Paper => { const c = document.createElement("canva
 const MOST = 1_500_000;
 /** A picture of a plane, kept until it is seen from another side. Places are in the page's pixels from the plane's middle. */
 interface Cut { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number; /** How big the plane was. */ px: number; way: Quaternion; spot: { x: number; y: number }; light: string; hidden: boolean[]; fine: number; shade: { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number } | null }
-interface Flying { spec: Craft; model: string | null; of: Model | null; length: number; cut: Cut | null }
+interface Flying { spec: Craft; model: string | null; of: Shape | null; length: number; cut: Cut | null }
 /** Where everything is in one picture. */
 interface Placed { f: Flying; px: number; k: number; away: number; at: { x: number; y: number }; place: Matrix4; way: Quaternion; behind: boolean; under: { x: number; y: number } | null }
 interface Land { job: number; key: string; w: number; h: number; to: Paper; quick: boolean; next: number; left: number; rows: number; eye: Eye; began: number; working: number; fade: number }
@@ -55,7 +54,7 @@ export class SoftWorld extends Stand {
   private g: CanvasRenderingContext2D; private hands: Worker[] = []; private idle: Worker[] = []; private crafts = new Map<string, Flying>(); private frame = 0; private later: ReturnType<typeof setTimeout> | undefined; private ended = false; private dpr = 1;
   private shot: Shot = { sun: { bearing: 180, up: 45 }, rain: 0, cloud: 0.3, wind: { from: 240, kmh: 18 } }; private light: Light = lightFor(45); private sunAt = new Vector3(0, 1, 0); private dark = 0; private shine = 0; private airKey = ""; private drift: [number, number] = [0, 0];
   private job: Land | null = null; private jobs = 0; private shown: Land | null = null; private before: Land | null = null; private spare: Paper[] = []; private scale = 0.25; private version = 0; private hand = 0; private last = 0; private time = 0;
-  private still = paper(); private stale = true; private fresh = true; private placed: Placed[] = []; private glows = LAMPS.map(glow); private white = glow([1, 1, 1]); private rain: Drizzle; private loads = new Map<string, Promise<void>>(); private had = new Set<Given>(); private lit = false; private told = false; private cutting = false;
+  private still = paper(); private stale = true; private fresh = true; private placed: Placed[] = []; private glows = LAMPS.map(glow); private white = glow([1, 1, 1]); private rain: Drizzle; private loads = new Map<string, Promise<Shape | null>>(); private had = new Set<Given>(); private lit = false; private told = false; private cutting = false;
   /** Which way is down on the glass. */ get lean() { return this.rain.lean; } set lean(to) { this.rain.lean = to; }
   constructor(private canvas: HTMLCanvasElement, private pack: Pack, protected override calm: boolean, private ready: () => void, private trouble: () => void = () => {}) {
     super(); const g = canvas.getContext("2d", { alpha: false }); if (!g) throw new Error("canvas"); this.g = g; this.rain = new Drizzle(1, 1, 1);
@@ -82,6 +81,7 @@ export class SoftWorld extends Stand {
     if ("got" in a) { const n = (this.gave.get(a.got) ?? 0) + 1; this.gave.set(a.got, n); if (n === this.hands.length - 1) { this.had.add(a.got); this.version++; this.check(); this.ask(); } return; }
     // A worker of an older browser that can't open pictures itself gets them from the page.
     if ("lacks" in a) { const f = this.files.get(a.lacks); if (!f) return this.miss(a.lacks); void createImageBitmap(f).then((p) => { const [, g] = paper(p.width, p.width); g.drawImage(p, 0, 0); this.tell(w, { do: "give", what: a.lacks, bytes: g.getImageData(0, 0, p.width, p.width).data as Uint8ClampedArray<ArrayBuffer>, n: p.width }); p.close(); }).catch(() => this.miss(a.lacks)); return; }
+    if ("model" in a) { this.loaded.get(a.model)?.(a); return; } if ("noModel" in a) { this.loaded.get(a.noModel)?.(null); this.loads.delete(a.noModel); return; }
     if (planes || "plane" in a) { if ("plane" in a) this.cut(a); return; }
     this.idle.push(w); const j = this.job; if (!j || j.job !== a.job) { this.work(); return; }
     j.to[1].putImageData(new ImageData(a.bytes, j.w, a.to - a.from), 0, a.from); j.left -= a.to - a.from; if (j.left <= 0) this.ask(true); else this.work();
@@ -107,10 +107,13 @@ export class SoftWorld extends Stand {
     const seen = new Set(list.map((c) => c.id)); for (const id of this.crafts.keys()) if (!seen.has(id)) this.crafts.delete(id);
     for (const c of list) {
       let f = this.crafts.get(c.id); if (!f) this.crafts.set(c.id, (f = { spec: c, model: null, of: null, length: 60, cut: null })); const mine = f; mine.spec = c;
-      if (c.model && f.model !== c.model) { const id = c.model; mine.model = id; void loadModel(id).then(async (m) => { if (!this.loads.has(id)) this.loads.set(id, softMesh(m.root).then((mesh) => { if (!this.ended) this.tell(this.hands[this.hands.length - 1]!, { do: "mesh", model: id, mesh }, [mesh.positions.buffer, mesh.normals.buffer, mesh.uvs.buffer, mesh.indices.buffer] as Transferable[]); })); await this.loads.get(id); if (mine.model !== id || this.ended) return; mine.of = m; mine.length = m.length; mine.cut = null; this.stale = true; this.ask(); }, () => undefined); }
+      if (c.model && f.model !== c.model) { const id = c.model; mine.model = id; mine.of = null; void this.shape(id).then((m) => { if (!m || mine.model !== id || this.ended) return; mine.of = m; mine.length = m.length; mine.cut = null; this.stale = true; this.ask(); }); }
     }
     this.stale = true; this.ask();
   }
+  /** Has the planes' worker load a model, once, and say how large it is. */
+  private shape(id: string): Promise<Shape | null> { let p = this.loads.get(id); if (!p) { p = new Promise((r) => this.loaded.set(id, r)); this.loads.set(id, p); this.tell(this.hands[this.hands.length - 1]!, { do: "load", model: id }); } return p; }
+  private loaded = new Map<string, (s: Shape | null) => void>();
   protected override specOf(id: string): Craft | undefined { return this.crafts.get(id)?.spec; }
   /** Asks for a new picture. `hand` is for what the person does, which can't wait. */
   ask(hand = false): void { if (this.ended) return; if (hand) this.hand = performance.now(); clearTimeout(this.later); this.later = undefined; this.frame ||= requestAnimationFrame(this.now); }
@@ -154,7 +157,7 @@ export class SoftWorld extends Stand {
     if (this.before) { g.drawImage(this.before.to[0], 0, 0, el.width, el.height); g.globalAlpha = Math.min(1, (performance.now() - s.fade) / 240); } g.drawImage(s.to[0], 0, 0, el.width, el.height); g.globalAlpha = 1;
     g.setTransform(d, 0, 0, d, 0, 0); this.placed = this.place(); const day = Math.min(1, this.light.power / 2);
     if (day > 0.05) for (const p of this.placed) { const k = p.f.cut?.shade; if (k && p.under) { const z = p.px / p.f.cut!.px; g.drawImage(k.pic, p.under.x + k.x * z, p.under.y + k.y * z, k.w * z, k.h * z); } }
-    for (const p of this.placed) this.line(g, [[p.f.spec.x, 0, -p.f.spec.z], [p.f.spec.x, p.f.spec.y, -p.f.spec.z]], [1, 1], 0.8, p.f.spec.chosen ? 0.85 * (1 - this.near) : 0.2, "255,255,255");
+    for (const p of this.placed) this.line(g, [[p.f.spec.x, 0, -p.f.spec.z], [p.f.spec.x, p.f.spec.y, -p.f.spec.z]], [1, 1], 0.8, p.f.spec.chosen ? 0.85 : 0.2, "255,255,255");
     for (const p of this.placed) {
       const c = p.f.spec, pts: V3[] = [...c.trail.map(([x, y, z]): V3 => [x, y, -z]), [c.x, c.y, -c.z]], n = pts.length, from = pts[n - 2], near = from && this.camera.position.distanceTo(new Vector3(...from)) < p.away, cut = p.f.cut, trail = () => this.line(g, pts, pts.map((_, i) => (i / (n - 1)) ** 2 * 0.9), c.chosen ? 2.6 : c.y > 7.5 ? 2.2 : 1.3, c.chosen ? 1 : 0.62 + 0.3 * this.dark, c.chosen ? "70,161,255" : "255,255,255");
       // A trail that comes towards you starts at the tail, in front of the plane; any other starts behind it.
@@ -207,12 +210,15 @@ export class SoftWorld extends Stand {
       const { f } = p, c = f.cut; if (!f.of || p.behind) continue; const fine = moving ? 2 : f.spec.chosen && this.near > 0.5 ? 8 : 4;
       if (c && c.light === key && c.fine >= fine && c.way.angleTo(p.way) < (moving ? 0.02 : 0.004) && Math.abs(c.px / p.px - 1) < (moving ? 0.06 : 0.01) && Math.hypot(c.spot.x - p.at.x, c.spot.y - p.at.y) < (air.cover > 0.08 ? (moving ? 30 : 6) : 200)) continue;
       // The part of the screen it is in, a little larger than the plane.
-      const r = (p.px / f.length) * f.of.reach * 0.58 + 4, x0 = Math.floor(Math.max(0, (p.at.x - r) * d)), x1 = Math.ceil(Math.min(W, (p.at.x + r) * d)), y0 = Math.floor(Math.max(0, (p.at.y - r) * d)), y1 = Math.ceil(Math.min(H, (p.at.y + r) * d)), w = x1 - x0, h = y1 - y0; if (w < 2 || h < 2) { f.cut = null; continue; }
+      const r = (p.px / f.length) * f.of.reach * 0.58 + 4, x0 = Math.floor(Math.max(0, (p.at.x - r) * d)), x1 = Math.ceil(Math.min(W, (p.at.x + r) * d)), y0 = Math.floor(Math.max(0, (p.at.y - r) * d)), y1 = Math.ceil(Math.min(H, (p.at.y + r) * d)), out = x1 - x0 < 2 || y1 - y0 < 2, w = out ? 1 : x1 - x0, h = out ? 1 : y1 - y0;
       const m = new Matrix4().set(W / w, 0, 0, (W - 2 * x0) / w - 1, 0, H / h, 0, 1 - (H - 2 * y0) / h, 0, 0, 1, 0, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse), u = this.shadeAt(f.spec, this.sunAt), across = p.k * 88, turn = this.turnOf(f.spec).y; let shade: PlaneJob["shade"] = null;
       if (day > 0.05 && p.under) {
-        const at = [-0.5, 0.5].flatMap((a) => [-0.5, 0.5].map((b) => this.spot(u.x + (a * Math.cos(turn) + b * Math.sin(turn)) * across, -(u.z + (-a * Math.sin(turn) + b * Math.cos(turn)) * across), 0.05)));
-        if (at.every((q) => q)) { const X = at.map((q) => q!.x * d), Y = at.map((q) => q!.y * d), a0 = Math.max(0, Math.min(...X)), a1 = Math.min(W, Math.max(...X)), b0 = Math.max(0, Math.min(...Y)), b1 = Math.min(H, Math.max(...Y)), coarse = Math.max(1, Math.sqrt(((a1 - a0) * (b1 - b0)) / 20_000)); if (a1 > a0 + 1 && b1 > b0 + 1) shade = { box: { x: Math.floor(a0 / coarse), y: Math.floor(b0 / coarse), w: Math.ceil((a1 - a0) / coarse) + 1, h: Math.ceil((b1 - b0) / coarse) + 1 }, coarse, x: u.x, z: u.z, turn, across, soft: Math.min(4, 1 + f.spec.y * 0.28), dark: 0.46 * day }; }
+        // Only as much of the ground as the plane's outline covers, with its soft edge. Where part of that is behind the eye, all of the screen.
+        const soft = Math.min(4, 1 + f.spec.y * 0.28), e = Math.min(0.5, (f.of.reach * 0.6) / 88 + (3 * 2 ** soft) / 256) * across, at = [-e, e].flatMap((a) => [-e, e].map((b) => this.spot(u.x + a * Math.cos(turn) + b * Math.sin(turn), -(u.z - a * Math.sin(turn) + b * Math.cos(turn)), 0.05))), whole = at.some((q) => !q), X = at.map((q) => (q?.x ?? 0) * d), Y = at.map((q) => (q?.y ?? 0) * d);
+        const a0 = whole ? 0 : Math.max(0, Math.min(...X)), a1 = whole ? W : Math.min(W, Math.max(...X)), b0 = whole ? 0 : Math.max(0, Math.min(...Y)), b1 = whole ? H : Math.min(H, Math.max(...Y)), coarse = Math.max(1, Math.sqrt(((a1 - a0) * (b1 - b0)) / 20_000));
+        if (a1 > a0 + 1 && b1 > b0 + 1) shade = { box: { x: Math.floor(a0 / coarse), y: Math.floor(b0 / coarse), w: Math.ceil((a1 - a0) / coarse) + 1, h: Math.ceil((b1 - b0) / coarse) + 1 }, coarse, x: u.x, z: u.z, turn, across, soft, dark: 0.46 * day };
       }
+      if (out && !shade) { f.cut = null; continue; }
       list.push({ id: f.spec.id, model: f.model!, place: new Float32Array(p.place.elements), camera: new Float32Array(m.elements), eye: cam.position.toArray(), light, livery: new Color(f.spec.accent).toArray() as V3, box: { x: x0, y: y0, w, h }, finish: fine, away: air.cover > 0.08 && (f.spec.y < 3.6 || cam.position.y < 3.6) ? p.away : 0, lamps: f.of.lamps, shade });
       this.waiting.set(f.spec.id, { at: p.at, px: p.px, way: p.way, light: key, fine, under: p.under, box: { x: x0, y: y0, w, h }, shade, dpr: d });
     }

@@ -132,10 +132,11 @@ export class Painter {
   private rough(x: number, y: number): number { const n = PLAN * 4, i = Math.max(0, Math.min(n - 2, x * (4 / SQUARE) - 0.5)), j = Math.max(0, Math.min(n - 2, y * (4 / SQUARE) - 0.5)), p = i | 0, q = j | 0, f = i - p, g = j - q, o = q * n + p, r = this.raw; return (r[o]! * (1 - f) + r[o + 1]! * f) * (1 - g) + (r[o + n]! * (1 - f) + r[o + n + 1]! * f) * g; }
   /** How far along a ray the ground is, or 0 for none. */
   private reach(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number): number {
-    if (dy > -1e-5) return 0; const end = -ey / dy, most = this.most; if (most < 0.02) return end;
-    let t = Math.max(0, (most - ey) / dy), n = Math.ceil((Math.sqrt(dx * dx + dz * dz) * (end - t)) / 1.2); if (n > 28) n = 28; const step = (end - t) / n; let over = ey + t * dy - this.height(ex + t * dx, ez + t * dz);
-    for (let i = 0; i < n; i++) {
-      const u = t + step, now = ey + u * dy - this.height(ex + u * dx, ez + u * dz); if (now > 0) { t = u; over = now; continue; }
+    const most = this.most, flat = Math.sqrt(dx * dx + dz * dz), end = dy < -1e-5 ? -ey / dy : 0; if (most < 0.02) return end;
+    // Hills stand up from the land, so a ray is followed through the air between the highest of them and the sea.
+    let t = ey > most ? (dy < -1e-5 ? (most - ey) / dy : 1e9) : 0; const last = Math.min(end || 1e9, 260 / (flat || 1)); if (t >= last) return end; let over = ey + t * dy - this.height(ex + t * dx, ez + t * dz);
+    for (let n = 0; n < 260 && t < last; n++) {
+      const u = Math.min(last, t + Math.max(0.5, t * 0.012) / (flat + 0.05)), now = ey + u * dy - this.height(ex + u * dx, ez + u * dz); if (now > 0) { if (ey + u * dy > most && dy >= 0) return 0; t = u; over = now; continue; }
       let a = t, b = u, fa = over, fb = now; for (let k = 0; k < 2; k++) { const m = a + ((b - a) * fa) / (fa - fb || 1), f = ey + m * dy - this.height(ex + m * dx, ez + m * dz); if (f > 0) { a = m; fa = f; } else { b = m; fb = f; } } return a + ((b - a) * fa) / (fa - fb || 1);
     }
     return end;
