@@ -9,7 +9,7 @@ import { airports } from "../core/airports";
 import { changeSettings, settings, type MapStyle } from "../store/settings";
 import { useStore } from "../store/store";
 import { loadNames, startMap } from "./basemap";
-import { CLOSEST_PLAIN, Earth } from "./earth";
+import { CLOSEST_PLAIN, globeFor, type Globe } from "./earth";
 import * as flat from "./flat";
 import { land, loadLand } from "./land";
 import * as round from "./logic";
@@ -74,7 +74,7 @@ interface Live {
   frame: number; globeStale: boolean; moving: boolean; settle: ReturnType<typeof setTimeout> | undefined;
   flight: { from: Camera; to: Camera; start: number; time: number } | null;
   /** The person has moved the map, so new data no longer moves it. */
-  touched: boolean; framedFor: string; focus: string | undefined; flat: boolean; earth: Earth | null; me: Me | null; /** The outlines have come, or won't. */ tried: boolean;
+  touched: boolean; framedFor: string; focus: string | undefined; flat: boolean; earth: Globe | null; /** The camera of the satellite picture on show: the software globe's comes a moment after the map has moved on. */ shown: Camera | null; me: Me | null; /** The outlines have come, or won't. */ tried: boolean;
   /** Turning by itself: when it last moved, and how long the last frames took. */
   spin: boolean; spunAt: number; slow: number; /** It has faced its first side, so it stays where it has turned to. */ faced: boolean;
   /** Draw now, however soon after the last frame. */ now: boolean; wait: ReturnType<typeof setTimeout> | undefined; /** How often the person has taken hold of the map. */ holds: number;
@@ -95,7 +95,7 @@ export function RouteMap(p: Props): ReactElement {
   cur.current = { p, insets, scheme, calm, detailed, satellite, alone };
   const live = useRef<Live>({
     cam: null, size: { w: 0, h: 0 }, look: null, painted: { lines: [], planes: [] }, frame: 0, globeStale: true, moving: false, settle: undefined, flight: null,
-    touched: false, framedFor: "", focus: undefined, flat: detailed, earth: null, me: where.get().me, tried: false, spin: false, spunAt: 0, slow: 0, faced: false, now: false, wait: undefined, holds: 0, solid: null, solidFor: undefined, rain: null, rainAt: 0, pointers: new Map(), travelled: 0, lastTap: { t: 0, x: 0, y: 0 },
+    touched: false, framedFor: "", focus: undefined, flat: detailed, earth: null, shown: null, me: where.get().me, tried: false, spin: false, spunAt: 0, slow: 0, faced: false, now: false, wait: undefined, holds: 0, solid: null, solidFor: undefined, rain: null, rainAt: 0, pointers: new Map(), travelled: 0, lastTap: { t: 0, x: 0, y: 0 },
   });
 
   const middle = useCallback(() => { const f = frame(live.current.size, cur.current.insets); return { x: f.x + f.w / 2, y: f.y + f.h / 2 }; }, []);
@@ -136,11 +136,15 @@ export function RouteMap(p: Props): ReactElement {
       s.globeStale = false;
       if (s.flat) paintFlat(under, v, cur.current.p.routes, now(), () => { s.globeStale = true; s.frame ||= requestAnimationFrame(paint); });
       else if (cur.current.satellite) {
-        const busy = s.moving || s.spin;
-        s.earth?.draw(s.size, Math.min(3, window.devicePixelRatio || 1), m.x, m.y, s.cam, now(), busy);
+        const busy = s.moving || s.spin, before = s.shown;
+        s.shown = s.earth?.draw(s.size, Math.min(3, window.devicePixelRatio || 1), m.x, m.y, s.cam, now(), busy) ?? s.cam;
+        // The picture for this view is still being drawn, and what goes over it waits to move with it.
+        if (busy && s.shown === before && s.shown !== s.cam) { if (s.flight || s.spin) s.frame = requestAnimationFrame(paint); return; }
+        v.cam = s.shown;
         paintOver(under, v, busy ? (land.low ?? land.high) : (land.high ?? land.low), land.names, cur.current.p.routes, !busy);
       } else { paintGlobe(under, v, s.moving ? (land.low ?? land.high) : (land.high ?? land.low), now()); if (land.names && cur.current.p.controls !== false) nameGlobe(under, v, land.names, cur.current.p.routes); }
     }
+    else if (cur.current.satellite) v.cam = s.shown ?? s.cam;
     // Nobody sees an Earth without its land: it fades in once there is something on it.
     el.toggleAttribute("data-wait", !(s.flat || (cur.current.satellite ? s.earth?.ready : land.low || land.high || s.tried)));
     s.painted = paintRoutes(over, v, cur.current.p.routes, cur.current.p.focus, s.solid?.loaded ? s.solidFor : undefined);
@@ -272,8 +276,10 @@ export function RouteMap(p: Props): ReactElement {
     if (satellite && photo.current) {
       const c = photo.current, dpr = Math.min(3, window.devicePixelRatio || 1);
       c.width = Math.round(s.size.w * dpr); c.height = Math.round(s.size.h * dpr);
-      try { s.earth = new Earth(c, again, () => back("The satellite view stopped, so here's the drawn globe.")); s.earth.start().catch(() => back("The satellite pictures couldn't load. Try again when you're online.")); }
-      catch { queueMicrotask(() => back("This browser can't show the satellite view.")); }
+      globeFor(c, again, () => back("The satellite view stopped, so here's the drawn globe."), (earth) => {
+        if (!on) { earth.end(); return; }
+        s.earth = earth; earth.start().catch(() => back("The satellite pictures couldn't load. Try again when you're online."));
+      }, () => back("The satellite view couldn't open. Try again in a moment."));
       loadNames(again);
     }
     if (old !== view) {
@@ -282,7 +288,7 @@ export function RouteMap(p: Props): ReactElement {
     }
     if (!detailed) void loadLand(again).then(() => { live.current.tried = true; again(); });
     else startMap(again).catch(() => back("The detailed map couldn't load. Try again when you're online."));
-    return () => { on = false; s.earth?.end(); s.earth = null; };
+    return () => { on = false; s.earth?.end(); s.earth = s.shown = null; };
   }, [view, detailed, satellite, ask, clamp, framing, paint]);
   // Turning by itself, from the moment nothing is picked until the person does anything.
   useEffect(() => {
