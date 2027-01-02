@@ -14,6 +14,40 @@ A small Cloudflare Worker you can run on your own free Cloudflare account. The a
 - **Email import needs a domain on Cloudflare.** Email Routing only works for a domain whose DNS is on Cloudflare. A `workers.dev` address alone can't receive mail. Without a domain, leave `EMAIL_DOMAIN` empty: sync and flight checks still work.
 - **The free plan has hard limits.** On the free plan nothing is billed: once a daily limit is used up, requests fail until it resets at midnight UTC. A personal setup stays far below the limits (see below).
 
+## Flight lookups
+
+With the secret `AERODATABOX_KEY` set, every app looks flights up through this server (`src/lookup.ts`), and nobody needs a key of their own. Without it, lookups are off: the apps say so and people type in the times on their ticket. No app makes up a flight.
+
+**What it costs.** AeroDataBox counts units: a flight, a plane's day or an airport board is 2, an aircraft 1, a flight's last seven days 6 ([documentation](https://doc.aerodatabox.com), January 2027). One flight that someone follows for its last three days uses about 35 units when the app is opened now and then, and 80 at most if it is open all the time. "Where's my plane" adds up to 33 in the last 8 hours. Answers are shared, so a second person on the same flight costs nothing.
+
+| Plan (seen January 1, 2027) | Units a month | Flights followed a month, at about 60 units each |
+| --- | --- | --- |
+| [API.Market](https://aerodatabox.com/pricing) Pro, $7.50, or RapidAPI Pro, $8 | 5,000 | about 80 |
+| API.Market Pro 2, $15 | 15,000 | about 250 |
+| API.Market Ultra, $37.50, or RapidAPI Ultra, $40 | 50,000 | about 800 |
+
+These plans don't bill for more than you bought: AeroDataBox refuses further calls until the plan renews.
+
+**What keeps it whole.**
+
+- `LOOKUP_UNITS_PER_MONTH` (4800): the cap for everyone together. Units are booked before AeroDataBox is asked, in one statement, so it can't be passed. At 70 percent, boards and past flights stop, so that followed flights go on.
+- `LOOKUP_UNITS_PER_KEY_MONTH` (600), `LOOKUP_UNITS_PER_KEY_DAY` (200) and `LOOKUP_UNITS_PER_IP_DAY` (400): one person's share.
+- A flight is asked for again only when something could have changed: every 2 or 3 days while it is far off, every 3 hours on the day, every 15 minutes around departure and landing, never once it is over.
+- When a limit is reached, people get the last answer with its real age, or the day on which lookups come back.
+- Answers are deleted after 7 days at most, as AeroDataBox's terms ask. They hold no name, key or address of whoever asked.
+
+**Switching it on.**
+
+1. Buy a plan. At RapidAPI: open AeroDataBox, Pricing, and choose Pro. At API.Market: the same, and set `LOOKUP_SHOP = "apimarket"`. Check first that the page still says that calls are refused, not billed, when the units are gone.
+2. Write to AeroDataBox and ask whether one plan may serve all users of a public app through your own server. Their terms read that way, but their questions page doesn't say it. Keep the reply: Apple may ask for it.
+3. Apply migration 0018 and deploy (see "Deploy").
+4. Cloudflare › Workers & Pages › contrail-backend › Settings › Variables and Secrets › Add › Secret, named `AERODATABOX_KEY`, with the key from step 1. Never put the key in a file, a chat or a mail.
+5. In the same place, set `LOOKUP_RESET_DAY` to the day your plan renews, and `LOOKUP_UNITS_PER_MONTH` if you bought a bigger plan (about 95 percent of it).
+6. Open `/v1/info`: it says `"lookup": true`. Look up a real flight in the app.
+7. For the website, set `FLIGHT_SOURCE = "keepsky"` in `web/wrangler.toml`.
+
+To stop all lookups at once, delete the secret.
+
 ## Free plan limits it is built for
 
 Checked against developers.cloudflare.com in December 2026:
@@ -365,6 +399,7 @@ Pick one of these, or neither (then server flight checks stay off and the app wo
 | `DELETE /v1/data` | Deletes everything stored for this key. |
 | `PUT /v1/watch` | The flights to check (up to 30): `fkey` (`UA841\|2030-03-17`), departure and arrival times. |
 | `PUT /v1/provider-key`, `DELETE /v1/provider-key` | Share or remove your AeroDataBox key (needs `KEY_WRAP_SECRET`). |
+| `GET /v1/lookup/flights/{number}/{day}`, `…/history/{number}/{from}/{to}`, `…/plane/{registration}/{day}`, `…/aircraft/{registration}`, `…/board/{airport}/{day}T{hour}` | Flight lookups with the server's own AeroDataBox key (see "Flight lookups"). |
 | `GET /v1/feed?since=<ms>` | Flight statuses that changed since a time. |
 | `PUT /v1/inbox`, `GET /v1/inbox`, `POST /v1/inbox/ack` | Register the email code and public key, fetch sealed email results, and delete them once imported. |
 | `PUT /v1/share/<id>`, `DELETE /v1/share/<id>` | Create or update a live page (`blob`, `arrival` in Unix seconds), or stop it. The bearer token is the page's own write token; the first upload claims the id. |

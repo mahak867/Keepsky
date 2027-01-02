@@ -10,7 +10,7 @@ private let ams = airport("AMS", 52.3086, 4.7639)
 private let rtm = airport("RTM", 51.9569, 4.4372)
 
 private func leg(dep: Date, hours: Double = 1.25) -> Flight {
-    var f = Flight(number: "HY 12", airlineName: "Test", airlineIATA: "HY",
+    var f = Flight(number: "YY 12", airlineName: "Test", airlineIATA: "YY",
                    departure: FlightEndpoint(airport: lhr, scheduled: dep),
                    arrival: FlightEndpoint(airport: ams, scheduled: dep.addingTimeInterval(hours * 3600)))
     f.source = .live

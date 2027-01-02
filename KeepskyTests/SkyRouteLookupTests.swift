@@ -160,7 +160,10 @@ final class SkyRouteLookupTests: XCTestCase {
 
     func testSampleAircraftLookupNamesTheSamplePlane() throws {
         let halcyon = try XCTUnwrap(SkySample.planes(now: now).first { $0.callsign == "HLN481" })
-        XCTAssertEqual(SkyDetailSample.identity(hex: halcyon.id)?.summary, "Airbus A321-211 · Halcyon")
+        let id = try XCTUnwrap(SkyDetailSample.identity(hex: halcyon.id))
+        // "Halcyon" alone could be a person, so the register's owner stays out; the title names the airline by its callsign.
+        XCTAssertEqual(id.summary, "Airbus A321-211")
+        XCTAssertEqual(SkyDetailSample.identity(hex: "a7f001")?.summary, "Boeing 737-8 MAX · Cobalt Air")
     }
 
     func testAircraftLineDropsTheAirlineTheTitleAlreadyNames() {

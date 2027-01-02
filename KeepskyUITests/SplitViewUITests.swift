@@ -24,14 +24,14 @@ final class SplitViewUITests: KeepskyUITestCase {
         waitFor(card("header"), "the featured flight beside the list")
         attachScreenshot("Split view")
 
-        // CB 515 is further down the list: the list is lazy, so its row only exists once it has been scrolled to.
-        let row = element("flight.CB 515")
-        XCTAssertTrue(reveal(row, from: 0.75, to: 0.45, x: 0.15), "CB 515 can't be reached in the list")
+        // ZZ 515 is further down the list: the list is lazy, so its row only exists once it has been scrolled to.
+        let row = element("flight.ZZ 515")
+        XCTAssertTrue(reveal(row, from: 0.75, to: 0.45, x: 0.15), "ZZ 515 can't be reached in the list")
         row.tap()
-        waitFor(app.navigationBars.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "CB 515")).firstMatch,
-                "CB 515 opened beside the list")
-        waitFor(card("rights"), "CB 515's Your rights card")
-        attachScreenshot("Split view: CB 515")
+        waitFor(app.navigationBars.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "ZZ 515")).firstMatch,
+                "ZZ 515 opened beside the list")
+        waitFor(card("rights"), "ZZ 515's Your rights card")
+        attachScreenshot("Split view: ZZ 515")
     }
 
     /// Every sidebar section opens.

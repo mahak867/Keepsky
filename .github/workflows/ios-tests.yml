@@ -35,6 +35,10 @@ on:
         description: Only take the screenshots whose names match this pattern (a bash regex, such as ^sky-); empty takes them all
         type: string
         default: ''
+      store_edition:
+        description: Take the screenshots of the App Store version (no live planes)
+        type: boolean
+        default: false
       store_sizes:
         description: Take the screenshots on an iPhone Pro Max (6.9 inch, a size App Store Connect accepts) instead of an iPhone Pro
         type: boolean
@@ -227,6 +231,8 @@ jobs:
       - name: Capture screens
         env:
           SHOTS: ${{ inputs.shots }}
+          EDITION: ${{ inputs.store_edition && 'store' || '' }}
+          STORE_SIZES: ${{ inputs.store_sizes }}
         run: tools/screenshots.sh "${{ steps.sim.outputs.udid }}" build/Build/Products/Debug-iphonesimulator/Keepsky.app screens
       - name: Report the screenshot size
         run: |

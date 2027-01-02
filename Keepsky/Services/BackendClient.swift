@@ -1,8 +1,9 @@
 import Foundation
 import CryptoKit
 
-// Client for the optional Keepsky backend (a Cloudflare Worker the user deploys themselves, see backend/README.md).
-// Nothing here runs unless a server address is set in Settings › Sync and email import.
+// Client for the Keepsky backend (a Cloudflare Worker, see backend/README.md): the public one the app comes with
+// (AppLinks.publicServer) or someone's own, picked in Settings › Sync and email import. Personal sync runs only after
+// someone turns it on there.
 //
 // Keys: one random 256-bit sync key, kept in the Keychain and shared between your devices by QR code or copy and
 // paste. Everything else is derived from it with HKDF-SHA256 (salt "contrail-sync-v1"):

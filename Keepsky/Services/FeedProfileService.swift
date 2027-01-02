@@ -336,8 +336,8 @@ struct LocalProfileBook {
             String(localized: "Golden hour at the gate."),
         ]
         let scenes: [[Int]] = [[0], [2], [5, 1, 4], [3]] // the sample photos that fit each caption
-        let routes: [(String, String, String)] = [("VL 21", "LHR", "JFK"), ("HY 9", "SFO", "SIN"), ("CB 207", "MAA", "DEL"),
-                                                  ("VL 44", "DEL", "DXB"), ("HY 310", "HND", "SYD"), ("CB 18", "BOM", "MAA")]
+        let routes: [(String, String, String)] = [("XX 21", "LHR", "JFK"), ("YY 9", "SFO", "SIN"), ("ZZ 207", "MAA", "DEL"),
+                                                  ("XX 44", "DEL", "DXB"), ("YY 310", "HND", "SYD"), ("ZZ 18", "BOM", "MAA")]
         let plan: [(String, Int)] = [(meID, 4), (ana, 8), (kenji, 5), (priya, 5), (sam, 2), (mei, 9), (arjun, 3),
                                      (luca, 6), (aisha, 4), (diego, 3), (grace, 6), (nora, 3)]
         let day = DateFormatter()

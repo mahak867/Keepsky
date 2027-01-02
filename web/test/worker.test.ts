@@ -26,6 +26,14 @@ describe("the web Worker", () => {
     for (const [path, init] of [["/v1/social/me", { headers: { origin: "https://evil.example" } }], ["/v1/social/me", { headers: { "sec-fetch-site": "cross-site" } }], ["/v1/social/me", { method: "DELETE" }], ["/session", { method: "POST", headers: { origin: "null" } }]] as const) expect((await w.send(path, init as never)).status).toBe(403);
     expect(w.seen).toHaveLength(0);
   });
+  it("lets the phone apps in with the key they carry, and nothing that looks like a browser or has no key", async () => {
+    const w = setup(), app = { authorization: `Bearer ${"b".repeat(64)}` };
+    expect((await w.send("/v1/social/me", { method: "DELETE", headers: app })).status).toBe(200);
+    expect(w.seen[0]!.headers.get("authorization")).toBe(app.authorization); expect(w.seen[0]!.method).toBe("DELETE");
+    for (const headers of [{ ...app, origin: "https://evil.example" }, { ...app, "sec-fetch-site": "cross-site" }, { authorization: "Bearer guess" }, { cookie: `__Host-contrail=${KEY}` }]) expect((await w.send("/v1/social/me", { method: "DELETE", headers })).status).toBe(403);
+    for (const p of ["/v1/mod/review", "/v1/jobs/lease", "/session", "/v1/pay/stripe"]) expect((await w.send(p, { method: "POST", headers: app })).status, p).toBeGreaterThan(402);
+    expect(w.seen).toHaveLength(1);
+  });
   it("keeps the moderator's, helper's and payment routes out of the browser", async () => { const w = setup(); for (const p of ["/v1/mod/queue", "/v1/jobs/lease", "/v1/pay/stripe"]) expect((await w.send(p)).status).toBe(404); expect(w.seen).toHaveLength(0); });
   it("lets the owner's view reach its four moderation routes with the key it was given, and nothing more", async () => {
     const own = { authorization: "Bearer owner-key" }, cookie = `__Host-contrail=${KEY}`;
@@ -66,6 +74,16 @@ describe("the web Worker", () => {
     const w = setup(); expect(await (await w.send("/data/live/config")).json()).toEqual({ flights: null, planes: null, weather: null }); expect((await w.send("/data/live/flights?number=AI302&day=2026-12-24")).status).toBe(501); expect((await w.send("/data/live/planes?lat=1&lon=1")).status).toBe(501);
     const on = setup({ FLIGHT_SOURCE: "aerodatabox" }), mine = { headers: { cookie: `__Host-contrail=${KEY}` } };
     expect(await (await on.send("/data/live/config")).json()).toMatchObject({ flights: { name: "AeroDataBox", needsKey: true } }); expect((await on.send("/data/live/flights?number=AI302&day=2026-12-24", mine)).status).toBe(401); expect((await on.send("/data/live/flights?number=../x&day=2026-12-24", mine)).status).toBe(400);
+  });
+  it("looks flights up through the server when told to, and passes on how old the answer is and why there is none", async () => {
+    const q = "/data/live/flights?number=XX12&day=2027-02-03", mine = { headers: { cookie: `__Host-contrail=${KEY}` } }, on = (status: number, body: object) => setup({ FLIGHT_SOURCE: "keepsky" }, () => new Response(JSON.stringify(body), { status }));
+    const w = on(200, { source: "AeroDataBox", fetchedAt: 1_800_000_000, data: [{ number: "XX 12" }] });
+    expect(await (await w.send("/data/live/config")).json()).toMatchObject({ flights: { name: "AeroDataBox", needsKey: false } });
+    expect((await w.send(q)).status).toBe(401); expect(await (await w.send(q, mine)).json()).toEqual({ source: "aerodatabox", items: [{ number: "XX 12" }], fetchedAt: 1_800_000_000 });
+    expect([w.seen.length, new URL(w.seen[0]!.url).pathname, w.seen[0]!.headers.get("authorization")]).toEqual([1, "/v1/lookup/flights/XX12/2027-02-03", `Bearer ${KEY}`]);
+    for (const [status, error, told, says] of [[404, "not_found", 404, "not_found"], [403, "lookup_month_limit", 503, "used_up"], [403, "lookup_person_limit", 503, "used_up"], [501, "lookup_off", 501, "off"], [503, "lookup_busy", 503, "busy"]] as const) {
+      const r = await on(status, { error }).send(q, mine); expect([r.status, await r.json()], error).toEqual([told, { error: says }]);
+    }
   });
   it("never spends the shared key on a script, or without a limit", async () => {
     const q = "/data/live/flights?number=AI302&day=2026-12-24", mine = { headers: { cookie: `__Host-contrail=${KEY}`, "cf-connecting-ip": "203.0.113.9" } }, asked: string[] = [];

@@ -193,7 +193,7 @@ enum MacSchedule {
     /// How often the menu bar app checks the sync server.
     static let syncInterval: TimeInterval = 5 * 60
 
-    /// A flight added on this Mac is looked up again with your own AeroDataBox key only when it matters, to spare the
+    /// A flight added on this Mac is looked up again only when it matters, to spare the
     /// free monthly quota: within 12 hours of departure or in the air, every 15 minutes (5 in the last hour and in the air).
     static func needsProviderRefresh(_ f: Flight, now: Date) -> Bool {
         guard f.source == .live else { return false }

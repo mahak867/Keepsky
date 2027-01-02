@@ -121,7 +121,8 @@ MAC_REUSED_SOURCES = ["Keepsky/Data/Networking.swift", "Keepsky/Data/HTTPCache.s
                       "Keepsky/Data/AirportDatabase.swift", "Keepsky/Services/PlaneDay.swift",
                       "Keepsky/Services/Provenance.swift", "Keepsky/Views/CabinWindow.swift",
                       "Keepsky/Views/KeepsakePass.swift", "Keepsky/Views/PlaneStage.swift",
-                      "Keepsky/Services/SkyTownLights.swift"]
+                      "Keepsky/Services/SkyTownLights.swift",
+                      "Keepsky/App/AppLinks.swift"]
 PLANES = ["B789", "A21N", "A321", "B739", "A359", "B77W", "B38M", "E75L"]
 MAC_REUSED_RESOURCES = ["Keepsky/Resources/airports.json", "Keepsky/Localizable.xcstrings", "Keepsky/Window.xcassets",
                         "Keepsky/Resources/night-lights.pack",

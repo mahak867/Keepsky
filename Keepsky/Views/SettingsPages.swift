@@ -77,9 +77,14 @@ struct AlertsSettingsView: View {
     private var scheduleSection: some View {
         Section {
             Toggle("Schedule changes", isOn: $model.settings.alertScheduleChanges)
-            Toggle("Holding and go-arounds", isOn: $model.settings.alertArrivalPatterns)
+            // Needs the live track, so the App Store version has neither.
+            if LivePlanes.allowed { Toggle("Holding and go-arounds", isOn: $model.settings.alertArrivalPatterns) }
         } header: { Text("Alerts: schedule and arrival").accessibilityAddTraits(.isHeader) } footer: {
-            Text("Schedule changes: the airline moves your flight's time, number or airports, checked up to 120 days ahead with your own data key. Holding and go-arounds: the flight's ADS-B track shows it circling, climbing away from a low approach or flying well below cruise speed near the arrival.")
+            if LivePlanes.allowed {
+                Text("Schedule changes: the airline moves your flight's time, number or airports, checked up to 120 days ahead. Holding and go-arounds: the flight's ADS-B track shows it circling, climbing away from a low approach or flying well below cruise speed near the arrival.")
+            } else {
+                Text("Schedule changes: the airline moves your flight's time, number or airports, checked up to 120 days ahead.")
+            }
         }
     }
 
@@ -125,72 +130,39 @@ struct AlertsSettingsView: View {
 
 struct FlightDataSettingsView: View {
     @EnvironmentObject var model: AppModel
-    @State private var key = ""
-    @State private var keySaved = false
-    @State private var notamID = ""
-    @State private var notamSecret = ""
-    @State private var notamSaved = false
-
-    private var hasKey: Bool { model.apiKey?.isEmpty == false }
 
     var body: some View {
         Form {
-            keySection
+            flightSection
             Section {
                 Toggle("Airport weather", isOn: $model.settings.useWeather)
                 Toggle("US airport delays from the FAA", isOn: $model.settings.useFAA)
             } header: { Text("Airports").accessibilityAddTraits(.isHeader) } footer: {
                 Text("Weather adds each airport's forecast (METAR and TAF) to your flights. The FAA flags ground stops and delay programs at US airports.")
             }
-            liveSection
-            Section {
+            if LivePlanes.allowed { liveSection }
+            if LivePlanes.allowed { Section {
                 Toggle(String(localized: "Look up aircraft"), isOn: $model.settings.skyRouteLookup)
             } header: { Text(String(localized: "Plane details")).accessibilityAddTraits(.isHeader) } footer: {
                 Text(String(localized: "When you open a plane in What's that plane? that isn't on a flight in Keepsky, Keepsky asks adsbdb, a free community database, for its maker, model and owner. Only its transponder address is sent. Routes aren't looked up, so a plane on no flight in Keepsky shows its route as not known."))
-            }
-            notamSection
+            } }
         }
         .readableList(background: Color(.systemGroupedBackground))
         .accessibilityIdentifier("settings.flightDataPage")
         .navigationTitle("Flight data")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            key = model.apiKey ?? ""
-            notamID = model.notamClientID ?? ""
-            notamSecret = model.notamClientSecret ?? ""
-        }
     }
 
-    /// The flight-data key. The demo switch only shows once a key is saved: without one, Keepsky runs on demo data
-    /// whatever the switch says, so it would be a switch that does nothing.
-    private var keySection: some View {
+    private var flightSection: some View {
         Section {
             LabeledContent {
-                if model.provider.isDemo { DemoBadge() } else { Text(model.provider.displayName) }
+                if model.provider.isDemo { DemoBadge() } else { Text(SettingsSummary.flightDataValue(live: model.looksUpForReal)) }
             } label: {
                 Text("Flight times")
             }
             .accessibilityElement(children: .combine)
-            SecureField("AeroDataBox API key", text: $key)
-                .textInputAutocapitalization(.never).autocorrectionDisabled()
-                .submitLabel(.done)
-            Button(keySaved ? String(localized: "Saved") : String(localized: "Save key")) {
-                model.apiKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !key.isEmpty { model.settings.useDemoData = false }
-                keySaved = true
-                Task { await model.refreshAll(force: true) }
-            }
-            .disabled(key.isEmpty)
-            .sensoryFeedback(.success, trigger: keySaved)
-            if hasKey {
-                Toggle("Use demo data", isOn: $model.settings.useDemoData)
-            }
-            Link("Get a free key from AeroDataBox", destination: URL(string: "https://rapidapi.com/aedbx-aedbx/api/aerodatabox")!)
-                .accessibilityHint("Opens the AeroDataBox page in your browser")
         } header: { Text("Flight data").accessibilityAddTraits(.isHeader) } footer: {
-            Text(hasKey
-                 ? String(localized: "A key is stored in your Keychain. Data now comes from \(model.provider.displayName).")
-                 : String(localized: "Without a key, Keepsky runs on simulated flights so you can try everything. The free AeroDataBox tier covers a few hundred lookups a month."))
+            Text(SettingsSummary.flightDataFooter(live: model.looksUpForReal, providerName: model.provider.displayName))
         }
     }
 
@@ -204,29 +176,6 @@ struct FlightDataSettingsView: View {
                 .accessibilityHint("Opens the adsb.fi website in your browser")
         } header: { Text("Live positions").accessibilityAddTraits(.isHeader) } footer: {
             Text("Keepsky asks adsb.fi first, then adsb.lol, then OpenSky, and keeps the freshest fix. adsb.fi shares its community receivers' data free for personal, non-commercial use. adsb.lol is off unless you switch it on, because its terms for apps like this aren't confirmed yet. Fixes for your flights and friends' shared flights are kept on this device as a track for 30 days, or for good for flights in your Passport.")
-        }
-    }
-
-    private var notamSection: some View {
-        Section {
-            TextField("FAA NOTAM client ID", text: $notamID)
-                .textInputAutocapitalization(.never).autocorrectionDisabled()
-                .submitLabel(.done)
-            SecureField("FAA NOTAM client secret", text: $notamSecret)
-                .textInputAutocapitalization(.never).autocorrectionDisabled()
-                .submitLabel(.done)
-            Button(notamSaved ? String(localized: "Saved") : String(localized: "Save NOTAM keys")) {
-                model.notamClientID = notamID.trimmingCharacters(in: .whitespacesAndNewlines)
-                model.notamClientSecret = notamSecret.trimmingCharacters(in: .whitespacesAndNewlines)
-                notamSaved = true
-                Task { await model.refreshAll(force: true) }
-            }
-            .disabled(notamID.isEmpty != notamSecret.isEmpty)
-            .sensoryFeedback(.success, trigger: notamSaved)
-            Link("Get free FAA API keys", destination: URL(string: "https://api.faa.gov")!)
-                .accessibilityHint("Opens the FAA API portal in your browser")
-        } header: { Text("Airport notices (NOTAMs)").accessibilityAddTraits(.isHeader) } footer: {
-            Text(model.hasNOTAMCredentials ? String(localized: "Your FAA keys are stored in your Keychain. Runway closures, landing-aid outages and other notices that matter appear in plain words under Airport conditions.") : String(localized: "Optional. With your own free FAA NOTAM API keys, Keepsky shows runway closures, landing-aid outages and other notices that matter in plain words under Airport conditions. Without keys, no notices are requested."))
         }
     }
 }

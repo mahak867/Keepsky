@@ -9,8 +9,8 @@ private let SIN = airport("SIN", 1.3644, 103.9915)
 private let SYD = airport("SYD", -33.9399, 151.1753)
 private let t0 = Date(timeIntervalSince1970: 1_790_000_000)
 
-private func flight(dep: Date = t0, hours: Double = 7.5, number: String = "CB 907") -> Flight {
-    Flight(number: number, airlineName: "Test", airlineIATA: "CB",
+private func flight(dep: Date = t0, hours: Double = 7.5, number: String = "ZZ 907") -> Flight {
+    Flight(number: number, airlineName: "Test", airlineIATA: "ZZ",
            departure: FlightEndpoint(airport: SIN, scheduled: dep),
            arrival: FlightEndpoint(airport: SYD, scheduled: dep.addingTimeInterval(hours * 3600)))
 }
@@ -151,16 +151,16 @@ final class FlightReplayTests: XCTestCase {
     }
 
     func testReplayableFlightsAreOwnDepartedFlightsWithTracksNewestFirst() {
-        let old = flight(dep: t0.addingTimeInterval(-40 * 3600), number: "CB 1")
-        let recent = flight(dep: t0.addingTimeInterval(-12 * 3600), number: "CB 2")
-        var friend = flight(dep: t0.addingTimeInterval(-12 * 3600), number: "CB 3")
+        let old = flight(dep: t0.addingTimeInterval(-40 * 3600), number: "ZZ 1")
+        let recent = flight(dep: t0.addingTimeInterval(-12 * 3600), number: "ZZ 2")
+        var friend = flight(dep: t0.addingTimeInterval(-12 * 3600), number: "ZZ 3")
         friend.friendName = "Sam"
-        let future = flight(dep: t0.addingTimeInterval(5 * 3600), number: "CB 4")
-        let untracked = flight(dep: t0.addingTimeInterval(-20 * 3600), number: "CB 5")
+        let future = flight(dep: t0.addingTimeInterval(5 * 3600), number: "ZZ 4")
+        let untracked = flight(dep: t0.addingTimeInterval(-20 * 3600), number: "ZZ 5")
         let track = FlightTrack(points: shortTrack())
         let tracks = [old.id: track, recent.id: track, friend.id: track, future.id: track]
         let list = FlightReplay.replayableFlights([old, friend, future, untracked, recent], tracks: tracks, now: t0)
-        XCTAssertEqual(list.map(\.number), ["CB 2", "CB 1"])
+        XCTAssertEqual(list.map(\.number), ["ZZ 2", "ZZ 1"])
     }
 
     // MARK: Playback

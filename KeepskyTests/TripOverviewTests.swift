@@ -6,7 +6,7 @@ private func tripAirport(_ code: String) -> AirportRef {
 }
 
 private func tripFlight(_ from: String, _ to: String, dep: Date, hours: Double = 2, friend: String? = nil) -> Flight {
-    var f = Flight(number: "CT 1", airlineName: "Test", airlineIATA: "CT",
+    var f = Flight(number: "X0 1", airlineName: "Test", airlineIATA: "X0",
                    departure: FlightEndpoint(airport: tripAirport(from), scheduled: dep),
                    arrival: FlightEndpoint(airport: tripAirport(to), scheduled: dep.addingTimeInterval(hours * 3600)))
     f.friendName = friend

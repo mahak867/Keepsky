@@ -210,41 +210,41 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keepsky usa tu ubicación para calcular cuándo salir hacia el aeropuerto y mostrar los aviones que pasan sobre ti."
+            "value" : "Keepsky usa tu ubicación para calcular cuándo salir hacia el aeropuerto. Mientras la vista del cielo está abierta, se envía a adsb.fi para encontrar los aviones cercanos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keepsky utilise votre position pour calculer l'heure à laquelle partir pour l'aéroport et montrer les avions qui volent au-dessus de vous."
+            "value" : "Keepsky utilise votre position pour calculer quand partir pour l'aéroport. Tant que la vue du ciel est ouverte, elle est envoyée à adsb.fi pour trouver les avions proches de vous."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keepsky verwendet Ihren Standort, um zu berechnen, wann Sie zum Flughafen aufbrechen sollten, und um die Flugzeuge über Ihnen zu zeigen."
+            "value" : "Keepsky nutzt deinen Standort, um auszurechnen, wann du zum Flughafen losmusst. Solange die Himmelsansicht offen ist, wird er an adsb.fi gesendet, um Flugzeuge in deiner Nähe zu finden."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keepskyは位置情報を使って、空港へ出発するタイミングを算出し、頭上を飛ぶ飛行機を表示します。"
+            "value" : "Keepskyは、空港へ出発する時刻を計算するために位置情報を使います。空のビューを開いている間は、近くの飛行機を探すためadsb.fiに送られます。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keepsky आपके स्थान का उपयोग यह निकालने के लिए करता है कि हवाई अड्डे के लिए कब निकलना है, और आपके ऊपर से उड़ते विमान दिखाने के लिए।"
+            "value" : "Keepsky आपकी लोकेशन से पता करता है कि एयरपोर्ट के लिए कब निकलना है। आसमान वाला व्यू खुला रहने पर इसे आपके पास के विमान खोजने के लिए adsb.fi को भेजा जाता है।"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keepsky 使用你的位置来计算何时出发前往机场，并显示从你头顶飞过的飞机。"
+            "value" : "Keepsky 使用你的位置来计算何时出发去机场。天空视图打开时，位置会发送给 adsb.fi 以查找你附近的飞机。"
           }
         }
       },
-      "comment" : "English: Keepsky uses your location to work out when to leave for the airport and to show the planes flying over you."
+      "comment" : "English: Keepsky uses your location to work out when to leave for the airport. While the sky view is open, it is sent to adsb.fi to find the planes near you."
     },
     "NSPhotoLibraryUsageDescription" : {
       "localizations" : {

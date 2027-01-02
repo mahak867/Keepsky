@@ -14,6 +14,16 @@ async function signUp(page: Page, who: string): Promise<void> {
   await expect(page.getByText(who)).toBeVisible();
 }
 
+test("a phone app makes and deletes its account at this address, with the key it carries", async ({ request }) => {
+  // What the iPhone app sends: no Origin, no cookie, its own key. Without a key, or from another website, nothing gets in.
+  const key = Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, "0")).join(""), headers = { authorization: `Bearer ${key}`, "user-agent": "Keepsky-iOS/1.0" }, who = name();
+  const made = await request.put("/v1/social/me", { headers, data: { displayName: who } }); expect(made.ok(), `${made.status()}`).toBe(true);
+  expect(await (await request.get("/v1/social/me", { headers })).text()).toContain(who);
+  expect((await request.put("/v1/social/me", { headers: { "user-agent": "Keepsky-iOS/1.0" }, data: { displayName: who } })).status()).toBe(403);
+  expect((await request.put("/v1/social/me", { headers: { ...headers, origin: "https://example.com" }, data: { displayName: who } })).status()).toBe(403);
+  expect((await request.delete("/v1/social/me", { headers })).ok()).toBe(true);
+});
+
 test("posts a photo and someone else likes and comments on it", async ({ page, browser }) => {
   const who = name(), words = `Sunrise over the wing ${Date.now()}`;
   await signUp(page, who);
@@ -40,7 +50,7 @@ test("posts a photo and someone else likes and comments on it", async ({ page, b
   await expect(card).toBeVisible();
   // The photo really loads, from this site's own address.
   await expect.poll(() => card.locator("img").last().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
-  await other.evaluate(() => { const s = JSON.parse(localStorage.getItem("contrail.settings") ?? "{}"); localStorage.setItem("contrail.settings", JSON.stringify({ ...s, feedRules: 1 })); });
+  await other.evaluate(() => { const s = JSON.parse(localStorage.getItem("contrail.settings") ?? "{}"); localStorage.setItem("contrail.settings", JSON.stringify({ ...s, feedRules: 2 })); });
   await other.reload();
   await other.getByRole("radio", { name: "Everyone" }).click();
   await card.getByRole("button", { name: /like/i }).first().click();
@@ -163,7 +173,7 @@ test("two people connect with a link, compare after both say yes, and stop", asy
 });
 
 test("pages ask Cloudflare not to add anything to them, and other files keep their own caching", async ({ request }) => {
-  for (const path of ["/", "/early-access", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
+  for (const path of ["/", "/early-access", "/privacy", "/support", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
     expect((await request.get(path)).headers()["cache-control"], path).toBe("public, max-age=0, must-revalidate, no-transform");
   for (const path of ["/owner", "/early-access-list"]) expect((await request.get(path)).headers()["cache-control"], path).toBe("no-store, no-transform");
   const script = (await (await request.get("/")).text()).match(/\/assets\/[^"]+\.js/)![0];

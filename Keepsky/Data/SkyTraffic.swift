@@ -153,7 +153,7 @@ enum SkySample {
     }
 
     /// The first sample plane is drawn as one of your own flights, so the route line shows.
-    static let route = SkyRoute(from: "SFO", to: "NRT", flightNumber: "VL 12", friendName: nil)
+    static let route = SkyRoute(from: "SFO", to: "NRT", flightNumber: "XX 12", friendName: nil)
 
     static func sightings(now: Date) -> [SkySighting] {
         var s = SkyGeometry.overhead(planes(now: now), from: observer, now: now)

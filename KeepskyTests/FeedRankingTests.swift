@@ -9,7 +9,7 @@ private func rankPost(_ id: String, _ author: String, hoursAgo: Double, likes: I
                       from: String? = nil, to: String? = nil, aircraft: String? = nil, now: Date) -> FeedPost {
     var flight: FeedFlightTag?
     if let from, let to {
-        flight = FeedFlightTag(number: "VL 1", from: from, to: to, date: "2026-12-20", aircraft: aircraft)
+        flight = FeedFlightTag(number: "XX 1", from: from, to: to, date: "2026-12-20", aircraft: aircraft)
     }
     let created = now.addingTimeInterval(-hoursAgo * 3600).timeIntervalSince1970 * 1000
     return FeedPost(id: id, author: FeedAuthor(id: author, displayName: author), caption: "", flight: flight, photo: nil,

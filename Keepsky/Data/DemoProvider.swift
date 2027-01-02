@@ -18,6 +18,15 @@ struct DemoProvider: FlightDataProvider {
         return h
     }
 
+    /// The invented airlines fly under codes that no airline holds: IATA's own code search finds nobody for XX, YY, ZZ
+    /// and X0 (December 2026). They used to be codes that real airlines have. A sample flight's gates, plane and
+    /// inbound flight are still made from its number under the old code, so the trips look the way they always have.
+    private static let seedCodes = ["XX": "VL", "YY": "HY", "ZZ": "CB", "X0": "CT"]
+
+    private static func numberHash(_ s: String) -> UInt64 {
+        hash((seedCodes[String(s.prefix(2))] ?? String(s.prefix(2))) + s.dropFirst(2))
+    }
+
     private static let db = AirportDatabase.shared
 
     static func make(number: String, airlineName: String, from: String, to: String, departLocal day: DateComponents,
@@ -45,7 +54,7 @@ struct DemoProvider: FlightDataProvider {
         let now = Date()
         if now > depEnd.best { depEnd.actual = depEnd.best; depEnd.runway = depEnd.best.addingTimeInterval(14 * 60) }
         if now > arrEnd.best { arrEnd.actual = arrEnd.best; arrEnd.runway = arrEnd.best.addingTimeInterval(-7 * 60) }
-        let airline = FlightNumber.parse(number)?.airline ?? "CT"
+        let airline = FlightNumber.parse(number)?.airline ?? "X0"
         var f = Flight(number: FlightNumber.display(number), airlineName: airlineName, airlineIATA: airline, departure: depEnd, arrival: arrEnd)
         f.source = .demo
         f.lastUpdated = now
@@ -62,9 +71,9 @@ struct DemoProvider: FlightDataProvider {
 
     func flights(number: String, day: DateComponents) async throws -> [Flight] {
         guard let p = FlightNumber.parse(number) else { throw NetError.notFound }
-        let h = Self.hash(p.airline + p.number)
+        let h = Self.numberHash(p.airline + p.number)
         // The delay changes from day to day, so the on-time record has something to show.
-        let dh = Self.hash(p.airline + p.number + "\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)")
+        let dh = Self.numberHash(p.airline + p.number + "\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)")
         let delay = dh % 3 == 0 ? Int(15 + dh % 50) : Int(dh % 9)
         // A sample trip's number keeps its route and clock time on other days.
         if let sample = Self.sampleFlights().first(where: { FlightNumber.compact($0.number) == p.airline + p.number }) {
@@ -96,7 +105,7 @@ struct DemoProvider: FlightDataProvider {
     }
 
     func inbound(for flight: Flight) async throws -> InboundLeg? {
-        let h = Self.hash(flight.number + "in")
+        let h = Self.numberHash(flight.number + "in")
         let candidates = ["SEA", "DEN", "BOS", "CDG", "AMS", "BKK", "MUC", "DOH", "HYD", "MAA"]
         guard let from = Self.db.airport(candidates[Int(h % UInt64(candidates.count))]), from.code != flight.departure.airport.code else { return nil }
         let turn: Double = flight.aircraft?.isWidebody == true ? 110 : 70
@@ -145,8 +154,8 @@ struct DemoProvider: FlightDataProvider {
         let others = ["LHR", "JFK", "DXB", "SIN", "FRA", "CDG", "ORD", "HND", "SYD", "BOM", "DEL", "AMS", "LAX"]
             .compactMap { Self.db.airport($0) }.filter { $0.code != airport.code }
         var deps: [BoardRow] = [], arrs: [BoardRow] = []
-        // A few airlines, some flights running late and the odd cancellation, so "Board at a glance" has a story.
-        let carriers = [("DM", "Demo Air"), ("DM", "Demo Air"), ("SK", "Skyline"), ("MN", "Monsoon Air")]
+        // A few made-up airlines (no real one holds these codes), some flights running late and the odd cancellation, so "Board at a glance" has a story.
+        let carriers = [("X0", "Demo Air"), ("X0", "Demo Air"), ("XX", "Vela Airlines"), ("YY", "Halcyon")]
         let count = max(14, hours * 6)
         for i in 0..<count {
             let h = Self.hash(airport.code + "\(i)")
@@ -169,7 +178,7 @@ struct DemoProvider: FlightDataProvider {
             for (i, mins) in [95.0, 190, 330].enumerated() {
                 let h = Self.hash(airport.code + code + "\(i)")
                 let own = i == 1
-                deps.append(BoardRow(number: own ? "\(AlternateFlights.airline(of: trip.number)) \(600 + Int(h % 300))" : "DM \(100 + Int(h % 900))",
+                deps.append(BoardRow(number: own ? "\(AlternateFlights.airline(of: trip.number)) \(600 + Int(h % 300))" : "X0 \(100 + Int(h % 900))",
                                      airline: own ? trip.airlineName : "Demo Air", other: dest,
                                      scheduled: from.addingTimeInterval(mins * 60), revised: nil, status: "Expected",
                                      terminal: "\(1 + Int(h % 3))", gate: "\(["A", "B", "C"][Int(h % 3)])\(Int(h % 40))", aircraft: nil))
@@ -187,21 +196,21 @@ struct DemoProvider: FlightDataProvider {
         var out: [Flight] = []
         func add(_ number: String, _ airline: String, _ a: String, _ b: String, _ dep: Date, delay: Int = 0, seat: String? = nil) -> Flight? {
             guard let x = db.airport(a), let y = db.airport(b) else { return nil }
-            var f = make(number: number, airlineName: airline, from: x, to: y, departure: dep, delay: delay, seed: hash(number))
+            var f = make(number: number, airlineName: airline, from: x, to: y, departure: dep, delay: delay, seed: numberHash(number))
             f.seat = seat
             f.cabin = "Economy"
             return f
         }
         // In the air right now.
-        if var f = add("VL 12", "Vela Airlines", "LHR", "JFK", base.addingTimeInterval(-3 * H - 10 * M), delay: 18, seat: "31K") {
+        if var f = add("XX 12", "Vela Airlines", "LHR", "JFK", base.addingTimeInterval(-3 * H - 10 * M), delay: 18, seat: "31K") {
             f.events = [FlightEvent(date: f.departure.scheduled.addingTimeInterval(-2 * H), kind: .delay, message: "Departure moved 18 min later")]
             out.append(f)
         }
         // Boarding soon, with a tight connection after it.
-        if var leg1 = add("HY 431", "Halcyon", "SFO", "ORD", base.addingTimeInterval(55 * M), delay: 25, seat: "14A") {
+        if var leg1 = add("YY 431", "Halcyon", "SFO", "ORD", base.addingTimeInterval(55 * M), delay: 25, seat: "14A") {
             leg1.events = [FlightEvent(date: base.addingTimeInterval(-40 * M), kind: .inboundLate, message: "Your aircraft is arriving 45 min late from Seattle")]
             out.append(leg1)
-            if var leg2 = add("HY 88", "Halcyon", "ORD", "FRA", leg1.arrival.scheduled.addingTimeInterval(95 * M), seat: "22C") {
+            if var leg2 = add("YY 88", "Halcyon", "ORD", "FRA", leg1.arrival.scheduled.addingTimeInterval(95 * M), seat: "22C") {
                 leg2.departure.terminal = "5"; leg2.departure.gate = "M11"
                 leg1.arrival.terminal = "1"; leg1.arrival.gate = "C18"
                 out[out.count - 1] = leg1
@@ -209,7 +218,7 @@ struct DemoProvider: FlightDataProvider {
             }
         }
         // Cancelled at short notice on a domestic Indian route (shows the Your rights card).
-        if var f = add("CB 515", "Cobalt Air", "BLR", "DEL", base.addingTimeInterval(5 * H), seat: "12C") {
+        if var f = add("ZZ 515", "Cobalt Air", "BLR", "DEL", base.addingTimeInterval(5 * H), seat: "12C") {
             f.phase = .cancelled
             f.phaseIsReported = true
             f.departure.revised = nil
@@ -218,19 +227,19 @@ struct DemoProvider: FlightDataProvider {
             out.append(f)
         }
         // Long delay inside Europe.
-        if var f = add("HY 702", "Halcyon", "AMS", "BCN", base.addingTimeInterval(2 * H), delay: 205, seat: "8F") {
+        if var f = add("YY 702", "Halcyon", "AMS", "BCN", base.addingTimeInterval(2 * H), delay: 205, seat: "8F") {
             f.events = [FlightEvent(date: base.addingTimeInterval(-30 * M), kind: .delay, message: "Departure moved 3 h 25 min later")]
             out.append(f)
         }
         // Landed a couple of hours ago.
-        if let f = add("CB 907", "Cobalt Air", "SIN", "SYD", base.addingTimeInterval(-10 * H), seat: "41D") { out.append(f) }
+        if let f = add("ZZ 907", "Cobalt Air", "SIN", "SYD", base.addingTimeInterval(-10 * H), seat: "41D") { out.append(f) }
         // Tomorrow.
-        if let f = add("VL 3", "Vela Airlines", "JFK", "HND", base.addingTimeInterval(26 * H), seat: "54A") { out.append(f) }
+        if let f = add("XX 3", "Vela Airlines", "JFK", "HND", base.addingTimeInterval(26 * H), seat: "54A") { out.append(f) }
         // History for Passport.
         let past: [(String, String, String, String, Double)] = [
-            ("CT 211", "Keepsky Demo", "BLR", "DXB", -18), ("CT 4", "Keepsky Demo", "DXB", "LHR", -17.7), ("CT 77", "Keepsky Demo", "DEL", "BOM", -40),
-            ("CT 610", "Keepsky Demo", "BOM", "SIN", -75), ("CT 19", "Keepsky Demo", "LHR", "SFO", -120), ("CT 905", "Keepsky Demo", "SFO", "HNL", -200),
-            ("CT 300", "Keepsky Demo", "CDG", "FCO", -260), ("CT 52", "Keepsky Demo", "HKG", "NRT", -330)
+            ("X0 211", "Keepsky Demo", "BLR", "DXB", -18), ("X0 4", "Keepsky Demo", "DXB", "LHR", -17.7), ("X0 77", "Keepsky Demo", "DEL", "BOM", -40),
+            ("X0 610", "Keepsky Demo", "BOM", "SIN", -75), ("X0 19", "Keepsky Demo", "LHR", "SFO", -120), ("X0 905", "Keepsky Demo", "SFO", "HNL", -200),
+            ("X0 300", "Keepsky Demo", "CDG", "FCO", -260), ("X0 52", "Keepsky Demo", "HKG", "NRT", -330)
         ]
         for p in past {
             if let f = add(p.0, p.1, p.2, p.3, base.addingTimeInterval(p.4 * 24 * H)) { out.append(f) }

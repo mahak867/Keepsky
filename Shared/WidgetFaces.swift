@@ -459,7 +459,7 @@ struct TodayTripRectangularFace: View {
     }
 }
 
-/// Today's trip, inline: "HY 431 · Gate D14 · 2:30 AM".
+/// Today's trip, inline: "YY 431 · Gate D14 · 2:30 AM".
 struct TodayTripInlineFace: View {
     var day: TodayTrip.Day
     var now: Date

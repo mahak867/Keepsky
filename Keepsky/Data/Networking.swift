@@ -2,11 +2,18 @@ import Foundation
 import Security
 
 enum NetError: LocalizedError {
-    case noKey, http(Int, String), decoding(String), notFound, rateLimited
+    case http(Int, String), decoding(String), notFound, rateLimited
+    /// The server has no flight lookups, everyone's are used up for the month, or this device's share is.
+    case lookupsOff, lookupsUsedUp(until: Date), lookupLimit(until: Date)
 
     var errorDescription: String? {
         switch self {
-        case .noKey: return String(localized: "Add a flight-data API key in Settings to get live data.")
+        case .lookupsOff:
+            return String(localized: "Keepsky can't look flights up right now. You can enter the times from your ticket.")
+        case .lookupsUsedUp(let day):
+            return String(localized: "Keepsky has used up this month's flight lookups. They come back on \(day.formatted(.dateTime.day().month(.wide))). Until then, enter the times from your ticket.")
+        case .lookupLimit(let day):
+            return String(localized: "You've reached your share of flight lookups. You can look flights up again from \(day.formatted(.dateTime.day().month(.wide))). Until then, enter the times from your ticket.")
         case .http(let code, _): return FriendlyError.httpMessage(code)
         case .decoding: return String(localized: "The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.")
         case .notFound: return String(localized: "No flight found for that number and date.")
@@ -21,8 +28,6 @@ enum FriendlyError {
     /// A status code the flight-data service answered with, in words.
     static func httpMessage(_ code: Int) -> String {
         switch code {
-        case 401, 403:
-            return String(localized: "Your flight-data key wasn't accepted. Check it in Settings > Flight data.")
         case 429:
             return String(localized: "The flight-data service's rate limit was reached. Try again in a minute.")
         case 500...599:
@@ -139,7 +144,7 @@ enum HTTP {
     }
 }
 
-/// Minimal Keychain wrapper for the API key.
+/// Minimal Keychain wrapper for the app's own keys.
 enum Keychain {
     static func set(_ value: String?, for key: String) {
         let base: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrAccount as String: key]

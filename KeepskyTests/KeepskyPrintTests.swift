@@ -21,10 +21,10 @@ private let iso = ISO8601DateFormatter()
 private func date(_ s: String) -> Date { iso.date(from: s)! }
 
 /// A finished flight of yours that left on time at `dep` (UTC) and took the typical block time.
-private func flight(_ a: AirportRef, _ b: AirportRef, _ dep: String, delay: Int = 0, early: Int = 0, number: String = "CT 1") -> Flight {
+private func flight(_ a: AirportRef, _ b: AirportRef, _ dep: String, delay: Int = 0, early: Int = 0, number: String = "X0 1") -> Flight {
     let d = date(dep)
     let block = Double(GeoMath.typicalBlockMinutes(distanceKm: GeoMath.distanceKm(a.coordinate, b.coordinate))) * 60
-    var f = Flight(number: number, airlineName: "Test", airlineIATA: "CT",
+    var f = Flight(number: number, airlineName: "Test", airlineIATA: "X0",
                    departure: FlightEndpoint(airport: a, scheduled: d),
                    arrival: FlightEndpoint(airport: b, scheduled: d.addingTimeInterval(block)))
     f.departure.actual = d.addingTimeInterval(Double(delay) * 60)

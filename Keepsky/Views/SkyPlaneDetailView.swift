@@ -1370,7 +1370,7 @@ enum SkyDetailSample {
         dep.actual = depScheduled.addingTimeInterval(8 * 60)
         dep.runway = now.addingTimeInterval(-9 * 60)
         let arr = FlightEndpoint(airport: b, scheduled: arrScheduled, revised: arrScheduled.addingTimeInterval(6 * 60))
-        var f = Flight(number: r.flightNumber, airlineName: "Vela Airlines", airlineIATA: "VL", departure: dep, arrival: arr)
+        var f = Flight(number: r.flightNumber, airlineName: "Vela Airlines", airlineIATA: "XX", departure: dep, arrival: arr)
         f.phase = .enRoute
         return [f]
     }
