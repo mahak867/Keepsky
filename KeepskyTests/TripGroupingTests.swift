@@ -30,11 +30,11 @@ private func leg(_ number: String, _ a: AirportRef, _ b: AirportRef, dep hours: 
 
 final class TripGroupingTests: XCTestCase {
     func testConnectionAndReturnWithinTwoDaysIsOneTrip() {
-        let out = leg("VL 1", LHR, JFK, dep: 0, block: 8)
-        let on = leg("VL 2", JFK, HND, dep: 10, block: 14)
+        let out = leg("XX 1", LHR, JFK, dep: 0, block: 8)
+        let on = leg("XX 2", JFK, HND, dep: 10, block: 14)
         let trips = TripGrouping.trips([on, out])
         XCTAssertEqual(trips.count, 1)
-        XCTAssertEqual(trips[0].legs.map(\.number), ["VL 1", "VL 2"])
+        XCTAssertEqual(trips[0].legs.map(\.number), ["XX 1", "XX 2"])
         XCTAssertEqual(trips[0].route, "LHR → JFK → HND")
         XCTAssertEqual(trips[0].doorToDoor, 24 * H)
         XCTAssertEqual(trips[0].layovers.count, 1)
@@ -72,13 +72,13 @@ final class TripGroupingTests: XCTestCase {
 
     func testOverlappingFlightsAreKeptApartAndTheRightConnectionWins() {
         // Two journeys at once (the demo data has this): the Chicago leg must follow the San Francisco one.
-        let sinSyd = leg("CB 907", SIN, SYD, dep: -10, block: 8)
-        let lhrJfk = leg("VL 12", LHR, JFK, dep: -3, block: 7.5)
-        let sfoOrd = leg("HY 431", SFO, ORD, dep: 1, block: 4.5)
-        let ordLhr = leg("HY 88", ORD, LHR, dep: 7, block: 8)
-        let jfkHnd = leg("VL 3", JFK, HND, dep: 26, block: 14)
+        let sinSyd = leg("ZZ 907", SIN, SYD, dep: -10, block: 8)
+        let lhrJfk = leg("XX 12", LHR, JFK, dep: -3, block: 7.5)
+        let sfoOrd = leg("YY 431", SFO, ORD, dep: 1, block: 4.5)
+        let ordLhr = leg("YY 88", ORD, LHR, dep: 7, block: 8)
+        let jfkHnd = leg("XX 3", JFK, HND, dep: 26, block: 14)
         let trips = TripGrouping.trips([sinSyd, lhrJfk, sfoOrd, ordLhr, jfkHnd])
-        XCTAssertEqual(trips.map { $0.legs.map(\.number) }, [["CB 907"], ["VL 12", "VL 3"], ["HY 431", "HY 88"]])
+        XCTAssertEqual(trips.map { $0.legs.map(\.number) }, [["ZZ 907"], ["XX 12", "XX 3"], ["YY 431", "YY 88"]])
     }
 
     func testSameAirportBeatsAShorterGap() {

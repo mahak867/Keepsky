@@ -181,8 +181,8 @@ final class TripCountdownTests: XCTestCase {
 final class TodayTripTests: XCTestCase {
 
     private func pair(_ a: AirportRef, _ hub: AirportRef, _ b: AirportRef, layoverMinutes: Double, to second: AirportRef? = nil) -> (Flight, Flight) {
-        let first = flight("HY 1", a, hub, dep: T0.addingTimeInterval(3600), block: 4)
-        let next = flight("HY 2", second ?? hub, b, dep: first.arrival.scheduled.addingTimeInterval(layoverMinutes * 60), block: 3)
+        let first = flight("YY 1", a, hub, dep: T0.addingTimeInterval(3600), block: 4)
+        let next = flight("YY 2", second ?? hub, b, dep: first.arrival.scheduled.addingTimeInterval(layoverMinutes * 60), block: 3)
         return (first, next)
     }
 
@@ -229,7 +229,7 @@ final class TodayTripTests: XCTestCase {
     }
 
     func testLeaveByUsesYourAirportBuffer() {
-        let domestic = flight("HY 1", SFO, ORD, dep: T0)
+        let domestic = flight("YY 1", SFO, ORD, dep: T0)
         let intl = flight("BA 1", LHR, JFK, dep: T0)
         XCTAssertEqual(TodayTrip.leaveBy(domestic, buffers: (90, 150)), T0.addingTimeInterval(-135 * 60))
         XCTAssertEqual(TodayTrip.leaveBy(intl, buffers: (90, 150)), T0.addingTimeInterval(-195 * 60))
@@ -251,9 +251,9 @@ final class TodayTripTests: XCTestCase {
 
     func testTheDaysLegsConnectionAndLeaveTime() throws {
         let (a, b) = pair(SFO, ORD, BOS, layoverMinutes: 95)
-        let later = flight("HY 9", BOS, SFO, dep: b.arrival.scheduled.addingTimeInterval(5 * 86400))
+        let later = flight("YY 9", BOS, SFO, dep: b.arrival.scheduled.addingTimeInterval(5 * 86400))
         let day = try XCTUnwrap(TodayTrip.day([later, b, a], now: T0))
-        XCTAssertEqual(day.legs.map(\.number), ["HY 1", "HY 2"])
+        XCTAssertEqual(day.legs.map(\.number), ["YY 1", "YY 2"])
         XCTAssertEqual(day.connections.count, 1)
         XCTAssertEqual(day.connections[0].rating, .ok)
         XCTAssertEqual(day.currentIndex, 0)
@@ -269,7 +269,7 @@ final class TodayTripTests: XCTestCase {
     }
 
     func testNextTripOnALaterDayIsNotToday() throws {
-        let f = flight("HY 1", SFO, ORD, dep: T0.addingTimeInterval(3 * 86400))
+        let f = flight("YY 1", SFO, ORD, dep: T0.addingTimeInterval(3 * 86400))
         XCTAssertFalse(try XCTUnwrap(TodayTrip.day([f], now: T0)).isToday)
     }
 }

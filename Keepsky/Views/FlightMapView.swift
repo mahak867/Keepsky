@@ -184,7 +184,7 @@ struct FlightMapView: View {
         }
         // Refresh every 20 s while the toggle is on and the map is on screen; the task is cancelled when it leaves.
         .task(id: trafficTaskID) {
-            guard showTraffic, model.settings.useOpenSky else { return }
+            guard showTraffic, model.settings.asksOpenSky else { return }
             let c = trafficCenter
             while !Task.isCancelled {
                 await loadTraffic(around: c)
@@ -199,7 +199,7 @@ struct FlightMapView: View {
                     if HazardMapLayer.isAvailable(flight, now: now) {
                         MapButton(icon: "wind", label: String(localized: "Hazard layer"), active: showHazards) { toggleHazards() }
                     }
-                    if model.settings.useOpenSky || model.settings.useADSBFi {
+                    if model.settings.asksOpenSky || model.settings.asksADSBFi {
                         trafficMenu
                     }
                     if planeOnMap {
@@ -252,7 +252,7 @@ struct FlightMapView: View {
     /// The nearby-traffic button: traffic around this flight on the map (OpenSky), and the planes over you (adsb.fi).
     private var trafficMenu: some View {
         Menu {
-            if model.settings.useOpenSky {
+            if model.settings.asksOpenSky {
                 Button {
                     showTraffic.toggle()
                     if !showTraffic { traffic = [] }
@@ -261,7 +261,7 @@ struct FlightMapView: View {
                           systemImage: "dot.radiowaves.left.and.right")
                 }
             }
-            if model.settings.useADSBFi {
+            if model.settings.asksADSBFi {
                 Button {
                     showSky = true
                 } label: {
@@ -408,7 +408,7 @@ struct FlightMapView: View {
     /// Changes only when the centre moves about half a degree, so the refresh loop restarts on a new box and not on every tick.
     private var trafficTaskID: String {
         let c = trafficCenter
-        return "\(showTraffic && model.settings.useOpenSky)-\(Int((c.lat * 2).rounded()))-\(Int((c.lon * 2).rounded()))"
+        return "\(showTraffic && model.settings.asksOpenSky)-\(Int((c.lat * 2).rounded()))-\(Int((c.lon * 2).rounded()))"
     }
 
     private func loadTraffic(around c: Coord) async {

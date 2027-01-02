@@ -2,16 +2,39 @@ import Foundation
 import SwiftUI
 import CryptoKit
 
-/// Runs the optional sync server: shared flight list and settings, the server's flight-status cache, and email import.
-/// Off until a server address and a sync key are both set (Settings › Sync and email import).
+/// Which Keepsky server this device talks to, and whether personal sync is on. Pure, so it can be tested.
+enum ServerChoice {
+    /// The address at launch. Whatever is stored wins: someone's own server, or "" after Disconnect (no server). A
+    /// new install has nothing stored and gets the public server, except in screenshot runs and tests, which stay
+    /// away from every real one.
+    static func address(stored: String?, isolated: Bool, publicServer: String = AppLinks.publicServer) -> String {
+        stored ?? (isolated ? "" : publicServer)
+    }
+
+    /// Personal sync at launch. Before the app came with a server, a stored address and a key meant sync was on, and
+    /// it stays on for those people. A key alone isn't enough: the Keychain outlives the app, and a new install must
+    /// not send flights to the public server because of a key from years ago.
+    static func syncIsOn(stored: Bool?, storedAddress: String?) -> Bool {
+        stored ?? (storedAddress?.isEmpty == false)
+    }
+
+    static func isPublic(_ address: String, publicServer: String = AppLinks.publicServer) -> Bool {
+        guard !publicServer.isEmpty, let a = BackendClient.normalizedBaseURL(address) else { return false }
+        return a == BackendClient.normalizedBaseURL(publicServer)
+    }
+}
+
+/// Holds the server address (the flight feed, friends and live pages need only that) and runs the optional personal
+/// sync: shared flight list and settings, the server's flight-status cache, and email import. Sync is off until
+/// someone turns it on with a sync key (Settings › Sync and email import).
 @MainActor
 final class BackendSync: ObservableObject {
     static let shared = BackendSync()
 
     private static let urlKey = "backend.url"
     private static let keychainKey = "backend.syncKey"
+    private static let syncOnKey = "backend.syncOn"
     private static let watchKey = "backend.watch"
-    private static let shareKeyKey = "backend.shareProviderKey"
     private static let ledgerKey = "backend.ledger"
     private static let versionKey = "backend.syncVersion"
     private static let feedSinceKey = "backend.feedSince"
@@ -24,10 +47,11 @@ final class BackendSync: ObservableObject {
 
     @Published var serverURL: String { didSet { defaults.set(serverURL, forKey: Self.urlKey) } }
     @Published private(set) var identity: SyncIdentity?
+    /// Someone turned personal sync on for this server. The key in the Keychain alone doesn't.
+    @Published private(set) var syncOn: Bool { didSet { defaults.set(syncOn, forKey: Self.syncOnKey) } }
     /// Let the server check your flights on a schedule and keep one fresh copy for all your devices.
     @Published var watchEnabled: Bool { didSet { defaults.set(watchEnabled, forKey: Self.watchKey) } }
     /// Send your AeroDataBox key to your server, only when the server has no key of its own.
-    @Published var shareProviderKey: Bool { didSet { defaults.set(shareProviderKey, forKey: Self.shareKeyKey) } }
     @Published private(set) var info: BackendInfo?
     @Published private(set) var importAddress: String?
     @Published private(set) var lastSync: Date?
@@ -38,16 +62,20 @@ final class BackendSync: ObservableObject {
 
     private init() {
         let d = SharedStore.defaults
-        serverURL = d.string(forKey: Self.urlKey) ?? ""
+        let stored = d.string(forKey: Self.urlKey)
+        serverURL = ServerChoice.address(stored: stored, isolated: ScreenshotScenario.isActive || ScreenshotScenario.isUITest
+                                         || LaunchEnvironment.isUnitTestHost)
+        syncOn = ServerChoice.syncIsOn(stored: d.object(forKey: Self.syncOnKey) as? Bool, storedAddress: stored)
         watchEnabled = d.object(forKey: Self.watchKey) as? Bool ?? true
-        shareProviderKey = d.bool(forKey: Self.shareKeyKey)
         identity = Keychain.get(Self.keychainKey).flatMap { SyncIdentity(exported: $0) }
         importAddress = d.string(forKey: Self.addressKey)
         lastSync = d.object(forKey: Self.lastSyncKey) as? Date
     }
 
     var baseURL: URL? { serverURL.isEmpty ? nil : BackendClient.normalizedBaseURL(serverURL) }
-    var isConfigured: Bool { baseURL != nil && identity != nil }
+    var usesPublicServer: Bool { ServerChoice.isPublic(serverURL) }
+    /// Personal sync is on. The feed, friends and live pages need only `baseURL`.
+    var isConfigured: Bool { baseURL != nil && identity != nil && syncOn }
     private var client: BackendClient? { baseURL.map { BackendClient(baseURL: $0, identity: identity) } }
 
     // MARK: Setup
@@ -58,6 +86,10 @@ final class BackendSync: ObservableObject {
             lastError = BackendError.badURL.errorDescription
             return false
         }
+        if ServerChoice.isPublic(url.absoluteString) {
+            usePublicServer()
+            return true
+        }
         let c = BackendClient(baseURL: url, identity: identity)
         do {
             let i = try await c.send(c.infoRequest(), as: BackendInfo.self)
@@ -65,12 +97,26 @@ final class BackendSync: ObservableObject {
             info = i
             if url.absoluteString != serverURL { resetServerState() }
             serverURL = url.absoluteString
+            // Your own server with a key already here (this device synced before): carry on.
+            syncOn = identity != nil
             lastError = nil
             return true
         } catch {
             lastError = error.localizedDescription
             return false
         }
+    }
+
+    /// Back to the server the app comes with. Sync starts off there: turn it on with a key. Nothing is stored, so a
+    /// later version of the app can move the address.
+    func usePublicServer() {
+        lastError = nil
+        guard !usesPublicServer else { return }
+        serverURL = AppLinks.publicServer
+        defaults.removeObject(forKey: Self.urlKey)
+        syncOn = false
+        info = nil
+        resetServerState()
     }
 
     func disconnect() {
@@ -80,6 +126,11 @@ final class BackendSync: ObservableObject {
     }
 
     func createKey() { use(SyncIdentity.generate()) }
+
+    /// Turns sync on with the key that is already in this device's Keychain.
+    func useSavedKey() {
+        if let identity { use(identity) }
+    }
 
     /// Joins the devices that share this key. Returns false when the text isn't a Keepsky sync key.
     func join(_ text: String) -> Bool {
@@ -92,6 +143,7 @@ final class BackendSync: ObservableObject {
     func forgetKey() {
         Keychain.set(nil, for: Self.keychainKey)
         identity = nil
+        syncOn = false
         resetServerState()
     }
 
@@ -112,6 +164,7 @@ final class BackendSync: ObservableObject {
     private func use(_ id: SyncIdentity) {
         Keychain.set(id.exportString, for: Self.keychainKey)
         identity = id
+        syncOn = true
         resetServerState()
     }
 
@@ -155,7 +208,7 @@ final class BackendSync: ObservableObject {
 
         // 2. Statuses the server already fetched, applied on top of the merged list as if this device had refreshed,
         // alerts included.
-        if watchEnabled, !model.settings.useDemoData {
+        if watchEnabled {
             var newest = since
             for s in feed.statuses {
                 newest = max(newest, s.fetchedAt)
@@ -215,21 +268,18 @@ final class BackendSync: ObservableObject {
     }
 
     private func syncWatches(_ c: BackendClient, info: BackendInfo, model: AppModel) async throws {
-        let items = watchEnabled && !model.settings.useDemoData ? BackendClient.watchItems(for: model.flights) : []
+        let items = watchEnabled ? BackendClient.watchItems(for: model.flights) : []
         let fingerprint = (try? JSONEncoder().encode(items)).map(sha256Hex) ?? ""
         if defaults.string(forKey: Self.watchSentKey) != fingerprint {
             struct Watching: Decodable { var watching: [String] }
             _ = try await c.send(c.putWatchRequest(items), as: Watching.self)
             defaults.set(fingerprint, forKey: Self.watchSentKey)
         }
-        // The user's own key goes to the server only when the server has none and they turned sharing on.
-        let key = model.apiKey ?? ""
-        let wantKey = watchEnabled && shareProviderKey && info.features.watchNeedsKey && !key.isEmpty
-        let keyPrint = wantKey ? sha256Hex(Data(key.utf8)) : ""
-        if defaults.string(forKey: Self.providerKeySentKey) ?? "" != keyPrint {
+        // Earlier versions could share a person's own key with the server. Take it back there once.
+        if defaults.string(forKey: Self.providerKeySentKey) ?? "" != "" {
             struct OK: Decodable {}
-            if wantKey { _ = try await c.send(c.putProviderKeyRequest(key), as: OK.self) } else { _ = try await c.send(c.deleteProviderKeyRequest(), as: OK.self) }
-            defaults.set(keyPrint, forKey: Self.providerKeySentKey)
+            _ = try await c.send(c.deleteProviderKeyRequest(), as: OK.self)
+            defaults.removeObject(forKey: Self.providerKeySentKey)
         }
     }
 

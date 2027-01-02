@@ -14,7 +14,7 @@ private let t0 = Date(timeIntervalSince1970: 1_790_000_000)
 private let H: TimeInterval = 3600
 
 private func flight(_ a: AirportRef = SFO, _ b: AirportRef = ORD, dep: Date = t0, block: Double = 4) -> Flight {
-    Flight(number: "HY 431", airlineName: "Test", airlineIATA: "HY",
+    Flight(number: "YY 431", airlineName: "Test", airlineIATA: "YY",
            departure: FlightEndpoint(airport: a, scheduled: dep),
            arrival: FlightEndpoint(airport: b, scheduled: dep.addingTimeInterval(block * H)))
 }

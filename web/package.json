@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "data": "node scripts/build-data.mjs",
-    "build": "node scripts/build-data.mjs && tsc --noEmit && tsc --noEmit -p worker && vite build && node scripts/build-sw.mjs",
+    "build": "node scripts/build-data.mjs && tsc --noEmit && tsc --noEmit -p worker && vite build && node scripts/build-sw.mjs && node scripts/build-pages.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
     "test": "vitest run",
     "e2e": "playwright test",

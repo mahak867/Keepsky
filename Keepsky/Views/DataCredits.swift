@@ -62,11 +62,11 @@ struct AeroDataBoxCredit: View {
 struct AboutCredits: View {
     var body: some View {
         Group {
-            Text(String(localized: "Flight schedules, status, gates and aircraft: AeroDataBox via RapidAPI, with your own key. Aircraft photos belong to their photographers and are credited under each photo."))
+            Text(String(localized: "Flight schedules, status, gates and aircraft: AeroDataBox."))
                 .font(.footnote)
-            Text(String(localized: "Live positions: adsb.fi open data first, then adsb.lol when you switch it on, then the OpenSky Network. adsb.fi and adsb.lol are volunteer networks of ADS-B receivers. Aircraft for planes near you: adsbdb."))
-                .font(.footnote)
-            Text(String(localized: "Air traffic programs: FAA National Airspace System Status. NOTAMs: FAA NOTAM API, with your own free keys. Aviation weather: NOAA Aviation Weather Center."))
+            if LivePlanes.allowed { Text(String(localized: "Live positions: adsb.fi open data first, then adsb.lol when you switch it on, then the OpenSky Network. adsb.fi and adsb.lol are volunteer networks of ADS-B receivers. Aircraft for planes near you: adsbdb."))
+                .font(.footnote) }
+            Text(String(localized: "Air traffic programs: FAA National Airspace System Status. Aviation weather: NOAA Aviation Weather Center."))
                 .font(.footnote)
             Text(String(localized: "Arrival forecasts: Open-Meteo, under CC BY 4.0. Public holidays: Nager.Date."))
                 .font(.footnote)
@@ -76,9 +76,11 @@ struct AboutCredits: View {
                 .font(.footnote)
         }
         Group {
-            Link("adsb.fi", destination: ADSBNetwork.adsbFi.homepage)
-                .font(.footnote)
-            AboutCreditLink(name: "OpenSky Network", url: ADSBNetwork.openSky.homepage)
+            if LivePlanes.allowed {
+                Link("adsb.fi", destination: ADSBNetwork.adsbFi.homepage)
+                    .font(.footnote)
+                AboutCreditLink(name: "OpenSky Network", url: ADSBNetwork.openSky.homepage)
+            }
             AboutCreditLink(name: "AeroDataBox", url: DataCredits.aeroDataBox)
             AboutCreditLink(name: "Open-Meteo", url: DataCredits.openMeteo)
             AboutCreditLink(name: "OpenStreetMap", url: DataCredits.openStreetMap)

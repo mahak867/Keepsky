@@ -184,8 +184,10 @@ describe("the page", () => {
   });
 
   it("counts against the per-IP limit like the rest of the server", async () => {
-    let last = 0;
-    for (let i = 0; i < 121; i++) last = (await call("GET", `/s/${SID}`, { ip: "203.0.113.50" })).status;
+    const minute = () => Math.floor(Date.now() / 60_000);
+    let last = 0, began: number;
+    // The count starts over with each minute, so a run that crossed into the next one counts again.
+    do { began = minute(); for (let i = 0; i < 121; i++) last = (await call("GET", `/s/${SID}`, { ip: "203.0.113.50" })).status; } while (minute() !== began);
     expect(last).toBe(429);
   });
 });

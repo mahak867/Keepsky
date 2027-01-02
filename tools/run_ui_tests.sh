@@ -30,6 +30,8 @@ fi
 
 # Progress is printed as it happens, so a run that is stopped still shows how far it got. A test that hangs is
 # stopped after 5 minutes.
+# Xcode's own bundle of simulator logs is never read here (this script prints what matters), and collecting it can hang
+# for 10 minutes and then crash xcodebuild after every test has passed.
 xcodebuild test-without-building \
   -project Keepsky.xcodeproj \
   -scheme Keepsky \
@@ -40,6 +42,7 @@ xcodebuild test-without-building \
   -test-timeouts-enabled YES \
   -default-test-execution-time-allowance 300 \
   -maximum-test-execution-time-allowance 600 \
+  -collect-test-diagnostics never \
   -resultBundlePath "$RESULT" \
   CODE_SIGNING_ALLOWED=NO 2>&1 \
   | tee "$LOG" \

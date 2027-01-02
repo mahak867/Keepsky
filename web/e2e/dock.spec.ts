@@ -8,7 +8,7 @@ test.use({ serviceWorkers: "block" });
 for (const width of [360, 1440]) test(`the dock goes everywhere at ${width} px`, async ({ page, browserName }) => {
   test.slow(browserName !== "chromium", "glass and globes are drawn in software here");
   await page.setViewportSize({ width, height: 780 });
-  await page.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 1 })));
+  await page.addInitScript(() => localStorage.setItem("contrail.settings", JSON.stringify({ feedRules: 2 })));
   await stubFeed(page, true);
   await page.goto("/");
   const dock = page.getByRole("navigation", { name: "Main" });

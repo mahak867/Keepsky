@@ -197,7 +197,7 @@ final class AirportDelayStore {
             }
         }
 
-        if !model.provider.isDemo {
+        if model.looksUpForReal {
             providerLog.removeAll { now.timeIntervalSince($0) > Self.cacheSeconds }
             for a in airports.filter({ !$0.icao.isEmpty }).prefix(Self.providerCap) {
                 guard providerLog.count < Self.providerCap, providerAskedAt[a.code].map({ now.timeIntervalSince($0) > minAge }) ?? true else { continue }

@@ -15,7 +15,7 @@ enum LockScreenLines {
             : String(localized: "\(days) days to \(destination)", comment: "Lock Screen trip countdown: number of days to the trip's last stop")
     }
 
-    /// "VL 3 · Fri, Dec 18": the first flight and the day it leaves (local to its airport).
+    /// "XX 3 · Fri, Dec 18": the first flight and the day it leaves (local to its airport).
     static func countdownDetail(_ s: TripCountdown.State) -> String {
         let f = s.flight
         return "\(f.number) · \(Fmt.day(f.departure.best, tz: f.departure.airport.timeZone))"
@@ -78,7 +78,7 @@ enum LockScreenLines {
         return "\(place): \(spare)"
     }
 
-    /// The current leg: "HY 431 SFO→ORD".
+    /// The current leg: "YY 431 SFO→ORD".
     static func legTitle(_ f: Flight) -> String {
         "\(f.number) \(f.departure.airport.code)→\(f.arrival.airport.code)"
     }
@@ -105,7 +105,7 @@ enum LockScreenLines {
         return time
     }
 
-    /// The inline line: "HY 431 · Gate D14 · 2:30 AM", "HY 431 · Lands 5:10 PM", "HY 431 · Cancelled". `compact`
+    /// The inline line: "YY 431 · Gate D14 · 2:30 AM", "YY 431 · Lands 5:10 PM", "YY 431 · Cancelled". `compact`
     /// drops the gate, for a narrow line.
     static func inline(_ day: TodayTrip.Day, now: Date, compact: Bool = false) -> String {
         let f = day.legs[day.currentIndex]

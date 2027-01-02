@@ -1,13 +1,16 @@
 // The launch page's motion. The page scrolls natively (Lenis only smooths the wheel); GSAP turns the scroll into one
-// progress number for the dark part, and three.js draws the phone. page.ts loads this only where it will run.
+// progress number for the dark part, and three.js draws the phone. A computer that can't draw it fast enough gets a flat
+// one (flatphone.ts) in the same story, with the same scenes and the same gentle hold. page.ts loads this only where motion is welcome.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { createPhone, SCREENS, type Phone, type ScreenName, type Sky } from "./phone";
+import { createFlatPhone, type Stand } from "./flatphone";
+import type { Phone, Sky } from "./phone";
+import { SCREENS, type ScreenName } from "./screens";
 
 declare global { interface Window { launch?: { lenis: Lenis; stops: () => number[]; frames: number[] } } }
 type Target = number | HTMLElement;
-type Pose = Partial<Phone["pose"]>;
+type Pose = Partial<Stand["pose"]>;
 
 const $ = <T extends HTMLElement = HTMLElement>(q: string, el: ParentNode = document) => el.querySelector<T>(q)!;
 const $$ = <T extends HTMLElement = HTMLElement>(q: string, el: ParentNode = document) => [...el.querySelectorAll<T>(q)];
@@ -16,42 +19,63 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** The loader takes its time once a visit, not on every page view. */
 const seen = () => { try { const s = sessionStorage.getItem("early.seen"); sessionStorage.setItem("early.seen", "1"); return Boolean(s); } catch { return false; } };
 
-/** Whether this device keeps up: the phone is drawn a few times behind the shade. A graphics card takes a few milliseconds; at
-    sixty or more the story would stutter, so the page opens without motion, where everything answers at once. */
+/** "flat" once this visit's computer has turned out too slow for the 3D phone; "3d" asks for it without timing it, as the tests do. */
+const KEPT = "early.phone", kept = (key = KEPT) => { try { return sessionStorage.getItem(key); } catch { return null; } };
+/** Whether there is a graphics card to try the 3D phone on. Without one it isn't even loaded. */
+function hasCard(): boolean {
+  const k = kept(); if (k === "flat" || (k !== "3d" && kept("keepsky.graphics") === "no")) return false;
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: k !== "3d" }); if (!gl) return false;
+  const info = gl.getExtension("WEBGL_debug_renderer_info"), name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return k === "3d" || !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name); // those are the processor pretending to be one
+}
+/** Whether that card keeps up: the phone is drawn a few times behind the shade. A good one takes a few milliseconds; at sixty
+    or more the story would stutter and the sign-up would answer late, so the flat phone takes its place. */
 function keepsUp(phone: Phone): boolean {
-  try { if (sessionStorage.getItem("keepsky.graphics") === "yes") return true; } catch { /* then it is timed */ }
-  return phone.time() < 60;
+  if (kept() === "3d" || phone.time() < 60) return true;
+  try { sessionStorage.setItem(KEPT, "flat"); } catch { /* timed again next time */ }
+  return false;
 }
 
 export async function start(): Promise<void> {
-  let done = 0, shown = 0; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
+  let done = 0, shown = 0, closed = false; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
+  // From here a slow device or line costs the 3D phone, not the story: when ten seconds have gone (early/start.js) or
+  // someone presses "Open the page now", it opens with the flat one and the pictures come in as they arrive.
+  root.dataset.story = "on"; const now = new Promise<true>((go) => document.addEventListener("early:now", () => go(true), { once: true }));
   let tick = began;
-  const count = setInterval(() => { const t = performance.now(), full = (done / need) * 100; shown += (full - shown) * (1 - 0.86 ** ((t - tick) / 16)); tick = t; // by the clock: a tab in the background ticks rarely
+  const count = setInterval(() => { const t = performance.now(), full = Math.min(100, (done / need) * 100); shown += (full - shown) * (1 - 0.86 ** ((t - tick) / 16)); tick = t; // by the clock: a tab in the background ticks rarely
     shade.style.transform = `translateY(${-shown * 0.94}%)`; pct.textContent = `${Math.round(shown)}%`; }, 16);
-  let phone: Phone;
+  const canvas = $<HTMLCanvasElement>("#phone"), card = hasCard(), three = card ? import("./phone") : undefined; three?.catch(() => undefined);
+  let solid: Phone | undefined;
+  const screens = Promise.all(SCREENS.map(async (f) => {
+    const src = `${import.meta.env.BASE_URL}early/app-${f}.webp`, plain = async () => { const i = new Image(); i.src = src; await i.decode(); return i; };
+    if (!card) { await plain(); done++; return undefined; }
+    const pixels = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${f}: ${r.status}`)))).catch(plain); // where fetch isn't allowed, an ordinary picture may be
+    const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
+  }));
+  const view = Promise.race([$<HTMLImageElement>(`.air [data-sky="${root.dataset.sky}"] img`).decode().catch(() => undefined), wait(3000)]).then(() => { done++; }); // the view, before the shade is all the way up
+  const ready = (async () => {
+    const [maps] = await Promise.all([screens, view, document.fonts.ready]);
+    if (three && !closed) try { const { createPhone } = await three; if (!closed) solid = createPhone(canvas, Object.fromEntries(maps.filter((m) => m !== undefined)) as Record<ScreenName, ImageBitmap>); } catch { /* the flat one, then */ }
+    return false;
+  })();
   try {
-    const maps = await Promise.all(SCREENS.map(async (f) => {
-      const src = `${import.meta.env.BASE_URL}early/app-${f}.webp`;
-      const pixels = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${f}: ${r.status}`)))).catch(async () => { const i = new Image(); i.src = src; await i.decode(); return i; }); // where fetch isn't allowed, an ordinary picture may be
-      const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
-    }));
-    if (!root.classList.contains("loading")) return; // it took too long, and the page has opened without it
-    await Promise.race([$<HTMLImageElement>(`.air [data-sky="${root.dataset.sky}"] img`).decode().catch(() => undefined), wait(3000)]); done++; // the view, before the shade is all the way up
-    phone = createPhone($<HTMLCanvasElement>("#phone"), Object.fromEntries(maps) as Record<ScreenName, ImageBitmap>);
-    await document.fonts.ready; done++;
-    await wait(Math.max(0, least - (performance.now() - began))); while (shown < 99.4) await wait(16);
-  } finally { clearInterval(count); }
+    const hurried = await Promise.race([ready, now, ...(card ? [] : [wait(4000)])]); closed = true; done = need;
+    if (hurried !== true) await Promise.race([now, wait(Math.max(0, least - (performance.now() - began)))]);
+    while (shown < 99.4) await wait(16);
+  } finally { closed = true; clearInterval(count); }
   if (!root.classList.contains("loading")) return;
   // The opening is for someone who is looking.
   while (document.hidden) await wait(200);
-  if (!keepsUp(phone)) { phone.gl.dispose(); throw new Error("too slow for the moving page"); }
-  if (root.classList.contains("loading")) run(phone);
+  if (solid && !keepsUp(solid)) { solid.gl.forceContextLoss(); solid.gl.dispose(); solid = undefined; }
+  if (!root.classList.contains("loading")) return;
+  if (!solid) root.classList.add("simple");
+  run(solid ?? createFlatPhone(canvas));
 }
 
 /** The hours of the page: which sky each of its five scenes has, from the one you arrive to. They turn between the scenes, while no words are up. */
 const HOURS: Record<string, Sky[]> = { sunrise: ["sunrise", "day", "day", "sunrise", "night"], day: ["day", "day", "sunrise", "night", "night"], sunset: ["sunrise", "night", "night", "night", "sunrise"], night: ["night", "night", "night", "sunrise", "day"] };
 const TURNS = [1.05, 3.3, 5.7, 7.95];
-function sky(phone: Phone): (t: number) => void {
+function sky(phone: Stand): (t: number) => void {
   const air = $("#air"), hours = HOURS[root.dataset.hour ?? ""] ?? HOURS.sunrise!, layers = Object.fromEntries($$("picture", air).map((p) => [p.dataset.sky, p])) as Record<Sky, HTMLElement>;
   let last = "", now = 0;
   const show = (t: number) => {
@@ -88,7 +112,7 @@ function settle(lenis: Lenis, stops: () => number[]): { forget(): void } {
   return { forget() { by = ""; } };
 }
 
-function run(phone: Phone): void {
+function run(phone: Stand): void {
   gsap.registerPlugin(ScrollTrigger); gsap.ticker.lagSmoothing(0); root.classList.add("opening");
   // Sign-up opens in a window of its own; the page behind it stays where it is.
   const lenis = new Lenis({ lerp: 0.12, prevent: (n) => Boolean(n.closest("dialog")) }); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));

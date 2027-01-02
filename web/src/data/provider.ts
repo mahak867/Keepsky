@@ -16,7 +16,7 @@ export interface LiveConfig {
   /** Airports' own weather reports. */
   weather?: { id: string; name: string; credit: string } | null;
 }
-export type LiveError = "off" | "needs_key" | "bad_key" | "not_found" | "busy" | "offline";
+export type LiveError = "off" | "needs_key" | "bad_key" | "not_found" | "used_up" | "busy" | "offline";
 export class LiveFailure extends Error { constructor(readonly reason: LiveError) { super(reason); } }
 
 const KEY = "contrail.flightKey";
@@ -47,9 +47,9 @@ export async function lookup(number: string, day: string): Promise<Flight[]> {
   } catch { throw new LiveFailure("offline"); }
   if (r.status === 401 || r.status === 403) throw new LiveFailure(key ? "bad_key" : "needs_key");
   if (r.status === 404 || r.status === 204) throw new LiveFailure("not_found");
-  if (!r.ok) throw new LiveFailure("busy");
-  const body = (await r.json()) as { source: string; items: unknown };
-  const legs = READERS[body.source]?.(body.items, db) ?? [];
+  if (!r.ok) throw new LiveFailure(((await r.json().catch(() => null)) as { error?: string } | null)?.error === "used_up" ? "used_up" : "busy");
+  const body = (await r.json()) as { source: string; items: unknown; fetchedAt?: number };
+  const legs = READERS[body.source]?.(body.items, db, body.fetchedAt) ?? [];
   if (!legs.length) throw new LiveFailure("not_found");
   return legs;
 }
@@ -63,6 +63,7 @@ export const LIVE_ERROR_TEXT: Record<LiveError, { title: string; body: string }>
   needs_key: { title: "Add your flight data key", body: "Live lookups use your own AeroDataBox key. Add it in Settings, or add the flight by hand." },
   bad_key: { title: "That key didn't work", body: "The flight data service refused the key in Settings. Check it, or add the flight by hand." },
   not_found: { title: "No flight with that number that day", body: "Check the date on your ticket. It's the local date where the flight leaves." },
+  used_up: { title: "Flight lookups are used up for now", body: "Keepsky can only ask for so many flights. Add this one by hand, or try again in a few days." },
   busy: { title: "The flight data service is busy", body: "It asked for a pause. Try again in a minute." },
   offline: { title: "You're offline", body: "Lookups need a connection. Your saved flights are still here." },
 };

@@ -6,7 +6,7 @@ private let T0 = Date(timeIntervalSince1970: 1_800_000_000)
 
 private func trip(_ from: String, _ to: String, inHours: Double = 24, friend: String? = nil) -> Flight {
     let dep = T0.addingTimeInterval(inHours * 3600)
-    var f = Flight(number: "VL 3", airlineName: "Test Air", airlineIATA: "VL",
+    var f = Flight(number: "XX 3", airlineName: "Test Air", airlineIATA: "XX",
                    departure: FlightEndpoint(airport: db.airport(from)!, scheduled: dep),
                    arrival: FlightEndpoint(airport: db.airport(to)!, scheduled: dep.addingTimeInterval(8 * 3600)))
     f.friendName = friend

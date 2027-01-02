@@ -34,49 +34,37 @@ final class AppModel: ObservableObject {
     @Published var weather: [String: AirportWeather] = [:]
     @Published var airportStats: [String: AirportDelayStats] = [:]
     @Published var faaPrograms: [FAAProgram] = []
-    /// Plain-word NOTAMs per airport code; only filled when FAA NOTAM API credentials are set.
-    @Published var notams: [String: [PlainNOTAM]] = [:]
     @Published var leavePlans: [UUID: LeavePlan] = [:]
     @Published var histories: [UUID: [Flight]] = [:]
     /// Set by the Keepsky Focus filter (hide friends' flights, silence their alerts).
     @Published var focusFilter = FocusFilterState.load()
+    /// False until the FAA's list has been read, so that no answer is never shown as "no delays".
+    @Published private(set) var faaLoaded = false
     private var faaFetchedAt: Date?
     private var weatherFetchedAt: [String: Date] = [:]
     private var statsFetchedAt: [String: Date] = [:]
-    private var notamsFetchedAt: [String: Date] = [:]
     /// Registrations already looked up this launch (hit or miss), so a missing record is not requested on every refresh.
     private var aircraftLookedUp: Set<String> = []
     private var inboundFetchedAt: [UUID: Date] = [:]
 
-    var apiKey: String? {
-        get { Keychain.get("aerodatabox.key") }
-        set { Keychain.set(newValue, for: "aerodatabox.key"); objectWillChange.send() }
-    }
-
-    /// The user's own free FAA NOTAM API credentials (https://api.faa.gov), kept in the Keychain like the AeroDataBox key.
-    var notamClientID: String? {
-        get { Keychain.get("faa.notam.clientID") }
-        set { Keychain.set(newValue, for: "faa.notam.clientID"); resetNOTAMs() }
-    }
-
-    var notamClientSecret: String? {
-        get { Keychain.get("faa.notam.clientSecret") }
-        set { Keychain.set(newValue, for: "faa.notam.clientSecret"); resetNOTAMs() }
-    }
-
-    var hasNOTAMCredentials: Bool { notamClientID?.isEmpty == false && notamClientSecret?.isEmpty == false }
-
-    /// New or removed credentials: drop what was fetched so the next load asks again (or shows nothing).
-    private func resetNOTAMs() {
-        notams = [:]
-        notamsFetchedAt = [:]
-        objectWillChange.send()
-    }
-
+    /// Where flights are looked up: through the Keepsky server. With no server, or one without lookups, nothing is:
+    /// made-up data is only for the demo trip, pictures and tests.
     var provider: FlightDataProvider {
-        if !settings.useDemoData, let k = apiKey, !k.isEmpty { return AeroDataBoxProvider(apiKey: k) }
-        return DemoProvider()
+        if ScreenshotScenario.usesDemoData || LaunchEnvironment.isUnitTestHost { return DemoProvider() }
+        guard let server = BackendClient.normalizedBaseURL(BackendSync.shared.serverURL), !LookupRefusal.areOff else { return EnteredTimesProvider() }
+        return AeroDataBoxProvider(server: server, token: LookupKey.token)
     }
+
+    /// Keys that earlier versions asked people for. Nothing uses them any more, so they don't stay in the Keychain.
+    static func forgetOldKeys() {
+        for k in ["aerodatabox.key", "faa.notam.clientID", "faa.notam.clientSecret"] { Keychain.set(nil, for: k) }
+    }
+
+    /// The demo trip keeps its own made-up source, whatever the key: its numbers are never looked up for real.
+    func provider(for f: Flight) -> FlightDataProvider { isSample(f) ? DemoProvider() : provider }
+
+    /// True when a number can be looked up, and gates and delays are real.
+    var looksUpForReal: Bool { provider.looksThingsUp && !provider.isDemo }
 
     private init() {
         settings = AppSettings.load()
@@ -263,11 +251,8 @@ final class AppModel: ObservableObject {
         // so flights it just checked aren't fetched again here.
         await BackendSync.shared.syncIfConfigured(model: self)
         let now = Date()
-        // With a real data key, the made-up sample trip isn't looked up (it would only spend lookups on fake numbers).
-        let providerIsDemo = provider.isDemo
         let samples = sampleTripIDs
         let due = flights.filter { f in
-            if !FirstRun.looksUp(f.id, sampleIDs: samples, providerIsDemo: providerIsDemo) { return false }
             let start = f.departure.best.addingTimeInterval(-3 * 24 * 3600), end = f.arrival.best.addingTimeInterval(2 * 3600)
             guard now >= start && now <= end else { return false }
             guard !force, let u = f.lastUpdated else { return true }
@@ -279,13 +264,15 @@ final class AppModel: ObservableObject {
         // cancellations long before the day. Only with a real data key (the demo source never changes a schedule).
         let schedules = ScheduleStore.shared
         let dueIDs = Set(due.map(\.id))
-        let scheduleDue: [Flight] = providerIsDemo ? [] : flights.filter { f in
-            FirstRun.looksUp(f.id, sampleIDs: samples, providerIsDemo: providerIsDemo) && !dueIDs.contains(f.id)
+        let scheduleDue: [Flight] = !looksUpForReal ? [] : flights.filter { f in
+            FirstRun.looksUp(f.id, sampleIDs: samples) && !dueIDs.contains(f.id)
                 && ScheduleWatch.isDue(f, lastCheck: schedules.lastCheck(f.id), now: now)
         }
         await batchingSaves {
             if settings.useFAA, faaFetchedAt.map({ now.timeIntervalSince($0) > 600 }) ?? true {
-                faaPrograms = await FAAStatus.current()
+                let programs = await FAAStatus.current()
+                faaLoaded = programs != nil
+                faaPrograms = programs ?? []
                 faaFetchedAt = now
             }
             for f in due { await refresh(id: f.id, force: true) }
@@ -339,10 +326,9 @@ final class AppModel: ObservableObject {
     }
 
     func refresh(id: UUID, force: Bool = false) async {
-        // Pull to refresh and "Refresh now" on a demo-trip flight come here too, not only refresh-all.
-        guard let old = flight(id), FirstRun.looksUp(id, sampleIDs: sampleTripIDs, providerIsDemo: provider.isDemo) else { return }
+        guard let old = flight(id) else { return }
         var f = old
-        let p = provider
+        let p = provider(for: old)
         // What the source listed this time, before merging: its scheduled times are the airline's current schedule.
         var sourced: Flight?
         do {
@@ -365,9 +351,9 @@ final class AppModel: ObservableObject {
             f.aircraft = FlightReconciler.mergeAircraft(f.aircraft, info)
             f.setStamp(.aircraft, source: p.displayName, at: .now, changed: false)
         }
-        // Where's my plane: 25 hours before departure until we leave.
+        // Where's my plane: 8 hours before departure until we leave (the demo trip: 25).
         // At most every 10 minutes: the inbound lookup costs up to two requests.
-        if hoursToDep < 25 && !FlightClock.phase(f).hasDeparted,
+        if hoursToDep < (p.isDemo ? 25 : 8) && !FlightClock.phase(f).hasDeparted,
            inboundFetchedAt[id].map({ Date().timeIntervalSince($0) > 10 * 60 }) ?? true {
             inboundFetchedAt[id] = Date()
             if let inb = try? await p.inbound(for: f) {
@@ -394,8 +380,8 @@ final class AppModel: ObservableObject {
             let after = TrackPatterns.summary(TrackStore.shared.track(id), flight: f, now: .now)
             patternEvent = TrackPatterns.event(before: before, after: after, flight: f, now: .now)
         }
-        // Airport conditions for the next 24 hours.
-        if hoursToDep < 24 && !FlightClock.phase(f).isFinished {
+        // Airport conditions for the next 24 hours. The demo trip doesn't spend a real key's lookups on them.
+        if hoursToDep < 24 && !FlightClock.phase(f).isFinished && !(isSample(f) && looksUpForReal) {
             await loadConditions(f.departure.airport)
             await loadConditions(f.arrival.airport)
         }
@@ -470,14 +456,6 @@ final class AppModel: ObservableObject {
             if let s = try? await provider.airportDelays(a) { airportStats[a.code] = s }
             statsFetchedAt[a.code] = now
         }
-        // NOTAMs only with the user's own FAA credentials, at most every 30 minutes per airport.
-        if let id = notamClientID, let secret = notamClientSecret, !id.isEmpty, !secret.isEmpty,
-           notamsFetchedAt[a.code].map({ now.timeIntervalSince($0) > 1800 }) ?? true {
-            notamsFetchedAt[a.code] = now
-            if let raws = await FAANOTAMs.texts(for: a, clientID: id, clientSecret: secret) {
-                notams[a.code] = raws.compactMap { NOTAMDecoder.decode($0, airport: a) }
-            }
-        }
     }
 
     /// After a flight's alert level changes: puts back, or takes away, its scheduled reminders.
@@ -493,7 +471,7 @@ final class AppModel: ObservableObject {
     }
 
     func loadHistory(for f: Flight, days: Int = 7) async {
-        histories[f.id] = await provider.history(of: f, days: days)
+        histories[f.id] = await provider(for: f).history(of: f, days: days)
         await refresh(id: f.id)
     }
 
@@ -618,7 +596,7 @@ final class AppModel: ObservableObject {
     func handle(url: URL) {
         if url.isFileURL {
             // A flight sent from another Keepsky: offer to follow it. One that can't be read falls through to the import.
-            if FlightFile.isFlightFile(url), let offer = FlightFile.read(url)?.offer(isDemo: provider.isDemo) {
+            if FlightFile.isFlightFile(url), let offer = FlightFile.read(url)?.offer(isDemo: !looksUpForReal) {
                 pendingFlightOffer = offer
                 return
             }
@@ -650,7 +628,7 @@ final class AppModel: ObservableObject {
                        departure: FlightEndpoint(airport: a, scheduled: Date(timeIntervalSince1970: dep)),
                        arrival: FlightEndpoint(airport: b, scheduled: Date(timeIntervalSince1970: arr)))
         f.friendName = q["by"].map { String($0.prefix(40)) }.flatMap { $0.isEmpty ? nil : $0 } ?? String(localized: "A friend")
-        f.source = provider.isDemo ? .manual : .live
+        f.source = looksUpForReal ? .live : .manual
         pendingFriendImport = f
     }
 

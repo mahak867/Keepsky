@@ -1,8 +1,7 @@
 // The phone: built from plain geometry and lit by its own soft boxes. The screens are real pictures of the app.
 import { AdditiveBlending, Color, DirectionalLight, ExtrudeGeometry, Group, LinearFilter, LinearMipmapLinearFilter, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, PerspectiveCamera, PMREMGenerator, BoxGeometry, Scene, ShaderMaterial, Shape, ShapeGeometry, Texture, Vector2, Vector4, WebGLRenderer } from "three";
+import { SCREENS, type ScreenName } from "./screens";
 
-export type ScreenName = "flights" | "window" | "side" | "passport" | "year";
-export const SCREENS: ScreenName[] = ["flights", "window", "side", "passport", "year"];
 export type Phone = ReturnType<typeof createPhone>;
 export type Sky = "sunrise" | "day" | "night";
 type RGB = [number, number, number];

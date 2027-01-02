@@ -1,11 +1,11 @@
 import Foundation
 
 /// Made-up places for the airport guide's screenshots and UI tests, at the two airports of the demo connection
-/// (HY 431 San Francisco to Chicago O'Hare, then HY 88 from gate M11). The names are invented and the positions only
+/// (YY 431 San Francisco to Chicago O'Hare, then YY 88 from gate M11). The names are invented and the positions only
 /// roughly where such places might be, so the guide has something to show without a network request.
 enum AirportGuideSamples {
     static func seed() async {
-        // HY 431 leaves from gate D14 in terminal 1 (DemoProvider). O'Hare's gates are seeded by ScreenshotScenario.
+        // YY 431 leaves from gate D14 in terminal 1 (DemoProvider). O'Hare's gates are seeded by ScreenshotScenario.
         // No terminal tag on purpose: with one, the When to leave card would place its Look Around preview at these
         // made-up gates, and an interactive street scene in the flight details swallows the UI tests' scrolling.
         // The guide still finds terminal 1 from the sample terminal building below.

@@ -230,13 +230,13 @@ final class IntentAnswerTests: XCTestCase {
         let now = Date()
         let sample = DemoProvider.sampleFlights(now: now)
         XCTAssertFalse(sample.isEmpty)
-        // HY 431 is the next departure; CB 515 (cancelled) and VL 12 (in the air) must not be picked for a gate or a leave time.
-        XCTAssertTrue(NextGateIntent.answer(flights: sample, now: now).contains("HY 431"))
-        XCTAssertTrue(WhenToLeaveIntent.answer(flights: sample, now: now).hasPrefix("For HY 431"))
-        XCTAssertTrue(IsMyFlightDelayedIntent.answer(flights: sample, now: now).contains("HY 431"))
+        // YY 431 is the next departure; ZZ 515 (cancelled) and XX 12 (in the air) must not be picked for a gate or a leave time.
+        XCTAssertTrue(NextGateIntent.answer(flights: sample, now: now).contains("YY 431"))
+        XCTAssertTrue(WhenToLeaveIntent.answer(flights: sample, now: now).hasPrefix("For YY 431"))
+        XCTAssertTrue(IsMyFlightDelayedIntent.answer(flights: sample, now: now).contains("YY 431"))
         let plane = WheresMyPlaneIntent.answer(flights: sample, now: now)
-        XCTAssertTrue(plane.contains("HY 431") || plane.contains("brings your plane"), plane)
-        XCTAssertFalse(FlightStatusIntent.answer(number: "CB 515", flights: sample, now: now).contains("Gate"))
+        XCTAssertTrue(plane.contains("YY 431") || plane.contains("brings your plane"), plane)
+        XCTAssertFalse(FlightStatusIntent.answer(number: "ZZ 515", flights: sample, now: now).contains("Gate"))
         XCTAssertFalse(NextFlightIntent.reply(flights: sample, now: now).value.isEmpty)
     }
 

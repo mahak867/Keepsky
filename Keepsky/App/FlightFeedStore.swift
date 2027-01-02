@@ -17,7 +17,7 @@ final class FlightFeedStore: ObservableObject {
     enum Mode: Equatable {
         /// Screenshots and UI tests: made-up posts in memory.
         case local
-        /// Your own Keepsky server with the feed turned on.
+        /// A Keepsky server (the public one or your own) with the feed turned on.
         case remote
         /// No server, or the server has no feed: the screen says why.
         case unavailable(FlightFeedError)
@@ -799,7 +799,7 @@ final class FlightFeedStore: ObservableObject {
         let renderer = ImageRenderer(content: SampleFlightArt(index: 5).frame(width: 400, height: 250))
         renderer.scale = 1
         let jpeg = renderer.uiImage?.jpegData(compressionQuality: 0.7)
-        let tag = FeedFlightTag(number: "CB 515", airline: "Cobalt", from: "MAA", to: "BOM", date: sample.first?.flight?.date ?? "2026-12-20",
+        let tag = FeedFlightTag(number: "ZZ 515", airline: "Cobalt", from: "MAA", to: "BOM", date: sample.first?.flight?.date ?? "2026-12-20",
                                 aircraft: "Airbus A321neo", registration: nil)
         _ = outbox.enqueue(caption: String(localized: "Coastline all the way up. Posting this the moment we land."), jpeg: jpeg,
                            pixelWidth: 400, pixelHeight: 250, flight: tag, server: serverKey)

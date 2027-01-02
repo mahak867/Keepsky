@@ -32,7 +32,7 @@ if (!still()) {
 // The two strips that roll need a second copy to roll into; a page without motion shows each picture once.
 if (!still()) for (const strip of $$("[data-twice]")) for (const n of [...strip.children]) { const again = n.cloneNode(true) as HTMLElement; again.setAttribute("aria-hidden", "true"); strip.append(again); }
 
-$("#load-skip").addEventListener("click", () => root.classList.replace("loading", "still"));
+$("#load-skip").addEventListener("click", () => { if (root.dataset.story === "on") document.dispatchEvent(new Event("early:now")); else root.classList.replace("loading", "still"); });
 
 // ---- The sign-up window ----
 const dialog = $<HTMLDialogElement>("#join"), email = $<HTMLInputElement>("#email");
