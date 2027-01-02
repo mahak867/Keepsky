@@ -182,3 +182,23 @@ test("nothing is wider than the screen", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }
 });
+
+test("inside the Android app the sky comes without our bars, from the app's airport, and Back closes what is open", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("keepsky.sky.chart", "slow");
+    const said: boolean[] = []; Object.assign(window, { said, KeepskyApp: { covers: (x: boolean) => said.push(x) } });
+  });
+  await page.setViewportSize({ width: 412, height: 800 });
+  await page.goto("/sky?in=app&top=40&bottom=110&at=MAA&miles=1");
+  await expect(page.getByText("Looking up from Chennai")).toBeVisible();
+  await expect(page.locator(".dock, .topbar, .preview-strip")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /location|settings/i })).toHaveCount(0);
+  await expect(page.getByText("Live positions aren't switched on yet.")).toBeVisible();
+  expect(await page.locator("main h1").first().evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(40);
+  await page.locator(".sky-list li button").first().click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(true);
+  await page.evaluate(() => window.keepskyBack!());
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(false);
+});

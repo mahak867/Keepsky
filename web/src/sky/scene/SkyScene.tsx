@@ -33,6 +33,9 @@ export default function SkyScene({ at, pack, list, t, heading, facing, weather, 
     world.current = w;
     w.onDraw = (seen) => {
       const size = { w: el.clientWidth, h: el.clientHeight }, by = new Map(seen.map((s) => [s.id, s])), k = cur.current.keep, fixed: { x: number; y: number; w: number; h: number }[] = [{ x: size.w / 2, y: k.top / 2, w: size.w, h: k.top }, { x: size.w - k.right / 2, y: size.h / 2, w: k.right, h: size.h }, { x: k.left / 2, y: size.h / 2, w: k.left, h: size.h }, { x: size.w / 2, y: size.h - k.bottom / 2, w: size.w, h: k.bottom }];
+      // What lies over the sky on a phone: no name goes behind it.
+      const from = el.getBoundingClientRect();
+      for (const c of document.querySelectorAll(".sky-full .sky-chips, .sky-full .sky-gap .btn")) { const b = c.getBoundingClientRect(); fixed.push({ x: b.x - from.x + b.width / 2, y: b.y - from.y + b.height / 2, w: b.width, h: b.height }); }
       for (const c of lines.querySelectorAll<HTMLElement>("[data-way]")) { const b = Number(c.dataset["way"]) * rad, s = w.spot(Math.sin(b) * 46.3, Math.cos(b) * 46.3); c.hidden = !s; if (s) { c.style.translate = `${s.x}px ${s.y}px`; fixed.push({ x: s.x, y: s.y, w: 20, h: 20 }); } }
       const you = lines.querySelector<HTMLElement>("[data-you]"), here = w.spot(0, 0); if (you && here) { you.style.translate = `${here.x}px ${here.y}px`; fixed.push({ x: here.x, y: here.y, w: 26, h: 26 }); }
       const tags = [...lines.querySelectorAll<HTMLElement>("[data-id]")], first = (id: string) => (id === cur.current.selected ? 0 : cur.current.list.find((s) => s.id === id)?.own ? 1 : 2);

@@ -1,6 +1,7 @@
 // "What's that plane?": the sky over a place, with every plane in it. While live positions are switched off on the
 // server the planes are made up and say so.
 import { hasGraphicsCard } from "../ui/graphics";
+import { APP_AIRPORT, APP_MILES, IN_APP } from "../app/inApp";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { SettingsButton } from "../app/App";
 import { useScreen } from "../app/router";
@@ -42,7 +43,7 @@ const KEPT_WHY = "keepsky.sky.chart", whyKept = (): Why | null => { try { const 
 
 export default function SkyPage(): ReactElement {
   useScreen("Sky");
-  const wide = useWide(), online = useOnline(), t = useNow(1), miles = useStore(settings, (s) => s.miles), hidden = useStore(settings, (s) => s.samplesHidden);
+  const wide = useWide(), online = useOnline(), t = useNow(1), miles = useStore(settings, (s) => s.miles) || APP_MILES, hidden = useStore(settings, (s) => s.samplesHidden) || IN_APP;
   const state = useStore(flights, (s) => s), mine = visible(state, hidden);
   const [picked, setPicked] = useState<Spot | null>(null), [picking, setPicking] = useState(false), [finding, setFinding] = useState(false), [problem, setProblem] = useState<SpotProblem | null>(null);
   const [config, setConfig] = useState<LiveConfig | null>(null), [kind, setKind] = useState<Kind | null>(null), [chosen, setChosen] = useState<string>(), [putAway, setPutAway] = useState<string>();
@@ -51,7 +52,7 @@ export default function SkyPage(): ReactElement {
 
   // Your spot this visit, else the airport picked last time, else where your next flight leaves from.
   const usual = useMemo(() => {
-    const saved = airports?.get(readJSON<string>(KEY, "")), next = featured(mine)?.departure.airport;
+    const saved = airports?.get(readJSON<string>(KEY, "")) ?? (APP_AIRPORT ? airports?.get(APP_AIRPORT) : undefined), next = featured(mine)?.departure.airport;
     return saved ? spotOf(saved) : next ? spotOf(next) : FIRST;
   }, [state.ready, state.own, hidden]); // Not on every refresh: the sky shouldn't move to another city by itself.
   const spot = picked ?? usual, ready = config !== null && (state.ready || state.failed);
@@ -83,15 +84,23 @@ export default function SkyPage(): ReactElement {
   const pick = (id: string) => { setChosen(id); if (scene) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   useEffect(() => { if (!open || !scene) return; const key = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(); }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
 
+  // The app's Back closes what is open here before it leaves the sky.
+  useEffect(() => {
+    if (!IN_APP) return;
+    window.keepskyBack = () => { if (picking) setPicking(false); else if (open) close(); };
+    window.KeepskyApp?.covers(picking || Boolean(open));
+  });
+
   const notice = !live && <Notice icon={online ? "info" : "offline"}><p><SampleTag /> <b>{online ? "Live positions aren't switched on yet." : "You're offline."}</b> {online ? "The planes here are made up, to show how it works." : "Live positions need a connection. The planes here are made up."}{all.some((s) => s.own && s.own.source !== "demo") && " Your own flights are real, placed from their times."}</p></Notice>;
   const place = (
     <section className="sky-place" aria-label="Where you're looking from">
       <p><Icon name={spot.here ? "locate" : "target"} size={18} /><span>Looking up from <b>{spot.name}</b></span></p>
       <div className="row">
-        <Button kind="tint" small icon="locate" busy={finding} onClick={() => void here()}>{finding ? "Finding you" : spot.here ? "Find me again" : "Use my location"}</Button>
+        {/* The app asks for no location, so it has none to give. */}
+        {!IN_APP && <Button kind="tint" small icon="locate" busy={finding} onClick={() => void here()}>{finding ? "Finding you" : spot.here ? "Find me again" : "Use my location"}</Button>}
         <Button kind="quiet" small icon="search" onClick={() => setPicking(true)}>Pick an airport</Button>
       </div>
-      <p className="muted caption">{live ? `Your location stays in this browser. Only a spot rounded to about a kilometre is sent, to look up the planes there.` : "Your location stays in this browser and isn't saved or sent."}</p>
+      {!IN_APP && <p className="muted caption">{live ? `Your location stays in this browser. Only a spot rounded to about a kilometre is sent, to look up the planes there.` : "Your location stays in this browser and isn't saved or sent."}</p>}
     </section>
   );
   const alerts = <>
