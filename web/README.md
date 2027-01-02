@@ -40,11 +40,20 @@ The name, web address and contact email are in one file, [src/early/brand.ts](sr
 1. Apply `../backend/migrations/0013_early_access.sql` and `0015_early_plan.sql`, then deploy the server, then the site: an older server would save a Premium choice as free. Until the first of these the form says something went wrong.
 2. Give the server a list key of your own, 32 characters or more: in the Cloudflare dashboard, **contrail-backend > Settings > Variables and Secrets > Add**, type Secret, name `EARLY_LIST_KEY`. A password manager can make one and keep it.
 3. Join once yourself, then look in the database's `rate` table: the `early:ip:` row must hold your own network's address. If it holds the same one for everybody, raise `RATE_EARLY_JOINS_PER_HOUR_PER_IP` and `RATE_EARLY_JOINS_PER_DAY_PER_IP` before posting the link, or the 41st person in an hour is turned away.
-4. Open `/early-access-list` on your site and type the key: the count, what people would pay, the emails, and a download for a spreadsheet.
+4. Open `/owner` on your site and type the key ([below](#the-owners-view)): the count, what people would pay, the emails, and a download for a spreadsheet.
 5. Shared links point at the address in `src/early/brand.ts`. To point one build elsewhere, set `SITE_URL` to `https://<address>`: in Cloudflare, **contrail-web > Settings > Build > Variables**. If it is set there, it wins, so change or remove it when the address changes.
 
 Emails aren't confirmed, because nothing here sends mail, so expect a few with typing mistakes.
 
+## The owner's view
+
+`/owner` (`owner.html`, `src/owner`) is one private page for whoever runs the site: reported posts, comments and profiles to approve or remove, the sign-up list, and a link to every part of the app. `/early-access-list`, its older address, leads there.
+
+It opens with either of two server secrets, set as in step 2 above: `EARLY_LIST_KEY` for the sign-ups and `MOD_TOKEN` for the reports, each 32 characters or longer. Give both the same value and one key opens everything; keep them apart and each part asks for its own.
+
+- **The key stays in the page's memory.** It is never saved, never in an address, and sent only in the `Authorization` header. Lock, a reload or leaving the page forgets it with everything it opened. The service worker keeps nothing of this page.
+- **The Worker lets four moderation routes through** (`queue`, `photo`, `review`, `suspend`), and only when the request itself carries a key. It never adds this browser's own key to them, so another site can't act through a signed-in browser. Every other `/v1/mod/` route and all of `/v1/jobs/` stay closed.
+- **Undoing a suspension** works from the page while the account is in the queue, or until you lock the page after suspending it. After that, use the command in [../backend/README.md](../backend/README.md#moderating) with the account's id.
 ## The old address
 
 The site was called Contrail and lived at `contrail.mahakf.xyz`. That address stays on the same Worker as `keepsky.mahakf.xyz`, for good:

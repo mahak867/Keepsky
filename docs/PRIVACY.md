@@ -1,6 +1,6 @@
 # Keepsky privacy policy
 
-_Last updated: January 1, 2027_
+_Last updated: January 2, 2027_
 
 Keepsky is a flight tracker for iPhone, iPad, Apple Watch, Mac, Android and the web. It is made by Mahak Fahad ("we", "us"). This page says what Keepsky keeps on your device, what it sends elsewhere and why, how long anything is kept, and how to delete it.
 
@@ -15,7 +15,7 @@ Questions or deletion requests: [keepsky@mahakf.xyz](mailto:keepsky@mahakf.xyz).
 
 Not every app has every feature. Where something exists only in some of them, this page says so. "iPhone and iPad" means the App Store version. Test versions that we hand out can also show live planes; section 1 (Location) and section 2 say what those send. The Android app isn't released yet; what it says about Android describes the version being built.
 
-**What is running on January 1, 2027.** Flight lookups through our server (section 3) are written, but not switched on yet. Until they are, the server asks AeroDataBox nothing for you, and you type a flight's times in. The apps aren't in any store yet either. Test versions handed out before today work differently in one way: with an AeroDataBox key of your own, they ask AeroDataBox directly from your device, with that key, and you can choose to store the key on our server, encrypted, so that it can check your synced flights. We will update this paragraph when the lookups start.
+**What is running on January 2, 2027.** Flight lookups through our server (section 3) are written, but not switched on yet. Until they are, the server asks AeroDataBox nothing for you, and you type a flight's times in. The apps aren't in any store yet either. Test versions handed out before today work differently in one way: with an AeroDataBox key of your own, they ask AeroDataBox directly from your device, with that key, and you can choose to store the key on our server, encrypted, so that it can check your synced flights. We will update this paragraph when the lookups start.
 
 ## 1. What stays on your device
 
