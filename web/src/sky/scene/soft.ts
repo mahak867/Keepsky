@@ -29,8 +29,8 @@ export function eyeOf(c: PerspectiveCamera, w: number, h: number): Eye {
   const p = c.projectionMatrix.elements, m = c.matrixWorld.elements, way = (a: number, b: number, z: number) => [0, 1, 2].map((i) => m[i]! * a + m[4 + i]! * b + m[8 + i]! * z) as V3;
   return { eye: [m[12]!, m[13]!, m[14]!], first: way((-1 + 1 / w + p[8]!) / p[0]!, (1 - 1 / h + p[9]!) / p[5]!, -1), right: way(2 / w / p[0]!, 0, 0), down: way(0, -2 / h / p[5]!, 0), fine: 2 / h / p[5]! };
 }
-/** How rough a moving picture has to be to come about 25 times a second, from how long the last one took. */
-export const pace = (scale: number, ms: number): number => Math.max(0.16, Math.min(0.6, scale * Math.sqrt(Math.max(0.5, Math.min(1.7, 34 / Math.max(4, ms))))));
+/** How rough a moving picture has to be to come about 30 times a second, from how long the last one took. */
+export const pace = (scale: number, ms: number): number => Math.max(0.16, Math.min(0.6, scale * Math.sqrt(Math.max(0.5, Math.min(1.7, 26 / Math.max(4, ms))))));
 /** The light on the planes, as the lamps of the 3D scene add up. */
 export function planeLight(l: Light, sun: V3, up: number, rain: number, wet: boolean): SoftLight {
   const dusk = 1 - Math.min(1, l.power / 0.7), dark = Math.max(0, Math.min(1, (3 - up) / 8)), c = (x: Color, k: number): V3 => [x.r * k, x.g * k, x.b * k], of = (x: V3) => new Color().setRGB(...x);
@@ -41,6 +41,11 @@ export function planeLight(l: Light, sun: V3, up: number, rain: number, wet: boo
 export function lampAt(which: number, time: number, x: number): { bright: number; flash: number; big: number } {
   const step = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }, s = time * 0.8 + x * 0.013, t = s - Math.floor(s), flash = step(0, 0.015, t) * step(0.09, 0.03, t), beacon = Math.max(0, Math.sin(time * 3.4)) ** 6;
   return which < 2 ? { bright: 0.8 + flash * 1.6, flash, big: 1 + flash * 0.7 } : which === 2 ? { bright: 0.8, flash: 0, big: 1 } : { bright: 0.15 + beacon, flash: 0, big: 1 };
+}
+/** A trail without its last `by` kilometres, which the plane itself covers; null where nothing is left of it. */
+export function backTo(pts: V3[], by: number): V3[] | null {
+  let left = by; for (let i = pts.length - 1; i > 0; i--) { const a = pts[i]!, b = pts[i - 1]!, l = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); if (l > left) { const t = left / l; return [...pts.slice(0, i), [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]]; } left -= l; }
+  return null;
 }
 const LAMPS: V3[] = [[1, 0.1, 0.07], [0.1, 1, 0.35], [1, 1, 1], [1, 0.12, 0.08]];
 /** A light's glow, drawn once for each colour. */
@@ -84,7 +89,7 @@ export class SoftWorld extends Stand {
     if ("model" in a) { this.loaded.get(a.model)?.(a); return; } if ("noModel" in a) { this.loaded.get(a.noModel)?.(null); this.loads.delete(a.noModel); return; }
     if (planes || "plane" in a) { if ("plane" in a) this.cut(a); return; }
     this.idle.push(w); const j = this.job; if (!j || j.job !== a.job) { this.work(); return; }
-    j.to[1].putImageData(new ImageData(a.bytes, j.w, a.to - a.from), 0, a.from); j.left -= a.to - a.from; if (j.left <= 0) this.ask(true); else this.work();
+    j.to[1].putImageData(new ImageData(a.bytes, j.w, a.to - a.from), 0, a.from); j.left -= a.to - a.from; if (j.left <= 0) { j.working = performance.now() - j.began; cancelAnimationFrame(this.frame); this.now(); } else this.work();
   }
   /** Hands the next strips of the picture to whoever is free. */
   private work(): void { const j = this.job; while (j && j.next < j.h && this.idle.length) { const from = j.next, to = Math.min(j.h, from + j.rows); j.next = to; this.tell(this.idle.pop()!, { do: "band", job: j.job, eye: j.eye, air: this.air(), w: j.w, from, to, quick: j.quick }); } }
@@ -117,27 +122,32 @@ export class SoftWorld extends Stand {
   protected override specOf(id: string): Craft | undefined { return this.crafts.get(id)?.spec; }
   /** Asks for a new picture. `hand` is for what the person does, which can't wait. */
   ask(hand = false): void { if (this.ended) return; if (hand) this.hand = performance.now(); clearTimeout(this.later); this.later = undefined; this.frame ||= requestAnimationFrame(this.now); }
-  private soon(ms: number): void { this.later ??= setTimeout(() => { this.later = undefined; this.ask(); }, ms); }
+  private due = 0;
+  /** Another picture in a while, or sooner when one is already due. */
+  private soon(ms: number): void { const t = performance.now() + ms; if (this.later !== undefined) { if (this.due <= t) return; clearTimeout(this.later); } this.due = t; this.later = setTimeout(() => { this.later = undefined; this.ask(); }, ms); }
   wipe(x: number, y: number): void { this.rain.wet?.wipe(x, y); this.ask(true); }
 
   private now = (): void => {
     this.frame = 0; if (this.ended || document.hidden || this.size.x < 2) return; const t = performance.now();
     // While a rough picture is on its way the camera stays where that one was taken from.
-    const j = this.job; if (j && j.left <= 0) { this.job = null; if (j.quick) this.scale = pace(this.scale, t - j.began); this.before = !this.calm && !j.quick && this.shown ? this.shown : null; if (this.shown && !this.before) this.spare.push(this.shown.to); this.shown = j; j.fade = this.before ? t : 0; this.stale = true; }
+    const j = this.job; if (j && j.left <= 0) { this.job = null; if (j.quick) this.scale = pace(this.scale, j.working); this.before = !this.calm && !j.quick && this.shown ? this.shown : null; if (this.shown && !this.before) this.spare.push(this.shown.to); this.shown = j; j.fade = this.before ? t : 0; this.stale = true; }
     if (this.before && this.shown && t - this.shown.fade > 260) { this.spare.push(this.before.to); this.before = null; this.stale = true; }
     const dt = Math.min(0.1, (t - this.last) / 1000 || 0); this.last = t; if (!this.calm) this.time += dt;
-    if (this.stale || this.before) this.compose(); this.show(dt);
+    // Planes that come back while the next land is being worked out go into that picture.
+    const busy = this.job?.quick && this.shown; if (!busy) { if (this.stale || this.before) this.compose(); this.show(dt); }
     if (!this.job?.quick) { this.look(dt); this.next(t); }
-    if (!this.calm && (this.before || (this.shine > 0 && this.crafts.size) || this.wet)) this.ask0(); else if (!this.calm && this.moving) this.ask0();
+    if (this.calm) return; if (this.before || (this.moving && !this.job)) this.ask0();
+    // Rain needs about 30 pictures a second, and blinking lights fewer.
+    else if (this.wet) this.soon(20); else if (this.shine > 0 && this.placed.length) this.soon(36);
   };
-  private ask0(): void { this.frame ||= requestAnimationFrame(this.now); }
+  /** The next step of something already under way. */ private ask0(): void { if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }
   private moving = false; private aimed = ""; private settled = 0; private turned = 0;
   /** Decides what the land needs: nothing, a rough picture now, or a sharp one. */
   private next(t: number): void {
-    const c = this.camera, aim = [...c.position.toArray(), ...c.quaternion.toArray(), c.view?.offsetX ?? 0, c.view?.offsetY ?? 0].map((x) => x.toFixed(3)).join(), moved = aim !== this.aimed; const by = t - this.hand < 400, creeping = this.near > 0.9 && !by && this.shown; this.moving = moved && !this.calm && !creeping; if (moved) { this.aimed = aim; this.settled = t; this.stale = true; }
+    const c = this.camera, aim = [...c.position.toArray().map((x) => Math.round(x * 50)), ...c.quaternion.toArray().map((x) => Math.round(x * 4000)), c.view?.offsetX ?? 0, c.view?.offsetY ?? 0].map(Math.round).join(), moved = aim !== this.aimed; const by = t - this.hand < 400, creeping = this.near > 0.9 && !by && this.shown; this.moving = moved && !this.calm && !creeping; if (moved) { this.aimed = aim; this.settled = t; this.stale = true; }
     const { x: w, y: h } = this.size, W = this.canvas.width, H = this.canvas.height, full = Math.min(1, Math.sqrt(MOST / (W * H))), key = `${aim}|${w}x${h}|${this.airKey}|${this.version}`, shown = this.shown;
     // Following a plane, the land slips by slowly: a picture of it some times a second is enough.
-    if (creeping && shown) { if (moved && !this.calm) this.soon(45); if (shown.key === key || this.job || t - this.turned < (this.calm ? 3000 : 120)) { if (shown.key !== key) this.soon(60); return; } this.turned = t; this.begin(key, this.calm ? full : Math.min(full, Math.max(0.45, this.scale * 1.3)), !this.calm, t); return; }
+    if (creeping && shown) { if (moved && !this.calm) this.soon(45); const wait = this.turned + (this.calm ? 3000 : 120) - t; if (shown.key === key || this.job || wait > 0) { if (shown.key !== key && !this.job) this.soon(wait + 5); return; } this.turned = t; this.begin(key, this.calm ? full : Math.min(full, Math.max(0.45, this.scale * 1.3)), !this.calm, t); return; }
     if (shown?.key === key && !shown.quick) { this.job = null; if (!this.calm && this.air().cover > 0.08) { const k = (this.shot.wind.kmh / 3600) * 1, to = (this.shot.wind.from + 180) * DEG; if (t - shown.began > 20_000) { const s = this.time; this.drift = [-Math.sin(to) * k * s, -Math.cos(to) * k * s]; this.version++; } this.soon(20_500); } return; }
     if (this.job?.key === key) return;
     const same = shown && shown.key.slice(0, aim.length) === aim;
@@ -157,11 +167,11 @@ export class SoftWorld extends Stand {
     if (this.before) { g.drawImage(this.before.to[0], 0, 0, el.width, el.height); g.globalAlpha = Math.min(1, (performance.now() - s.fade) / 240); } g.drawImage(s.to[0], 0, 0, el.width, el.height); g.globalAlpha = 1;
     g.setTransform(d, 0, 0, d, 0, 0); this.placed = this.place(); const day = Math.min(1, this.light.power / 2);
     if (day > 0.05) for (const p of this.placed) { const k = p.f.cut?.shade; if (k && p.under) { const z = p.px / p.f.cut!.px; g.drawImage(k.pic, p.under.x + k.x * z, p.under.y + k.y * z, k.w * z, k.h * z); } }
-    for (const p of this.placed) this.line(g, [[p.f.spec.x, 0, -p.f.spec.z], [p.f.spec.x, p.f.spec.y, -p.f.spec.z]], [1, 1], 0.8, p.f.spec.chosen ? 0.85 : 0.2, "255,255,255");
+    for (const p of this.placed) this.line(g, [[p.f.spec.x, 0, -p.f.spec.z], [p.f.spec.x, p.f.spec.y, -p.f.spec.z]], [1, 1], 0.8, p.f.spec.chosen ? 0.85 - 0.4 * this.near : 0.2, "255,255,255");
     for (const p of this.placed) {
       const c = p.f.spec, pts: V3[] = [...c.trail.map(([x, y, z]): V3 => [x, y, -z]), [c.x, c.y, -c.z]], n = pts.length, from = pts[n - 2], near = from && this.camera.position.distanceTo(new Vector3(...from)) < p.away, cut = p.f.cut, trail = () => this.line(g, pts, pts.map((_, i) => (i / (n - 1)) ** 2 * 0.9), c.chosen ? 2.6 : c.y > 7.5 ? 2.2 : 1.3, c.chosen ? 1 : 0.62 + 0.3 * this.dark, c.chosen ? "70,161,255" : "255,255,255");
       // A trail that comes towards you starts at the tail, in front of the plane; any other starts behind it.
-      if (near && from) { const m = new Vector3(...pts[n - 1]!), back = new Vector3(...from).sub(m), l = back.length(), half = Math.min(l * 0.95, p.f.length * p.k * 0.46); pts[n - 1] = m.addScaledVector(back, half / (l || 1)).toArray(); } else trail();
+if (near) { const gone = backTo(pts, p.f.length * p.k * 0.46); if (gone) { pts.length = 0; pts.push(...gone); } } else trail();
       if (cut && !p.behind) { const z = p.px / cut.px; g.drawImage(cut.pic, p.at.x + cut.x * z, p.at.y + cut.y * z, cut.w * z, cut.h * z); } if (near) trail();
     }
     this.onDraw?.(this.seen); this.portraits();
@@ -209,8 +219,8 @@ export class SoftWorld extends Stand {
     for (const p of all) {
       const { f } = p, c = f.cut; if (!f.of || p.behind) continue; const fine = moving ? 2 : f.spec.chosen && this.near > 0.5 ? 8 : 4;
       if (c && c.light === key && c.fine >= fine && c.way.angleTo(p.way) < (moving ? 0.02 : 0.004) && Math.abs(c.px / p.px - 1) < (moving ? 0.06 : 0.01) && Math.hypot(c.spot.x - p.at.x, c.spot.y - p.at.y) < (air.cover > 0.08 ? (moving ? 30 : 6) : 200)) continue;
-      // The part of the screen it is in, a little larger than the plane.
-      const r = (p.px / f.length) * f.of.reach * 0.58 + 4, x0 = Math.floor(Math.max(0, (p.at.x - r) * d)), x1 = Math.ceil(Math.min(W, (p.at.x + r) * d)), y0 = Math.floor(Math.max(0, (p.at.y - r) * d)), y1 = Math.ceil(Math.min(H, (p.at.y + r) * d)), out = x1 - x0 < 2 || y1 - y0 < 2, w = out ? 1 : x1 - x0, h = out ? 1 : y1 - y0;
+      // The part of the screen it is in, a little larger than the plane, and past the edge of the screen while it moves.
+      const r = (p.px / f.length) * f.of.reach * 0.58 + 4, more = moving ? Math.min(240, r * 0.6) * d : 0, x0 = Math.floor(Math.max(-more, (p.at.x - r) * d)), x1 = Math.ceil(Math.min(W + more, (p.at.x + r) * d)), y0 = Math.floor(Math.max(-more, (p.at.y - r) * d)), y1 = Math.ceil(Math.min(H + more, (p.at.y + r) * d)), out = x1 - x0 < 2 || y1 - y0 < 2, w = out ? 1 : x1 - x0, h = out ? 1 : y1 - y0;
       const m = new Matrix4().set(W / w, 0, 0, (W - 2 * x0) / w - 1, 0, H / h, 0, 1 - (H - 2 * y0) / h, 0, 0, 1, 0, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse), u = this.shadeAt(f.spec, this.sunAt), across = p.k * 88, turn = this.turnOf(f.spec).y; let shade: PlaneJob["shade"] = null;
       if (day > 0.05 && p.under) {
         // Only as much of the ground as the plane's outline covers, with its soft edge. Where part of that is behind the eye, all of the screen.

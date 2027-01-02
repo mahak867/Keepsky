@@ -131,8 +131,9 @@ export class Painter {
   /** About how thick the cloud is, from the plan. */
   private rough(x: number, y: number): number { const n = PLAN * 4, i = Math.max(0, Math.min(n - 2, x * (4 / SQUARE) - 0.5)), j = Math.max(0, Math.min(n - 2, y * (4 / SQUARE) - 0.5)), p = i | 0, q = j | 0, f = i - p, g = j - q, o = q * n + p, r = this.raw; return (r[o]! * (1 - f) + r[o + 1]! * f) * (1 - g) + (r[o + n]! * (1 - f) + r[o + n + 1]! * f) * g; }
   /** How far along a ray the ground is, or 0 for none. */
-  private reach(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number): number {
+  private reach(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number, quick: boolean): number {
     const most = this.most, flat = Math.sqrt(dx * dx + dz * dz), end = dy < -1e-5 ? -ey / dy : 0; if (most < 0.02) return end;
+    if (quick && dy < -0.15) { const t = (this.height(ex + end * dx, ez + end * dz) - ey) / dy; return (this.height(ex + t * dx, ez + t * dz) - ey) / dy; }
     // Hills stand up from the land, so a ray is followed through the air between the highest of them and the sea.
     let t = ey > most ? (dy < -1e-5 ? (most - ey) / dy : 1e9) : 0; const last = Math.min(end || 1e9, 260 / (flat || 1)); if (t >= last) return end; let over = ey + t * dy - this.height(ex + t * dx, ez + t * dz);
     for (let n = 0; n < 260 && t < last; n++) {
@@ -170,7 +171,7 @@ export class Painter {
     let o = 0;
     for (let y = from; y < to; y++) for (let x = 0; x < w; x++, o += 4) {
       let dx = F[0] + R[0] * x + D[0] * y, dy = F[1] + R[1] * x + D[1] * y, dz = F[2] + R[2] * x + D[2] * y; const dl = 1 / Math.sqrt(dx * dx + dy * dy + dz * dz); dx *= dl; dy *= dl; dz *= dl;
-      const t = this.reach(ex, ey, ez, dx, dy, dz), px = ex + dx * t, pz = ez + dz * t; let end = t;
+      const t = this.reach(ex, ey, ez, dx, dy, dz, quick), px = ex + dx * t, pz = ez + dz * t; let end = t;
       // What the air is along the ground that way: the colour that far land and clouds fade into.
       const flat = Math.sqrt(dx * dx + dz * dz) || 1; let s = (dx * sx + dz * sz) / flat; if (s < 0) s = 0; let p = s * s * s; p *= p; let q = p * p; q *= q; q *= q; const g = (p * 0.1 + q * 0.22) * glow, fr = hx + cx * g, fg = hy + cy * g, fb = hz + cz * g; let r0: number, r1: number, r2: number, open = 1;
       if (t <= 0 || px > HALF || px < -HALF || pz > HALF || pz < -HALF) end = 1e9;
@@ -198,7 +199,7 @@ export class Painter {
         if (water > 0 || rain > 0) {
           // Small waves, that break the sun up on the sea. Far off they are finer than a point.
           const calmer = 0.22 / (1 + (away / 70) ** 3), fa = major * 53.8, fb_ = major * 212.5, m1 = qx * 0.21 + time * 0.004, n1 = qy * 0.21 + time * 0.0025, m2 = qx * 0.83 - time * 0.006, n2 = qy * 0.83 + time * 0.004;
-          const pool = rain > 0 ? smooth(0.52, 0.7, lumps(qx * 0.11, qy * 0.11, major * 28.2)) * rain * (1 - water) : 0; let wX = 0, wZ = 0; if (water > 0 || pool > 0) { wX = (noise(0, m1, n1, fa) + noise(1, m2, n2, fb_) - 1) * calmer; wZ = (noise(1, m1, n1, fa) + noise(2, m2, n2, fb_) - 1) * calmer; } const wl = 1 / Math.sqrt(wX * wX + 1 + wZ * wZ); wX *= wl; wZ *= wl;
+          const pool = rain > 0 && !quick ? smooth(0.52, 0.7, lumps(qx * 0.11, qy * 0.11, major * 28.2)) * rain * (1 - water) : 0; let wX = 0, wZ = 0; if (water > 0 || pool > 0) { wX = (noise(0, m1, n1, fa) + noise(1, m2, n2, fb_) - 1) * calmer; wZ = (noise(1, m1, n1, fa) + noise(2, m2, n2, fb_) - 1) * calmer; } const wl = 1 / Math.sqrt(wX * wX + 1 + wZ * wZ); wX *= wl; wZ *= wl;
           const dot = dx * wX + dy * wl + dz * wZ, bx = dx - 2 * dot * wX, by = dy - 2 * dot * wl, bz = dz - 2 * dot * wZ; let bend = 1 - (dot < 0 ? -dot : 0); bend *= bend; bend *= bend;
           const up = by > 0 ? by : 0, v1 = 1 - up, v2 = v1 * v1, high = 1 - v2 * v2 * v2 * v1, sd = bx * sx + by * sy + bz * sz; const shine = sd > 0 ? sd : 0, s2 = shine * shine, s4 = s2 * s2, s8 = s4 * s4, s16 = s8 * s8, s32 = s16 * s16, k = (s4 * s2 * 0.1 + s32 * s16 * 0.22) * glow, m0 = hx + (Z[0] - hx) * high + cx * k, m3 = hy + (Z[1] - hy) * high + cy * k, m4 = hz + (Z[2] - hz) * high + cz * k;
           if (water > 0) { const e2 = water * 0.85, f = 0.1 + 0.7 * bend, sun = water * (s32 * s32 * s32 * s32 * s32 * 1.5 + s16 * s4 * s2 * 0.16) * Math.min(power, 2); r0 += (r0 * -0.45 + m0 * f) * e2 + cx * sun; r1 += (r1 * -0.45 + m3 * f) * e2 + cy * sun; r2 += (r2 * -0.45 + m4 * f) * e2 + cz * sun; }
@@ -221,7 +222,7 @@ export class Painter {
           }
           r0 += b0 * 0.04 * night; r1 += b1 * 0.07 * night; r2 += b2 * 0.14 * night;
         }
-        if (cover > 0 && shade > 0.004) { const k = 1 - shade * smooth(1 - cover, 1.16 - cover, lumps((qx + shX) * 0.019, (qy + shY) * 0.019, major * 4.864)); r0 *= k; r1 *= k; r2 *= k; }
+        if (cover > 0 && shade > 0.004) { const k = 1 - shade * smooth(1 - cover, 1.16 - cover, quick ? this.rough(qx + shX - this.mist.px, qy + shY - this.mist.py) : lumps((qx + shX) * 0.019, (qy + shY) * 0.019, major * 4.864)); r0 *= k; r1 *= k; r2 *= k; }
         const ai = away * 1.28, i = ai >= 511 ? 511 : ai | 0, h = hazes[i]! + (hazes[i + 1]! - hazes[i]!) * Math.min(1, ai - i), rim = smooth(HALF * 0.78, HALF * 0.99, d), haze = h > rim ? h : rim; r0 += (fr - r0) * haze; r1 += (fg - r1) * haze; r2 += (fb - r2) * haze;
       }
       // Rain seen from outside: grey curtains under the cloud.
@@ -239,12 +240,15 @@ export class Painter {
   /** What the clouds along a ray, as far as `end`, lay over the picture, in `veil`: their colour, and how much still shines through. */
   private sheets(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number, end: number, fine: number, fr: number, fg: number, fb: number, quick = false): void {
     const k = this.mist; veil[0] = veil[1] = veil[2] = 0; veil[3] = 1; if (dy < 1e-4 && dy > -1e-4) return;
+    // Most rays meet no cloud at all: a look at the plan along the way says so.
+    const t0 = (BASE - ey) / dy, t1 = (BASE + THICK - ey) / dy, flat = Math.sqrt(dx * dx + dz * dz), steps = Math.ceil((Math.abs(t1 - t0) * flat) / 2.8);
+    if (steps < 8) { let some = false; for (let i = 0; i <= steps && !some; i++) { const t = steps ? t0 + ((t1 - t0) * i) / steps : t0, p = ((ex + dx * t + k.wx - k.px) / SQUARE) | 0, q = ((k.wy - ez - dz * t - k.py) / SQUARE) | 0; some = p < 1 || q < 1 || p > PLAN - 2 || q > PLAN - 2 || this.plan[q * PLAN + p]! > 1.02 - k.cover; } if (!some) return; }
     // From the top one down: what lies over counts first, and once nothing shines through the rest is left out.
     for (let i = SHEETS - 1; i >= 0; i--) {
       const up = i / (SHEETS - 1), at = (BASE + up * THICK - ey) / dy; if (at < 0.5 || at > end) continue; const X = ex + dx * at, Z = ez + dz * at; if (X > CLOUDS || X < -CLOUDS || Z > CLOUDS || Z < -CLOUDS) continue;
       const cut = 1 - k.cover + 0.3 * LIFT[i]! + 0.05 * (1 - up) * (1 - up), x = X + k.wx, y = k.wy - Z, p = ((x - k.px) / SQUARE) | 0, q = ((y - k.py) / SQUARE) | 0; if (p >= 0 && q >= 0 && p < PLAN && q < PLAN && this.plan[q * PLAN + p]! < cut) continue;
-      if (this.rough(x - k.px, y - k.py) < cut - 0.045) continue;
-      const foot = Math.min(4, (at * fine) / Math.max(0.05, Math.abs(dy))), l = cloudAt(x, y, foot); if (l <= cut) continue; let a = smooth(cut, cut + 0.055, l); if (a < 0.01) continue;
+      const about = this.rough(x - k.px, y - k.py); if (about < cut - 0.045) continue;
+      const foot = Math.min(4, (at * fine) / Math.max(0.05, Math.abs(dy))), l = quick ? about : cloudAt(x, y, foot); if (l <= cut) continue; let a = smooth(cut, cut + 0.055, l); if (a < 0.01) continue;
       a *= (1 - smooth(CLOUDS * 0.55, CLOUDS * 0.95, Math.sqrt(X * X + Z * Z))) * 0.42; if (a < 0.002) continue;
       // Lit where there is less cloud towards the sun.
       const lit = clamp(0.62 + (l - (quick || k.rainy > 0.1 ? this.rough(x + k.toX - k.px, y + k.toY - k.py) : cloudAt(x + k.toX, y + k.toY, foot))) * 3.6 + up * 0.5), g = 0.55 + 0.95 * up, ai = at * 1.28, h = k.veils[ai >= 512 ? 512 : ai | 0]!;
