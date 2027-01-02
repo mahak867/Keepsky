@@ -2273,6 +2273,14 @@
    "hi": "यह अभी नहीं बजेगा: आपके फ़ोन को Keepsky के अलार्म की अनुमति देनी होगी।",
    "zh-Hans": "目前还不能响铃：您的手机需要允许 Keepsky 设置闹钟。"
   },
+  "It comes from the internet. Check your connection, then try again.": {
+   "es": "Viene de internet. Comprueba tu conexión e inténtalo de nuevo.",
+   "fr": "Il vient d'Internet. Vérifiez votre connexion, puis réessayez.",
+   "de": "Er kommt aus dem Internet. Prüfe deine Verbindung und versuche es dann erneut.",
+   "ja": "インターネットから読み込みます。接続を確認してから、もう一度お試しください。",
+   "hi": "यह इंटरनेट से आता है। अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।",
+   "zh-Hans": "天空来自互联网。请检查网络连接，然后重试。"
+  },
   "It goes for everyone, and can't be brought back.": {
    "es": "Desaparece para todos y no se puede recuperar.",
    "fr": "Il disparaît pour tout le monde et ne peut pas être récupéré.",
@@ -2624,6 +2632,14 @@
    "ja": "比較を読み込み中",
    "hi": "तुलना लोड हो रही है",
    "zh-Hans": "正在加载比较"
+  },
+  "Loading the sky": {
+   "es": "Cargando el cielo",
+   "fr": "Chargement du ciel",
+   "de": "Himmel wird geladen",
+   "ja": "空を読み込み中",
+   "hi": "आसमान लोड हो रहा है",
+   "zh-Hans": "正在加载天空"
   },
   "Loading your friends": {
    "es": "Cargando tus amigos",
@@ -4664,6 +4680,14 @@
    "ja": "サーバは前回の操作をまだ処理中です。",
    "hi": "सर्वर अभी पिछली कोशिश पर काम कर रहा है।",
    "zh-Hans": "服务器仍在处理上一次尝试。"
+  },
+  "The sky couldn't be loaded": {
+   "es": "No se pudo cargar el cielo",
+   "fr": "Impossible de charger le ciel",
+   "de": "Der Himmel konnte nicht geladen werden",
+   "ja": "空を読み込めませんでした",
+   "hi": "आसमान लोड नहीं हो सका",
+   "zh-Hans": "无法加载天空"
   },
   "The times you typed on a flight's page.": {
    "es": "Los tiempos que escribiste en la página de un vuelo.",

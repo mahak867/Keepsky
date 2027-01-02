@@ -823,6 +823,7 @@ Inside a polar circle	Dans un cercle polaire
 International buffer	Marge internationale
 Invite a friend	Inviter un ami
 It can't ring yet: your phone has to allow alarms from Keepsky.	Elle ne peut pas encore sonner : votre téléphone doit autoriser les alarmes de Keepsky.
+It comes from the internet. Check your connection, then try again.	Il vient d'Internet. Vérifiez votre connexion, puis réessayez.
 It follows this flight, and gets a stamp when you land.	Elle suit ce vol et reçoit un tampon à l’atterrissage.
 It goes for everyone, and can't be brought back.	Il disparaît pour tout le monde et ne peut pas être récupéré.
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	Il s'ajoute à votre liste avec ses horaires prévus. Les changements en direct et les alertes viendront quand la recherche de vols sera activée.
@@ -943,6 +944,7 @@ Loading activity	Chargement de l'activité
 Loading posts	Chargement des publications
 Loading the comparison	Chargement de la comparaison
 Loading the forecast…	Chargement de la prévision…
+Loading the sky	Chargement du ciel
 Loading weather…	Chargement de la météo…
 Loading your friends	Chargement de vos amis
 Local time	Heure locale
@@ -1401,6 +1403,7 @@ Shows how to earn it	Montre comment l'obtenir
 Shows the phrase full screen	Affiche la phrase en plein écran
 Side by side	Côte à côte
 Skip	Passer
+Sky	Ciel
 Snooze 10 min	Rappel dans 10 min
 Snow	Neige
 Snow in %@	Neige à %@
@@ -1569,6 +1572,7 @@ The server is busy. Try again in a minute.	Le serveur est occupé. Réessayez da
 The server is still working on the last try.	Le serveur traite encore le dernier essai.
 The server took too long to answer. Check your connection and try again.	Le serveur a mis trop de temps à répondre. Vérifiez votre connexion et réessayez.
 The server's answer couldn't be read. Is this a Keepsky server?	La réponse du serveur est illisible. Est-ce bien un serveur Keepsky ?
+The sky couldn't be loaded	Impossible de charger le ciel
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La source indique désormais l'arrivée à %@ au lieu de %@. L'horaire d'origine a été conservé et la nouvelle heure traitée comme une révision.
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La source indique désormais le départ à %@ au lieu de %@. L'horaire d'origine a été conservé et la nouvelle heure traitée comme une révision.
 The sun is down for the whole flight	Le soleil est couché pendant tout le vol

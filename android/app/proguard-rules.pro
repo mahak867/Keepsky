@@ -3,3 +3,5 @@
 -dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
+# What the sky page calls by name (platform/SkyWeb.kt).
+-keepclassmembers class app.keepsky.platform.SkyWeb$Bridge { @android.webkit.JavascriptInterface <methods>; }

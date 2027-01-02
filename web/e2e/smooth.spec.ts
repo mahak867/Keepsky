@@ -9,6 +9,7 @@ for (const [who, size, slower] of [["phone, 4x slower processor", { width: 390, 
   let first = 0, all = 0; const sizes = new Map<string, number>();
   await cdp.send("Network.enable");
   cdp.on("Network.responseReceived", (e) => sizes.set(e.requestId, 0)); cdp.on("Network.loadingFinished", (e) => { all += e.encodedDataLength; });
+  await page.addInitScript(() => sessionStorage.setItem("keepsky.graphics", "yes")); // the moving page is what is measured
   await page.goto("/early-access"); await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 }); await page.waitForLoadState("networkidle"); first = all;
   if (await page.locator("html.still").count()) { console.log(`LAUNCH ${who}: no WebGL here`); await c.close(); return; }
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: slower });

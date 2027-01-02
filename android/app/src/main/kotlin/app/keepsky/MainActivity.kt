@@ -31,6 +31,7 @@ import app.keepsky.platform.AndroidDevice
 import app.keepsky.platform.FeedPhotos
 import app.keepsky.platform.PhoneTilt
 import app.keepsky.platform.SharedTextReader
+import app.keepsky.platform.SkyWeb
 import app.keepsky.platform.windowPictures
 import app.keepsky.ui.AppShell
 import app.keepsky.ui.friends.LocalFriends
@@ -43,6 +44,7 @@ import app.keepsky.ui.kit.LocalPickedPhotos
 import app.keepsky.ui.nav.Screen
 import app.keepsky.ui.pick
 import app.keepsky.ui.share.LocalSharing
+import app.keepsky.ui.sky.LocalSkySource
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.KeepskyTheme
 import app.keepsky.ui.travel.ImportInbox
@@ -142,11 +144,13 @@ class MainActivity : ComponentActivity() {
         val window = remember { windowPictures(this@MainActivity) }
         val tilt = remember { PhoneTilt(this@MainActivity) }
         val earth = remember { graph.earth }
+        val sky = remember { SkyWeb(this@MainActivity, device) }
         KeepskyTheme(dark, Nunito, reduceMotion) {
             CompositionLocalProvider(
                 LocalDevice provides device, LocalPhotos provides photos, LocalPickedPhotos provides photos,
                 LocalWindowPictures provides window, LocalHandTilt provides tilt, LocalEarthSource provides earth, LocalFriends provides graph.friends,
                 LocalSharing provides graph.sharing, LocalUpdates provides graph.updates, LocalSkies provides graph.skies, LocalAirportMap provides graph.airportMap,
+                LocalSkySource provides sky,
             ) {
                 AppShell(
                     flights = graph.flights, feed = graph.feed, plan = graph.plan, version = BuildConfig.VERSION_NAME,

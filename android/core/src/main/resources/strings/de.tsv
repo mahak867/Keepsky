@@ -823,6 +823,7 @@ Inside a polar circle	Innerhalb eines Polarkreises
 International buffer	Puffer International
 Invite a friend	Freund einladen
 It can't ring yet: your phone has to allow alarms from Keepsky.	Er kann noch nicht klingeln: Dein Telefon muss Alarme von Keepsky erlauben.
+It comes from the internet. Check your connection, then try again.	Er kommt aus dem Internet. Prüfe deine Verbindung und versuche es dann erneut.
 It follows this flight, and gets a stamp when you land.	Sie folgt diesem Flug und bekommt nach der Landung einen Stempel.
 It goes for everyone, and can't be brought back.	Er verschwindet für alle und lässt sich nicht zurückholen.
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	Er kommt mit den geplanten Zeiten in deine Liste. Live-Änderungen und Hinweise gibt es, sobald Flugabfragen an sind.
@@ -943,6 +944,7 @@ Loading activity	Aktivität wird geladen
 Loading posts	Beiträge werden geladen
 Loading the comparison	Vergleich wird geladen
 Loading the forecast…	Vorhersage wird geladen …
+Loading the sky	Himmel wird geladen
 Loading weather…	Wetter wird geladen …
 Loading your friends	Deine Freunde werden geladen
 Local time	Ortszeit
@@ -1401,6 +1403,7 @@ Shows how to earn it	Zeigt, wie du es bekommst
 Shows the phrase full screen	Zeigt den Satz im Vollbild
 Side by side	Nebeneinander
 Skip	Überspringen
+Sky	Himmel
 Snooze 10 min	10 Min. schlummern
 Snow	Schnee
 Snow in %@	Schnee in %@
@@ -1569,6 +1572,7 @@ The server is busy. Try again in a minute.	Der Server ist ausgelastet. Versuche 
 The server is still working on the last try.	Der Server arbeitet noch am letzten Versuch.
 The server took too long to answer. Check your connection and try again.	Der Server hat zu lange gebraucht. Prüf deine Verbindung und versuch es noch einmal.
 The server's answer couldn't be read. Is this a Keepsky server?	Die Antwort des Servers konnte nicht gelesen werden. Ist das ein Keepsky-Server?
+The sky couldn't be loaded	Der Himmel konnte nicht geladen werden
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	Die Quelle nennt jetzt die Ankunft in %@ statt in %@. Der ursprüngliche Flugplan wurde beibehalten und die neue Zeit als Änderung behandelt.
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	Die Quelle nennt jetzt den Abflug in %@ statt in %@. Der ursprüngliche Flugplan wurde beibehalten und die neue Zeit als Änderung behandelt.
 The sun is down for the whole flight	Die Sonne ist den ganzen Flug unter dem Horizont
