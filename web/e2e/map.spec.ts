@@ -78,19 +78,17 @@ const locate = (page: Page, answer: { lat: number; lon: number } | "no") => page
   Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition: (yes: (p: unknown) => void, no: (e: unknown) => void) => { w.asked++; setTimeout(() => (a === "no" ? no({ code: 1 }) : yes({ coords: { latitude: a.lat, longitude: a.lon, accuracy: 900 } })), 50); } } });
 }, answer);
 const asked = (page: Page) => page.evaluate(() => (window as unknown as { asked: number }).asked);
-/** Whether this test browser can draw the satellite globe at all: some run without WebGL. */
-const canDraw = (page: Page) => page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
 
 test.describe("a first visit", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
-  test("opens on the satellite Earth, or quietly on the drawn globe where the browser can't show it", async ({ page, browserName }) => {
+  test("opens on the satellite Earth, with or without WebGL", async ({ page, browserName }) => {
     test.slow(browserName !== "chromium", "drawn in software here");
     await page.goto("/");
-    const map = page.getByRole("application", { name: (await canDraw(page)) ? /^Satellite globe/ : /^Globe/ });
+    const map = page.getByRole("application", { name: /^Satellite globe/ });
     await expect(map).toBeVisible();
     // Never an Earth with nothing on it.
     await expect(page.locator(".rmap").first()).not.toHaveAttribute("data-wait", { timeout: 25_000 });
-    await expect(page.getByText(/can't show the satellite view/)).toHaveCount(0);
+    await expect(page.locator(".toast")).toHaveCount(0);
   });
 });
 
@@ -102,7 +100,6 @@ test("satellite loads its pictures only when opened, turns, and stops when someo
   await expect(page.getByRole("application", { name: /^Globe/ })).toBeVisible();
   expect(pictures).toEqual([]);
   await pick(page, "Satellite");
-  if (!(await canDraw(page))) { await expect(page.getByText(/can't show the satellite view/)).toBeVisible(); await expect(page.getByRole("application", { name: /^Globe/ })).toBeVisible(); return; }
   await expect.poll(() => pictures.some((x) => x.includes("/base."))).toBe(true);
   // The lights at night come too, once the Earth itself is there.
   await expect.poll(() => pictures.some((x) => x.includes("/lights."))).toBe(true);
@@ -125,7 +122,6 @@ test("zoomed in, the satellite Earth gets close-ups of what is on screen and no 
   await page.goto("/");
   await page.getByRole("link", { name: /HY 702/ }).first().click();
   await pick(page, "Satellite");
-  if (!(await canDraw(page))) return;
   // Before sunrise in Amsterdam: the lamps of the Low Countries are asked for.
   await expect.poll(() => [...asked].some((x) => x === "lamps/16-3")).toBe(true);
   await page.waitForTimeout(2000);
@@ -134,11 +130,37 @@ test("zoomed in, the satellite Earth gets close-ups of what is on screen and no 
   expect(failed).toEqual([]);
 });
 
+test.describe("without WebGL", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => { const own = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return /^webgl/.test(kind) ? null : (own as (...a: unknown[]) => unknown).call(this, kind, ...rest); } as typeof own; });
+  });
+  test("satellite is drawn by the processor, with land, and says nothing about it", async ({ page }) => {
+    test.slow(true, "the Earth is drawn in software here");
+    await page.goto("/");
+    await pick(page, "Satellite");
+    await expect(page.getByRole("application", { name: /^Satellite globe/ })).toBeVisible();
+    await expect(page.locator(".rmap").first()).not.toHaveAttribute("data-wait", { timeout: 25_000 });
+    // The first canvas of the map is the Earth itself, under the borders and names.
+    await expect.poll(() => colours(page), { timeout: 15_000 }).toBeGreaterThan(30);
+    await expect(page.locator(".toast")).toHaveCount(0);
+  });
+  for (const [width, height] of [[390, 844], [1440, 900]] as const) test(`when its pictures can't be had it says so once, clear of the dock, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.route("**/data/satellite/**", (r) => r.abort());
+    await page.goto("/");
+    await pick(page, "Satellite");
+    const said = page.locator(".toast");
+    await expect(said).toHaveCount(1); await expect(said).toContainText("satellite pictures couldn't load");
+    const box = (await said.boundingBox())!, dock = (await page.getByRole("navigation", { name: "Main" }).boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(dock.y);
+  });
+});
+
 test("the Earth has a dark side with lights and a bright side, by the clock", async ({ page, browserName }) => {
   test.slow(browserName === "webkit", "WebKit draws in software here");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  test.skip(!(await canDraw(page)), "this test browser has no WebGL 2");
   /** The middle of the globe as drawn on the page: how bright it is on average, and how much of it glows like a lamp. */
   const look = async (time: string) => {
     await page.clock.setFixedTime(`2026-12-25T${time}:00Z`);
@@ -170,7 +192,6 @@ test("shows where someone is only when they ask, names the country, and keeps it
   page.on("request", (r) => sent.push(r.url() + (r.postData() ?? "")));
   await page.goto("/");
   await pick(page, "Satellite");
-  if (!(await canDraw(page))) return;
   await expect(page.getByText("Stays on this device")).toBeVisible();
   expect(await asked(page)).toBe(0);
   await page.getByRole("button", { name: "Show where I am" }).click();
@@ -187,7 +208,6 @@ test("says so when location is refused, and the globe goes on", async ({ page, b
   await locate(page, "no");
   await page.goto("/");
   await pick(page, "Satellite");
-  if (!(await canDraw(page))) return;
   await page.getByRole("button", { name: "Show where I am" }).click();
   await expect(page.getByText(/Location is off for this site/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();

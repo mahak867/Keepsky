@@ -61,7 +61,7 @@ for (let i = 0; i <= 256; i++) { const f = i / 256; curve[i * 4] = (1 - f) ** 3 
 export function angleOf(y: number, x: number): number {
   const ax = x < 0 ? -x : x, ay = y < 0 ? -y : y, q = ax > ay ? ay / ax : ax === 0 && ay === 0 ? 0 : ax / ay, s = q * q;
   let a = ((((0.0208351 * s - 0.085133) * s + 0.180141) * s - 0.3302995) * s + 0.999866) * q;
-  if (ay >= ax) a = HALF_PI - a;
+  if (ay > ax) a = HALF_PI - a;
   if (x < 0) a = Math.PI - a;
   return y < 0 ? -a : a;
 }
