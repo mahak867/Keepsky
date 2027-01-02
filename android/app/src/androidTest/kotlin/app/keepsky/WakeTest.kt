@@ -1,12 +1,14 @@
 package app.keepsky
 
 import android.app.NotificationManager
+import android.content.Intent
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.keepsky.core.flight.Settings
 import app.keepsky.platform.Alerts
+import app.keepsky.platform.WakeReceiver
 import app.keepsky.platform.Wakes
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -39,6 +41,8 @@ class WakeTest {
         wakes.set(mapOf(rings.id to now + 5_000, goes.id to now + 8_000), flights, Settings())
         wakes.set(mapOf(rings.id to now + 5_000), flights, Settings())
         assertTrue(shown.isEmpty())
+        // As after a restart at night, when nothing but the alarms themselves can be read.
+        WakeReceiver().onReceive(context, Intent(Intent.ACTION_LOCKED_BOOT_COMPLETED))
         waitUntil(20_000) { shown.isNotEmpty() }
         assertTrue("rings on time", System.currentTimeMillis() - now in 4_500..15_000)
         SystemClock.sleep(6_000)

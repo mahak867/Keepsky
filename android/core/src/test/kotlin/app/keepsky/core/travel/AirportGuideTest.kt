@@ -92,4 +92,13 @@ class AirportGuideTest {
             assertFalse("nothing but the place is sent", server.takeRequest().body.readUtf8().contains("LHR"))
         }
     }
+
+    @Test fun withoutAConnectionTheDayIsNotUsedUp() = runBlocking {
+        val files = MemoryFileStore()
+        assertNull(OpenAirportMap(OkHttpClient(), files, Clock { T0 }, "http://127.0.0.1:1/").places(LHR))
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().setBody("""{"elements":[{"type":"node","id":1,"lat":51.4,"lon":-0.4,"tags":{"amenity":"cafe"}}]}"""))
+            assertEquals(1, OpenAirportMap(OkHttpClient(), files, Clock { T0 }, server.url("/").toString()).places(LHR)?.size)
+        }
+    }
 }

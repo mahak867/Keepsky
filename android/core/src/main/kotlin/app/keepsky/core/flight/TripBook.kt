@@ -27,8 +27,14 @@ data class TripEdits(
     }
 
     fun split(before: Flight) = copy(splits = splits + before.id, joins = joins - before.id)
-    fun join(next: Trip, to: Trip) = copy(splits = splits - next.id, joins = joins + (next.id to to.legs.last { it.departure.best < next.start }.id))
+    fun join(next: Trip, to: Trip) = copy(splits = splits - next.id, joins = joins + (next.id to (to.legs.lastOrNull { it.departure.best < next.start } ?: to.legs.first()).id))
     fun reset(trip: Trip) = trip.legs.map { it.id }.toSet().let { ids -> copy(names = names - ids, splits = splits - ids, joins = joins - ids) }
+
+    /** For flights that go on under another id. */
+    fun renamed(ids: Map<String, String>): TripEdits {
+        fun now(id: String) = ids[id] ?: id
+        return TripEdits(names.mapKeys { now(it.key) }, splits.map(::now).toSet(), joins.entries.associate { now(it.key) to now(it.value) })
+    }
 
     companion object { const val MOST_LETTERS = 60 }
 }

@@ -118,7 +118,13 @@
 
         <receiver
             android:name="app.keepsky.platform.WakeReceiver"
-            android:exported="false" />
+            android:directBootAware="true"
+            android:exported="false">
+            <!-- After a restart at night an alarm has to ring before anybody unlocks the phone. -->
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Only the system sends these, and it reaches receivers that aren't exported. -->
         <receiver

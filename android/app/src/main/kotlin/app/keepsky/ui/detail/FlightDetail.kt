@@ -177,7 +177,7 @@ fun FlightPane(
             if (window) { WindowBackdrop(f, now, covered.calculateBottomPadding(), { opening }); return@MapSheet }
             val scene = remember(f, now) { flightScene(listOf(f), f, now) }
             Globe(globe, scene, tr("Map of %@", routeName(f)), now, Modifier.fillMaxSize(), covered)
-            if (weather != null && !noWeather) MapWeatherPane(weather, Modifier.fillMaxSize())
+            if (weather != null && !noWeather) MapWeatherPane(weather, !sheet.isFull, Modifier.fillMaxSize())
         },
         bar = {
             Row(Modifier.fillMaxWidth().padding(Space.xs), horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalAlignment = Alignment.CenterVertically) {

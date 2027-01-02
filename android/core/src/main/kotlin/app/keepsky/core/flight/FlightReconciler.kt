@@ -58,6 +58,7 @@ object FlightReconciler {
             cabin = old.cabin ?: new.cabin,
             bookingCode = old.bookingCode ?: new.bookingCode,
             notes = old.notes ?: new.notes,
+            reason = old.reason ?: new.reason,
             alerts = old.alerts,
             countdown = old.countdown,
             divertedTo = new.divertedTo ?: old.divertedTo,

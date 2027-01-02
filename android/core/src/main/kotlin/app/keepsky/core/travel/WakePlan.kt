@@ -4,8 +4,22 @@ import app.keepsky.core.flight.FlightClock
 import app.keepsky.core.flight.Settings
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
+import app.keepsky.core.model.KeepskyJson
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import java.time.Duration
 import java.time.Instant
+
+/** One alarm as the phone has it, with all that it says, so that it can be set again when nothing else can be read. */
+@Serializable
+data class PendingWake(val at: Long, val rang: Boolean, val title: String, val body: String) {
+    companion object {
+        private val all = MapSerializer(String.serializer(), serializer())
+        fun write(wakes: Map<String, PendingWake>): String = KeepskyJson.encodeToString(all, wakes)
+        fun read(text: String?): Map<String, PendingWake> = text?.let { runCatching { KeepskyJson.decodeFromString(all, it) }.getOrNull() }.orEmpty()
+    }
+}
 
 /** The wake-up alarm for an early flight: when to offer one, when it rings, and where it goes when the flight moves. */
 object WakePlan {

@@ -13,6 +13,13 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 class WakePlanTest {
+    @Test fun `an alarm is kept with what it says, and rubbish is none`() {
+        val all = mapOf("a" to PendingWake(5, false, "Flight BA 117 today", "Leave at 3:26 AM."))
+        assertEquals(all, PendingWake.read(PendingWake.write(all)))
+        assertEquals(emptyMap<String, PendingWake>(), PendingWake.read("{oops"))
+        assertEquals(emptyMap<String, PendingWake>(), PendingWake.read(null))
+    }
+
     private val zone = flight().departure.airport.zone
     /** Leaves London at [hour]:[minute] on 10 March, now being the evening before. */
     private fun leaves(hour: Int, minute: Int = 0) = LocalDate.of(2027, 3, 10).atTime(hour, minute).atZone(zone).toInstant()

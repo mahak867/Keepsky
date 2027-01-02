@@ -1553,6 +1553,7 @@ The one you're using	जो आप इस्तेमाल कर रहे ह
 The ones you keep going back to.	वे जिन पर आप बार-बार लौटते हैं।
 The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.	पेज पर नक्शे पर मार्ग, स्थिति, गेट, देरी और उतरने का समय दिखता है, और वह अपने आप अपडेट होता है। विमान तब तक दिखता है जब तक उसकी जगह पता हो।
 The page updates when Keepsky refreshes and ends 6 hours after landing. Seat, booking code and notes are never included.	Keepsky के रीफ़्रेश होने पर पेज अपडेट होता है और उतरने के 6 घंटे बाद ख़त्म हो जाता है। सीट, बुकिंग कोड और नोट्स कभी शामिल नहीं होते।
+The phone was off then.	उस समय फ़ोन बंद था।
 The photo and words here aren't saved.	यहाँ की फ़ोटो और शब्द सहेजे नहीं गए हैं।
 The photo, likes and comments go too.	फ़ोटो, लाइक और टिप्पणियाँ भी हट जाएँगी।
 The picture couldn't be made. Try again.	तस्वीर नहीं बन सकी। फिर कोशिश करें।
@@ -1906,6 +1907,7 @@ Your routes, in the feed, sends the server up to 40 airport pairs you have flown
 Your routes, to put on a photo	आपके रूट, फ़ोटो पर लगाने के लिए
 Your time to %@, in minutes	%@ तक आपका समय, मिनटों में
 Your totals in Passport stay free. Premium adds the longer look:	पासपोर्ट में आपके कुल आँकड़े मुफ़्त रहेंगे। Premium और गहराई से दिखाता है:
+Your wake-up alarm for %@ didn't ring	आपका %@ का अलार्म नहीं बजा
 Your way to the airport	हवाई अड्डे तक आपका रास्ता
 Your year fills in as your flights land.	उड़ानें उतरने के साथ आपका साल भरता जाता है।
 Your year in contrails	कॉन्ट्रेल में आपका साल

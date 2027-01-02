@@ -1553,6 +1553,7 @@ The one you're using	你正在使用的设备
 The ones you keep going back to.	你一飞再飞的那些航线。
 The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.	页面会在地图上显示航线、状态、登机口、延误和降落时间，并自动更新。只要位置已知，就会显示飞机。
 The page updates when Keepsky refreshes and ends 6 hours after landing. Seat, booking code and notes are never included.	页面会随 Keepsky 刷新而更新，并在降落 6 小时后结束。座位、预订编号和备注永不包含在内。
+The phone was off then.	当时手机处于关机状态。
 The photo and words here aren't saved.	这里的照片和文字不会保存。
 The photo, likes and comments go too.	照片、点赞和评论也会一并删除。
 The picture couldn't be made. Try again.	无法生成图片。请重试。
@@ -1906,6 +1907,7 @@ Your routes, in the feed, sends the server up to 40 airport pairs you have flown
 Your routes, to put on a photo	您的航线，可放在照片上
 Your time to %@, in minutes	前往%@所需的时间（分钟）
 Your totals in Passport stay free. Premium adds the longer look:	护照中的总计始终免费。Premium 提供更深入的内容：
+Your wake-up alarm for %@ didn't ring	您 %@ 的闹钟没有响
 Your way to the airport	你前往机场的路程
 Your year fills in as your flights land.	随着航班陆续降落，你的一年会逐渐丰富起来。
 Your year in contrails	你这一年的航迹云

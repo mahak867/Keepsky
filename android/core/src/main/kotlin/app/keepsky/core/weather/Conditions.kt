@@ -11,8 +11,10 @@ import app.keepsky.core.net.num
 import app.keepsky.core.net.str
 import app.keepsky.core.store.Clock
 import app.keepsky.core.travel.Countries
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -218,7 +220,7 @@ class WebSkies(client: OkHttpClient, private val clock: Clock = Clock.system, pr
         return json(base(url), Duration.ofMinutes(30))?.let { HourWeather.around(HourWeather.read(it), landing) }.orEmpty()
     }
 
-    override suspend fun hazards(f: Flight): RouteHazards? {
+    override suspend fun hazards(f: Flight): RouteHazards? = withContext(Dispatchers.Default) {
         val now = clock.now()
         val here = RouteHazards.pilotsReport(f)
         val keep = Duration.ofMinutes(30)
@@ -232,9 +234,9 @@ class WebSkies(client: OkHttpClient, private val clock: Clock = Clock.system, pr
             if (RouteHazards.overTheStates(f)) for (type in listOf("tango", "zulu")) add(ask("gairmet?type=$type&format=json", RouteHazards::forecasts))
             if (here) RouteHazards.box(f)?.let { box -> add(ask("pirep?format=json&age=3&bbox=$box", RouteHazards::pilots)) }
         }
-        if (lists.all { it == null }) return null
+        if (lists.all { it == null }) return@withContext null
         val met = RouteHazards.meet(lists.filterNotNull().flatten(), f, now).map { it.copy(place = RouteHazards.near(it.at, AirportDatabase.shared.value.all)) }
-        return RouteHazards(met, now, here, lists.any { it == null })
+        RouteHazards(met, now, here, lists.any { it == null })
     }
 
     override suspend fun holiday(airport: Airport, at: Instant): String? {

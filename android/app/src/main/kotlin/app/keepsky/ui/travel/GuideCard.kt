@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -78,7 +79,7 @@ internal sealed interface Asked {
 @Composable
 internal fun rememberGuide(stop: AirportStop): Asked {
     val map = LocalAirportMap.current
-    val found by produceState<Pair<Boolean, List<GuidePlace>?>>(false to null, stop.airport.code) { if (map != null) value = true to map.places(stop.airport) }
+    val found = key(stop.airport.code) { produceState<Pair<Boolean, List<GuidePlace>?>>(false to null) { if (map != null) value = true to map.places(stop.airport) }.value }
     return remember(found, stop) { found.let { (answered, places) -> if (!answered) Asked.Waiting else if (places == null) Asked.Nobody else Asked.Here(AirportGuide.of(stop, places)) } }
 }
 

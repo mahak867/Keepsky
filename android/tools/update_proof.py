@@ -125,14 +125,20 @@ def start():
     time.sleep(3)
 
 
+def reveal(words):
+    """Scrolls until [words] stand clear of the phone's own buttons, which a tap would hit instead."""
+    for _ in range(8):
+        box = find(words, tries=1)
+        if box and box[3] < 2100: return
+        sh(f"input swipe 500 1500 500 {1100 if box else 700} 400"); time.sleep(1.5)
+    fail(f"{words} can't be scrolled to")
+
+
 def still_there(when):
     if not find("BA 117"): fail(f"the flight is gone {when}")
     shot(f"flights-{when}")
     tap("Settings", exact=True)
-    for _ in range(4):
-        row = [c for t, _, c in screen() if t and "Miles instead" in t]
-        if row: break
-        sh("input swipe 500 1800 500 900 300"); time.sleep(1)
+    reveal("Miles instead")
     sizes = screen()
     at = next((b for t, b, _ in sizes if "Miles instead" in t), None)
     on = at and any(c == "true" and b[1] <= (at[1] + at[3]) // 2 <= b[3] for _, b, c in sizes)
@@ -163,9 +169,7 @@ time.sleep(4); shot("added")
 if not find("BA 117"): fail("the flight wasn't added")
 start()
 tap("Settings", exact=True)
-for _ in range(4):
-    if find("Miles instead", tries=1): break
-    sh("input swipe 500 1800 500 900 300"); time.sleep(1)
+reveal("Miles instead")
 tap("Miles instead"); sh("input keyevent BACK"); time.sleep(1)
 still_there("before")
 

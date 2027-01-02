@@ -14,6 +14,7 @@ import app.keepsky.core.net.str
 import app.keepsky.core.store.Clock
 import app.keepsky.core.store.FileStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -23,6 +24,9 @@ import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
+import java.net.ConnectException
+import java.net.NoRouteToHostException
+import java.net.UnknownHostException
 import java.time.Duration
 import java.time.Instant
 import java.util.Locale
@@ -194,7 +198,7 @@ interface AirportMap {
 
 /**
  * OpenStreetMap through one public server, which is a favour and no service: one question per airport, kept for a week,
- * and after a failure none until the next day.
+ * and after a failure none until the next day. A question that has gone out is waited for, also when the card is gone.
  */
 class OpenAirportMap(
     client: OkHttpClient, private val files: FileStore, private val clock: Clock = Clock.system, private val address: String = "https://overpass.private.coffee/api/interpreter",
@@ -204,7 +208,7 @@ class OpenAirportMap(
     private val http = client.newBuilder().callTimeout(Duration.ofSeconds(30)).readTimeout(Duration.ofSeconds(30)).build()
     private val one = Mutex()
 
-    override suspend fun places(a: Airport): List<GuidePlace>? = withContext(Dispatchers.IO) {
+    override suspend fun places(a: Airport): List<GuidePlace>? = withContext(Dispatchers.IO + NonCancellable) {
         one.withLock {
             val file = "airport-${a.code.filter { it.isLetterOrDigit() }}.json"
             val now = clock.now().toEpochMilli()
@@ -214,11 +218,14 @@ class OpenAirportMap(
                 val age = now - (kept.got ?: 0)
                 if (kept.got != null && age in 0 until (if (kept.places.isEmpty()) DAY else 7 * DAY) || now - kept.asked in 0 until DAY) return@withLock old()
             }
-            // Noted before asking, so that being closed in the middle still counts as today's question.
+            // Noted before asking, so that being closed in the middle still counts as today's question. Without a connection nothing was asked.
             files.write(file, KeepskyJson.encodeToString(Kept.serializer(), (kept ?: Kept(now)).copy(asked = now)))
             val request = Request.Builder().url(address).header("User-Agent", "Keepsky-Android/1.0 (airport guide; at most one request per airport per day)")
                 .post(FormBody.Builder().add("data", question(a.coord)).build()).build()
-            val found = try { http.newCall(request).answer().takeIf { it.code in 200..299 }?.body?.let(::read) } catch (_: IOException) { null } ?: return@withLock old()
+            val found = try { http.newCall(request).answer().takeIf { it.code in 200..299 }?.body?.let(::read) } catch (e: IOException) {
+                if (e is UnknownHostException || e is ConnectException || e is NoRouteToHostException) files.write(file, KeepskyJson.encodeToString(Kept.serializer(), kept ?: Kept(0)))
+                null
+            } ?: return@withLock old()
             files.write(file, KeepskyJson.encodeToString(Kept.serializer(), Kept(now, now, found)))
             found
         }

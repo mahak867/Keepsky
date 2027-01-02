@@ -1553,6 +1553,7 @@ The one you're using	使用中のデバイス
 The ones you keep going back to.	何度も飛んでいる路線。
 The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.	ページには地図上の路線、運航状況、ゲート、遅延、着陸時刻が表示され、自動で更新されます。位置がわかる間は飛行機も表示されます。
 The page updates when Keepsky refreshes and ends 6 hours after landing. Seat, booking code and notes are never included.	ページはKeepskyの更新に合わせて更新され、着陸の6時間後に終了します。座席、予約番号、メモは含まれません。
+The phone was off then.	その時刻に電源が切れていました。
 The photo and words here aren't saved.	写真と文章は保存されません。
 The photo, likes and comments go too.	写真、いいね、コメントも削除されます。
 The picture couldn't be made. Try again.	画像を作成できませんでした。もう一度お試しください。
@@ -1906,6 +1907,7 @@ Your routes, in the feed, sends the server up to 40 airport pairs you have flown
 Your routes, to put on a photo	写真に重ねられるあなたの路線
 Your time to %@, in minutes	%@までの所要時間（分）
 Your totals in Passport stay free. Premium adds the longer look:	パスポートの合計はこれからも無料です。Premiumでは、さらに詳しく見られます：
+Your wake-up alarm for %@ didn't ring	%@の目覚ましは鳴りませんでした
 Your way to the airport	空港までの移動
 Your year fills in as your flights land.	フライトが着陸するたびに、1年が埋まっていきます。
 Your year in contrails	飛行機雲で振り返る1年

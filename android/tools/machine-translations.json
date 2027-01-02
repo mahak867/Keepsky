@@ -4593,6 +4593,14 @@
    "hi": "पेज पर नक्शे पर मार्ग, स्थिति, गेट, देरी और उतरने का समय दिखता है, और वह अपने आप अपडेट होता है। विमान तब तक दिखता है जब तक उसकी जगह पता हो।",
    "zh-Hans": "页面会在地图上显示航线、状态、登机口、延误和降落时间，并自动更新。只要位置已知，就会显示飞机。"
   },
+  "The phone was off then.": {
+   "es": "El teléfono estaba apagado en ese momento.",
+   "fr": "Le téléphone était éteint à ce moment-là.",
+   "de": "Das Handy war zu dem Zeitpunkt aus.",
+   "ja": "その時刻に電源が切れていました。",
+   "hi": "उस समय फ़ोन बंद था।",
+   "zh-Hans": "当时手机处于关机状态。"
+  },
   "The photo and words here aren't saved.": {
    "es": "La foto y el texto no se guardan.",
    "fr": "La photo et le texte ne sont pas enregistrés.",
@@ -6160,6 +6168,14 @@
    "ja": "パスポートの合計はこれからも無料です。Premiumでは、さらに詳しく見られます：",
    "hi": "पासपोर्ट में आपके कुल आँकड़े मुफ़्त रहेंगे। Premium और गहराई से दिखाता है:",
    "zh-Hans": "护照中的总计始终免费。Premium 提供更深入的内容："
+  },
+  "Your wake-up alarm for %@ didn't ring": {
+   "es": "Tu alarma de las %@ no sonó",
+   "fr": "Votre réveil de %@ n'a pas sonné",
+   "de": "Dein Wecker um %@ hat nicht geklingelt",
+   "ja": "%@の目覚ましは鳴りませんでした",
+   "hi": "आपका %@ का अलार्म नहीं बजा",
+   "zh-Hans": "您 %@ 的闹钟没有响"
   },
   "Your way to the airport": {
    "es": "Tu trayecto al aeropuerto",

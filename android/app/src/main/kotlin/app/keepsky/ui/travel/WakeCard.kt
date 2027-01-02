@@ -33,6 +33,7 @@ import app.keepsky.ui.kit.PrimaryButton
 import app.keepsky.ui.kit.SectionTitle
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.Space
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 
@@ -63,7 +64,7 @@ fun WakeCard(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel
                 listOfNotNull(
                     tr("%@ to get ready, then you leave at %@.", Fmt.minutes(s.getReady), WhenToLeave.leaveTime(WakePlan.leaveAt(f, s), f)),
                     if (WhenToLeave.plan(f, s) == null) tr("The way to the airport is a guess of %@ until you type yours above.", Fmt.minutes(WakePlan.ASSUMED_TRAVEL)) else null,
-                    if (set != null && allowed) tr("If the flight moves by 15 minutes or more, the alarm moves with it.") else null,
+                    if (set != null && allowed && state.source.canLookUp) tr("If the flight moves by 15 minutes or more, the alarm moves with it.") else null,
                 ),
             ),
             style = MaterialTheme.typography.bodyMedium, color = c.muted,
@@ -71,7 +72,7 @@ fun WakeCard(f: Flight, now: Instant, state: FlightsState, flights: FlightsModel
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.s), verticalArrangement = Arrangement.spacedBy(Space.s)) {
             for (minutes in WakePlan.readyChoices) ChoiceChip(Fmt.minutes(minutes), s.getReady == minutes, {
                 // An alarm that is set follows right away, however small the change.
-                flights.updateSettings { s -> s.copy(getReady = minutes).let { next -> if (set == null) next else next.copy(wakes = next.wakes + (f.id to WakePlan.wakeAt(f, next).toEpochMilli())) } }
+                flights.updateSettings { s -> s.copy(getReady = minutes).let { next -> if (set == null) next else next.copy(wakes = next.wakes + (f.id to maxOf(WakePlan.wakeAt(f, next), now + Duration.ofMinutes(1)).toEpochMilli())) } }
                 device.tap()
             })
         }

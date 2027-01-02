@@ -337,7 +337,11 @@ class FlightStore(
         return null
     }
 
+    /** What was set for the flight removed last, in case it comes back: its alarm is taken off as soon as it is gone. */
+    @Volatile private var lastWake: Pair<String, Long>? = null
+
     override fun remove(id: String) = edit { data ->
+        data.settings.wakes[id]?.let { lastWake = id to it }
         if (isSampleTrip(id)) data.copy(hiddenSamples = data.hiddenSamples + id) else data.copy(flights = data.flights.filterNot { it.id == id })
     }
 
@@ -347,7 +351,10 @@ class FlightStore(
 
     override fun restore(flight: Flight) = edit { data ->
         if (flight.id in data.hiddenSamples) data.copy(hiddenSamples = data.hiddenSamples - flight.id)
-        else data.copy(flights = data.flights.filterNot { it.id == flight.id } + flight)
+        else data.copy(
+            flights = data.flights.filterNot { it.id == flight.id } + flight,
+            settings = lastWake?.takeIf { it.first == flight.id && it.second > clock.now().toEpochMilli() }?.let { data.settings.copy(wakes = data.settings.wakes + it) } ?: data.settings,
+        )
     }
 
     override fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?) {
@@ -432,9 +439,20 @@ class FlightStore(
         edit { data ->
             val (samples, own) = data.flights.partition { it.isSample }
             val (flights, settings) = change(own, data.settings)
-            data.copy(flights = flights + samples, settings = flights.mapNotNull { it.friendName }.distinct().fold(settings) { s, name -> s.knowing(name) })
+            // The same flight from another device can stay under that device's id. What you chose for yours goes with it.
+            val stay = flights.mapTo(HashSet()) { it.id }
+            val moved = own.filter { it.id !in stay }.mapNotNull { f -> flights.firstOrNull { isTwin(f, it) }?.let { f.id to it.id } }.toMap()
+            fun <T> Map<String, T>.moved() = mapKeys { moved[it.key] ?: it.key }
+            val kept = if (moved.isEmpty()) settings else settings.copy(wakes = settings.wakes.moved(), addresses = settings.addresses.moved(), trips = settings.trips.renamed(moved))
+            data.copy(flights = flights + samples, settings = flights.mapNotNull { it.friendName }.distinct().fold(kept) { s, name -> s.knowing(name) })
         }
         saved()
+    }
+
+    private fun isTwin(a: Flight, b: Flight): Boolean {
+        fun numbers(f: Flight) = setOfNotNull(f.number, f.operatingNumber).map(FlightNumber::compact).toSet()
+        fun day(f: Flight) = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
+        return a.departure.airport.code == b.departure.airport.code && a.friendName == b.friendName && day(a) == day(b) && numbers(a).any(numbers(b)::contains)
     }
 
     // Whether the server looks flights up

@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -95,10 +96,12 @@ internal class Look(val weather: AirportWeather?, val holds: List<FaaProgram>)
 @Composable
 internal fun rememberLook(a: Airport, now: Instant): Look? {
     val skies = LocalSkies.current
-    val look by produceState<Look?>(null, a.code, now.epochSecond / LOOK_AGAIN) {
-        if (skies != null) value = Look(skies.weather(a), if (a.isAmerican) skies.holds().orEmpty().filter { it.airport == a.iata } else emptyList())
+    // Another airport starts from nothing, and the same one keeps what it has while asking again.
+    return key(a.code) {
+        produceState<Look?>(null, now.epochSecond / LOOK_AGAIN) {
+            if (skies != null) value = Look(skies.weather(a), if (a.isAmerican) skies.holds().orEmpty().filter { it.airport == a.iata } else emptyList())
+        }.value
     }
-    return look
 }
 
 /** How it is at both airports now: the station's report in everyday words, and any hold on flights. */
@@ -215,7 +218,7 @@ fun HazardsCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
     val c = Keepsky.colors
     val soon = now >= FlightClock.takeoff(f) - RouteHazards.REACH
     var asked by remember(f.id) { mutableStateOf(false) }
-    val found by produceState<RouteHazards?>(null, f.id, f.departure.best, soon, now.epochSecond / LOOK_AGAIN) { if (soon) { value = skies.hazards(f); asked = true } }
+    val found = key(f.id) { produceState<RouteHazards?>(null, f.departure.best, soon, now.epochSecond / LOOK_AGAIN) { if (soon) { value = skies.hazards(f); asked = true } }.value }
     KeepskyCard(modifier) {
         SectionTitle(tr("Turbulence and hazards"))
         val r = found

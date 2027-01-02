@@ -58,13 +58,14 @@ internal fun rememberMapWeather(f: Flight, now: Instant): MapWeather? {
     return MapWeather.over(airport, rememberLook(airport, now)?.weather, now)
 }
 
-/** Rain, snow or fog between you and the map. It only draws: the map underneath keeps every touch. */
+/** Rain, snow or fog between you and the map. It only draws, and only moves while it is [seen]: the map underneath keeps every touch. */
 @Composable
-internal fun MapWeatherPane(w: MapWeather, modifier: Modifier = Modifier) {
+internal fun MapWeatherPane(w: MapWeather, seen: Boolean, modifier: Modifier = Modifier) {
     val still = LocalReduceMotion.current || w.kind == MapWeather.Kind.Fog
     var seconds by remember { mutableFloatStateOf(0f) }
-    if (!still) LaunchedEffect(w.kind) {
-        val start = withFrameNanos { it }
+    // Goes on from where it was when the map is seen again.
+    if (!still && seen) LaunchedEffect(w.kind) {
+        val start = withFrameNanos { it } - (seconds * 1e9).toLong()
         while (true) withFrameNanos { seconds = ((it - start) / 1e9).toFloat() }
     }
     Canvas(modifier.clipToBounds().clearAndSetSemantics { }) {
