@@ -120,9 +120,11 @@ MAC_REUSED_SOURCES = ["Keepsky/Data/Networking.swift", "Keepsky/Data/HTTPCache.s
                       "Keepsky/Data/FlightDataProvider.swift", "Keepsky/Data/AeroDataBoxProvider.swift",
                       "Keepsky/Data/AirportDatabase.swift", "Keepsky/Services/PlaneDay.swift",
                       "Keepsky/Services/Provenance.swift", "Keepsky/Views/CabinWindow.swift",
-                      "Keepsky/Views/KeepsakePass.swift", "Keepsky/Views/PlaneStage.swift"]
+                      "Keepsky/Views/KeepsakePass.swift", "Keepsky/Views/PlaneStage.swift",
+                      "Keepsky/Services/SkyTownLights.swift"]
 PLANES = ["B789", "A21N", "A321", "B739", "A359", "B77W", "B38M", "E75L"]
 MAC_REUSED_RESOURCES = ["Keepsky/Resources/airports.json", "Keepsky/Localizable.xcstrings", "Keepsky/Window.xcassets",
+                        "Keepsky/Resources/night-lights.pack",
                         *(f"Keepsky/Resources/Planes/{p}.usdz" for p in PLANES)]
 MAC_WIDGET_SOURCES = ["KeepskyWidgets/DesktopWidget.swift"]
 MAC_WIDGET_RESOURCES = ["KeepskyWidgets/Localizable.xcstrings"]
@@ -130,7 +132,7 @@ reuse_ref = {}
 main_children = [sync[n] for n in SYNCED] + [config_group]
 if WITH_MAC:
     rtype = {".swift": "sourcecode.swift", ".json": "text.json", ".xcstrings": "text.json.xcstrings",
-             ".xcassets": "folder.assetcatalog", ".usdz": "file.usdz"}
+             ".xcassets": "folder.assetcatalog", ".usdz": "file.usdz", ".pack": "file"}
     for path in MAC_REUSED_SOURCES + MAC_REUSED_RESOURCES + MAC_WIDGET_SOURCES + MAC_WIDGET_RESOURCES:
         reuse_ref[path] = add("reuse:" + path, "PBXFileReference",
                               {"lastKnownFileType": rtype[os.path.splitext(path)[1]], "name": path.replace("/", " › "),
