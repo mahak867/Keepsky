@@ -118,9 +118,16 @@ const slowCard = (page: Page) => page.addInitScript(() => {
   WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never;
 });
 
-test("a device that can't draw the 3D phone gets the same story with a flat one, its gentle hold, and a quick sign-up", async ({ page, isMobile }) => {
+/** A browser with no 3D graphics at all, as Chrome is with its graphics acceleration switched off: it hands back nothing for either kind. */
+const noGraphics = (page: Page) => page.addInitScript(() => {
+  const get = HTMLCanvasElement.prototype.getContext as (...a: unknown[]) => unknown;
+  HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...o: unknown[]) { return /webgl/i.test(kind) ? null : get.call(this, kind, ...o); } as never;
+});
+
+for (const [device, make] of [["a device that draws the 3D phone too slowly", slowCard], ["a browser with no 3D graphics at all", noGraphics]] as const) test(`${device} gets the same story with a flat one, its gentle hold, and a quick sign-up`, async ({ page, isMobile }) => {
   test.setTimeout(120_000); if (!isMobile) await page.setViewportSize({ width: 1000, height: 640 });
-  await slowCard(page); const errors = await open(page);
+  await make(page); const errors = await open(page);
+  if (make === noGraphics) expect(await page.evaluate(() => ["webgl", "webgl2"].map((k) => document.createElement("canvas").getContext(k)))).toEqual([null, null]);
   await expect(page.locator("html")).toHaveClass(/simple/); await expect(page.locator("html")).not.toHaveClass(/still/); await expect(page.locator(".flat-phone")).toBeVisible(); await expect(page.locator("#phone")).toBeHidden();
   // On a wide window it leaves the opening's buttons free.
   if (!isMobile) await expect.poll(async () => { const b = (await page.locator("#hero .pill").first().boundingBox())!, f = (await page.locator(".flat-phone").boundingBox())!; return f.x - b.x - b.width; }, { timeout: 15_000 }).toBeGreaterThan(0);
