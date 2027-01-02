@@ -21,7 +21,9 @@ for (const [size, s] of Object.entries(SIZES)) for (const [name, time, wet, pick
 // The satellite Earth, a flight on it with its plane in 3D, the comparison with a friend and the year card, in the same browser.
 const PAGES: [name: string, path: string, go: (p: Page, phone: boolean) => Promise<void>][] = [
   ["satellite", "/", async (p) => { await p.getByRole("radio", { name: "Satellite" }).click(); }],
-  ["satellite-flight", "/", async (p, phone) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); const map = p.getByRole("radio", { name: "Satellite" }); if (phone) await map.scrollIntoViewIfNeeded(); await map.click(); }],
+  ["satellite-flight", "/", async (p, phone) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); if (!phone) await p.getByRole("radio", { name: "Satellite" }).click(); }],
+  // London to New York, where it rains in the sample trips.
+  ["flight-rain", "/", async (p) => { await p.getByRole("link", { name: /VL 12/ }).first().click(); }],
   ["flight-plane", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await p.locator(".plane-stage").first().scrollIntoViewIfNeeded({ timeout: 15_000 }).catch(() => console.log("SHOT flight-plane: no 3D plane found")); }],
   ["year", "/passport", async (p) => { await p.getByRole("button", { name: /year card/i }).first().click({ timeout: 10_000 }).catch(() => console.log("SHOT year: no button")); }],
 ];

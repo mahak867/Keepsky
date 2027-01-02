@@ -7,7 +7,7 @@ const SEEN = "contrail-tiles-__TILES__";
 const FILES = __FILES__;
 const TILE = /^\/data\/(map\/[46]|satellite)\/|^\/data\/countries/;
 /** What draws the satellite globe where there is no graphics card: kept with the app's files once a browser has needed it. */
-const SOFT = /^\/assets\/([sS]oft[A-Z.-]|SkySoft-|globe\.worker)/;
+const SOFT = /^\/assets\/([sS]oft[A-Z.-]|SkySoft-|globe\.worker|drizzle-)/;
 const LIVE = /^\/(v1|ph|s|session|data\/live)(\/|$)/;
 
 self.addEventListener("install", (e) => {

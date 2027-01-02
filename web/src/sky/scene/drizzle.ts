@@ -22,15 +22,15 @@ export class Drizzle {
   constructor(private w: number, private h: number, private dpr: number) {}
   resize(w: number, h: number, dpr: number): void { this.w = w; this.h = h; this.dpr = dpr; this.wet = null; this.flakes = null; }
   /** Draws over `g`, which already has the picture `behind` on it. `dt` 0 keeps everything where it is. */
-  draw(g: CanvasRenderingContext2D, behind: HTMLCanvasElement, fresh: boolean, dt: number, shot: { rain: number; snow: boolean; tint: [number, number, number]; wind: number; still: boolean }): void {
+  draw(g: CanvasRenderingContext2D, behind: HTMLCanvasElement, fresh: boolean, dt: number, shot: { rain: number; snow: boolean; tint: [number, number, number]; wind: number; still: boolean; /** Only what is wet, for a canvas that lies over the picture itself. */ over?: boolean }): void {
     const { w, h, dpr } = this, { rain, snow, tint } = shot, css = (k: number) => tint.map((x) => Math.round(Math.min(1, x * k) * 255)).join(); this.time += dt;
-    g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); if (shot.over) g.clearRect(0, 0, w, h);
     if (!snow) {
       if (!this.wet) { this.wet = new Wet(w, h); this.wet.soak(rain); fresh = true; } const wet = this.wet; if (dt) wet.step(dt, rain, this.lean);
       // The mist: a little of the grey air on the glass, gone where a drop ran or a finger went. It changes slowly, so the picture with it is kept for a while.
       const [base, bg] = this.misted;
       if (fresh || this.time - this.mistAt > 0.3 || this.time < this.mistAt) {
-        this.mistAt = this.time; if (base.width !== behind.width || base.height !== behind.height) { base.width = behind.width; base.height = behind.height; } bg.drawImage(behind, 0, 0);
+        this.mistAt = this.time; if (base.width !== behind.width || base.height !== behind.height) { base.width = behind.width; base.height = behind.height; } if (shot.over) bg.clearRect(0, 0, base.width, base.height); else bg.drawImage(behind, 0, 0);
         const [mc, mg] = this.mist, md = mg.createImageData(wet.cols, wet.rows); for (let i = 0; i < wet.mist.length; i++) { for (let c = 0; c < 3; c++) md.data[i * 4 + c] = tint[c]! * 255; md.data[i * 4 + 3] = wet.mist[i]! * 0.45 * 255; } mg.putImageData(md, 0, 0); bg.drawImage(mc, 0, 0, base.width, base.height);
       }
       g.drawImage(base, 0, 0, w, h);
@@ -42,7 +42,10 @@ export class Drizzle {
         g.save(); g.translate(d.x, d.y); g.beginPath();
         // Not quite round.
         for (let i = 0; i < 12; i++) { const t = (i / 12) * Math.PI * 2, q = r / (1 + 0.1 * Math.sin(t * 2 + a * 2) + 0.06 * Math.sin(t * 3 + a * 5)); if (i) g.lineTo(Math.cos(t) * q, -Math.sin(t) * q * 1.12); else g.moveTo(Math.cos(t) * q, 0); }
-        g.closePath(); g.clip(); g.save(); g.scale(-1, -1); g.drawImage(sc, cx - reach, cy - reach, reach * 2, reach * 2, -r * 1.15, -r * 1.25, r * 2.3, r * 2.5); g.restore(); g.drawImage(this.drop, -r * 1.06, -r * 1.16, r * 2.12, r * 2.32); g.restore();
+        g.closePath(); g.clip(); g.save(); g.scale(-1, -1); g.drawImage(sc, cx - reach, cy - reach, reach * 2, reach * 2, -r * 1.15, -r * 1.25, r * 2.3, r * 2.5); g.restore(); g.drawImage(this.drop, -r * 1.06, -r * 1.16, r * 2.12, r * 2.32);
+        // On a dark map a drop shows by the light it gathers at its lower rim.
+        if (shot.over && tint[0] < 0.5 && r > 2) { g.beginPath(); g.ellipse(0, 0, r * 0.84, r * 0.92, 0, Math.PI * 0.12, Math.PI * 0.72); g.strokeStyle = "rgba(214,230,250,.34)"; g.lineWidth = r * 0.24; g.lineCap = "round"; g.stroke(); }
+        g.restore();
       }
       if (!shot.still) this.fall(g, rain, css(1.2), Math.max(-0.5, Math.min(0.5, 0.08 + shot.wind / 220)));
     } else this.snow(g, rain);

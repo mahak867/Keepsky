@@ -78,7 +78,7 @@ interface Live {
   /** Turning by itself: when it last moved, and how long the last frames took. */
   spin: boolean; spunAt: number; slow: number; /** It has faced its first side, so it stays where it has turned to. */ faced: boolean;
   /** Draw now, however soon after the last frame. */ now: boolean; wait: ReturnType<typeof setTimeout> | undefined; /** How often the person has taken hold of the map. */ holds: number;
-  /** The flight's own plane as a small solid model, for the route in focus. */ solid: Plane3D | null; solidFor: string | undefined; rain: MapRain | null; rainAt: number;
+  /** The flight's own plane as a small solid model, for the route in focus. */ solid: Plane3D | null; solidFor: string | undefined; rain: Pick<MapRain, "resize" | "set" | "look" | "wipe" | "end"> | null; rainAt: number;
   pointers: Map<number, { x: number; y: number }>; travelled: number; lastTap: { t: number; x: number; y: number };
 }
 
@@ -335,11 +335,12 @@ export function RouteMap(p: Props): ReactElement {
   // Rain, snow or mist over the map, for the airport the flight is at or on its way to.
   const glass = useRef<HTMLCanvasElement>(null), [dry, setDry] = useState(false), falls = !dry && p.weather ? p.weather.falling : undefined, falling = falls && `${falls.kind} ${falls.amount}`, wet = Boolean(falls);
   useEffect(() => {
-    if (!wet || !glass.current || !hasGraphicsCard()) return;
+    if (!wet || !glass.current) return;
     let on = true; const s = live.current, c = glass.current;
-    void import("./rain").then(({ MapRain }) => {
+    // A canvas that has drawn in 2D once can't do 3D any more, and the other way round, so the choice stays for this visit.
+    void (hasGraphicsCard() ? import("./rain").then((m) => m.MapRain) : import("./softRain").then((m) => m.SoftRain)).then((Rain) => {
       if (!on) return;
-      try { s.rain = new MapRain(c, calm); if (s.size.w) s.rain.resize(s.size.w, s.size.h); c.dataset["on"] = ""; setPouring((n) => n + 1); } catch { /* the words stay */ }
+      try { s.rain = new Rain(c, calm); if (s.size.w) s.rain.resize(s.size.w, s.size.h); c.dataset["on"] = ""; setPouring((n) => n + 1); } catch { /* the words stay */ }
     }, () => undefined);
     return () => { on = false; s.rain?.end(); s.rain = null; };
   }, [wet, calm]);
