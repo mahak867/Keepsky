@@ -3,6 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 type Site = { launch: { lenis: { scrollTo(y: number, o: object): void }; stops(): number[] } };
+/** The page times the device and leaves its motion out where it can't keep up, as on a busy test computer. This asks for the motion all the same. */
+const moving = (page: Page) => page.addInitScript(() => { try { sessionStorage.setItem("keepsky.graphics", "yes"); } catch { /* a page of its own */ } });
 async function open(page: Page): Promise<string[]> {
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto("/early-access"); await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });
@@ -14,17 +16,17 @@ const to = (page: Page, p: number) => page.evaluate((q) => { const d = document.
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 test("the story runs through its steps with the 3D phone", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(120_000); await moving(page);
   const errors = await open(page);
-  if (await isStill(page)) { test.info().annotations.push({ type: "note", description: "no WebGL here: the ordinary page" }); await expect(page.getByRole("heading", { name: "Follow it gate to gate." })).toBeVisible(); return; }
-  for (const [p, name] of [[0.2, "Add your flight."], [0.45, "Follow it gate to gate."], [0.62, "Keep all of it."]] as const) { await to(page, p); await expect(page.locator(".step.in h2")).toContainText(name, { timeout: 15_000 }); }
+  if (await isStill(page)) { test.info().annotations.push({ type: "note", description: "no WebGL here: the ordinary page" }); await expect(page.getByRole("heading", { name: "Open its window." })).toBeVisible(); return; }
+  for (const [p, name] of [[0.2, "Add your flight."], [0.45, "Open its window."], [0.62, "Keep all of it."]] as const) { await to(page, p); await expect(page.locator(".step.in h2")).toContainText(name, { timeout: 15_000 }); }
   await to(page, 1); await expect(page.locator(".band p")).toHaveClass(/in/, { timeout: 15_000 });
   expect(await sideways(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
 
 test("the sky is the one at your hour, comes alone, and turns as you scroll", async ({ page, browser }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(120_000); await moving(page);
   const asked: string[] = []; page.on("request", (r) => { const m = /sky-(\w+?)(?:-(?:small|tall))?\.webp/.exec(r.url()); if (m) asked.push(m[1]!); });
   await page.goto("/early-access#night"); await expect(page.locator("html")).toHaveAttribute("data-now", "night");
   await expect.poll(() => asked.length).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set(["night"]));
@@ -44,7 +46,7 @@ test("the first screen also leads to the preview", async ({ page }) => {
 });
 
 test("the sign-up opens from anywhere, says what's wrong and gives the keyboard back", async ({ page }) => {
-  await open(page);
+  test.setTimeout(120_000); await moving(page); await open(page);
   const button = page.getByRole("banner").getByRole("button", { name: "Early access" });
   await button.focus(); await page.keyboard.press("Enter");
   await expect(page.getByLabel(/Leave your email/)).toBeFocused();
@@ -79,7 +81,7 @@ test("removing your email also closes the question that could bring it back", as
 });
 
 test("the moving page and the sign-up window pass the accessibility rules", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "one engine is enough for these rules"); test.setTimeout(120_000);
+  test.skip(browserName !== "chromium", "one engine is enough for these rules"); test.setTimeout(120_000); await moving(page);
   await open(page); const check = async () => (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} (${n.any[0]?.message ?? ""})`).join(" | ")}`);
   await to(page, 0.2); await page.waitForTimeout(2500); expect(await check(), "a step").toEqual([]);
   await page.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await page.waitForTimeout(900); expect(await check(), "the window").toEqual([]);
@@ -102,16 +104,36 @@ test("without motion it is an ordinary page, and the page's own switch is kept",
   await expect(still.locator("html")).toHaveClass(/still/); await expect(still.locator("#hero .still-phone")).toBeVisible();
   await still.locator("#questions").scrollIntoViewIfNeeded(); await still.getByText("What works today?").click(); await expect(still.getByText("neither is in a store yet")).toBeVisible();
   await expect(still.getByRole("button", { name: /Turn motion/ })).toBeHidden(); expect(await sideways(still)).toBeLessThanOrEqual(0); expect(errors).toEqual([]);
-  await open(page); test.skip(await isStill(page), "no WebGL here");
+  await moving(page); await open(page); test.skip(await isStill(page), "no WebGL here");
   await page.getByRole("button", { name: "Turn motion off" }).click(); await expect(page.locator("html")).toHaveClass(/still/);
   await page.reload(); await expect(page.locator("html")).toHaveClass(/still/);
   await page.getByRole("button", { name: "Turn motion on" }).click(); await expect(page.locator("html")).not.toHaveClass(/still/);
 });
 
+test("a device that can't keep up gets the ordinary page, and the sign-up works there", async ({ page }) => {
+  // Reading the picture back takes a tenth of a second here.
+  await page.addInitScript(() => { const read = WebGL2RenderingContext.prototype.readPixels as (...a: unknown[]) => void; WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never; });
+  await page.goto("/early-access"); await expect(page.locator("html")).toHaveClass(/still/, { timeout: 30_000 });
+  await expect(page.locator("#hero .still-phone")).toBeVisible(); await expect(page.getByRole("button", { name: /Turn motion/ })).toBeHidden(); expect(await sideways(page)).toBeLessThanOrEqual(0);
+  await page.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await expect(page.getByLabel(/Leave your email/)).toBeFocused();
+});
+
+test("a shared link to one part opens at that part, with and without the motion", async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  // 60 px under the top, clear of the header; Safari rounds a page position its own way, so a pixel either side is fine.
+  const top = (p: Page, id: string) => p.evaluate((i) => Math.round(document.getElementById(i)!.getBoundingClientRect().top), id);
+  const there = async (p: Page, id: string) => { await p.goto(`/early-access#${id}`); await expect(p.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 }); const off = async () => Math.abs(await top(p, id) - 60); await expect.poll(off, { timeout: 15_000 }).toBeLessThan(3); await p.waitForTimeout(1500); expect(await off()).toBeLessThan(3); };
+  // A slow device: the page drops its motion, and with it most of its height, after the browser has already gone to the part.
+  const slow = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage();
+  await slow.addInitScript(() => { const read = WebGL2RenderingContext.prototype.readPixels as (...a: unknown[]) => void; WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never; });
+  await there(slow, "fund"); await expect(slow.locator("html")).toHaveClass(/still/); await slow.context().close();
+  await moving(page); await there(page, "fund"); await page.goto("about:blank"); await there(page, "coming-soon");
+});
+
 test("without scripts or without its pictures the page still opens", async ({ browser, page }) => {
   const plain = await (await browser.newContext({ baseURL: "http://localhost:8787", javaScriptEnabled: false })).newPage();
   await plain.goto("/early-access"); await expect(plain.getByRole("heading", { name: "Add your flight." })).toBeVisible(); await expect(plain.locator(".noscript")).toBeVisible();
-  await page.route("**/early/recap.webp", (r) => r.abort()); await page.goto("/early-access");
+  await page.route("**/early/app-year.webp", (r) => r.abort()); await page.goto("/early-access");
   await expect(page.locator("html")).toHaveClass(/still/, { timeout: 30_000 }); await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
@@ -124,7 +146,7 @@ async function rest(page: Page): Promise<number> { let a = -1, same = 0; for (le
 
 test("the hold is gentle with a wheel, a trackpad and keys", async ({ page, isMobile }) => {
   test.skip(!!isMobile, "a phone has no wheel"); test.setTimeout(240_000);
-  await page.setViewportSize({ width: 1000, height: 640 }); await open(page); test.skip(await isStill(page), "no WebGL here");
+  await page.setViewportSize({ width: 1000, height: 640 }); await moving(page); await open(page); test.skip(await isStill(page), "no WebGL here");
   const [, one, two, three, end] = await stops(page) as [number, number, number, number, number], h = page.viewportSize()!.height;
   await page.mouse.move(400, 300);
   // Stopping just short of a scene, from above or from below: it eases into place.
@@ -137,7 +159,7 @@ test("the hold is gentle with a wheel, a trackpad and keys", async ({ page, isMo
 
 test("the white part is never pulled, and a fast wheel goes straight through", async ({ page, isMobile }) => {
   test.skip(!!isMobile, "a phone has no wheel"); test.setTimeout(240_000);
-  await page.setViewportSize({ width: 1000, height: 640 }); await open(page); test.skip(await isStill(page), "no WebGL here");
+  await page.setViewportSize({ width: 1000, height: 640 }); await moving(page); await open(page); test.skip(await isStill(page), "no WebGL here");
   const [, one, , three, end] = await stops(page) as [number, number, number, number, number], h = page.viewportSize()!.height;
   await page.mouse.move(400, 300);
   // The white part is never pulled.
@@ -156,11 +178,27 @@ test("the white part is never pulled, and a fast wheel goes straight through", a
 
 test("on a phone the hold is lighter", async ({ page, browserName, isMobile }) => {
   test.skip(!isMobile || browserName !== "chromium", "touches are sent through Chromium"); test.setTimeout(120_000);
-  await open(page); test.skip(await isStill(page), "no WebGL here");
+  await moving(page); await open(page); test.skip(await isStill(page), "no WebGL here");
   const [, one, two] = await stops(page) as [number, number, number], h = page.viewportSize()!.height, cdp = await page.context().newCDPSession(page);
   // A finger: down, across in small moves, and a short rest before it lifts, unless it's a flick.
   const swipe = async (d: number, flick = false) => { const x = 150, from = Math.round(h * 0.8), at = (yy: number) => ({ touchPoints: [{ x, y: yy }] }); await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", ...at(from) }); const n = flick ? 5 : 20; for (let i = 1; i <= n; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", ...at(Math.round(from - (d * i) / n)) }); await page.waitForTimeout(flick ? 8 : 16); } if (!flick) await page.waitForTimeout(200); await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); };
   await put(page, one - h * 0.3); await swipe(Math.round(h * 0.27)); expect(Math.abs(await rest(page) - one), "close: eases in").toBeLessThan(6);
   await put(page, one - h * 0.5); await swipe(Math.round(h * 0.3)); expect(await rest(page), "not close: stays").toBeLessThan(one - h * 0.12);
   await put(page, one - h * 0.3); await swipe(Math.round(h * 0.5), true); await swipe(Math.round(h * 0.5), true); expect(await rest(page), "a firm swipe goes through").toBeGreaterThan(one + h * 0.3); expect(two).toBeGreaterThan(one + h);
+});
+
+test("the film: one shape, only when it is in view, with a pause, and never by itself where less motion is asked for", async ({ page }) => {
+  const asked: string[] = []; page.on("request", (r) => { const m = /film-(tall|wide)\.(mp4|webm)/.exec(r.url()); if (m) asked.push(m[1]!); });
+  // First the finished page: one that drops its motion also drops most of its height, and that would carry the film out of view again.
+  await open(page); await page.waitForTimeout(1500); expect(asked).toEqual([]);
+  const shape = page.viewportSize()!.width <= 700 ? "tall" : "wide", box = page.locator("#film-box"), button = page.locator("#film").getByRole("button");
+  // The button at the foot of the window, so the film above it is in view and a press needs no scrolling.
+  await button.evaluate((e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
+  await expect.poll(() => asked.length, { timeout: 15_000 }).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set([shape]));
+  // Some test browsers have no player for either kind of film; then the still stays and the button goes.
+  const plays = await expect(button).toHaveAccessibleName("Pause the film", { timeout: 10_000 }).then(() => true, () => false);
+  if (plays) { await button.click(); await expect(button).toHaveAccessibleName("Play the film"); expect(await box.locator("video").evaluate((v: HTMLVideoElement) => v.paused && v.muted)).toBe(true); }
+  await expect(box.locator("img")).toBeVisible();
+  asked.length = 0; await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/early-access"); await box.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(2000);
+  expect(asked).toEqual([]); await expect(button).toHaveAccessibleName("Play the film");
 });

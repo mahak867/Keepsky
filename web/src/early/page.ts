@@ -1,6 +1,7 @@
 // The launch page (early-access.html): what works with or without motion. The moving story is in story.ts and is only
 // loaded where it will run.
 import "./launch.css";
+import { film } from "./film";
 import "./join";
 
 const $ = <T extends HTMLElement = HTMLElement>(q: string, el: ParentNode = document) => el.querySelector<T>(q)!;
@@ -35,8 +36,9 @@ $("#load-skip").addEventListener("click", () => root.classList.replace("loading"
 
 // ---- The sign-up window ----
 const dialog = $<HTMLDialogElement>("#join"), email = $<HTMLInputElement>("#email");
-const openJoin = (plan = "") => { if (dialog.open) return; if (plan) $<HTMLInputElement>(`#join-form [value="${plan}"]`).checked = true; dialog.showModal(); if (!$("#join-form").hidden) email.focus(); };
-for (const b of $$("[data-join]")) b.addEventListener("click", () => openJoin((b as HTMLElement).dataset.join));
+const chipAsk = $("#chip-ask");
+const openJoin = (plan = "", chip = "") => { if (dialog.open) return; chipAsk.hidden = !chip; if (chip) $<HTMLInputElement>(`#chip-ask [value="${chip}"]`).checked = true; if (plan) $<HTMLInputElement>(`#join-form [value="${plan}"]`).checked = true; dialog.showModal(); if (!$("#join-form").hidden) email.focus(); };
+for (const b of $$("[data-join]")) b.addEventListener("click", () => openJoin((b as HTMLElement).dataset.join, (b as HTMLElement).dataset.chip));
 $("#join-close").addEventListener("click", () => dialog.close());
 // Only a press that starts and ends outside closes it: selecting text in the field and letting go outside doesn't.
 let outside = false;
@@ -44,6 +46,10 @@ dialog.addEventListener("pointerdown", (e) => { outside = e.target === dialog; }
 dialog.addEventListener("click", (e) => { if (e.target === dialog && outside) dialog.close(); });
 $("a[href='#your-email']", dialog).addEventListener("click", () => dialog.close());
 if (location.hash === "#join") openJoin();
+// A shared link to one part, on a page that turns out not to move: the browser went there while the story above was still
+// many screens tall, so once that has folded up, go there again. The moving page finds its own way, in story.ts.
+const part = root.classList.contains("loading") ? document.getElementById(location.hash.slice(1)) : null;
+if (part && part !== dialog) new MutationObserver((_, o) => { if (root.classList.contains("loading")) return; o.disconnect(); if (still()) part.scrollIntoView({ behavior: "instant" }); }).observe(root, { attributes: true, attributeFilter: ["class"] });
 
 // ---- The menu ----
 const menu = $<HTMLDetailsElement>("#menu");
@@ -89,8 +95,12 @@ for (const b of $$("[data-motion]")) {
   b.addEventListener("click", () => { try { localStorage.setItem(KEY, wanted() ? "off" : "on"); } catch { return; } history.replaceState(null, "", location.pathname); scrollTo(0, 0); location.reload(); });
 }
 
+// ---- The film ----
+film($("#film-box"), still() || quiet.matches || !wanted());
+
 // The header follows the ground it stands on.
-const head = $("#head"), light = $("#light"), ground = () => { const b = light.getBoundingClientRect(); head.classList.toggle("day", b.top < 44 && b.bottom > 44); };
+const head = $("#head"), light = $("#light"), black = $("#fund"), under = (e: Element) => { const b = e.getBoundingClientRect(); return b.top < 44 && b.bottom > 44; };
+const ground = () => { const over = under(black); head.classList.toggle("day", !over && under(light)); head.classList.toggle("black", over); };
 addEventListener("scroll", ground, { passive: true }); addEventListener("resize", ground); ground();
 
 if (!still()) import("./story").then((s) => s.start()).catch(() => root.classList.replace("loading", "still"));
