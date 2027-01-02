@@ -823,6 +823,7 @@ Inside a polar circle	Dentro de un círculo polar
 International buffer	Margen internacional
 Invite a friend	Invitar a un amigo
 It can't ring yet: your phone has to allow alarms from Keepsky.	Aún no puede sonar: tu teléfono tiene que permitir las alarmas de Keepsky.
+It comes from the internet. Check your connection, then try again.	Viene de internet. Comprueba tu conexión e inténtalo de nuevo.
 It follows this flight, and gets a stamp when you land.	Sigue este vuelo y recibe un sello al aterrizar.
 It goes for everyone, and can't be brought back.	Desaparece para todos y no se puede recuperar.
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	Se añade a tu lista con sus horarios previstos. Los cambios en vivo y los avisos llegarán cuando la búsqueda de vuelos esté activada.
@@ -943,6 +944,7 @@ Loading activity	Cargando actividad
 Loading posts	Cargando publicaciones
 Loading the comparison	Cargando la comparación
 Loading the forecast…	Cargando el pronóstico…
+Loading the sky	Cargando el cielo
 Loading weather…	Cargando el tiempo…
 Loading your friends	Cargando tus amigos
 Local time	Hora local
@@ -1401,6 +1403,7 @@ Shows how to earn it	Muestra cómo conseguirla
 Shows the phrase full screen	Muestra la frase a pantalla completa
 Side by side	Frente a frente
 Skip	Omitir
+Sky	Cielo
 Snooze 10 min	Posponer 10 min
 Snow	Nieve
 Snow in %@	Nieve en %@
@@ -1569,6 +1572,7 @@ The server is busy. Try again in a minute.	El servidor está ocupado. Inténtalo
 The server is still working on the last try.	El servidor sigue con el último intento.
 The server took too long to answer. Check your connection and try again.	El servidor tardó demasiado en responder. Revisa tu conexión y vuelve a intentarlo.
 The server's answer couldn't be read. Is this a Keepsky server?	No se pudo leer la respuesta del servidor. ¿Es un servidor de Keepsky?
+The sky couldn't be loaded	No se pudo cargar el cielo
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La fuente ahora indica la llegada en %@ en lugar de %@. Se mantuvo el horario original y la nueva hora se trató como una revisión.
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La fuente ahora indica la salida en %@ en lugar de %@. Se mantuvo el horario original y la nueva hora se trató como una revisión.
 The sun is down for the whole flight	El sol no sale en todo el vuelo

@@ -823,6 +823,7 @@ Inside a polar circle	ध्रुवीय वृत्त के भीतर
 International buffer	अंतरराष्ट्रीय बफ़र
 Invite a friend	मित्र को आमंत्रित करें
 It can't ring yet: your phone has to allow alarms from Keepsky.	यह अभी नहीं बजेगा: आपके फ़ोन को Keepsky के अलार्म की अनुमति देनी होगी।
+It comes from the internet. Check your connection, then try again.	यह इंटरनेट से आता है। अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।
 It follows this flight, and gets a stamp when you land.	यह इस उड़ान के साथ बदलता है और उतरने पर इस पर मुहर लगती है।
 It goes for everyone, and can't be brought back.	यह सबके लिए हट जाएगी और वापस नहीं लाई जा सकती।
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	यह तय समय के साथ आपकी सूची में जुड़ती है। उड़ान खोज चालू होने पर लाइव बदलाव और अलर्ट आएँगे।
@@ -943,6 +944,7 @@ Loading activity	गतिविधि लोड हो रही है
 Loading posts	पोस्ट लोड हो रही हैं
 Loading the comparison	तुलना लोड हो रही है
 Loading the forecast…	पूर्वानुमान लोड हो रहा है…
+Loading the sky	आसमान लोड हो रहा है
 Loading weather…	मौसम लोड हो रहा है…
 Loading your friends	आपके मित्र लोड हो रहे हैं
 Local time	स्थानीय समय
@@ -1401,6 +1403,7 @@ Shows how to earn it	इसे पाने का तरीका दिखा�
 Shows the phrase full screen	वाक्य को पूरी स्क्रीन पर दिखाता है
 Side by side	आमने-सामने
 Skip	छोड़ें
+Sky	आसमान
 Snooze 10 min	10 मिनट बाद
 Snow	बर्फ़
 Snow in %@	%@ में बर्फ़बारी
@@ -1569,6 +1572,7 @@ The server is busy. Try again in a minute.	सर्वर व्यस्त �
 The server is still working on the last try.	सर्वर अभी पिछली कोशिश पर काम कर रहा है।
 The server took too long to answer. Check your connection and try again.	सर्वर ने जवाब देने में बहुत देर लगाई। अपना कनेक्शन जाँचें और फिर कोशिश करें।
 The server's answer couldn't be read. Is this a Keepsky server?	सर्वर का जवाब पढ़ा नहीं जा सका। क्या यह Keepsky सर्वर है?
+The sky couldn't be loaded	आसमान लोड नहीं हो सका
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	स्रोत अब आगमन %@ बताता है, जबकि पहले %@ था। मूल समय-सारणी रखी गई और नए समय को संशोधन माना गया।
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	स्रोत अब प्रस्थान %@ बताता है, जबकि पहले %@ था। मूल समय-सारणी रखी गई और नए समय को संशोधन माना गया।
 The sun is down for the whole flight	पूरी उड़ान में सूरज नहीं दिखेगा

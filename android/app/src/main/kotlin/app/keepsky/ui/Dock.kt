@@ -43,14 +43,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.FlightTakeoff
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Radar
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.FlightTakeoff
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -105,8 +106,8 @@ private val RISE = 10.dp
 private val PANE = RoundedCornerShape(26.dp)
 private val PLUS = RoundedCornerShape(17.dp)
 
-/** One place in the dock. [tab] null opens something instead of being somewhere. */
-private class Stop(val tab: Tab?, val title: String, val icon: ImageVector, val chosen: ImageVector, val go: () -> Unit)
+/** One place in the dock. */
+private class Stop(val tab: Tab, val title: String, val icon: ImageVector, val chosen: ImageVector, val go: () -> Unit)
 
 @Composable
 private fun stops(nav: Navigator, hasFeed: Boolean): List<Stop> {
@@ -115,8 +116,8 @@ private fun stops(nav: Navigator, hasFeed: Boolean): List<Stop> {
     return listOf(
         Stop(Tab.Feed, tr("Feed"), Icons.Outlined.PhotoLibrary, Icons.Rounded.PhotoLibrary, to(Tab.Feed)),
         Stop(Tab.Flights, tr("Flights"), Icons.Outlined.FlightTakeoff, Icons.Rounded.FlightTakeoff, to(Tab.Flights)),
+        Stop(Tab.Sky, tr("Sky"), Icons.Outlined.Radar, Icons.Rounded.Radar, to(Tab.Sky)),
         Stop(Tab.Passport, tr("Passport"), Icons.Outlined.Public, Icons.Rounded.Public, to(Tab.Passport)),
-        Stop(null, tr("You##tab"), Icons.Outlined.AccountCircle, Icons.Outlined.AccountCircle) { onFeed(nav, hasFeed, Screen.Profile("me")) },
     )
 }
 
@@ -174,16 +175,13 @@ private fun Modifier.glass(): Modifier = if (Keepsky.colors.isDark) {
 private fun RowScope.Item(stop: Stop, nav: Navigator, feed: FeedModel, largest: Float = LARGEST_LABEL) {
     val c = Keepsky.colors
     val reduce = LocalReduceMotion.current
-    val chosen = stop.tab != null && nav.tab == stop.tab
+    val chosen = nav.tab == stop.tab
     val touch = remember { MutableInteractionSource() }
     val light by animateFloatAsState(if (chosen) 1f else 0f, Motion.snappy(reduce))
     val ink = if (chosen) c.ink else c.muted
     Column(
         Modifier.weight(1f).height(HEIGHT).clip(PLUS)
-            .then(
-                if (stop.tab != null) Modifier.selectable(chosen, touch, null, role = Role.Tab, onClick = stop.go)
-                else Modifier.clickable(touch, null, role = Role.Button, onClick = stop.go),
-            ).lift(touch).padding(bottom = 7.dp),
+            .selectable(chosen, touch, null, role = Role.Tab, onClick = stop.go).lift(touch).padding(bottom = 7.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Bottom), horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -246,7 +244,7 @@ private fun Label(text: String, ink: Color, strong: Boolean, largest: Float = LA
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Unread(tab: Tab?, feed: FeedModel, icon: @Composable () -> Unit) {
+private fun Unread(tab: Tab, feed: FeedModel, icon: @Composable () -> Unit) {
     val unread by feed.state.pick { it.unread }
     val shown = if (tab == Tab.Feed) unread else ActivityUnread()
     val text = FeedText.badge(shown) ?: return icon()

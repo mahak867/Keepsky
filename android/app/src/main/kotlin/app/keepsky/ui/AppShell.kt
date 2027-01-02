@@ -118,6 +118,7 @@ import app.keepsky.ui.share.FriendFlightsScreen
 import app.keepsky.ui.share.LivePageScreen
 import app.keepsky.ui.share.PersonScreen
 import app.keepsky.ui.share.SyncScreen
+import app.keepsky.ui.sky.SkyHome
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.Keepsky
 import app.keepsky.ui.theme.LocalReduceMotion
@@ -313,6 +314,7 @@ private fun Content(place: Place, nav: Navigator, flights: FlightsModel, feed: F
         null -> when (place.tab) {
             Tab.Flights -> FlightsHome(flights = flights, plan = plan, nav = nav, bottomInset = bottomInset, feedAvailable = feedAvailable(feed))
             Tab.Feed -> FeedHome(feed = feed, flights = flights, nav = nav, bottomInset = bottomInset)
+            Tab.Sky -> SkyHome(flights = flights, bottomInset = bottomInset)
             Tab.Passport -> PassportHome(flights = flights, plan = plan, nav = nav, bottomInset = bottomInset)
         }
         is Screen.FlightDetail -> FlightDetailScreen(id = screen.id, flights = flights, plan = plan, feedAvailable = feedAvailable(feed), nav = nav)

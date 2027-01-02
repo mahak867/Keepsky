@@ -3,6 +3,7 @@ package app.keepsky
 import android.graphics.Bitmap
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
@@ -15,6 +16,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import app.keepsky.platform.SkyWeb
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -53,6 +55,8 @@ class SmokeTest {
         waitFor(tab("Flights") and isSelected())
         shot("3-home-again")
 
+        sky()
+
         press(tab("Feed"))
         waitFor(openPost)
         shot("4-feed")
@@ -89,6 +93,89 @@ class SmokeTest {
         shot("12-friends")
     }
 
+    /** The 3D sky, which is a page of the website: it says that its planes are made up, and Back closes a plane before it leaves. */
+    private fun sky() {
+        waitFor(tab("Sky"))
+        press(tab("Sky"))
+        waitForPage("Nearest first")
+        waitForPage("Live positions aren't switched on yet.")
+        // Without a graphics chip the land, the clouds and the planes come one after the other, and slowly.
+        waitForSky("the land", "document.querySelector('.sky3[data-ready]')")
+        waitForSky("the planes in the list", "document.querySelector('.sky-list [data-ready]')")
+        letTheScreenMove(15_000)
+        shot("8-sky")
+        check(onPage("Use my location") == null) { "the app has no location to give" }
+
+        val plane = waitForPage("a plane in the list") { it.isClickable && LIST_ROW.containsMatchIn(said(it)) }
+        plane.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+        letTheScreenMove(30_000)
+        shot("9-sky-plane")
+        // With a plane open, Back closes it. Were none open, this would leave the sky.
+        goBack()
+        letTheScreenMove(3_000)
+        waitForPage("Nearest first")
+        waitFor(tab("Sky") and isSelected())
+        goBack()
+        waitFor(tab("Flights") and isSelected())
+    }
+
+    private fun said(node: AccessibilityNodeInfo): String = listOfNotNull(node.text, node.contentDescription).joinToString(" ")
+
+    private fun onPage(words: String, what: (AccessibilityNodeInfo) -> Boolean = { said(it).contains(words) }): AccessibilityNodeInfo? {
+        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+            if (node == null) return null
+            if (what(node)) return node
+            for (i in 0 until node.childCount) find(node.getChild(i))?.let { return it }
+            return null
+        }
+        return find(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow)
+    }
+
+    /** The test holds the clock of the app's screens, so they stand still while it only sleeps. */
+    private fun letTheScreenMove(millis: Long) {
+        val until = SystemClock.uptimeMillis() + millis
+        do { compose.waitForIdle(); SystemClock.sleep(250) } while (SystemClock.uptimeMillis() < until)
+    }
+
+    private fun waitForPage(words: String, what: (AccessibilityNodeInfo) -> Boolean = { said(it).contains(words) }): AccessibilityNodeInfo {
+        val until = SystemClock.uptimeMillis() + 200_000
+        while (SystemClock.uptimeMillis() < until) {
+            onPage(words, what)?.let { return it }
+            // Another app's "isn't responding" would hide the page until someone answers it.
+            onPage("Wait") { said(it) == "Wait" && it.isClickable }?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+            letTheScreenMove(500)
+        }
+        shot("sky-missing")
+        error("The sky page never showed: $words")
+    }
+
+    /** Waits until the page has what [found] looks for. */
+    private fun waitForSky(name: String, found: String) {
+        val until = SystemClock.uptimeMillis() + 180_000
+        while (askPage("!!($found)") != "true") {
+            if (SystemClock.uptimeMillis() > until) {
+                shot("sky-missing")
+                error("The sky never showed $name: ${askPage(ABOUT_SKY)}")
+            }
+            letTheScreenMove(1_000)
+        }
+        android.util.Log.i("KeepskyWalk", "$name: ${askPage(ABOUT_SKY)}")
+    }
+
+    /** The answer of the sky's page to a line of JavaScript. Null when it is too busy to answer. */
+    private fun askPage(line: String): String? {
+        val answer = java.util.concurrent.LinkedBlockingQueue<String>()
+        compose.activityRule.scenario.onActivity { activity ->
+            fun find(view: android.view.View): android.webkit.WebView? = when (view) {
+                is android.webkit.WebView -> view
+                is android.view.ViewGroup -> (0 until view.childCount).firstNotNullOfOrNull { find(view.getChildAt(it)) }
+                else -> null
+            }
+            find(activity.window.decorView)?.evaluateJavascript(line) { answer.offer(it ?: "null") }
+        }
+        return answer.poll(20, java.util.concurrent.TimeUnit.SECONDS)
+    }
+
     private val back = hasContentDescription("Back") and hasClickAction()
     /** The comment button on a post card, which opens the post. */
     private val openPost = hasContentDescription("comment", substring = true, ignoreCase = true) and hasClickAction()
@@ -112,7 +199,10 @@ class SmokeTest {
     }
 
     private fun shot(name: String) {
-        android.util.Log.i("KeepskyWalk", "at $name")
+        compose.activityRule.scenario.onActivity {
+            val at = IntArray(2).also(it.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)::getLocationOnScreen)
+            android.util.Log.i("KeepskyWalk", "at $name, the app starts ${at[1]} down, status bar ${it.window.decorView.rootWindowInsets?.systemWindowInsetTop}")
+        }
         compose.waitForIdle()
         // Photos and the globe are drawn off the main thread.
         SystemClock.sleep(2_500)
@@ -125,6 +215,7 @@ class SmokeTest {
         override fun before() {
             // The app then stops everything that loops, such as a turning globe, which the test would wait for.
             shell("settings put global animator_duration_scale 0")
+            InstrumentationRegistry.getArguments().getString("sky")?.let { SkyWeb.home = it }
             val flights = app.graph.flights
             flights.updateSettings { it.copy(onboarded = true, sampleTrips = true) }
             runBlocking {
@@ -143,6 +234,11 @@ class SmokeTest {
     private companion object {
         /** The sample trip that is always on its way. */
         const val IN_THE_AIR = "XX 12"
+        /** What to say of the sky's page when it isn't there. */
+        const val ABOUT_SKY = "JSON.stringify({page:[innerWidth,innerHeight,devicePixelRatio],top:getComputedStyle(document.documentElement).getPropertyValue('--in-top'),sky:document.querySelector('.sky3')?.className,ready:!!document.querySelector('.sky3[data-ready]'),canvas:[document.querySelector('.sky3 canvas')?.width,document.querySelector('.sky3 canvas')?.height],pictures:document.querySelectorAll('.sky-list [data-ready]').length,plain:document.documentElement.dataset.plain,chart:!!document.querySelector('.sky-why'),seconds:Math.round(performance.now()/1000)})"
+
+        /** A plane in the sky's list says how far away it is. */
+        val LIST_ROW = Regex("""\d (km|mi)\b""")
         val app: KeepskyApp get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as KeepskyApp
     }
 }

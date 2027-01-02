@@ -823,6 +823,7 @@ Inside a polar circle	極圏の内側へ
 International buffer	国際線のバッファ
 Invite a friend	友だちを招待
 It can't ring yet: your phone has to allow alarms from Keepsky.	まだ鳴りません。端末でKeepskyのアラームを許可してください。
+It comes from the internet. Check your connection, then try again.	インターネットから読み込みます。接続を確認してから、もう一度お試しください。
 It follows this flight, and gets a stamp when you land.	この便に合わせて変わり、着陸するとスタンプが押されます。
 It goes for everyone, and can't be brought back.	全員の画面から消え、元に戻せません。
 It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	予定時刻のままリストに入ります。リアルタイムの変更とお知らせは、フライト検索が使えるようになってからです。
@@ -943,6 +944,7 @@ Loading activity	アクティビティを読み込み中
 Loading posts	投稿を読み込み中
 Loading the comparison	比較を読み込み中
 Loading the forecast…	予報を読み込み中…
+Loading the sky	空を読み込み中
 Loading weather…	気象情報を読み込み中…
 Loading your friends	友だちを読み込み中
 Local time	現地時間
@@ -1401,6 +1403,7 @@ Shows how to earn it	獲得方法を表示します
 Shows the phrase full screen	フレーズを全画面で表示します
 Side by side	並べて比較
 Skip	スキップ
+Sky	空
 Snooze 10 min	10分スヌーズ
 Snow	雪
 Snow in %@	%@で雪
@@ -1569,6 +1572,7 @@ The server is busy. Try again in a minute.	サーバーが混み合っていま�
 The server is still working on the last try.	サーバは前回の操作をまだ処理中です。
 The server took too long to answer. Check your connection and try again.	サーバーの応答に時間がかかりすぎました。接続を確認してもう一度お試しください。
 The server's answer couldn't be read. Is this a Keepsky server?	サーバーの応答を読み取れませんでした。Keepsky のサーバーですか?
+The sky couldn't be loaded	空を読み込めませんでした
 The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	ソースは到着地を%@としていますが、当初は%@でした。元のスケジュールを維持し、新しい時刻は変更として扱いました。
 The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	ソースは出発地を%@としていますが、当初は%@でした。元のスケジュールを維持し、新しい時刻は変更として扱いました。
 The sun is down for the whole flight	飛行中ずっと日が沈んでいます
