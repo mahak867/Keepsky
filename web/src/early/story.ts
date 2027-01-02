@@ -153,7 +153,7 @@ function run(phone: Phone): void {
   marks.forEach((m, i) => m.addEventListener("click", () => jump(stopAt(i), { duration: 1.1 })));
   const place = (id: string): Target => (id === "#steps" ? stopAt(1) : id === "#top" ? 0 : $(id)), go = (id: string, o: { duration?: number; immediate?: boolean }) => jump(place(id), { ...o, onComplete: () => { const t = $(id); t.tabIndex = -1; t.focus({ preventScroll: true }); } });
   for (const a of $$<HTMLAnchorElement>('a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); go(a.getAttribute("href")!, { duration: 1.4 }); });
-  if (/^#(steps|inside|everything|fund|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
+  if (/^#(steps|film|inside|everything|coming-soon|fund|questions|your-email)$/.test(location.hash)) requestAnimationFrame(() => go(location.hash, { immediate: true }));
 
   // Measured in screens: a percentage here would be of the whole dark part, and the band would half show far below.
   gsap.from("#band", { y: 90, autoAlpha: 0, ease: "power2.out", scrollTrigger: { trigger: "#dark", start: () => `bottom-=${innerHeight * 0.75} bottom`, end: "bottom bottom", scrub: 0.4 } });

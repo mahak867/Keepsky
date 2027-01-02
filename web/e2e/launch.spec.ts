@@ -118,6 +118,18 @@ test("a device that can't keep up gets the ordinary page, and the sign-up works 
   await page.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await expect(page.getByLabel(/Leave your email/)).toBeFocused();
 });
 
+test("a shared link to one part opens at that part, with and without the motion", async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  // 60 px under the top, clear of the header; Safari rounds a page position its own way, so a pixel either side is fine.
+  const top = (p: Page, id: string) => p.evaluate((i) => Math.round(document.getElementById(i)!.getBoundingClientRect().top), id);
+  const there = async (p: Page, id: string) => { await p.goto(`/early-access#${id}`); await expect(p.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 }); const off = async () => Math.abs(await top(p, id) - 60); await expect.poll(off, { timeout: 15_000 }).toBeLessThan(3); await p.waitForTimeout(1500); expect(await off()).toBeLessThan(3); };
+  // A slow device: the page drops its motion, and with it most of its height, after the browser has already gone to the part.
+  const slow = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage();
+  await slow.addInitScript(() => { const read = WebGL2RenderingContext.prototype.readPixels as (...a: unknown[]) => void; WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never; });
+  await there(slow, "fund"); await expect(slow.locator("html")).toHaveClass(/still/); await slow.context().close();
+  await moving(page); await there(page, "fund"); await page.goto("about:blank"); await there(page, "coming-soon");
+});
+
 test("without scripts or without its pictures the page still opens", async ({ browser, page }) => {
   const plain = await (await browser.newContext({ baseURL: "http://localhost:8787", javaScriptEnabled: false })).newPage();
   await plain.goto("/early-access"); await expect(plain.getByRole("heading", { name: "Add your flight." })).toBeVisible(); await expect(plain.locator(".noscript")).toBeVisible();
@@ -177,9 +189,11 @@ test("on a phone the hold is lighter", async ({ page, browserName, isMobile }) =
 
 test("the film: one shape, only when it is in view, with a pause, and never by itself where less motion is asked for", async ({ page }) => {
   const asked: string[] = []; page.on("request", (r) => { const m = /film-(tall|wide)\.(mp4|webm)/.exec(r.url()); if (m) asked.push(m[1]!); });
-  await page.goto("/early-access"); await page.waitForTimeout(1500); expect(asked).toEqual([]);
+  // First the finished page: one that drops its motion also drops most of its height, and that would carry the film out of view again.
+  await open(page); await page.waitForTimeout(1500); expect(asked).toEqual([]);
   const shape = page.viewportSize()!.width <= 700 ? "tall" : "wide", box = page.locator("#film-box"), button = page.locator("#film").getByRole("button");
-  await box.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  // The button at the foot of the window, so the film above it is in view and a press needs no scrolling.
+  await button.evaluate((e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
   await expect.poll(() => asked.length, { timeout: 15_000 }).toBeGreaterThan(0); expect(new Set(asked)).toEqual(new Set([shape]));
   // Some test browsers have no player for either kind of film; then the still stays and the button goes.
   const plays = await expect(button).toHaveAccessibleName("Pause the film", { timeout: 10_000 }).then(() => true, () => false);

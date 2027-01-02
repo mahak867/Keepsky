@@ -46,6 +46,10 @@ dialog.addEventListener("pointerdown", (e) => { outside = e.target === dialog; }
 dialog.addEventListener("click", (e) => { if (e.target === dialog && outside) dialog.close(); });
 $("a[href='#your-email']", dialog).addEventListener("click", () => dialog.close());
 if (location.hash === "#join") openJoin();
+// A shared link to one part, on a page that turns out not to move: the browser went there while the story above was still
+// many screens tall, so once that has folded up, go there again. The moving page finds its own way, in story.ts.
+const part = root.classList.contains("loading") ? document.getElementById(location.hash.slice(1)) : null;
+if (part && part !== dialog) new MutationObserver((_, o) => { if (root.classList.contains("loading")) return; o.disconnect(); if (still()) part.scrollIntoView({ behavior: "instant" }); }).observe(root, { attributes: true, attributeFilter: ["class"] });
 
 // ---- The menu ----
 const menu = $<HTMLDetailsElement>("#menu");
