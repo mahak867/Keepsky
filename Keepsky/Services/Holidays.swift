@@ -42,14 +42,21 @@ enum Holidays {
         let cache = cacheURL(code, year)
         if let cache, let data = try? Data(contentsOf: cache),
            let cached = try? JSONDecoder().decode([String: String].self, from: data) { return cached }
-        guard let url = URL(string: "https://date.nager.at/api/v3/PublicHolidays/\(year)/\(code)"),
+        guard let url = URL(string: "https://nagerholidays.com/api/v4/Holidays/\(code)/\(year)"),
               let arr = try? await HTTP.json(url) as? [JSONDict] else { return [:] }
+        let out = parse(arr)
+        if !out.isEmpty, let cache, let data = try? JSONEncoder().encode(out) { try? data.write(to: cache, options: .atomic) }
+        return out
+    }
+
+    /// Version 4 also lists school and bank days, which don't empty an airport's staff or fill its roads alike.
+    static func parse(_ days: [JSONDict]) -> [String: String] {
         var out: [String: String] = [:]
-        for h in arr {
-            guard let d = h.str("date"), let n = h.str("name") ?? h.str("localName") else { continue }
+        for h in days {
+            guard let d = h.str("date"), let n = h.str("name") else { continue }
+            if let kinds = h["holidayTypes"] as? [String], !kinds.contains("Public") { continue }
             out[d] = n
         }
-        if !out.isEmpty, let cache, let data = try? JSONEncoder().encode(out) { try? data.write(to: cache, options: .atomic) }
         return out
     }
 

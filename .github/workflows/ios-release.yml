@@ -1,0 +1,183 @@
+name: ios-release
+
+# Builds the iPhone and iPad app for the App Store and uploads it to App Store Connect, where it shows up in
+# TestFlight. Started by hand only (Actions > ios-release > Run workflow), from main. It never submits anything for
+# review and never releases: that is done by a person in App Store Connect. Setup: docs/APP-STORE.md, sections 2 to 4.
+#
+# Secrets:    ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (an App Store Connect API team key with the Admin role; the .p8
+#             file base64-encoded, or its text as it is)
+# Variables:  APPLE_TEAM_ID, BUNDLE_PREFIX (secrets with the same names work too)
+# Put them in the environment "app-store" (Settings > Environments) and allow only the branch main there, so that no
+# other branch can read them.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version people see, such as 1.0 or 1.0.1; empty keeps the project's own
+        type: string
+        default: ''
+      with_watch:
+        description: Include the Apple Watch app and its complications
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One upload at a time; a second run waits instead of stopping the first halfway.
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 60
+    environment: app-store
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID || secrets.APPLE_TEAM_ID }}
+      BUNDLE_PREFIX: ${{ vars.BUNDLE_PREFIX || secrets.BUNDLE_PREFIX }}
+      VERSION: ${{ inputs.version }}
+      WITH_WATCH: ${{ inputs.with_watch }}
+      # Higher on every run and every re-run, as App Store Connect asks.
+      BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      # First, before anything is downloaded or built. Prints names only, never a value.
+      - name: Check the branch and the settings
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          stop=0
+          problem() { echo "::error::$1"; stop=1; }
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            problem "Releases are built from main only. Choose main under Run workflow."
+          fi
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID BUNDLE_PREFIX; do
+            if [ -z "${!name}" ]; then problem "$name is not set. See docs/APP-STORE.md, section 4."; fi
+          done
+          if [ -n "$APPLE_TEAM_ID" ] && ! [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]; then
+            problem "APPLE_TEAM_ID should be the 10 letters and digits on the Membership page."
+          fi
+          if [ -n "$BUNDLE_PREFIX" ] && ! [[ "$BUNDLE_PREFIX" =~ ^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9-]+)+$ ]]; then
+            problem "BUNDLE_PREFIX should look like com.yourname."
+          fi
+          if [ "$BUNDLE_PREFIX" = "com.example" ]; then problem "BUNDLE_PREFIX is still com.example."; fi
+          if [ -n "$VERSION" ] && ! [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
+            problem "The version should look like 1.0 or 1.0.1."
+          fi
+          exit $stop
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Straight from the runner's own Xcodes, so no other action runs beside the key. App Store Connect refuses betas.
+      - name: Pick the newest released Xcode
+        run: |
+          app=$(find /Applications -maxdepth 1 -name 'Xcode_*.app' | grep -E '/Xcode_[0-9.]+\.app$' | sort -V | tail -n 1 || true)
+          if [ -n "$app" ]; then sudo xcode-select -s "$app/Contents/Developer"; fi
+          xcodebuild -version
+
+      - name: Generate the project
+        run: |
+          python3 tools/store_edition.py
+          if [ "$WITH_WATCH" = "true" ]; then
+            python3 tools/gen_xcodeproj.py --with-watch
+            xcodebuild -showsdks | grep -q watchos || xcodebuild -downloadPlatform watchOS
+          else
+            python3 tools/gen_xcodeproj.py
+          fi
+
+      - name: Put the API key in a file
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/asc-key.p8"
+          case "$ASC_KEY_P8" in
+            *"BEGIN PRIVATE KEY"*) printf '%s\n' "$ASC_KEY_P8" > "$key" ;;
+            *) printf '%s' "$ASC_KEY_P8" | base64 --decode > "$key" 2>/dev/null || true ;;
+          esac
+          if ! grep -q "BEGIN PRIVATE KEY" "$key"; then
+            rm -f "$key"
+            echo "::error::ASC_KEY_P8 isn't the .p8 file, base64-encoded. See docs/APP-STORE.md, section 4."
+            exit 1
+          fi
+
+      # The settings on the command line win over Config/Base.xcconfig, which stays as it is in the repository.
+      - name: Archive
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          # KEEPSKY_STORE builds the App Store version (Edition in Keepsky/Data/EnteredTimesProvider.swift): no live planes.
+          settings=('SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) KEEPSKY_STORE' "BUNDLE_PREFIX=$BUNDLE_PREFIX" "DEVELOPMENT_TEAM=$APPLE_TEAM_ID" "CURRENT_PROJECT_VERSION=$BUILD_NUMBER")
+          if [ -n "$VERSION" ]; then settings+=("MARKETING_VERSION=$VERSION"); fi
+          status=0
+          xcodebuild archive \
+            -project Keepsky.xcodeproj \
+            -scheme Keepsky \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Keepsky.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc-key.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            "${settings[@]}" > "$RUNNER_TEMP/archive.log" 2>&1 || status=$?
+          grep -E 'error:|ARCHIVE (SUCCEEDED|FAILED)' "$RUNNER_TEMP/archive.log" || tail -n 50 "$RUNNER_TEMP/archive.log"
+          exit $status
+
+      # Things App Store Connect or App Review would send back, caught before the upload.
+      - name: Check the archive
+        run: |
+          app="$RUNNER_TEMP/Keepsky.xcarchive/Products/Applications/Keepsky.app"
+          stop=0
+          while IFS= read -r bundle; do
+            name=$(basename "$bundle")
+            id=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$bundle/Info.plist")
+            version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$bundle/Info.plist")
+            build=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$bundle/Info.plist")
+            echo "$name: $id, version $version, build $build"
+            if [ ! -f "$bundle/PrivacyInfo.xcprivacy" ]; then echo "::error::$name has no privacy manifest"; stop=1; fi
+            if [ "$build" != "$BUILD_NUMBER" ]; then echo "::error::$name has build $build, not $BUILD_NUMBER"; stop=1; fi
+          done < <(find "$app" -type d \( -name '*.app' -o -name '*.appex' \))
+          # The App Store version asks for the location without live planes, and has the marker of that edition.
+          if /usr/libexec/PlistBuddy -c "Print :NSLocationWhenInUseUsageDescription" "$app/Info.plist" | grep -q adsb; then echo "::error::The location question still names adsb.fi"; stop=1; fi
+          if ! grep -q "keepsky-edition-store" "$app/Keepsky"; then echo "::error::This isn't the App Store edition (KEEPSKY_STORE)"; stop=1; fi
+          exit $stop
+
+      - name: Sign for the App Store and upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          options="$RUNNER_TEMP/ExportOptions.plist"
+          plutil -create xml1 "$options"
+          plutil -insert method -string app-store-connect "$options"
+          plutil -insert destination -string upload "$options"
+          plutil -insert signingStyle -string automatic "$options"
+          plutil -insert teamID -string "$APPLE_TEAM_ID" "$options"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
+          plutil -insert uploadSymbols -bool YES "$options"
+          status=0
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Keepsky.xcarchive" \
+            -exportOptionsPlist "$options" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc-key.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$RUNNER_TEMP/export.log" 2>&1 || status=$?
+          grep -E 'error:|Upload succeeded|EXPORT (SUCCEEDED|FAILED)' "$RUNNER_TEMP/export.log" || tail -n 50 "$RUNNER_TEMP/export.log"
+          if [ $status -eq 0 ]; then
+            echo "Build $BUILD_NUMBER is uploaded. It appears in App Store Connect > TestFlight once Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $status
+
+      # The archive isn't kept as an artifact: this repository is public, and anyone signed in could download it.
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc-key.p8"

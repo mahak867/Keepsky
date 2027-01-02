@@ -70,7 +70,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Keepsky uses the camera to read the barcode on your boarding pass and to label the planes in the sky view. Nothing is recorded or uploaded.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Keepsky uses your location to work out when to leave for the airport and to show the planes flying over you.</string>
+	<string>Keepsky uses your location to work out when to leave for the airport. While the sky view is open, it is sent to adsb.fi to find the planes near you.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Keepsky uses the motion sensors to tell which way your phone points, so it can label the planes in the sky view.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

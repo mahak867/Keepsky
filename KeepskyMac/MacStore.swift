@@ -15,7 +15,6 @@ final class MacStore: ObservableObject {
     @Published private(set) var isRefreshing = false
     @Published private(set) var serverAddress: String
     @Published private(set) var hasSyncKey: Bool
-    @Published private(set) var hasProviderKey: Bool
     @Published var selectedID: UUID? = nil
     @Published var alertsOn: Bool {
         didSet {
@@ -27,7 +26,8 @@ final class MacStore: ObservableObject {
     private enum K {
         static let server = "mac.serverAddress"
         static let syncKey = "keepsky.mac.syncKey"
-        static let providerKey = "keepsky.mac.aerodataboxKey"
+        /// Asked for by earlier versions; removed at launch.
+        static let oldProviderKey = "keepsky.mac.aerodataboxKey"
         static let alerts = "mac.alertsOn"
         static let feedSince = "mac.feedSince"
         static let version = "mac.syncVersion"
@@ -52,7 +52,6 @@ final class MacStore: ObservableObject {
         let testing = Self.isRunningTests
         serverAddress = d.string(forKey: K.server) ?? ""
         hasSyncKey = testing ? false : Keychain.get(K.syncKey) != nil
-        hasProviderKey = testing ? false : Keychain.get(K.providerKey) != nil
         alertsOn = d.object(forKey: K.alerts) as? Bool ?? true
         sentAlerts = d.stringArray(forKey: K.sent) ?? []
         lastSync = d.object(forKey: K.lastSync) as? Date
@@ -74,7 +73,13 @@ final class MacStore: ObservableObject {
 
     // MARK: Running
 
+    /// Lookups go through the Keepsky server: the one someone connected to, or the public one.
+    private var provider: AeroDataBoxProvider? {
+        MacSyncClient.normalizedBaseURL(serverAddress.isEmpty ? AppLinks.publicServer : serverAddress).map { AeroDataBoxProvider(server: $0, token: LookupKey.token) }
+    }
+
     private func start() {
+        Keychain.set(nil, for: K.oldProviderKey)
         MacNotifier.shared.setUp(askPermission: alertsOn)
         timer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
@@ -87,7 +92,7 @@ final class MacStore: ObservableObject {
         now = Date()
         guard !isRefreshing else { return }
         let since = lastAttempt.map { now.timeIntervalSince($0) } ?? .infinity
-        let providerDue = hasProviderKey && localFlights.contains { MacSchedule.needsProviderRefresh($0, now: now) }
+        let providerDue = localFlights.contains { MacSchedule.needsProviderRefresh($0, now: now) }
         if since >= MacSchedule.syncInterval || (providerDue && since >= 60) {
             Task { await refresh() }
         }
@@ -111,8 +116,7 @@ final class MacStore: ObservableObject {
                 errors.append(error.localizedDescription)
             }
         }
-        if let key = Keychain.get(K.providerKey), !key.isEmpty {
-            let provider = AeroDataBoxProvider(apiKey: key)
+        if let provider, !LookupRefusal.areOff {
             for f in localFlights where MacSchedule.needsProviderRefresh(f, now: Date()) {
                 do {
                     let fresh = try await provider.refresh(f)
@@ -202,21 +206,15 @@ final class MacStore: ObservableObject {
         lastSync = nil
     }
 
-    func setProviderKey(_ raw: String) {
-        let key = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        Keychain.set(key.isEmpty ? nil : key, for: K.providerKey)
-        hasProviderKey = !key.isEmpty
-    }
-
     // MARK: Flights on this Mac
 
     func lookup(number: String, day: Date) async throws -> [Flight] {
-        guard let key = Keychain.get(K.providerKey), !key.isEmpty else { throw NetError.noKey }
+        guard let provider else { throw NetError.lookupsOff }
         guard FlightNumber.parse(number) != nil else { throw NetError.notFound }
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = .current
         let comps = cal.dateComponents([.year, .month, .day], from: day)
-        return try await AeroDataBoxProvider(apiKey: key).lookupAll(number: FlightNumber.display(number), day: comps)
+        return try await provider.lookupAll(number: FlightNumber.display(number), day: comps)
     }
 
     func add(_ f: Flight) {

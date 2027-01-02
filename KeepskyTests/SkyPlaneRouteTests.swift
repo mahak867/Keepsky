@@ -13,7 +13,7 @@ final class SkyPlaneRouteTests: XCTestCase {
                  groundSpeedKt: gs, onGround: ground, reportedAt: t ?? now)
     }
 
-    private func flight(from a: String = "SFO", to b: String = "NRT", iata: String = "VL", name: String = "Vela Airlines") throws -> Flight {
+    private func flight(from a: String = "SFO", to b: String = "NRT", iata: String = "XX", name: String = "Vela Airlines") throws -> Flight {
         let da = try XCTUnwrap(AirportDatabase.shared.airport(a))
         let db = try XCTUnwrap(AirportDatabase.shared.airport(b))
         return Flight(number: "\(iata) 12", airlineName: name, airlineIATA: iata,
@@ -217,7 +217,7 @@ final class SkyPlaneRouteTests: XCTestCase {
 
     func testAirlineFromTheFlightThenTheCallsign() throws {
         let f = try flight()
-        XCTAssertEqual(SkyRouteMath.airline(callsign: "UAL1544", flight: f)?.code, "VL")
+        XCTAssertEqual(SkyRouteMath.airline(callsign: "UAL1544", flight: f)?.code, "XX")
         XCTAssertEqual(SkyRouteMath.airline(callsign: "UAL1544", flight: f)?.name, "Vela Airlines")
         let ual = try XCTUnwrap(SkyRouteMath.airline(callsign: "UAL1544", flight: nil))
         XCTAssertEqual(ual.code, "UA")

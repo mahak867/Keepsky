@@ -535,7 +535,11 @@ struct TelemetryCard: View {
         let speedSpoken: String? = t.speedKt > 0 ? Fmt.spokenMeasurement(ground.value.rounded(), speedUnit) : nil
         DetailCard(title: pos.isLive ? String(localized: "Live position") : String(localized: "Estimated position"), systemImage: pos.isLive ? "dot.radiowaves.left.and.right" : "location") {
             if !pos.isLive {
-                Text("No recent signal from the plane. Values below are estimates along the planned route.").font(.footnote).foregroundStyle(Theme.muted)
+                if LivePlanes.allowed {
+                    Text("No recent signal from the plane. Values below are estimates along the planned route.").font(.footnote).foregroundStyle(Theme.muted)
+                } else {
+                    Text("Worked out from the flight's times and the direct route, not measured.").font(.footnote).foregroundStyle(Theme.muted)
+                }
             }
             AdaptiveRow {
                 KeyValue(key: String(localized: "Altitude"), value: t.altitudeFt > 0 ? SkyText.altitude(t.altitudeFt) : String(localized: "Not reported"), mono: true,
@@ -556,7 +560,7 @@ struct TelemetryCard: View {
                 Label(rate, systemImage: v > 0 ? "arrow.up.right" : "arrow.down.right")
                     .font(.footnote).foregroundStyle(Theme.sky)
             }
-            FreshnessBadge(flight: f, fields: [.position], now: now)
+            if LivePlanes.allowed { FreshnessBadge(flight: f, fields: [.position], now: now) }
         }
     }
 }

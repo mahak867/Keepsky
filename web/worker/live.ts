@@ -4,14 +4,28 @@
 //
 // Terms matter here (docs/DATA-SOURCES.md): a source may be switched on only once its owner allows a public app that
 // also sells a plan.
-import { json, readKey, type Env } from "./index";
+import { json, readKey, toBackend, type Env } from "./index";
+
+/**
+ * FLIGHT_SOURCE = "keepsky": the Keepsky server's own lookups (backend/src/lookup.ts), shared with the phone apps. One key,
+ * one monthly cap and one set of answers for everyone, so nobody needs a key of their own.
+ */
+const SHARED = { id: "keepsky", name: "AeroDataBox", credit: "https://aerodatabox.com" };
+async function shared(req: Request, env: Env, url: URL, number: string, day: string, key: string): Promise<Response> {
+  const r = await toBackend(req, env, url, key, { path: `/v1/lookup/flights/${number}/${day}` }).catch(() => null);
+  const body = (await r?.json().catch(() => null)) as { error?: string; data?: unknown; fetchedAt?: number } | null;
+  if (r?.ok && body) return json({ source: "aerodatabox", items: body.data, fetchedAt: body.fetchedAt });
+  if (r?.status === 404) return json({ error: "not_found" }, 404);
+  if (r?.status === 501) return json({ error: "off" }, 501);
+  return json({ error: r?.status === 403 ? "used_up" : "busy" }, 503);
+}
 
 interface FlightSource { name: string; credit: string; request(number: string, day: string, key: string): Request }
 const FLIGHTS: Record<string, FlightSource> = {
   aerodatabox: {
     name: "AeroDataBox", credit: "https://aerodatabox.com",
     request: (number, day, key) => new Request(
-      `https://aerodatabox.p.rapidapi.com/flights/number/${number}/${day}?dateLocalRole=Departure&withAircraftImage=true&withLocation=true`,
+      `https://aerodatabox.p.rapidapi.com/flights/number/${number}/${day}?dateLocalRole=Departure&withAircraftImage=false&withLocation=true`,
       { headers: { "x-rapidapi-key": key, "x-rapidapi-host": "aerodatabox.p.rapidapi.com" } },
     ),
   },
@@ -79,23 +93,24 @@ function failure(status: number): Response {
 
 export async function handleLive(req: Request, env: Env, url: URL, ctx: ExecutionContext): Promise<Response> {
   if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-  const flights = FLIGHTS[env.FLIGHT_SOURCE ?? ""], planes = PLANES[env.PLANE_SOURCE ?? ""], weather = WEATHER[env.WEATHER_SOURCE ?? ""];
+  const ours = env.FLIGHT_SOURCE === SHARED.id, flights = FLIGHTS[env.FLIGHT_SOURCE ?? ""], planes = PLANES[env.PLANE_SOURCE ?? ""], weather = WEATHER[env.WEATHER_SOURCE ?? ""];
   if (url.pathname === "/data/live/config") {
     return json({
-      flights: flights ? { id: env.FLIGHT_SOURCE, name: flights.name, credit: flights.credit, needsKey: !(env.FLIGHT_SOURCE_KEY && env.LIVE_LIMIT) } : null,
+      flights: ours ? { ...SHARED, needsKey: false } : flights ? { id: env.FLIGHT_SOURCE, name: flights.name, credit: flights.credit, needsKey: !(env.FLIGHT_SOURCE_KEY && env.LIVE_LIMIT) } : null,
       planes: planes ? { id: env.PLANE_SOURCE, name: planes.name, credit: planes.credit } : null,
       weather: weather ? { id: env.WEATHER_SOURCE, name: weather.name, credit: weather.credit } : null,
     });
   }
   // Only pages that have opened a session, and only so often from one address: the source counts every request.
-  if (url.pathname.startsWith("/data/live/") && (flights || planes || weather)) {
+  if (url.pathname.startsWith("/data/live/") && (ours || flights || planes || weather)) {
     if (!readKey(req, url)) return json({ error: "no_session" }, 401);
     if (env.LIVE_LIMIT && !(await env.LIVE_LIMIT.limit({ key: req.headers.get("cf-connecting-ip") ?? "unknown" })).success) return json({ error: "busy" }, 429, { "retry-after": "60" });
   }
   if (url.pathname === "/data/live/flights") {
-    if (!flights) return json({ error: "off" }, 501);
+    if (!flights && !ours) return json({ error: "off" }, 501);
     const number = url.searchParams.get("number") ?? "", day = url.searchParams.get("day") ?? "";
     if (!/^[A-Z0-9]{2,3}\d{1,4}$/.test(number) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ error: "bad_request" }, 400);
+    if (!flights) return shared(req, env, url, number, day, readKey(req, url) ?? "");
     // A person's own key goes straight through: never stored, logged or shared through the cache.
     const own = req.headers.get("x-flight-key");
     if (own !== null && !/^[A-Za-z0-9_-]{10,100}$/.test(own)) return json({ error: "bad_key" }, 403);

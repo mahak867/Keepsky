@@ -8,8 +8,8 @@ private func airport(_ code: String, tz: String = "UTC") -> AirportRef {
 private let BLR = airport("BLR"), DEL = airport("DEL"), BOM = airport("BOM")
 private let start = Date(timeIntervalSince1970: 1_780_000_000)
 
-private func flight(_ number: String = "CB 1", from: AirportRef = BLR, to: AirportRef = DEL, departs: Date = start, minutes: Double = 150) -> Flight {
-    Flight(number: number, airlineName: "Cobalt Air", airlineIATA: "CB",
+private func flight(_ number: String = "ZZ 1", from: AirportRef = BLR, to: AirportRef = DEL, departs: Date = start, minutes: Double = 150) -> Flight {
+    Flight(number: number, airlineName: "Cobalt Air", airlineIATA: "ZZ",
            departure: FlightEndpoint(airport: from, scheduled: departs),
            arrival: FlightEndpoint(airport: to, scheduled: departs.addingTimeInterval(minutes * 60)))
 }
@@ -66,8 +66,8 @@ final class WatchPushPolicyTests: XCTestCase {
     }
 
     func testADifferentFlightIsAFlightChange() {
-        let a = snap(flight("CB 1"), hoursBefore: 2)
-        let b = snap(flight("CB 2", from: DEL, to: BOM), hoursBefore: 2)
+        let a = snap(flight("ZZ 1"), hoursBefore: 2)
+        let b = snap(flight("ZZ 2", from: DEL, to: BOM), hoursBefore: 2)
         XCTAssertEqual(WatchPushPolicy.changes(from: a, to: b), [.flight])
         XCTAssertEqual(WatchPushPolicy.changes(from: nil, to: b), [.flight])
     }
@@ -121,9 +121,9 @@ final class WatchPushPolicyTests: XCTestCase {
     }
 
     func testANewFeaturedFlightIsPushedOnlyWhenItLeavesSoon() {
-        let a = snap(flight("CB 1"), hoursBefore: 0)
-        let soon = flight("CB 2", from: DEL, to: BOM, departs: start.addingTimeInterval(3 * 3600))
-        let later = flight("CB 3", from: DEL, to: BOM, departs: start.addingTimeInterval(20 * 3600))
+        let a = snap(flight("ZZ 1"), hoursBefore: 0)
+        let soon = flight("ZZ 2", from: DEL, to: BOM, departs: start.addingTimeInterval(3 * 3600))
+        let later = flight("ZZ 3", from: DEL, to: BOM, departs: start.addingTimeInterval(20 * 3600))
         XCTAssertTrue(WatchPushPolicy.shouldPush(old: a, new: WatchPushSnapshot(soon, now: start), remaining: 30, now: start))
         XCTAssertFalse(WatchPushPolicy.shouldPush(old: a, new: WatchPushSnapshot(later, now: start), remaining: 30, now: start))
     }
@@ -192,13 +192,13 @@ final class WatchPushPolicyTests: XCTestCase {
         XCTAssertEqual(WatchHaptics.alert(from: base, to: WatchPushSnapshot(c, now: now)), .cancelled)
         XCTAssertNil(WatchHaptics.alert(from: base, to: base))
         XCTAssertNil(WatchHaptics.alert(from: nil, to: base), "a first sighting is not news")
-        XCTAssertNil(WatchHaptics.alert(from: base, to: WatchPushSnapshot(flight("CB 9"), now: now)), "another flight is not news")
+        XCTAssertNil(WatchHaptics.alert(from: base, to: WatchPushSnapshot(flight("ZZ 9"), now: now)), "another flight is not news")
     }
 
     func testStrongestAlertAcrossTheList() {
         let now = start.addingTimeInterval(-2 * 3600)
-        var a = flight("CB 1"); a.departure.gate = "A1"
-        var b = flight("CB 2", from: DEL, to: BOM, departs: start.addingTimeInterval(3600))
+        var a = flight("ZZ 1"); a.departure.gate = "A1"
+        var b = flight("ZZ 2", from: DEL, to: BOM, departs: start.addingTimeInterval(3600))
         let old = [a.id: WatchPushSnapshot(a, now: now), b.id: WatchPushSnapshot(b, now: now)]
         a.departure.revised = start.addingTimeInterval(20 * 60)
         b.phase = .cancelled
@@ -238,7 +238,7 @@ final class WatchPushPolicyTests: XCTestCase {
         let fit = WatchSync.fit(small, now: start)
         XCTAssertEqual(fit.flights, small, "small lists go as they are")
 
-        let many = (0..<40).map { heavy(flight("CB \($0)", departs: start.addingTimeInterval(Double($0) * 3600)), events: 30) }
+        let many = (0..<40).map { heavy(flight("ZZ \($0)", departs: start.addingTimeInterval(Double($0) * 3600)), events: 30) }
         XCTAssertGreaterThan(try SharedStore.encoder.encode(many).count, WatchSync.contextBudget)
         let r = WatchSync.fit(many, now: start)
         XCTAssertLessThanOrEqual(r.data.count, WatchSync.contextBudget)
@@ -247,14 +247,14 @@ final class WatchPushPolicyTests: XCTestCase {
 
         let tight = WatchSync.fit(many, budget: 6_000, now: start)
         XCTAssertLessThanOrEqual(tight.data.count, 6_000)
-        XCTAssertTrue(tight.flights.contains { $0.number == "CB 0" }, "the nearest flight is kept")
-        XCTAssertFalse(tight.flights.contains { $0.number == "CB 39" }, "the furthest goes first")
+        XCTAssertTrue(tight.flights.contains { $0.number == "ZZ 0" }, "the nearest flight is kept")
+        XCTAssertFalse(tight.flights.contains { $0.number == "ZZ 39" }, "the furthest goes first")
     }
 
     func testFeaturedPayloadRoundTripsAndIsSmall() throws {
         var f = heavy(flight(), events: 40)
         f.departure.gate = "B7"
-        let info = WatchFlightInfo(connection: WatchConnection(nextNumber: "CB 2", risk: .tight, marginMinutes: 10))
+        let info = WatchFlightInfo(connection: WatchConnection(nextNumber: "ZZ 2", risk: .tight, marginMinutes: 10))
         let p = try XCTUnwrap(WatchSync.featuredPayload(f, info: info, alert: .gateChange, miles: true, sentAt: start))
         XCTAssertLessThanOrEqual(WatchSync.size(p), WatchSync.complicationBudget)
         let back = try XCTUnwrap(WatchSync.readFeatured(p))
@@ -268,7 +268,7 @@ final class WatchPushPolicyTests: XCTestCase {
     }
 
     func testMergeReplacesOrAppends() {
-        let a = flight("CB 1"), b = flight("CB 2")
+        let a = flight("ZZ 1"), b = flight("ZZ 2")
         var a2 = a
         a2.departure.gate = "Z1"
         XCTAssertEqual(WatchSync.merge(a2, into: [a, b]).map(\.departure.gate), ["Z1", nil])
@@ -284,16 +284,16 @@ final class WatchPushPolicyTests: XCTestCase {
 
     func testGateNotificationShowsNewGateOldGateAndWalk() {
         let now = start.addingTimeInterval(-3 * 3600)
-        var first = flight("CB 1", from: BLR, to: DEL, departs: start.addingTimeInterval(-6 * 3600))
+        var first = flight("ZZ 1", from: BLR, to: DEL, departs: start.addingTimeInterval(-6 * 3600))
         first.arrival.gate = "C18"
-        var next = flight("CB 2", from: DEL, to: BOM, departs: start)
+        var next = flight("ZZ 2", from: DEL, to: BOM, departs: start)
         next.departure.gate = "M11"
         next.departure.terminal = "3"
         next.gateLog = [GateSighting(side: "dep", gate: "M4", norm: "M4", at: now.addingTimeInterval(-3600)),
                         GateSighting(side: "dep", gate: "M11", norm: "M11", at: now.addingTimeInterval(-60))]
-        let info = [first.id.uuidString: WatchFlightInfo(connection: WatchConnection(nextNumber: "CB 2", nextGate: "M11", risk: .normal,
+        let info = [first.id.uuidString: WatchFlightInfo(connection: WatchConnection(nextNumber: "ZZ 2", nextGate: "M11", risk: .normal,
                                                                                          marginMinutes: 30, walkMinutes: 12, walkMeasured: true))]
-        let m = WatchNotificationModel.make(category: NotificationPolicy.Category.gate.rawValue, title: "CB 2 gate now M11", body: "Was M4",
+        let m = WatchNotificationModel.make(category: NotificationPolicy.Category.gate.rawValue, title: "ZZ 2 gate now M11", body: "Was M4",
                                             flight: next, flights: [first, next], info: info, now: now)
         XCTAssertEqual(m.style, .gate)
         XCTAssertEqual(m.tileValue, "M11")
@@ -309,7 +309,7 @@ final class WatchPushPolicyTests: XCTestCase {
     func testLandedAndUnknownFlightNotifications() {
         var f = flight()
         f.arrival.gate = "22"
-        let m = WatchNotificationModel.make(category: NotificationPolicy.Category.general.rawValue, title: "CB 1 landed", body: "",
+        let m = WatchNotificationModel.make(category: NotificationPolicy.Category.general.rawValue, title: "ZZ 1 landed", body: "",
                                             flight: f, now: FlightClock.landing(f).addingTimeInterval(60))
         XCTAssertEqual(m.style, .landed)
         XCTAssertEqual(m.tileValue, "22")
@@ -354,7 +354,7 @@ final class WatchPushPolicyTests: XCTestCase {
         XCTAssertEqual(two.gateKind, .departure)
         XCTAssertEqual(two.nextLabel, "Boards")
         XCTAssertNotNil(two.timerRange)
-        XCTAssertEqual(two.inlineText(now: start.addingTimeInterval(-2 * 3600), tz: .gmt), "CB 1 · Gate B12 · 2h")
+        XCTAssertEqual(two.inlineText(now: start.addingTimeInterval(-2 * 3600), tz: .gmt), "ZZ 1 · Gate B12 · 2h")
 
         let soon = WatchFace.make(f, at: start.addingTimeInterval(-30 * 60))
         XCTAssertEqual(soon.center, .countdown(start))
@@ -399,7 +399,7 @@ final class WatchPushPolicyTests: XCTestCase {
 
     func testFaceTurnsOrangeForATightConnectionOrABigDelay() {
         let now = start.addingTimeInterval(-2 * 3600)
-        let tight = WatchFlightInfo(connection: WatchConnection(nextNumber: "CB 2", risk: .risky, marginMinutes: -5))
+        let tight = WatchFlightInfo(connection: WatchConnection(nextNumber: "ZZ 2", risk: .risky, marginMinutes: -5))
         XCTAssertEqual(WatchFace.make(flight(), info: tight, at: now).tone, .attention)
         var d = flight()
         d.departure.revised = start.addingTimeInterval(20 * 60)

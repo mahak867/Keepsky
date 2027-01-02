@@ -48,12 +48,12 @@ enum AlternateFlights {
         return out
     }
 
-    /// "CB 515", "cb515" and "CB  515" are the same flight.
+    /// "ZZ 515", "zz515" and "ZZ  515" are the same flight.
     static func normalized(_ number: String) -> String {
         number.uppercased().filter { !$0.isWhitespace }
     }
 
-    /// The airline code at the start of a flight number: "CB" from "CB 515", "6E" from "6E2134".
+    /// The airline code at the start of a flight number: "ZZ" from "ZZ 515", "6E" from "6E2134".
     static func airline(of number: String) -> String {
         let n = normalized(number)
         return String(n.prefix(2))

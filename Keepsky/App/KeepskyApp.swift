@@ -18,7 +18,10 @@ struct KeepskyApp: App {
         try? Tips.configure([.displayFrequency(.daily)])
         // Reads the airport list (5,000+ airports) off the main thread now, so the first search, import or refresh
         // that needs it doesn't stall the screen while it loads.
-        if !LaunchEnvironment.isUnitTestHost { AirportDatabase.warmUp() }
+        if !LaunchEnvironment.isUnitTestHost {
+            AirportDatabase.warmUp()
+            AppModel.forgetOldKeys()
+        }
     }
 
     var body: some Scene {

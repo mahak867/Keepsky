@@ -263,6 +263,9 @@ struct DetailPanel<Strip: View, Content: View>: View {
             proxy.scrollTo(target, anchor: .top)
         }
         ScreenshotScenario.markReady()
+        // The picture is taken some seconds later. Cards above may have loaded more by then and pushed the target down.
+        try? await Task.sleep(nanoseconds: 7_000_000_000)
+        if !Task.isCancelled { proxy.scrollTo(target, anchor: .top) }
     }
 
     // MARK: Sidebar

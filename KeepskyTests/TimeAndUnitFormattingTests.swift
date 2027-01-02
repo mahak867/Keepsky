@@ -16,7 +16,7 @@ private let LGA = airport("LGA", "New York", "United States", "America/New_York"
 private func iso(_ s: String) -> Date { ISO8601DateFormatter().date(from: s)! }
 
 private func flight(_ from: AirportRef, _ to: AirportRef, dep: Date, seat: String? = nil) -> Flight {
-    var f = Flight(number: "HY 702", airlineName: "Halcyon", airlineIATA: "HY",
+    var f = Flight(number: "YY 702", airlineName: "Halcyon", airlineIATA: "YY",
                    departure: FlightEndpoint(airport: from, scheduled: dep),
                    arrival: FlightEndpoint(airport: to, scheduled: dep.addingTimeInterval(2 * 3600)))
     f.seat = seat
@@ -261,7 +261,7 @@ final class PlainWordsTests: XCTestCase {
         XCTAssertEqual(known.headline, "DL 481")
         XCTAssertEqual(known.subtitle, "Delta Air Lines · DAL481")
         // A callsign that is just the flight number without its space isn't repeated.
-        let same = SkyDetailText.headerTitles(callsign: "VL12", id: "x", airlineName: "Vela Airlines", flightNumber: "VL 12")
+        let same = SkyDetailText.headerTitles(callsign: "XX12", id: "x", airlineName: "Vela Airlines", flightNumber: "XX 12")
         XCTAssertEqual(same.subtitle, "Vela Airlines")
         let unknown = SkyDetailText.headerTitles(callsign: "N172SF", id: "x", airlineName: nil, flightNumber: nil)
         XCTAssertEqual(unknown.headline, "N172SF")

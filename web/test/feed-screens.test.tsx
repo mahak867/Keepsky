@@ -39,7 +39,7 @@ beforeEach(() => {
   go("/feed", true);
 });
 afterEach(() => { cleanup(); close(); discard(); vi.unstubAllGlobals(); });
-const member = () => { signedIn = true; account.set({ me: ME, status: "ready" }); changeSettings({ feedRules: 1 }); };
+const member = () => { signedIn = true; account.set({ me: ME, status: "ready" }); changeSettings({ feedRules: 2 }); };
 const show = async (page: React.ReactNode) => { render(<>{page}<Toasts /></>); await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); };
 const calls = (method: string, part: string) => sent.filter((s) => s.method === method && s.path.includes(part));
 

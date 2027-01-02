@@ -14,7 +14,6 @@ struct FriendsView: View {
     @State private var showsFeed = false
     @State private var openedFeedForShot = false
     @State private var connections: ConnectionsSheet?
-    @State private var explainsPremium = false
     @State private var comparedForShot: CompareRoute?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.shell) private var shell
@@ -80,7 +79,7 @@ struct FriendsView: View {
                         .accessibilityIdentifier("friends.feed")
                         .friendListRow(separator: false)
                 }
-                ConnectionsSection(sheet: $connections, explainsPremium: $explainsPremium)
+                ConnectionsSection(sheet: $connections)
                 Section {
                     // The section is already called You, so the rows don't say it again, and when every flight here
                     // is a demo the title says so once instead of each row.
@@ -220,7 +219,7 @@ struct FriendsView: View {
             .background(Theme.sheet)
             .modifier(SplitReadableWidth(isShell: shell.isShell, background: Theme.sheet))
         }
-        .modifier(ConnectionsPresenter(sheet: $connections, explainsPremium: $explainsPremium))
+        .modifier(ConnectionsPresenter(sheet: $connections))
         .navigationTitle("Friends")
         .navigationDestination(for: UUID.self) { FlightDetailView(flightID: $0) }
         .navigationDestination(for: FriendRoute.self) { FriendDetailView(name: $0.name) }
@@ -662,6 +661,17 @@ struct SettingsView: View {
         return "\(v) (\(b))"
     }
 
+    /// Where this device's data goes, by what is switched on.
+    private var dataFooter: String {
+        if backend.isConfigured {
+            return String(localized: "No sign-in. Flights live on this device (and your Apple Watch) and, encrypted, on the Keepsky server you sync with. Requests go only to the services listed in Flight data and that server.")
+        }
+        if backend.baseURL != nil {
+            return String(localized: "No sign-in. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data and, when you use the flight feed, friends or live pages, to your Keepsky server.")
+        }
+        return String(localized: "No account. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data.")
+    }
+
     private func refreshAuthorization() async {
         let s = await UNUserNotificationCenter.current().notificationSettings()
         notificationsDenied = s.authorizationStatus == .denied
@@ -708,14 +718,14 @@ struct SettingsView: View {
                     FlightDataSettingsView()
                 } label: {
                     LabeledContent {
-                        Text(SettingsSummary.flightDataValue(isDemo: model.provider.isDemo))
+                        Text(SettingsSummary.flightDataValue(live: model.looksUpForReal))
                     } label: {
                         Label("Flight data", systemImage: "antenna.radiowaves.left.and.right")
                     }
                 }
                 .accessibilityIdentifier("settings.flightData")
             } footer: {
-                Text(SettingsSummary.flightDataFooter(isDemo: model.provider.isDemo, hasKey: model.apiKey?.isEmpty == false,
+                Text(SettingsSummary.flightDataFooter(live: model.looksUpForReal,
                                                       providerName: model.provider.displayName))
             }
 
@@ -774,7 +784,7 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings.sync")
             } header: { Text("Your devices").accessibilityAddTraits(.isHeader) } footer: {
-                Text("Optional: your own free Cloudflare server keeps your iPhone and iPad in step, checks flights on a schedule and reads booking emails you forward to it.")
+                Text("Optional: turn on sync to keep your iPhone and iPad in step through a Keepsky server, ours or your own. It can also check flights on a schedule and read booking emails you forward to it.")
             }
 
             Section {
@@ -799,7 +809,7 @@ struct SettingsView: View {
                 }
                 NavigationLink("What's new") { WhatsNewView() }
             } header: { Text("Data").accessibilityAddTraits(.isHeader) } footer: {
-                Text(backend.isConfigured ? String(localized: "No account. Flights live on this device (and your Apple Watch) and, encrypted, on your own sync server. Requests go only to the services listed in Flight data and that server.") : String(localized: "No account. Flights live on this device (and your Apple Watch). Requests go only to the services listed in Flight data."))
+                Text(dataFooter)
             }
 
             Section {

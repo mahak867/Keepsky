@@ -21,6 +21,7 @@ const RULES: { icon: IconName; text: string }[] = [
   { icon: "block", text: "No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes." },
   { icon: "warn", text: "There is zero tolerance for objectionable content and abusive users. Posts and comments that break these rules are removed, and the accounts that post them are banned, usually within 24 hours of a report." },
   { icon: "flag", text: "Report a post or a comment from its ••• menu. Block anyone you don't want to see: you won't see their posts or comments, and they won't see yours." },
+  { icon: "user", text: "Nobody under 13 may use the feed." },
 ];
 const Rules = () => (
   <>

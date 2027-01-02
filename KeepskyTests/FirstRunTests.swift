@@ -76,7 +76,7 @@ final class FirstRunTests: XCTestCase {
         let mine = flight("BA 117", hours: 2)
         let friends = flight("AA 100", hours: 5, friend: "Sam")
         let landed = flight("LH 400", hours: -20)
-        let sample = flight("VL 12", hours: 1)
+        let sample = flight("XX 12", hours: 1)
         let list = FirstRun.upcomingTracked([mine, friends, landed, sample], sampleIDs: [sample.id], now: t0)
         XCTAssertEqual(Set(list.map(\.id)), [mine.id, friends.id])
     }
@@ -92,7 +92,7 @@ final class FirstRunTests: XCTestCase {
 
     func testSampleTripIsAddedBesideExistingFlights() {
         let mine = flight("BA 117")
-        let sample = [flight("VL 12", hours: 1), flight("HY 431", hours: 3)]
+        let sample = [flight("XX 12", hours: 1), flight("YY 431", hours: 3)]
         let result = FirstRun.SampleTrip.add(sample, to: [mine])
         XCTAssertEqual(result.flights.count, 3)
         XCTAssertEqual(result.added, sample.map(\.id))
@@ -100,8 +100,8 @@ final class FirstRunTests: XCTestCase {
     }
 
     func testSampleTripSkipsAFlightAlreadySaved() {
-        let mine = flight("VL 12", hours: 1)
-        let result = FirstRun.SampleTrip.add([flight("VL 12", hours: 1), flight("HY 431", hours: 3)], to: [mine])
+        let mine = flight("XX 12", hours: 1)
+        let result = FirstRun.SampleTrip.add([flight("XX 12", hours: 1), flight("YY 431", hours: 3)], to: [mine])
         XCTAssertEqual(result.flights.count, 2)
         XCTAssertEqual(result.added.count, 1)
         XCTAssertFalse(result.added.contains(mine.id))
@@ -109,24 +109,22 @@ final class FirstRunTests: XCTestCase {
 
     func testSampleTripComesOffInOneGoAndLeavesYourFlights() {
         let mine = flight("BA 117")
-        let sample = [flight("VL 12", hours: 1), flight("HY 431", hours: 3)]
+        let sample = [flight("XX 12", hours: 1), flight("YY 431", hours: 3)]
         let added = FirstRun.SampleTrip.add(sample, to: [mine])
         let after = FirstRun.SampleTrip.remove(from: added.flights, ids: Set(added.added))
         XCTAssertEqual(after.map(\.id), [mine.id])
     }
 
     func testLiveIDsDropFlightsDeletedByHand() {
-        let a = flight("VL 12"), b = flight("HY 431")
+        let a = flight("XX 12"), b = flight("YY 431")
         XCTAssertEqual(FirstRun.SampleTrip.live(ids: [a.id, b.id], in: [b]), [b.id])
     }
 
     func testDemoTripIsNeverLookedUpWithARealKey() {
         let sample = UUID(), mine = UUID()
         // A real key: your own flights are looked up, the made-up demo trip is not (pull to refresh included).
-        XCTAssertTrue(FirstRun.looksUp(mine, sampleIDs: [sample], providerIsDemo: false))
-        XCTAssertFalse(FirstRun.looksUp(sample, sampleIDs: [sample], providerIsDemo: false))
-        // Demo data: the demo source moves the demo trip along.
-        XCTAssertTrue(FirstRun.looksUp(sample, sampleIDs: [sample], providerIsDemo: true))
+        XCTAssertTrue(FirstRun.looksUp(mine, sampleIDs: [sample]))
+        XCTAssertFalse(FirstRun.looksUp(sample, sampleIDs: [sample]))
     }
 
     func testDemoTripIsMadeOfDemoFlights() {

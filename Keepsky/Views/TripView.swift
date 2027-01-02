@@ -98,7 +98,7 @@ enum TripText {
         return String(localized: "\(stops.count) stops, longest \(Fmt.duration(longest.duration)) in \(place(longest.airport))")
     }
 
-    /// One leg as VoiceOver reads it: "VL 12, London to New York, Wed 20 Dec 10:00".
+    /// One leg as VoiceOver reads it: "XX 12, London to New York, Wed 20 Dec 10:00".
     static func spokenLeg(_ f: Flight) -> String {
         let tz = f.departure.airport.timeZone
         return String(localized: "\(f.number), \(place(f.departure.airport)) to \(place(f.arrival.airport)), \(Fmt.day(f.departure.best, tz: tz)) \(Fmt.time(f.departure.best, tz: tz))",

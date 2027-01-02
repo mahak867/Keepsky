@@ -74,7 +74,7 @@ struct FriendsList: Decodable, Equatable {
     var friends: [Friend]
     var requests: [FriendRequest]
     var invite: FriendInvite?
-    /// Starting a comparison is part of Premium. Answering one never is.
+    /// Whether this account may start a comparison. Anyone may answer one.
     var mayAsk: Bool
     /// This account compares with someone, so its totals are kept up to date.
     var sharing: Bool
@@ -167,7 +167,7 @@ enum FriendRules {
 // MARK: - Errors
 
 enum FriendsError: LocalizedError, Equatable {
-    case inviteInvalid, ownInvite, requestGone, notFriends, notComparing, premiumNeeded, theirListIsFull, notOnServer
+    case inviteInvalid, ownInvite, requestGone, notFriends, notComparing, mayNotAsk, theirListIsFull, notOnServer
     case rateLimited(until: Date)
 
     var errorDescription: String? {
@@ -177,7 +177,7 @@ enum FriendsError: LocalizedError, Equatable {
         case .requestGone: return String(localized: "They took that back.")
         case .notFriends: return String(localized: "You two aren't connected any more.")
         case .notComparing: return String(localized: "You two aren't comparing any more.")
-        case .premiumNeeded: return String(localized: "Starting a comparison is part of Keepsky Premium.")
+        case .mayNotAsk: return String(localized: "You can't start a comparison yet. If a friend asks you, you can say yes.")
         case .theirListIsFull: return String(localized: "Too many people are waiting for them right now. Try again later.")
         case .notOnServer: return String(localized: "Your Keepsky server can't connect friends yet. Update it to the latest version.")
         case .rateLimited(let until): return FeedRetryAfter.label(until: until)
@@ -194,7 +194,7 @@ enum FriendsError: LocalizedError, Equatable {
         case (_, "request_not_found"): return FriendsError.requestGone
         case (_, "friend_not_found"): return FriendsError.notFriends
         case (_, "not_comparing"): return FriendsError.notComparing
-        case (402, _): return FriendsError.premiumNeeded
+        case (402, _): return FriendsError.mayNotAsk
         case (404, _): return FriendsError.notOnServer
         default:
             let mapped = FlightFeedError.from(status: status, code: code)

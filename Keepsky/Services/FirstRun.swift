@@ -46,11 +46,9 @@ enum FirstRun {
 
     // MARK: Sample trip
 
-    /// Whether a flight is looked up with the flight-data source. The demo trip's made-up numbers are only refreshed
-    /// by the demo source: with a real key they would spend lookups, and could even match a real flight.
-    static func looksUp(_ id: UUID, sampleIDs: Set<UUID>, providerIsDemo: Bool) -> Bool {
-        providerIsDemo || !sampleIDs.contains(id)
-    }
+    /// Whether a flight is looked up with a real key. The demo trip's made-up numbers never are: they would spend
+    /// lookups, and could even match a real flight.
+    static func looksUp(_ id: UUID, sampleIDs: Set<UUID>) -> Bool { !sampleIDs.contains(id) }
 
     /// Made-up flights (in the air now, boarding soon with a tight connection, cancelled, delayed, landed, tomorrow,
     /// and a few past trips for Passport) that a new person can explore and remove in one tap.
@@ -105,11 +103,13 @@ enum FirstRun {
         return 4
     }
 
-    static var whatsNew: [Feature] {
+    static var whatsNew: [Feature] { allNews.filter { $0.id != "sky" || LivePlanes.allowed } }
+
+    private static var allNews: [Feature] {
         [
             Feature(id: "feed", symbol: "photo.on.rectangle",
                     title: String(localized: "Flight feed"),
-                    detail: String(localized: "Post a photo from a flight with its route and plane filled in, and see what others are flying. Open it from the top of Friends.")),
+                    detail: String(localized: "Post a photo from a flight with its route and plane filled in, and see what others are flying. Tap Feed in the dock.")),
             Feature(id: "profiles", symbol: "person.crop.circle",
                     title: String(localized: "Profiles"),
                     detail: String(localized: "Follow people and see their airports, routes and photos on one page.")),
@@ -121,7 +121,7 @@ enum FirstRun {
                     detail: String(localized: "Your gate, the walk to it and the nearest lounge, food and charging, in each flight's details.")),
             Feature(id: "scheduleAlerts", symbol: "calendar.badge.exclamationmark",
                     title: String(localized: "Schedule and arrival alerts"),
-                    detail: String(localized: "Hear when the airline moves your flight, weeks ahead with a flight-data key, and when it's holding near the arrival.")),
+                    detail: String(localized: "Hear when the airline moves your flight, weeks ahead.")),
         ]
     }
 }
