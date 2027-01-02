@@ -1,0 +1,34 @@
+name: diag-flight-page
+on: { push: { branches: [diag/flight-page] } }
+permissions: { contents: read }
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: as-now, api: 35, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+          - { n: vulkan-on, api: 35, target: default, opts: "-gpu swiftshader_indirect" }
+          - { n: angle, api: 35, target: default, opts: "-gpu swangle_indirect" }
+          - { n: android-14, api: 34, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+          - { n: android-11, api: 30, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+    name: ${{ matrix.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sfL -o app.apk https://github.com/mahak867/Keepsky/releases/download/android-test/keepsky.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; pip install -q pillow
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: ${{ matrix.target }}
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none ${{ matrix.opts }}
+          profile: pixel_7
+          disable-animations: true
+          ram-size: 4096M
+          cores: 4
+          script: python3 look.py
