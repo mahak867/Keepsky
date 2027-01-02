@@ -99,7 +99,7 @@ export class SoftWorld extends Stand {
   resize(w: number, h: number): void {
     if (!w || !h) return; this.size.set(w, h); this.dpr = Math.min(2, window.devicePixelRatio || 1); const W = Math.round(w * this.dpr), H = Math.round(h * this.dpr); this.camera.aspect = w / h; this.camera.fov = fovOf(w, h); this.rain.resize(w, h, this.dpr);
     // The old picture stays, stretched, until the new one is there.
-    if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; this.still = paper(W, H); for (const f of this.crafts.values()) f.cut = null; } this.stale = true; this.job = null; this.compose(); this.ask(true);
+    if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; this.still = paper(W, H); for (const f of this.crafts.values()) f.cut = null; } this.stale = true; this.job = null; this.look(0); this.compose(); this.show(0); this.ask(true);
   }
   set(shot: Shot): void {
     const a = shot.sun.bearing * DEG, e = Math.max(shot.sun.up, 1.5) * DEG, fog = shot.kind === "fog" ? 1 : 0; this.shot = shot; this.light = lightFor(shot.sun.up, Math.max(shot.rain, fog * 0.45)); this.sunAt.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); this.facing = this.view.heading;
@@ -123,7 +123,7 @@ export class SoftWorld extends Stand {
   /** Asks for a new picture. `hand` is for what the person does, which can't wait. */
   ask(hand = false): void { if (this.ended) return; if (hand) this.hand = performance.now(); clearTimeout(this.later); this.later = undefined; this.frame ||= requestAnimationFrame(this.now); }
   private due = 0;
-  /** Another picture in a while, or sooner when one is already due. */
+  /** Another picture in a while, or sooner where one is already due. */
   private soon(ms: number): void { const t = performance.now() + ms; if (this.later !== undefined) { if (this.due <= t) return; clearTimeout(this.later); } this.due = t; this.later = setTimeout(() => { this.later = undefined; this.ask(); }, ms); }
   wipe(x: number, y: number): void { this.rain.wet?.wipe(x, y); this.ask(true); }
 
@@ -163,7 +163,7 @@ export class SoftWorld extends Stand {
 
   /** Puts land, shadows, lines and planes together. */
   private compose(): void {
-    const s = this.shown, [el, g] = this.still, { x: w, y: h } = this.size, d = this.dpr; if (!s) return; this.stale = false; this.fresh = true; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = true;
+    const s = this.shown, [el, g] = this.still, d = this.dpr; if (!s) return; this.stale = false; this.fresh = true; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = true;
     if (this.before) { g.drawImage(this.before.to[0], 0, 0, el.width, el.height); g.globalAlpha = Math.min(1, (performance.now() - s.fade) / 240); } g.drawImage(s.to[0], 0, 0, el.width, el.height); g.globalAlpha = 1;
     g.setTransform(d, 0, 0, d, 0, 0); this.placed = this.place(); const day = Math.min(1, this.light.power / 2);
     if (day > 0.05) for (const p of this.placed) { const k = p.f.cut?.shade; if (k && p.under) { const z = p.px / p.f.cut!.px; g.drawImage(k.pic, p.under.x + k.x * z, p.under.y + k.y * z, k.w * z, k.h * z); } }

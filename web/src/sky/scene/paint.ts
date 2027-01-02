@@ -1,7 +1,7 @@
 // The air, the land, the sea and the clouds worked out point by point on the processor, for browsers that draw no 3D.
 // The same sums as the shaders in glsl.ts, so both pictures match. Plain arrays only: it runs in a worker.
 import { softNoise } from "./noise";
-import { CLOUDS, HALF, INNER } from "./reach";
+import { CLOUDS, HALF } from "./reach";
 import type { RGB } from "./light";
 
 /** The light and the weather, as the shaders get them. Directions are in the scene: x east, y up, z south. */

@@ -1,6 +1,6 @@
 // "What's that plane?": the sky over a place, with every plane in it. While live positions are switched off on the
 // server the planes are made up and say so.
-import { hasGraphicsCard } from "../ui/graphics";
+import { drawsAny3D, hasGraphicsCard } from "../ui/graphics";
 import { APP_AIRPORT, APP_MILES, IN_APP } from "../app/inApp";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { SettingsButton } from "../app/App";
@@ -28,18 +28,20 @@ import { typeName } from "./types";
 import "./sky.css";
 
 const modelled = (s: Sighting) => modelFor(s.plane.type) !== null;
-const SkyScene = lazy(() => import("./scene/SkyScene"));
+const Sky3D = lazy(() => import("./scene/Sky3D")), SkySoft = lazy(() => import("./scene/SkySoft"));
 
 interface Spot extends Coord { name: string; here?: boolean }
 const KEY = "contrail.sky.airport";
 const FIRST: Spot = { lat: 51.4706, lon: -0.4619, name: "London Heathrow" };
 const spotOf = (a: AirportRef): Spot => ({ lat: a.lat, lon: a.lon, name: `${a.city || a.name} (${code(a)})` });
 
-/** Why this device got the round chart. "slow" is kept until the tab is closed; "none" is not, since graphics acceleration may be on by the next visit. */
-type Why = "slow" | "none";
+/** How the sky is drawn: by the browser's 3D, worked out on the processor where there is none or it crawls, or as the round chart where not even that runs. */
+type How = "3d" | "soft" | "chart";
 /** Chrome and its relatives draw 3D in a process of their own, so a slow picture leaves the page free. Elsewhere, without a graphics card, the page would stand still. */
 const drawsApart = (): boolean => /Chrome\//.test(navigator.userAgent);
-const KEPT_WHY = "keepsky.sky.chart", whyKept = (): Why | null => { try { const w = sessionStorage.getItem(KEPT_WHY); return w === "slow" ? w : null; } catch { return null; } }, keepWhy = (w: Why | null): void => { try { if (w) sessionStorage.setItem(KEPT_WHY, w); else sessionStorage.removeItem(KEPT_WHY); } catch { /* it is tried again next time */ } };
+/** That 3D crawls here is kept until the tab is closed; that there is none is not, since it may be back by the next visit. */
+const KEPT = "keepsky.sky.chart", crawls = (): boolean => { try { return sessionStorage.getItem(KEPT) === "slow"; } catch { return false; } }, keepCrawls = (): void => { try { sessionStorage.setItem(KEPT, "slow"); } catch { /* it is tried again next time */ } };
+const howHere = (): How => (!crawls() && (hasGraphicsCard() || (drawsApart() && drawsAny3D())) ? "3d" : "soft");
 
 export default function SkyPage(): ReactElement {
   useScreen("Sky");
@@ -69,8 +71,8 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
-  const pack = useMemo(() => groundAt(spot), [spot]), [chart, setChart] = useState(() => whyKept() ?? (hasGraphicsCard() || drawsApart() ? null : "slow")), [insist, setInsist] = useState(false), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
-  const scene = chart === null;
+  const pack = useMemo(() => groundAt(spot), [spot]), [how, setHow] = useState(howHere), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
+  const scene = how !== "chart", Scene = how === "3d" ? Sky3D : SkySoft;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 
   const here = async () => {
@@ -138,7 +140,7 @@ export default function SkyPage(): ReactElement {
   if (ready && scene) return (
     <div className={cx("page sky sky-full", open && "close")}>
       <Suspense fallback={<div className="sky3" aria-busy="true" />}>
-        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} gentle={insist || !hasGraphicsCard()} insist={insist} onTrouble={(w) => { if (w === "slow") keepWhy(w); setChart(w); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
+        <Scene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} gentle={!hasGraphicsCard()} onTrouble={(w) => { if (w === "slow") keepCrawls(); setHow(how === "3d" ? "soft" : "chart"); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
       </Suspense>
       <div className="page-inner">
         <div className="sky-front">
@@ -164,8 +166,6 @@ export default function SkyPage(): ReactElement {
             <div className="sky-caption"><span><Icon name={light === "night" || light === "twilight" ? "moon" : "sun"} size={16} />{LIGHT_LABEL[light]}</span>{!live && <SampleTag />}<span><Icon name="target" size={16} />Within {fmt.distance(RANGE_KM, miles)}</span></div>
             <SkyChart at={spot} list={list} t={t} heading={heading} facing={facing} wide={wide} selected={chosen} onPick={setChosen}
               label={`${live ? "" : "Sample. "}Round chart of the sky with ${facing ? "the way you face" : "north"} at the top. ${fmt.plural(list.length, "plane")}, also in the list.`} />
-            {chart === "slow" ? <div className="sky-why"><p className="muted caption">The 3D sky draws slowly on this device, so here is the chart.</p><Button kind="quiet" small onClick={() => { keepWhy(null); setInsist(true); setChart(null); }}>Show the 3D sky</Button></div>
-              : <p className="muted caption">This browser isn't drawing 3D, so here is the chart. On a computer, turning on graphics acceleration in the browser's settings usually brings the 3D sky back.</p>}
             {turn}
             <Key />
           </section>

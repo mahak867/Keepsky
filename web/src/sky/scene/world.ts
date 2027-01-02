@@ -34,7 +34,7 @@ export class World extends Stand {
   // Rain only: the picture goes to `whole` first, then through the glass.
   private whole: WebGLRenderTarget | null = null; private pane: Pane;
   /** Which way is down on the glass. */ get lean() { return this.pane.lean; } set lean(to) { this.pane.lean = to; }
-  constructor(canvas: HTMLCanvasElement, private pack: Pack, protected override calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}, /** Starts with a picture now and then, not a moving one. */ gentle = false, /** The person asked for it, however slow. */ private insist = false) {
+  constructor(canvas: HTMLCanvasElement, private pack: Pack, protected override calm: boolean, private ready: () => void, private tooSlow: () => void = () => {}, /** Starts with a picture now and then, not a moving one. */ gentle = false) {
     super(); this.gl = new WebGLRenderer({ canvas, antialias: !gentle, alpha: true, powerPreference: "high-performance" });
     // Asking whether each shader is right holds the whole page up until it is made.
     this.gl.debug.checkShaderErrors = import.meta.env.DEV;
@@ -159,7 +159,7 @@ export class World extends Stand {
   /** Does what the pace asks for. True when this frame is over. */
   private heed(say: "resize" | "rest" | "move" | "stop" | null, t: number): boolean {
     // Pictures for looking at are taken on machines that crawl.
-    if (say === "stop") { if (this.insist || import.meta.env.DEV) return false; this.tooSlow(); return true; }
+    if (say === "stop") { if (import.meta.env.DEV) return false; this.tooSlow(); return true; }
     if (say === "rest") { if (import.meta.env.DEV) return false; this.settle(!this.again); this.again = true; this.pane.u.still.value = 1; this.resize(this.size.x, this.size.y); return true; }
     if (say === "move") { this.rest = null; this.calm = false; this.pace = new Pace(); const few = this.clouds.geometry; this.clouds.geometry = this.sheets(); few.dispose(); for (const t of [this.u.far_.value, this.u.near_.value] as Texture[]) { t.anisotropy = 8; t.needsUpdate = true; } this.pane.u.still.value = 0; this.last = performance.now(); this.resize(this.size.x, this.size.y); this.ask(); return true; }
     if (say === "resize") { this.last = t; this.resize(this.size.x, this.size.y); return true; }

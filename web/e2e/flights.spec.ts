@@ -154,17 +154,14 @@ test("sky and passport work without location or an account", async ({ page }) =>
   await expect(page.getByText(/sample/i).first()).toBeVisible();
 });
 
-test("the round sky chart says why it is there, and the 3D sky is one press away", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "the others may draw no 3D at all on a test machine");
-  await page.addInitScript(() => { if (!sessionStorage.getItem("tried")) { sessionStorage.setItem("tried", "1"); sessionStorage.setItem("keepsky.sky.chart", "slow"); } });
+test("where 3D crawls the same sky is worked out without it, and the round chart is only for a browser that can do neither", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("keepsky.sky.chart", "slow"));
   await page.goto("/sky");
-  await expect(page.getByText("The 3D sky draws slowly on this device")).toBeVisible();
-  await page.getByRole("button", { name: "Show the 3D sky" }).click();
-  // Says what is there instead, should it fail.
-  await expect.poll(() => page.evaluate(() => document.querySelector(".sky3 canvas") ? "the 3D sky" : (document.querySelector(".sky3") ? "still loading" : document.querySelector(".sky-left .caption")?.textContent ?? document.body.innerText.slice(0, 300))), { timeout: 30_000 }).toBe("the 3D sky");
-  // It stays, however slow this machine is, since it was asked for.
-  await expect(page.locator(".sky3[data-ready]")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText("The 3D sky draws slowly on this device")).toHaveCount(0);
+  await expect(page.locator('.sky3[data-drawn="soft"][data-ready]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".skyc")).toHaveCount(0); await expect(page.getByText(/graphics acceleration|draws slowly/)).toHaveCount(0);
+  await page.addInitScript(() => Object.defineProperty(window, "Worker", { value: undefined }));
+  await page.reload();
+  await expect(page.locator(".skyc")).toBeVisible({ timeout: 30_000 }); await expect(page.locator(".sky3")).toHaveCount(0);
 });
 
 test("on a computer the list scrolls and the page stays put", async ({ page }) => {
@@ -196,9 +193,9 @@ test("inside the Android app the sky comes without our bars, from the app's airp
   await expect(page.getByText("Live positions aren't switched on yet.")).toBeVisible();
   expect(await page.locator("main h1").first().evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(40);
   await page.locator(".sky-list li button").first().click();
-  await expect(page.locator("dialog[open]")).toBeVisible();
+  await expect(page.locator(".sky-full.close")).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(true);
   await page.evaluate(() => window.keepskyBack!());
-  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect(page.locator(".sky-full.close")).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(false);
 });

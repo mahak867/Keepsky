@@ -11,6 +11,12 @@ export function hasGraphicsCard(): boolean {
   try { if (answer) sessionStorage.setItem(KEPT, "yes"); else sessionStorage.removeItem(KEPT); } catch { /* the same */ }
   return answer;
 }
+let any: boolean | null = null;
+/** Whether this browser draws 3D at all, be it slowly. Some computers refuse it altogether, and get pictures worked out on the processor instead. */
+export function drawsAny3D(): boolean {
+  if (any === null) { const gl = document.createElement("canvas").getContext("webgl2"); any = gl !== null; gl?.getExtension("WEBGL_lose_context")?.loseContext(); }
+  return any;
+}
 function look(): boolean {
   const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1024;
   const gl = canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true, antialias: false, depth: false });

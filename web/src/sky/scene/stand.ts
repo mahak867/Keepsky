@@ -7,6 +7,13 @@ export interface Craft { id: string; model: string | null; accent: number; /** K
 export interface Pack { /** The land's middle. */ lat?: number; lon?: number; far?: string; near?: string; high?: string; /** Highest ground, km. */ top: number; /** Kilometres east and north from the land's middle to where you are. */ shift?: [number, number]; /** No land of its own: a cut from the world picture round here. */ world?: { lat: number; lon: number } }
 export interface Shot { sun: { bearing: number; up: number }; kind?: "clear" | "rain" | "snow" | "fog"; /** 0 to 1. */ rain: number; cloud: number; wind: { from: number; kmh: number } }
 export interface Seen { id: string; x: number; y: number; /** Half its size on the screen. */ r: number; behind: boolean }
+/** What the page sees of a scene, whichever way it is drawn. */
+export interface Scenery extends Pick<Stand, "view" | "follow" | "frame_" | "orbit" | "onDraw" | "spot"> {
+  /** Which way is down on wet glass. */ lean: { x: number; y: number };
+  resize(w: number, h: number): void; set(shot: Shot): void; fly(list: Craft[]): void; /** Asks for a new picture. `hand`: for something the person does. */ ask(hand?: boolean): void; /** A finger on wet glass. */ wipe(x: number, y: number): void; end(): void;
+}
+/** Throws where it can't be drawn here. `stop` is called when it can't go on. */
+export type Make = (canvas: HTMLCanvasElement, pack: Pack, calm: boolean, ready: () => void, stop: () => void, gentle: boolean) => Scenery;
 /** Degrees of the view from top to bottom. */
 export const fovOf = (w: number, h: number): number => (w < h ? 46 : 34);
 
