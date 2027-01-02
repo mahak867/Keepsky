@@ -163,6 +163,14 @@ data class DelayForecast(
 @Serializable
 enum class FlightSource { Live, Manual, Sample }
 
+/** Why you flew. Flights without one count as personal. */
+@Serializable
+enum class TravelReason {
+    Personal, Business, Crew;
+
+    val label: String get() = when (this) { Personal -> tr("Personal"); Business -> tr("Business"); Crew -> tr("Crew") }
+}
+
 /** How much this flight may interrupt you. */
 @Serializable
 enum class AlertLevel { All, Important, Off }
@@ -189,6 +197,7 @@ data class Flight(
     val cabin: String? = null,
     val bookingCode: String? = null,
     val notes: String? = null,
+    val reason: TravelReason? = null,
     val alerts: AlertLevel = AlertLevel.All,
     /** Your own choice about this flight's countdown on the lock screen; null follows the setting. */
     val countdown: Boolean? = null,
@@ -200,6 +209,8 @@ data class Flight(
     val divertedTo: Airport? = null,
     /** Whose flight this is, when someone shared it with you. Null for your own. */
     val friendName: String? = null,
+    /** Who said each value and when, by the name of [ValueStamp.Value]. Values without one are as old as the flight. */
+    val stamps: Map<String, ValueStamp> = emptyMap(),
 ) {
     /** A friend's flight is followed and never counted as yours. */
     val isFriend: Boolean get() = friendName != null

@@ -15,6 +15,8 @@ import app.keepsky.core.model.KeepskyJson
 import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.TravelReason
+import app.keepsky.core.model.ValueStamp
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
@@ -330,12 +332,16 @@ class FlightStore(
                 arrival = f.arrival.at(arrives).copy(terminal = clean(edit.arrivalTerminal), baggageBelt = clean(edit.baggageBelt)),
                 phase = when { edit.cancelled == true -> FlightPhase.Cancelled; edit.cancelled == false && f.phase == FlightPhase.Cancelled -> FlightPhase.Scheduled; else -> f.phase },
                 phaseIsReported = edit.cancelled ?: f.phaseIsReported, cabin = clean(edit.cabin),
-            )
+            ).let { it.copy(stamps = ValueStamp.after(f, it, it.copy(source = FlightSource.Manual, sourceName = tr("You")), clock.now())) }
         }
         return null
     }
 
+    /** What was set for the flight removed last, in case it comes back: its alarm is taken off as soon as it is gone. */
+    @Volatile private var lastWake: Pair<String, Long>? = null
+
     override fun remove(id: String) = edit { data ->
+        data.settings.wakes[id]?.let { lastWake = id to it }
         if (isSampleTrip(id)) data.copy(hiddenSamples = data.hiddenSamples + id) else data.copy(flights = data.flights.filterNot { it.id == id })
     }
 
@@ -345,13 +351,18 @@ class FlightStore(
 
     override fun restore(flight: Flight) = edit { data ->
         if (flight.id in data.hiddenSamples) data.copy(hiddenSamples = data.hiddenSamples - flight.id)
-        else data.copy(flights = data.flights.filterNot { it.id == flight.id } + flight)
+        else data.copy(
+            flights = data.flights.filterNot { it.id == flight.id } + flight,
+            settings = lastWake?.takeIf { it.first == flight.id && it.second > clock.now().toEpochMilli() }?.let { data.settings.copy(wakes = data.settings.wakes + it) } ?: data.settings,
+        )
     }
 
     override fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?) {
         fun clean(text: String?) = text?.trim()?.ifEmpty { null }
         editFlight(id) { it.copy(seat = clean(seat), bookingCode = clean(bookingCode), notes = clean(notes)) }
     }
+
+    override fun setReason(id: String, reason: TravelReason) = editFlight(id) { it.copy(reason = reason) }
 
     override fun setAlerts(id: String, level: AlertLevel) = editFlight(id) { it.copy(alerts = level) }
 
@@ -393,17 +404,24 @@ class FlightStore(
 
     override suspend fun alternates(id: String): AlternateFlights.Answer = withContext(io) {
         loaded.await()
-        val (from, flight) = synchronized(lock) { dataSource to saved.flights.firstOrNull { it.id == id } }
+        val flight = synchronized(lock) { saved.flights.firstOrNull { it.id == id } } ?: return@withContext AlternateFlights.Answer.Failed(Problems.notFound())
+        when (val b = board(flight.departure.airport)) {
+            is BoardAnswer.Failed -> AlternateFlights.Answer.Failed(b.problem)
+            is BoardAnswer.Found -> AlternateFlights.Answer.Found(AlternateFlights.options(flight, flight.phase == FlightPhase.Cancelled, b.rows, clock.now()))
+        }
+    }
+
+    override suspend fun board(airport: Airport): BoardAnswer = withContext(io) {
+        loaded.await()
+        val from = synchronized(lock) { dataSource }
         when {
-            flight == null -> AlternateFlights.Answer.Failed(Problems.notFound())
-            from == null -> AlternateFlights.Answer.Failed(Problems.off())
-            !connectivity.isOnline() -> AlternateFlights.Answer.Failed(Problems.offline())
+            from == null -> BoardAnswer.Failed(Problems.off())
+            !connectivity.isOnline() -> BoardAnswer.Failed(Problems.offline())
             else -> {
-                val now = clock.now()
-                val asked = attempt { from.departures(flight.departure.airport, now, AlternateFlights.SEARCH_HOURS) }
+                val asked = attempt { from.departures(airport, clock.now(), AlternateFlights.SEARCH_HOURS) }
                 // This service's way to say that nothing leaves in these hours.
-                val rows = asked.value ?: if (asked.problem?.kind == FlightProblem.Kind.NotFound) emptyList() else return@withContext AlternateFlights.Answer.Failed(asked.problem ?: Problems.unexpected())
-                AlternateFlights.Answer.Found(AlternateFlights.options(flight, flight.phase == FlightPhase.Cancelled, rows, now))
+                val rows = asked.value ?: if (asked.problem?.kind == FlightProblem.Kind.NotFound) emptyList() else return@withContext BoardAnswer.Failed(asked.problem ?: Problems.unexpected())
+                BoardAnswer.Found(rows)
             }
         }
     }
@@ -421,9 +439,20 @@ class FlightStore(
         edit { data ->
             val (samples, own) = data.flights.partition { it.isSample }
             val (flights, settings) = change(own, data.settings)
-            data.copy(flights = flights + samples, settings = flights.mapNotNull { it.friendName }.distinct().fold(settings) { s, name -> s.knowing(name) })
+            // The same flight from another device can stay under that device's id. What you chose for yours goes with it.
+            val stay = flights.mapTo(HashSet()) { it.id }
+            val moved = own.filter { it.id !in stay }.mapNotNull { f -> flights.firstOrNull { isTwin(f, it) }?.let { f.id to it.id } }.toMap()
+            fun <T> Map<String, T>.moved() = mapKeys { moved[it.key] ?: it.key }
+            val kept = if (moved.isEmpty()) settings else settings.copy(wakes = settings.wakes.moved(), addresses = settings.addresses.moved(), trips = settings.trips.renamed(moved))
+            data.copy(flights = flights + samples, settings = flights.mapNotNull { it.friendName }.distinct().fold(kept) { s, name -> s.knowing(name) })
         }
         saved()
+    }
+
+    private fun isTwin(a: Flight, b: Flight): Boolean {
+        fun numbers(f: Flight) = setOfNotNull(f.number, f.operatingNumber).map(FlightNumber::compact).toSet()
+        fun day(f: Flight) = f.departure.scheduled.atZone(f.departure.airport.zone).toLocalDate()
+        return a.departure.airport.code == b.departure.airport.code && a.friendName == b.friendName && day(a) == day(b) && numbers(a).any(numbers(b)::contains)
     }
 
     // Whether the server looks flights up

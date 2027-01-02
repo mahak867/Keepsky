@@ -4,6 +4,7 @@ import app.keepsky.core.data.AirportDatabase
 import app.keepsky.core.data.FlightDataException
 import app.keepsky.core.data.FlightDataSource
 import app.keepsky.core.data.PositionSource
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.model.Aircraft
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.EventKind
@@ -116,6 +117,33 @@ class FlightStoreTest {
         assertEquals("swiped away before the restart", listOf(false, null), again.flights.map { it.countdown })
         assertTrue(again.state.value.settings.useMiles)
         assertEquals(EventKind.Added, f.events.first().kind)
+    }
+
+    @Test fun `undo brings the alarm back, and a twin from another device takes over what was set`() = runTest {
+        val s = store()
+        val f = live(departs = T0 + hours(20))
+        s.add(f)
+        val rings = (T0 + hours(16)).toEpochMilli()
+        s.updateSettings { it.copy(wakes = mapOf(f.id to rings), addresses = mapOf(f.id to "Hotel"), trips = TripEdits(names = mapOf(f.id to "Work"))) }
+        s.remove(f.id)
+        s.updateSettings { it.copy(wakes = emptyMap()) }
+        s.restore(f)
+        assertEquals(mapOf(f.id to rings), s.state.value.settings.wakes)
+
+        s.applySync { _, settings -> listOf(f.copy(id = "twin", number = "BA117")) to settings }
+        val now = s.state.value.settings
+        assertEquals(listOf("twin"), s.flights.map { it.id })
+        assertEquals(mapOf("twin" to rings), now.wakes)
+        assertEquals("Hotel" to "Work", now.addresses["twin"] to now.trips.names["twin"])
+    }
+
+    @Test fun `why you fly outlives a lookup`() = runTest {
+        val s = store()
+        s.add(live())
+        s.setReason("BA 117", TravelReason.Business)
+        now += min(10)
+        s.refreshOne("BA 117")
+        assertEquals(TravelReason.Business, s.flights.single().reason)
     }
 
     @Test fun `saved returns when the change is on disk`() = runTest {

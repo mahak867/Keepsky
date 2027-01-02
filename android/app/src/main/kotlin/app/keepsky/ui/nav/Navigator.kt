@@ -14,6 +14,8 @@ enum class Tab { Flights, Feed, Sky, Passport }
 sealed class Screen(val key: String) {
     data class FlightDetail(val id: String) : Screen("flight/$id")
     data class EditFlight(val id: String) : Screen("edit/$id")
+    /** The flights that go together with this one. */
+    data class Trip(val flightId: String) : Screen("trip/$flightId")
     data object AddFlight : Screen("add")
     /** Reads what is in the import inbox, or asks for text. */
     data object ImportFlights : Screen("import")
@@ -25,6 +27,10 @@ sealed class Screen(val key: String) {
     data class People(val id: String, val followers: Boolean) : Screen("people/$id/$followers")
     data object EditProfile : Screen("edit-profile")
     data object Activity : Screen("activity")
+    data object Airports : Screen("airports")
+    /** What is near your gates on this flight. */
+    data class Guide(val id: String) : Screen("guide/$id")
+    data class AirportPage(val code: String) : Screen("airport/$code")
     data object Settings : Screen("settings")
     data object FlightData : Screen("settings/data")
     data object Alerts : Screen("settings/alerts")
@@ -33,6 +39,7 @@ sealed class Screen(val key: String) {
     data object Devices : Screen("settings/devices")
     data object Blocked : Screen("settings/blocked")
     data object About : Screen("settings/about")
+    data object Privacy : Screen("settings/privacy")
     data object Server : Screen("settings/server")
     data object Premium : Screen("premium")
     data object Stats : Screen("stats")
@@ -45,6 +52,7 @@ sealed class Screen(val key: String) {
     data object Prints : Screen("prints")
     data class YearReview(val year: Int) : Screen("year/$year")
     data class YearCard(val year: Int?) : Screen("year-card/${year ?: ""}")
+    data class Sticker(val year: Int?) : Screen("sticker/${year ?: ""}")
     /** The flight's page in the browser, for others. */
     data class Live(val id: String) : Screen("live/$id")
     /** A flight that came as a link, before it is followed. */
@@ -70,7 +78,11 @@ sealed class Screen(val key: String) {
             return when (p[0]) {
                 "flight" -> FlightDetail(p.getOrNull(1) ?: return null)
                 "edit" -> EditFlight(p.getOrNull(1) ?: return null)
+                "trip" -> Trip(p.getOrNull(1) ?: return null)
                 "add" -> AddFlight
+                "airports" -> Airports
+                "guide" -> Guide(p.getOrNull(1) ?: return null)
+                "airport" -> AirportPage(p.getOrNull(1) ?: return null)
                 "import" -> ImportFlights
                 "post" -> Post(p.getOrNull(1) ?: return null)
                 "compose" -> NewPost(p.getOrNull(1)?.ifEmpty { null })
@@ -87,6 +99,7 @@ sealed class Screen(val key: String) {
                     "devices" -> Devices
                     "blocked" -> Blocked
                     "about" -> About
+                    "privacy" -> Privacy
                     "server" -> Server
                     "sync" -> Sync
                     else -> null
@@ -100,6 +113,7 @@ sealed class Screen(val key: String) {
                 "prints" -> Prints
                 "year" -> YearReview(p.getOrNull(1)?.toIntOrNull() ?: return null)
                 "year-card" -> YearCard(p.getOrNull(1)?.toIntOrNull())
+                "sticker" -> Sticker(p.getOrNull(1)?.toIntOrNull())
                 "live" -> Live(p.getOrNull(1) ?: return null)
                 "follow" -> Follow(text(p.getOrNull(1) ?: return null) ?: return null)
                 "shared" -> if (p.size < 2) FriendFlights else Person(text(p[1]) ?: return null)

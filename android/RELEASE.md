@@ -133,11 +133,16 @@ crash reporting.
 
 - **Shared** with other companies: **No**. AeroDataBox gets a flight's number and date from your server, and nothing about the
   person.
+- The phone asks a public OpenStreetMap server (`overpass.private.coffee`) for the gates and places at an airport, in the week before
+  a flight, once a week at most. It sees the airport's place on the map and the phone's internet address.
 - The phone asks weather services about the airports of the flights on its list (an airport code or its place on the map). They
   see the phone's internet address, as any website does, and nothing about the flight or the person.
 - **Calendar permission** (`READ_CALENDAR`): asked only when someone taps "Look in your calendar" on the import screen. The
   events from last month to a year ahead are searched for flight numbers on the phone, and neither kept nor sent, so calendar
   stays a **No** above. Play may ask what it is for; that sentence is the answer.
+- **Exact alarms** (`SCHEDULE_EXACT_ALARM`): for the wake-up alarm of an early flight, which someone sets themselves and the
+  phone then asks about. Reminders don't use it. The alarm is a ringing notification, not a full screen, so no declaration for
+  full-screen notifications is needed.
 - **Not collected, because it stays on the phone**: the list of flights with its times, seats, booking codes, notes and settings.
   Backup is off, so they aren't copied to Google either. Deleting the app deletes them.
 - The server counts requests by internet address to stop abuse and forgets the counts within two days. Your privacy policy

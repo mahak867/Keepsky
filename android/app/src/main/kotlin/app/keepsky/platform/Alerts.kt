@@ -60,6 +60,7 @@ class Alerts(private val context: Context) {
                 channel(id(AlertChannel.Reminder), tr("Reminders"), tr("Check-in opens, time to leave and boarding."), high),
                 channel(FEED, tr("Feed activity"), tr("New likes, comments and followers."), NotificationManager.IMPORTANCE_LOW),
                 LockScreen.channel(),
+                Wakes.channel(),
             ),
         )
     }
@@ -250,6 +251,7 @@ class RescheduleReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_LOCALE_CHANGED) Alerts(context.applicationContext).makeChannels()
         work(context) {
             it.setReminders()
+            it.setWakes()
             it.glance()
         }
     }
@@ -257,6 +259,7 @@ class RescheduleReceiver : BroadcastReceiver() {
     private companion object {
         val ACTIONS = setOf(
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_LOCALE_CHANGED,
+            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED,
         )
     }
 }

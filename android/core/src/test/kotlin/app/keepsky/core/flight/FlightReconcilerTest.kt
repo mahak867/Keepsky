@@ -7,6 +7,7 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
 import app.keepsky.core.model.LivePosition
+import app.keepsky.core.model.ValueStamp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -19,6 +20,18 @@ class FlightReconcilerTest {
     private val Flight.noteCount get() = events.count { it.kind == EventKind.Note }
 
     // Merge
+
+    @Test fun `each value keeps who said it, when, and since when it is so`() {
+        val first = merge(flight(gate = "B12").copy(sourceName = "You", source = FlightSource.Manual), flight(gate = "B12").copy(sourceName = "Board"))
+        assertEquals(ValueStamp("Board", now, null), first.stamps["depGate"])
+        val later = FlightReconciler.merge(first, flight(gate = "C3", delay = 20).copy(sourceName = "Board"), now + min(30))
+        assertEquals(ValueStamp("Board", now + min(30), now + min(30)), later.stamps["depGate"])
+        assertEquals(now + min(30), later.stamps["depTime"]!!.changed)
+        val silent = FlightReconciler.merge(later, flight(delay = 20).copy(sourceName = "Board"), now + min(60))
+        assertEquals("the gate was not confirmed again", now + min(30), silent.stamps["depGate"]!!.seen)
+        assertEquals(now + min(60) to now + min(30), silent.stamps["depTime"]!!.let { it.seen to it.changed })
+        assertEquals(null, ValueStamp.Value.Belt.stamp(silent))
+    }
 
     @Test fun `a new schedule becomes a revision and nothing known is wiped`() {
         val old = flight(gate = "B12").departure { copy(terminal = "5") }.arrival { copy(baggageBelt = "7") }

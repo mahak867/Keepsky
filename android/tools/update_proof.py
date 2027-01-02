@@ -125,14 +125,20 @@ def start():
     time.sleep(3)
 
 
+def reveal(words):
+    """Scrolls until [words] stand clear of the phone's own buttons, which a tap would hit instead."""
+    for _ in range(8):
+        box = find(words, tries=1)
+        if box and box[3] < 2100: return
+        sh(f"input swipe 500 1500 500 {1100 if box else 700} 400"); time.sleep(1.5)
+    fail(f"{words} can't be scrolled to")
+
+
 def still_there(when):
     if not find("BA 117"): fail(f"the flight is gone {when}")
     shot(f"flights-{when}")
     tap("Settings", exact=True)
-    for _ in range(4):
-        row = [c for t, _, c in screen() if t and "Miles instead" in t]
-        if row: break
-        sh("input swipe 500 1800 500 900 300"); time.sleep(1)
+    reveal("Miles instead")
     sizes = screen()
     at = next((b for t, b, _ in sizes if "Miles instead" in t), None)
     on = at and any(c == "true" and b[1] <= (at[1] + at[3]) // 2 <= b[3] for _, b, c in sizes)
@@ -163,9 +169,7 @@ time.sleep(4); shot("added")
 if not find("BA 117"): fail("the flight wasn't added")
 start()
 tap("Settings", exact=True)
-for _ in range(4):
-    if find("Miles instead", tries=1): break
-    sh("input swipe 500 1800 500 900 300"); time.sleep(1)
+reveal("Miles instead")
 tap("Miles instead"); sh("input keyevent BACK"); time.sleep(1)
 still_there("before")
 
@@ -216,7 +220,15 @@ print("PROVEN: the next version came by itself, without a tap")
 start(); still_there("after-alone")
 print("PROVEN: the flight and the setting survived again")
 
-# Not part of the proof: a planned flight's own page, where this emulator has stopped before.
-tap("BA 117", must=False); time.sleep(6)
-if alive(): shot("flight-page"); print("The page of a planned flight opened")
-else: print("The emulator stopped on a planned flight's page"); last_words()
+# Not part of the proof: a planned flight's own page, where the emulator's own drawing program has stopped before.
+def host(): print(subprocess.run("sudo dmesg | tail -25; free -m", shell=True, capture_output=True, text=True).stdout)
+try:
+    subprocess.run(["adb", "logcat", "-G", "8M"])
+    tap("BA 117", must=False)
+    for i in range(4):
+        time.sleep(3)
+        if not alive() or not (shot(f"flight-page-{i}") or (shots / f"flight-page-{i}.png").stat().st_size):
+            print(f"The emulator stopped on a planned flight's page, {3 * (i + 1)} seconds after the tap"); host(); last_words(); break
+    else: print("The page of a planned flight opened"); host()
+except subprocess.TimeoutExpired:
+    print("The emulator stopped answering on a planned flight's page"); host()

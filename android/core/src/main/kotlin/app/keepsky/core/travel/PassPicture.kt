@@ -21,8 +21,8 @@ object PassPicture {
         DecodeHintType.TRY_HARDER to true,
     )
 
-    /** What the passes say, each once; empty when there is none. [pixels] are opaque ARGB, row by row. */
-    fun read(pixels: IntArray, width: Int, height: Int): List<String> {
+    /** What the codes say that are [wanted], boarding passes unless asked otherwise. Each once; empty when there is none. [pixels] are opaque ARGB, row by row. */
+    fun read(pixels: IntArray, width: Int, height: Int, wanted: (String) -> Boolean = { SharedText(it).kind == SharedText.Kind.BoardingPass }): List<String> {
         if (width <= 0 || height <= 0 || pixels.size < width * height) return emptyList()
         var w = width
         var h = height
@@ -33,14 +33,14 @@ object PassPicture {
             if (minOf(w, h) < 60) return emptyList()
             // The long code is only read along its rows, so a sideways picture is turned. The reader sees upside down by itself.
             for (turned in listOf(false, true)) {
-                val found = look(if (turned) RGBLuminanceSource(h, w, turn(at, w, h)) else RGBLuminanceSource(w, h, at))
+                val found = look(if (turned) RGBLuminanceSource(h, w, turn(at, w, h)) else RGBLuminanceSource(w, h, at), wanted)
                 if (found.isNotEmpty()) return found
             }
         }
         return emptyList()
     }
 
-    private fun look(source: LuminanceSource): List<String> {
+    private fun look(source: LuminanceSource, wanted: (String) -> Boolean): List<String> {
         for (picture in listOf(HybridBinarizer(source), GlobalHistogramBinarizer(source), HybridBinarizer(source.invert()))) {
             val found = try {
                 GenericMultipleBarcodeReader(MultiFormatReader().apply { setHints(hints) }).decodeMultiple(BinaryBitmap(picture), hints).mapNotNull { it.text }
@@ -50,7 +50,7 @@ object PassPicture {
                 // Some damaged codes make the library trip over its own sums.
                 continue
             }
-            found.map { it.trim('\r', '\n', '\t') }.filter { SharedText(it).kind == SharedText.Kind.BoardingPass }.distinct().take(MOST).ifEmpty { null }?.let { return it }
+            found.map { it.trim('\r', '\n', '\t') }.filter(wanted).distinct().take(MOST).ifEmpty { null }?.let { return it }
         }
         return emptyList()
     }

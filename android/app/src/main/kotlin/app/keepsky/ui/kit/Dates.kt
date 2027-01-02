@@ -174,7 +174,7 @@ private object ClockMask : VisualTransformation {
 }
 
 @Composable
-fun TimeField(label: String, value: TypedTime, onChange: (TypedTime) -> Unit, modifier: Modifier = Modifier, use24: Boolean = Fmt.clock24 ?: Fmt.uses24Hour()) {
+fun TimeField(label: String, value: TypedTime, onChange: (TypedTime) -> Unit, modifier: Modifier = Modifier, use24: Boolean = Fmt.is24 ?: Fmt.uses24Hour()) {
     val wrong = value.digits.length >= 3 && value.time(use24) == null
     Field(
         label, value.digits, { typed -> onChange(value.copy(digits = typed.filter(Char::isDigit).take(4))) }, modifier,

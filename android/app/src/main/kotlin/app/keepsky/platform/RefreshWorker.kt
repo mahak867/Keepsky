@@ -45,7 +45,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
 
         /**
          * How often your flights need a look, or null when nothing would come of it. The steps match how often the store
-         * looks a flight up. With alerts off only the widgets and a live page need that, and the countdown while its flight is near.
+         * looks a flight up. With alerts off only the widgets, a live page and a wake-up alarm need that, and the countdown while its flight is near.
          */
         fun pace(state: FlightsState, now: Instant, widgets: Boolean, pages: Set<String> = emptySet(), followed: Set<String> = emptySet()): Duration? {
             if (!state.source.canLookUp || state.source.isSample) return null
@@ -53,7 +53,7 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             // A friend's flight is checked for its alerts, or for the widget that was told to follow it. No countdown shows it.
             val friends = state.friendFlights.filter { it.id in followed || s.alertsOn && s.alertFriends && s.friendAlerts(it.friendName) != FriendAlerts.None }.mapNotNull { pace(it, now) }
             val own = state.flights.mapNotNull { f ->
-                pace(f, now)?.takeIf { state.settings.alertsOn || widgets || f.id in pages || it == OFTEN && Countdown.wanted(f, state.settings) }
+                pace(f, now)?.takeIf { state.settings.alertsOn || widgets || f.id in pages || f.id in s.wakes || it == OFTEN && Countdown.wanted(f, state.settings) }
             }
             return (own + friends).minOrNull()
         }

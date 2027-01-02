@@ -1,6 +1,7 @@
 package app.keepsky.platform
 
 import android.Manifest
+import android.content.ComponentName
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -38,6 +39,7 @@ import app.keepsky.core.model.Coord
 import app.keepsky.core.plane.Paint
 import app.keepsky.core.travel.CalendarEvent
 import app.keepsky.core.travel.SharedText
+import app.keepsky.ui.settings.AppIcon
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.CalendarAnswer
 import app.keepsky.ui.kit.Device
@@ -65,6 +67,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     private var onText: ((SharedText?) -> Unit)? = null
     private val camera = activity.registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> photographed(taken) }
     private var onPass: ((SharedText?) -> Unit)? = null
+    private var anyCode = false
     private val passPhoto get() = File(activity.cacheDir, "shared/pass.jpg")
     private val calendarPermission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { calendarAnswered(it) }
     private var onCalendar: ((CalendarAnswer) -> Unit)? = null
@@ -77,11 +80,29 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
     private val countdown = mutableStateOf(lockScreen.allowed)
     override val countdownAllowed: State<Boolean> get() = countdown
 
+    private val wakes = Wakes(activity)
+    private val ringing = mutableStateOf(wakes.allowed)
+    override val ringingAllowed: State<Boolean> get() = ringing
+
     /** Notifications can be switched on or off in the phone's settings while the app is away. */
     fun returned() {
         allowed.value = alerts.allowed
         countdown.value = lockScreen.allowed
+        ringing.value = wakes.allowed
     }
+
+    private fun wayIn(icon: AppIcon) = ComponentName(activity.packageName, "app.keepsky.Icon${icon.name}")
+
+    override var appIcon: AppIcon?
+        get() = AppIcon.entries.firstOrNull { activity.packageManager.getComponentEnabledSetting(wayIn(it)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED } ?: AppIcon.Day
+        set(icon) {
+            if (icon == null) return
+            // The new one first, so that there is never a moment without a way in.
+            val order = listOf(icon) + (AppIcon.entries - icon)
+            for (one in order) activity.packageManager.setComponentEnabledSetting(
+                wayIn(one), if (one == icon) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP,
+            )
+        }
 
     override fun shareText(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
@@ -139,6 +160,9 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         open(Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE))
     }
 
+    override fun writeMail(to: String, subject: String) =
+        open(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(to) + "?subject=" + Uri.encode(subject))))
+
     override fun openMap(at: Coord, name: String) {
         // Always with a dot, whatever the phone's language.
         val spot = String.format(Locale.US, "%.5f,%.5f", at.lat, at.lon)
@@ -186,7 +210,12 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         }
     }
 
-    override fun photographPass(onResult: (SharedText?) -> Unit) {
+    override fun photographPass(onResult: (SharedText?) -> Unit) = photograph(codes = false, onResult)
+
+    override fun photographCode(onResult: (List<String>?) -> Unit) = photograph(codes = true) { onResult(it?.passes) }
+
+    private fun photograph(codes: Boolean, onResult: (SharedText?) -> Unit) {
+        anyCode = codes
         try {
             val photo = passPhoto.apply { parentFile?.mkdirs(); delete() }
             onPass = onResult
@@ -206,7 +235,7 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         activity.lifecycleScope.launch {
             val read = withContext(Dispatchers.IO) {
                 // It may show a name and a booking, so it goes as soon as it is read.
-                try { if (taken && tell != null) runCatching { PassFiles(activity.applicationContext).picture(passPhoto.readBytes(), null) }.getOrNull() else null } finally { passPhoto.delete() }
+                try { if (taken && tell != null) runCatching { PassFiles(activity.applicationContext).picture(passPhoto.readBytes(), null, codes = anyCode) }.getOrNull() else null } finally { passPhoto.delete() }
             }
             if (taken) tell?.invoke(read)
         }
@@ -287,6 +316,11 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         open(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName))
 
     override fun testAlert() = alerts.test()
+
+    override fun allowRinging() {
+        val page = wakes.page()
+        if (page == null) openAlertSettings() else open(page)
+    }
 
     /** The model. The name someone gave their phone often holds their own name, which has no need to travel. */
     override val deviceName: String

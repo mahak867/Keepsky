@@ -29,10 +29,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CenterFocusStrong
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FlightTakeoff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
@@ -50,6 +53,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -59,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.FlightProblem
 import app.keepsky.core.flight.FlightsModel
 import app.keepsky.core.flight.FlightsState
+import app.keepsky.core.flight.Trip
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.geo.GlobeCamera
 import app.keepsky.core.i18n.tr
@@ -93,6 +98,7 @@ import app.keepsky.ui.share.LocalSharing
 import app.keepsky.ui.share.friendsAhead
 import app.keepsky.ui.share.shareMessage
 import app.keepsky.ui.theme.Keepsky
+import app.keepsky.ui.travel.AirportsRow
 import app.keepsky.ui.theme.KeepskyColors
 import app.keepsky.ui.theme.Corner
 import app.keepsky.ui.theme.LocalReduceMotion
@@ -222,6 +228,7 @@ private fun FlightList(
                 state.problem?.let { ProblemNotice(it, flights, nav, Modifier.padding(bottom = Space.m)) }
                 UpdateNotice(Modifier.padding(bottom = Space.s))
                 if (state.settings.sampleTrips && state.flights.any { it.isSample }) SampleNotice(flights, Modifier.padding(bottom = Space.s))
+                else if (!state.settings.knowsHold && state.flights.isNotEmpty() && state.problem == null) HoldTip(flights, Modifier.padding(bottom = Space.s))
             }
         }
 
@@ -240,7 +247,11 @@ private fun FlightList(
         if (lead != null) item(key = "next") { NextUpCard(lead, now, { actions.open(lead) }, connection = home.connections[lead.id]) }
         else if (home.days.isEmpty()) item(key = "nothing") { NothingAhead(nav) }
 
+        val trips = Trip.all(state.flights, state.settings.trips).filter { it.legs.size > 1 && !it.isPast(now) }
+        if (trips.isNotEmpty()) item(key = "trips") { TripRows(trips.take(3), Modifier.padding(top = Space.m)) { nav.open(Screen.Trip(it.id)) } }
+
         for (day in home.days) flightGroup(day.key, day.title, day.flights, now, actions, known, selected, home.connections)
+        item(key = "airports") { AirportsRow(state, now, Modifier.padding(top = Space.m)) { nav.open(Screen.Airports) } }
         friends(state, now, actions, known, selected, nav)
         if (home.past.isNotEmpty()) {
             val shown = if (allPast) home.past else home.past.take(PAST_SHOWN)
@@ -309,6 +320,19 @@ fun SampleNotice(flights: FlightsModel, modifier: Modifier = Modifier) {
             PillButton(tr("Turn off"), { flights.updateSettings { it.copy(sampleTrips = false) } }, quiet = true, description = tr("Turn off sample trips"))
         }
     }
+}
+
+/** Said once: nothing on a row shows that it can be held. */
+@Composable
+private fun HoldTip(flights: FlightsModel, modifier: Modifier = Modifier) = Row(
+    modifier.fillMaxWidth().clip(Corner.inner).background(Keepsky.colors.raised).padding(start = 14.dp, top = Space.xs, bottom = Space.xs), Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
+) {
+    Icon(Icons.Rounded.TouchApp, null, Modifier.size(20.dp), tint = Keepsky.colors.route)
+    Column(Modifier.weight(1f).padding(vertical = Space.xs)) {
+        Text(tr("Touch and hold a flight"), style = MaterialTheme.typography.titleSmall, color = Keepsky.colors.ink)
+        Text(tr("Share it, choose its alerts or delete it."), style = MaterialTheme.typography.bodySmall, color = Keepsky.colors.muted)
+    }
+    IconTap(Icons.Rounded.Close, tr("Close the tip"), { flights.updateSettings { it.copy(knowsHold = true) } }, tint = Keepsky.colors.muted)
 }
 
 @Composable

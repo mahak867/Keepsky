@@ -29,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,9 +43,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.keepsky.core.flight.Fmt
 import app.keepsky.core.i18n.tr
+import app.keepsky.core.travel.AirportStop
 import app.keepsky.core.travel.ConnectionPlan
 import app.keepsky.core.travel.Connections
 import app.keepsky.core.travel.Places
+import app.keepsky.core.travel.walking
 import app.keepsky.ui.kit.KeepskyCard
 import app.keepsky.ui.kit.LocalDevice
 import app.keepsky.ui.kit.PillButton
@@ -113,7 +116,11 @@ fun ConnectionRow(plan: ConnectionPlan, modifier: Modifier = Modifier, onOpen: (
 /** The change of planes before or after a flight, step by step. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ConnectionCard(plan: ConnectionPlan, now: Instant, incoming: Boolean, modifier: Modifier = Modifier) {
+fun ConnectionCard(counted: ConnectionPlan, now: Instant, incoming: Boolean, modifier: Modifier = Modifier) {
+    // Timed from where the two gates really lie, once the map has both.
+    val known = !counted.differentAirport && counted.first.arrival.gate != null && counted.next.departure.gate != null && !counted.first.isSample && LocalAirportMap.current != null
+    val walk = if (known && AirportStop.isNear(counted.first, now)) (rememberGuide(AirportStop.of(counted.first, null, counted).last()) as? Asked.Here)?.guide?.walk else null
+    val plan = remember(counted, walk) { walk?.let(counted::walking) ?: counted }
     val c = Keepsky.colors
     val hub = plan.first.arrival.airport
     val device = LocalDevice.current

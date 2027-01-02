@@ -12,6 +12,7 @@ import app.keepsky.core.flight.min
 import app.keepsky.core.flight.withInbound
 import app.keepsky.core.friends.FriendAlerts
 import app.keepsky.core.friends.FriendProfile
+import app.keepsky.core.model.ValueStamp
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
@@ -139,7 +140,7 @@ class DeviceSyncTest {
         assertEquals("nothing is lost or moved by reading and writing", rest(base), rest(FlightWire.write(f, base)))
 
         val later = f.lastUpdated!! + min(30)
-        val edited = f.departure { copy(gate = "G14") }.copy(seat = null, lastUpdated = later)
+        val edited = f.departure { copy(gate = "G14") }.copy(seat = null, lastUpdated = later).let { it.copy(stamps = ValueStamp.after(f, it, it, later)) }
         val out = FlightWire.write(edited, base)
         assertNull(out["seat"])
         assertEquals("G14", out.obj("departure").str("gate"))
@@ -150,6 +151,13 @@ class DeviceSyncTest {
         assertNotNull(out.obj("inbound").obj("position"))
         assertEquals(later.epochSecond.toDouble(), out.obj("stamps").obj("depGate").num("changedAt")!!, 0.0)
         assertEquals(later.epochSecond.toDouble(), out.obj("stamps").obj("status").num("observedAt")!!, 0.0)
+        // A gate you typed stays yours, and what nobody confirmed isn't confirmed.
+        val typed = f.departure { copy(gate = "G14") }.copy(lastUpdated = later).let { it.copy(stamps = ValueStamp.after(f, it, it.copy(source = FlightSource.Manual, sourceName = "You"), later)) }
+        val stamps = FlightWire.write(typed, base).obj("stamps")
+        assertEquals("You", stamps.obj("depGate").str("source"))
+        assertEquals(1899990000.0, stamps.obj("status").num("observedAt")!!, 0.0)
+        assertEquals("You", FlightWire.read(FlightWire.write(typed, base))!!.stamps["depGate"]!!.source)
+        assertEquals("a reason only the iPhone knows stays", base["travelReason"], FlightWire.write(f.copy(reason = null), base)["travelReason"])
         // Another plane doesn't keep the photo of the last one.
         assertNull(FlightWire.write(f.copy(aircraft = f.aircraft!!.copy(registration = "N9")), base).obj("aircraft").str("photoURL"))
     }

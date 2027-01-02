@@ -118,6 +118,15 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, versi
                     }
                 }
             }
+            Column(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.l, top = Space.m)) {
+                Text(tr("Clock"), style = MaterialTheme.typography.bodyLarge, color = Keepsky.colors.ink)
+                FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+                    for ((choice, name) in listOf(null to tr("As on the phone"), false to tr("12-hour"), true to tr("24-hour"))) {
+                        ChoiceChip(name, settings.clock24 == choice, { flights.updateSettings { it.copy(clock24 = choice) } })
+                    }
+                }
+            }
+            AppIconChoice(Modifier.padding(start = Space.l, end = Space.l, top = Space.m))
             SwitchRow(tr("Miles instead of kilometres"), settings.useMiles, { on -> flights.updateSettings { it.copy(useMiles = on) } })
         }
         UpdateSettings(version)

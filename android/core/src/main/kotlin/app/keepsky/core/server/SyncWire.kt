@@ -11,6 +11,7 @@ import app.keepsky.core.model.DelayForecast
 import app.keepsky.core.model.Endpoint
 import app.keepsky.core.model.EventKind
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
@@ -18,6 +19,7 @@ import app.keepsky.core.model.Inbound
 import app.keepsky.core.model.KeepskyJson
 import app.keepsky.core.model.LivePosition
 import app.keepsky.core.model.PlaneLeg
+import app.keepsky.core.model.ValueStamp
 import app.keepsky.core.net.flag
 import app.keepsky.core.net.list
 import app.keepsky.core.net.num
@@ -63,9 +65,10 @@ internal object FlightWire {
             departure = departure, arrival = end(need(j.obj("arrival"))), phase = named<FlightPhase>(j.str("phase")) ?: FlightPhase.Unknown, phaseIsReported = j.flag("phaseIsReported"),
             aircraft = j.obj("aircraft")?.let(::aircraft), position = j.obj("position")?.let(::position), inbound = j.obj("inbound")?.let { inbound(it, departure.airport) },
             forecast = j.obj("forecast")?.let(::forecast), events = j.list("events").mapNotNull(::event),
-            seat = j.str("seat"), cabin = j.str("cabin"), bookingCode = j.str("bookingCode"), notes = j.str("notes"),
+            seat = j.str("seat"), cabin = j.str("cabin"), bookingCode = j.str("bookingCode"), notes = j.str("notes"), reason = named<TravelReason>(j.str("travelReason")),
             source = if (source == "live") FlightSource.Live else FlightSource.Manual, sourceName = stamp.str("source") ?: if (source == "live") "AeroDataBox" else tr("You"),
             lastUpdated = j.time("lastUpdated"), operatingNumber = j.str("operatingNumber"), divertedTo = j.obj("divertedTo")?.let(::airport), friendName = j.str("friendName"),
+            stamps = ValueStamp.Value.entries.mapNotNull { v -> j.obj("stamps").obj(v.wire)?.let { s -> s.time("observedAt")?.let { v.wire to ValueStamp(s.str("source").orEmpty(), it, s.time("changedAt")) } } }.toMap(),
         )
     }.getOrNull()
 
@@ -77,7 +80,7 @@ internal object FlightWire {
             "departure" to end(f.departure, base.obj("departure")), "arrival" to end(f.arrival, base.obj("arrival")), "phase" to text(f.phase.wire), "phaseIsReported" to JsonPrimitive(f.phaseIsReported),
             "aircraft" to f.aircraft?.let { aircraft(it, base.obj("aircraft")) }, "position" to f.position?.let(::position), "inbound" to f.inbound?.let { inbound(it, base.obj("inbound")) },
             "forecast" to f.forecast?.let(::forecast), "events" to events(f.events, base.list("events")),
-            "seat" to text(f.seat), "cabin" to text(f.cabin), "bookingCode" to text(f.bookingCode), "notes" to text(f.notes),
+            "seat" to text(f.seat), "cabin" to text(f.cabin), "bookingCode" to text(f.bookingCode), "notes" to text(f.notes), "travelReason" to (text(f.reason?.wire) ?: base?.get("travelReason")),
             "source" to text(if (imported) "imported" else f.source.wire), "lastUpdated" to time(f.lastUpdated), "operatingNumber" to text(f.operatingNumber),
             "divertedTo" to f.divertedTo?.let(::airport), "friendName" to text(f.friendName), "stamps" to stamps(f, base),
         )
@@ -155,7 +158,7 @@ internal object FlightWire {
     /** The iPhone reads nothing but a UUID here, and one flight that it can't read is one it doesn't show. */
     private fun uuid(id: String): String = (runCatching { UUID.fromString(id) }.getOrNull() ?: UUID.nameUUIDFromBytes(id.toByteArray())).toString().uppercase()
 
-    /** Which source said it and when, as the iPhone keeps it for each value. Android has one time for the whole flight. */
+    /** Which source said it and when, as the iPhone keeps it for each value. */
     private fun stamps(f: Flight, base: JsonObject?): JsonObject? {
         val before = base.obj("stamps")
         val seen = f.lastUpdated ?: return before
@@ -167,9 +170,12 @@ internal object FlightWire {
         ).mapNotNull { (name, value, was) ->
             val last = before.obj(name)
             val confirmed = last.time("observedAt")
-            if (value == null || confirmed != null && confirmed >= seen) return@mapNotNull null
-            val changed = if (old != null && value == was) last.time("changedAt") ?: seen else seen
-            name to over(last, "source" to text(f.sourceName), "observedAt" to time(seen), "changedAt" to time(changed))
+            // Its own stamp, unless the value has changed since: then the flight's last check is all that is known.
+            val own = f.stamps[name]?.takeIf { value == was || confirmed == null || it.seen > confirmed }
+            val at = own?.seen ?: seen
+            if (value == null || confirmed != null && confirmed >= at) return@mapNotNull null
+            val changed = own?.changed ?: if (old != null && value == was) last.time("changedAt") ?: at else at
+            name to over(last, "source" to text(own?.source ?: f.sourceName), "observedAt" to time(at), "changedAt" to time(changed))
         }
         return over(before, *now.toTypedArray()).takeIf { it.isNotEmpty() }
     }

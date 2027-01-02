@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Asked only when someone taps "From your calendar". Events are read once, for flights, and not kept or sent. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- A wake-up alarm has to ring on the minute. Asked only when someone sets one. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <!-- Reminders have to be set again after a restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -33,10 +35,6 @@
             android:launchMode="singleTop"
             android:theme="@style/Theme.Keepsky.Starting"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <!-- A mail's text, a boarding pass, a calendar invite or a logbook shared from another app. It is read, and added only on a tap. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -57,10 +55,51 @@
                 <data android:scheme="contrail" />
                 <data android:host="flight" />
             </intent-filter>
+        </activity>
+
+        <!-- One way in for each app icon to choose from in Settings. Exactly one is on at a time, so never rename them: a phone remembers which. -->
+        <activity-alias
+            android:name="app.keepsky.IconDay"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:targetActivity="app.keepsky.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
-        </activity>
+        </activity-alias>
+        <activity-alias
+            android:name="app.keepsky.IconNight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_night"
+            android:targetActivity="app.keepsky.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="app.keepsky.IconSunrise"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_sunrise"
+            android:targetActivity="app.keepsky.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
 
         <!-- Lets the app a picture is shared with read that one file. -->
         <provider
@@ -77,12 +116,23 @@
             android:name="app.keepsky.platform.ReminderReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name="app.keepsky.platform.WakeReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <!-- After a restart at night an alarm has to ring before anybody unlocks the phone. -->
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Only the system sends these, and it reaches receivers that aren't exported. -->
         <receiver
             android:name="app.keepsky.platform.RescheduleReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />

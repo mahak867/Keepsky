@@ -4,6 +4,7 @@ import app.keepsky.core.friends.FriendProfile
 import app.keepsky.core.model.Airport
 import app.keepsky.core.model.AlertLevel
 import app.keepsky.core.model.Flight
+import app.keepsky.core.model.TravelReason
 import app.keepsky.core.travel.AirportRoutine
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
@@ -14,6 +15,10 @@ import java.time.LocalDate
 @Serializable
 data class Settings(
     val useMiles: Boolean = false,
+    /** 12 or 24 hours whatever the phone uses; null goes with the phone. */
+    val clock24: Boolean? = null,
+    /** The hint about holding a flight was read. */
+    val knowsHold: Boolean = false,
     val alertsOn: Boolean = true,
     val boardingReminder: Boolean = true,
     val checkInReminder: Boolean = true,
@@ -40,6 +45,13 @@ data class Settings(
     val travelMinutes: Map<String, Int> = emptyMap(),
     /** Where you stay, as typed for the taxi, by flight. Never leaves the phone. */
     val addresses: Map<String, String> = emptyMap(),
+    val trips: TripEdits = TripEdits(),
+    /** Airports you starred, by code, in the order you did. */
+    val airports: List<String> = emptyList(),
+    /** When each flight's wake-up alarm is set to ring, by flight. */
+    val wakes: Map<String, Long> = emptyMap(),
+    /** Minutes you need between waking up and leaving. */
+    val getReady: Int = 60,
     val leaveReminder: Boolean = true,
     /** Your own steps at the airport take the place of the two buffers. */
     val useRoutine: Boolean = false,
@@ -111,6 +123,11 @@ sealed interface LookupResult {
     data class Failed(val problem: FlightProblem) : LookupResult
 }
 
+sealed interface BoardAnswer {
+    data class Found(val rows: List<BoardRow>) : BoardAnswer
+    data class Failed(val problem: FlightProblem) : BoardAnswer
+}
+
 /** Everything the flight screens read and do. `FlightStore` is the real one. */
 interface FlightsModel {
     val state: StateFlow<FlightsState>
@@ -122,6 +139,8 @@ interface FlightsModel {
     fun add(flight: Flight): String
     /** Other nonstop flights to the same place soon. Costs one request on the reader's key, so only when they ask. */
     suspend fun alternates(id: String): AlternateFlights.Answer
+    /** What leaves [airport] in the next hours. Costs one lookup, so only when they ask. */
+    suspend fun board(airport: Airport): BoardAnswer
     /** Adds the ones that aren't in the list yet, and leaves the others as they are. Gives how many were new. */
     fun addAll(flights: List<Flight>): Int
     fun addManual(input: ManualFlight): FlightProblem?
@@ -133,6 +152,7 @@ interface FlightsModel {
     fun edit(id: String, edit: FlightEdit): FlightProblem?
     fun setDetails(id: String, seat: String?, bookingCode: String?, notes: String?)
     fun setAlerts(id: String, level: AlertLevel)
+    fun setReason(id: String, reason: TravelReason)
     /** Shows or hides this flight's countdown whatever the setting says; null follows the setting again. */
     fun setCountdown(id: String, on: Boolean?)
     fun searchAirports(query: String, limit: Int = 8): List<Airport>

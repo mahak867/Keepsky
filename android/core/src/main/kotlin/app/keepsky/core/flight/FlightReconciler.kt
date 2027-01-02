@@ -8,6 +8,7 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightEvent
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
+import app.keepsky.core.model.ValueStamp
 import java.time.Duration
 import java.time.Instant
 
@@ -31,7 +32,7 @@ object FlightReconciler {
             return old.withNote(tr("Ignored an update that didn't add up: %@. Kept the previous times.", problems.joinToString("; ")), now)
         }
         // What you typed can add to what a source told us, but never replaces it.
-        if (old.source != FlightSource.Manual && new.source == FlightSource.Manual) return fillGaps(old, new)
+        if (old.source != FlightSource.Manual && new.source == FlightSource.Manual) return fillGaps(old, new).let { it.copy(stamps = ValueStamp.after(old, it, new, now)) }
 
         val lockSchedule = old.source != FlightSource.Manual
         val operating = new.operatingNumber ?: old.operatingNumber
@@ -57,14 +58,16 @@ object FlightReconciler {
             cabin = old.cabin ?: new.cabin,
             bookingCode = old.bookingCode ?: new.bookingCode,
             notes = old.notes ?: new.notes,
+            reason = old.reason ?: new.reason,
             alerts = old.alerts,
             countdown = old.countdown,
             divertedTo = new.divertedTo ?: old.divertedTo,
             friendName = old.friendName,
+            stamps = old.stamps,
         )
         new.events.filter { it.kind == EventKind.Note }.forEach { merged = merged.withNote(it.message, now) }
         if (lockSchedule) merged = noteRetimes(merged, old, new, now)
-        return settleAirports(merged, old, new, now)
+        return settleAirports(merged, old, new, now).let { it.copy(stamps = ValueStamp.after(old, it, new, now)) }
     }
 
     /** The leg you added keeps its airports. Somewhere else to land is a diversion once the plane has left, and only a note before. */

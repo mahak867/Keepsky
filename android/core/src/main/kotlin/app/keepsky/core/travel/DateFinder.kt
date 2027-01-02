@@ -65,6 +65,7 @@ class DateFinder(private val today: LocalDate, locale: Locale = Locale.getDefaul
 
     companion object {
         private val clock = Regex("(?<![\\d:.])(?:(\\d{1,2})[:.](\\d{2})(?::\\d{2})?\\s*([ap])?\\.?(?:m\\b)?|(\\d{1,2})\\s*([ap])\\.?m\\b)(?![\\d:])", RegexOption.IGNORE_CASE)
+        private val lands = Regex("(?i)\\b(?:arriv\\w*|arr|lands?|landing|sta)\\b[^\\d\\n]{0,25}")
         private val leaves = Regex("(?i)\\b(?:depart\\w*|dep|leaves?|leaving|take-?off|std)\\b[^\\d\\n]{0,25}")
 
         private fun MatchResult.int(group: Int): Int? = groupValues.getOrNull(group)?.toIntOrNull()
@@ -92,7 +93,12 @@ class DateFinder(private val today: LocalDate, locale: Locale = Locale.getDefaul
         }
 
         /** The time after "Departs" or a word like it. */
-        fun departureIn(text: String): LocalTime? = leaves.findAll(text).firstNotNullOfOrNull { l ->
+        fun departureIn(text: String): LocalTime? = after(leaves, text)
+
+        /** The time after "Arrives" or a word like it. */
+        fun arrivalIn(text: String): LocalTime? = after(lands, text)
+
+        private fun after(words: Regex, text: String): LocalTime? = words.findAll(text).firstNotNullOfOrNull { l ->
             val rest = text.substring(l.range.last + 1).take(12)
             clock.find(rest)?.takeIf { it.range.first == 0 }?.let(::time)
         }

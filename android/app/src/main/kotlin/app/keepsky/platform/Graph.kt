@@ -29,8 +29,11 @@ import app.keepsky.core.server.DeviceSync
 import app.keepsky.core.server.HttpKeepskyServer
 import app.keepsky.core.server.LivePagesStore
 import app.keepsky.core.store.Clock
+import app.keepsky.core.travel.AirportMap
+import app.keepsky.core.travel.OpenAirportMap
 import app.keepsky.core.weather.Skies
 import app.keepsky.core.weather.WebSkies
+import app.keepsky.core.travel.WakePlan
 import app.keepsky.ui.share.Sharing
 import coil.ImageLoader
 import app.keepsky.ui.update.UpdateCenter
@@ -42,6 +45,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
@@ -70,6 +74,7 @@ class Graph(private val app: Context, val alerts: Alerts) {
     private val secrets = KeystoreSecrets(app)
     private val connectivity = PhoneConnectivity(app)
     private val reminders = Reminders(app)
+    private val wakes = Wakes(app)
     private val outside = Glance(app)
     private val notes = app.getSharedPreferences("keepsky.notes", Context.MODE_PRIVATE)
     private val http = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).build()
@@ -82,6 +87,8 @@ class Graph(private val app: Context, val alerts: Alerts) {
 
     /** Open-Meteo is free only while the app sells nothing, so a build with a plan to sell goes without its hours. */
     val skies: Skies = WebSkies(http, landingHours = BuildConfig.PRODUCT_MONTHLY.isBlank() && BuildConfig.PRODUCT_YEARLY.isBlank())
+
+    val airportMap: AirportMap = OpenAirportMap(http, files)
 
     val flights = FlightStore(
         scope = background, files = files, secrets = secrets, clock = Clock.system, connectivity = connectivity, airports = AirportDatabase.shared,
@@ -127,7 +134,13 @@ class Graph(private val app: Context, val alerts: Alerts) {
             devices.follow(whenLoaded().map { Triple(it.flights, it.friendFlights, it.settings) }.distinctUntilChanged())
         }
         background.launch {
+            whenLoaded().map { it.settings.clock24 }.distinctUntilChanged().drop(1).collect { setReminders(); glance() }
+        }
+        background.launch {
             whenLoaded().map { remindersFor(it) }.distinctUntilChanged().collect { reminders.set(it) }
+        }
+        background.launch {
+            whenLoaded().filter { it.settings.wakes.isNotEmpty() || wakes.any }.map { it.flights to it.settings }.distinctUntilChanged().collect { setWakes() }
         }
         background.launch {
             whenLoaded().map { listOf(WidgetFaces.digest(it.flights), it.settings.countdown, it.settings.appearance, it.settings.citizenship, it.source.canLookUp) }.distinctUntilChanged().collect { glance() }
@@ -228,6 +241,16 @@ class Graph(private val app: Context, val alerts: Alerts) {
         reminders.set(remindersFor(loaded()))
     }
 
+    /** Moves each wake-up alarm with its flight, and says so when one moved. */
+    suspend fun setWakes() {
+        val state = loaded()
+        val settled = WakePlan.settle(state.flights, state.settings, Instant.now())
+        if (settled.wakes != state.settings.wakes) flights.updateSettings { it.copy(wakes = settled.wakes) }
+        wakes.set(settled.wakes, state.flights, state.settings)
+        // With the app open you moved it yourself, or you see it move.
+        if (!visible) settled.moved.forEach { wakes.tellMoved(it) }
+    }
+
     /** Draws the countdown on the lock screen and the widgets again, and sets when to do that next. */
     suspend fun glance() {
         val state = loaded()
@@ -296,7 +319,10 @@ class Graph(private val app: Context, val alerts: Alerts) {
     }
 
     /** 12 or 24 hours. Unlike the language, this changes without the app being told. */
-    private fun readClock() { Fmt.clock24 = DateFormat.is24HourFormat(app) }
+    private fun readClock() {
+        Fmt.clock24 = DateFormat.is24HourFormat(app)
+        flights.state.value.let { if (it.loaded) Fmt.chosen24 = it.settings.clock24 }
+    }
 
     private suspend fun followConnection() {
         var online = connectivity.isOnline()

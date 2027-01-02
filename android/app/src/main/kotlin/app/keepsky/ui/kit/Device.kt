@@ -7,6 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import app.keepsky.ui.settings.AppIcon
 import app.keepsky.core.feed.PreparedPhoto
 import app.keepsky.core.model.Coord
 import app.keepsky.core.plane.Paint
@@ -42,6 +43,8 @@ interface Device {
     fun openText(onResult: (SharedText?) -> Unit)
     /** Takes a photo of a boarding pass with the phone's own camera app, which needs no permission, and reads it. Null when it can't be read; nothing when the person goes back. */
     fun photographPass(onResult: (SharedText?) -> Unit)
+    /** Opens the camera and gives what the square codes in the picture say: null without a camera or a picture, empty when none was found. Says nothing when the person goes back. */
+    fun photographCode(onResult: (List<String>?) -> Unit) = onResult(null)
     /** Looks for flights in the phone's calendar. The phone asks first, the first time. */
     fun readCalendar(onResult: (CalendarAnswer) -> Unit)
     /** Opens the phone's clock with an alarm filled in, for the next time it is [at] there. Setting it is up to the person. */
@@ -57,6 +60,16 @@ interface Device {
     val alertsAllowed: State<Boolean>
     /** The countdown is a kind of its own in the phone's settings, and can be off there while alerts are on. */
     val countdownAllowed: State<Boolean> get() = alertsAllowed
+    /** Keepsky may ring at an exact minute, which the phone has a switch of its own for. */
+    val ringingAllowed: State<Boolean> get() = alertsAllowed
+    /** Opens a new mail in the person's own mail app. */
+    fun writeMail(to: String, subject: String) = Unit
+    /** Opens the phone's own page with that switch, or the one for alerts when those are off. */
+    fun allowRinging() = Unit
+    /** Keepsky's picture on the home screen. Null where it can't be changed. */
+    var appIcon: AppIcon?
+        get() = null
+        set(_) = Unit
     /** What this device calls itself, for the list of linked devices. */
     val deviceName: String
     fun tap(kind: Tap = Tap.Light)

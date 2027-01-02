@@ -19,10 +19,13 @@ import kotlin.math.roundToInt
 
 /** Reads boarding passes out of pictures and PDFs, on the phone. The phone's own PDF reader does the work, so no file is kept and nothing is sent. */
 internal class PassFiles(private val context: Context) {
-    private fun Bitmap.passes(): List<String> = IntArray(width * height).let { getPixels(it, 0, width, 0, 0, width, height); PassPicture.read(it, width, height) }
+    private fun Bitmap.passes(codes: Boolean = false): List<String> = IntArray(width * height).let {
+        getPixels(it, 0, width, 0, 0, width, height)
+        if (codes) PassPicture.read(it, width, height) { text -> text.isNotBlank() } else PassPicture.read(it, width, height)
+    }
 
-    /** Null when it is no picture this phone can open. */
-    fun picture(bytes: ByteArray, name: String?): SharedText? {
+    /** Null when it is no picture this phone can open. With [codes], every kind of code counts, not only boarding passes. */
+    fun picture(bytes: ByteArray, name: String?, codes: Boolean = false): SharedText? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         val long = max(bounds.outWidth, bounds.outHeight)
@@ -32,7 +35,7 @@ internal class PassFiles(private val context: Context) {
         val image = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = step }) ?: return null
         val scale = PassPicture.SIDE.toFloat() / max(image.width, image.height)
         val fit = if (scale >= 1f) image else Bitmap.createScaledBitmap(image, (image.width * scale).roundToInt(), (image.height * scale).roundToInt(), true).also { image.recycle() }
-        return SharedText("", name, passes = fit.passes()).also { fit.recycle() }
+        return SharedText("", name, passes = fit.passes(codes)).also { fit.recycle() }
     }
 
     /** The text of its pages and the passes on them. Null when it can't be opened, a password included. */

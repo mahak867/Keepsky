@@ -65,6 +65,7 @@ import app.keepsky.ui.keepsake.WindowBackdrop
 import app.keepsky.ui.keepsake.glowOf
 import app.keepsky.ui.keepsake.rememberOpening
 import app.keepsky.ui.keepsake.windowFits
+import app.keepsky.ui.kit.PillButton
 import app.keepsky.ui.kit.Device
 import app.keepsky.ui.kit.EmptyState
 import app.keepsky.ui.kit.IconTap
@@ -158,6 +159,8 @@ fun FlightPane(
     // The window heads the page and the map is a button away. Beside the list, the map stays and the window is a card.
     var showsMap by rememberSaveable(f.id) { mutableStateOf(false) }
     val opening by rememberOpening(f.id)
+    val weather = rememberMapWeather(f, now)
+    var noWeather by rememberSaveable { mutableStateOf(false) }
     val light = remember(f, now) { WindowLight.of(f, now) }
 
     // The globe draws past its own edges, and a list may be beside this.
@@ -174,6 +177,7 @@ fun FlightPane(
             if (window) { WindowBackdrop(f, now, covered.calculateBottomPadding(), { opening }); return@MapSheet }
             val scene = remember(f, now) { flightScene(listOf(f), f, now) }
             Globe(globe, scene, tr("Map of %@", routeName(f)), now, Modifier.fillMaxSize(), covered)
+            if (weather != null && !noWeather) MapWeatherPane(weather, !sheet.isFull, Modifier.fillMaxSize())
         },
         bar = {
             Row(Modifier.fillMaxWidth().padding(Space.xs), horizontalArrangement = Arrangement.spacedBy(Space.xs), verticalAlignment = Alignment.CenterVertically) {
@@ -183,6 +187,7 @@ fun FlightPane(
                 if (feedAvailable && !f.isFriend) IconTap(Icons.Rounded.AddAPhoto, tr("Post to feed"), { nav.open(Screen.NewPost(f.id)) }, onMap = true)
                 IconTap(Icons.Rounded.Share, tr("Share flight"), { device.shareText(shareMessage(f, now, pages.page(f.id, now), state.settings.displayName)) }, onMap = true)
             }
+            if (weather != null && !window) MapWeatherChip(weather, now, noWeather, { noWeather = !noWeather; device.tap() }, Modifier.align(Alignment.BottomStart).padding(start = if (fits) Space.s + Space.touch + Space.xs else Space.m, end = Space.m, bottom = this@BoxWithConstraints.maxHeight * DETAILS_SHARE + Space.xs))
             if (fits) IconTap(
                 if (showsMap) Icons.Rounded.WbTwilight else Icons.Rounded.Map, tr(if (showsMap) "Show the window" else "Show the map"), { showsMap = !showsMap; device.tap() },
                 Modifier.align(Alignment.BottomStart).padding(start = Space.s, bottom = this@BoxWithConstraints.maxHeight * DETAILS_SHARE + Space.xs), onMap = true,
@@ -214,7 +219,7 @@ fun FlightPane(
                     Card.Forecast -> ForecastCard(f.forecast, planState, premium)
                     Card.Plane -> PlaneCard(f, now, planState, premium)
                     Card.Timeline -> TimelineCard(f, now)
-                    Card.Yours -> YourDetailsCard(f, { seat, code, notes -> flights.setDetails(f.id, seat, code, notes); device.tap(Device.Tap.Success) })
+                    Card.Yours -> YourDetailsCard(f, { seat, code, notes -> flights.setDetails(f.id, seat, code, notes); device.tap(Device.Tap.Success) }, { flights.setReason(f.id, it); device.tap() })
                     Card.Alerts -> Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
                         AlertsCard(
                             f.alerts, on = state.settings.alertsOn && device.alertsAllowed.value,
@@ -231,7 +236,12 @@ fun FlightPane(
                 val check: (() -> Unit)? = if (f.source == FlightSource.Manual && !state.source.canLookUp) null else {
                     { checking = true; scope.launch { try { flights.refreshOne(f.id) } finally { checking = false } } }
                 }
-                SourceLine(f, now, checking, check.takeIf { !f.isSample })
+                var open by rememberSaveable(f.id) { mutableStateOf(false) }
+                Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+                    SourceLine(f, now, checking, check.takeIf { !f.isSample })
+                    if (f.lastUpdated != null) PillButton(tr(if (open) "Hide" else "Where this comes from"), { open = !open }, quiet = true)
+                    if (open) SourcesCard(f, now)
+                }
             }
             if (!f.isSample && !f.isFriend) item(key = "edit") { SoftButton(tr("Edit times and gates"), { nav.open(Screen.EditFlight(f.id)) }, Modifier.fillMaxWidth(), Icons.Rounded.Edit) }
             item(key = "delete") {

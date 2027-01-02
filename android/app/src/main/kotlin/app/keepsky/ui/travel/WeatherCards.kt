@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Thunderstorm
 import androidx.compose.material.icons.rounded.Umbrella
+import androidx.compose.material.icons.rounded.Volcano
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbCloudy
@@ -35,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -67,7 +69,9 @@ import app.keepsky.core.model.Flight
 import app.keepsky.core.travel.Daylight
 import app.keepsky.core.weather.AirportWeather
 import app.keepsky.core.weather.FaaProgram
+import app.keepsky.core.weather.HazardReport
 import app.keepsky.core.weather.HourWeather
+import app.keepsky.core.weather.RouteHazards
 import app.keepsky.core.weather.Skies
 import app.keepsky.core.weather.Taf
 import app.keepsky.core.weather.isAmerican
@@ -86,16 +90,18 @@ import java.time.ZoneId
 val LocalSkies = staticCompositionLocalOf<Skies?> { null }
 
 /** What one look at an airport found. Null [weather] and no [holds] means that nobody answered. */
-private class Look(val weather: AirportWeather?, val holds: List<FaaProgram>)
+internal class Look(val weather: AirportWeather?, val holds: List<FaaProgram>)
 
 /** Null while asking. */
 @Composable
-private fun rememberLook(a: Airport, now: Instant): Look? {
+internal fun rememberLook(a: Airport, now: Instant): Look? {
     val skies = LocalSkies.current
-    val look by produceState<Look?>(null, a.code, now.epochSecond / LOOK_AGAIN) {
-        if (skies != null) value = Look(skies.weather(a), if (a.isAmerican) skies.holds().orEmpty().filter { it.airport == a.iata } else emptyList())
+    // Another airport starts from nothing, and the same one keeps what it has while asking again.
+    return key(a.code) {
+        produceState<Look?>(null, now.epochSecond / LOOK_AGAIN) {
+            if (skies != null) value = Look(skies.weather(a), if (a.isAmerican) skies.holds().orEmpty().filter { it.airport == a.iata } else emptyList())
+        }.value
     }
-    return look
 }
 
 /** How it is at both airports now: the station's report in everyday words, and any hold on flights. */
@@ -112,7 +118,7 @@ fun ConditionsCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Conditions(a: Airport, now: Instant) {
+internal fun Conditions(a: Airport, now: Instant) {
     val c = Keepsky.colors
     val look = rememberLook(a, now)
     val w = look?.weather
@@ -181,7 +187,7 @@ fun OutlookCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Outlook(a: Airport, moment: Instant, title: String, now: Instant) {
+internal fun Outlook(a: Airport, moment: Instant?, title: String, now: Instant) {
     val c = Keepsky.colors
     val look = rememberLook(a, now)
     val raw = look?.weather?.taf
@@ -193,9 +199,9 @@ private fun Outlook(a: Airport, moment: Instant, title: String, now: Instant) {
             Text(why, style = MaterialTheme.typography.bodyMedium, color = c.muted)
             return@Column
         }
-        val then = taf.around(moment)
+        val then = moment?.let(taf::around)
         if (then != null) Said(then.impact.icon, then.impact.tint, if (then.impact == Taf.Impact.Clear) tr("No weather concerns around then") else then.phrase, then.impact.label.takeIf { then.impact >= Taf.Impact.Moderate })
-        else if (moment >= taf.to) Text(tr("The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.", a.code, "${Fmt.day(taf.to, a.zone)} ${Fmt.time(taf.to, a.zone)}"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        else if (moment != null && moment >= taf.to) Text(tr("The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.", a.code, "${Fmt.day(taf.to, a.zone)} ${Fmt.time(taf.to, a.zone)}"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
         val all = remember(taf, now.epochSecond / LOOK_AGAIN) { taf.windows(now, now + AHEAD) }
         if (all.isEmpty()) return@Column
         HoursBar(all, moment, a.zone)
@@ -205,9 +211,40 @@ private fun Outlook(a: Airport, moment: Instant, title: String, now: Instant) {
     }
 }
 
+/** What pilots are warned of along the way, in the order you would meet it. */
+@Composable
+fun HazardsCard(f: Flight, now: Instant, modifier: Modifier = Modifier) {
+    val skies = LocalSkies.current ?: return
+    val c = Keepsky.colors
+    val soon = now >= FlightClock.takeoff(f) - RouteHazards.REACH
+    var asked by remember(f.id) { mutableStateOf(false) }
+    val found = key(f.id) { produceState<RouteHazards?>(null, f.departure.best, soon, now.epochSecond / LOOK_AGAIN) { if (soon) { value = skies.hazards(f); asked = true } }.value }
+    KeepskyCard(modifier) {
+        SectionTitle(tr("Turbulence and hazards"))
+        val r = found
+        when {
+            !soon -> Text(tr("Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff."), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            r == null -> Text(tr(if (asked) "Forecasts and pilot reports can't be reached right now." else "Checking forecasts and pilot reports along your route…"), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+            else -> {
+                if (r.ahead.isEmpty()) Text(tr("No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride."), style = MaterialTheme.typography.bodyLarge, color = c.ink)
+                for (h in r.ahead.take(5)) Column(Modifier.semantics(mergeDescendants = true) {}) {
+                    val tint = when (h.report.severity) { HazardReport.Severity.Light -> c.sky; HazardReport.Severity.Moderate -> c.warn; HazardReport.Severity.Severe -> c.bad }
+                    val icon = when (h.report.kind) { HazardReport.Kind.Turbulence -> Icons.Rounded.Air; HazardReport.Kind.Icing -> Icons.Rounded.AcUnit; HazardReport.Kind.Thunderstorms -> Icons.Rounded.Thunderstorm; HazardReport.Kind.Ash -> Icons.Rounded.Volcano }
+                    val seen = if (h.report.source == HazardReport.Source.Pilot) Fmt.ago(h.report.from, now) else null
+                    Said(icon, tint, h.report.title, h.timing(f, now) + "\n" + listOfNotNull(h.place?.let { tr("Near %@", it) }, h.report.height, h.said, seen).joinToString(" · "))
+                }
+                if (r.ahead.size > 5) Text(tr("and %@ more", r.ahead.size - 5), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                if (r.partly) Text(tr("Some of the lists couldn't be loaded this time."), style = MaterialTheme.typography.bodySmall, color = c.warn)
+                if (!r.pilotsReportHere) Text(tr("Pilot reports come mainly from the US and the North Atlantic, so this route has none to check."), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                Text(tr("From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest."), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            }
+        }
+    }
+}
+
 /** The hours of the forecast as one bar, with a mark at your time. A picture of what the lines beside it say. */
 @Composable
-private fun HoursBar(windows: List<Taf.Window>, mark: Instant, zone: ZoneId) {
+private fun HoursBar(windows: List<Taf.Window>, mark: Instant?, zone: ZoneId) {
     val c = Keepsky.colors
     val from = windows.first().start
     val to = windows.last().end
@@ -222,7 +259,7 @@ private fun HoursBar(windows: List<Taf.Window>, mark: Instant, zone: ZoneId) {
                 drawRect(c.raised, Offset(0f, top), bar)
                 windows.forEachIndexed { i, w -> drawRect(tints[i], Offset(x(w.start), top), Size((x(w.end) - x(w.start)).coerceAtLeast(1f), bar.height)) }
             }
-            if (mark in from..to) 4.dp.toPx().let { wide -> drawRoundRect(c.route, Offset((x(mark) - wide / 2).coerceIn(0f, size.width - wide), 0f), Size(wide, size.height), CornerRadius(wide / 2)) }
+            if (mark != null && mark in from..to) 4.dp.toPx().let { wide -> drawRoundRect(c.route, Offset((x(mark) - wide / 2).coerceIn(0f, size.width - wide), 0f), Size(wide, size.height), CornerRadius(wide / 2)) }
         }
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(Space.s)) {
             for (t in listOf(from, to)) Text("${Fmt.day(t, zone)} ${Fmt.time(t, zone)}", Modifier.weight(1f), textAlign = if (t == to) TextAlign.End else TextAlign.Start, style = MaterialTheme.typography.bodySmall, color = c.muted)

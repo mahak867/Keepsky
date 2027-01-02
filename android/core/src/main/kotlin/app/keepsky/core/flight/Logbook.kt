@@ -2,9 +2,11 @@ package app.keepsky.core.flight
 
 import app.keepsky.core.geo.GeoMath
 import app.keepsky.core.geo.distanceKm
+import app.keepsky.core.model.Airport
 import app.keepsky.core.model.Flight
 import app.keepsky.core.model.FlightPhase
 import app.keepsky.core.model.FlightSource
+import app.keepsky.core.model.TravelReason
 import java.time.Duration
 import java.time.Instant
 
@@ -38,7 +40,15 @@ data class Logbook(
     val months: List<Int>,
     /** Flights per year, oldest first. */
     val years: List<YearCount>,
+    /** Waits of 8 to 24 hours between two of these flights, newest first. */
+    val layovers: List<Layover> = emptyList(),
+    /** Different planes, by registration, the one flown most first. */
+    val planes: List<Entry> = emptyList(),
+    /** Flights for each reason, in the order of [TravelReason]; those without one are personal. */
+    val reasons: List<Entry> = emptyList(),
 ) {
+    data class Layover(val airport: Airport, val arrived: Instant, val wait: Duration)
+
     /** [name] is what is counted, [detail] a line about it (an airport's city, an airline's code). Most flown first. */
     data class Entry(val name: String, val detail: String, val count: Int)
     data class YearCount(val year: Int, val count: Int)
@@ -75,6 +85,12 @@ data class Logbook(
                 months = flights.groupingBy { it.departure.scheduled.atZone(it.departure.airport.zone).monthValue }.eachCount()
                     .let { byMonth -> (1..12).map { byMonth[it] ?: 0 } },
                 years = flights.groupingBy(::localYear).eachCount().map { YearCount(it.key, it.value) }.sortedBy { it.year },
+                layovers = flights.sortedBy { it.departure.best }.zipWithNext { a, b ->
+                    val wait = Duration.between(a.arrival.best, b.departure.best)
+                    Layover(a.arrival.airport, a.arrival.best, wait).takeIf { a.arrival.airport.code == b.departure.airport.code && wait >= Duration.ofHours(8) && wait <= Duration.ofHours(24) }
+                }.filterNotNull().reversed(),
+                planes = tally(flights.map { it.aircraft?.registration.orEmpty().trim().uppercase() to it.aircraft?.model.orEmpty() }),
+                reasons = TravelReason.entries.map { r -> Entry(r.label, "", flights.count { (it.reason ?: TravelReason.Personal) == r }) },
             )
         }
 

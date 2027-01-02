@@ -22,6 +22,9 @@ import kotlin.math.roundToInt
 object Fmt {
     /** The phone's own 12 or 24-hour choice. The app sets it at start; null follows the language. */
     @Volatile var clock24: Boolean? = null
+    /** What you picked for Keepsky instead; null goes with the phone. */
+    @Volatile var chosen24: Boolean? = null
+    val is24: Boolean? get() = chosen24 ?: clock24
 
     // Patterns
 
@@ -69,7 +72,7 @@ object Fmt {
     fun uses24Hour(locale: Locale = Languages.locale): Boolean = 'a' !in clockPattern(locale)
 
     /** "14:05" or "2:05 PM" on the clock at [zone]. */
-    fun time(at: Instant, zone: ZoneId, use24Hour: Boolean? = clock24, locale: Locale = Languages.locale): String {
+    fun time(at: Instant, zone: ZoneId, use24Hour: Boolean? = is24, locale: Locale = Languages.locale): String {
         val shape = if (use24Hour ?: uses24Hour(locale)) Shape.Time24 else Shape.Time12
         return formatter(shape, locale).format(at.atZone(zone))
     }
@@ -143,6 +146,9 @@ object Fmt {
         val m = (abs(span.seconds) / 60.0).roundToInt()
         return if (m < 60) tr("%@m", m) else tr("%@h %@m", m / 60, (m % 60).toString().padStart(2, '0'))
     }
+
+    /** As [duration], and from a day up "2d 17h". */
+    fun long(span: Duration): String = span.toHours().let { if (it < 24) duration(span) else tr("%@d %@h", it / 24, it % 24) }
 
     /** Total time in the air, one way everywhere: "5h 12m" under a day, whole hours from a day up ("46h"). */
     fun flightTime(hours: Double): String {

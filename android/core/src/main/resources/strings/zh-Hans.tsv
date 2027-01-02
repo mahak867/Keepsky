@@ -55,6 +55,7 @@
 %@ hour ago	%@小时前
 %@ hours	%@小时
 %@ hours ago	%@小时前
+%@ in %@	%2$@后%1$@
 %@ in 3D	%@ 3D 视图
 %@ in one flight	单次飞行 %@
 %@ in review.	%@ 年度回顾。
@@ -107,6 +108,8 @@
 %@ of %@ arrived within 15 minutes of schedule	%@ 次航班（共 %@ 次）在计划时间 15 分钟内到达
 %@ of %@ earned	已获得 %1$@ / %2$@
 %@ on time in a row	连续 %@ 次准点
+%@ pilot report	%@ 条飞行员报告
+%@ pilot reports	%@ 条飞行员报告
 %@ red-eyes	%@ 趟红眼航班
 %@ removed	已移除 %@
 %@ routes both ways	%@ 条航线往返
@@ -120,6 +123,8 @@
 %@ times around Earth	绕地球 %@ 圈
 %@ to %@	%@ 至 %@
 %@ to change planes in %@	在%2$@有%1$@转机
+%@ to get from %@ to %@	%@内从%@前往%@
+%@ to get ready, then you leave at %@.	准备时间%@，然后%@出发。
 %@ to get there, as you typed it, then %@ at the airport before departure.	按你填写的，路上需要%@，起飞前在机场预留%@。
 %@ took off	%@ 已起飞
 %@ update	%@ 更新
@@ -140,6 +145,7 @@
 %@, at times	%@，间歇性
 %@, departs %@	%1$@，%2$@ 起飞
 %@, departs %@.	%@，%@出发。
+%@, for about %@	%1$@，持续约 %2$@
 %@, from its speed and distance	%@（根据速度和距离）
 %@, possible	%@，可能出现
 %@, sample	%@（示例）
@@ -162,7 +168,9 @@
 +%@ more	另有 %@ 项
 1 hour	1小时
 1 minute	1 分钟
+12-hour	12小时制
 15–29 min	15–29 分钟
+24-hour	24小时制
 30–59 min	30–59 分钟
 60+ min	60 分钟以上
 8 letters and numbers	8 位字母和数字
@@ -170,10 +178,10 @@
 A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Google Play 的 Keepsky Premium 订阅不包含在内。它会持续续订，直到你在 Google Play 的“付款和订阅”中取消。
 A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	可选择在名字旁显示 Premium 标记，每天最多可发 100 条帖子，而不是 30 条。
 A bio can be up to 160 characters on 4 lines.	简介最多 4 行、160 个字符。
-A boarding pass you photograph, a file you open and your calendar are read on this phone, only when you tap for it. None of them is kept or sent.	您拍摄的登机牌、打开的文件和您的日历只在您点按时在本机读取，不会保存或发送。
 A code your friend can scan with their camera	好友可用相机扫描的代码
 A day before you leave	出发前一天
 A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	根据欧盟规定，起飞时间提前超过 1 小时视为取消。
+A feed account belongs to the device that made it and any devices you link to it; for those, the server also keeps the name each one gives itself, which only your own devices see. Delete the account in the app before you delete the app from all of them. If you can't, write to the address below with your display name and the posts, and they will be removed.	动态账号属于创建它的设备以及你关联到该账号的设备；对于关联的设备，服务器还会保存每台设备自报的名称，只有你自己的设备能看到。请在从所有这些设备上删除 App 之前，先在 App 中删除账号。如果无法做到，请将你的显示名称和相关帖子发送到下方地址，这些帖子将被删除。
 A flight I pick	我选择的航班
 A flight leaves later or earlier than before.	航班比之前更晚或更早出发。
 A friend	一位朋友
@@ -186,7 +194,6 @@ A hotel with transfers if you need one.	如有需要，提供含接送的酒店�
 A keepsake from Keepsky. Not valid for travel.	Keepsky 纪念品，不可用于乘机。
 A line about how you fly	用一句话说说你怎么飞
 A link to follow this flight in a browser, without the app	无需 App，即可在浏览器中关注此航班的链接
-A live page and linked devices go through a Keepsky server, only once you switch them on. Both are encrypted on this phone first, and the server can't read them. Whoever has a live page's link sees the flight, never your seat, booking code or notes.	实时页面和关联的设备会经过 Keepsky 服务器，且仅在你开启之后。两者都会先在此手机上加密，服务器无法读取。拥有实时页面链接的人能看到航班，但绝不会看到你的座位、预订编号或备注。
 A new gate or terminal for one of your flights.	你的某个航班有新的登机口或航站楼。
 A refund is up to the airline	是否退款由航空公司决定
 A refund or a new flight, your choice.	退款或改签，由你选择。
@@ -195,9 +202,16 @@ A souvenir, not a boarding pass: an airport can't scan it. It never shows a book
 A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	这是纪念品，不是登机牌：机场无法扫描。分享的图片不含您的座位号。
 AM	上午
 About	关于
+About %@ after takeoff	起飞后约 %@
 About %@ days aloft	在空中约 %@ 天
 About %@ late	约延误%@
+About %@ min from gate %@ to gate %@, changing terminals	从%2$@号登机口到%3$@号登机口约%1$@分钟，需换航站楼
+About %@ min from gate %@ to gate %@, likely by train or walkway	从%2$@号登机口到%3$@号登机口约%1$@分钟，可能需乘捷运或自动步道
+About %@ min from security to gate %@, likely by train or walkway	从安检到%2$@号登机口约%1$@分钟，可能需乘捷运或自动步道
+About %@ min walk from gate %@ to gate %@	从%2$@号登机口步行到%3$@号登机口约%1$@分钟
+About %@ min walk from security to gate %@	从安检步行到%2$@号登机口约%1$@分钟
 About Keepsky	关于 Keepsky
+Above %@ ft	%@ ft 以上
 Accept	接受
 Accept %@	接受 %@
 Activity	动态
@@ -218,6 +232,7 @@ Add one in Keepsky and it shows here.	在 Keepsky 中添加后会显示在这里
 Add seat and booking code	添加座位和预订编号
 Add the address	添加地址
 Add the next one and it shows here with its gate and a countdown.	添加下一个航班，这里会显示它的登机口和倒计时。
+Add the next trip to this one	将下一个行程并入此行程
 Add to Calendar	添加到日历
 Add to my flights	添加到我的航班
 Add up the distance of every flight you take.	累计你每次飞行的距离。
@@ -252,6 +267,7 @@ Airport %@, %@ posts in the last day	机场 %@，过去一天 %@ 条帖子
 Airport cities and time zones, Open Database License	机场城市和时区，Open Database License
 Airport closure	机场关闭
 Airport conditions	机场状况
+Airport guide	机场指南
 Airport routine	机场流程
 Airports	机场
 Airports missing: will look up by number	缺少机场：将按航班号查询
@@ -269,6 +285,7 @@ All flights	所有航班
 All levels earned	已获得全部等级
 All the way to the Moon	一路飞到月球
 All time	全部时间
+Allow alarms	允许闹钟
 Allow alerts	允许提醒
 Allow it in your phone's settings	请在手机设置中允许
 Alps, always the Alps.	阿尔卑斯，永远是阿尔卑斯。
@@ -282,14 +299,18 @@ Another device saved at the same time. Try again.	另一台设备同时进行了
 Anyone who scans this can follow the flight, so show it only to people you'd send the link to.	任何扫描它的人都能跟踪这个航班，所以只给你愿意发送链接的人看。
 Anyone with the key can read and change them, so share it only between your own devices.	任何拥有密钥的人都能读取和更改这些内容，因此请只在你自己的设备之间共享。
 Anyone with the link can follow %@ in a web browser, without the app.	任何拿到链接的人都能在浏览器中关注 %@，无需安装应用。
+Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	设备上的内容会一直保留，直到你删除它或删除 App。同步数据在 400 天未更新后会被移除，也可以在设置中用“从服务器删除我的数据”立即删除。实时页面在降落后 6 小时或你停止共享时结束。
+App icon	App 图标
 Appearance	外观
 Approaching	正在接近
 Arrival	到达
 Arrival delays	到达延误
 Arrival forecast	到达预测
+Arrival gate	到达口
 Arrival is before departure	到达时间早于出发时间
 Arrival must be after departure	到达时间必须晚于出发时间
 Arrival terminal	到达航站楼
+Arrival time	到达时间
 Arrival/departure delays	到达/出发延误
 Arrive 3 hours or more behind schedule. You made it anyway.	比计划晚3小时或更久到达。但你还是到了。
 Arrived	已到达
@@ -307,10 +328,13 @@ Arrives %@ later than booked	比预订晚 %@ 到达
 Arrives %@ min early	提前 %@ 分钟到达
 Arrives %@ min late	晚 %@ 分钟到达
 Arrives on time	准点到达
+Arriving at %@	抵达%@
 Arriving from %@	来自%@
+As on the phone	与手机一致
 Ask %@	邀请 %@
 Ask to connect	请求添加好友
 Asked. %@ has to say yes, then you'll see them here.	已发送请求。%@ 同意后就会显示在这里。
+At %@ ft	高度 %@ ft
 At 7 on the day: times, gate and when to leave	当天7点：时刻、登机口和出发时间
 At the airport	在机场
 At the gate	已停靠
@@ -332,6 +356,9 @@ Based at %@	常驻 %@
 Basics	基础
 Be kind, and careful	友善，也要谨慎
 Be the first: post a photo from one of your flights.	来发第一条吧：发布你某次航班的照片。
+Because %@ is delayed.	因为%@延误。
+Because %@ now leaves earlier.	因为%@提前出发。
+Before security	安检前
 Before that	在此之前
 Before the airline says so	早于航空公司通知
 Before you fly	出发前
@@ -339,6 +366,7 @@ Before you join in	加入之前
 Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	低于美国对此行程的重大变更标准（%@ 小时），是否退款由航空公司决定。
 Belt	行李转盘
 Belt %@	转盘 %@
+Between %@ and %@ ft	%1$@ 至 %2$@ ft 之间
 Bio	简介
 Black	黑色
 Block	屏蔽
@@ -375,6 +403,8 @@ Card refunds are due within 7 business days.	银行卡退款应在7个工作日�
 Care while you wait	等待期间的照顾
 Cash refund if you don't fly	不乘机可获现金退款
 Change from Terminal %@ to Terminal %@	从%1$@航站楼转到%2$@航站楼
+Changes to this policy	本政策的变更
+Charging	充电
 Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	在 35,000 英尺追逐日出。\n长途航班照片，多半在云层之上。
 Chasing the sun	追逐太阳
 Check %@'s departures for the next %@ hours.	查看%1$@未来 %2$@ 小时的出发航班。
@@ -388,7 +418,9 @@ Check-in opens	值机开放
 Check-in opens, time to leave and boarding.	值机开放、该出发的时间和登机。
 Checked %@	%@ 已检查
 Checking	正在检查
+Checking forecasts and pilot reports along your route…	正在检查航线上的预报和飞行员报告…
 Chennai based. Short hops, big views.	常驻金奈。短途航班，壮阔风景。
+Children	儿童
 Choose a photo	选择照片
 Choose another photo	选择其他照片
 Choose by kind	按类型选择
@@ -402,14 +434,17 @@ Clear	晴
 Clear %@	清除%@
 Clear search	清除搜索
 Cliffs and surf from the window seat.	靠窗座位看到的悬崖与浪花。
+Clock	时钟
 Clockwork	分秒不差
 Close	关闭
+Close the tip	关闭提示
 Closed##window blind	已关闭
 Clouds building all the way to London.	飞往伦敦的一路上，云越积越多。
 Cloudy	多云
 Coast to coast, window seat.	横跨东西海岸，靠窗座位。
 Coastlines on the globe, public domain	地球仪上的海岸线，公有领域
 Code from the other device	另一台设备上的代码
+Code, city or name	代码、城市或名称
 Collect bags, customs, and recheck	提取行李、海关及重新托运
 Coming from %@	正从%@飞来
 Comments	评论
@@ -425,11 +460,15 @@ Compensation of up to %@%@ for arriving %@ hours or more late.	到达延误%3$@�
 Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	最高%1$@%2$@赔偿，除非提前14天或更早通知。如果新航班到达时间接近原定时间，赔偿可能减少。
 Compensation of up to ₹%@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).	如果提前不到24小时通知，可获得最高₹%@的赔偿（以单程基本票价加燃油费为上限）。
 Complete a flight and you can share a card of your year.	完成一次航班后，就能分享你的年度卡片。
+Complete a flight and you can share a sticker of your routes.	完成一次飞行后，您就可以分享航线贴纸。
 Connect	连接
 Connect to see your friends.	请联网查看好友。
 Connect with your friends	和好友建立联系
+Connecting at %@	在%@转机
 Connection at %@	在%@中转
 Connections	转机
+Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	连接均已加密，应用自身的密钥保存在手机的受保护存储中。
+Contact	联系方式
 Contact the airline	请联系航空公司
 Continental Drift	大陆漂移
 Continue	继续
@@ -438,7 +477,6 @@ Copy booking code	拷贝预订代码
 Copy code	拷贝代码
 Copy key	拷贝密钥
 Copy link	复制链接
-Copy the key on your other device and paste it here. This phone's camera app can also read its QR code, and then copy the text.	在你的另一台设备上拷贝密钥并粘贴到这里。此手机的相机 App 也可以读取其二维码，然后拷贝文本。
 Couldn't decrypt the synced data. Check that every device uses the same sync key.	无法解密已同步的数据。请确认所有设备使用同一个同步密钥。
 Couldn't load more activity.	无法加载更多动态消息。
 Couldn't load more comments.	无法加载更多评论。
@@ -450,6 +488,7 @@ Couldn't load the posts.	无法加载帖子。
 Couldn't load this	无法加载
 Couldn't load your devices.	无法加载你的设备。
 Couldn't post	无法发布
+Couldn't reach OpenStreetMap for %@. Keepsky tries again later.	无法连接 OpenStreetMap 获取%@的信息。Keepsky 稍后会再试。
 Couldn't reach the server.	无法连接到服务器。
 Couldn't read that file.	无法读取该文件。
 Couldn't read the calendar on this phone.	无法读取本机的日历。
@@ -463,6 +502,7 @@ Counted from %@ you've landed, as saved on this phone.	根据这部手机上保�
 Countries	国家
 Create a sync key	创建同步密钥
 Create live page	创建实时页面
+Crew	机组
 Cross the international date line, at 180° longitude.	跨越经度180°的国际日期变更线。
 Crossed %@ times	跨越 %@ 次
 Crossed once	跨越一次
@@ -475,6 +515,7 @@ Date line	国际日期变更线
 Dawn Patrol	黎明巡航
 Day it leaves	出发日期
 Daylight	日照
+Default	默认
 Delay forecast	延误预测
 Delayed	延误
 Delayed %@ min	延误 %@ 分钟
@@ -517,11 +558,16 @@ Departure moved %@ min earlier, now %@	起飞提前 %1$@ 分钟，现为%2$@
 Departure moved %@ min later, now %@	起飞推迟 %1$@ 分钟，现为%2$@
 Departure terminal	出发航站楼
 Departure terminal changed to %@	出发航站楼已改为%@
+Departure time	出发时间
+Departures	出发航班
+Departures appear here once flight lookups are on.	开启航班查询后，出发航班会显示在这里。
+Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	根据你所在的地区，你可能有权访问、更正或删除你的数据，或反对数据的使用方式。大部分数据都在你的设备上，由你掌控。对于服务器上的数据，请使用 App 中的删除选项，或写信到下方地址；你会在 30 天内收到答复。你也可以向当地的数据保护机构投诉。
 Desk %@	柜台 %@
 Detailed statistics	详细统计
 Devices	设备
 Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	使用相同密钥的设备会共享你的航班和设置。在 iPhone 上，可在“设置”的“同步与邮件导入”中找到。
 DigiYatra for faster entry	使用 DigiYatra 更快入场
+Directions and events open in the map and calendar apps you have, under those apps' own policies.	路线和日程会在您自己的地图和日历应用中打开，适用这些应用各自的政策。
 Directions to %@	前往%@的路线
 Discard	放弃
 Discard this post?	放弃这条帖子？
@@ -535,6 +581,7 @@ Diverted	备降
 Diverted to %@	备降%@
 Domestic buffer	国内缓冲
 Don't miss a gate change	不错过任何登机口变更
+Door to door	全程
 Doors close	关舱门
 Doors close %@	舱门%@关闭
 Doors close in	距舱门关闭
@@ -542,11 +589,14 @@ Doors closing	即将关闭舱门
 Drag to turn	拖动旋转
 Drawn from each flight's real path and the sky along the way.	根据每趟航班的真实航线和沿途的天空绘制。
 Drizzle	毛毛雨
+Drizzle in %@	%@有毛毛雨
 Dust or sand	沙尘
 EU rules (EU261)	欧盟规则（EU261）
 Each flight you finish becomes a print.	每完成一次飞行就会生成一张印记。
 Each of these opens another app or site, and only when you tap it.	每一项都会打开其他应用或网站，且仅在你点按时打开。
+Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	每个服务只能看到请求所需的信息（机场代码或一片地图区域），以及与访问任何网站一样的 IP 地址。Keepsky 不会向它们发送姓名、账号、设备 ID 或广告 ID。每个服务都有自己的隐私政策。
 Each server has its own accounts. Your flights stay on this phone when you change it.	每台服务器都有各自的账号。更换服务器时，你的航班仍保留在这部手机上。
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	每个值都会显示由哪个来源报告以及最近一次确认的时间。数值即使没有变化，也可能被再次确认。
 Earlier	更早
 Early delay warnings	延误提前预警
 Early delay warnings, full statistics and more	延误提前预警、完整统计等
@@ -598,10 +648,12 @@ Extras in the feed	动态中的额外功能
 Feed	动态
 Feed account	动态账号
 Feed activity	动态消息
+Feed posts and comments stay until you delete them. Delete my feed account, in Settings, removes your account and everything it posted at once. Content removed by a moderator is deleted within 30 days, and photos uploaded but never posted within a day.	动态帖子和评论会保留到您删除为止。在设置中删除动态账户会立即移除您的账户及其发布的所有内容。被管理员移除的内容会在30天内删除，已上传但未发布的照片会在一天内删除。
 Feed rules	动态规则
 Fifteen hours, and every one of them worth it.	十五个小时，每一个小时都值得。
 Find %@ check-in	查找 %@ 值机
 Find a flight	查找航班
+Find an airport	查找机场
 Find flight	查找航班
 Find flights	查找航班
 Find other flights	查找其他航班
@@ -617,12 +669,14 @@ Flew west with the sun at nearly the same height most of the way.	向西飞行�
 Flies %@	常飞 %@
 Flies your routes	常飞你的航线
 Flight	航班
+Flight %@ today	今天的航班 %@
 Flight %@, %@ to %@, %@	航班 %1$@，%2$@ 至 %3$@，%4$@
 Flight actions	航班操作
 Flight alerts	航班提醒
 Flight data	航班数据
 Flight lookups are on	航班查询已开启
 Flight lookups aren't on yet	航班查询尚未开启
+Flight lookups, the flight feed, friends, live pages and sync need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you look up or follow a flight or use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date.	航班查询、航班动态、好友、实时页面和同步需要 Keepsky 服务器。应用默认使用开发者的服务器 %@。只有在您查询或关注航班，或使用动态、好友、比较、实时页面或同步时，应用才会联系该服务器，之后还会发送等待中的帖子，并保持共享总计、实时页面和已同步航班为最新。
 Flight number	航班号
 Flight removed	航班已删除
 Flight status	航班状态
@@ -634,8 +688,10 @@ Flight updates	航班更新
 Flights	航班
 Flights by month	各月航班数
 Flights by month, all years	各月航班数，所有年份
+Flights less than two days apart go together	间隔不到两天的航班归为一个行程
 Flights people share with you by link	别人通过链接与你共享的航班
 Flights shared with you	与你共享的航班
+Flights without a reason count as Personal. Set one on a flight's page.	未设置原因的航班计为个人出行。可在航班页面设置。
 Flights you add to Keepsky show here, so a post can say which one it was.	你在 Keepsky 中添加的航班会显示在这里，方便注明帖子对应哪一班。
 Flights, distance and hours	航班数、距离和小时数
 Fly farther in a single flight.	单次飞行飞得更远。
@@ -646,6 +702,7 @@ Fly the same route in both directions.	同一条航线往返都飞一次。
 Fly to airports on different continents.	飞往不同大洲的机场。
 Fly with different airlines.	乘坐不同航空公司的航班。
 Fog	雾
+Fog in %@	%@有雾
 Fog or very low cloud	有雾或云层很低
 Follow	关注
 Follow %@	关注 %@
@@ -658,22 +715,25 @@ Followers	粉丝
 Following	关注
 Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	在地图上跟踪你的航班，包括登机口、行李转盘和转机。航空公司公布的每次延误、登机口变更和取消都会提醒。你的护照，以及浏览和发布动态。
 Follows you	关注了你
+Food and drink	餐饮
 For 3 days before, go to bed and wake up 1 hour earlier each day.	出发前 3 天，每天提前 1 小时睡觉、提前 1 小时起床。
 For 3 days before, go to bed and wake up 1 hour later each day.	出发前 3 天，每天推迟 1 小时睡觉、推迟 1 小时起床。
 For You	为你推荐
-For the weather, the phone asks the US weather service and Open-Meteo about the airports you fly from and to. They get the airport, never your flight or who you are.	为获取天气，手机会向美国气象机构和Open-Meteo查询您出发和到达的机场。它们只会得到机场信息，绝不会得到您的航班或身份。
 Forecast delay about %@ min.	预测延误约 %@ 分钟。
+Forecasts and pilot reports can't be reached right now.	目前无法获取预报和飞行员报告。
 Forget your time to %@	清除前往%@的时间
 Found %@	找到 %@ 个
 Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	此航程的航班延误%@小时起，应免费提供餐食和饮料。
 Friend	好友
 Friends	好友
+Friends are people who follow each other. Your invite link works for 7 days and shows your name and picture to whoever opens it. When you ask a friend to compare, or say yes to one who asks, your device sends totals it worked out (flights, distance, hours, airports, countries and longest flight) and the names of the countries, never the flights themselves. Neither of you sees the other's until both have said yes. Those totals are deleted when you stop comparing with everyone.	好友是互相关注的人。你的邀请链接 7 天内有效，打开它的人会看到你的名字和头像。当你请好友比较，或同意好友的请求时，你的设备会发送它算出的总数（航班数、距离、小时、机场、国家和最长航班）以及国家名称，从不发送航班本身。在双方都同意之前，谁也看不到对方的数据。当你停止与所有人比较时，这些总数会被删除。
 Friends need a Keepsky server. Add its address in Settings.	好友功能需要 Keepsky 服务器。请在“设置”中添加其地址。
 Friends' flights	好友的航班
 From	出发地
 From 4 hours before you leave until you have landed	从出发前 4 小时到降落为止
 From another app or a spreadsheet	来自其他应用或电子表格
 From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	来自各机场的官方预报（TAF）。条上的标记是您的时间。预报可能变化，请临近出行时再查看。
+From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest.	来自 Aviation Weather Center（aviationweather.gov）。预报会变化，很多颠簸也不会被报告，最新情况以机组为准。
 From your airport	来自你的机场
 From your flights	来自你的航班
 From your ticket	照机票填写
@@ -681,6 +741,8 @@ Full flight replays	完整的航班回放
 Gate	登机口
 Gate %@	登机口 %@
 Gate %@ assigned	已分配登机口 %@
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the airport.	OpenStreetMap 上没有%@号登机口，因此步行距离从机场中部算起。
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the terminal.	OpenStreetMap 上没有%@号登机口，因此步行距离从航站楼中部算起。
 Gate %@ → %@	登机口 %@ → %@
 Gate %@. Departs %@.	登机口%@。%@出发。
 Gate Hopper	登机口旅人
@@ -690,8 +752,10 @@ Gate changes near departure, boarding, big delays, cancellations and diversions.
 Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	列表中每个航班的登机口变更、延误、取消和降落。你可以在单个航班的页面上减少它的提醒。
 Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	登机口变更、延误、状态和提醒在手机设置中各有声音和音量，并可在那里逐项关闭。
 Gate closed	登机口已关闭
+Gate not published yet	登机口尚未公布
 Gate, countdown and changes until you land.	直到降落前的登机口、倒计时和变更。
 Gates	登机口
+Gates and places inside airports, Open Database License	机场内的登机口和场所，Open Database License
 Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	在你前往机场的途中，登机口和时间可能会变。即使应用已关闭，Keepsky 也会持续检查并通知你。
 Get ready to set off at %@ for %@.	准备在 %1$@ 出发，搭乘 %2$@。
 Globe	地球仪
@@ -713,10 +777,13 @@ Gusts to %@ kt	阵风达 %@ kt
 Haneda at night never gets old.	夜晚的羽田永远看不腻。
 Have a code from another device?	有另一台设备的代码？
 Have a friend's code?	有好友的代码？
+Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff.	危险天气预报只覆盖未来几小时。此卡片会在起飞前约 12 小时开始显示。
 Haze or mist	霾或轻雾
 Heading to %@ instead	改飞%@
 Heading to %@, not %@	飞往 %@，不是 %@
 Heavy rain	大雨
+Heavy rain in %@	%@有大雨
+Heavy snow in %@	%@有大雪
 Held for review	等待审核
 Hide	隐藏
 Hide QR code	隐藏二维码
@@ -739,9 +806,15 @@ I have a connecting flight	我要转机
 I understand that all of this is deleted	我了解以上内容都会被删除
 I was on the one after this. Same view!	我坐的是下一班。一样的风景！
 I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	我在用 Keepsky 跟踪我的航班。把你的航班发给我，我也会一起关注。
+If the flight moves by 15 minutes or more, the alarm moves with it.	如果航班变动15分钟或以上，闹钟会随之调整。
+If this policy changes, the online copy is updated, and significant changes are mentioned in the app's release notes.	如果本政策有变更，在线版本会随之更新，重要变更会在 App 的版本说明中提及。
+If you buy Premium, Google Play handles the payment. Keepsky never sees your card. The server gets the purchase's number from Google Play, to check it and to open Premium on your linked devices.	如果您购买 Premium，付款由 Google Play 处理，Keepsky 绝不会看到您的银行卡。服务器会收到 Google Play 的购买编号，用于核实并在您关联的设备上开通 Premium。
 Ignored an update that didn't add up: %@. Kept the previous times.	已忽略一条不合理的更新：%@。保留了之前的时间。
 Import flights	导入航班
 Import past flights (CSV)	导入过去的航班（CSV）
+In Terminal %@	在%@号航站楼
+In about %@	约 %@ 后
+In short	简而言之
 In the air	空中
 In the air now	正在飞行
 In the air, lands %@	空中，%@降落
@@ -749,6 +822,7 @@ India (DGCA)	印度（DGCA）
 Inside a polar circle	进入极圈
 International buffer	国际缓冲
 Invite a friend	邀请好友
+It can't ring yet: your phone has to allow alarms from Keepsky.	目前还不能响铃：您的手机需要允许 Keepsky 设置闹钟。
 It comes from the internet. Check your connection, then try again.	天空来自互联网。请检查网络连接，然后重试。
 It follows this flight, and gets a stamp when you land.	它会随航班更新，落地后盖上印章。
 It goes for everyone, and can't be brought back.	所有人都将看不到它，且无法恢复。
@@ -779,6 +853,8 @@ Keep caffeine to the local morning and drink water through the flight.	咖啡因
 Keep editing	继续编辑
 Keep writing	继续编辑
 Keep your booking code ready, and keep receipts for food and a hotel.	请备好预订代码，并保留餐饮和酒店的收据。
+Keeping and deleting data	数据保留与删除
+Keeping data safe	数据安全
 Keepsake pass	纪念票
 Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	%1$@ 纪念票，%2$@ 至 %3$@。%4$@ 出发，%5$@ 到达。
 Keepsky Premium	Keepsky Premium
@@ -787,10 +863,14 @@ Keepsky can't look flights up right now. You can enter the times from your ticke
 Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky无法查看您的日历。您可以在手机设置的“权限”中允许。
 Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	在你允许通知之前，Keepsky 无法就延误、登机口变更或登机向你发出提醒。
 Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky 无法连接航班数据服务。请检查网络连接后重试。
+Keepsky doesn't know this airport.	Keepsky 不认识这个机场。
+Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepsky 没有广告、分析、跟踪，也无需登录。你的航班保存在你的设备上。App 会连接公共天气服务来显示实时数据，并连接 Keepsky 服务器来查询航班以及用于同步、实时页面和航班动态。
 Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky 本月的航班查询次数已用完，将于 %@ 恢复。在此之前，请输入机票上的时间。
+Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepsky 不适合 13 岁以下的儿童使用，13 岁以下的任何人都不得使用航班动态。如果你认为有儿童在动态中发帖，请写信到下方地址，该账号将被删除。
 Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky 与任何航空公司或数据提供方均无关联。重要事项请以航空公司的信息为准。
 Keepsky print	Keepsky 印记
 Keepsky print number %@: %@, %@ to %@, %@.	Keepsky 印记第 %1$@ 号：%2$@，%3$@ 至 %4$@，%5$@。
+Keepsky privacy question	Keepsky 隐私问题
 Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky可读取10 MB以内的文本、图片、PDF、CSV和日历文件。有密码的PDF需用其他应用打开，再复制文字粘贴到这里。
 Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky 会发送一份较小的副本，不含拍摄位置和相机信息。
 Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	每次刷新后航班有变化时，Keepsky 都会把它发送到页面。两次更新之间，页面会按最后的速度推进飞机位置，并标为估计。
@@ -811,7 +891,10 @@ Lands %@	%@降落
 Lands %@. Gate to gate %@.	%@降落。登机口到登机口 %@。
 Lands at %@	%@降落
 Lands in	距降落
+Last changed %@ (%@)	最后变更 %@（%@）
 Last checked %@	最后检查 %@
+Last confirmed %@ (%@)	最后确认 %@（%@）
+Last fix %@	最后定位 %@
 Last sent	上次发送
 Last synced %@	上次同步:%@
 Last updated %@ ago, may be out of date	%@前更新，可能已过时
@@ -826,13 +909,19 @@ Leave the aircraft	离开飞机
 Leaves	出发
 Leaves %@	%@ 出发（预计）
 Leaves the gate	离开登机口
+Leaving from %@	从%@出发
 Left an hour or more late.	晚点一小时或更久起飞。
 Left late at night and flew more than 4 hours.	深夜出发，飞行超过 4 小时。
 Left side, heading east.	左侧，向东飞。
 Left the gate	已推出登机口
+Level %@	%@层
 Level %@ of %@	等级 %1$@ / %2$@
 Levels	等级
 Light	浅色
+Light icing	轻度积冰
+Light rain in %@	%@有小雨
+Light snow in %@	%@有小雪
+Light turbulence	轻度颠簸
 Like	点赞
 Liked	已点赞
 Likely delay of about %@ min before the airline says so	在航空公司通报之前，预计可能延误约 %@ 分钟
@@ -858,19 +947,23 @@ Loading the forecast…	正在加载预报…
 Loading the sky	正在加载天空
 Loading weather…	正在加载天气…
 Loading your friends	正在加载好友
+Local time	当地时间
 Long Hauler	长途飞行家
 Long Way Round	远行者
 Long haul	远程
+Long layovers	长时间中转
 Longest flight	最长航班
 Look at what %@ asks	查看 %@ 的请求
 Look in your calendar	在日历中查找
 Look it up instead	改为查询
 Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	在地图应用中查询去%@的路线，并填写所需时间。Keepsky 会算出何时出发，并在起飞前为机场预留%@。
 Look##open	查看
+Looking up %@ on OpenStreetMap…	正在 OpenStreetMap 上查找%@…
 Looks up %@ flight for live times.	将查询 %@ 个航班的实时时间。
 Looks up %@ flights for live times.	将查询 %@ 个航班的实时时间。
 Lounge	贵宾厅
 Lounge or food	贵宾厅或用餐
+Lounges	休息室
 Low cloud	低云
 Low cloud or poor visibility	低云或能见度差
 Low confidence	置信度低
@@ -896,6 +989,8 @@ Miles instead of kilometres	使用英里而非公里
 Minimum %@ min	最少 %@ 分钟
 Minor weather impact	天气影响较小
 Mixed weather	天气多变
+Moderate icing	中度积冰
+Moderate turbulence	中度颠簸
 Monthly	按月
 Monthly plan.	按月方案。
 Months	月份
@@ -915,7 +1010,9 @@ Moves on to the one after it by itself	自动切换到下一个航班
 My bag didn't arrive	我的行李没有到
 My flights	我的航班
 My next flight	我的下一个航班
+Name	名称
 Names can be up to %@ characters.	名称最多 %@ 个字符。
+Near %@	%@ 附近
 Neither of you sees the other's totals any more. You stay connected.	你们将不再看到对方的总计。你们仍是好友。
 Never shared	绝不分享
 New	新
@@ -936,6 +1033,8 @@ Night arrival into Haneda. The whole bay lit up.	夜间抵达羽田，整个海�
 Night arrivals and city lights.	夜间抵达与城市灯火。
 Night departure. One last look at the bay.	夜间出发，再看一眼海湾。
 No activity yet	还没有动态
+No airport matches “%@”.	没有与“%@”匹配的机场。
+No airports yet	暂无机场
 No alerts	无提醒
 No cash compensation, because the cancellation was announced at least 24 hours ahead.	由于取消至少提前24小时通知，因此没有现金赔偿。
 No change	无变化
@@ -955,7 +1054,10 @@ No flights this year yet.	今年还没有航班。
 No flights yet	还没有航班
 No followers yet.	还没有粉丝。
 No forecast for %@ right now.	目前没有%@的预报。
+No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	没有预报的危险区域或近期飞行员报告穿过你的计划航线。这并不保证飞行平稳。
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	照片中没有找到好友代码。请将手机靠近，让代码占满画面，或直接输入字母。
 No friends' flights yet	暂无好友的航班
+No ground stops or delay programs right now	目前没有地面停止或延误计划
 No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	禁止仇恨、骚扰、威胁、裸露、暴力或垃圾信息，也不得发布他人的个人信息、登机牌或订座编号。
 No map: an airport's location is unknown	无地图：机场位置未知
 No nonstop flight from %@ to %@ leaves before yours now does.	从%1$@到%2$@没有比你的航班现在更早出发的直飞航班。
@@ -963,7 +1065,10 @@ No other nonstop flights from %@ to %@ in the next %@ hours.	未来%3$@小时内
 No posts yet	还没有帖子
 No posts yet.	还没有帖子。
 No prints yet	还没有印记
+No report yet	暂无报告
 No source has reported on this airport yet. That is not the same as running normally.	目前还没有任何来源报告该机场的情况。这并不等同于运行正常。
+No source has reported this yet.	尚无来源报告此项。
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	照片中没有找到同步密钥。请将手机靠近，让代码占满画面，或粘贴密钥。
 No thanks	不用了
 No trip coming up	没有即将到来的行程
 No upcoming flights	没有即将出发的航班
@@ -991,6 +1096,7 @@ Not synced yet	尚未同步
 Notes	备注
 Nothing for you yet	暂时还没有推荐
 Nothing in the forecast that usually slows flights.	预报中没有通常会拖慢航班的情况。
+Nothing leaves in the next %@ hours.	未来%@小时内没有出发航班。
 Nothing on your routes yet	你的航线上还没有内容
 Nothing shared yet.	尚未共享任何内容。
 Nothing to count yet	暂时没有可统计的内容
@@ -1010,7 +1116,9 @@ On the device that already has your feed account, open Settings, then Feed accou
 On the other device: Settings, Feed account, Devices, then type it in.	在另一台设备上：打开“设置”“动态账号”“设备”，然后输入。
 On this account	此账号的设备
 On time	准点
+On your device	在你的设备上
 On your lock screen	锁定屏幕
+On your route now	现在就在你的航线上
 Once a flight %@ shared with you has landed, you can compare it with your own here.	%@与你共享的航班降落后，你可以在这里将它与你自己的航班进行对比。
 Once around the Earth	绕地球一圈
 Once flight lookups are on, Keepsky can look through %@'s departures for you.	航班查询开启后，Keepsky 可以为你查看%@的出发航班。
@@ -1026,15 +1134,19 @@ Only urgent changes	仅紧急变更
 Only when they land	仅在降落时
 Only you can see this post until it's checked.	审核完成前只有你能看到这条帖子。
 Open	打开
+Open 24 hours	24 小时营业
 Open AeroDataBox	打开 AeroDataBox
 Open Google Play	打开 Google Play
 Open a file or picture	打开文件或图片
+Open an airport and tap the star to keep it here.	打开一个机场并点按星标，即可保存在这里。
 Open another file	打开其他文件
 Open flight	打开航班
+Open in maps	在地图中打开
 Open terminal map	打开航站楼地图
 Open the post	打开帖子
 Open the profile	打开个人资料
 Open. Outside: %@	已打开。窗外：%@
+OpenStreetMap has no lounges, food or other places mapped near the gates at %@ yet.	OpenStreetMap 上尚未标出%@登机口附近的休息室、餐饮或其他地点。
 Opened your link	打开了你的链接
 Opens the next flight	打开下一个航班
 Operated as %@	以%@执飞
@@ -1065,6 +1177,10 @@ People this account follows show here.	此账号关注的人会显示在这里�
 People to follow	推荐关注
 People who follow this account show here.	关注此账号的人会显示在这里。
 People whose flights you follow	你关注其航班的人
+Personal	个人
+Pharmacies	药店
+Pharmacy	药店
+Phone charging	手机充电
 Photo	照片
 Photo from %@	%@ 的照片
 Photograph a boarding pass	拍摄登机牌
@@ -1078,14 +1194,20 @@ Pick another date	选择其他日期
 Pick your name	选择你的名字
 Picking them up	接人
 Pictures of the Earth by day and its lights at night	白天的地球与夜间灯光的图像
+Pilot forecast	飞行员预报
+Pilot reports come mainly from the US and the North Atlantic, so this route has none to check.	飞行员报告主要来自美国和北大西洋，因此这条航线没有可查的报告。
+Pilot warning	飞行员警告
 Places	地点
+Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	场所 © OpenStreetMap 贡献者。步行时间为 Keepsky 自行估算。
 Plane %@ min late	飞机晚点 %@ 分钟
 Plane spotter at Changi on weekends.	周末在樟宜拍飞机。
+Planes by registration	按注册号统计的飞机
 Play	播放
 Please take me to this address by taxi.	请送我到这个地址。
 Polar	极地
 Polar Route	极地航线
 Popular on the feed	动态热门
+Position	位置
 Post	发布
 Post a photo	发布照片
 Post deleted.	帖子已删除。
@@ -1101,6 +1223,7 @@ Posts from %@	从 %@ 发帖
 Posts from people who flew the routes in your Passport show here.	飞过你护照中航线的人的帖子会显示在这里。
 Posts from your airport	从你的机场发帖
 Posts you've seen before show here once they've loaded. Connect to see what's new.	看过的帖子加载后会显示在这里。联网后可查看新内容。
+Prayer or quiet room	祈祷室或安静室
 Premium	Premium
 Premium economy	超级经济舱
 Premium is on	Premium 已开启
@@ -1114,18 +1237,26 @@ Preparing the photo…	正在准备照片…
 Previous card	上一张卡片
 Previous month	上个月
 Privacy	隐私
+Privacy policy	隐私政策
 Privacy, data sources and version	隐私、数据来源和版本
 Private profile	私密资料
 Private##profile	私密
 Profile	个人资料
 Public holidays	公共假日
+Public services the app contacts	App 连接的公共服务
 Punctuality	准点率
+Put it back as it was	恢复原样
 QR code	二维码
 QR code of the live page link	实时页面链接的二维码
 QR code of your sync key	你的同步密钥二维码
+Questions and deletion requests go to the developer at this address.	如有疑问或删除请求，请发送至开发者的这个地址。
+Quiet rooms	安静室
 Rain	雨
+Rain in %@	%@有雨
 Reach the gate 10 minutes or more ahead of schedule.	比计划提前10分钟或更多到达登机口。
 Read on this phone only. Nothing is added until you tap Add.	仅在这部手机上读取。点“添加”之前不会添加任何内容。
+Read the policy online	在线阅读本政策
+Read the privacy policy	阅读隐私政策
 Reading the text on this device	正在此设备上读取文本
 Reason: %@	原因：%@
 Red-eye	红眼航班
@@ -1155,6 +1286,8 @@ Reported by %@	来自 %@
 Restore a purchase	恢复购买
 Ride from %@	从 %@ 叫车
 Ride to %@	叫车去 %@
+Right now	现在
+Rings before an early flight, for the alarms you set.	在早班航班前响铃，仅限您设置的闹钟。
 Risky	有风险
 Risky connection	有风险的转机
 Routes	航线
@@ -1179,7 +1312,8 @@ Saved. It holds your seats and notes too, so keep it to yourself.	已存储。�
 Say it in %@	用%@说
 Say something about the flight	说说这次航班
 Say something nice.	说点好听的吧。
-Scan it from Keepsky on an iPhone, or copy the key and paste it on the other device.	在 iPhone 上用 Keepsky 扫描，或拷贝密钥并粘贴到另一台设备上。
+Scan QR code	扫描二维码
+Scan it from Keepsky on your other device, or copy the key and paste it there.	在另一台设备的 Keepsky 中扫描它，或复制密钥并粘贴到那里。
 Scan with a phone camera, or type	用手机相机扫描，或直接输入
 Scheduled	计划
 Scheduled time moved by more than 36 h, likely a different day's flight	计划时间偏移超过 36 小时，可能是另一天的航班
@@ -1202,6 +1336,7 @@ See %@'s profile	查看 %@ 的个人资料
 See Premium	查看 Premium
 See a delay coming	提前预知延误
 See everyone's posts	查看所有人的帖子
+See everything near your gate	查看登机口附近的所有场所
 See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	将你的距离、航班、国家和机场与好友并排查看。好友同意时不需要 Premium。
 Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	于出发前%@天发现。新时刻与预订时刻相近，无需赔偿。
 Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	出发前 %@ 天发现。提前 14 天或以上通知的，不需赔偿。
@@ -1224,32 +1359,40 @@ Server address	服务器地址
 Set an alarm	设置闹钟
 Set up	设置
 Settings	设置
+Severe icing	严重积冰
+Severe turbulence	强烈颠簸
 Share	分享
 Share a claim summary	分享索赔摘要
 Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	从航班自己的页面共享航班。链接只包含航班和时间，绝不包含你的座位或预订编号。没有该 App 的人也能在信息中看到可读的状态。
 Share card	分享卡片
 Share flight	分享航班
+Share it, choose its alerts or delete it.	可以分享、选择提醒或删除。
 Share link	分享链接
 Share live page	分享实时页面
 Share my totals	分享我的总计
 Share picture	分享图片
+Share sticker	分享贴纸
+Share trip	分享行程
 Share year card	分享年度卡片
 Share your flights	分享你的航班
 Shared air time	共同飞行时间
 Shared by %@	由%@分享
 Shared link	共享链接
 Sharing	共享
+Sharing and selling	共享与出售
 Sharing your flights between your own devices needs a Keepsky server, and none is set up in this app. Your flights are kept on this phone.	在你自己的设备之间共享航班需要 Keepsky 服务器，而此 App 中尚未设置。你的航班保存在此手机上。
 Sheet	面板
 Short hop, long sunset.	航程很短，日落很长。
 Show a code	显示代码
 Show all %@	显示全部 %@ 项
+Show departures	显示出发航班
 Show every post	显示所有帖子
 Show flight	查看航班
 Show less	显示更少
 Show map	显示地图
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	请求改签时，可以把其中一班给航空公司看。这里不显示余座，请向他们确认。
 Show the map	显示地图
+Show the weather on the map	在地图上显示天气
 Show the whole caption	显示全部文字
 Show the whole route	显示整条航线
 Show the window	显示舷窗
@@ -1261,18 +1404,25 @@ Shows the phrase full screen	全屏显示这句话
 Side by side	并排对比
 Skip	跳过
 Sky	天空
+Snooze 10 min	10分钟后再响
 Snow	雪
+Snow in %@	%@有雪
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	一路到伦敦，阿尔卑斯山都覆着雪。我们冒雨离开罗马，起飞几分钟后穿出云层，接着便是一座又一座山：右侧远处是多洛米蒂，勃朗峰几乎就在脚下，然后是映着最后一抹光的湖泊。机长还专门广播提醒大家，我很喜欢这样。如果你冬天飞这条航线，请坐右侧，相机别放太远。
 Snow or freezing precipitation (de-icing likely)	降雪或冻结性降水（可能需要除冰）
 Snow or ice (de-icing)	降雪或结冰（除冰）
 Some low cloud	有些低云
+Some of the lists couldn't be loaded this time.	这次有部分列表未能加载。
 Someone	有人
 Something else	其他
 Something went wrong getting flight data. Try again in a few minutes.	获取航班数据时出错。请过几分钟再试。
+Soon after takeoff	起飞后不久
+Source: %@	来源：%@
 Spam or a scam	垃圾信息或诈骗
 Speak up	及时举报
+Split here	在此拆分
 Stamped on arrival. Yours to keep or share.	抵达时已盖章，可保存或分享。
 Standard	标准
+Star %@	为 %@ 加星标
 Starting a comparison is part of Keepsky Premium.	发起比较是 Keepsky Premium 的功能。
 Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	从出发前 4 小时开始，到降落后 15 分钟结束。你可以在倒计时上或航班页面中为单个航班隐藏它。
 Statistics	统计
@@ -1281,6 +1431,8 @@ Stay with the crew's instructions. The airline arranges how you get to %@.	请�
 Stays as it is	保持不变
 Stays on this phone. Never shared or posted.	仅保存在这部手机上。绝不分享或发布。
 Stays on your own devices. Never shared or posted.	只保留在你自己的设备上，绝不共享或发布。
+Sticker	贴纸
+Stop	停止
 Stop comparing	停止比较
 Stop comparing with %@?	停止和 %@ 比较？
 Stop sharing	停止分享
@@ -1312,11 +1464,14 @@ Sunset flight	日落航班
 Sync key	同步密钥
 Sync now	立即同步
 Syncing…	正在同步…
+Take a picture of the QR code on your other device, or copy its key and paste it here.	拍下另一台设备上的二维码，或复制其密钥并粘贴到这里。
 Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	乘坐红眼航班：当地时间晚上9点至凌晨3点之间出发，空中飞行超过4小时。
 Take flights. Every landing counts.	坐飞机吧。每次落地都算数。
 Take it back	撤回
 Take it back?	撤回？
 Take off or land in different countries.	在不同的国家起飞或降落。
+Take the star off %@	取消 %@ 的星标
+Take the weather off the map	从地图上移除天气
 Takeoff	起飞
 Takeoff in	距起飞
 Takes off	起飞
@@ -1362,8 +1517,11 @@ That text can't be posted.	这段文字无法发布。
 That's %@ times around the Earth	相当于绕地球 %@ 圈
 That's %@% of the way around the Earth	相当于绕地球一圈的 %@%
 That's your own code. Send it to a friend.	这是你自己的代码。请发给好友。
+The FAA didn't answer. That is not the same as no delays.	FAA 没有回应。这并不表示没有延误。
+The Keepsky server	Keepsky 服务器
 The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	地址只保存在本机，并按您输入的内容显示。短语由计算机翻译。
 The airline already shows %@ min late.	航空公司已显示延误 %@ 分钟。
+The airports on your flights appear here, along with any you star. Search for one to start.	你航班涉及的机场以及你加星标的机场会显示在这里。先搜索一个机场吧。
 The best posts from the last few days show here, with more from people and places you follow and fly.	这里显示最近几天最热门的帖子，你关注的人和你常飞的地方会更多。
 The card shows only the months and year of your flights.	卡片仅显示你航班的月份和年份。
 The card shows the first and last day you flew.	卡片会显示你首次和最后一次飞行的日期。
@@ -1373,12 +1531,12 @@ The date is missing. Add this one by hand.	缺少日期。请手动添加。
 The departure time is missing. Type it from your booking.	缺少出发时间。请按预订信息输入。
 The earlier flights of the plane coming for you, and whether it's losing time.	来接你的那架飞机之前的航班，以及它是否正在晚点。
 The feed is people's own flights. A few rules keep it that way.	动态里都是大家自己的航班。几条规则让它保持这样。
-The feed is separate, on a Keepsky server. It gets your profile, what you post and who you follow, never your seat, booking code or notes.	动态独立运行在 Keepsky 服务器上。它会收到你的个人资料、发布的内容和你关注的人，绝不会收到座位、预订代码或备注。
 The feed is turned off	动态已关闭
 The feed needs a Keepsky server. Add its address in Settings.	动态需要 Keepsky 服务器。请在“设置”中添加其地址。
 The feed's server is having trouble. Try again in a few minutes.	动态服务器出现问题，请几分钟后再试。
 The feed, linked devices and Premium live on a Keepsky server. Leave this alone unless someone gave you an address for another one.	动态、关联设备和 Premium 都在 Keepsky 服务器上。除非有人给了你另一台服务器的地址，否则请勿更改。
 The file needs From and To columns.	文件需要包含 From 和 To 列。
+The flight feed is public to everyone on the same server. The server keeps your display name and a random account ID (no email, phone number or password), the bio, home airport and picture you add to your profile, your posts with their photo, caption and flight, and your comments, likes, follows, blocks and reports. Photos are re-encoded on your device first, which removes their camera details and where they were taken. Your seat, booking code and notes are never sent.	航班动态对同一服务器上的所有人公开。服务器会保存你的显示名称和随机账号 ID（没有邮箱、电话号码或密码）、你在个人资料中添加的简介、常驻机场和头像、你的帖子（照片、说明和航班），以及你的评论、点赞、关注、屏蔽和举报。照片会先在你的设备上重新编码，去除相机信息和拍摄地点。你的座位、预订代码和备注从不发送。
 The flight feed isn't turned on.	航班动态尚未开启。
 The flight is encrypted on this device. The server stores only ciphertext; the key is part of the link.	航班在此设备上加密。服务器只存储密文；密钥是链接的一部分。
 The flight number is missing. Add this one by hand.	缺少航班号。请手动添加。
@@ -1391,15 +1549,19 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	这条航线左侧更好看。
 The link to every other device on this account	与此账号其他所有设备的关联
 The names of countries you've both flown to	你们都飞过的国家名称
+The new icon can take a moment to show. If Keepsky stood on your home screen, you may have to put it there again.	新图标可能需要片刻才会显示。如果 Keepsky 原本在主屏幕上，您可能需要重新添加。
+The next 30 hours	未来30小时
 The one this widget followed is gone from your list.	此小组件关注的航班已不在你的列表中。
 The one you're using	你正在使用的设备
 The ones you keep going back to.	你一飞再飞的那些航线。
 The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.	页面会在地图上显示航线、状态、登机口、延误和降落时间，并自动更新。只要位置已知，就会显示飞机。
 The page updates when Keepsky refreshes and ends 6 hours after landing. Seat, booking code and notes are never included.	页面会随 Keepsky 刷新而更新，并在降落 6 小时后结束。座位、预订编号和备注永不包含在内。
+The phone was off then.	当时手机处于关机状态。
 The photo and words here aren't saved.	这里的照片和文字不会保存。
 The photo, likes and comments go too.	照片、点赞和评论也会一并删除。
 The picture couldn't be made. Try again.	无法生成图片。请重试。
 The picture couldn't be saved. Try again, or share it.	无法存储图片。请重试或直接分享。
+The picture has no background, so it can lie on a photo or a story.	图片没有背景，可以放在照片或快拍上。
 The planned route	计划航线
 The same flights on your iPhone, tablet and this phone	在你的 iPhone、平板电脑和此手机上显示相同的航班
 The server answered %@ (%@).	服务器返回 %1$@(%2$@)。
@@ -1419,6 +1581,7 @@ The sun set during the flight.	飞行途中太阳落下。
 The sun stays mostly ahead of or behind the plane	太阳大多在飞机前方或后方
 The times you typed on a flight's page.	你在航班页面填写的时间。
 The typeface for codes and times, SIL Open Font License	代码和时间所用字体，SIL Open Font License
+The way to the airport is a guess of %@ until you type yours above.	在您于上方输入之前，前往机场的时间按%@估算。
 The weather where you land, CC BY 4.0	降落地的天气，CC BY 4.0
 The words are %@ characters too long.	文字超出 %@ 个字符。
 Their followers, routes and travel counts show only to people they follow. Their posts are public.	其粉丝、航线和旅行统计只对其关注的人可见。其帖子是公开的。
@@ -1470,6 +1633,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	此服务器还不能创建实时页面，需要更新。
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	此订阅属于另一个 Keepsky 账号。点“恢复”可将其转移到当前账号。
 This week	本周
+Thunderstorm in %@	%@有雷暴
 Thunderstorms	雷暴
 Tight	紧张
 Tight connection	紧张转机
@@ -1477,6 +1641,7 @@ Tight: %@ to change planes in %@	紧张：在%2$@转机只有%1$@
 Time	时间
 Time Traveller	时间旅行者
 Time lost to delays	因延误损失的时间
+Time to get up. Leave at %@.	该起床了。%@出发。
 Time to leave	该出发的时间
 Time to leave for %@	该出发前往%@了
 Timekeeping	守时
@@ -1486,7 +1651,10 @@ Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone
 Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	机组小贴士：如果你的转机时间不到一小时，请在降落前告诉我们。我们通常可以让你先下机，登机口工作人员一般也已经知道了。\n\n还有，多喝水。比你以为的还要多。
 To	到达地
 To come	待公布
+To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	为保障动态安全，新帖子可能会被自动检查是否含有垃圾信息和冒犯性词语，被举报的帖子由开发者审核，一个可选的辅助程序可能会在租用的云服务器上为新照片生成缩略图。为防止滥用，服务器会按 IP 地址和设备密钥统计请求次数，这些计数保留约 2 天。服务器托管在 Cloudflare 上。
 To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	查询航班时，Keepsky 会把航班号和日期、机场代码或飞机注册号发送到自己的服务器，并附上仅为此生成的随机密钥。服务器再向 AeroDataBox 查询，后者不会知道是谁在查询。
+To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	为查询或关注航班，App 会把航班号和日期、机场代码或飞机注册号发送给 Keepsky 服务器，并附上仅用于此目的的随机密钥。服务器会向 AeroDataBox 查询，对方不知道是谁在查询。服务器最多保留答案 7 天，供查询相同内容的其他人使用，不记录是谁查询的。它会统计每个密钥和 IP 地址的查询量：每日计数约 2 天后删除，每月计数在月底删除。
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays.	为显示实时数据，Keepsky 会从你的设备直接连接以下服务：NOAA 和 FAA（天气和美国延误）；Open-Meteo（降落时的天气）；OpenStreetMap 服务器（登机口和机场内地点）；以及 Nager.Date（公共假日）。
 To the Moon and back	往返月球
 Today	今天
 Today's trip	今日行程
@@ -1500,31 +1668,39 @@ Top airports	最常去的机场
 Top route	最热门航线
 Top routes	热门航线
 Total at the airport	机场总用时
+Touch and hold a flight	长按航班
 Track it in Keepsky: 	在 Keepsky 中跟踪：
 Tracked with Keepsky	通过 Keepsky 跟踪
+Train or walkway to gate %@	乘捷运或自动步道前往%@号登机口
 Transfer security screening	中转安检
+Travel reason	出行目的
 Travel to %@ (%@) and check in again	前往%@（%@）并重新值机
 Trending	热门
+Trip	行程
 Trip helpers	行程助手
 Trip planning	行程规划
+Trip to %@	%@之旅
 Trips you have coming up	你即将进行的行程
 Try a sample trip	试试示例行程
 Try again	重试
 Try again in %@ min	%@ 分钟后重试
 Try another photo	换一张照片
 Try “longest flight this year” or “to Tokyo”	试试“longest flight this year”或“to Tokyo”
+Turbulence and hazards	颠簸与天气危险
 Turn left	向左转
 Turn off	关闭
 Turn off sample trips	关闭示例行程
 Turn on	开启
 Turn on alerts	打开提醒
 Turn right	向右转
+Turn the alarm off	关闭闹钟
 Twilight	暮光
 Type a number of minutes, such as 45.	请输入分钟数，例如 45。
 Type both times as printed. Each is local to its airport.	请按印刷内容输入两个时间。均为各自机场的当地时间。
 Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	输入机票上的航班，Keepsky 会按这些时间倒计时并提醒你。
 Typed your code	输入了你的代码
 UK rules (UK261)	英国规则（UK261）
+US air traffic control (FAA)	美国空中交通管制（FAA）
 US refund rules (DOT)	美国退款规则（DOT）
 US rules don't require cash compensation for delays.	美国规则不要求对延误进行现金赔偿。
 Ultra long haul	超远程
@@ -1538,6 +1714,7 @@ Unknown airport	未知机场
 Unlock your phone to see it.	解锁手机即可查看。
 Unnamed device	未命名设备
 Unsafe or private information	不安全或隐私信息
+Up to %@ ft	最高 %@ ft
 Up to %@%@ compensation	最高%1$@%2$@赔偿
 Up to ₹%@ compensation	最高₹%@赔偿
 Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	也可在另一部手机或平板上使用 %@。航班保留在各自设备上，只共享动态。
@@ -1547,11 +1724,15 @@ Use this account on another phone or tablet	在另一部手机或平板上使用
 Use your other device's account	使用你另一台设备上的账号
 Usual time	通常时间
 Version %@	版本 %@
+Volcanic ash	火山灰
 Wait 2 hours or more between two flights at the same airport.	在同一机场的两个航班之间等待2小时或更久。
 Waiting for %@ to say yes	等待 %@ 同意
 Waiting for your payment	正在等待你的付款
 Waiting to post	等待发布
 Waiting to post · offline	等待发布 · 离线
+Wake me at %@	%@叫醒我
+Wake-up alarm	叫醒闹钟
+Wake-up moved to %@	叫醒闹钟已改到%@
 Walk to gate	步行前往登机口
 Walk to gate %@	步行前往登机口%@
 Walk to the gate	步行前往登机口
@@ -1563,15 +1744,19 @@ Was %@ to %@	原定 %@ 飞往 %@
 Weather around landing	落地前后的天气
 Weather data by %@	天气数据来自%@
 Weather delays likely	可能出现天气延误
+Weather is fine	天气良好
 Weather outlook	天气展望
 Weather reports and forecasts for airports, public domain	机场天气报告和预报，公有领域
+Weather, delays and departures	天气、延误和出发航班
 Web addresses can't be posted, to keep spam out.	为防止垃圾信息，不能发布网址。
 Welcome to %@	欢迎来到%@
 West	西
 What changed	变更内容
+What leaves %@ in the next %@ hours, with gates and delays.	%@ 未来%@小时内的出发航班，含登机口和延误。
 What the page shows now	页面当前显示的内容
 What the page will show	页面将显示的内容
 What the server learns	服务器会知道什么
+What you call this trip	您给此行程起的名字
 What's wrong with this account?	这个账号有什么问题？
 What's wrong with this comment?	这条评论有什么问题？
 What's wrong with this post?	这条帖子有什么问题？
@@ -1589,9 +1774,11 @@ Where is baggage claim?	行李提取处在哪里？
 Where is the train to the city?	去市区的火车在哪里？
 Where the data comes from	数据来源
 Where the feed lives	动态所在的位置
+Where this comes from	数据来源
 Where you are now	你现在的位置
 Which flight is next?	下一个航班是哪班？
 Who you follow, who follows you and who you blocked	你关注的人、关注你的人和你屏蔽的人
+Why you fly	出行目的
 Window seat, always. Logging every flight since 2019.	永远靠窗。自 2019 年起记录每一次飞行。
 Window seat, clouds all the way across.	靠窗座位，一路都是云海。
 Window shade	舷窗遮光板
@@ -1625,6 +1812,8 @@ You can't report your own posts.	你不能举报自己的帖子。
 You follow as many people as the feed allows.	你关注的人数已达上限。
 You follow them right after.	随后就会关注对方。
 You have agreed to these rules.	你已同意这些规则。
+You have flown on %@ different planes.	您乘坐过%@架不同的飞机。
+You have flown on %@ plane so far.	到目前为止您乘坐过%@架飞机。
 You haven't blocked anyone.	你没有屏蔽任何人。
 You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	你在 %@ 年还没打开过 Keepsky，所以今年没有可比较的内容。
 You haven't posted yet	你还没有发过帖子
@@ -1657,9 +1846,12 @@ You: %@	你：%@
 You: %@. %@: %@.	你：%@。%@：%@。
 Your Keepsky server can't connect friends yet. Update it to the latest version.	你的 Keepsky 服务器尚不支持添加好友。请将其更新到最新版本。
 Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	你的 Keepsky 服务器可用，但没有开启动态。你的航班一切照常。
+Your airports	你的机场
+Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	您的日历、拍摄的登机牌、打开的文件以及分享给 Keepsky 的文字只在设备上读取，用于查找航班，不会保存或发送。Keepsky 从不请求您的位置。
 Your comment goes out right after.	随后就会发布你的评论。
 Your connection is at risk	你的转机可能赶不上
 Your data	你的数据
+Your data is never sold, shared for advertising, or used to track you across apps or websites. It is shared only with the companies that run the server for the app (Cloudflare, and Oracle Cloud if the optional helper is on), with those that carry our email if you write to us, and when the law requires it.	你的数据绝不会被出售、用于广告共享，或用于跨 App 和网站跟踪你。数据只会与为 App 运行服务器的公司共享（Cloudflare；如启用可选辅助程序，还有 Oracle Cloud）、在你写信给我们时与我们的邮件服务商共享，以及在法律要求时共享。
 Your delays, aircraft and busiest months show here after your first finished flight.	完成第一趟航班后，这里会显示你的延误、机型和最繁忙的月份。
 Your delays, on-time share, aircraft and busiest months.	你的延误、准点率、机型和最繁忙的月份。
 Your details	你的信息
@@ -1672,10 +1864,12 @@ Your first red-eye	你的第一趟红眼航班
 Your flight changed	你的航班有变更
 Your flight on the lock screen: gate, time left and progress. Makes no sound.	在锁定屏幕上显示你的航班：登机口、剩余时间和进度。不会发出声音。
 Your flight, step by step	你的航班，一步一步
+Your flights are not synced until you turn sync on in Settings. Synced flights and live pages are encrypted on your device with keys the server never has, so it can't read them.	在您于设置中开启同步之前，航班不会同步。已同步的航班和实时页面在您的设备上加密，服务器从不持有密钥，因此无法读取。
 Your flights show up here once you add them.	添加航班后会显示在这里。
 Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	你的航班会保留在此设备上,其他设备会继续同步。要重新加入,请扫描或粘贴密钥。
 Your flights, dates or seats	你的航班、日期或座位
 Your flights, passport and settings on this phone	这部手机上的航班、护照和设置
+Your flights, trips, notes, seat numbers, booking codes, hotel addresses, badges and prints stay on your device, with your settings. They leave it only for what you look up, share or sync, and the address never does. Deleting the app deletes them.	您的航班、行程、备注、座位号、预订代码、酒店地址、徽章和印记连同设置都保存在您的设备上。只有在您查询、分享或同步时才会离开设备，而地址绝不会。删除应用即会删除它们。
 Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	好友能看到你的名字和头像。需要你先同意才会添加，之后你们会在动态中互相关注。
 Your friend types this code	好友输入此代码
 Your friend's code	好友的代码
@@ -1684,7 +1878,6 @@ Your last payment didn't go through	你上次的付款未成功
 Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	你上次的付款未成功，之后仍可能被收取。请在当初开通方案的地方更新付款方式或取消。
 Your like counts right after.	随后就会计入你的点赞。
 Your likes and comments on other people's posts	你对他人帖子的点赞和评论
-Your list of flights, your seats, booking codes and notes are kept on this phone, and on your other devices if you link them with a sync key. There are no ads and no analytics.	你的航班列表、座位、预订编号和备注保存在此手机上；如果用同步密钥关联其他设备，也会保存在那些设备上。没有广告，也没有分析。
 Your longest flight's distance	你最长航班的距离
 Your map starts empty	你的地图还是空的
 Your name on shared flights	共享航班上显示的你的名字
@@ -1708,13 +1901,17 @@ Your posts show here. Start with a photo from one of your flights.	你的帖子�
 Your posts with their photos, likes and comments	你的帖子及其照片、点赞和评论
 Your print is ready	你的印记已生成
 Your profile	你的个人资料
+Your profile shows the totals and routes your posts add up to, and who follows whom. A private profile shows them only to the people you follow.	您的个人主页会显示由帖子汇总出的总计和航线，以及关注关系。私密主页仅向您关注的人显示这些内容。
 Your profile stays as it was.	你的个人资料将保持原样。
 Your purchase is safe with Google Play. Keepsky turns Premium on as soon as it reaches the server.	你的购买已安全保存在 Google Play。一旦传到服务器，Keepsky 就会开启 Premium。
 Your report is anonymous.	你的举报是匿名的。
 Your rights	你的权利
 Your routes	你的航线
+Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	动态中的“你的航线”会向服务器发送最多 40 对你飞过的机场（不含日期或航班号），以查找相关帖子。服务器不会保存它们。有了动态账号后，App 还会向服务器查询你帖子的新消息。
+Your routes, to put on a photo	您的航线，可放在照片上
 Your time to %@, in minutes	前往%@所需的时间（分钟）
 Your totals in Passport stay free. Premium adds the longer look:	护照中的总计始终免费。Premium 提供更深入的内容：
+Your wake-up alarm for %@ didn't ring	您 %@ 的闹钟没有响
 Your way to the airport	你前往机场的路程
 Your year fills in as your flights land.	随着航班陆续降落，你的一年会逐渐丰富起来。
 Your year in contrails	你这一年的航迹云
@@ -1726,11 +1923,15 @@ Zoom out	缩小
 a month	每月
 a year	每年
 above the clouds	云端之上
+airborne	空中
+and %@ more	另有 %@ 项
 ask the airline about next steps	请向航空公司询问后续安排
 averaging %@	平均%@
 boarding %@	登机 %@
 cancelled	已取消
 contact the airline to rebook	请联系航空公司改签
+countries	国家
+country	个国家
 day to go	天后出发
 days to go	天后出发
 delayed	延误
@@ -1769,4 +1970,3 @@ to %@	到%@
 under 1%	不到 1%
 upcoming	即将
 was %@	原为 %@
-“Your routes” and people to follow send the server up to 40 airport pairs you have flown, without dates or flight numbers. Linking a device sends your phone's model name.	“你的航线”和推荐关注会向服务器发送最多 40 组你飞过的机场对，不含日期或航班号。关联设备时会发送手机的型号名称。
