@@ -67,7 +67,7 @@ function disc(w: number, h: number, wide: number): Disc {
 }
 /** A picture of the Earth there, 0 to 1: it goes round without a seam. */
 function pick(m: Mips, l: number, u: number, v: number, out: Float32Array): void {
-  const w = m.w[l]!, h = m.h[l]!, d = m.data, x = (u - Math.floor(u)) * w - 0.5 + w, y = Math.max(0, Math.min(h - 1.001, v * h - 0.5)), i = x | 0, j = y | 0, f = x - i, g = y - j, a = (i % w) * 4, b = ((i + 1) % w) * 4, p = m.at[l]! + j * w * 4, q = p + w * 4, k0 = ((1 - f) * (1 - g)) / 255, k1 = (f * (1 - g)) / 255, k2 = ((1 - f) * g) / 255, k3 = (f * g) / 255;
+  const w = m.w[l]!, h = m.h[l]!, d = m.data, x = (u - Math.floor(u)) * w - 0.5 + w, y = Math.max(0, Math.min(h - 1.001, v * h - 0.5)), i = x | 0, j = y | 0, f = x - i, g = y - j, a = (i % w) * 4, b = ((i + 1) % w) * 4, p = m.at[l]! + j * w * 4, q = j + 1 < h ? p + w * 4 : p, k0 = ((1 - f) * (1 - g)) / 255, k1 = (f * (1 - g)) / 255, k2 = ((1 - f) * g) / 255, k3 = (f * g) / 255;
   for (let c = 0; c < 3; c++) out[c] = d[p + a + c]! * k0 + d[p + b + c]! * k1 + d[q + a + c]! * k2 + d[q + b + c]! * k3;
 }
 
@@ -110,7 +110,7 @@ export class Ball {
     // Only a plane whose line to the sun meets the Earth throws a shadow on it.
     const shades = planes.filter((p) => { const a = dot(p, sun); return a > 0 && Math.hypot(p[0] - a * sun[0], p[1] - a * sun[1], p[2] - a * sun[2]) < 1 + size; }), half = unit([sun[0] + eye[0] / D.far, sun[1] + eye[1] / D.far, sun[2] + eye[2] / D.far]);
     for (let i = 0; i < D.at.length; i++) {
-      const x = N[i * 3]!, y = N[i * 3 + 1]!, z = N[i * 3 + 2]!, up = x * sun[0] + y * sun[1] + z * sun[2], u = ((up + 1) * (UPS / 2)) | 0, where = D.lon[i]! + turn, l = D.level[i]!; pick(whole, l, where, D.row[i]!, c);
+      const x = N[i * 3]!, y = N[i * 3 + 1]!, z = N[i * 3 + 2]!, up = x * sun[0] + y * sun[1] + z * sun[2], u = ((up + 1) * (UPS / 2)) | 0, where = D.lon[i]! + turn, l = Math.min(whole.last, D.level[i]!); pick(whole, l, where, D.row[i]!, c);
       const R = c[0]!, G = c[1]!, B = c[2]!, day = DAY[u]!, near = 1 - day; let shade = 1;
       if (up > 0) for (const p of shades) { const a = x - p[0], b = y - p[1], d = z - p[2], e = a * sun[0] + b * sun[1] + d * sun[2]; if (e < 0) { const f = Math.sqrt((a - e * sun[0]) ** 2 + (b - e * sun[1]) ** 2 + (d - e * sun[2]) ** 2); if (f < size * 0.62) shade = Math.min(shade, 1 - (1 - smooth(size * 0.1, size * 0.62, f)) * 0.62 * smooth(0, 0.2, up)); } }
       let r = R * BRIGHT[u * 3]! * shade * day + (R * 0.1 + 0.004) * near, g = G * BRIGHT[u * 3 + 1]! * shade * day + (G * 0.135 + 0.008) * near, b = B * BRIGHT[u * 3 + 2]! * shade * day + (B * 0.22 + 0.02) * near;
