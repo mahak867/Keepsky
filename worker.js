@@ -132,8 +132,9 @@ function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), { status, headers: { ...BASE_HEADERS, ...extra } });
 }
 function errorResponse(e) {
-  const extra = e.status === 429 ? { "retry-after": String(Math.max(1, Math.ceil(e.retryAfter ?? 60))) } : {};
-  return json({ error: e.code }, e.status, extra);
+  const extra = e.status === 429 || e.retryAfter !== void 0 ? { "retry-after": String(Math.max(1, Math.ceil(e.retryAfter ?? 60))) } : {};
+  const more = e.code.startsWith("lookup_") && e.retryAfter !== void 0 ? { retryAfter: Math.ceil(e.retryAfter) } : {};
+  return json({ error: e.code, ...more }, e.status, extra);
 }
 function checkCors(req, allowSameOrigin = false) {
   if (req.method === "OPTIONS") throw new HttpError(405, "method_not_allowed");
@@ -819,8 +820,24 @@ var MASKED = /* @__PURE__ */ new Set([
   "douche",
   "douchebag",
   "jackass",
-  "dumbass"
+  "dumbass",
+  // Hindi and Tamil in Latin letters. Words that are also names or places (Randi, Lund, Punda, Sunni) stay out.
+  "chutiya",
+  "chutiye",
+  "chutiyapa",
+  "bhenchod",
+  "behenchod",
+  "madarchod",
+  "maderchod",
+  "bhosdike",
+  "bhosdiwale",
+  "thevidiya",
+  "thevdiya",
+  "thevidya",
+  "pundai",
+  "koothi"
 ]);
+var MASKED_SCRIPT = new Set(["\u091A\u0942\u0924\u093F\u092F\u093E", "\u091A\u0942\u0924\u093F\u092F\u0947", "\u092D\u0947\u0928\u091A\u094B\u0926", "\u092C\u0939\u0928\u091A\u094B\u0926", "\u092E\u093E\u0926\u0930\u091A\u094B\u0926", "\u092D\u094B\u0938\u0921\u093C\u0940\u0915\u0947", "\u092D\u094B\u0938\u0921\u093C\u0940", "\u0BA4\u0BC7\u0BB5\u0B9F\u0BBF\u0BAF\u0BBE", "\u0BA4\u0BC7\u0BB5\u0BBF\u0B9F\u0BBF\u0BAF\u0BBE", "\u0BAA\u0BC1\u0BA3\u0BCD\u0B9F\u0BC8", "\u0B95\u0BC2\u0BA4\u0BBF"].map((w) => w.normalize("NFC")));
 var BLOCKED = /* @__PURE__ */ new Set([
   "120f6e5b4ea32f65bda68452fcfaaef06b0136e1d0e4a6f60bc3771fa0936dd6",
   "08a841e996781e9e77d30a4e4420a8f501a280b00624e6d1224bf54aaff73eba",
@@ -874,7 +891,7 @@ async function checkText(text) {
   for (const w of words(text)) {
     const f = fold(w.raw);
     if (await isBlocked(f)) blocked = true;
-    if (isMasked(f)) {
+    if (isMasked(f) || MASKED_SCRIPT.has(w.raw.normalize("NFC"))) {
       out += text.slice(last, w.start) + w.raw[0] + "*".repeat(Math.max(1, [...w.raw].length - 1));
       last = w.end;
       masked++;
@@ -2961,10 +2978,10 @@ async function once(env, accountId, key, route, now, work, replay) {
   if (!key) return work(null);
   const claimed = await claim(env, accountId, key, route, now);
   if (claimed.kind === "replay") {
-    const answer = await replay(JSON.parse(claimed.result));
-    if (answer) {
-      answer.headers.set("idempotent-replayed", "true");
-      return answer;
+    const answer2 = await replay(JSON.parse(claimed.result));
+    if (answer2) {
+      answer2.headers.set("idempotent-replayed", "true");
+      return answer2;
     }
     await env.DB.prepare("UPDATE idempotency SET state = 'pending', result = NULL, created_at = ?3 WHERE account_id = ?1 AND idem_key = ?2").bind(accountId, key, now).run();
   }
@@ -5525,6 +5542,223 @@ async function handleShareRead(req, env, url, now) {
   return json({ v: 1, blob: row.blob, updatedAt: row.updated_at, expiresAt: row.expires_at * 1e3 }, 200, SHARE_HEADERS);
 }
 
+// src/lookup.ts
+var H = 3600;
+var DAY = 86400;
+var UNITS = { flights: 2, plane: 2, aircraft: 1, board: 2, history: 6 };
+var LOOKUP_LIMITS = {
+  /** Everyone together, per billing month. A little under the cheapest plan's 5,000. */
+  month: 4800,
+  /** Share of the month after which boards and past flights aren't asked for any more, in percent. */
+  browsePercent: 70,
+  /** One device key, per billing month and per day. */
+  keyMonth: 600,
+  keyDay: 200,
+  /** One network address per day: keys are free to make, addresses aren't. */
+  ipDay: 400
+};
+var SETTINGS = {
+  month: "LOOKUP_UNITS_PER_MONTH",
+  browsePercent: "LOOKUP_BROWSE_PERCENT",
+  keyMonth: "LOOKUP_UNITS_PER_KEY_MONTH",
+  keyDay: "LOOKUP_UNITS_PER_KEY_DAY",
+  ipDay: "LOOKUP_UNITS_PER_IP_DAY"
+};
+function lookupLimits(env) {
+  const vars = env, out = { ...LOOKUP_LIMITS };
+  for (const k of Object.keys(SETTINGS)) {
+    const raw = vars[SETTINGS[k]];
+    if (typeof raw === "string" && /^\d{1,7}$/.test(raw.trim())) out[k] = Number(raw.trim());
+  }
+  return out;
+}
+var lookupsOn = (env) => Boolean(env.AERODATABOX_KEY) && lookupLimits(env).month > 0;
+function shop(env, key) {
+  if (env.LOOKUP_SHOP === "apimarket") return { base: "https://prod.api.market/api/v1/aedbx/aerodatabox", headers: { "x-api-market-key": key } };
+  const host = "aerodatabox.p.rapidapi.com";
+  return { base: `https://${host}`, headers: { "X-RapidAPI-Key": key, "X-RapidAPI-Host": host } };
+}
+function billingMonth(now, resetDay = 1) {
+  const d = new Date(now * 1e3), day = Math.min(28, Math.max(1, Math.floor(resetDay) || 1));
+  const month = d.getUTCDate() >= day ? d.getUTCMonth() : d.getUTCMonth() - 1;
+  return new Date(Date.UTC(d.getUTCFullYear(), month, day)).toISOString().slice(0, 10);
+}
+function untilRenewal(now, resetDay = 1) {
+  const start = /* @__PURE__ */ new Date(`${billingMonth(now, resetDay)}T00:00:00Z`);
+  return Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, start.getUTCDate()) / 1e3 - now;
+}
+var seconds = (t) => {
+  const raw = typeof t === "string" ? t : typeof t === "object" && t !== null ? t.utc : null;
+  const ms = typeof raw === "string" ? Date.parse(raw.trim().replace(" ", "T")) : NaN;
+  return Number.isFinite(ms) ? ms / 1e3 : null;
+};
+function freshFor(dep, arr, now) {
+  const toDep = dep - now;
+  if (toDep > 14 * DAY) return 3 * DAY;
+  if (toDep > 3 * DAY) return 2 * DAY;
+  if (toDep > DAY) return 12 * H;
+  if (toDep > 6 * H) return Math.min(3 * H, toDep - 6 * H + 60);
+  if (toDep > 2 * H) return Math.min(H, toDep - 2 * H + 60);
+  if (now > arr + 2 * H) return 7 * DAY;
+  if (now > dep + H / 2 && now < arr - H) return Math.min(H / 2, arr - H - now + 60);
+  return 15 * 60;
+}
+function freshForAnswer(json2, now) {
+  const times = (Array.isArray(json2) ? json2 : [json2]).flatMap((leg) => {
+    const side = (k) => leg?.[k];
+    const best = (k) => seconds(side(k)?.revisedTime) ?? seconds(side(k)?.scheduledTime);
+    const dep = best("departure"), arr = best("arrival");
+    return dep === null ? [] : [freshFor(dep, Math.max(arr ?? 0, dep + H), now)];
+  });
+  return times.length ? Math.min(...times) : 15 * 60;
+}
+async function book(db, period, who, units, max) {
+  const row = await db.prepare(
+    `INSERT INTO lookup_units (period, who, units) SELECT ?1, ?2, ?3 WHERE ?3 <= ?4
+  ON CONFLICT (period, who) DO UPDATE SET units = lookup_units.units + excluded.units WHERE lookup_units.units + excluded.units <= ?4
+  RETURNING units`
+  ).bind(period, who, units, max).first();
+  return row !== null;
+}
+async function pay(env, now, kind, asker) {
+  const lim = lookupLimits(env), units = UNITS[kind], resetDay = Number(env.LOOKUP_RESET_DAY ?? "1");
+  const month = billingMonth(now, resetDay), day = `day:${utcDay(now)}`;
+  const own = asker ? [[month, `key:${asker.id}`, lim.keyMonth], [day, `key:${asker.id}`, lim.keyDay], [day, `ip:${asker.ip}`, lim.ipDay]] : [];
+  if (own.length) {
+    const rows = await env.DB.prepare("SELECT period, who, units FROM lookup_units WHERE (period = ?1 AND who = ?2) OR (period = ?3 AND who IN (?2, ?4))").bind(month, own[0][1], day, own[2][1]).all();
+    for (const [period, who, max] of own) {
+      const used = rows.results.find((r) => r.period === period && r.who === who)?.units ?? 0;
+      if (used + units > max) return new HttpError(403, "lookup_person_limit", period === month ? untilRenewal(now, resetDay) : DAY - now % DAY);
+    }
+  }
+  const browsing = kind === "board" || kind === "history";
+  if (!await book(env.DB, month, "all", units, browsing ? Math.floor(lim.month * lim.browsePercent / 100) : lim.month)) return new HttpError(403, "lookup_month_limit", untilRenewal(now, resetDay));
+  if (own.length) {
+    await env.DB.batch(own.map(([period, who]) => env.DB.prepare("INSERT INTO lookup_units (period, who, units) VALUES (?1, ?2, ?3) ON CONFLICT (period, who) DO UPDATE SET units = units + excluded.units").bind(period, who, units)));
+  }
+  return null;
+}
+var MAX_KEPT = 15e5;
+var CLAIM = 25;
+var pause = (ms) => new Promise((r) => setTimeout(r, ms));
+async function answer(env, ask2, now, asker, fetcher = fetch, mayAsk) {
+  const key = env.AERODATABOX_KEY;
+  if (!key) throw new HttpError(501, "lookup_off");
+  const read = () => env.DB.prepare("SELECT body, fetched_at, fresh_until FROM lookup_answers WHERE ask = ?1 AND drop_at > ?2").bind(ask2.path, now).first();
+  const give = (r, asked = false) => ({ body: r.body, fetchedAt: r.fetched_at, freshUntil: r.fresh_until, asked });
+  const kept = await read();
+  if (kept && kept.fetched_at > 0 && kept.fresh_until > now) return give(kept);
+  const older = kept && kept.fetched_at > 0 ? kept : null;
+  const mine = await env.DB.prepare(
+    "INSERT INTO lookup_answers (ask, drop_at, claim_until) VALUES (?1, ?2, ?3) ON CONFLICT (ask) DO UPDATE SET claim_until = excluded.claim_until WHERE lookup_answers.claim_until <= ?4 RETURNING ask"
+  ).bind(ask2.path, now + H, now + CLAIM, now).first();
+  if (!mine) {
+    if (older) return give(older);
+    for (let i = 0; i < 4; i++) {
+      await pause(700);
+      const r = await read();
+      if (r && r.fetched_at > 0) return give(r);
+    }
+    throw new HttpError(503, "lookup_busy");
+  }
+  const release = () => env.DB.prepare("UPDATE lookup_answers SET claim_until = 0 WHERE ask = ?1").bind(ask2.path).run();
+  const orOlder = async (e) => {
+    await release();
+    if (older) return give(older);
+    throw e;
+  };
+  if (mayAsk && !await mayAsk()) return orOlder(new HttpError(403, "lookup_month_limit"));
+  const refused = await pay(env, now, ask2.kind, asker);
+  if (refused) return orOlder(refused);
+  const s = shop(env, key);
+  const res = await fetcher(`${s.base}/${ask2.path}${ask2.query}`, { headers: s.headers, signal: AbortSignal.timeout(15e3) }).catch(() => null);
+  const known = res?.ok && res.status !== 204;
+  if (!res || !known && res.status !== 204 && res.status !== 404) {
+    await res?.body?.cancel();
+    return orOlder(new HttpError(503, "lookup_busy"));
+  }
+  let body = null, fresh = 6 * H;
+  if (known) {
+    body = (await res.text()).trim();
+    if (!/^[[{]/.test(body)) return orOlder(new HttpError(503, "lookup_busy"));
+    if (ask2.kind === "flights") {
+      try {
+        fresh = freshForAnswer(JSON.parse(body), now);
+      } catch {
+        return orOlder(new HttpError(503, "lookup_busy"));
+      }
+    } else fresh = { plane: H, aircraft: 7 * DAY, board: 20 * 60, history: 12 * H }[ask2.kind];
+  }
+  const row = { body, fetched_at: now, fresh_until: now + Math.min(fresh, 7 * DAY) };
+  if ((body?.length ?? 0) <= MAX_KEPT) {
+    const keep = ask2.kind === "board" ? 3 * H : 7 * DAY;
+    await env.DB.prepare("UPDATE lookup_answers SET body = ?2, fetched_at = ?3, fresh_until = ?4, drop_at = ?5, claim_until = 0 WHERE ask = ?1").bind(ask2.path, row.body, row.fetched_at, row.fresh_until, now + keep).run();
+  } else await release();
+  return give(row, true);
+}
+async function cleanupLookups(env, now) {
+  try {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM lookup_answers WHERE drop_at <= ?1").bind(now),
+      env.DB.prepare("DELETE FROM lookup_units WHERE period LIKE 'day:%' AND period < ?1").bind(`day:${utcDay(now - DAY)}`),
+      env.DB.prepare("DELETE FROM lookup_units WHERE period NOT LIKE 'day:%' AND period < ?1").bind(billingMonth(now, Number(env.LOOKUP_RESET_DAY ?? "1")))
+    ]);
+    return true;
+  } catch (e) {
+    console.warn("lookup clean-up skipped:", e instanceof Error ? e.message : String(e));
+    return false;
+  }
+}
+var NO_IMAGE = "?withAircraftImage=false&withLocation=true";
+var flightAsk = (number, day) => ({ kind: "flights", path: `flights/number/${number}/${day}`, query: `${NO_IMAGE}&dateLocalRole=Departure` });
+var isDay = (s, now) => {
+  const t = /^\d{4}-\d{2}-\d{2}$/.test(s) ? Date.parse(`${s}T00:00:00Z`) : NaN;
+  return Number.isFinite(t) && new Date(t).toISOString().startsWith(s) && Math.abs(t / 1e3 - now) < 370 * DAY;
+};
+var isReg = (s) => /^[A-Z0-9][A-Z0-9-]{1,9}$/.test(s);
+function parseAsk(parts, now) {
+  const [what, a = "", b = "", c = ""] = parts.map((p) => p.toUpperCase());
+  const n = parseFlightNumber(a), number = n ? `${n.airline}${n.number}` : null;
+  switch (what) {
+    case "FLIGHTS":
+      return number && parts.length === 3 && isDay(b, now) ? flightAsk(number, b) : null;
+    case "HISTORY": {
+      const days = (Date.parse(c) - Date.parse(b)) / 864e5;
+      return number && parts.length === 4 && isDay(b, now) && isDay(c, now) && days >= 0 && days <= 6 ? { kind: "history", path: `flights/number/${number}/${b}/${c}`, query: `?withAircraftImage=false&withLocation=false&dateLocalRole=Departure` } : null;
+    }
+    case "PLANE":
+      return parts.length === 3 && isReg(a) && isDay(b, now) ? { kind: "plane", path: `flights/reg/${a}/${b}`, query: NO_IMAGE } : null;
+    case "AIRCRAFT":
+      return parts.length === 2 && isReg(a) ? { kind: "aircraft", path: `aircrafts/reg/${a}`, query: "?withImage=false" } : null;
+    case "BOARD": {
+      const m = /^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3])$/.exec(b);
+      if (!m || parts.length !== 3 || !/^[A-Z]{3}$/.test(a) || !isDay(m[1], now)) return null;
+      const end = new Date(Date.parse(`${m[1]}T${m[2]}:00:00Z`) + 12 * H * 1e3 - 6e4).toISOString().slice(0, 16);
+      return { kind: "board", path: `flights/airports/iata/${a}/${m[1]}T${m[2]}:00/${end}`, query: "?withLeg=false&direction=Both&withCancelled=true&withCodeshared=false&withCargo=false&withPrivate=false&withLocation=false" };
+    }
+    default:
+      return null;
+  }
+}
+async function handleLookup(req, env, url, id, now, fetcher = fetch) {
+  if (req.method !== "GET") throw new HttpError(405, "method_not_allowed");
+  if (!lookupsOn(env)) throw new HttpError(501, "lookup_off");
+  const parts = url.pathname.slice("/v1/lookup/".length).split("/").map((p) => {
+    try {
+      return decodeURIComponent(p);
+    } catch {
+      return "";
+    }
+  });
+  const ask2 = parseAsk(parts, now);
+  if (!ask2) throw new HttpError(400, "bad_lookup");
+  const a = await answer(env, ask2, now, { id, ip: clientIP(req) }, fetcher);
+  if (a.body === null) throw new HttpError(404, "not_found");
+  return new Response(`{"source":"AeroDataBox","fetchedAt":${a.fetchedAt},"freshUntil":${a.freshUntil},"data":${a.body}}`, {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" }
+  });
+}
+
 // src/api.ts
 var MAX_BLOB = 1e6;
 var MAX_BODY = MAX_BLOB + 4096;
@@ -5537,6 +5771,8 @@ function features(env) {
     watch: Boolean(env.AERODATABOX_KEY || env.KEY_WRAP_SECRET),
     // The server has no key of its own: a device must share its AeroDataBox key for checks to run.
     watchNeedsKey: !env.AERODATABOX_KEY && Boolean(env.KEY_WRAP_SECRET),
+    // Flight lookups with the server's own key (src/lookup.ts).
+    lookup: lookupsOn(env),
     email: Boolean(domain),
     // Live pages (/s/<id>): always on, no setup.
     share: true,
@@ -5581,6 +5817,7 @@ async function handleFetch(req, env, ctx) {
       [env.IP_LIMITER, `ip:${clientIP(req)}`, lim.ipPerMinute],
       [env.KEY_LIMITER, `id:${id}`, lim.keyPerMinute]
     ]);
+    if (url.pathname.startsWith("/v1/lookup/")) return await handleLookup(req, env, url, id, now);
     if (url.pathname.startsWith("/v1/social/")) return afterSocialRequest(env, req, ctx, await handleSocial(req, env, url, id, clientIP(req), now, ctx));
     const card = /^\/v1\/share\/([^/]+)\/card$/.exec(url.pathname);
     if (card) {
@@ -11298,6 +11535,7 @@ async function cleanup(env, now, hourly = true) {
   if (hourly) {
     await cleanupIdempotency(env, now);
     await cleanupEarly(env, now);
+    await cleanupLookups(env, now);
   }
 }
 async function cleanupIdempotency(env, now) {
@@ -11353,6 +11591,27 @@ async function pollDue(env, now, fetcher = fetch) {
         keys.set(owner, w ? await unwrapSecret(env.KEY_WRAP_SECRET, w.wrapped, owner) : null);
       }
       apiKey = keys.get(owner) ?? null;
+    }
+    if (apiKey && owner === "env") {
+      const [num, day] = row.fkey.split("|");
+      const today = { spent: false };
+      const a = await answer(env, flightAsk(num, day), now, null, fetcher, async () => {
+        today.spent = !await spend(env, owner, now, budget);
+        return !today.spent;
+      }).catch(() => null);
+      if (a?.asked) report2.checked++;
+      if (!today.spent && a?.body && a.body.length <= MAX_STATUS_BYTES) {
+        report2.bytes += a.body.length;
+        const sig = statusSignature(JSON.parse(a.body)), changed = sig !== row.signature;
+        if (changed) report2.changed++;
+        await env.DB.prepare(
+          "UPDATE statuses SET data = ?2, signature = ?3, fetched_at = ?4, changed_at = CASE WHEN ?5 THEN ?4 ELSE changed_at END, next_poll = ?6 WHERE fkey = ?1"
+        ).bind(row.fkey, a.body, sig, a.fetchedAt * 1e3, changed ? 1 : 0, next).run();
+        continue;
+      }
+      if (today.spent) report2.skipped++;
+      await env.DB.prepare("UPDATE statuses SET next_poll = ?2 WHERE fkey = ?1").bind(row.fkey, today.spent ? now + 3600 : a ? next : now + 1800).run();
+      continue;
     }
     if (!apiKey || !await spend(env, owner, now, budget)) {
       report2.skipped++;
