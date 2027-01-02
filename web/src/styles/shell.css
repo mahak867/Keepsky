@@ -62,3 +62,5 @@
 /* Inside Keepsky's Android app (app/inApp.ts), which has its own bars. */
 :root[data-in-app] { --top: 0px; --dock: var(--in-bottom); }
 [data-in-app] .page { padding-top: calc(var(--s4) + var(--in-top)); }
+/* A sheet lies under the app's own dock, so what it says ends above that. */
+@media (max-width: 699.98px) { [data-in-app] .dialog-body { padding-bottom: calc(var(--s5) + var(--in-bottom)); } }
