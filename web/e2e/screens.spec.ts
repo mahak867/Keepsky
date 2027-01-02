@@ -206,6 +206,15 @@ if (only.test("31-lock-clip")) test("31-lock-clip", async ({ browser }) => {
   const v = p.video()!; await c.close(); await v.saveAs("screens/31-lock-clip.webm");
 });
 
+if (only.test("32-cost")) test("32-cost", async ({ browser }) => {
+  test.setTimeout(200_000);
+  const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 1366, height: 768 }, serviceWorkers: "block", bypassCSP: true }), p = await c.newPage();
+  await p.addInitScript(() => sessionStorage.setItem("keepsky.graphics", "no")); await p.goto("/early-access#sunrise"); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(4500);
+  const run = (css: string) => p.evaluate(async (css) => { const st = document.createElement("style"); st.textContent = css; document.head.append(st); const w = window as unknown as { launch: { lenis: { scrollTo(y: number, o: object): void }; stops(): number[] } }, t: number[] = []; w.launch.lenis.scrollTo(0, { immediate: true }); await new Promise((r) => setTimeout(r, 1200)); w.launch.lenis.scrollTo(w.launch.stops()[4]!, { duration: 5 }); const end = performance.now() + 5000; while (performance.now() < end) { const a = performance.now(); await new Promise(requestAnimationFrame); t.push(performance.now() - a); } st.remove(); t.sort((a, b) => a - b); return [t.length / 5, t[Math.floor(t.length / 2)], t[Math.floor(t.length * 0.95)]].map((x) => Math.round(x! * 10) / 10).join(", "); }, css);
+  for (const [n, css] of Object.entries({ asis: "", airfixed: ".air{transform:none!important}", noshadow: ".flat-phone{box-shadow:none!important}", nophone: ".flat-phone{display:none!important}", airnone: ".air{display:none!important}", fixedNoShadow: ".air{transform:none!important}.flat-phone{box-shadow:none!important}", again: "" })) console.log(`COST ${n}: ${await run(css)}`);
+  await c.close();
+});
+
 // The dock, one frame at a time in the same way: each place lifts under the pointer, then the + opens a new post.
 if (only.test("41-dock-film")) test("41-dock-film", async () => {
   test.setTimeout(240_000);
