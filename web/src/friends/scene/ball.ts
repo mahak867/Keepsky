@@ -67,7 +67,7 @@ function disc(w: number, h: number, wide: number): Disc {
 }
 /** A picture of the Earth there, 0 to 1: it goes round without a seam. */
 function pick(m: Mips, l: number, u: number, v: number, out: Float32Array): void {
-  const w = m.w[l]!, h = m.h[l]!, d = m.data, x = (u - Math.floor(u)) * w - 0.5 + w, y = Math.max(0, Math.min(h - 1.001, v * h - 0.5)), i = x | 0, j = y | 0, f = x - i, g = y - j, a = (i % w) * 4, b = ((i + 1) % w) * 4, p = m.at[l]! + j * w * 4, q = p + w * 4, k0 = ((1 - f) * (1 - g)) / 255, k1 = (f * (1 - g)) / 255, k2 = ((1 - f) * g) / 255, k3 = (f * g) / 255;
+  const w = m.w[l]!, h = m.h[l]!, d = m.data, x = (u - Math.floor(u)) * w - 0.5 + w, y = Math.max(0, Math.min(h - 1.001, v * h - 0.5)), i = x | 0, j = y | 0, f = x - i, g = y - j, a = (i % w) * 4, b = ((i + 1) % w) * 4, p = m.at[l]! + j * w * 4, q = j + 1 < h ? p + w * 4 : p, k0 = ((1 - f) * (1 - g)) / 255, k1 = (f * (1 - g)) / 255, k2 = ((1 - f) * g) / 255, k3 = (f * g) / 255;
   for (let c = 0; c < 3; c++) out[c] = d[p + a + c]! * k0 + d[p + b + c]! * k1 + d[q + a + c]! * k2 + d[q + b + c]! * k3;
 }
 
