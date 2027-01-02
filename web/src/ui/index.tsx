@@ -172,11 +172,14 @@ export function MenuButton({ label, items, icon = "more", look }: { label: strin
 interface Toast { id: number; text: string; action?: { label: string; run: () => void } }
 const toasts = createStore<{ list: Toast[] }>({ list: [] });
 let nextToast = 1;
-/** A short message at the bottom, read out by screen readers. With an action it stays longer. */
+const leaving = new Map<number, ReturnType<typeof setTimeout>>();
+/** A short message at the bottom, read out by screen readers. With an action it stays longer. One that is there already
+ *  isn't put up twice: it only stays as long as a new one would. */
 export function toast(text: string, action?: Toast["action"]): void {
-  const id = nextToast++;
-  toasts.set((s) => ({ list: [...s.list.slice(-1), { id, text, action }] }));
-  setTimeout(() => toasts.set((s) => ({ list: s.list.filter((t) => t.id !== id) })), action ? 9000 : 4500);
+  const same = toasts.get().list.find((t) => t.text === text), id = same?.id ?? nextToast++;
+  if (same) { clearTimeout(leaving.get(id)); toasts.set((s) => ({ list: s.list.map((t) => (t.id === id ? { id, text, action } : t)) })); }
+  else toasts.set((s) => ({ list: [...s.list.slice(-1), { id, text, action }] }));
+  leaving.set(id, setTimeout(() => { leaving.delete(id); toasts.set((s) => ({ list: s.list.filter((t) => t.id !== id) })); }, action ? 9000 : 4500));
 }
 export function Toasts() {
   const list = useStore(toasts, (s) => s.list), over = useStore(dialogs, (s) => s.open.at(-1));

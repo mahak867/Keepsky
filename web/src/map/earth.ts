@@ -102,14 +102,15 @@ void main() {
   colour = vec4(c, max(solid, max(c.r, max(c.g, c.b))));
 }`;
 
-const picture = async (name: string): Promise<ImageBitmap> => {
+export const fileOf = async (name: string): Promise<Blob> => {
   const r = await fetch(`/data/satellite/${name}.webp?v=${EDITION}`);
   if (!r.ok) throw new Error(name);
-  return createImageBitmap(await r.blob());
+  return r.blob();
 };
+const picture = async (name: string): Promise<ImageBitmap> => createImageBitmap(await fileOf(name));
 const rad = (d: number) => (d * Math.PI) / 180;
 /** A place as a point on a ball of radius 1: x to 90 east, y to the north pole, z to where the equator meets longitude 0. */
-const pointOf = (p: Coord): [number, number, number] => { const f = rad(p.lat), l = rad(p.lon); return [Math.cos(f) * Math.sin(l), Math.sin(f), Math.cos(f) * Math.cos(l)]; };
+export const pointOf = (p: Coord): [number, number, number] => { const f = rad(p.lat), l = rad(p.lon); return [Math.cos(f) * Math.sin(l), Math.sin(f), Math.cos(f) * Math.cos(l)]; };
 /** Where the sun shows beside the globe, in the globe's radii from its middle (x right, y up), and how much of it: 0 while
  *  it is behind the Earth, behind the viewer or too far to the side. */
 export function starAt(c: Camera, sun: Coord): { x: number; y: number; shows: number } {
@@ -169,7 +170,26 @@ class Shelf {
   end(): void { this.gl.deleteTexture(this.texture); for (const f of this.halves) this.gl.deleteFramebuffer(f); }
 }
 
-export class Earth {
+/** A satellite globe on a canvas: this one on the graphics chip, or the one in softEarth.ts where there is none. */
+export interface Globe {
+  readonly ready: boolean; readonly settled: boolean; readonly complete: boolean; readonly closest: number;
+  start(): Promise<void>;
+  /** Returns the camera of the picture that is on the canvas now, for what is drawn over it. */
+  draw(size: Size, dpr: number, cx: number, cy: number, cam: Camera, secs: number, moving: boolean): Camera;
+  end(): void;
+}
+/** The browser won't give a canvas to the graphics chip. */
+export class Refused extends Error {}
+/** Hands over a globe for this canvas: the software one, loaded only now, when the browser refuses WebGL 2. `failed` is
+ *  called when neither can be had. */
+export function globeFor(canvas: HTMLCanvasElement, drawn: () => void, lost: () => void, got: (g: Globe) => void, failed: (e: unknown) => void): void {
+  let earth: Earth;
+  try { earth = new Earth(canvas, drawn, lost); }
+  catch (e) { if (e instanceof Refused) import("./softEarth").then((m) => got(new m.SoftEarth(canvas, drawn, lost))).catch(failed); else queueMicrotask(() => failed(e)); return; }
+  got(earth);
+}
+
+export class Earth implements Globe {
   private gl: WebGL2RenderingContext;
   private spots: Record<string, WebGLUniformLocation | null> = {};
   private have = new Float32Array(8);
@@ -192,7 +212,7 @@ export class Earth {
   /** Throws where the browser has no WebGL 2. `drawn` is called when there is more to show, `lost` when it can't go on. */
   constructor(canvas: HTMLCanvasElement, private drawn: () => void, lost: () => void) {
     const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, powerPreference: "low-power" });
-    if (!gl) throw new Error("webgl2");
+    if (!gl) throw new Refused("webgl2");
     this.gl = gl;
     canvas.addEventListener("webglcontextlost", () => { if (!this.gone) { this.gone = true; lost(); } }, { once: true });
     const program = gl.createProgram();
@@ -279,9 +299,9 @@ export class Earth {
     if (dark.length) this.night ??= shelf(4, "lamps", gl.RED, gl.R8, 1);
     this.day?.need(light); this.night?.need(dark);
   }
-  draw(size: Size, dpr: number, cx: number, cy: number, cam: Camera, secs: number, moving: boolean): void {
+  draw(size: Size, dpr: number, cx: number, cy: number, cam: Camera, secs: number, moving: boolean): Camera {
     const gl = this.gl, u = this.spots;
-    if (this.gone || !this.whole) return;
+    if (this.gone || !this.whole) return cam;
     const radius = cam.k * dpr, near = this.roomy && radius > BASE / (2 * Math.PI);
     const sun = subsolarPoint(secs), star = starAt(cam, sun);
     if (near && !moving) { this.sharpen(cam); if (radius > (1.1 * SHARP.w) / (2 * Math.PI)) this.closer(size, cx, cy, cam, sun); }
@@ -290,6 +310,7 @@ export class Earth {
     gl.uniform1f(u.near!, near ? 1 : 0); gl.uniform1fv(u.have!, this.have); gl.uniformMatrix3fv(u.turn!, false, turnOf(cam));
     gl.uniform3f(u.sun!, ...pointOf(sun)); gl.uniform3f(u.star!, star.x, star.y, star.shows); gl.uniform1f(u.lit!, this.lamps ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return cam;
   }
   end(): void { this.gone = true; const gl = this.gl; gl.deleteTexture(this.whole); gl.deleteTexture(this.sharp); gl.deleteTexture(this.lamps); gl.deleteTexture(this.places); this.day?.end(); this.night?.end(); gl.getExtension("WEBGL_lose_context")?.loseContext(); }
 }
@@ -313,7 +334,7 @@ export function piecesIn(c: Camera): number[] {
   return out;
 }
 /** The middle of a close-up square, counted from the north-west corner of the map, row by row. */
-function middleOf(i: number): Coord { const a = 360 / CLOSE.across; return { lat: 90 - (Math.floor(i / CLOSE.across) + 0.5) * a, lon: -180 + ((i % CLOSE.across) + 0.5) * a }; }
+export function middleOf(i: number): Coord { const a = 360 / CLOSE.across; return { lat: 90 - (Math.floor(i / CLOSE.across) + 0.5) * a, lon: -180 + ((i % CLOSE.across) + 0.5) * a }; }
 /** The close-up squares on screen, the nearest to its middle first. Those at the globe's edge are seen too flat to need one. */
 export function squaresIn(c: Camera, size: Size, cx: number, cy: number): number[] {
   const t = turnOf(c), a = 360 / CLOSE.across, found: [square: number, far: number][] = [];
