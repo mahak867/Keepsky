@@ -43,7 +43,7 @@ describe("sky", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("What's that plane?");
     expect(screen.getByText("Live positions aren't switched on yet.")).toBeTruthy();
     expect(screen.getAllByText("Sample").length).toBeGreaterThan(1);
-    // London has land for the 3D sky, but this browser can't draw it, so the round chart takes its place.
+    // London has land for the 3D sky, but this browser can draw neither that nor a plain canvas, so the round chart takes its place.
     expect(await screen.findByRole("img", { name: /^Sample\. Round chart of the sky/ }, { timeout: 5000 })).toBeTruthy();
     const list = screen.getByRole("region", { name: "Planes, nearest first" });
     expect(within(list).getAllByRole("button").length).toBeGreaterThanOrEqual(5);
