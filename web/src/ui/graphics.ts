@@ -5,9 +5,10 @@ export function hasGraphicsCard(): boolean {
   // Pictures for looking at are taken on machines without one.
   if (import.meta.env.DEV) return true;
   if (answer !== null) return answer;
-  try { const kept = sessionStorage.getItem(KEPT); if (kept) return (answer = kept === "yes"); } catch { /* asked again on the next page */ }
+  try { const kept = sessionStorage.getItem(KEPT); if (kept === "yes") return (answer = true); } catch { /* asked again on the next page */ }
   answer = look();
-  try { sessionStorage.setItem(KEPT, answer ? "yes" : "no"); } catch { /* the same */ }
+  // A "no" is asked again on the next visit: graphics acceleration may be on by then.
+  try { if (answer) sessionStorage.setItem(KEPT, "yes"); else sessionStorage.removeItem(KEPT); } catch { /* the same */ }
   return answer;
 }
 function look(): boolean {
