@@ -300,6 +300,7 @@ Anyone who scans this can follow the flight, so show it only to people you'd sen
 Anyone with the key can read and change them, so share it only between your own devices.	キーを持つ人は誰でも読んだり変更したりできます。自分のデバイス間だけで共有してください。
 Anyone with the link can follow %@ in a web browser, without the app.	リンクを知っている人は、アプリなしでブラウザから%@を追跡できます。
 Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	デバイス上のデータは、あなたがそれを削除するかアプリを削除するまで残ります。同期データは400日間更新がないと削除され、設定の「サーバーからデータを削除」ですぐに削除することもできます。ライブページは着陸の6時間後、または共有を停止したときに終了します。
+App icon	Appアイコン
 Appearance	外観
 Approaching	接近中
 Arrival	到着
@@ -514,6 +515,7 @@ Date line	日付変更線
 Dawn Patrol	夜明けの飛行
 Day it leaves	出発日
 Daylight	日照
+Default	デフォルト
 Delay forecast	遅延予測
 Delayed	遅延
 Delayed %@ min	%@分遅延
@@ -1544,6 +1546,7 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	この路線は左側が正解。
 The link to every other device on this account	このアカウントのほかの全デバイスとのリンク
 The names of countries you've both flown to	二人とも訪れた国の名前
+The new icon can take a moment to show. If Keepsky stood on your home screen, you may have to put it there again.	新しいアイコンの表示には少し時間がかかることがあります。ホーム画面に置いていた場合は、もう一度置く必要があるかもしれません。
 The next 30 hours	これから30時間
 The one this widget followed is gone from your list.	このウィジェットのフライトはリストから削除されました。
 The one you're using	使用中のデバイス

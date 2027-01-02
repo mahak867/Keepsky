@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
+import app.keepsky.ui.settings.AppIcon
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import app.keepsky.core.keepsake.WindowLight
@@ -59,6 +60,21 @@ private val face = arrayOf(0f to Color(0xFF1A4CA8), 0.6f to Color(0xFF6AA0DD), 0
 fun DrawScope.drawBlind(box: Rect) {
     drawRect(Brush.verticalGradient(*face, startY = box.top, endY = box.bottom), box.topLeft, box.size)
     drawPath(trail.into(box), Color.White)
+}
+
+private val nightSky = arrayOf(0f to Color(0xFF101A3D), 0.54f to Color(0xFF152B5F), 1f to Color(0xFF476EB6))
+private val sunriseSky = arrayOf(0f to Color(0xFF193B7D), 0.13f to Color(0xFF454381), 0.42f to Color(0xFFA3558A), 0.7f to Color(0xFFF07F5F), 1f to Color(0xFFFFE39A))
+
+/** The app icon as the home screen shows it. The same drawings are in res/drawable, as the phone wants them. */
+fun DrawScope.drawIcon(icon: AppIcon) {
+    drawRect(if (icon == AppIcon.Night) Color(0xFF05060B) else Color(0xFF0C0D0F))
+    val u = size.width / 1024
+    val box = Rect(markBox.left * u, markBox.top * u, markBox.right * u, markBox.bottom * u)
+    clipPath(windowOutline(box)) {
+        drawRect(Brush.verticalGradient(*when (icon) { AppIcon.Day -> face; AppIcon.Night -> nightSky; AppIcon.Sunrise -> sunriseSky }, startY = box.top, endY = box.bottom), box.topLeft, box.size)
+        if (icon == AppIcon.Night) for ((x, y) in listOf(357 to 277, 462 to 228, 644 to 244, 552 to 294, 406 to 393, 512 to 426, 301 to 443, 357 to 552)) drawCircle(Color.White.copy(alpha = 0.8f), 8 * u, Offset(x * u, y * u))
+        drawPath(trail.into(box), Color.White)
+    }
 }
 
 /** The mark by itself, with a soft shadow. */

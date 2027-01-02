@@ -1,6 +1,7 @@
 package app.keepsky.platform
 
 import android.Manifest
+import android.content.ComponentName
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -38,6 +39,7 @@ import app.keepsky.core.model.Coord
 import app.keepsky.core.plane.Paint
 import app.keepsky.core.travel.CalendarEvent
 import app.keepsky.core.travel.SharedText
+import app.keepsky.ui.settings.AppIcon
 import app.keepsky.ui.kit.AlertsAnswer
 import app.keepsky.ui.kit.CalendarAnswer
 import app.keepsky.ui.kit.Device
@@ -88,6 +90,19 @@ class AndroidDevice(private val activity: ComponentActivity, private val alerts:
         countdown.value = lockScreen.allowed
         ringing.value = wakes.allowed
     }
+
+    private fun wayIn(icon: AppIcon) = ComponentName(activity.packageName, "app.keepsky.Icon${icon.name}")
+
+    override var appIcon: AppIcon?
+        get() = AppIcon.entries.firstOrNull { activity.packageManager.getComponentEnabledSetting(wayIn(it)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED } ?: AppIcon.Day
+        set(icon) {
+            if (icon == null) return
+            // The new one first, so that there is never a moment without a way in.
+            val order = listOf(icon) + (AppIcon.entries - icon)
+            for (one in order) activity.packageManager.setComponentEnabledSetting(
+                wayIn(one), if (one == icon) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP,
+            )
+        }
 
     override fun shareText(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)

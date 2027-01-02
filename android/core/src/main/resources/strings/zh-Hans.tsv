@@ -300,6 +300,7 @@ Anyone who scans this can follow the flight, so show it only to people you'd sen
 Anyone with the key can read and change them, so share it only between your own devices.	任何拥有密钥的人都能读取和更改这些内容，因此请只在你自己的设备之间共享。
 Anyone with the link can follow %@ in a web browser, without the app.	任何拿到链接的人都能在浏览器中关注 %@，无需安装应用。
 Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	设备上的内容会一直保留，直到你删除它或删除 App。同步数据在 400 天未更新后会被移除，也可以在设置中用“从服务器删除我的数据”立即删除。实时页面在降落后 6 小时或你停止共享时结束。
+App icon	App 图标
 Appearance	外观
 Approaching	正在接近
 Arrival	到达
@@ -514,6 +515,7 @@ Date line	国际日期变更线
 Dawn Patrol	黎明巡航
 Day it leaves	出发日期
 Daylight	日照
+Default	默认
 Delay forecast	延误预测
 Delayed	延误
 Delayed %@ min	延误 %@ 分钟
@@ -1544,6 +1546,7 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	这条航线左侧更好看。
 The link to every other device on this account	与此账号其他所有设备的关联
 The names of countries you've both flown to	你们都飞过的国家名称
+The new icon can take a moment to show. If Keepsky stood on your home screen, you may have to put it there again.	新图标可能需要片刻才会显示。如果 Keepsky 原本在主屏幕上，您可能需要重新添加。
 The next 30 hours	未来30小时
 The one this widget followed is gone from your list.	此小组件关注的航班已不在你的列表中。
 The one you're using	你正在使用的设备

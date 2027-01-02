@@ -300,6 +300,7 @@ Anyone who scans this can follow the flight, so show it only to people you'd sen
 Anyone with the key can read and change them, so share it only between your own devices.	Cualquiera que tenga la clave puede leerlos y cambiarlos, así que compártela solo entre tus propios dispositivos.
 Anyone with the link can follow %@ in a web browser, without the app.	Cualquiera con el enlace puede seguir %@ en un navegador, sin la app.
 Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	Lo que hay en tu dispositivo se queda ahí hasta que lo borras o borras la app. Los datos sincronizados se eliminan tras 400 días sin actualizarse, o al instante con Eliminar mis datos del servidor en Ajustes. Las páginas en vivo terminan 6 horas después del aterrizaje o cuando dejas de compartir.
+App icon	Icono de la app
 Appearance	Apariencia
 Approaching	Aproximándose
 Arrival	Llegada
@@ -514,6 +515,7 @@ Date line	Línea de cambio de fecha
 Dawn Patrol	Patrulla del alba
 Day it leaves	Día de salida
 Daylight	Luz diurna
+Default	Predeterminado
 Delay forecast	Previsión de retraso
 Delayed	Retrasado
 Delayed %@ min	Retraso de %@ min
@@ -1544,6 +1546,7 @@ The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated 
 The left side wins on this route.	En esta ruta gana el lado izquierdo.
 The link to every other device on this account	El vínculo con todos los demás dispositivos de esta cuenta
 The names of countries you've both flown to	Los nombres de los países a los que habéis volado los dos
+The new icon can take a moment to show. If Keepsky stood on your home screen, you may have to put it there again.	El nuevo icono puede tardar un momento en aparecer. Si Keepsky estaba en tu pantalla de inicio, quizá tengas que volver a ponerlo.
 The next 30 hours	Las próximas 30 horas
 The one this widget followed is gone from your list.	El que seguía este widget ya no está en tu lista.
 The one you're using	El que estás usando

@@ -126,6 +126,7 @@ fun SettingsScreen(flights: FlightsModel, plan: PlanModel, nav: Navigator, versi
                     }
                 }
             }
+            AppIconChoice(Modifier.padding(start = Space.l, end = Space.l, top = Space.m))
             SwitchRow(tr("Miles instead of kilometres"), settings.useMiles, { on -> flights.updateSettings { it.copy(useMiles = on) } })
         }
         UpdateSettings(version)

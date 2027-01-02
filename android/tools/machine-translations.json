@@ -4545,6 +4545,14 @@
    "hi": "उन देशों के नाम जहाँ आप दोनों गए हैं",
    "zh-Hans": "你们都飞过的国家名称"
   },
+  "The new icon can take a moment to show. If Keepsky stood on your home screen, you may have to put it there again.": {
+   "es": "El nuevo icono puede tardar un momento en aparecer. Si Keepsky estaba en tu pantalla de inicio, quizá tengas que volver a ponerlo.",
+   "fr": "La nouvelle icône peut mettre un instant à apparaître. Si Keepsky était sur votre écran d'accueil, il faudra peut-être l'y remettre.",
+   "de": "Das neue Symbol braucht vielleicht einen Moment. Lag Keepsky auf deinem Startbildschirm, musst du es eventuell wieder dort ablegen.",
+   "ja": "新しいアイコンの表示には少し時間がかかることがあります。ホーム画面に置いていた場合は、もう一度置く必要があるかもしれません。",
+   "hi": "नया आइकन दिखने में थोड़ा समय लग सकता है। अगर Keepsky आपकी होम स्क्रीन पर था, तो शायद उसे फिर से वहाँ रखना पड़े।",
+   "zh-Hans": "新图标可能需要片刻才会显示。如果 Keepsky 原本在主屏幕上，您可能需要重新添加。"
+  },
   "The next 30 hours": {
    "es": "Las próximas 30 horas",
    "fr": "Les 30 prochaines heures",

@@ -7,6 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import app.keepsky.ui.settings.AppIcon
 import app.keepsky.core.feed.PreparedPhoto
 import app.keepsky.core.model.Coord
 import app.keepsky.core.plane.Paint
@@ -65,6 +66,10 @@ interface Device {
     fun writeMail(to: String, subject: String) = Unit
     /** Opens the phone's own page with that switch, or the one for alerts when those are off. */
     fun allowRinging() = Unit
+    /** Keepsky's picture on the home screen. Null where it can't be changed. */
+    var appIcon: AppIcon?
+        get() = null
+        set(_) = Unit
     /** What this device calls itself, for the list of linked devices. */
     val deviceName: String
     fun tap(kind: Tap = Tap.Light)
