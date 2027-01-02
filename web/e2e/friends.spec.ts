@@ -40,7 +40,8 @@ test("the 3D globe comes and stays, on a computer too", async ({ page }) => {
   await expect(globe).toBeAttached(); await expect(page.locator(".fr-around.solid")).toBeAttached();
   // Another period keeps the same globe, and it isn't lost on the way there or back.
   for (const name of [/^20\d\d$/, "All time"]) { await page.getByRole("radio", { name }).click(); await page.waitForTimeout(1200); await expect(page.locator(".fr-around.solid .fr-stage.shown")).toBeAttached(); }
-  expect(said.filter((x) => x.startsWith("globe lost") || x.startsWith("globe removed"))).toEqual([]);
+  // A try at 3D that never showed anything may make way for the globe drawn by the processor; one that was on screen stays.
+  expect(said.filter((x) => x.startsWith("globe lost") || /^globe removed .*\bshown\b/.test(x))).toEqual([]);
 });
 
 test("without a graphics chip the 3D globe comes too, and three.js isn't fetched for it", async ({ page }) => {

@@ -27,7 +27,7 @@ export class SoftRain implements Same {
   wipe(x: number, y: number): void { this.glass.wet?.wipe(x, y, 26); this.fresh = true; this.once(); }
   private tilt = (e: DeviceOrientationEvent): void => { if (e.gamma === null || e.beta === null) return; const r = Math.PI / 180, x = Math.sin(e.gamma * r), y = Math.sin(e.beta * r), n = Math.max(0.35, Math.hypot(x, y)); this.glass.lean = { x: x / n, y: y / n }; };
   private paint(dt: number): void {
-    const { g, fall: f, size: { w, h } } = this; if (!f || !w) return;
+    const { g, fall: f, size: { w } } = this; if (!f || !w) return;
     const tint: [number, number, number] = f.kind === "rain" ? (this.dark ? [0.4, 0.46, 0.54] : [0.62, 0.67, 0.73]) : [0.78, 0.81, 0.85];
     // Snow doesn't bead on the glass, and fog only mists it.
     if (f.kind === "fog") { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.canvas.width, this.canvas.height); g.fillStyle = `rgba(${tint.map((x) => Math.round(x * 255)).join()},${(0.12 + 0.2 * f.amount).toFixed(3)})`; g.fillRect(0, 0, this.canvas.width, this.canvas.height); return; }

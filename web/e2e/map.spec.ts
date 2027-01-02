@@ -118,7 +118,9 @@ test("zoomed in, the satellite Earth gets close-ups of what is on screen and no 
   // Without a graphics card Chrome copies each WebGL picture to the page itself, and when that is slow it says so. Only
   // that remark of its own is left out: the app reads nothing back, and any error still counts.
   const copying = /GL Driver Message \(OpenGL, Performance, .*GPU stall due to ReadPixels/;
-  page.on("console", (m) => { if (/webgl|INVALID_/i.test(m.text()) && m.type() !== "log" && !copying.test(m.text())) failed.push(m.text()); });
+  // Firefox notes it each time a page asks for 3D on a computer where it has none. The Earth is drawn by the processor then.
+  const none = /AllowWebgl2:false restricts context creation on this system/;
+  page.on("console", (m) => { if (/webgl|INVALID_/i.test(m.text()) && m.type() !== "log" && !copying.test(m.text()) && !none.test(m.text())) failed.push(m.text()); });
   await page.goto("/");
   await page.getByRole("link", { name: /HY 702/ }).first().click();
   await pick(page, "Satellite");
@@ -152,8 +154,9 @@ test.describe("without WebGL", () => {
     await pick(page, "Satellite");
     const said = page.locator(".toast");
     await expect(said).toHaveCount(1); await expect(said).toContainText("satellite pictures couldn't load");
-    const box = (await said.boundingBox())!, dock = (await page.getByRole("navigation", { name: "Main" }).boundingBox())!;
-    expect(box.y + box.height).toBeLessThanOrEqual(dock.y);
+    // It rises into place, so its resting place is what counts.
+    const dock = (await page.getByRole("navigation", { name: "Main" }).boundingBox())!;
+    await expect.poll(async () => { const box = (await said.boundingBox())!; return box.y + box.height; }).toBeLessThanOrEqual(dock.y);
   });
 });
 
