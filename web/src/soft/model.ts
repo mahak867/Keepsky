@@ -9,7 +9,8 @@ export interface SoftGroup { /** The name of the material. */ name: string; star
 /** Everything in it can be sent to a worker as it is. `centre` and `radius`: the ball that holds it all. */
 export interface SoftMesh { positions: Float32Array; normals: Float32Array; uvs: Float32Array; indices: Uint32Array; groups: SoftGroup[]; centre: V3; radius: number }
 /** What a mirror sees all round, ready for a surface of any roughness: see `room`. */
-export interface SoftRoom { levels: { rough: number; size: number; data: Float32Array }[] }
+export interface SoftRoom { levels: Level[] }
+interface Level { rough: number; size: number; data: Float32Array }
 /** Strengths are three's own: a light's colour times its intensity. */
 export interface SoftLight {
   /** Towards the sun, in the model's own space after `model` is applied (world space). */ sun: V3; sunColour: V3;
@@ -32,7 +33,8 @@ const LINEAR = Float32Array.from({ length: 256 }, (_, i) => { const c = i / 255;
 const CODED = Float32Array.from({ length: 4097 }, (_, i) => { const c = i / 4096; return 255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055); });
 
 // How much of the light a surface throws back at each roughness and angle: three's own table, worked out once.
-const DFG = 16; let dfg: Float32Array | null = null;
+// It is kept with many steps of roughness, so that only the angle has to be worked out between two of them.
+const DFG = 16, STEPS = 48, WIDE = DFG * 2 + 2; let dfg: Float32Array | null = null;
 const bits = (i: number) => { let b = i; b = ((b << 16) | (b >>> 16)) >>> 0; b = (((b & 0x55555555) << 1) | ((b & 0xaaaaaaaa) >>> 1)) >>> 0; b = (((b & 0x33333333) << 2) | ((b & 0xcccccccc) >>> 2)) >>> 0; b = (((b & 0x0f0f0f0f) << 4) | ((b & 0xf0f0f0f0) >>> 4)) >>> 0; return ((((b & 0x00ff00ff) << 8) | ((b & 0xff00ff00) >>> 8)) >>> 0) / 2 ** 32; };
 function table(): Float32Array {
   const t = new Float32Array(DFG * DFG * 2), n = 128;
@@ -46,7 +48,9 @@ function table(): Float32Array {
     }
     t[(j * DFG + i) * 2] = A / n; t[(j * DFG + i) * 2 + 1] = B / n;
   }
-  return t;
+  const fine = new Float32Array(STEPS * WIDE);
+  for (let i = 0; i < STEPS; i++) { const a = Math.max(0, Math.min(DFG - 1, (i / (STEPS - 1)) * DFG - 0.5)), x = Math.min(DFG - 2, a | 0), f = a - x; for (let j = 0; j <= DFG; j++) for (let k = 0; k < 2; k++) { const o = (Math.min(j, DFG - 1) * DFG + x) * 2 + k; fine[i * WIDE + j * 2 + k] = t[o]! * (1 - f) + t[o + 2]! * f; } }
+  return fine;
 }
 
 // A whole round of directions folded into a square, with up in the middle. Points lie on the very edge, where two sides
@@ -92,13 +96,25 @@ export function room(from: (x: number, y: number, z: number, out: V3) => void, f
   });
   return { levels };
 }
-let airKey = "", airRoom: SoftRoom | null = null;
-/** The sky as a room, kept for as long as the light stays the same. */
-function outdoors(light: SoftLight): SoftRoom | null {
-  const a = light.air; if (!a) return null;
-  const g = a.glow ?? [0, 0, 0], sun = unit(light.sun), key = [...a.zenith, ...a.horizon, ...g, ...(a.glow ? sun : [])].map((x) => x.toFixed(3)).join();
-  if (key !== airKey || !airRoom) { airKey = key; airRoom = room((x, y, z, out) => { const t = 1 - (1 - Math.max(y, 0)) ** 7, s = Math.max(0, x * sun[0] + y * sun[1] + z * sun[2]), b = s ** 6 * 0.1 + s ** 48 * 0.22; for (let k = 0 as 0 | 1 | 2; k < 3; k++) out[k] = a.horizon[k]! + (a.zenith[k]! - a.horizon[k]!) * t + g[k]! * b; }, false); }
-  return airRoom;
+/** All the light that comes from everywhere at once, the room or the sky with the hemisphere light in it: what paint gathers, and what each step of roughness mirrors. */
+interface Around { key: string; room: SoftRoom | null; steps: Level[]; paint: Level }
+const known: Around[] = []; const NOTHING: Level = { rough: 0, size: 3, data: new Float32Array(27) };
+/** Kept for as long as the light stays the same. */
+function surroundings(light: SoftLight): Around {
+  const a = light.room ? undefined : light.air, g = a?.glow ?? [0, 0, 0], sun = unit(light.sun), power = light.room ? light.roomPower ?? 1 : 1, key = [...light.sky, ...light.ground, power, ...(a ? [...a.zenith, ...a.horizon, ...g, ...(a.glow ? sun : [])] : [])].map((x) => x.toFixed(3)).join(), old = known.find((k) => k.key === key && (light.room ? k.room === light.room : true));
+  if (old) return old;
+  const all = light.room ?? (a ? room((x, y, z, out) => { const t = 1 - (1 - Math.max(y, 0)) ** 7, s = Math.max(0, x * sun[0] + y * sun[1] + z * sun[2]), b = s ** 6 * 0.1 + s ** 48 * 0.22; for (let k = 0 as 0 | 1 | 2; k < 3; k++) out[k] = a.horizon[k]! + (a.zenith[k]! - a.horizon[k]!) * t + g[k]! * b; }, false) : null);
+  const made: Around = { key, room: light.room ?? null, steps: [], paint: NOTHING }, l = all?.levels ?? [{ ...NOTHING, size: 17, data: new Float32Array(17 * 17 * 3) }], flat = (up: number) => up * 0.5 + 0.5;
+  /** One step of roughness, with the hemisphere light's two colours and the soft line between them. */
+  const level = (rough: number, how: (up: number) => number): Level => {
+    let i = 0; while (i < l.length - 2 && rough > l[i + 1]!.rough) i++;
+    const a = l[i]!, b = l[i + 1] ?? a, f = a === b ? 0 : clamp((rough - a.rough) / (b.rough - a.rough)), size = a.size, data = new Float32Array(size * size * 3), d: V3 = [0, 0, 0], c = new Float64Array(3);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const o = (y * size + x) * 3; unfold(x, y, size, d); c.fill(0); look(a.data, size, d[0], d[1], d[2], (1 - f) * power, c); if (f) look(b.data, b.size, d[0], d[1], d[2], f * power, c); const h = how(d[1]); for (let k = 0; k < 3; k++) data[o + k] = c[k]! + (light.ground[k]! + (light.sky[k]! - light.ground[k]!) * h) / Math.PI; }
+    return { rough, size, data };
+  };
+  made.paint = level(1, flat);
+  for (let i = 1; i < STEPS; i++) { const rough = i / (STEPS - 1), t = (2 * rough * rough) / (1 + rough * rough); made.steps[i] = level(rough, (up) => up / (2 * Math.sqrt(up * up + t * t * (1 - up * up) + 1e-9)) + 0.5); }
+  known.unshift(made); known.length = Math.min(known.length, 4); return made;
 }
 
 // Smaller copies of each texture, made the first time it is drawn.
@@ -194,20 +210,8 @@ export function drawModel(mesh: SoftMesh, model: Float32Array, camera: Float32Ar
   fill(sx, sy, sz, ix, W, H * K, K, deep, which);
 
   // The paints with their textures, and the light, unpacked once.
-  const groups = mesh.groups.map((g) => ({ ...g, c: g.name === "livery" && paint?.livery ? paint.livery : g.colour, mips: g.texture ? mipsOf(g.texture) : null })), sun = unit(light.sun), sun2 = light.second ? unit(light.second.sun) : null, sunC = light.sunColour, sunC2 = light.second?.sunColour, levels = (light.room ?? outdoors(light))?.levels ?? null, power = light.room ? light.roomPower ?? 1 : 1, diffuseLevel = levels?.[levels.length - 1], film = light.tone === "film", fog = light.fog, shade = light.shade, push = shade ? 1.6 / shade.scale : 0;
+  const groups = mesh.groups.map((g) => ({ ...g, c: g.name === "livery" && paint?.livery ? paint.livery : g.colour, mips: g.texture ? mipsOf(g.texture) : null })), sun = unit(light.sun), sun2 = light.second ? unit(light.second.sun) : null, sunC = light.sunColour, sunC2 = light.second?.sunColour, around = surroundings(light), gather = around.paint, film = light.tone === "film", fog = light.fog, shade = light.shade, push = shade ? 1.6 / shade.scale : 0;
   const d = (dfg ??= table()), got = new Float64Array(3), base = new Float64Array(3), hot = new Float64Array(3), G = new Int32Array(8), S = new Float64Array(8 * 11), ids = new Int32Array(8);
-  /** What a surface this rough mirrors in that direction. */
-  const mirror = (x: number, y: number, z: number, rough: number, k: number, to: Float64Array) => {
-    let i = 0; while (i < ROUGH.length - 2 && rough > ROUGH[i + 1]!) i++;
-    const f = clamp((rough - ROUGH[i]!) / (ROUGH[i + 1]! - ROUGH[i]!)), a = levels![i]!, b = levels![i + 1]!;
-    if (f < 0.99) look(a.data, a.size, x, y, z, (1 - f) * k, to); if (f > 0.01) look(b.data, b.size, x, y, z, f * k, to);
-  };
-  /** The hemisphere light mirrored: two flat colours with a soft line between them. */
-  const hemi = (up: number, rough: number, k: number, to: Float64Array) => { const a = rough * rough, t = (2 * a) / (1 + a), f = (up / Math.max(1e-4, 2 * Math.sqrt(up * up + t * t * (1 - up * up)))) + 0.5, s = light.sky, g = light.ground; k /= Math.PI; to[0]! += (g[0] + (s[0] - g[0]) * f) * k; to[1]! += (g[1] + (s[1] - g[1]) * f) * k; to[2]! += (g[2] + (s[2] - g[2]) * f) * k; };
-  const back = (rough: number, nv: number): number => { let a = rough * DFG - 0.5, b = nv * DFG - 0.5; a = a < 0 ? 0 : a > DFG - 1.001 ? DFG - 1.001 : a; b = b < 0 ? 0 : b > DFG - 1.001 ? DFG - 1.001 : b; const i = a | 0, j = b | 0, f = a - i, g = b - j, o = (j * DFG + i) * 2, v = o + DFG * 2, p = (1 - f) * (1 - g), r = f * (1 - g), s = (1 - f) * g, t = f * g; B = d[o + 1]! * p + d[o + 3]! * r + d[v + 1]! * s + d[v + 3]! * t; return d[o]! * p + d[o + 2]! * r + d[v]! * s + d[v + 2]! * t; };
-  let B = 0;
-  /** The shape of a highlight: how much of a light is thrown this way, before its colour. */
-  const gleam = (rough: number, nl: number, nv: number, nh: number) => { const a2 = rough ** 4, e = nh * nh * (a2 - 1) + 1, v = 0.5 / Math.max(1e-6, nl * Math.sqrt(a2 + (1 - a2) * nv * nv) + nv * Math.sqrt(a2 + (1 - a2) * nl * nl)); return (v * a2) / (Math.PI * e * e); };
 
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const line = y * K * W + x; let some = 0, count = 0;
@@ -231,25 +235,21 @@ export function drawModel(mesh: SoftMesh, model: Float32Array, camera: Float32Ar
       const s = j * 11, many = S[s + 10]!, g = groups[G[j]!]!, k = 1 / many; let nx = S[s]!, ny = S[s + 1]!, nz = S[s + 2]!; const nl_ = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1); nx *= nl_; ny *= nl_; nz *= nl_;
       const wx = S[s + 3]! * k, wy = S[s + 4]! * k, wz = S[s + 5]! * k, cr = S[s + 6]! * k, cg = S[s + 7]! * k, cb = S[s + 8]! * k, bend = S[s + 9]! * k; let vx = eye[0] - wx, vy = eye[1] - wy, vz = eye[2] - wz; const far = Math.sqrt(vx * vx + vy * vy + vz * vz); vx /= far; vy /= far; vz /= far;
       const dot = nx * vx + ny * vy + nz * vz, nv = clamp(dot), metal = g.metalness, rough = Math.min(1, Math.max(g.roughness, 0.045) + bend), coat = g.coat, varnish = Math.min(1, Math.max(g.coatRoughness, 0.045) + bend);
-      // What the surface throws back in all: grey for paint (0.04), its own colour for metal.
-      const A = back(rough, nv), bias = B, all = A + bias, lost = 1 - all, plain = 0.04 * A + bias, more = (plain * 0.0857143 * lost) / (1 - lost * 0.0857143), keep = (1 - plain - more) * (1 - metal);
+      const at = (rough * (STEPS - 1) + 0.5) | 0, at2 = (varnish * (STEPS - 1) + 0.5) | 0, turn = Math.max(0, nv * DFG - 0.5), tj = turn | 0, tf = turn - tj, t1 = at * WIDE + tj * 2, t2 = at2 * WIDE + tj * 2;
+      // What the surface throws back in all: `bias` is the part without its own colour. Grey for paint (0.04), its own colour for metal.
+      const A = d[t1]! + (d[t1 + 2]! - d[t1]!) * tf, bias = d[t1 + 1]! + (d[t1 + 3]! - d[t1 + 1]!) * tf, all = A + bias, lost = 1 - all, plain = 0.04 * A + bias, more = (plain * 0.0857143 * lost) / (1 - lost * 0.0857143), keep = (1 - plain - more) * (1 - metal);
       const met = (f: number) => { const ss = f * A + bias, avg = f + (1 - f) * 0.047619; return ss + (ss * avg * lost) / (1 - lost * avg); };
-      const up = ny * 0.5 + 0.5, sky = light.sky, low = light.ground; base[0] = (low[0] + (sky[0] - low[0]) * up) / Math.PI; base[1] = (low[1] + (sky[1] - low[1]) * up) / Math.PI; base[2] = (low[2] + (sky[2] - low[2]) * up) / Math.PI; hot[0] = hot[1] = hot[2] = 0; got[0] = got[1] = got[2] = 0;
-      const rx = 2 * dot * nx - vx, ry = 2 * dot * ny - vy, rz = 2 * dot * nz - vz, r4 = rough ** 4, t_ = back(varnish, nv) * 0.04 + B;
-      hemi(ry + (ny - ry) * r4, rough, 1, got); if (coat) hemi(ry, varnish, t_, hot);
-      if (levels) {
-        look(diffuseLevel!.data, diffuseLevel!.size, nx, ny, nz, power, base);
-        mirror(rx + (nx - rx) * r4, ry + (ny - ry) * r4, rz + (nz - rz) * r4, rough, power, got);
-        if (coat) mirror(rx, ry, rz, varnish, power * t_, hot);
-      }
+      base[0] = base[1] = base[2] = 0; hot[0] = hot[1] = hot[2] = 0; got[0] = got[1] = got[2] = 0;
+      const rx = 2 * dot * nx - vx, ry = 2 * dot * ny - vy, rz = 2 * dot * nz - vz, r4 = rough * rough * rough * rough, l = around.steps[at]!; look(gather.data, gather.size, nx, ny, nz, 1, base); look(l.data, l.size, rx + (nx - rx) * r4, ry + (ny - ry) * r4, rz + (nz - rz) * r4, 1, got);
+      if (coat) { const v = around.steps[at2]!; look(v.data, v.size, rx, ry, rz, (d[t2]! + (d[t2 + 2]! - d[t2]!) * tf) * 0.04 + d[t2 + 1]! + (d[t2 + 3]! - d[t2 + 1]!) * tf, hot); }
       let lr = base[0]! * cr * keep + got[0]! * (metal ? (plain + more) * (1 - metal) + met(cr) * metal : plain + more), lg = base[1]! * cg * keep + got[1]! * (metal ? (plain + more) * (1 - metal) + met(cg) * metal : plain + more), lb = base[2]! * cb * keep + got[2]! * (metal ? (plain + more) * (1 - metal) + met(cb) * metal : plain + more);
       for (let i = 0; i < (sun2 ? 2 : 1); i++) {
         const to = i ? sun2! : sun, sc = i ? sunC2! : sunC, nl = nx * to[0] + ny * to[1] + nz * to[2]; if (nl <= 0 || sc[0] + sc[1] + sc[2] <= 0) continue;
         const open = i || !shade ? nl : nl * lit(shade, wx + nx * push, wy + ny * push, wz + nz * push); if (!open) continue;
-        const hx = to[0] + vx, hy = to[1] + vy, hz = to[2] + vz, hl = 1 / (Math.sqrt(hx * hx + hy * hy + hz * hz) || 1), nh = clamp((nx * hx + ny * hy + nz * hz) * hl), vh = clamp((vx * hx + vy * hy + vz * hz) * hl), x1 = 1 - vh, fr = x1 * x1 * x1 * x1 * x1, grey = (0.04 + 0.96 * fr), shine = gleam(rough, nl, nv, nh), under = ((1 - metal) * (1 - grey)) / Math.PI, more_ = 1 / all - 1;
+        const hx = to[0] + vx, hy = to[1] + vy, hz = to[2] + vz, hl = 1 / (Math.sqrt(hx * hx + hy * hy + hz * hz) || 1), nh = clamp((nx * hx + ny * hy + nz * hz) * hl), vh = clamp((vx * hx + vy * hy + vz * hz) * hl), x1 = 1 - vh, fr = x1 * x1 * x1 * x1 * x1, grey = (0.04 + 0.96 * fr), q = rough * rough, a2 = q * q, e = nh * nh * (a2 - 1) + 1, shine = a2 / (2 * Math.PI * e * e * Math.max(1e-6, nl * Math.sqrt(a2 + (1 - a2) * nv * nv) + nv * Math.sqrt(a2 + (1 - a2) * nl * nl))), under = ((1 - metal) * (1 - grey)) / Math.PI, more_ = 1 / all - 1;
         const fr_ = 0.04 * (1 - metal) + cr * metal, fg = 0.04 * (1 - metal) + cg * metal, fb = 0.04 * (1 - metal) + cb * metal;
         lr += sc[0] * open * (cr * under + shine * (fr_ + (1 - fr_) * fr) * (1 + fr_ * more_)); lg += sc[1] * open * (cg * under + shine * (fg + (1 - fg) * fr) * (1 + fg * more_)); lb += sc[2] * open * (cb * under + shine * (fb + (1 - fb) * fr) * (1 + fb * more_));
-        if (coat) { const t = open * gleam(varnish, nl, nv, nh) * grey; hot[0]! += sc[0] * t; hot[1]! += sc[1] * t; hot[2]! += sc[2] * t; }
+        if (coat) { const q = varnish * varnish, a2 = q * q, e = nh * nh * (a2 - 1) + 1, t = (open * grey * a2) / (2 * Math.PI * e * e * Math.max(1e-6, nl * Math.sqrt(a2 + (1 - a2) * nv * nv) + nv * Math.sqrt(a2 + (1 - a2) * nl * nl))); hot[0]! += sc[0] * t; hot[1]! += sc[1] * t; hot[2]! += sc[2] * t; }
       }
       if (coat) { const x1 = 1 - nv, t = 1 - coat * (0.04 + 0.96 * x1 * x1 * x1 * x1 * x1); lr = lr * t + hot[0]! * coat; lg = lg * t + hot[1]! * coat; lb = lb * t + hot[2]! * coat; }
       // From light to a picture: the same curves as three's.
