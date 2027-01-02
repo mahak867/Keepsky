@@ -24,6 +24,7 @@ const america = async (p: Page) => {
   await p.getByRole("application").focus(); for (const k of ["ArrowRight", "ArrowRight", "ArrowRight", "ArrowDown"]) await p.keyboard.press(k); await p.waitForTimeout(6000);
 };
 const share = (flight: RegExp) => async (p: Page) => { await p.getByRole("link", { name: flight }).first().click(); await p.getByRole("button", { name: "More for this flight" }).click(); await p.getByRole("menuitem", { name: "Share flight" }).click(); await expect(p.getByRole("button", { name: "Save picture" })).toBeEnabled({ timeout: 40_000 }); await p.waitForTimeout(500); };
+const calendar = async (p: Page) => { await p.getByRole("link", { name: /VL 3 / }).first().click(); await p.getByRole("button", { name: "More for this flight" }).click(); await p.getByRole("menuitem", { name: "Add to calendar" }).click(); await p.getByRole("dialog").waitFor(); await p.waitForTimeout(700); };
 /** The server keeps links by the real clock, so these are taken at the real time. */
 const linked = async (p: Page): Promise<string> => { await share(/HY 702/)(p); const copy = p.getByRole("button", { name: "Copy link" }); await expect(copy).toBeEnabled({ timeout: 60_000 }); await copy.click(); const box = p.getByRole("textbox", { name: "Link to this flight" }); await box.waitFor({ timeout: 30_000 }); return box.inputValue(); };
 /** A chat drawn here from the page's own preview tags and picture, since a real one can't open a test server. */
@@ -86,6 +87,8 @@ const SHOTS: Shot[] = [
   ["35-sun-night-flight", "/", async (p) => { await p.getByRole("link", { name: /CB 515/ }).first().click(); await toMap(p); await satellite(p); }],
   ["60-sharp-night", "/", europe(0)], ["61-sharp-night-closer", "/", europe(1)], ["62-sharp-day", "/", europe(0)], ["63-sharp-day-closer", "/", europe(1)],
   ["67-sharp-america", "/", america], ["64-share", "/", share(/HY 702/)], ["65-share-night", "/", share(/VL 12/)], ["66-share-cancelled", "/", share(/CB 515/)],
+  ["71-calendar-menu", "/", async (p) => { await p.getByRole("link", { name: /VL 3 / }).first().click(); await p.getByRole("button", { name: "More for this flight" }).click(); await p.waitForTimeout(900); }], ["72-calendar", "/", calendar],
+  ["73-calendar-moved", "/", async (p) => { await calendar(p); await p.evaluate(() => localStorage.setItem("contrail.calendar", JSON.stringify({ [location.pathname.split("/").pop()!]: [4e9, 4e9] }))); await p.reload(); await p.getByText(/The times have moved/).evaluate((e) => e.scrollIntoView({ block: "center" })); await p.waitForTimeout(2500); }],
   ["68-link-box", "/", async (p) => { await linked(p); await p.waitForTimeout(3500); }], ["69-link-page", "/", async (p) => { await p.goto(await linked(p)); await p.waitForTimeout(2500); }], ["70-link-chat", "/", chat],
   ["36-map-night", "/", async (p) => { await p.getByRole("radio", { name: "Map" }).click(); await p.waitForTimeout(1500); }],
   // The black gloss feed. Its sample photos are the app's own window views, so a picture shows real light and not a drawing.

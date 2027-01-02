@@ -58,6 +58,7 @@ const P: Record<string, ReactNode> = {
   up: <path d="M12 19V5.500M6 11l6-6 6 6" />,
   fall: <path d="M12 5v13.500M6 13l6 6 6-6" />,
   bag: <><rect x="6" y="7.500" width="12" height="12.500" rx="2.500" /><path d="M9.500 7.500V4h5v3.500M9.800 11v5.500M14.200 11v5.500" /></>,
+  calendar: <><rect x="4" y="5.500" width="16" height="14.500" rx="2.800" /><path d="M4 10h16M8.500 3.500v3.500M15.500 3.500v3.500" /></>,
   external: <path d="M13.500 4.500h6v6M19 5l-8.500 8.500M10 5.500H6.500a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14" />,
 };
 export type IconName = keyof typeof P & string;

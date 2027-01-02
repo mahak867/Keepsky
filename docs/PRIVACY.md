@@ -15,7 +15,7 @@ These never leave your device unless you share them yourself:
 - Your flights, trips, notes, seat numbers, booking codes, Passport stats, badges, Keepsky Prints and recorded flight tracks.
 - Your settings and alert history.
 - Keys you enter (AeroDataBox, FAA NOTAM) and the app's own sync and feed keys. These are kept in the iOS Keychain.
-- **Calendar.** If you allow it, Keepsky reads your calendar on the device to find flights and adds or updates flight events. Calendar data is not uploaded.
+- **Calendar.** If you allow it, Keepsky reads your calendar on the device to find flights and adds or updates flight events. Calendar data is not uploaded. On the web, Add to calendar makes a file on your device, or opens Google Calendar with the flight filled in: Google gets those details only when you tap that button.
 - **Camera.** Used to scan a boarding-pass barcode and for the sky camera view that labels planes. Nothing is recorded or uploaded.
 - **Motion sensors.** Used in the sky camera view to tell which way the phone points. Not stored or sent.
 - **Photos.** A boarding-pass screenshot you pick is read on the device. Saving a Keepsky Print uses add-only access, so the app can't see your library. A photo you choose for a feed post is covered in section 3.
