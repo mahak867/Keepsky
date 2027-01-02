@@ -17,6 +17,7 @@
 .sky-grid > * { min-width: 0; }
 .sky-left { display: grid; gap: var(--s3); }
 .sky-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); color: var(--muted); font: 600 var(--t-foot)/1.3 var(--font); }
+.sky-why { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); } .sky-why p { margin: 0; } .sky-why .btn { flex: none; }
 .sky-caption > span { display: inline-flex; align-items: center; gap: 6px; }
 .sky-compass { display: grid; justify-items: center; gap: 6px; text-align: center; }
 
@@ -161,7 +162,9 @@
 .sky-full .sky-list { margin-inline: -4px; }
 
 /* The dock and the top bar stay dark over the sky in either appearance. */
-.app:has(.sky-full) :is(.dock, .topbar) { color-scheme: dark; --ink: #fff; --muted: #ffffffd1; }
+/* The words are white from the first moment, also before the 3D sky has come. */
+.app:has(.sky-full), body:has(.sky-full) { background: #33475f; }
+.app:has(.sky-full) :is(.dock, .topbar) { color-scheme: dark; --ink: #fff; --muted: #ffffffd1; --raised: #1e1e22; --route: #8bb7f0; --route-soft: #8bb7f01f; }
 @media (min-width: 1000px) {
   .app:has(.sky-full) .topbar { border: 0; background: linear-gradient(#050506b3, #05050600); }
   .sky-full { padding: 8px 16px 16px 20px; }
