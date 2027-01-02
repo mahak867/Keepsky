@@ -96,9 +96,10 @@ test("flights travel between two browsers, encrypted", async ({ page, browser })
   const d = page.getByRole("dialog", { name: "Add a flight" });
   await d.getByLabel("Flight number").fill("QF 9");
   for (const [box, code, city] of [["From", "per", "Perth"], ["To", "lhr", "London"]] as const) { await d.getByRole("combobox", { name: box }).fill(code); await d.getByRole("option", { name: new RegExp(city) }).first().click(); }
-  const sent = page.waitForRequest((r) => r.url().endsWith("/v1/sync") && r.method() === "PUT");
+  // Until the server has answered, the other browser would find nothing to fetch.
+  const sent = page.waitForResponse((r) => r.url().endsWith("/v1/sync") && r.request().method() === "PUT" && r.ok());
   await d.getByRole("button", { name: "Add flight", exact: true }).click();
-  expect((await sent).postData()).not.toMatch(/"number"|QF 9|Perth|departure/);
+  expect((await sent).request().postData()).not.toMatch(/"number"|QF 9|Perth|departure/);
 
   const other = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage();
   await other.goto("/link");
@@ -162,8 +163,9 @@ test("two people connect with a link, compare after both say yes, and stop", asy
 });
 
 test("pages ask Cloudflare not to add anything to them, and other files keep their own caching", async ({ request }) => {
-  for (const path of ["/", "/early-access", "/early-access-list", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
+  for (const path of ["/", "/early-access", "/flights/some-id", "/feed", "/feed/some-id", "/people/some-id", "/activity", "/sky", "/passport", "/settings", "/premium", "/link", "/friends", "/friends/some-id", "/f/ABCD2345"])
     expect((await request.get(path)).headers()["cache-control"], path).toBe("public, max-age=0, must-revalidate, no-transform");
+  for (const path of ["/owner", "/early-access-list"]) expect((await request.get(path)).headers()["cache-control"], path).toBe("no-store, no-transform");
   const script = (await (await request.get("/")).text()).match(/\/assets\/[^"]+\.js/)![0];
   expect((await request.get(script)).headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
 });
