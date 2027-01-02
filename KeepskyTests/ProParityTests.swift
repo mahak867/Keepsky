@@ -264,7 +264,7 @@ final class ProParityLayoutTests: XCTestCase {
 
 final class DemoPlaneDayTests: XCTestCase {
     func testDemoInboundCarriesEarlierLegsThroughSaving() async throws {
-        let sample = try XCTUnwrap(DemoProvider.sampleFlights().first { $0.number == "HY 431" })
+        let sample = try XCTUnwrap(DemoProvider.sampleFlights().first { $0.number == "YY 431" })
         let found = try await DemoProvider().inbound(for: sample)
         let inb = try XCTUnwrap(found)
         XCTAssertEqual(inb.earlier?.count, 2)

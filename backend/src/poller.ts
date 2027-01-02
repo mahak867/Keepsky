@@ -9,6 +9,7 @@ import { unwrapSecret } from "./crypto";
 import { cleanupEarly } from "./early";
 import type { Env } from "./env";
 import { IDEMPOTENCY_TTL } from "./idempotency";
+import { answer, cleanupLookups, flightAsk } from "./lookup";
 import { lookupPath, nextPoll, statusSignature, utcDay } from "./schedule";
 
 /** Provider calls per cron run: leaves room in the 50-subrequest limit for the D1 queries. */
@@ -49,6 +50,7 @@ export async function cleanup(env: Env, now: number, hourly = true): Promise<voi
   if (hourly) {
     await cleanupIdempotency(env, now);
     await cleanupEarly(env, now);
+    await cleanupLookups(env, now);
   }
 }
 
@@ -145,6 +147,30 @@ export async function pollDue(env: Env, now: number, fetcher: Fetcher = fetch): 
         keys.set(owner, w ? await unwrapSecret(env.KEY_WRAP_SECRET, w.wrapped, owner) : null);
       }
       apiKey = keys.get(owner) ?? null;
+    }
+    // The server's own key goes through the shared answers and the month's cap, like everyone's lookups.
+    if (apiKey && owner === "env") {
+      const [num, day] = row.fkey.split("|");
+      const today = { spent: false };
+      const a = await answer(env, flightAsk(num, day), now, null, fetcher, async () => {
+        today.spent = !(await spend(env, owner, now, budget));
+        return !today.spent;
+      }).catch(() => null);
+      if (a?.asked) report.checked++;
+      if (!today.spent && a?.body && a.body.length <= MAX_STATUS_BYTES) {
+        report.bytes += a.body.length;
+        const sig = statusSignature(JSON.parse(a.body)), changed = sig !== row.signature;
+        if (changed) report.changed++;
+        await env.DB.prepare(
+          "UPDATE statuses SET data = ?2, signature = ?3, fetched_at = ?4, changed_at = CASE WHEN ?5 THEN ?4 ELSE changed_at END, next_poll = ?6 WHERE fkey = ?1",
+        )
+          .bind(row.fkey, a.body, sig, a.fetchedAt * 1000, changed ? 1 : 0, next)
+          .run();
+        continue;
+      }
+      if (today.spent) report.skipped++;
+      await env.DB.prepare("UPDATE statuses SET next_poll = ?2 WHERE fkey = ?1").bind(row.fkey, today.spent ? now + 3600 : a ? next : now + 1800).run();
+      continue;
     }
     if (!apiKey || !(await spend(env, owner, now, budget))) {
       // No key or budget today: look again in an hour.

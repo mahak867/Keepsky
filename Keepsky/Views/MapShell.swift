@@ -4,17 +4,19 @@ import MapKit
 // MARK: - Sections and detents
 
 enum ShellTab: String, CaseIterable, Identifiable {
-    case feed, flights, sky, passport, friends
-    /// The places in the dock. Friends opens from the feed.
-    static let dock: [ShellTab] = [.feed, .flights, .sky, .passport]
+    case feed, flights, sky, airports, passport, friends
+    /// The places in the dock. Friends opens from the feed. Airports stands where the sky goes once live planes may be shown.
+    static var dock: [ShellTab] { dock(livePlanes: LivePlanes.allowed) }
+    static func dock(livePlanes: Bool) -> [ShellTab] { [.feed, .flights, livePlanes ? .sky : .airports, .passport] }
     var id: String { rawValue }
     /// Pages that fill the screen; the others are a sheet over the Earth.
-    var fillsScreen: Bool { self == .feed || self == .sky }
+    var fillsScreen: Bool { self == .feed || self == .sky || self == .airports }
     var title: String {
         switch self {
         case .feed: return String(localized: "Feed")
         case .flights: return String(localized: "Flights")
         case .sky: return String(localized: "Sky")
+        case .airports: return String(localized: "Airports")
         case .friends: return String(localized: "Friends")
         case .passport: return String(localized: "Passport")
         }
@@ -24,6 +26,7 @@ enum ShellTab: String, CaseIterable, Identifiable {
         case .feed: return "photo.on.rectangle.angled"
         case .flights: return "airplane.departure"
         case .sky: return "scope"
+        case .airports: return "building.2.fill"
         case .friends: return "person.2.fill"
         case .passport: return "globe.europe.africa.fill"
         }
@@ -84,7 +87,7 @@ struct MapShell: View {
             case .flights: return flightsDetent
             case .friends: return friendsDetent
             case .passport: return passportDetent
-            case .feed, .sky: return .full
+            case .feed, .sky, .airports: return .full
             }
         }
         nonmutating set {
@@ -92,7 +95,7 @@ struct MapShell: View {
             case .flights: flightsDetent = newValue
             case .friends: friendsDetent = newValue
             case .passport: passportDetent = newValue
-            case .feed, .sky: break
+            case .feed, .sky, .airports: break
             }
         }
     }
@@ -225,7 +228,7 @@ struct MapShell: View {
             case .flights: FlightsView()
             case .friends: FriendsView()
             case .passport: PassportView()
-            case .feed, .sky: EmptyView()
+            case .feed, .sky, .airports: EmptyView()
             }
         }
         .id(tab)
@@ -233,12 +236,16 @@ struct MapShell: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// The feed and the sky, edge to edge with the dock over them. They lie over the map's own navigation, because each
+    /// The feed, the sky and the airports, edge to edge with the dock over them. They lie over the map's own navigation, because each
     /// has a title bar of its own.
     private var page: some View {
         GeometryReader { geo in
             Group {
-                if tab == .sky { SkyView(sample: ScreenshotScenario.isActive) } else { NavigationStack { FlightFeedView() } }
+                switch tab {
+                case .sky: SkyView(sample: ScreenshotScenario.isActive)
+                case .airports: NavigationStack { AirportsView() }
+                default: NavigationStack { FlightFeedView() }
+                }
             }
             .environment(\.shell, actions)
             .safeAreaInset(edge: .bottom, spacing: 0) {

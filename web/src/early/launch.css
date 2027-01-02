@@ -71,6 +71,11 @@ h2 { font-size: clamp(2.125rem, 4.1vw, 4rem); line-height: 1.05; letter-spacing:
 .aside:not(.in) { opacity: 0; transition: opacity 0s .4s; }
 .band { position: absolute; inset: auto calc(var(--side) + 26px) 44px; z-index: 3; display: flex; align-items: center; gap: 24px; min-height: 148px; padding: 30px 32px; border-radius: 34px; background: #0d1626; color: #f2f5fb; } .band p { flex: 1; font-size: clamp(1.625rem, 2.5vw, 2.25rem); line-height: 1.1; letter-spacing: -.04em; } .badge { display: grid; place-items: center; width: 48px; height: 42px; border-radius: 18px; background: #ffffff17; } .badge svg { width: 22px; height: 22px; } .band .pill { height: 84px; border-radius: 40px; padding: 0 32px; }
 .still-phone { display: none; }
+/* The flat phone (flatphone.ts), with the 3D one's proportions: it is laid out at its largest and only ever made smaller, so it stays sharp. */
+.stage > .flat-phone { inset: 50% auto auto 50%; width: var(--w); height: calc(var(--w) * 2.092); border-radius: calc(var(--w) * .2); background: linear-gradient(100deg, #a39b96, #3b3c41 22%, #222327 74%, #8a8e98); box-shadow: 0 50px 90px #0000005c; will-change: transform; }
+.flat-phone::before, .flat-phone::after { content: ""; position: absolute; background: #030304; } .flat-phone::before { inset: calc(var(--w) * .011); border-radius: calc(var(--w) * .19); } .flat-phone::after { top: 3.1%; left: 35%; z-index: 2; width: 30%; height: 4.2%; border-radius: 99px; }
+.flat-phone img { position: absolute; top: 1%; left: 2.8%; width: 94.4%; height: 98%; border-radius: calc(var(--w) * .165); }
+.simple #phone, .still .stage > .flat-phone { display: none; } .simple .w span { filter: none; } .simple .closing .pill { backdrop-filter: none; }
 
 /* The white part */
 .light { position: relative; z-index: 2; background: var(--paper); color: var(--ink); color-scheme: light; padding: 120px var(--side) 90px; } .light h2 { letter-spacing: -.045em; }
@@ -148,7 +153,7 @@ dialog h2 { padding-right: 48px; font-size: 32px; letter-spacing: -.04em; } dial
 }
 @media (min-width: 701px) and (max-height: 760px) { .card { height: 540px; } .reelbox img { --h: 528px; } .side dl div { padding: 9px 0; } .side h3 { font-size: 27px; } .hero { --word: min(36vw, 70svh); } @keyframes pan { 0%, 12% { transform: none; } 88%, 100% { transform: translateY(calc(-100% + 528px)); } } }
 
-/* Without motion, or without WebGL: the same page, laid out as ordinary sections. */
+/* Without motion: the same page, laid out as ordinary sections. */
 .still .w span, .still .l span { transform: none; opacity: 1; filter: none; transition: none; } .still .reel > div, .still .column div, .still .reelbox img { animation: none; } .still [data-twice] > [aria-hidden] { display: none; } .still .reel > div { flex-wrap: wrap; width: auto; padding-inline: var(--side); }
 .still .dark { height: auto; padding-bottom: 60px; } .still .stage { position: relative; height: auto; } .still .stage > .air { position: absolute; inset: 0 0 auto; height: 100svh; mask-image: linear-gradient(#000 66%, transparent); } .still .dark { background: var(--deep); } .still .stage > * { position: relative; height: auto; } .still #phone, .still .pills, .still .marks { display: none; }
 .still .hero { display: grid; min-height: 100svh; padding-block: 120px 40px; grid-template: 1fr auto / 1fr auto; row-gap: 26px; } .still .hero .lines { align-self: end; } .still .hero .lines, .still .name, .still .step, .still .aside, .still .band { position: static; } .still .name { align-self: end; flex-wrap: wrap; } .still .still-phone { display: block; width: min(300px, 70vw); height: auto; padding: 8px; border: 1px solid #ffffff30; border-radius: 46px; background: #0a0a0b; } .still .hero .still-phone { grid-area: 1 / 2 / 3 / 3; align-self: center; }

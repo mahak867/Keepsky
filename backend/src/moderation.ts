@@ -14,7 +14,13 @@ const MASKED = new Set([
   "fuck", "fucker", "fucking", "fucked", "motherfucker", "shit", "shitty", "bullshit", "bitch", "bitches", "bastard",
   "asshole", "arsehole", "dick", "dickhead", "cunt", "twat", "wanker", "prick", "pussy", "slut", "whore", "crap",
   "piss", "pissed", "bollocks", "douche", "douchebag", "jackass", "dumbass",
+  // Hindi and Tamil in Latin letters. Words that are also names or places (Randi, Lund, Punda, Sunni) stay out.
+  "chutiya", "chutiye", "chutiyapa", "bhenchod", "behenchod", "madarchod", "maderchod", "bhosdike", "bhosdiwale",
+  "thevidiya", "thevdiya", "thevidya", "pundai", "koothi",
 ]);
+
+/** The same in Devanagari and Tamil script, compared as written. */
+const MASKED_SCRIPT = new Set(["चूतिया", "चूतिये", "भेनचोद", "बहनचोद", "मादरचोद", "भोसड़ीके", "भोसड़ी", "தேவடியா", "தேவிடியா", "புண்டை", "கூதி"].map((w) => w.normalize("NFC")));
 
 const BLOCKED = new Set([
   "120f6e5b4ea32f65bda68452fcfaaef06b0136e1d0e4a6f60bc3771fa0936dd6",
@@ -95,7 +101,7 @@ export async function checkText(text: string): Promise<TextCheck> {
   for (const w of words(text)) {
     const f = fold(w.raw);
     if (await isBlocked(f)) blocked = true;
-    if (isMasked(f)) {
+    if (isMasked(f) || MASKED_SCRIPT.has(w.raw.normalize("NFC"))) {
       out += text.slice(last, w.start) + w.raw[0] + "*".repeat(Math.max(1, [...w.raw].length - 1));
       last = w.end;
       masked++;

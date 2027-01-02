@@ -12,17 +12,17 @@ private let FRA = airport("FRA", 50.0333, 8.5706)
 private let start = Date(timeIntervalSince1970: 1_780_000_000)
 
 private func flight(_ number: String, _ from: AirportRef, _ to: AirportRef, at dep: Date = start) -> Flight {
-    Flight(number: number, airlineName: "Halcyon", airlineIATA: "HY",
+    Flight(number: number, airlineName: "Halcyon", airlineIATA: "YY",
            departure: FlightEndpoint(airport: from, scheduled: dep),
            arrival: FlightEndpoint(airport: to, scheduled: dep.addingTimeInterval(4 * 3600)))
 }
 
 /// SFO to O'Hare (gate C18, T1), then O'Hare (or `hub2`) onwards from gate M11 in T5.
 private func connection(hub2: AirportRef = ORD) -> (Flight, Flight, ConnectionPlan) {
-    var a = flight("HY 431", SFO, ORD)
+    var a = flight("YY 431", SFO, ORD)
     a.departure.terminal = "1"; a.departure.gate = "D14"
     a.arrival.terminal = "1"; a.arrival.gate = "C18"
-    var b = flight("HY 88", hub2, FRA, at: a.arrival.scheduled.addingTimeInterval(95 * 60))
+    var b = flight("YY 88", hub2, FRA, at: a.arrival.scheduled.addingTimeInterval(95 * 60))
     b.departure.terminal = "5"; b.departure.gate = "M11"
     return (a, b, ConnectionAnalyzer.plan(a, b, citizenship: ""))
 }
@@ -116,7 +116,7 @@ final class AirportGuideTests: XCTestCase {
     // MARK: Stops
 
     func testPlainFlightHasDepartureAndArrival() {
-        var f = flight("HY 1", SFO, ORD)
+        var f = flight("YY 1", SFO, ORD)
         f.departure.terminal = "2"; f.departure.gate = "D10"; f.arrival.gate = "B4"
         let s = AirportGuide.stops(for: f, before: nil, after: nil)
         XCTAssertEqual(s.map(\.role), [.departure, .arrival])
@@ -150,11 +150,11 @@ final class AirportGuideTests: XCTestCase {
 
     func testAirportWithoutAPositionIsLeftOut() {
         let nowhere = AirportRef(iata: "XXX", icao: "", name: "X", city: "X", country: "", lat: 0, lon: 0, tz: "UTC")
-        XCTAssertEqual(AirportGuide.stops(for: flight("HY 2", SFO, nowhere), before: nil, after: nil).map(\.role), [.departure])
+        XCTAssertEqual(AirportGuide.stops(for: flight("YY 2", SFO, nowhere), before: nil, after: nil).map(\.role), [.departure])
     }
 
     func testLooksUpOnlyInTheWeekBeforeTheFlight() {
-        let f = flight("HY 3", SFO, ORD)
+        let f = flight("YY 3", SFO, ORD)
         XCTAssertFalse(AirportGuide.shouldLoad(f, now: start.addingTimeInterval(-8 * 24 * 3600)))
         XCTAssertTrue(AirportGuide.shouldLoad(f, now: start.addingTimeInterval(-6 * 24 * 3600)))
         XCTAssertTrue(AirportGuide.shouldLoad(f, now: start.addingTimeInterval(3600)))
@@ -372,7 +372,7 @@ final class AirportGuideTests: XCTestCase {
     // MARK: Detail panel
 
     func testGuideCardIsForYourOwnUpcomingFlights() {
-        let f = flight("HY 431", SFO, ORD)
+        let f = flight("YY 431", SFO, ORD)
         XCTAssertTrue(DetailLayout.cards(for: .scheduled, flight: f).contains(.airportGuide))
         XCTAssertTrue(DetailLayout.cards(for: .landed, flight: f).contains(.airportGuide))
         XCTAssertFalse(DetailLayout.cards(for: .arrived, flight: f).contains(.airportGuide))

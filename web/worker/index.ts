@@ -11,7 +11,7 @@ import { handleLive } from "./live";
 export interface Env {
   /** The Keepsky server (backend/), bound as a service. */
   BACKEND: Fetcher;
-  /** Where live flights come from: unset (off) or "aerodatabox". */
+  /** Where live flights come from: unset (off), "keepsky" (the server's own lookups, no key needed here) or "aerodatabox". */
   FLIGHT_SOURCE?: string;
   /** Secret, optional. Without it each person uses their own key. */
   FLIGHT_SOURCE_KEY?: string;
@@ -53,6 +53,16 @@ export function fromOurPages(req: Request, url: URL): boolean {
   if (req.method !== "GET" && req.method !== "HEAD") return false;
   const site = req.headers.get("sec-fetch-site");
   return site === null || site === "same-origin" || site === "none";
+}
+
+/**
+ * The iPhone, Mac and Android apps use this address too. They are not browsers: they send no Origin and no Sec-Fetch-Site,
+ * and each request carries the device's own key. A page on another website can't make one like it, because a browser
+ * always adds Origin to a request that changes something, and never adds a key by itself.
+ */
+export function fromAnApp(req: Request): boolean {
+  return req.headers.get("origin") === null && req.headers.get("sec-fetch-site") === null
+    && /^Bearer [0-9a-f]{64}$/.test(req.headers.get("authorization") ?? "");
 }
 
 /** Sends a request on to the server as the phone app would: no Origin, no cookies, the key as a bearer token. */
@@ -103,6 +113,11 @@ async function session(req: Request, env: Env, url: URL, ctx: ExecutionContext):
 function withoutAuth(req: Request): Headers { const h = new Headers(req.headers); for (const n of ["authorization", "content-length", "content-type"]) h.delete(n); return h; }
 function retryAfter(r: Response): Record<string, string> { const v = r.headers.get("retry-after"); return v ? { "retry-after": v } : {}; }
 
+/** What the owner's view (owner.html) may ask of the moderation routes. */
+const MOD_ROUTES = new Map([["/v1/mod/queue", "GET"], ["/v1/mod/photo", "GET"], ["/v1/mod/review", "POST"], ["/v1/mod/suspend", "POST"]]);
+/** The owner's key has to be in the request itself, put there by the page: a browser never adds that header alone. */
+const forModerator = (req: Request, p: string): boolean => MOD_ROUTES.get(p) === req.method && /^Bearer \S+$/.test(req.headers.get("authorization") ?? "");
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url), p = url.pathname;
@@ -110,11 +125,14 @@ export default {
     if (p.startsWith("/s/") || p.startsWith("/ph/")) return toBackend(req, env, url, null);
     // Payment companies call these directly; the server checks their signatures.
     if (p.startsWith("/v1/pay/")) return json({ error: "not_found" }, 404);
+    // The server's own rules decide the rest, exactly as for a browser; no cookie counts here.
+    if (p.startsWith("/v1/") && !/^\/v1\/(mod|jobs)\//.test(p) && fromAnApp(req)) return toBackend(req, env, url, null);
     if (!fromOurPages(req, url)) return json({ error: "browser_requests_not_allowed" }, 403);
     if (p === "/session" || p.startsWith("/session/")) return session(req, env, url, ctx);
     if (p.startsWith("/data/live/")) return handleLive(req, env, url, ctx);
-    // The moderator's and the background helper's routes have no business in a browser.
-    if (p.startsWith("/v1/mod/") || p.startsWith("/v1/jobs/")) return json({ error: "not_found" }, 404);
+    // The background helper's routes have no business in a browser, and of the moderator's only the owner's view's few.
+    // Those go on without this browser's own key.
+    if (p.startsWith("/v1/mod/") || p.startsWith("/v1/jobs/")) return forModerator(req, p) ? toBackend(req, env, url, null) : json({ error: "not_found" }, 404);
     if (p.startsWith("/v1/")) return toBackend(req, env, url, readKey(req, url));
     return json({ error: "not_found" }, 404);
   },

@@ -6,12 +6,12 @@ import UIKit
 /// without a person tapping through it. Release builds ignore them.
 ///
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.tab passport
-///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.flight "CB 515" -keepsky.shot.detent full -keepsky.shot.card rights
+///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.flight "ZZ 515" -keepsky.shot.detent full -keepsky.shot.card rights
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.weather YES -keepsky.shot.airport DEL -keepsky.shot.section outlook
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.launch welcome        (or whatsNew)
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.empty YES -keepsky.shot.tab flights
-///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.flight "VL 3" -keepsky.shot.schedule YES   (Your flight changed)
-///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.flight "VL 12" -keepsky.shot.card arrivalForecast -keepsky.shot.holding YES
+///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.flight "XX 3" -keepsky.shot.schedule YES   (Your flight changed)
+///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.flight "XX 12" -keepsky.shot.card arrivalForecast -keepsky.shot.holding YES
 ///     -keepsky.shot 1 -onboarding.done YES -keepsky.shot.tab flights -keepsky.shot.sky YES   (sky view, sample planes)
 ///     ... -keepsky.shot.sky YES -keepsky.shot.skydetail VLA12   (that sample plane's details)
 ///     ... -keepsky.shot.sky YES -keepsky.shot.skymode map   (the map instead of the sky chart)
@@ -34,13 +34,17 @@ enum ScreenshotScenario {
         #endif
     }
 
+    /// Lookups answer with made-up flights, except with `-keepsky.shot.nokey YES`: the app as someone without a
+    /// flight-data key has it.
+    static var usesDemoData: Bool { isActive && !UserDefaults.standard.bool(forKey: "keepsky.shot.nokey") }
+
     /// Tab of the iPhone shell to open: flights, friends or passport.
     static var tab: ShellTab? {
         guard isActive else { return nil }
         return UserDefaults.standard.string(forKey: "keepsky.shot.tab").flatMap(ShellTab.init(rawValue:))
     }
 
-    /// Display number of a flight to open, e.g. "CB 515".
+    /// Display number of a flight to open, e.g. "ZZ 515".
     static var flightNumber: String? {
         guard isActive else { return nil }
         return UserDefaults.standard.string(forKey: "keepsky.shot.flight")
@@ -126,7 +130,7 @@ enum ScreenshotScenario {
     /// with a live page.
     static func sampleFollowOffer(now: Date = .now) -> FlightOffer? {
         let dep = (now.addingTimeInterval(26 * 3600).timeIntervalSince1970 / 300).rounded() * 300
-        let file = FlightFile(number: "VL 88", airline: "Vela Airlines", from: "LHR", to: "DEL", dep: dep, arr: dep + 9 * 3600,
+        let file = FlightFile(number: "XX 88", airline: "Vela Airlines", from: "LHR", to: "DEL", dep: dep, arr: dep + 9 * 3600,
                               by: "Sam", page: "https://keepsky.example/f/demo")
         return file.offer(isDemo: true)
     }

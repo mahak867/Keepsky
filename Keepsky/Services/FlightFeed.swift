@@ -3,7 +3,7 @@ import CoreGraphics
 import CryptoKit
 
 // Flight feed: a public feed of flight photos with captions, likes and comments, tied to Keepsky flights.
-// It runs on the user's own Keepsky server (backend/src/social.ts), only once its FEED_SECRET is set.
+// It runs on the Keepsky server in use (backend/src/social.ts), only once its FEED_SECRET is set.
 //
 // Accounts: Sign in with Apple needs the paid Apple Developer Program, so each device makes its own random 256-bit
 // feed key (Keychain) and sends it as "Authorization: Bearer <64 hex>". The server stores only SHA-256 of it. The
@@ -323,7 +323,7 @@ enum FlightFeedError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .noServer: return String(localized: "The flight feed runs on your own Keepsky server. Add its address in Settings › Sync and email import.")
+        case .noServer: return String(localized: "The flight feed needs a Keepsky server. Choose one in Settings › Sync and email import.")
         case .featureOff: return String(localized: "Your Keepsky server hasn't turned the flight feed on yet. Its README says how (one secret and one migration).")
         case .needsAccount: return String(localized: "Pick a display name first.")
         case .nameNotAllowed: return String(localized: "That name can't be used. Try another.")

@@ -8,8 +8,13 @@ export interface Env {
   ALLOWED_SENDERS?: string;
   /** "DMY" (default) or "MDY": how to read 03/04/2025 in emails. */
   DATE_ORDER?: string;
-  /** Secret. The owner's own AeroDataBox key, used for every watched flight. */
+  /** Secret. The owner's AeroDataBox key: flight lookups for every app (src/lookup.ts) and watched flights. Unset: both are off. */
   AERODATABOX_KEY?: string;
+  /** Where its plan was bought: unset for RapidAPI, or "apimarket". */
+  LOOKUP_SHOP?: string;
+  /** Day of the month the plan renews, 1 to 28. Default 1. */
+  LOOKUP_RESET_DAY?: string;
+  // LOOKUP_UNITS_PER_MONTH and the other limits in src/lookup.ts (LOOKUP_LIMITS) are read by name.
   /** Secret. Lets devices share their own AeroDataBox key, stored wrapped with this. */
   KEY_WRAP_SECRET?: string;
   /** Minutes between checks near departure and in flight. Default 15. */

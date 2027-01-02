@@ -50,9 +50,10 @@ enum FAAStatus {
     static let url = URL(string: "https://nasstatus.faa.gov/api/airport-status-information")!
 
     /// Fetches and parses the feed; empty on any failure.
-    static func current() async -> [FAAProgram] {
-        guard let data = try? await HTTP.get(url, headers: ["Accept": "application/xml"], ttl: 60) else { return [] }
-        return FAAFeedParser.parse(data)?.items ?? []
+    /// nil when the feed couldn't be read: "nothing known" is not "no delays".
+    static func current() async -> [FAAProgram]? {
+        guard let data = try? await HTTP.get(url, headers: ["Accept": "application/xml"], ttl: 60) else { return nil }
+        return FAAFeedParser.parse(data)?.items
     }
 }
 

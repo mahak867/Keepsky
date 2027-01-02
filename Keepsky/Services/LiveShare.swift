@@ -112,7 +112,7 @@ enum LiveShareError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .noServer: return String(localized: "Add your Keepsky server in Settings › Sync and email import first.")
+        case .noServer: return String(localized: "Choose a Keepsky server in Settings › Sync and email import first.")
         case .serverTooOld: return String(localized: "Your server needs an update for live pages. Redeploy it as described in its README.")
         case .ended: return String(localized: "This flight landed more than 6 hours ago, so its live page has ended.")
         case .tooEarly: return String(localized: "You can make a live page up to 30 days before the flight lands.")

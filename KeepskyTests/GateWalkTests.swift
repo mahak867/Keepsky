@@ -10,10 +10,10 @@ private let start = Date(timeIntervalSince1970: 1_780_000_000)
 
 /// Two domestic legs through Delhi with `layover` minutes between them.
 private func plan(layover: Double, gates: (String?, String?) = ("C18", "M11"), terminals: (String?, String?) = (nil, nil)) -> ConnectionPlan {
-    var a = Flight(number: "CB 1", airlineName: "Cobalt Air", airlineIATA: "CB",
+    var a = Flight(number: "ZZ 1", airlineName: "Cobalt Air", airlineIATA: "ZZ",
                    departure: FlightEndpoint(airport: BLR, scheduled: start),
                    arrival: FlightEndpoint(airport: DEL, scheduled: start.addingTimeInterval(2.5 * 3600)))
-    var b = Flight(number: "CB 2", airlineName: "Cobalt Air", airlineIATA: "CB",
+    var b = Flight(number: "ZZ 2", airlineName: "Cobalt Air", airlineIATA: "ZZ",
                    departure: FlightEndpoint(airport: DEL, scheduled: a.arrival.scheduled.addingTimeInterval(layover * 60)),
                    arrival: FlightEndpoint(airport: BOM, scheduled: a.arrival.scheduled.addingTimeInterval((layover + 120) * 60)))
     a.arrival.gate = gates.0; b.departure.gate = gates.1

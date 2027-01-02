@@ -20,7 +20,6 @@ enum ConnectionsSheet: Identifiable, Equatable {
 /// Loads the friends and shows the section's sheets. On the whole list, as a modifier on a section is put on every row.
 struct ConnectionsPresenter: ViewModifier {
     @Binding var sheet: ConnectionsSheet?
-    @Binding var explainsPremium: Bool
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var friends = FriendsModel.shared
     @ObservedObject private var store = FlightFeedStore.shared
@@ -34,11 +33,6 @@ struct ConnectionsPresenter: ViewModifier {
                 case .connect: ConnectSheet().environmentObject(model).onDisappear { friends.clearMessages() }
                 case .agree(let f): AgreeSheet(friend: f).environmentObject(model)
                 }
-            }
-            .alert(Text("Comparing is part of Keepsky Premium"), isPresented: $explainsPremium) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text("Only the person who asks needs it. If a friend asks you, saying yes is free.")
             }
     }
 
@@ -57,7 +51,6 @@ struct ConnectionsPresenter: ViewModifier {
 /// The section in the Friends list.
 struct ConnectionsSection: View {
     @Binding var sheet: ConnectionsSheet?
-    @Binding var explainsPremium: Bool
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var friends = FriendsModel.shared
     @ObservedObject private var store = FlightFeedStore.shared
@@ -167,12 +160,13 @@ struct ConnectionsSection: View {
             .buttonStyle(.borderless)
             .accessibilityLabel(Text("More for \(f.firstName)"))
         default:
-            Button("Compare") {
-                if friends.list?.mayAsk == true { sheet = .agree(f) } else { explainsPremium = true }
+            // The server says who may start one. Nobody is shown a button that leads nowhere.
+            if friends.list?.mayAsk == true {
+                Button("Compare") { sheet = .agree(f) }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel(Text("Compare with \(f.firstName)"))
+                    .accessibilityIdentifier("friends.ask.\(f.id)")
             }
-            .buttonStyle(.bordered)
-            .accessibilityLabel(Text("Compare with \(f.firstName)"))
-            .accessibilityIdentifier("friends.ask.\(f.id)")
         }
     }
 

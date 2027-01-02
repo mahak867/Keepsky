@@ -81,17 +81,17 @@ struct OnboardingView: View {
         OnboardingPage {
             RouteArcDemo()
                 .padding(.top, 8)
-            Text("Your flights, followed gate to gate")
+            Text("Every flight you take, kept")
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("Keepsky watches each flight you add and tells you when the gate, time or aircraft changes, and where every fact came from.")
+            Text("Add a flight from your boarding pass, your booking email or by hand. Keepsky counts down to it, tells you when to leave for the airport, and keeps it in your Passport.")
                 .font(.title3).foregroundStyle(Theme.muted)
             PromiseRow(symbol: "person.crop.circle.badge.checkmark", title: "No account",
                        detail: "Nothing to sign up for. Your flights stay on this iPhone.")
             PromiseRow(symbol: "clock.badge.checkmark", title: "Source and age on every time",
                        detail: "If we don't know, we say so. Never shown as on time.")
-            PromiseRow(symbol: "key", title: "Live times with a free key",
-                       detail: "Add a free flight-data key in Settings > Flight data for live times. Until then, flights use simulated times marked Demo.")
+            PromiseRow(symbol: "airplane.departure", title: "Real times, gates and delays",
+                       detail: "Look your flight up by its number. If it isn't listed yet, type in the times on your ticket.")
         }
     }
 
@@ -105,7 +105,7 @@ struct OnboardingView: View {
                 .font(.body).foregroundStyle(Theme.muted)
 
             AddOptionRow(symbol: "magnifyingglass", title: "By flight number",
-                         detail: "Type the number and pick the day.") { startAdd(nil) }
+                         detail: model.provider.looksThingsUp ? "Type the number and pick the day." : "Type the number, then the times on your ticket.") { startAdd(nil) }
             AddOptionRow(symbol: "barcode.viewfinder", title: "Scan a boarding pass",
                          detail: "Point the camera at the barcode, on paper or on screen.") { startAdd(.scan) }
             AddOptionRow(symbol: "envelope.open", title: "From a booking email or PDF",
@@ -140,7 +140,9 @@ struct OnboardingView: View {
             Text("Get alerts for \(added?.number ?? "")?")
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("Keepsky checks your flights in the background and tells you when the gate, time or aircraft changes, when boarding starts and when you land.")
+            Text(model.looksUpForReal
+                 ? String(localized: "Keepsky checks your flights in the background and tells you when the gate, time or aircraft changes, when boarding starts and when you land.")
+                 : String(localized: "Keepsky reminds you about check-in, boarding and your connection, at the times you entered."))
                 .font(.title3).foregroundStyle(Theme.muted)
             Text("iOS asks you next. You can change this any time in Settings.")
                 .font(.footnote).foregroundStyle(Theme.muted)

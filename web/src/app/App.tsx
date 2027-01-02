@@ -1,3 +1,4 @@
+import { IN_APP } from "./inApp";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { AddFlight } from "../flights/AddFlight";
 import { FlightsPage } from "../flights/FlightsPage";
@@ -67,6 +68,8 @@ export function App() {
 
   const badge = unread > 0 ? <span className="badge"><span aria-hidden="true">{unread > 99 ? "99+" : unread}</span><span className="vh">{unread} new</span></span> : null;
   const place = (x: (typeof TABS)[number]) => <Link key={x.to} to={x.to} className="dock-item" aria-current={here === x.to ? "page" : undefined}><span className="dock-icon"><Icon name={x.icon} size={25} />{x.to === "/feed" && badge}</span>{x.label}</Link>;
+  // Only the sky, whatever else is pressed: the app has the rest itself.
+  if (IN_APP) return <div className="app"><main id="main" tabIndex={-1} style={{ outline: "none", minWidth: 0 }}><Guard><Suspense fallback={<Loading />}>{screen("/sky")}</Suspense></Guard></main><Toasts /></div>;
   return (
     <div className="app">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main")!; m.focus(); m.scrollIntoView(); }}>Skip to content</a>
@@ -92,4 +95,4 @@ export function App() {
   );
 }
 /** The settings button that sits in each page's header on a phone, where there is no bar along the top. */
-export const SettingsButton = () => <span className="phone-only"><IconButton icon="settings" label="Settings" look="filled" onClick={() => go("/settings")} /></span>;
+export const SettingsButton = () => IN_APP ? null : <span className="phone-only"><IconButton icon="settings" label="Settings" look="filled" onClick={() => go("/settings")} /></span>;

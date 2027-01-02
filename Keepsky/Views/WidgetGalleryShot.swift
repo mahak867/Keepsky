@@ -40,7 +40,7 @@ struct WidgetGalleryPage: View {
     /// The demo trip's SFO → ORD → FRA connection, so the large widget shows a connection check.
     private var day: TodayTrip.Day? {
         let mine = flights.filter { !$0.isFriend }
-        let pair = mine.filter { $0.number == "HY 431" || $0.number == "HY 88" }
+        let pair = mine.filter { $0.number == "YY 431" || $0.number == "YY 88" }
         return TodayTrip.day(pair.count == 2 ? pair : mine, now: now)
     }
 

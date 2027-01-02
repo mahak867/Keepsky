@@ -13,12 +13,12 @@
 /* The dock: four places with posting a photo between them, hovering over every page at every size. */
 .dock { position: fixed; z-index: 30; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(424px, calc(100vw - 24px)); grid-template-rows: 100%; height: 76px; padding: 0 6px; border: 1px solid var(--gloss-line); border-radius: 26px; background: linear-gradient(180deg, light-dark(#ffffffe6, #2a2a30cc), light-dark(#f4f7faf0, #0e0e11e6)); backdrop-filter: blur(20px) saturate(1.8); box-shadow: var(--gloss-edge), var(--gloss-drop); }
 .dock-item { position: relative; display: grid; justify-items: center; align-content: end; gap: 5px; min-width: 0; padding: 0 0 13px; border-radius: 20px; color: var(--muted); text-decoration: none; font: 550 0.6875rem/1.2 var(--font); white-space: nowrap; }
-.dock-item[aria-current="page"] { color: var(--ink); font-weight: 650; }
-.dock-item[aria-current="page"] .dock-icon svg { fill: color-mix(in oklab, currentColor 22%, transparent); filter: drop-shadow(0 0 7px light-dark(transparent, #ffffff73)); }
+.dock-item[aria-current] { color: var(--ink); font-weight: 650; }
+.dock-item[aria-current] .dock-icon svg { fill: color-mix(in oklab, currentColor 22%, transparent); filter: drop-shadow(0 0 7px light-dark(transparent, #ffffff73)); }
 .dock-icon { position: relative; display: grid; place-items: center; width: 34px; height: 30px; border-radius: 11px; box-shadow: inset 0 1px 0 transparent; transition: transform var(--spring), box-shadow var(--snappy), background var(--snappy); }
 /* Where you are: a small light under the name. */
 .dock-item::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 16px; height: 3px; margin-left: -8px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 10px light-dark(transparent, #ffffffcc); transform: scaleX(0); transition: transform var(--smooth); }
-.dock-item[aria-current="page"]::after { transform: none; }
+.dock-item[aria-current]::after { transform: none; }
 .dock-item .badge { position: absolute; top: -5px; left: 21px; }
 .dock-post { overflow: visible; }
 .dock-post .dock-icon { width: 54px; height: 54px; border-radius: 17px; color: light-dark(#ffffff, #f7f8fa); background: linear-gradient(180deg, #4b4b52, #1a1a1e 58%, #111114); box-shadow: inset 0 1px 0 #ffffff70, inset 0 0 0 1px #ffffff1f, inset 0 -1px 0 #000000d9, 0 12px 24px -4px #000000b3; }
@@ -59,3 +59,6 @@
 [data-plain] *, [data-plain] ::before, [data-plain] ::after { box-shadow: none !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 [data-plain] .dock { background: var(--raised); }
 [data-plain] .feed-top { background: var(--ground); }
+/* Inside Keepsky's Android app (app/inApp.ts), which has its own bars. */
+:root[data-in-app] { --top: 0px; --dock: var(--in-bottom); }
+[data-in-app] .page { padding-top: calc(var(--s4) + var(--in-top)); }

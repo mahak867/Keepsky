@@ -291,6 +291,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         switch tab {
         case .flights, .sky: self = .flights
         case .friends, .feed: self = .friends
+        case .airports: self = .airports
         case .passport: self = .passport
         }
     }

@@ -20,7 +20,7 @@ async function watch(id: string, key: string, dep: number, arr: number) {
 }
 
 beforeEach(async () => {
-  await env.DB.batch(["watches", "statuses", "provider_keys", "budgets", "inbox_items", "rate"].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
+  await env.DB.batch(["watches", "statuses", "provider_keys", "budgets", "inbox_items", "rate", "lookup_answers", "lookup_units"].map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
 });
 
 describe("pollDue", () => {

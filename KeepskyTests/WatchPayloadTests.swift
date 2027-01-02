@@ -11,15 +11,15 @@ private let CDG = airport("CDG", country: "France", lat: 49.01, lon: 2.55)
 private let start = Date(timeIntervalSince1970: 1_780_000_000)
 
 private func flight(_ number: String, from: AirportRef, to: AirportRef, departs: Date, minutes: Double = 120) -> Flight {
-    Flight(number: number, airlineName: "Cobalt Air", airlineIATA: "CB",
+    Flight(number: number, airlineName: "Cobalt Air", airlineIATA: "ZZ",
            departure: FlightEndpoint(airport: from, scheduled: departs),
            arrival: FlightEndpoint(airport: to, scheduled: departs.addingTimeInterval(minutes * 60)))
 }
 
 /// Two domestic legs through Delhi (minimum connection 60 min) with `layover` minutes between them.
 private func legs(layover: Double) -> (Flight, Flight) {
-    var a = flight("CB 1", from: BLR, to: DEL, departs: start, minutes: 150)
-    var b = flight("CB 2", from: DEL, to: BOM, departs: a.arrival.scheduled.addingTimeInterval(layover * 60))
+    var a = flight("ZZ 1", from: BLR, to: DEL, departs: start, minutes: 150)
+    var b = flight("ZZ 2", from: DEL, to: BOM, departs: a.arrival.scheduled.addingTimeInterval(layover * 60))
     a.arrival.gate = "C18"
     b.departure.gate = "M11"
     return (a, b)
@@ -34,7 +34,7 @@ final class WatchPayloadTests: XCTestCase {
         let info = WatchPayload.info(flights: [a, b], plans: plans)
         let c = try XCTUnwrap(info[a.id.uuidString]?.connection)
         XCTAssertNil(info[b.id.uuidString], "the last flight has no connection and no rights")
-        XCTAssertEqual(c.nextNumber, "CB 2")
+        XCTAssertEqual(c.nextNumber, "ZZ 2")
         XCTAssertEqual(c.nextGate, "M11")
         // Leave the aircraft 10 + walk 10 + boarding closes 15 = 35 of 70 minutes.
         XCTAssertEqual(c.marginMinutes, 35)
@@ -84,7 +84,7 @@ final class WatchPayloadTests: XCTestCase {
     // MARK: Passenger rights
 
     func testCancelledEuropeanFlightSendsTheCompensationHeadline() throws {
-        var f = flight("CB 9", from: FRA, to: CDG, departs: start, minutes: 75)
+        var f = flight("ZZ 9", from: FRA, to: CDG, departs: start, minutes: 75)
         f.phase = .cancelled
         let info = try XCTUnwrap(WatchPayload.info(flights: [f], plans: [])[f.id.uuidString])
         let expected = try XCTUnwrap(PassengerRights.assess(f).first { $0.amount != nil })
@@ -95,9 +95,9 @@ final class WatchPayloadTests: XCTestCase {
     }
 
     func testShortDelayAndFriendsSendNothing() {
-        var late = flight("CB 9", from: FRA, to: CDG, departs: start, minutes: 75)
+        var late = flight("ZZ 9", from: FRA, to: CDG, departs: start, minutes: 75)
         late.departure.revised = start.addingTimeInterval(30 * 60)
-        var friend = flight("CB 10", from: FRA, to: CDG, departs: start, minutes: 75)
+        var friend = flight("ZZ 10", from: FRA, to: CDG, departs: start, minutes: 75)
         friend.phase = .cancelled
         friend.friendName = "Sam"
         XCTAssertTrue(WatchPayload.info(flights: [late, friend], plans: []).isEmpty)
@@ -113,11 +113,11 @@ final class WatchPayloadTests: XCTestCase {
     }
 
     func testConnectionText() {
-        var c = WatchConnection(nextNumber: "CB 2", nextGate: "M11", risk: .tight, marginMinutes: 25, walkMinutes: 12)
+        var c = WatchConnection(nextNumber: "ZZ 2", nextGate: "M11", risk: .tight, marginMinutes: 25, walkMinutes: 12)
         XCTAssertEqual(c.marginText, "25m to spare")
         XCTAssertEqual(c.walkText, "Gate to gate about 12m")
         XCTAssertEqual(c.walkSymbol, "figure.walk")
-        XCTAssertEqual(c.nextText, "Then CB 2 from gate M11")
+        XCTAssertEqual(c.nextText, "Then ZZ 2 from gate M11")
         c.marginMinutes = -10
         c.walkMeasured = true
         c.likelyTrain = true
@@ -125,7 +125,7 @@ final class WatchPayloadTests: XCTestCase {
         XCTAssertEqual(c.marginText, "10m short")
         XCTAssertEqual(c.walkText, "Gate to gate 12m")
         XCTAssertEqual(c.walkSymbol, "tram.fill")
-        XCTAssertEqual(c.nextText, "Then CB 2")
+        XCTAssertEqual(c.nextText, "Then ZZ 2")
         c.walkMinutes = nil
         XCTAssertNil(c.walkText)
     }
@@ -137,7 +137,7 @@ final class WatchPayloadTests: XCTestCase {
     }
 
     func testRelevanceWindowRunsFromThreeHoursBeforeDepartureToLanding() {
-        let f = flight("CB 1", from: BLR, to: DEL, departs: start)
+        let f = flight("ZZ 1", from: BLR, to: DEL, departs: start)
         XCTAssertEqual(scored(f, hoursBefore: 4).score, 0)
         let r = scored(f, hoursBefore: 2)
         XCTAssertEqual(r.score, 90)
@@ -146,9 +146,9 @@ final class WatchPayloadTests: XCTestCase {
     }
 
     func testRelevanceRisesWhenSomethingNeedsALook() {
-        let f = flight("CB 1", from: BLR, to: DEL, departs: start)
-        let tight = WatchFlightInfo(connection: WatchConnection(nextNumber: "CB 2", risk: .tight, marginMinutes: 10))
-        let relaxed = WatchFlightInfo(connection: WatchConnection(nextNumber: "CB 2", risk: .relaxed, marginMinutes: 90))
+        let f = flight("ZZ 1", from: BLR, to: DEL, departs: start)
+        let tight = WatchFlightInfo(connection: WatchConnection(nextNumber: "ZZ 2", risk: .tight, marginMinutes: 10))
+        let relaxed = WatchFlightInfo(connection: WatchConnection(nextNumber: "ZZ 2", risk: .relaxed, marginMinutes: 90))
         let rights = WatchFlightInfo(rightsHeadline: "Up to €250 compensation")
         XCTAssertEqual(scored(f, tight, hoursBefore: 1).score, 100)
         XCTAssertEqual(scored(f, relaxed, hoursBefore: 1).score, 90)
@@ -157,7 +157,7 @@ final class WatchPayloadTests: XCTestCase {
     }
 
     func testRelevanceForAGateThatJustMoved() {
-        var f = flight("CB 1", from: BLR, to: DEL, departs: start)
+        var f = flight("ZZ 1", from: BLR, to: DEL, departs: start)
         let now = start.addingTimeInterval(-3600)
         f.gateLog = [GateSighting(side: "dep", gate: "A1", norm: "A1", at: now.addingTimeInterval(-3600)),
                      GateSighting(side: "dep", gate: "B7", norm: "B7", at: now.addingTimeInterval(-10 * 60))]
@@ -166,7 +166,7 @@ final class WatchPayloadTests: XCTestCase {
     }
 
     func testCancelledAndFriendsFlightsAreNotRanked() {
-        var f = flight("CB 1", from: BLR, to: DEL, departs: start)
+        var f = flight("ZZ 1", from: BLR, to: DEL, departs: start)
         f.phase = .cancelled
         XCTAssertEqual(scored(f, hoursBefore: 1).score, 0)
         f.phase = .scheduled

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Screenshot runs only (Debug builds with `-keepsky.shot 1`):
-///   `-keepsky.shot.livepage YES`  the Live page sheet for the demo flight in the air (VL 12), with a made-up page
+///   `-keepsky.shot.livepage YES`  the Live page sheet for the demo flight in the air (XX 12), with a made-up page
 ///                                  that is never sent or saved
 ///   `-keepsky.shot.story recap`   the Year in review story, opened on its last card (the year on one card)
 ///   `-keepsky.shot.siri YES`      what Siri says and shows for "What's my gate", "When does my flight land",
@@ -38,7 +38,7 @@ private struct ShareRecapSiriShots: ViewModifier {
     private func open() async {
         let d = UserDefaults.standard
         if d.bool(forKey: "keepsky.shot.livepage"),
-           let f = model.flights.first(where: { $0.number == "VL 12" && !$0.isFriend }) ?? model.flights.first {
+           let f = model.flights.first(where: { $0.number == "XX 12" && !$0.isFriend }) ?? model.flights.first {
             LiveShareManager.shared.seedForScreenshots(flightID: f.id)
             livePage = f.id
         } else if d.string(forKey: "keepsky.shot.story") == "recap" {
@@ -73,8 +73,8 @@ struct SiriAnswersPage: View {
         let landing = LandingAnswer.answer(flights: flights, now: now)
         let landingFlight = landing.flightID.flatMap { id in flights.first { $0.id == id } }
         let delayFlight = flightForQuestion(flights, now: now, includeCancelled: true)
-        let tracked = flights.first { $0.number == "VL 3" } ?? flights.first
-        let trackedNumber = tracked?.number ?? "VL 3"
+        let tracked = flights.first { $0.number == "XX 3" } ?? flights.first
+        let trackedNumber = tracked?.number ?? "XX 3"
         return [
             Answer(question: String(localized: "What's my gate?"), line: NextGateIntent.answer(flights: flights, now: now),
                    snippet: gateFlight.map { FlightSnippet.make($0, now: now, focus: .gate) }),

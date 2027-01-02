@@ -28,5 +28,5 @@ simple = { limit = 60, period = 60 }
 # Airport weather reports are the US government's and free for any use, so they are on.
 [vars]
 WEATHER_SOURCE = "noaa"
-# FLIGHT_SOURCE = "aerodatabox"   # flight lookups; each person adds a key, or set the secret FLIGHT_SOURCE_KEY
+# FLIGHT_SOURCE = "keepsky"       # flight lookups through the server's own plan (backend/README.md, "Flight lookups"); nobody needs a key
 # PLANE_SOURCE = "adsbfi"         # positions for the sky view

@@ -69,9 +69,9 @@ final class LockScreenTodayTripTests: XCTestCase {
 
     /// SFO → ORD at T0 + 1 h (4 h), then ORD → BOS 95 minutes after landing.
     private func trip(gate: String? = "D14") -> (Flight, Flight) {
-        var a = flight("HY 1", SFO, ORD, dep: T0.addingTimeInterval(3600), block: 4)
+        var a = flight("YY 1", SFO, ORD, dep: T0.addingTimeInterval(3600), block: 4)
         a.departure.gate = gate
-        let b = flight("HY 2", ORD, BOS, dep: a.arrival.scheduled.addingTimeInterval(95 * 60), block: 3)
+        let b = flight("YY 2", ORD, BOS, dep: a.arrival.scheduled.addingTimeInterval(95 * 60), block: 3)
         return (a, b)
     }
 
@@ -98,7 +98,7 @@ final class LockScreenTodayTripTests: XCTestCase {
     func testLegDetailBeforeDuringAndAfter() {
         let (a, _) = trip()
         let dep = Fmt.time(a.departure.best, tz: SFO.timeZone)
-        XCTAssertEqual(LockScreenLines.legTitle(a), "HY 1 SFO→ORD")
+        XCTAssertEqual(LockScreenLines.legTitle(a), "YY 1 SFO→ORD")
         XCTAssertEqual(LockScreenLines.legDetail(a, now: T0), "\(dep) · Gate D14")
         var terminalOnly = trip(gate: nil).0
         terminalOnly.departure.terminal = "2"
@@ -109,7 +109,7 @@ final class LockScreenTodayTripTests: XCTestCase {
         var cancelled = a
         cancelled.phase = .cancelled
         XCTAssertEqual(LockScreenLines.legDetail(cancelled, now: T0), "Cancelled")
-        var landed = flight("HY 7", SFO, ORD, dep: T0.addingTimeInterval(-10 * 3600))
+        var landed = flight("YY 7", SFO, ORD, dep: T0.addingTimeInterval(-10 * 3600))
         XCTAssertEqual(LockScreenLines.legDetail(landed, now: T0), "Arrived")
         landed.arrival.baggageBelt = "7"
         XCTAssertEqual(LockScreenLines.legDetail(landed, now: T0), "Arrived · Belt 7")
@@ -119,11 +119,11 @@ final class LockScreenTodayTripTests: XCTestCase {
         let (a, b) = trip()
         let day = try XCTUnwrap(TodayTrip.day([a, b], now: T0))
         let dep = Fmt.time(a.departure.best, tz: SFO.timeZone)
-        XCTAssertEqual(LockScreenLines.inline(day, now: T0), "HY 1 · Gate D14 · \(dep)")
-        XCTAssertEqual(LockScreenLines.inline(day, now: T0, compact: true), "HY 1 · \(dep)")
+        XCTAssertEqual(LockScreenLines.inline(day, now: T0), "YY 1 · Gate D14 · \(dep)")
+        XCTAssertEqual(LockScreenLines.inline(day, now: T0, compact: true), "YY 1 · \(dep)")
         let air = T0.addingTimeInterval(3 * 3600)
         let inAir = try XCTUnwrap(TodayTrip.day([a, b], now: air))
-        XCTAssertEqual(LockScreenLines.inline(inAir, now: air), "HY 1 · Lands \(Fmt.time(a.arrival.best, tz: ORD.timeZone))")
+        XCTAssertEqual(LockScreenLines.inline(inAir, now: air), "YY 1 · Lands \(Fmt.time(a.arrival.best, tz: ORD.timeZone))")
     }
 
     func testCircularProgressAndCounter() throws {

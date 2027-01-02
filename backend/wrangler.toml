@@ -28,6 +28,10 @@ DATE_ORDER = "DMY"
 NEAR_POLL_MINUTES = "15"
 # AeroDataBox calls per key per UTC day. The free RapidAPI tier is small, so keep this low.
 DAILY_POLL_BUDGET = "25"
+# Flight lookups for every app (README.md, "Flight lookups"). Off until the secret AERODATABOX_KEY is set.
+# LOOKUP_UNITS_PER_MONTH = "4800"  # the month's cap in AeroDataBox units; keep it a little under the plan you bought
+# LOOKUP_RESET_DAY = "1"           # the day of the month your plan renews (1 to 28)
+# LOOKUP_SHOP = "apimarket"        # only when the plan was bought at API.Market instead of RapidAPI
 # Optional: only accept email from these senders (comma separated). Empty = anyone who knows the address.
 ALLOWED_SENDERS = ""
 # Flight feed: different people's reports that hide a post or comment until it is reviewed.
@@ -67,6 +71,6 @@ WEB_APP_URL = "https://keepsky.mahakf.xyz"
 #   AERODATABOX_KEY   your own AeroDataBox key, used to check every watched flight
 #   KEY_WRAP_SECRET   a long random string; lets devices share their own key instead
 #   FEED_SECRET       a long random string; turns the flight feed on and signs its photo URLs
-#   MOD_TOKEN         a long random string; your key to the moderation routes (/v1/mod/...)
-#   EARLY_LIST_KEY    a long random string; your key to the early access list (/early-access-list on the web app)
+#   MOD_TOKEN         a long random string; your key to the moderation routes (/v1/mod/..., /owner on the web app)
+#   EARLY_LIST_KEY    a long random string; your key to the early access list (/owner on the web app)
 #   JOBS_TOKEN        a long random string; the background helper's key (oracle/), only if you run one

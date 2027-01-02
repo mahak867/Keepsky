@@ -38,7 +38,8 @@ struct SkyAircraftIdentity: Hashable {
            let a = AirlineDirectory.all.first(where: { $0.icao == code }) {
             return a.name
         }
-        guard let o = SkyRouteParser.clean(owner), !SkyRouteParser.looksLikeLessor(o) else { return nil }
+        // A register names private owners too. Only a company's name is shown.
+        guard let o = SkyRouteParser.clean(owner), SkyRouteParser.looksLikeCompany(o), !SkyRouteParser.looksLikeLessor(o) else { return nil }
         return o
     }
 
@@ -124,6 +125,17 @@ enum SkyRouteParser {
     static func clean(_ s: String?) -> String? {
         guard let t = s?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
         return t
+    }
+
+    /// True for an owner that reads as an airline or another company, not as a person.
+    static func looksLikeCompany(_ owner: String) -> Bool {
+        let words = Set(owner.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init))
+        let company: Set<String> = ["air", "airline", "airlines", "airways", "airlink", "aviation", "aero", "aerolineas", "aerospace", "avia", "aviacion",
+                                    "cargo", "express", "jet", "jets", "lines", "lineas", "linhas", "luftfahrt", "flug", "helicopters", "helicopter",
+                                    "inc", "llc", "ltd", "limited", "corp", "corporation", "company", "gmbh", "plc", "pty", "sarl", "srl", "spa", "bv",
+                                    "force", "navy", "army", "police", "government", "ministry", "guard", "department", "university"]
+        if !words.isDisjoint(with: company) { return true }
+        return AirlineDirectory.all.contains { $0.name.compare(owner, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }
     }
 
     /// True for an owner that reads as a bank, trust or leasing company rather than the airline flying the plane.
