@@ -24,15 +24,27 @@ def shot(n, show=False):
 time.sleep(10)
 print(run("install", "app.apk", t=120).decode())
 S = f"am start -W -n {A}/app.keepsky.MainActivity"
-sh(S); time.sleep(5); tap("Skip"); tap("Skip", 3)
-sh(S + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'BA 117 LHR to JFK Sun 14 Mar 2027, 11:25 Arrives 14:20'")
-time.sleep(3); tap("Add 1 flight") if find("Add 1 flight", 4) else tap("Add"); time.sleep(3); shot("added", True)
-sh("logcat -c")
-if find("Departs in") is None: sh(S); time.sleep(2)
-tap("BA 117")
-ok = True
-for i in range(6):
-    time.sleep(2)
-    if not shot(f"page-{i}", i == 5): ok = False; break
-print("RESULT", "page stays" if ok else "emulator stopped", flush=True)
-if ok: print(sh("logcat -d '*:E'")[-3000:])
+def where(n):
+    time.sleep(4)
+    d = sh("dumpsys window windows")
+    i = d.find("Window{"); blocks = re.split(r"\n  Window #\d+ ", d)
+    for b in blocks:
+        if A + "/app.keepsky.MainActivity" in b.split("\n")[0]:
+            keep = [l.strip() for l in b.split("\n") if re.search(r"Frames:|mFrame|frame=|layoutInDisplayCutoutMode|fl=|fitSides|fitTypes|CUTOUT", l)]
+            print("WHERE", n, " || ".join(keep)[:900], flush=True)
+    shot(n, True)
+    top = run("exec-out", "screencap", "-p")
+    if top:
+        im = Image.open(io.BytesIO(top)).convert("RGB"); w, hh = im.size
+        print("TOPROWS", n, [im.getpixel((w // 3, y)) for y in (2, 40, 80, 120, 135, 140, 160, 200)], flush=True)
+print("CUTOUT", sh("dumpsys display | grep -i cutout | head -3")[:600]); print(sh("wm size; wm density; cmd overlay list | grep -i cutout"))
+sh(S); time.sleep(5); tap("Skip"); tap("Skip", 3); where("1-first-start")
+sh("input keyevent HOME"); time.sleep(2); sh(f"am kill {A}"); time.sleep(1); sh(S); where("2-after-system-closed-app")
+sh("settings put global always_finish_activities 1; input keyevent HOME"); time.sleep(3); sh(S); where("3-activity-made-again")
+sh("settings put global always_finish_activities 0")
+sh("cmd uimode night no"); where("4-light"); sh("cmd uimode night yes"); where("5-dark")
+sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); sh("settings put system user_rotation 0"); where("6-turned-and-back")
+print(sh(f"cmd locale set-app-locales {A} --locales de-DE")); where("7-other-language")
+sh("wm density 380"); where("8-density"); sh("wm density reset")
+sh(f"am force-stop {A}"); sh(S); where("9-fresh")
+print("RESULT done")

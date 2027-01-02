@@ -9,10 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: as-now, api: 35, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
-          - { n: vulkan-on, api: 35, target: default, opts: "-gpu swiftshader_indirect" }
-          - { n: angle, api: 35, target: default, opts: "-gpu swangle_indirect" }
-          - { n: android-14, api: 34, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+          - { n: android-15, api: 35, target: default, opts: "-gpu swangle_indirect" }
+          - { n: android-15-old-drawing, api: 35, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
+          - { n: android-14, api: 34, target: default, opts: "-gpu swangle_indirect" }
           - { n: android-11, api: 30, target: default, opts: "-gpu swiftshader_indirect -feature -Vulkan" }
     name: ${{ matrix.n }}
     steps:
