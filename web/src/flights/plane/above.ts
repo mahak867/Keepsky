@@ -3,16 +3,14 @@
 import { DirectionalLight, Group, HemisphereLight, Mesh, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, ShadowMaterial, ACESFilmicToneMapping, Box3, WebGLRenderer } from "three";
 import { modelFor } from "../../sky/scene/models";
 import { loadModel, paintedCopy } from "../../sky/scene/planes";
-import { rad, softBoxes, tint } from "./stage";
-
-const LONG = 10, UP = 58 * rad;
-export interface SunFrom { /** The share of the flight with sun on each side, 0 to 1. */ left: number; right: number }
+import { LONG, rad, UP, type SunFrom } from "./look";
+import { studioLight, tint } from "./stage";
 
 export async function createAbove(canvas: HTMLCanvasElement, type: string, sun: SunFrom, o: { look: "dark" | "light"; tail: string; calm: boolean; lost: () => void }): Promise<{ end(): void }> {
   const model = await loadModel(modelFor(type)!), dark = o.look === "dark";
   const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   gl.toneMapping = ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = PCFShadowMap; gl.setClearAlpha(0);
-  const scene = new Scene(), camera = new PerspectiveCamera(22, 1, 1, 80), light = softBoxes(gl, o.look);
+  const scene = new Scene(), camera = new PerspectiveCamera(22, 1, 1, 80), light = studioLight(gl, o.look);
   scene.environment = light.texture; scene.environmentIntensity = dark ? 0.3 : 0.5;
 
   const plane = new Group(), body = paintedCopy(model, tint(o.tail));
