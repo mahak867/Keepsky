@@ -148,6 +148,17 @@ for (const [device, make] of [["a device that draws the 3D phone too slowly", sl
   expect(await sideways(page)).toBeLessThanOrEqual(0); expect(errors).toEqual([]);
 });
 
+test("pictures that don't arrive cost the 3D phone, not the story", async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  const story = async (p: Page) => { await expect(p.locator("html")).toHaveClass(/simple/, { timeout: 30_000 }); await expect(p.locator("html")).not.toHaveClass(/still|loading/); await to(p, 0.45); await expect(p.locator(".step.in h2")).toContainText("Open its window.", { timeout: 15_000 }); expect(Math.abs(await p.locator("#stage").evaluate((e) => e.getBoundingClientRect().top))).toBeLessThan(2); };
+  const never = (p: Page) => p.route("**/early/app-*.webp", () => undefined);
+  // Without 3D graphics it opens by itself after a few seconds.
+  await never(page); await noGraphics(page); await page.goto("/early-access", { waitUntil: "commit" }); await story(page);
+  // With them it waits longer, unless someone asks for the page now.
+  const other = await (await browser.newContext({ baseURL: "http://localhost:8787" })).newPage(); await never(other); await moving(other); await other.goto("/early-access", { waitUntil: "commit" });
+  await other.getByRole("button", { name: "Open the page now" }).click({ timeout: 30_000 }); await story(other); await other.context().close();
+});
+
 test("a shared link to one part opens at that part, with and without the motion", async ({ page, browser }) => {
   test.setTimeout(120_000);
   // 60 px under the top, clear of the header; Safari rounds a page position its own way, so a pixel either side is fine.

@@ -37,25 +37,32 @@ function keepsUp(phone: Phone): boolean {
 }
 
 export async function start(): Promise<void> {
-  let done = 0, shown = 0; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
+  let done = 0, shown = 0, closed = false; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;
+  // From here a slow device or line costs the 3D phone, not the story: when ten seconds have gone (early/start.js) or
+  // someone presses "Open the page now", it opens with the flat one and the pictures come in as they arrive.
+  root.dataset.story = "on"; const now = new Promise<true>((go) => document.addEventListener("early:now", () => go(true), { once: true }));
   let tick = began;
-  const count = setInterval(() => { const t = performance.now(), full = (done / need) * 100; shown += (full - shown) * (1 - 0.86 ** ((t - tick) / 16)); tick = t; // by the clock: a tab in the background ticks rarely
+  const count = setInterval(() => { const t = performance.now(), full = Math.min(100, (done / need) * 100); shown += (full - shown) * (1 - 0.86 ** ((t - tick) / 16)); tick = t; // by the clock: a tab in the background ticks rarely
     shade.style.transform = `translateY(${-shown * 0.94}%)`; pct.textContent = `${Math.round(shown)}%`; }, 16);
   const canvas = $<HTMLCanvasElement>("#phone"), card = hasCard(), three = card ? import("./phone") : undefined; three?.catch(() => undefined);
   let solid: Phone | undefined;
+  const screens = Promise.all(SCREENS.map(async (f) => {
+    const src = `${import.meta.env.BASE_URL}early/app-${f}.webp`, plain = async () => { const i = new Image(); i.src = src; await i.decode(); return i; };
+    if (!card) { await plain(); done++; return undefined; }
+    const pixels = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${f}: ${r.status}`)))).catch(plain); // where fetch isn't allowed, an ordinary picture may be
+    const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
+  }));
+  const view = Promise.race([$<HTMLImageElement>(`.air [data-sky="${root.dataset.sky}"] img`).decode().catch(() => undefined), wait(3000)]).then(() => { done++; }); // the view, before the shade is all the way up
+  const ready = (async () => {
+    const [maps] = await Promise.all([screens, view, document.fonts.ready]);
+    if (three && !closed) try { const { createPhone } = await three; if (!closed) solid = createPhone(canvas, Object.fromEntries(maps.filter((m) => m !== undefined)) as Record<ScreenName, ImageBitmap>); } catch { /* the flat one, then */ }
+    return false;
+  })();
   try {
-    const maps = await Promise.all(SCREENS.map(async (f) => {
-      const src = `${import.meta.env.BASE_URL}early/app-${f}.webp`, plain = async () => { const i = new Image(); i.src = src; await i.decode(); return i; };
-      if (!card) { await plain(); done++; return undefined; }
-      const pixels = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`${f}: ${r.status}`)))).catch(plain); // where fetch isn't allowed, an ordinary picture may be
-      const bitmap = await createImageBitmap(pixels, { imageOrientation: "flipY" }); done++; return [f, bitmap] as const;
-    }));
-    if (!root.classList.contains("loading")) return; // it took too long, and the page has opened without it
-    await Promise.race([$<HTMLImageElement>(`.air [data-sky="${root.dataset.sky}"] img`).decode().catch(() => undefined), wait(3000)]); done++; // the view, before the shade is all the way up
-    if (three) try { solid = (await three).createPhone(canvas, Object.fromEntries(maps.filter((m) => m !== undefined)) as Record<ScreenName, ImageBitmap>); } catch { /* the flat one, then */ }
-    await document.fonts.ready; done++;
-    await wait(Math.max(0, least - (performance.now() - began))); while (shown < 99.4) await wait(16);
-  } finally { clearInterval(count); }
+    const hurried = await Promise.race([ready, now, ...(card ? [] : [wait(4000)])]); closed = true; done = need;
+    if (hurried !== true) await Promise.race([now, wait(Math.max(0, least - (performance.now() - began)))]);
+    while (shown < 99.4) await wait(16);
+  } finally { closed = true; clearInterval(count); }
   if (!root.classList.contains("loading")) return;
   // The opening is for someone who is looking.
   while (document.hidden) await wait(200);
