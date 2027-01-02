@@ -114,6 +114,7 @@ test("without motion it is an ordinary page, and the page's own switch is kept",
 const slowCard = (page: Page) => page.addInitScript(() => {
   const get = HTMLCanvasElement.prototype.getContext as (...a: unknown[]) => unknown, read = WebGL2RenderingContext.prototype.readPixels as (...a: unknown[]) => void;
   HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, o?: object) { return get.call(this, kind, { ...o, failIfMajorPerformanceCaveat: false }); } as never;
+  const ask = WebGL2RenderingContext.prototype.getParameter as (...a: unknown[]) => unknown; WebGL2RenderingContext.prototype.getParameter = function (this: WebGL2RenderingContext, n: number) { return n === 0x9246 || n === 0x1f01 ? "An old card" : ask.call(this, n); } as never;
   WebGL2RenderingContext.prototype.readPixels = function (this: WebGL2RenderingContext, ...a: unknown[]) { const until = performance.now() + 100; while (performance.now() < until) { /* a slow device */ } read.apply(this, a); } as never;
 });
 
