@@ -20,7 +20,9 @@ export function createFlatPhone(canvas: HTMLElement): Stand {
   function paint() {
     asked = false;
     const wide = innerWidth > 700, shape = w / h, unit = h / TALL, px = wide ? Math.min(1, Math.max(0.72, shape / 1.45)) : innerHeight < 720 ? 0.8 : 1; // as in phone.ts
-    const x = pose.x * (wide ? shape / 1.6 : 1) * unit, y = (pose.y + enter.y) * unit;
+    // Turned away, the 3D phone is narrower and leaves the words room. This one can't turn, so it steps aside instead, as far as the window has room.
+    const half = (pose.s * px * unit) / 2, aside = wide ? Math.max(0, -pose.ry) * 1.14 * unit : 0, at = pose.x * (wide ? shape / 1.6 : 1) * unit;
+    const x = aside ? Math.max(at, Math.min(at + aside, w / 2 - half * 1.12 - 48)) : at, y = (pose.y + enter.y) * unit;
     frame.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${(-y).toFixed(1)}px) rotate(${(-pose.rz).toFixed(4)}rad) scale(${((pose.s * px) / MOST).toFixed(4)})`;
     frame.style.opacity = String(enter.o);
     for (const k of SCREENS) { const on = k === view.to ? view.t : k === view.from ? 1 : 0, s = pictures[k].style; s.opacity = String(on); s.zIndex = k === view.to ? "1" : "0"; s.visibility = on ? "visible" : "hidden"; }

@@ -121,6 +121,8 @@ test("a device that can't draw the 3D phone gets the same story with a flat one,
   test.setTimeout(120_000); if (!isMobile) await page.setViewportSize({ width: 1000, height: 640 });
   await slowCard(page); const errors = await open(page);
   await expect(page.locator("html")).toHaveClass(/simple/); await expect(page.locator("html")).not.toHaveClass(/still/); await expect(page.locator(".flat-phone")).toBeVisible(); await expect(page.locator("#phone")).toBeHidden();
+  // On a wide window it leaves the opening's buttons free.
+  if (!isMobile) await expect.poll(async () => { const b = (await page.locator("#hero .pill").first().boundingBox())!, f = (await page.locator(".flat-phone").boundingBox())!; return f.x - b.x - b.width; }, { timeout: 15_000 }).toBeGreaterThan(0);
   const button = page.getByRole("banner").getByRole("button", { name: "Early access" }), from = Date.now();
   await button.click(); await expect(page.getByLabel(/Leave your email/)).toBeFocused(); const took = Date.now() - from; console.log(`FLAT sign-up open after ${took} ms`); expect(took).toBeLessThan(5000); await page.keyboard.press("Escape");
   // The stage stays put while the scenes change, and each scene shows its own screen of the app.
