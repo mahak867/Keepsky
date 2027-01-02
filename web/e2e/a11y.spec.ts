@@ -5,7 +5,7 @@ import { stubFeed } from "./stub";
 
 // Axe finds what a rule can find: names, roles, contrast, order. Chromium only, since the page is the same.
 test.skip(({ browserName }) => browserName !== "chromium", "one engine is enough for the rules");
-const PAGES: [string, string][] = [["flights", "/"], ["feed", "/feed"], ["sky", "/sky"], ["passport", "/passport"], ["settings", "/settings"], ["link", "/link"], ["activity", "/activity"], ["premium", "/premium"], ["profile", "/people/PROFILE"], ["friends", "/friends"], ["compare", "/friends/PRIYA"], ["invite", "/f/HR7M2QXK"], ["add", "/?add=1"], ["early access", "/early-access"], ["early access list", "/early-access-list"]];
+const PAGES: [string, string][] = [["flights", "/"], ["android", "/android"], ["feed", "/feed"], ["sky", "/sky"], ["passport", "/passport"], ["settings", "/settings"], ["link", "/link"], ["activity", "/activity"], ["premium", "/premium"], ["profile", "/people/PROFILE"], ["friends", "/friends"], ["compare", "/friends/PRIYA"], ["invite", "/f/HR7M2QXK"], ["add", "/?add=1"], ["early access", "/early-access"], ["early access list", "/early-access-list"]];
 for (const scheme of ["light", "dark"] as const) for (const [name, path] of PAGES) {
   test(`${name}, ${scheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });

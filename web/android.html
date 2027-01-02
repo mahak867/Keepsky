@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/address.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{name}} for Android, test version</title>
+    <meta name="description" content="Try {{name}} on an Android phone before it is on Google Play." />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050506" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="get">
+    <main>
+      <div class="get-words">
+        <p class="get-name"><img src="/icons/favicon.svg" alt="" width="36" height="36" />{{name}}</p>
+        <h1>Try it on your Android phone</h1>
+        <p class="get-lead">This is the test version, for friends. Your flights stay on your phone, and there is nothing to sign up for.</p>
+        <p class="get-elsewhere" id="elsewhere" hidden></p>
+        <div id="qr" hidden></div>
+        <p><a class="btn btn-primary get-button" id="download" href="https://github.com/mahak867/Keepsky/releases/download/android-test/keepsky.apk">Download for Android</a></p>
+        <p class="get-small">For Android 8 and newer, about 8 MB.</p>
+        <h2>Then, the first time only</h2>
+        <ol class="get-steps">
+          <li><b>Open the file</b> when it has arrived. If your browser warns about this kind of file, choose to keep it.</li>
+          <li><b>Allow your browser to install apps.</b> Android asks for this once: tap Settings, switch it on, and go back.</li>
+          <li><b>Tap Install.</b> If Google Play Protect offers to scan the app, let it. Then open Keepsky Test.</li>
+        </ol>
+        <h2>New versions come by themselves</h2>
+        <p class="get-note">{{name}} tells you when there is a new version, and puts it in place on Wi-Fi while it is closed. At the first update, switch on “Allow from this source” once. Some phones also ask before each one. Your flights and settings stay as they are.</p>
+        <p class="get-small">Something went wrong? Write to <a href="mailto:{{email}}">{{email}}</a>.</p>
+      </div>
+      <img class="get-phone" src="/android.webp" width="560" height="1212" alt="{{name}} on an Android phone: the Earth with a made-up flight from London to New York, and the time until it lands." />
+    </main>
+    <script type="module" src="/src/android/page.ts"></script>
+  </body>
+</html>
