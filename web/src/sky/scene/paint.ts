@@ -52,15 +52,19 @@ function pick(t: Int32Array, n: number, x: number, y: number): void {
   got[0]! += rb & 0xffff; got[2]! += rb >>> 16; got[1]! += ((a >> 8) & 255) * w0 + ((b >> 8) & 255) * w1 + ((c >> 8) & 255) * w2 + ((d >> 8) & 255) * w3;
 }
 
+/** Each channel of the noise by itself, with its smaller copies: nine of them from 256 points across down to one. */
 const NOISE: Uint8Array[] = [];
 function noiseLevels(): void {
-  if (NOISE.length) return; NOISE.push(softNoise(256));
-  for (let w = 256; w > 1; w >>= 1) { const a = NOISE[NOISE.length - 1]!, h = w >> 1, b = new Uint8Array(h * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < h; x++) for (let c = 0; c < 4; c++) { const o = (y * 2 * w + x * 2) * 4 + c; b[(y * h + x) * 4 + c] = (a[o]! + a[o + 4]! + a[o + w * 4]! + a[o + w * 4 + 4]! + 2) >> 2; } NOISE.push(b); }
+  if (NOISE.length) return; const all = softNoise(256);
+  for (let c = 0; c < 3; c++) {
+    let a = new Uint8Array(65536); for (let i = 0; i < 65536; i++) a[i] = all[i * 4 + c]!; NOISE.push(a);
+    for (let w = 256; w > 1; w >>= 1) { const h = w >> 1, b = new Uint8Array(h * h); for (let y = 0; y < h; y++) for (let x = 0; x < h; x++) { const o = y * 2 * w + x * 2; b[y * h + x] = (a[o]! + a[o + 1]! + a[o + w]! + a[o + w + 1]! + 2) >> 2; } NOISE.push(b); a = b; }
+  }
 }
 /** The repeating noise at a place, one channel, 0 to 1. `foot`: how many of its points one point of the picture covers. */
 function noise(c: number, u: number, v: number, foot: number): number {
-  let l = levelFor(foot); if (l > 8) l = 8; const n = 256 >> l, m = n - 1, d = NOISE[l]!, x = u * n + 131071.5, y = v * n + 131071.5, i = x | 0, j = y | 0, f = x - i, g = y - j;
-  const a = (j & m) * n, b = ((j + 1) & m) * n, p = i & m, q = (i + 1) & m, e = d[(a + p) * 4 + c]!, h = d[(b + p) * 4 + c]!, s = e + (d[(a + q) * 4 + c]! - e) * f, t = h + (d[(b + q) * 4 + c]! - h) * f;
+  let l = levelFor(foot); if (l > 8) l = 8; const n = 256 >> l, m = n - 1, d = NOISE[c * 9 + l]!, x = u * n + 131071.5, y = v * n + 131071.5, i = x | 0, j = y | 0, f = x - i, g = y - j;
+  const a = (j & m) * n, b = ((j + 1) & m) * n, p = i & m, q = (i + 1) & m, e = d[a + p]!, h = d[b + p]!, s = e + (d[a + q]! - e) * f, t = h + (d[b + q]! - h) * f;
   return (s + (t - s) * g) * 0.00392156862745098;
 }
 const lumps = (x: number, y: number, foot: number) => noise(0, x, y, foot) * 0.55 + noise(1, x * 2.13 + 0.17, y * 2.13 + 0.17, foot * 2.13) * 0.28 + noise(2, x * 4.7 + 0.41, y * 4.7 + 0.41, foot * 4.7) * 0.17;
@@ -83,6 +87,15 @@ export function curtains(facing: number): Curtain[] {
   return Array.from({ length: 90 }, () => { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * CLOUDS * 0.7, turn = (facing * -Math.PI) / 180 + (r() - 0.5) * 1.2; return { x: Math.cos(a) * d, z: Math.sin(a) * d, c: Math.cos(turn), s: Math.sin(turn), wide: 9 + r() * 13 }; });
 }
 
+/** The part of the picture a curtain can be in: left, right, top and bottom. */
+function curtainBox({ eye, first: F, right: R, down: D }: Eye, k: Curtain): [number, number, number, number] {
+  const b: [number, number, number, number] = [1e9, -1e9, 1e9, -1e9], n = [R[1] * D[2] - R[2] * D[1], R[2] * D[0] - R[0] * D[2], R[0] * D[1] - R[1] * D[0]] as const, f = F[0] * n[0] + F[1] * n[1] + F[2] * n[2], rr = R[0] ** 2 + R[1] ** 2 + R[2] ** 2, dd = D[0] ** 2 + D[1] ** 2 + D[2] ** 2;
+  for (const side of [-0.5, 0.5]) for (const y of [-0.15, 1.95]) {
+    const v = [k.x + k.c * k.wide * side - eye[0], y - eye[1], k.z - k.s * k.wide * side - eye[2]] as const, s = (v[0] * n[0] + v[1] * n[1] + v[2] * n[2]) / f; if (s <= 0.5) return [-1e9, 1e9, -1e9, 1e9];
+    const p = [v[0] / s - F[0], v[1] / s - F[1], v[2] / s - F[2]] as const, X = (p[0] * R[0] + p[1] * R[1] + p[2] * R[2]) / rr, Y = (p[0] * D[0] + p[1] * D[1] + p[2] * D[2]) / dd; b[0] = Math.min(b[0], X); b[1] = Math.max(b[1], X); b[2] = Math.min(b[2], Y); b[3] = Math.max(b[3], Y);
+  }
+  return b;
+}
 const blurred = new WeakMap<Uint8Array, Map<number, { m: Float32Array; n: number }>>();
 /** A plane's outline, 256 across, made softer the higher it flies: smaller by `soft` halvings, and each point mixed with its neighbours. */
 function softened(shape: Uint8Array, soft: number): { m: Float32Array; n: number } {
@@ -96,7 +109,7 @@ function softened(shape: Uint8Array, soft: number): { m: Float32Array; n: number
 export class Painter {
   private far: Tiles = { n: 1, levels: [new Int32Array([60 | (66 << 8) | (62 << 16)])] }; private close: Tiles | null = null; private lamps: Uint8Array | null = null;
   /** Heights, 0 to 1, in a square of 256; and those of the land's corners, as the 3D one has them. */ private high = new Float32Array(65536); private relief = new Float32Array(201 * 201); private most = 0; private slope = new Float32Array(65536); private slopeFor = "";
-  private plan = new Float32Array(PLAN * PLAN); private planFor = ""; private hung: Curtain[] = []; private hungFor = NaN;
+  private plan = new Float32Array(PLAN * PLAN); private raw = new Float32Array(PLAN * PLAN * 16); private planFor = ""; private hung: Curtain[] = []; private hungFor = NaN;
   private mist = { cover: 0, wx: 0, wy: 0, px: 0, py: 0, toX: 0, toY: 0, rainy: 0, wet: false, horizon: [0, 0, 0] as number[], dim: [0, 0, 0], bright: [0, 0, 0], veils: new Float32Array(513) };
   constructor(private land: Ground) { noiseLevels(); }
   /** Pictures, north up. `high` and `lamps` are 256 across. */
@@ -115,6 +128,8 @@ export class Painter {
     const p = x / 1.1 + 100, q = z / 1.1 + 100; if (!(p >= 0 && q >= 0 && p < 200 && q < 200)) return 0; const i = p | 0, j = q | 0, f = p - i, g = q - j, o = j * 201 + i, r = this.relief, a = r[o]!, b = r[o + 201]!, s = a + (r[o + 1]! - a) * f;
     return s + (b + (r[o + 202]! - b) * f - s) * g;
   }
+  /** About how thick the cloud is, from the plan. */
+  private rough(x: number, y: number): number { const n = PLAN * 4, i = Math.max(0, Math.min(n - 2, x * (4 / SQUARE) - 0.5)), j = Math.max(0, Math.min(n - 2, y * (4 / SQUARE) - 0.5)), p = i | 0, q = j | 0, f = i - p, g = j - q, o = q * n + p, r = this.raw; return (r[o]! * (1 - f) + r[o + 1]! * f) * (1 - g) + (r[o + n]! * (1 - f) + r[o + n + 1]! * f) * g; }
   /** How far along a ray the ground is, or 0 for none. */
   private reach(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number): number {
     if (dy > -1e-5) return 0; const end = -ey / dy, most = this.most; if (most < 0.02) return end;
@@ -132,7 +147,7 @@ export class Painter {
       for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const o = j * 256 + i, x = -(h[i < 255 ? o + 1 : o]! - h[i ? o - 1 : o]!) * k, z = (h[j ? o - 256 : o]! - h[j < 255 ? o + 256 : o]!) * k; this.slope[o] = Math.max(0.55, Math.min(1.35, (x * s[0] + up * s[1] + z * s[2]) / Math.sqrt(x * x + up * up + z * z) / low)); }
     }
     const cx = Math.round(air.drift[0] / 4) * 4, cy = Math.round(air.drift[1] / 4) * 4, plan = `${cx}|${cy}`; if (air.cover > 0.08 && plan !== this.planFor) {
-      this.planFor = plan; const n = PLAN * 4, raw = new Float32Array(n * n), tall = new Float32Array(PLAN * PLAN), half = (PLAN * SQUARE) / 2, step = SQUARE / 4;
+      this.planFor = plan; const n = PLAN * 4, raw = this.raw, tall = new Float32Array(PLAN * PLAN), half = (PLAN * SQUARE) / 2, step = SQUARE / 4;
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) raw[y * n + x] = cloudAt(cx - half + (x + 0.5) * step, cy - half + (y + 0.5) * step, 0.15);
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = (y >> 2) * PLAN + (x >> 2); tall[o] = Math.max(tall[o]!, raw[y * n + x]!); }
       for (let y = 0; y < PLAN; y++) for (let x = 0; x < PLAN; x++) { let m = 0; for (let b = Math.max(0, y - 1); b < Math.min(PLAN, y + 2); b++) for (let a = Math.max(0, x - 1); a < Math.min(PLAN, x + 2); a++) m = Math.max(m, tall[b * PLAN + a]!); this.plan[y * PLAN + x] = m + 0.015; }
@@ -150,15 +165,18 @@ export class Painter {
     const d0 = mix(cx, grey, 0.72 * low) * sunK, d1 = mix(cy, grey, 0.72 * low) * sunK, d2 = mix(cz, grey, 0.72 * low) * sunK, a0 = mix(mix(1, hx, 0.35), Z[0] * 2.2 + 0.3, blue) * ambK, a1 = mix(mix(1, hy, 0.35), Z[1] * 2.2 + 0.3, blue) * ambK, a2 = mix(mix(1, hz, 0.35), Z[2] * 2.2 + 0.3, blue) * ambK;
     const thick = 1 + rain * 2.6 + air.fog * 26, hazes = new Float32Array(513); for (let i = 0; i < 513; i++) hazes[i] = 1 - Math.exp(-(((i * 0.78125) / 205) ** 2.4) * thick);
     const clouds = cover > 0.08, shX = (sx / Math.max(sy, 0.25)) * 1.9 + wx, shY = (-sz / Math.max(sy, 0.25)) * 1.9 + wy, shade = 0.5 * (1 - rain * 0.6) * Math.min(1, power);
-    const hung = rain > 0.05 ? this.hung : [], tall = near ? near.n / (2 * inner) : 0, wide = far.n / (2 * HALF), edge0 = inner * 0.72, edge1 = inner * 0.98;
+    const hung = rain > 0.05 ? this.hung.map((k) => ({ k, box: curtainBox(eye, k) })).filter((c) => c.box[3] >= from && c.box[2] <= to) : [], tall = near ? near.n / (2 * inner) : 0, wide = far.n / (2 * HALF), edge0 = inner * 0.72, edge1 = inner * 0.98;
     let o = 0;
     for (let y = from; y < to; y++) for (let x = 0; x < w; x++, o += 4) {
       let dx = F[0] + R[0] * x + D[0] * y, dy = F[1] + R[1] * x + D[1] * y, dz = F[2] + R[2] * x + D[2] * y; const dl = 1 / Math.sqrt(dx * dx + dy * dy + dz * dz); dx *= dl; dy *= dl; dz *= dl;
       const t = this.reach(ex, ey, ez, dx, dy, dz), px = ex + dx * t, pz = ez + dz * t; let end = t;
       // What the air is along the ground that way: the colour that far land and clouds fade into.
-      const flat = Math.sqrt(dx * dx + dz * dz) || 1; let s = (dx * sx + dz * sz) / flat; if (s < 0) s = 0; let p = s * s * s; p *= p; let q = p * p; q *= q; q *= q; const g = (p * 0.1 + q * 0.22) * glow, fr = hx + cx * g, fg = hy + cy * g, fb = hz + cz * g; let r0: number, r1: number, r2: number;
+      const flat = Math.sqrt(dx * dx + dz * dz) || 1; let s = (dx * sx + dz * sz) / flat; if (s < 0) s = 0; let p = s * s * s; p *= p; let q = p * p; q *= q; q *= q; const g = (p * 0.1 + q * 0.22) * glow, fr = hx + cx * g, fg = hy + cy * g, fb = hz + cz * g; let r0: number, r1: number, r2: number, open = 1;
+      if (t <= 0 || px > HALF || px < -HALF || pz > HALF || pz < -HALF) end = 1e9;
+      // The clouds first: what they hide needs no working out.
+      if (clouds) { this.sheets(ex, ey, ez, dx, dy, dz, end, fine, fr, fg, fb, quick); open = veil[3]!; if (open < 0.03) { const k = 255 / (1 - open); out[o] = veil[0]! * k; out[o + 1] = veil[1]! * k; out[o + 2] = veil[2]! * k; out[o + 3] = 255; continue; } }
       if (t <= 0 || px > HALF || px < -HALF || pz > HALF || pz < -HALF) {
-        end = 1e9; const up = dy > 0 ? dy : 0, v = 1 - up, v2 = v * v, high = 1 - v2 * v2 * v2 * v, sd = dx * sx + dy * sy + dz * sz; let e = sd > 0 ? sd : 0; e = e * e * e; e *= e; let f = e * e; f *= f; f *= f; const k = (e * 0.1 + f * 0.22) * glow + (sd > 0.99985 ? smooth(0.99985, 0.99997, sd) * 30 * dry : 0);
+        const up = dy > 0 ? dy : 0, v = 1 - up, v2 = v * v, high = 1 - v2 * v2 * v2 * v, sd = dx * sx + dy * sy + dz * sz; let e = sd > 0 ? sd : 0; e = e * e * e; e *= e; let f = e * e; f *= f; f *= f; const k = (e * 0.1 + f * 0.22) * glow + (sd > 0.99985 ? smooth(0.99985, 0.99997, sd) * 30 * dry : 0);
         r0 = hx + (Z[0] - hx) * high + cx * k; r1 = hy + (Z[1] - hy) * high + cy * k; r2 = hz + (Z[2] - hz) * high + cz * k;
       } else {
         const qx = px, qy = -pz, gx = qx + shift[0], gy = qy + shift[1], away = t, minor = away * fine, slant = Math.min(12, -1 / dy), major = minor * slant, d = Math.sqrt(px * px + pz * pz), e = Math.max(Math.abs(gx), Math.abs(gy)), sharp = near ? 1 - smooth(edge0, edge1, e) : 0;
@@ -179,11 +197,11 @@ export class Painter {
         if (water > 0 || rain > 0) {
           // Small waves, that break the sun up on the sea. Far off they are finer than a point.
           const calmer = 0.22 / (1 + (away / 70) ** 3), fa = major * 53.8, fb_ = major * 212.5, m1 = qx * 0.21 + time * 0.004, n1 = qy * 0.21 + time * 0.0025, m2 = qx * 0.83 - time * 0.006, n2 = qy * 0.83 + time * 0.004;
-          let wX = (noise(0, m1, n1, fa) + noise(1, m2, n2, fb_) - 1) * calmer, wZ = (noise(1, m1, n1, fa) + noise(2, m2, n2, fb_) - 1) * calmer; const wl = 1 / Math.sqrt(wX * wX + 1 + wZ * wZ); wX *= wl; wZ *= wl;
+          const pool = rain > 0 ? smooth(0.52, 0.7, lumps(qx * 0.11, qy * 0.11, major * 28.2)) * rain * (1 - water) : 0; let wX = 0, wZ = 0; if (water > 0 || pool > 0) { wX = (noise(0, m1, n1, fa) + noise(1, m2, n2, fb_) - 1) * calmer; wZ = (noise(1, m1, n1, fa) + noise(2, m2, n2, fb_) - 1) * calmer; } const wl = 1 / Math.sqrt(wX * wX + 1 + wZ * wZ); wX *= wl; wZ *= wl;
           const dot = dx * wX + dy * wl + dz * wZ, bx = dx - 2 * dot * wX, by = dy - 2 * dot * wl, bz = dz - 2 * dot * wZ; let bend = 1 - (dot < 0 ? -dot : 0); bend *= bend; bend *= bend;
           const up = by > 0 ? by : 0, v1 = 1 - up, v2 = v1 * v1, high = 1 - v2 * v2 * v2 * v1, sd = bx * sx + by * sy + bz * sz; const shine = sd > 0 ? sd : 0, s2 = shine * shine, s4 = s2 * s2, s8 = s4 * s4, s16 = s8 * s8, s32 = s16 * s16, k = (s4 * s2 * 0.1 + s32 * s16 * 0.22) * glow, m0 = hx + (Z[0] - hx) * high + cx * k, m3 = hy + (Z[1] - hy) * high + cy * k, m4 = hz + (Z[2] - hz) * high + cz * k;
           if (water > 0) { const e2 = water * 0.85, f = 0.1 + 0.7 * bend, sun = water * (s32 * s32 * s32 * s32 * s32 * 1.5 + s16 * s4 * s2 * 0.16) * Math.min(power, 2); r0 += (r0 * -0.45 + m0 * f) * e2 + cx * sun; r1 += (r1 * -0.45 + m3 * f) * e2 + cy * sun; r2 += (r2 * -0.45 + m4 * f) * e2 + cz * sun; }
-          if (rain > 0) { const f = smooth(0.52, 0.7, lumps(qx * 0.11, qy * 0.11, major * 28.2)) * rain * (1 - water) * (0.12 + 0.5 * bend) + rain * 0.06; r0 += (m0 * 0.5 - r0) * f; r1 += (m3 * 0.5 - r1) * f; r2 += (m4 * 0.5 - r2) * f; }
+          if (rain > 0) { const f = pool * (0.12 + 0.5 * bend) + rain * 0.06; r0 += (m0 * 0.5 - r0) * f; r1 += (m3 * 0.5 - r1) * f; r2 += (m4 * 0.5 - r2) * f; }
         }
         if (night > 0) {
           const town = lamps ? this.lamp(lamps, u, v) : 0, many = town * town;
@@ -207,27 +225,28 @@ export class Painter {
       }
       // Rain seen from outside: grey curtains under the cloud.
       for (let i = 0; i < hung.length; i++) {
-        const k = hung[i]!, along = dx * k.s + dz * k.c; if (along > -1e-4 && along < 1e-4) continue; const at = ((k.x - ex) * k.s + (k.z - ez) * k.c) / along; if (at < 0.5 || at > end) continue;
+        const { k, box: b } = hung[i]!; if (x < b[0] || x > b[1] || y < b[2] || y > b[3]) continue; const along = dx * k.s + dz * k.c; if (along > -1e-4 && along < 1e-4) continue; const at = ((k.x - ex) * k.s + (k.z - ez) * k.c) / along; if (at < 0.5 || at > end) continue;
         const Y = ey + dy * at; if (Y > 1.95 || Y < -0.15) continue; const X = ex + dx * at, Zz = ez + dz * at, ux = ((X - k.x) * k.c - (Zz - k.z) * k.s) / k.wide + 0.5; if (ux <= 0 || ux >= 1) continue;
         const uy = (Y + 0.15) / 2.1, foot = ((at * fine) / k.wide) * 256, st = noise(0, ux * 1.3 + X * 0.013 + uy * 0.12, uy * 0.05 + time * 0.05, foot * 1.3) * 0.6 + noise(1, ux * 4.1 + uy * 0.3, uy * 0.09 + time * 0.11, foot * 4.1) * 0.4;
         const a = smooth(0.38, 0.78, st) * smooth(0, 0.3, ux) * smooth(1, 0.7, ux) * smooth(1, 0.82, uy) * smooth(-0.05, 0.35, uy) * rain * 0.62 * (1 - smooth(CLOUDS * 0.5, CLOUDS * 0.85, Math.sqrt(X * X + Zz * Zz))); r0 += (hx * 0.95 - r0) * a; r1 += (hy * 0.95 - r1) * a; r2 += (hz * 0.95 - r2) * a;
       }
       c[0] = r0; c[1] = r1; c[2] = r2; if (!wet) tone(c);
-      if (clouds) { this.sheets(ex, ey, ez, dx, dy, dz, end, fine, fr, fg, fb); const k = veil[3]!; c[0] = veil[0]! + c[0]! * k; c[1] = veil[1]! + c[1]! * k; c[2] = veil[2]! + c[2]! * k; }
+      if (open < 1) { c[0] = veil[0]! + c[0]! * open; c[1] = veil[1]! + c[1]! * open; c[2] = veil[2]! + c[2]! * open; }
       out[o] = c[0]! * 255; out[o + 1] = c[1]! * 255; out[o + 2] = c[2]! * 255; out[o + 3] = 255;
     }
   }
   /** What the clouds along a ray, as far as `end`, lay over the picture, in `veil`: their colour, and how much still shines through. */
-  private sheets(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number, end: number, fine: number, fr: number, fg: number, fb: number): void {
+  private sheets(ex: number, ey: number, ez: number, dx: number, dy: number, dz: number, end: number, fine: number, fr: number, fg: number, fb: number, quick = false): void {
     const k = this.mist; veil[0] = veil[1] = veil[2] = 0; veil[3] = 1; if (dy < 1e-4 && dy > -1e-4) return;
     // From the top one down: what lies over counts first, and once nothing shines through the rest is left out.
     for (let i = SHEETS - 1; i >= 0; i--) {
       const up = i / (SHEETS - 1), at = (BASE + up * THICK - ey) / dy; if (at < 0.5 || at > end) continue; const X = ex + dx * at, Z = ez + dz * at; if (X > CLOUDS || X < -CLOUDS || Z > CLOUDS || Z < -CLOUDS) continue;
       const cut = 1 - k.cover + 0.3 * LIFT[i]! + 0.05 * (1 - up) * (1 - up), x = X + k.wx, y = k.wy - Z, p = ((x - k.px) / SQUARE) | 0, q = ((y - k.py) / SQUARE) | 0; if (p >= 0 && q >= 0 && p < PLAN && q < PLAN && this.plan[q * PLAN + p]! < cut) continue;
+      if (this.rough(x - k.px, y - k.py) < cut - 0.045) continue;
       const foot = Math.min(4, (at * fine) / Math.max(0.05, Math.abs(dy))), l = cloudAt(x, y, foot); if (l <= cut) continue; let a = smooth(cut, cut + 0.055, l); if (a < 0.01) continue;
       a *= (1 - smooth(CLOUDS * 0.55, CLOUDS * 0.95, Math.sqrt(X * X + Z * Z))) * 0.42; if (a < 0.002) continue;
       // Lit where there is less cloud towards the sun.
-      const lit = clamp(0.62 + (l - cloudAt(x + k.toX, y + k.toY, foot)) * 3.6 + up * 0.5), g = 0.55 + 0.95 * up, ai = at * 1.28, h = k.veils[ai >= 512 ? 512 : ai | 0]!;
+      const lit = clamp(0.62 + (l - (quick || k.rainy > 0.1 ? this.rough(x + k.toX - k.px, y + k.toY - k.py) : cloudAt(x + k.toX, y + k.toY, foot))) * 3.6 + up * 0.5), g = 0.55 + 0.95 * up, ai = at * 1.28, h = k.veils[ai >= 512 ? 512 : ai | 0]!;
       for (let n = 0; n < 3; n++) { let b = k.dim[n]! + (k.bright[n]! - k.dim[n]!) * lit; b += (k.horizon[n]! * g - b) * k.rainy; sheet[n] = b; }
       sheet[0]! += (fr - sheet[0]!) * h; sheet[1]! += (fg - sheet[1]!) * h; sheet[2]! += (fb - sheet[2]!) * h; if (!k.wet) tone(sheet);
       a *= veil[3]!; veil[0]! += sheet[0]! * a; veil[1]! += sheet[1]! * a; veil[2]! += sheet[2]! * a; veil[3]! -= a; if (veil[3]! < 0.03) return;
