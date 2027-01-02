@@ -18,7 +18,7 @@ const DEPTHS = [[26, 1.5, 0.16, 0.34, 0], [52, 1.15, 0.12, 0.2, 3.1], [96, 0.85,
 const UNIT = 420;
 
 export class Drizzle {
-  wet: Wet | null = null; lean = { x: 0.05, y: 1 }; private time = 0; private drop = bead(); private mini = canvas(1, 1); private mist = canvas(32, 48); private flakes: HTMLCanvasElement[] | null = null;
+  wet: Wet | null = null; lean = { x: 0.05, y: 1 }; private time = 0; private drop = bead(); private mini = canvas(1, 1); private mist = canvas(32, 48); private misted = canvas(1, 1); private mistAt = 0; private flakes: HTMLCanvasElement[] | null = null;
   constructor(private w: number, private h: number, private dpr: number) {}
   resize(w: number, h: number, dpr: number): void { this.w = w; this.h = h; this.dpr = dpr; this.wet = null; this.flakes = null; }
   /** Draws over `g`, which already has the picture `behind` on it. `dt` 0 keeps everything where it is. */
@@ -27,8 +27,13 @@ export class Drizzle {
     g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!snow) {
       if (!this.wet) { this.wet = new Wet(w, h); this.wet.soak(rain); fresh = true; } const wet = this.wet; if (dt) wet.step(dt, rain, this.lean);
-      // The mist: a little of the grey air on the glass, gone where a drop ran or a finger went.
-      const [mc, mg] = this.mist, md = mg.createImageData(wet.cols, wet.rows); for (let i = 0; i < wet.mist.length; i++) { for (let c = 0; c < 3; c++) md.data[i * 4 + c] = tint[c]! * 255; md.data[i * 4 + 3] = wet.mist[i]! * 0.45 * 255; } mg.putImageData(md, 0, 0); g.drawImage(mc, 0, 0, w, h);
+      // The mist: a little of the grey air on the glass, gone where a drop ran or a finger went. It changes slowly, so the picture with it is kept for a while.
+      const [base, bg] = this.misted;
+      if (fresh || this.time - this.mistAt > 0.3 || this.time < this.mistAt) {
+        this.mistAt = this.time; if (base.width !== behind.width || base.height !== behind.height) { base.width = behind.width; base.height = behind.height; } bg.drawImage(behind, 0, 0);
+        const [mc, mg] = this.mist, md = mg.createImageData(wet.cols, wet.rows); for (let i = 0; i < wet.mist.length; i++) { for (let c = 0; c < 3; c++) md.data[i * 4 + c] = tint[c]! * 255; md.data[i * 4 + 3] = wet.mist[i]! * 0.45 * 255; } mg.putImageData(md, 0, 0); bg.drawImage(mc, 0, 0, base.width, base.height);
+      }
+      g.drawImage(base, 0, 0, w, h);
       // Each drop shows a wide piece of the view, small and upside down, taken from a small copy of it.
       const [sc, sg] = this.mini, k = 0.16; if (fresh) { sc.width = Math.round(w * k); sc.height = Math.round(h * k); sg.imageSmoothingQuality = "high"; sg.drawImage(behind, 0, 0, sc.width, sc.height); }
       const reach = w * 0.085 * 0.8 * k;
@@ -60,14 +65,14 @@ export class Drizzle {
     }
   }
   private snow(g: CanvasRenderingContext2D, rain: number): void {
-    if (!this.flakes) this.flakes = FLAKES.map(([cells], n) => {
+    if (!this.flakes) { const [one, o] = canvas(32, 32), f = o.createRadialGradient(16, 16, 2, 16, 16, 16); for (const [at, a] of [[0, 1], [0.25, 0.85], [0.5, 0.5], [0.75, 0.15], [1, 0]] as const) f.addColorStop(at, `rgba(245,250,255,${a})`); o.fillStyle = f; o.fillRect(0, 0, 32, 32); this.flakes = FLAKES.map(([cells], n) => {
       const step = UNIT / cells, many = Math.ceil(1000 / step / 4) * 4, [c, q] = canvas(many * step * this.dpr, many * step * this.dpr); q.scale(this.dpr, this.dpr); q.scale((many * step * this.dpr) / c.width, 1);
-      for (let j = 0; j < many; j++) for (let i = 0; i < many; i++) { const r = hash((i + n * 50) * 17.3 + j * 91.7); if (r < 0.45) continue; const s = 0.13 * (0.5 + r) * step, x = (i + 0.5 + (hash(r * 91) - 0.5) * 0.5) * step, y = (j + 0.5 + (hash(r * 47) - 0.5) * 0.5) * step, f = q.createRadialGradient(x, y, 0.02 * step, x, y, s); f.addColorStop(0, "rgba(245,250,255,1)"); f.addColorStop(0.5, "rgba(245,250,255,.5)"); f.addColorStop(1, "rgba(245,250,255,0)"); q.fillStyle = f; q.fillRect(x - s, y - s, s * 2, s * 2); }
+      for (let j = 0; j < many; j++) for (let i = 0; i < many; i++) { const r = hash((i + n * 50) * 17.3 + j * 91.7); if (r < 0.45) continue; const s = 0.13 * (0.5 + r) * step; q.drawImage(one, (i + 0.5 + (hash(r * 91) - 0.5) * 0.5) * step - s, (j + 0.5 + (hash(r * 47) - 0.5) * 0.5) * step - s, s * 2, s * 2); }
       return c;
-    });
+    }); }
     this.flakes.forEach((c, n) => {
-      const [, pace, strong] = FLAKES[n]!, side = c.width / this.dpr, tall = c.height / this.dpr, y = (this.time * pace * UNIT) % tall, x = Math.sin(this.time * (0.5 + n * 0.2) + n * 2) * (UNIT / FLAKES[n]![0]) * 0.2; g.globalAlpha = Math.min(1, strong * (0.35 + rain * 0.6));
-      for (let a = y - tall; a < this.h; a += tall) for (let b = x - side * 0.1 - n * 40; b < this.w; b += side) g.drawImage(c, b, a, side, tall);
+      const [, pace, strong] = FLAKES[n]!, side = c.width / this.dpr, tall = c.height / this.dpr, whole = (v: number) => Math.round(v * this.dpr) / this.dpr, y = whole((this.time * pace * UNIT) % tall), x = Math.sin(this.time * (0.5 + n * 0.2) + n * 2) * (UNIT / FLAKES[n]![0]) * 0.2; g.globalAlpha = Math.min(1, strong * (0.35 + rain * 0.6));
+      for (let a = y - tall; a < this.h; a += tall) for (let b = whole(x - side * 0.1 - n * 40); b < this.w; b += side) g.drawImage(c, b, a, side, tall);
     });
     g.globalAlpha = 1;
   }

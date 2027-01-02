@@ -16,9 +16,9 @@ import { fovOf, Stand, type Craft, type Pack, type Seen, type Shot } from "./sta
 type Paper = [HTMLCanvasElement, CanvasRenderingContext2D];
 const paper = (w = 1, h = 1): Paper => { const c = document.createElement("canvas"); c.width = Math.max(1, w); c.height = Math.max(1, h); const g = c.getContext("2d"); if (!g) throw new Error("canvas"); return [c, g]; };
 /** The most points worth working out for the land; the planes are always as sharp as the screen. */
-const MOST = 1_500_000;
+const MOST = 1_500_000, /** And for the whole picture, which has to be put together many times a second. */ WHOLE = 3_200_000;
 /** A picture of a plane, kept until it is seen from another side. Places are in the page's pixels from the plane's middle. */
-interface Cut { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number; /** How big the plane was. */ px: number; way: Quaternion; spot: { x: number; y: number }; light: string; hidden: boolean[]; fine: number; shade: { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number } | null }
+interface Cut { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number; /** How big the plane was. */ px: number; way: Quaternion; spot: { x: number; y: number }; light: string; hidden: boolean[]; fine: number; /** Part of it was past the edge of the screen and is missing. */ edge: boolean; shade: { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number } | null }
 interface Flying { spec: Craft; model: string | null; of: Shape | null; length: number; cut: Cut | null }
 /** Where everything is in one picture. */
 interface Placed { f: Flying; px: number; k: number; away: number; at: { x: number; y: number }; place: Matrix4; way: Quaternion; behind: boolean; under: { x: number; y: number } | null }
@@ -56,7 +56,7 @@ function glow(c: V3): HTMLCanvasElement {
 }
 
 export class SoftWorld extends Stand {
-  private g: CanvasRenderingContext2D; private hands: Worker[] = []; private idle: Worker[] = []; private crafts = new Map<string, Flying>(); private frame = 0; private later: ReturnType<typeof setTimeout> | undefined; private ended = false; private dpr = 1;
+  private g: CanvasRenderingContext2D; private hands: Worker[] = []; private idle: Worker[] = []; private crafts = new Map<string, Flying>(); private frame = 0; private later: ReturnType<typeof setTimeout> | undefined; private ended = false; private dpr = 1; private ratio = 0;
   private shot: Shot = { sun: { bearing: 180, up: 45 }, rain: 0, cloud: 0.3, wind: { from: 240, kmh: 18 } }; private light: Light = lightFor(45); private sunAt = new Vector3(0, 1, 0); private dark = 0; private shine = 0; private airKey = ""; private drift: [number, number] = [0, 0];
   private job: Land | null = null; private jobs = 0; private shown: Land | null = null; private before: Land | null = null; private spare: Paper[] = []; private scale = 0.25; private version = 0; private hand = 0; private last = 0; private time = 0;
   private still = paper(); private stale = true; private fresh = true; private placed: Placed[] = []; private glows = LAMPS.map(glow); private white = glow([1, 1, 1]); private rain: Drizzle; private loads = new Map<string, Promise<Shape | null>>(); private had = new Set<Given>(); private lit = false; private told = false; private cutting = false;
@@ -97,7 +97,7 @@ export class SoftWorld extends Stand {
   private facing = 0; private get wet(): boolean { return this.shot.rain > 0.02; }
 
   resize(w: number, h: number): void {
-    if (!w || !h) return; this.size.set(w, h); this.dpr = Math.min(2, window.devicePixelRatio || 1); const W = Math.round(w * this.dpr), H = Math.round(h * this.dpr); this.camera.aspect = w / h; this.camera.fov = fovOf(w, h); this.rain.resize(w, h, this.dpr);
+    if (!w || !h) return; if (w === this.size.x && h === this.size.y && this.ratio === window.devicePixelRatio) { this.ask(); return; } this.ratio = window.devicePixelRatio; this.size.set(w, h); if (!this.shown) this.aim.set(0, w < h ? 3 : 5, 0); this.dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(WHOLE / (w * h))); const W = Math.round(w * this.dpr), H = Math.round(h * this.dpr); this.camera.aspect = w / h; this.camera.fov = fovOf(w, h); this.rain.resize(w, h, this.dpr);
     // The old picture stays, stretched, until the new one is there.
     if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; this.still = paper(W, H); for (const f of this.crafts.values()) f.cut = null; } this.stale = true; this.job = null; this.look(0); this.compose(); this.show(0); this.ask(true);
   }
@@ -137,8 +137,8 @@ export class SoftWorld extends Stand {
     const busy = this.job?.quick && this.shown; if (!busy) { if (this.stale || this.before) this.compose(); this.show(dt); }
     if (!this.job?.quick) { this.look(dt); this.next(t); }
     if (this.calm) return; if (this.before || (this.moving && !this.job)) this.ask0();
-    // Rain needs about 30 pictures a second, and blinking lights fewer.
-    else if (this.wet) this.soon(20); else if (this.shine > 0 && this.placed.length) this.soon(36);
+    // Rain needs about 30 pictures a second; slow flakes and blinking lights fewer.
+    else if (this.wet) this.soon(this.shot.kind === "snow" ? 34 : 20); else if (this.shine > 0 && this.placed.length) this.soon(36);
   };
   /** The next step of something already under way. */ private ask0(): void { if (!this.ended) this.frame ||= requestAnimationFrame(this.now); }
   private moving = false; private aimed = ""; private settled = 0; private turned = 0;
@@ -147,7 +147,7 @@ export class SoftWorld extends Stand {
     const c = this.camera, aim = [...c.position.toArray().map((x) => Math.round(x * 50)), ...c.quaternion.toArray().map((x) => Math.round(x * 4000)), c.view?.offsetX ?? 0, c.view?.offsetY ?? 0].map(Math.round).join(), moved = aim !== this.aimed; const by = t - this.hand < 400, creeping = this.near > 0.9 && !by && this.shown; this.moving = moved && !this.calm && !creeping; if (moved) { this.aimed = aim; this.settled = t; this.stale = true; }
     const { x: w, y: h } = this.size, W = this.canvas.width, H = this.canvas.height, full = Math.min(1, Math.sqrt(MOST / (W * H))), key = `${aim}|${w}x${h}|${this.airKey}|${this.version}`, shown = this.shown;
     // Following a plane, the land slips by slowly: a picture of it some times a second is enough.
-    if (creeping && shown) { if (moved && !this.calm) this.soon(45); const wait = this.turned + (this.calm ? 3000 : 120) - t; if (shown.key === key || this.job || wait > 0) { if (shown.key !== key && !this.job) this.soon(wait + 5); return; } this.turned = t; this.begin(key, this.calm ? full : Math.min(full, Math.max(0.45, this.scale * 1.3)), !this.calm, t); return; }
+    if (creeping && shown && !(shown.key === key && shown.quick && t - this.settled > 400)) { if (moved && !this.calm) this.soon(45); const wait = this.turned + (this.calm ? 3000 : 120) - t; if (shown.key === key || this.job || wait > 0) { if (shown.key !== key && !this.job) this.soon(wait + 5); return; } this.turned = t; this.begin(key, this.calm ? full : Math.min(full, Math.max(0.45, this.scale * 1.3)), !this.calm, t); return; }
     if (shown?.key === key && !shown.quick) { this.job = null; if (!this.calm && this.air().cover > 0.08) { const k = (this.shot.wind.kmh / 3600) * 1, to = (this.shot.wind.from + 180) * DEG; if (t - shown.began > 20_000) { const s = this.time; this.drift = [-Math.sin(to) * k * s, -Math.cos(to) * k * s]; this.version++; } this.soon(20_500); } return; }
     if (this.job?.key === key) return;
     const same = shown && shown.key.slice(0, aim.length) === aim;
@@ -218,9 +218,9 @@ if (near) { const gone = backTo(pts, p.f.length * p.k * 0.46); if (gone) { pts.l
     if (this.cutting || !this.shown) return; const moving = this.moving || performance.now() - this.hand < 200, list: PlaneJob[] = [], W = this.canvas.width, H = this.canvas.height, d = this.dpr, air = this.air(), cam = this.camera, day = Math.min(1, this.light.power / 2), light = planeLight(this.light, air.at, this.shot.sun.up, this.shot.rain, this.wet), key = this.airKey;
     for (const p of all) {
       const { f } = p, c = f.cut; if (!f.of || p.behind) continue; const fine = moving ? 2 : f.spec.chosen && this.near > 0.5 ? 8 : 4;
-      if (c && c.light === key && c.fine >= fine && c.way.angleTo(p.way) < (moving ? 0.02 : 0.004) && Math.abs(c.px / p.px - 1) < (moving ? 0.06 : 0.01) && Math.hypot(c.spot.x - p.at.x, c.spot.y - p.at.y) < (air.cover > 0.08 ? (moving ? 30 : 6) : 200)) continue;
+      if (c && c.light === key && c.fine >= fine && c.way.angleTo(p.way) < (moving ? 0.02 : 0.004) && Math.abs(c.px / p.px - 1) < (moving ? 0.06 : 0.01) && Math.hypot(c.spot.x - p.at.x, c.spot.y - p.at.y) < (moving ? 30 : air.cover > 0.08 ? 6 : c.edge ? 12 : 200)) continue;
       // The part of the screen it is in, a little larger than the plane, and past the edge of the screen while it moves.
-      const r = (p.px / f.length) * f.of.reach * 0.58 + 4, more = moving ? Math.min(240, r * 0.6) * d : 0, x0 = Math.floor(Math.max(-more, (p.at.x - r) * d)), x1 = Math.ceil(Math.min(W + more, (p.at.x + r) * d)), y0 = Math.floor(Math.max(-more, (p.at.y - r) * d)), y1 = Math.ceil(Math.min(H + more, (p.at.y + r) * d)), out = x1 - x0 < 2 || y1 - y0 < 2, w = out ? 1 : x1 - x0, h = out ? 1 : y1 - y0;
+      const r = (p.px / f.length) * f.of.reach * 0.58 + 4, more = (moving ? Math.min(240, r * 0.6) : 14) * d, x0 = Math.floor(Math.max(-more, (p.at.x - r) * d)), x1 = Math.ceil(Math.min(W + more, (p.at.x + r) * d)), y0 = Math.floor(Math.max(-more, (p.at.y - r) * d)), y1 = Math.ceil(Math.min(H + more, (p.at.y + r) * d)), out = x1 - x0 < 2 || y1 - y0 < 2, w = out ? 1 : x1 - x0, h = out ? 1 : y1 - y0;
       const m = new Matrix4().set(W / w, 0, 0, (W - 2 * x0) / w - 1, 0, H / h, 0, 1 - (H - 2 * y0) / h, 0, 0, 1, 0, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse), u = this.shadeAt(f.spec, this.sunAt), across = p.k * 88, turn = this.turnOf(f.spec).y; let shade: PlaneJob["shade"] = null;
       if (day > 0.05 && p.under) {
         // Only as much of the ground as the plane's outline covers, with its soft edge. Where part of that is behind the eye, all of the screen.
@@ -241,7 +241,7 @@ if (near) { const gone = backTo(pts, p.f.length * p.k * 0.46); if (gone) { pts.l
     if (small) { this.wanted.delete(a.plane); const g = small.el.getContext("2d"); if (g) { small.el.width = a.w; small.el.height = a.h; g.putImageData(new ImageData(a.bytes, a.w, a.h), 0, 0); small.el.dataset["ready"] = ""; } }
     else if (p && f) {
       this.waiting.delete(a.plane); const d = p.dpr, b = p.box, s = p.shade, k = s ? s.coarse / d : 1;
-      f.cut = { pic: draw(a.bytes, b.w, b.h), x: b.x / d - p.at.x, y: b.y / d - p.at.y, w: b.w / d, h: b.h / d, px: p.px, way: p.way, spot: p.at, light: p.light, fine: p.fine, hidden: a.hidden, shade: s && a.shade && p.under ? { pic: draw(a.shade, s.box.w, s.box.h), x: s.box.x * k - p.under.x, y: s.box.y * k - p.under.y, w: s.box.w * k, h: s.box.h * k } : null }; this.stale = true;
+      f.cut = { pic: draw(a.bytes, b.w, b.h), x: b.x / d - p.at.x, y: b.y / d - p.at.y, w: b.w / d, h: b.h / d, px: p.px, way: p.way, spot: p.at, light: p.light, fine: p.fine, edge: b.x <= 0 || b.y <= 0 || b.x + b.w >= this.canvas.width || b.y + b.h >= this.canvas.height, hidden: a.hidden, shade: s && a.shade && p.under ? { pic: draw(a.shade, s.box.w, s.box.h), x: s.box.x * k - p.under.x, y: s.box.y * k - p.under.y, w: s.box.w * k, h: s.box.h * k } : null }; this.stale = true;
     }
     if (a.last) this.ask0();
   }
