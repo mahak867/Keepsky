@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 type Site = { launch: { lenis: { scrollTo(y: number, o: object): void }; stops(): number[] } };
 /** The page times the device and leaves its motion out where it can't keep up, as on a busy test computer. This asks for the motion all the same. */
-const moving = (page: Page) => page.addInitScript(() => { try { sessionStorage.setItem("keepsky.graphics", "yes"); } catch { /* a page of its own */ } });
+const moving = (page: Page) => page.addInitScript(() => { try { sessionStorage.setItem("early.phone", "3d"); } catch { /* a page of its own */ } });
 async function open(page: Page): Promise<string[]> {
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto("/early-access"); await expect(page.locator("html")).not.toHaveClass(/loading/, { timeout: 60_000 });

@@ -19,15 +19,20 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** The loader takes its time once a visit, not on every page view. */
 const seen = () => { try { const s = sessionStorage.getItem("early.seen"); sessionStorage.setItem("early.seen", "1"); return Boolean(s); } catch { return false; } };
 
-const kept = () => { try { return sessionStorage.getItem("keepsky.graphics"); } catch { return null; } };
+/** "flat" once this visit's computer has turned out too slow for the 3D phone; "3d" asks for it without timing it, as the tests do. */
+const KEPT = "early.phone", kept = (key = KEPT) => { try { return sessionStorage.getItem(key); } catch { return null; } };
 /** Whether there is a graphics card to try the 3D phone on. Without one it isn't even loaded. */
 function hasCard(): boolean {
   const k = kept(), ask = (o?: WebGLContextAttributes) => Boolean(document.createElement("canvas").getContext("webgl2", o));
-  return k === "no" ? false : k === "yes" ? ask() : ask({ failIfMajorPerformanceCaveat: true });
+  return k === "3d" ? ask() : k !== "flat" && kept("keepsky.graphics") !== "no" && ask({ failIfMajorPerformanceCaveat: true });
 }
 /** Whether that card keeps up: the phone is drawn a few times behind the shade. A good one takes a few milliseconds; at sixty
     or more the story would stutter and the sign-up would answer late, so the flat phone takes its place. */
-const keepsUp = (phone: Phone) => kept() === "yes" || phone.time() < 60;
+function keepsUp(phone: Phone): boolean {
+  if (kept() === "3d" || phone.time() < 60) return true;
+  try { sessionStorage.setItem(KEPT, "flat"); } catch { /* timed again next time */ }
+  return false;
+}
 
 export async function start(): Promise<void> {
   let done = 0, shown = 0; const need = SCREENS.length + 2, shade = $("#shade"), pct = $("#load-pct"), began = performance.now(), least = seen() ? 500 : 1700;

@@ -177,7 +177,11 @@ for (const [size, s] of Object.entries({ ...LAUNCH, ...AT_HOUR })) if (only.test
   const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", reducedMotion: size.startsWith("still") ? "reduce" : "no-preference" }), p = await c.newPage();
   p.on("console", (m) => { if (m.type() !== "log") console.log(`LAUNCH ${size} ${m.type()}: ${m.text()}`); }); p.on("pageerror", (e) => console.log(`LAUNCH ${size} error: ${e.message}`));
   await p.route("**/v1/early", (r) => r.fulfill({ json: { ok: true } }));
-  const hour = HOURS.find((h) => size.endsWith(`-${h}`)); await p.addInitScript(() => sessionStorage.setItem("keepsky.graphics", "no")); await p.goto(`/early-access#${hour ?? "sunrise"}`, { waitUntil: "commit" });
+<<<<<<< HEAD
+  const hour = HOURS.find((h) => size.endsWith(`-${h}`)); await p.addInitScript(() => sessionStorage.setItem("early.phone", "flat")); await p.goto(`/early-access#${hour ?? "sunrise"}`, { waitUntil: "commit" });
+=======
+  const hour = HOURS.find((h) => size.endsWith(`-${h}`)); await p.addInitScript(() => sessionStorage.setItem("early.phone", "flat")); await p.goto(`/early-access#${hour ?? "sunrise"}`, { waitUntil: "commit" });
+>>>>>>> feature/launch-light-lock
   const shot = (n: string, i: number) => p.screenshot({ path: `screens/30-launch-${size}-${String(i).padStart(2, "0")}-${n}.jpg`, type: "jpeg", quality: 76, timeout: 60_000 });
   for (const [i, [n, at]] of SCENES.entries()) {
     if (hour && typeof at !== "number") break;
@@ -198,7 +202,7 @@ for (const [size, s] of Object.entries({ ...LAUNCH, ...AT_HOUR })) if (only.test
 if (only.test("31-lock-clip")) test("31-lock-clip", async ({ browser }) => {
   test.setTimeout(200_000); const size = { width: 1100, height: 690 };
   const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: size, recordVideo: { dir: "screens/raw", size }, locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block" }), p = await c.newPage();
-  await p.addInitScript(() => sessionStorage.setItem("keepsky.graphics", "no")); await p.goto("/early-access#sunrise"); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(2500);
+  await p.addInitScript(() => sessionStorage.setItem("early.phone", "flat")); await p.goto("/early-access#sunrise"); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(2500);
   await p.mouse.move(500, 300); const far = await p.evaluate(() => (window as unknown as { launch: { stops(): number[] } }).launch.stops());
   for (let k = 1; k < 4; k++) { const from = await p.evaluate(() => scrollY), by = (far[k]! - from) * (k === far.length - 1 ? 0.99 : k % 2 ? 0.93 : 0.95), n = 26; for (let i = 0; i < n; i++) { await p.mouse.wheel(0, by / n); await p.waitForTimeout(45); } await p.waitForTimeout(2300); console.log(`CLIP stop ${k}: ${Math.round(await p.evaluate(() => scrollY) - far[k]!)} px off`); }
   // How smoothly it draws here, with no graphics card at all.
@@ -209,10 +213,22 @@ if (only.test("31-lock-clip")) test("31-lock-clip", async ({ browser }) => {
 if (only.test("32-cost")) test("32-cost", async ({ browser }) => {
   test.setTimeout(200_000);
   const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: 1366, height: 768 }, serviceWorkers: "block", bypassCSP: true }), p = await c.newPage();
-  await p.addInitScript(() => sessionStorage.setItem("keepsky.graphics", "no")); await p.goto("/early-access#sunrise"); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(4500);
+  await p.addInitScript(() => sessionStorage.setItem("early.phone", "flat")); await p.goto("/early-access#sunrise"); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 90_000 }); await p.waitForTimeout(4500);
   const run = (css: string) => p.evaluate(async (css) => { const st = document.createElement("style"); st.textContent = css; document.head.append(st); const w = window as unknown as { launch: { lenis: { scrollTo(y: number, o: object): void }; stops(): number[] } }, t: number[] = []; w.launch.lenis.scrollTo(0, { immediate: true }); await new Promise((r) => setTimeout(r, 1200)); w.launch.lenis.scrollTo(w.launch.stops()[4]!, { duration: 5 }); const end = performance.now() + 5000; while (performance.now() < end) { const a = performance.now(); await new Promise(requestAnimationFrame); t.push(performance.now() - a); } st.remove(); t.sort((a, b) => a - b); return [t.length / 5, t[Math.floor(t.length / 2)], t[Math.floor(t.length * 0.95)]].map((x) => Math.round(x! * 10) / 10).join(", "); }, css);
   for (const [n, css] of Object.entries({ asis: "", airfixed: ".air{transform:none!important}", noshadow: ".flat-phone{box-shadow:none!important}", nophone: ".flat-phone{display:none!important}", airnone: ".air{display:none!important}", fixedNoShadow: ".air{transform:none!important}.flat-phone{box-shadow:none!important}", again: "" })) console.log(`COST ${n}: ${await run(css)}`);
   await c.close();
+});
+
+if (only.test("33-tap")) for (const flat of [true, false]) test(`33-tap-${flat}`, async ({ browser }) => {
+  test.setTimeout(100_000); const { devices } = await import("@playwright/test");
+  const c = await browser.newContext({ ...devices["Pixel 7"], baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, serviceWorkers: "block", reducedMotion: flat ? "no-preference" : "reduce" }), p = await c.newPage(); const t0 = Date.now(), say = (x: string) => console.log(`TAP ${flat ? "flat" : "still"} ${Date.now() - t0} ms: ${x}`);
+  await p.addInitScript(() => sessionStorage.setItem("early.phone", "flat")); await p.goto("/early-access"); await p.waitForFunction(() => !document.documentElement.classList.contains("loading"), undefined, { timeout: 60_000 }); say(`open ${await p.evaluate(() => document.documentElement.className)}`);
+  const frames = async (n: string) => say(`${n}: ${await p.evaluate(async () => { const t: number[] = [], end = performance.now() + 4000; while (performance.now() < end) { const a = performance.now(); await new Promise(requestAnimationFrame); t.push(Math.round(performance.now() - a)); } return `${t.length / 4} frames a second, longest ${Math.max(...t)}`; })}`);
+  await frames("just opened"); await frames("at rest");
+  const link = p.locator("#hero").getByRole("link", { name: "Try it" });
+  say(await link.evaluate((e) => { const b = e.getBoundingClientRect(), x = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return `link ${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.width)}x${Math.round(b.height)} in ${innerWidth}x${innerHeight}; on top: ${x?.tagName}.${x?.className} #${x?.id}`; }));
+  await link.click({ timeout: 20_000 }).then(() => say("clicked"), (e: Error) => say(`no click: ${e.message.slice(0, 900)}`));
+  await p.waitForURL(/8787\/$/, { timeout: 15_000 }).then(() => say("there"), () => say(`not there: ${p.url()}`)); await c.close();
 });
 
 // The dock, one frame at a time in the same way: each place lifts under the pointer, then the + opens a new post.
