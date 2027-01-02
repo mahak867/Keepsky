@@ -154,6 +154,19 @@ test("sky and passport work without location or an account", async ({ page }) =>
   await expect(page.getByText(/sample/i).first()).toBeVisible();
 });
 
+test("the round sky chart says why it is there, and the 3D sky is one press away", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "the others may draw no 3D at all on a test machine");
+  await page.addInitScript(() => { if (!sessionStorage.getItem("tried")) { sessionStorage.setItem("tried", "1"); sessionStorage.setItem("keepsky.sky.chart", "slow"); } });
+  await page.goto("/sky");
+  await expect(page.getByText("The 3D sky draws slowly on this device")).toBeVisible();
+  await page.getByRole("button", { name: "Show the 3D sky" }).click();
+  // Says what is there instead, should it fail.
+  await expect.poll(() => page.evaluate(() => document.querySelector(".sky3 canvas") ? "the 3D sky" : (document.querySelector(".sky3") ? "still loading" : document.querySelector(".sky-left .caption")?.textContent ?? document.body.innerText.slice(0, 300))), { timeout: 30_000 }).toBe("the 3D sky");
+  // It stays, however slow this machine is, since it was asked for.
+  await expect(page.locator(".sky3[data-ready]")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("The 3D sky draws slowly on this device")).toHaveCount(0);
+});
+
 test("on a computer the list scrolls and the page stays put", async ({ page }) => {
   test.skip(phone(page), "on a phone the page itself scrolls");
   await page.goto("/");
@@ -168,4 +181,24 @@ test("nothing is wider than the screen", async ({ page }) => {
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }
+});
+
+test("inside the Android app the sky comes without our bars, from the app's airport, and Back closes what is open", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("keepsky.sky.chart", "slow");
+    const said: boolean[] = []; Object.assign(window, { said, KeepskyApp: { covers: (x: boolean) => said.push(x) } });
+  });
+  await page.setViewportSize({ width: 412, height: 800 });
+  await page.goto("/sky?in=app&top=40&bottom=110&at=MAA&miles=1");
+  await expect(page.getByText("Looking up from Chennai")).toBeVisible();
+  await expect(page.locator(".dock, .topbar, .preview-strip")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /location|settings/i })).toHaveCount(0);
+  await expect(page.getByText("Live positions aren't switched on yet.")).toBeVisible();
+  expect(await page.locator("main h1").first().evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(40);
+  await page.locator(".sky-list li button").first().click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(true);
+  await page.evaluate(() => window.keepskyBack!());
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(false);
 });

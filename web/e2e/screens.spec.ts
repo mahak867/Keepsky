@@ -1,5 +1,5 @@
 // Pictures of every screen at phone and computer size, light and dark, into web/screens. Sample trips and made-up posts.
-import { chromium, expect, test, type Page } from "@playwright/test";
+import { chromium, devices, expect, test, type Page } from "@playwright/test";
 import { answer, feedData } from "./fixtures/feed";
 import { saveTrips } from "./fixtures/trips";
 import { stubFeed, with3D } from "./stub";
@@ -62,7 +62,7 @@ const SHOTS: Shot[] = [
   ["33-agree", "/friends", async (p) => { await p.getByRole("button", { name: "Look" }).click(); await expect(p.getByRole("dialog")).toBeVisible(); await p.waitForTimeout(1500); }],
   ["34-friends-none", "/friends", async (p) => { await p.route("**/v1/social/friends", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ ...(friendsAnswer("/v1/social/friends", Date.now()) as object), friends: [], requests: [] }) })); await p.reload(); }],
   ["35-invite", "/f/HR7M2QXK"],
-  ["10-sky", "/sky"], ["11-passport", "/passport"], ["12-settings", "/settings"], ["13-connect", "/link"], ["14-premium", "/premium"],
+  ["10-sky", "/sky", async (p) => { await p.locator(".sky3[data-ready], .sky-left").first().waitFor({ timeout: 40_000 }); await p.waitForTimeout(12_000); console.log("SHOT 10-sky shows", await p.locator(".sky3").count() ? "the 3D sky" : await p.locator(".sky-left .caption").first().textContent()); }], ["11-passport", "/passport"], ["12-settings", "/settings"], ["13-connect", "/link"], ["14-premium", "/premium"],
   ["16-early", "/early-access"],
   ["17-early-joined", "/early-access", async (p) => { await p.getByRole("banner").getByRole("button", { name: "Early access" }).click(); await p.getByLabel(/Leave your email/).fill("asha@example.com"); await p.getByRole("button", { name: "I want early access" }).click(); await p.getByLabel(/100 to/).check(); }],
   ["18-early-list", "/early-access-list", async (p) => {
@@ -120,10 +120,10 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
   // The video sizes are large, so they are only taken when asked for by name.
   if (!only.test(file) || (size.startsWith("video") && !process.env.SHOTS?.includes("video"))) continue;
   test(file, async () => {
-    if (name.includes("sky3")) test.setTimeout(200_000);
+    if (/sky3|^10-sky/.test(name)) test.setTimeout(240_000);
     // Safari can't draw what is behind glass on a test machine, and the dock is on every page, so these are Chromium's.
     const browser = await chromium.launch();
-    const c = await browser.newContext({ baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });
+    const c = await browser.newContext({ ...(name === "10-sky" ? { userAgent: devices["Desktop Chrome"].userAgent } : {}), baseURL: "http://localhost:8787", storageState: { cookies: [], origins: [] }, viewport: { width: s.width, height: s.height }, deviceScaleFactor: s.scale, hasTouch: s.touch, isMobile: s.touch, colorScheme: scheme, reducedMotion: "reduce", locale: "en-GB", timezoneId: "Asia/Kolkata", serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 13.05, longitude: 80.2, accuracy: 900 } });
     const p = await c.newPage(), ids = await stubFeed(p, true, name === "14-premium" ? PLAN : undefined);
     p.on("pageerror", (e) => console.log(`SHOT ${file}: ${e.message}`)); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`SHOT ${file}: ${m.text().slice(0, 300)}`); });
     if (OWN.test(name)) { await p.clock.setFixedTime("2026-12-26T05:00:00Z"); await saveTrips(p); }
@@ -140,8 +140,8 @@ for (const [size, s] of Object.entries(SIZES)) for (const scheme of ["light", "d
     await expect(p.locator("main h1").first()).toBeAttached();
     await p.waitForTimeout(1500);
     if (act) await act(p);
-    await p.waitForFunction(() => ![...document.querySelectorAll(".rmap[data-wait]")].some((e) => e.checkVisibility()), undefined, { timeout: 20_000 });
-    await p.waitForFunction(() => [...document.images].filter((i) => { const b = i.getBoundingClientRect(); return b.width > 1 && b.top < innerHeight && b.bottom > 0; }).every((i) => i.complete && i.naturalWidth > 0));
+    await p.waitForFunction(() => ![...document.querySelectorAll(".rmap[data-wait]")].some((e) => e.checkVisibility()), undefined, { timeout: name.includes("sky") ? 90_000 : 20_000 });
+    await p.waitForFunction(() => [...document.images].filter((i) => { const b = i.getBoundingClientRect(); return b.width > 1 && b.top < innerHeight && b.bottom > 0; }).every((i) => i.complete && i.naturalWidth > 0), undefined, { timeout: name.includes("sky") ? 90_000 : 30_000 });
     await p.waitForTimeout(900);
     // What a person sees; SHOTS_FULL=1 takes the whole page.
     const full = Boolean(process.env.SHOTS_FULL) || /^(1[678]-early|69-link)/.test(name);
