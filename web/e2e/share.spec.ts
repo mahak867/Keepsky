@@ -20,8 +20,7 @@ test("a flight is shared as a picture made on the device", async ({ page }) => {
   const [file] = await Promise.all([page.waitForEvent("download"), save.click()]), png = readFileSync(await file.path());
   expect(file.suggestedFilename()).toBe("keepsky-HY702.png");
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1350]); expect(png.length).toBeGreaterThan(100_000);
-  const can = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
-  await expect(box.locator("canvas")).toHaveAttribute("data-earth", can ? "satellite" : "drawn");
+  await expect(box.locator("canvas")).toHaveAttribute("data-earth", "satellite");
   expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
   expect(sent).toEqual([]);
   await page.keyboard.press("Escape"); await expect(box).toHaveCount(0);

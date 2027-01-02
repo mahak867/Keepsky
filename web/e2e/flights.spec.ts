@@ -154,6 +154,16 @@ test("sky and passport work without location or an account", async ({ page }) =>
   await expect(page.getByText(/sample/i).first()).toBeVisible();
 });
 
+test("where 3D crawls the same sky is worked out without it, and the round chart is only for a browser that can do neither", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("keepsky.sky.chart", "slow"));
+  await page.goto("/sky");
+  await expect(page.locator('.sky3[data-drawn="soft"][data-ready]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".skyc")).toHaveCount(0); await expect(page.getByText(/graphics acceleration|draws slowly/)).toHaveCount(0);
+  await page.addInitScript(() => Object.defineProperty(window, "Worker", { value: undefined }));
+  await page.reload();
+  await expect(page.locator(".skyc")).toBeVisible({ timeout: 30_000 }); await expect(page.locator(".sky3")).toHaveCount(0);
+});
+
 test("on a computer the list scrolls and the page stays put", async ({ page }) => {
   test.skip(phone(page), "on a phone the page itself scrolls");
   await page.goto("/");
@@ -168,4 +178,24 @@ test("nothing is wider than the screen", async ({ page }) => {
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }
+});
+
+test("inside the Android app the sky comes without our bars, from the app's airport, and Back closes what is open", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("keepsky.sky.chart", "slow");
+    const said: boolean[] = []; Object.assign(window, { said, KeepskyApp: { covers: (x: boolean) => said.push(x) } });
+  });
+  await page.setViewportSize({ width: 412, height: 800 });
+  await page.goto("/sky?in=app&top=40&bottom=110&at=MAA&miles=1");
+  await expect(page.getByText("Looking up from Chennai")).toBeVisible();
+  await expect(page.locator(".dock, .topbar, .preview-strip")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /location|settings/i })).toHaveCount(0);
+  await expect(page.getByText("Live positions aren't switched on yet.")).toBeVisible();
+  expect(await page.locator("main h1").first().evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(40);
+  await page.locator(".sky-list li button").first().click();
+  await expect(page.locator(".sky-full.close")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(true);
+  await page.evaluate(() => window.keepskyBack!());
+  await expect(page.locator(".sky-full.close")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: boolean[] }).said.at(-1))).toBe(false);
 });

@@ -6,6 +6,8 @@ const CACHE = "contrail-__VERSION__";
 const SEEN = "contrail-tiles-__TILES__";
 const FILES = __FILES__;
 const TILE = /^\/data\/(map\/[46]|satellite)\/|^\/data\/countries/;
+/** What draws the satellite globe where there is no graphics card: kept with the app's files once a browser has needed it. */
+const SOFT = /^\/assets\/([sS]oft[A-Z.-]|SkySoft-|globe\.worker)/;
 const LIVE = /^\/(v1|ph|s|session|data\/live)(\/|$)/;
 
 self.addEventListener("install", (e) => {
@@ -24,6 +26,7 @@ self.addEventListener("fetch", (e) => {
   }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(TILE.test(url.pathname) ? new Request(e.request, { cache: "no-cache" }) : e.request).then((r) => {
     if (r.ok && TILE.test(url.pathname) && (r.headers.get("content-type") || "").match(/json|image/)) { const copy = r.clone(); e.waitUntil(caches.open(SEEN).then((c) => c.put(e.request, copy)).catch(() => undefined)); }
+    if (r.ok && SOFT.test(url.pathname)) { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => undefined)); }
     return r;
   })));
 });

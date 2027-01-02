@@ -1,6 +1,7 @@
 // "What's that plane?": the sky over a place, with every plane in it. While live positions are switched off on the
 // server the planes are made up and say so.
-import { hasGraphicsCard } from "../ui/graphics";
+import { drawsAny3D, hasGraphicsCard } from "../ui/graphics";
+import { APP_AIRPORT, APP_MILES, IN_APP } from "../app/inApp";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { SettingsButton } from "../app/App";
 import { useScreen } from "../app/router";
@@ -27,19 +28,24 @@ import { typeName } from "./types";
 import "./sky.css";
 
 const modelled = (s: Sighting) => modelFor(s.plane.type) !== null;
-const SkyScene = lazy(() => import("./scene/SkyScene"));
+const Sky3D = lazy(() => import("./scene/Sky3D")), SkySoft = lazy(() => import("./scene/SkySoft"));
 
 interface Spot extends Coord { name: string; here?: boolean }
 const KEY = "contrail.sky.airport";
 const FIRST: Spot = { lat: 51.4706, lon: -0.4619, name: "London Heathrow" };
 const spotOf = (a: AirportRef): Spot => ({ lat: a.lat, lon: a.lon, name: `${a.city || a.name} (${code(a)})` });
 
-/** Once this device showed it can't run the 3D sky, later visits go straight to the round chart, until the tab is closed. */
-const SLOW = "keepsky.sky.slow", wasSlow = (): boolean => { try { return sessionStorage.getItem(SLOW) !== null; } catch { return false; } }, noteSlow = (): void => { try { sessionStorage.setItem(SLOW, "1"); } catch { /* it is tried again next time */ } };
+/** How the sky is drawn: by the browser's 3D, worked out on the processor where there is none or it crawls, or as the round chart where not even that runs. */
+type How = "3d" | "soft" | "chart";
+/** Chrome and its relatives draw 3D in a process of their own, so a slow picture leaves the page free. Elsewhere, without a graphics card, the page would stand still. */
+const drawsApart = (): boolean => /Chrome\//.test(navigator.userAgent);
+/** That 3D crawls here is kept until the tab is closed; that there is none is not, since it may be back by the next visit. */
+const KEPT = "keepsky.sky.chart", crawls = (): boolean => { try { return sessionStorage.getItem(KEPT) === "slow"; } catch { return false; } }, keepCrawls = (): void => { try { sessionStorage.setItem(KEPT, "slow"); } catch { /* it is tried again next time */ } };
+const howHere = (): How => (!crawls() && (hasGraphicsCard() || (drawsApart() && drawsAny3D())) ? "3d" : "soft");
 
 export default function SkyPage(): ReactElement {
   useScreen("Sky");
-  const wide = useWide(), online = useOnline(), t = useNow(1), miles = useStore(settings, (s) => s.miles), hidden = useStore(settings, (s) => s.samplesHidden);
+  const wide = useWide(), online = useOnline(), t = useNow(1), miles = useStore(settings, (s) => s.miles) || APP_MILES, hidden = useStore(settings, (s) => s.samplesHidden) || IN_APP;
   const state = useStore(flights, (s) => s), mine = visible(state, hidden);
   const [picked, setPicked] = useState<Spot | null>(null), [picking, setPicking] = useState(false), [finding, setFinding] = useState(false), [problem, setProblem] = useState<SpotProblem | null>(null);
   const [config, setConfig] = useState<LiveConfig | null>(null), [kind, setKind] = useState<Kind | null>(null), [chosen, setChosen] = useState<string>(), [putAway, setPutAway] = useState<string>();
@@ -48,7 +54,7 @@ export default function SkyPage(): ReactElement {
 
   // Your spot this visit, else the airport picked last time, else where your next flight leaves from.
   const usual = useMemo(() => {
-    const saved = airports?.get(readJSON<string>(KEY, "")), next = featured(mine)?.departure.airport;
+    const saved = airports?.get(readJSON<string>(KEY, "")) ?? (APP_AIRPORT ? airports?.get(APP_AIRPORT) : undefined), next = featured(mine)?.departure.airport;
     return saved ? spotOf(saved) : next ? spotOf(next) : FIRST;
   }, [state.ready, state.own, hidden]); // Not on every refresh: the sky shouldn't move to another city by itself.
   const spot = picked ?? usual, ready = config !== null && (state.ready || state.failed);
@@ -65,8 +71,8 @@ export default function SkyPage(): ReactElement {
   const open = all.find((s) => s.id === chosen);
   const heading = compass.heading ?? 0, facing = compass.heading !== null, light = lightAt(spot, t);
   const soon = passingSoon(spot, all), soonPlane = soon && all.find((s) => s.id === soon.id);
-  const pack = useMemo(() => groundAt(spot), [spot]), [flat, setFlat] = useState(() => wasSlow() || !hasGraphicsCard()), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
-  const scene = !flat;
+  const pack = useMemo(() => groundAt(spot), [spot]), [how, setHow] = useState(howHere), reporter = useMemo(() => reporterFor(spot, airports?.all ?? []), [spot, state.ready]), reports = useReports(reporter ? [reporter.icao] : []), report = reporter && reports.get(reporter.icao), weather = useMemo(() => skyWeather(report, Boolean(pack.world)), [report, pack]);
+  const scene = how !== "chart", Scene = how === "3d" ? Sky3D : SkySoft;
   const waiting = live && feed.answeredAt === null && !feed.problem, stale = live && feed.problem !== null && feed.answeredAt !== null && t - feed.answeredAt > 15;
 
   const here = async () => {
@@ -80,15 +86,23 @@ export default function SkyPage(): ReactElement {
   const pick = (id: string) => { setChosen(id); if (scene) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   useEffect(() => { if (!open || !scene) return; const key = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(); }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); });
 
+  // The app's Back closes what is open here before it leaves the sky.
+  useEffect(() => {
+    if (!IN_APP) return;
+    window.keepskyBack = () => { if (picking) setPicking(false); else if (open) close(); };
+    window.KeepskyApp?.covers(picking || Boolean(open));
+  });
+
   const notice = !live && <Notice icon={online ? "info" : "offline"}><p><SampleTag /> <b>{online ? "Live positions aren't switched on yet." : "You're offline."}</b> {online ? "The planes here are made up, to show how it works." : "Live positions need a connection. The planes here are made up."}{all.some((s) => s.own && s.own.source !== "demo") && " Your own flights are real, placed from their times."}</p></Notice>;
   const place = (
     <section className="sky-place" aria-label="Where you're looking from">
       <p><Icon name={spot.here ? "locate" : "target"} size={18} /><span>Looking up from <b>{spot.name}</b></span></p>
       <div className="row">
-        <Button kind="tint" small icon="locate" busy={finding} onClick={() => void here()}>{finding ? "Finding you" : spot.here ? "Find me again" : "Use my location"}</Button>
+        {/* The app asks for no location, so it has none to give. */}
+        {!IN_APP && <Button kind="tint" small icon="locate" busy={finding} onClick={() => void here()}>{finding ? "Finding you" : spot.here ? "Find me again" : "Use my location"}</Button>}
         <Button kind="quiet" small icon="search" onClick={() => setPicking(true)}>Pick an airport</Button>
       </div>
-      <p className="muted caption">{live ? `Your location stays in this browser. Only a spot rounded to about a kilometre is sent, to look up the planes there.` : "Your location stays in this browser and isn't saved or sent."}</p>
+      {!IN_APP && <p className="muted caption">{live ? `Your location stays in this browser. Only a spot rounded to about a kilometre is sent, to look up the planes there.` : "Your location stays in this browser and isn't saved or sent."}</p>}
     </section>
   );
   const alerts = <>
@@ -126,7 +140,7 @@ export default function SkyPage(): ReactElement {
   if (ready && scene) return (
     <div className={cx("page sky sky-full", open && "close")}>
       <Suspense fallback={<div className="sky3" aria-busy="true" />}>
-        <SkyScene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} onTrouble={() => { noteSlow(); setFlat(true); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
+        <Scene at={spot} pack={pack} list={list} t={t} heading={heading} facing={facing} weather={weather} selected={open?.id} onPick={pick} gentle={!hasGraphicsCard()} onTrouble={(w) => { if (w === "slow") keepCrawls(); setHow(how === "3d" ? "soft" : "chart"); }} keep={wide ? KEEP_WIDE : KEEP_PHONE} label={said} />
       </Suspense>
       <div className="page-inner">
         <div className="sky-front">

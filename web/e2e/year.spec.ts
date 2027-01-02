@@ -19,10 +19,9 @@ test("the year card is made from your own flights and saves as a picture", async
   const save = card.getByRole("button", { name: "Save picture" });
   const saved = async () => { await expect(save).toBeEnabled({ timeout: 40_000 }); const [f] = await Promise.all([page.waitForEvent("download"), save.click()]); return f; };
   const dark = readFileSync(await (await saved()).path());
-  // The same Earth as the app's satellite globe, with its lights. Firefox has no WebGL 2 on the test machine.
-  const can = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
-  await expect(card.locator("canvas")).toHaveAttribute("data-earth", can ? "satellite" : "drawn");
-  if (can) expect([...earth]).toEqual(expect.arrayContaining(["base", "lights"]));
+  // The same Earth as the app's satellite globe, with its lights. Without WebGL 2 the processor draws it.
+  await expect(card.locator("canvas")).toHaveAttribute("data-earth", "satellite");
+  expect([...earth]).toEqual(expect.arrayContaining(["base", "lights"]));
   await card.getByRole("radio", { name: "Light" }).click();
   const file = await saved();
   expect(file.suggestedFilename()).toBe("keepsky-2026.png");
@@ -36,9 +35,9 @@ test("the year card is made from your own flights and saves as a picture", async
   await expect(page.getByRole("button", { name: "Open your 2025 card" })).toBeVisible();
 });
 
-test("the card is still made where the satellite globe can't be drawn", async ({ page }) => {
+test("the card is still made where the satellite pictures can't be had", async ({ page }) => {
   await saveTrips(page);
-  await page.addInitScript(() => { const own = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind === "webgl2" ? null : (own as (...a: unknown[]) => unknown).call(this, kind, ...rest); } as typeof own; });
+  await page.route("**/data/satellite/**", (r) => r.abort());
   await page.goto("/passport");
   await page.getByRole("button", { name: "Open your 2026 card" }).click();
   const save = page.getByRole("dialog").getByRole("button", { name: "Save picture" });

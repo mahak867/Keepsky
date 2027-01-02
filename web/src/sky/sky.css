@@ -161,7 +161,9 @@
 .sky-full .sky-list { margin-inline: -4px; }
 
 /* The dock and the top bar stay dark over the sky in either appearance. */
-.app:has(.sky-full) :is(.dock, .topbar) { color-scheme: dark; --ink: #fff; --muted: #ffffffd1; }
+/* The words are white from the first moment, also before the 3D sky has come. */
+.app:has(.sky-full), body:has(.sky-full) { background: #33475f; }
+.app:has(.sky-full) :is(.dock, .topbar) { color-scheme: dark; --ink: #fff; --muted: #ffffffd1; --raised: #1e1e22; --route: #8bb7f0; --route-soft: #8bb7f01f; }
 @media (min-width: 1000px) {
   .app:has(.sky-full) .topbar { border: 0; background: linear-gradient(#050506b3, #05050600); }
   .sky-full { padding: 8px 16px 16px 20px; }
@@ -184,3 +186,4 @@
 .sky-grid .sky-left { --route: light-dark(#b5166f, #ff4fb8); --sky: light-dark(#096a8b, #4fd2ff); --sky-soft: light-dark(#0b7da31a, #4fd2ff24); }
 /* On a narrow computer screen the bar at the bottom reaches under the list, so the list scrolls clear of it. */
 @media (min-width: 1000px) and (max-width: 1240px) { .sky-full .sky-side { padding-bottom: var(--dock, 0px); } }
+@media (min-width: 1000px) { [data-in-app] .sky-full { padding-top: calc(8px + var(--in-top)); } [data-in-app] .sky-full .page-inner { height: calc(100dvh - var(--in-top) - 24px); } }

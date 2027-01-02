@@ -67,6 +67,9 @@ for (const [size, width, height] of [["computer", 1280, 720], ["phone", 360, 640
     ["/passport", (p) => p.getByRole("button", { name: /^Open your \d+ card$/ }).click()],
     ["/sky", (p) => p.getByRole("button", { name: /airport/i }).first().click()],
   ];
+  // Next to the round chart a plane opens in a window; over the 3D sky its card is part of the page.
+  // The chart is for a browser with neither 3D nor workers.
+  if (size === "phone") await page.addInitScript(() => { sessionStorage.setItem("keepsky.sky.chart", "slow"); Object.defineProperty(window, "Worker", { value: undefined }); });
   if (size === "phone") windows.push(["/sky", (p) => p.locator(".sky-list li button").first().click()]);
   for (const [path, open] of windows) for (const way of ["button", "Escape", "outside"]) {
     await page.goto(path); await expect(page.locator("main h1").first()).toBeAttached(); await page.waitForTimeout(400);
