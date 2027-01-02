@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { standOff } from "../src/flights/plane/look";
 import { Studio } from "../src/flights/plane/studio";
+import { Ball } from "../src/friends/scene/ball";
 import { ball, readGlb } from "../src/soft/glb";
 import { castShade, drawModel, type SoftGroup, type SoftLight, type SoftMesh, type V3 } from "../src/soft/model";
 import { sight, stand } from "../src/soft/sight";
@@ -70,4 +71,14 @@ describe("the studio without a graphics chip", () => {
     const px = new Studio(box, "light", [1, 0, 0], { kind: "above", sun: { left: 1, right: 0 } }).draw(shot); expect(at(px, 120, 1, 1)[3]).toBe(0); expect(px.some((x, i) => i % 4 === 3 && x === 255)).toBe(true);
   });
   it("steps back on a narrow card", () => { expect(standOff(3, 1)).toBe(12.5); expect(standOff(1.2, 1)).toBeGreaterThan(20); expect(standOff(3, 0)).toBe(17.5); });
+});
+
+describe("the comparison's globe without a graphics chip", () => {
+  const plane = squares({ z: 0, half: 1, group: paint([1, 1, 1], 0) }), grey = { width: 2, height: 1, data: new Uint8ClampedArray([90, 110, 120, 255, 90, 110, 120, 255]) }, ball_ = new Ball(plane, grey, null, 1_800_000_000, 0.34), m = { t: 1.9, grown: 1, spin: 0, w: 160, h: 84, share: 1, fine: false };
+  const bright = (px: Uint8ClampedArray) => { let n = 0; for (let i = 3; i < px.length; i += 4) if (px[i]!) n++; return n; };
+  it("shows a solid Earth in the middle and nothing in the corners", () => { const px = ball_.draw(m); expect(at(px, 160, 80, 42)[3]).toBe(255); expect(at(px, 160, 1, 1)[3]).toBe(0); expect(at(px, 160, 158, 82)[3]).toBe(0); });
+  it("adds the contrails as they grow", () => {
+    const bare = bright(ball_.draw(m)); ball_.fly([{ long: 9, sink: 0.2, count: 3000 }, { long: 6, sink: 0.2, count: 2000 }]);
+    const some = bright(ball_.draw({ ...m, grown: 0.3 })), all = bright(ball_.draw(m)); expect(some).toBeGreaterThan(bare); expect(all).toBeGreaterThan(some);
+  });
 });

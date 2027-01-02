@@ -55,7 +55,7 @@ export class SoftGlobe implements GlobeLike {
   private ease(ms: number): void {
     // The first pictures are always slow.
     if (++this.seen < 12) return; this.ms = this.ms ? this.ms * 0.9 + ms * 0.1 : ms; if (this.seen % 20) return;
-    if (this.ms > 34) { if (this.share > 0.2) this.share = Math.max(0.15, this.share * 0.75); else if (this.ms > 90 && this.running) { this.held = true; this.pause(); this.t = STILL; this.opened = 1; } } else if (this.ms < 20) this.share = Math.min(1, this.share * 1.2);
+    if (this.ms > 34) { if (this.share > 0.26) this.share = Math.max(0.25, this.share * 0.75); else if (this.ms > 90 && this.running) { this.held = true; this.pause(); this.t = STILL; this.opened = 1; } } else if (this.ms < 20) this.share = Math.min(1, this.share * 1.2);
   }
   private seen = 0;
   end(): void { this.ended = true; this.pause(); cancelAnimationFrame(this.frame); clearTimeout(this.rest); this.worker.terminate(); }

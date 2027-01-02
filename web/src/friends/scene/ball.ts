@@ -29,11 +29,14 @@ function salon(): SoftRoom {
 function painted(m: SoftMesh, tint: number): SoftMesh {
   const c = linear(tint); return { ...m, groups: m.groups.map((g) => { const h = LACQUER[g.name]; return h ? { ...g, colour: c.map((x) => x + (1 - x) * h[0]) as V3, metalness: h[1], roughness: h[2], coat: g.coat ? 0.8 : 0, coatRoughness: 0.12 } : g; }) };
 }
-/** The crystals' chances, the same ones at every visit as in particles.ts. */
-function seeds(who: number, count: number): Float32Array {
-  const seed = new Float32Array(count * 4); let s = 7 + who; const chance = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < count; i++) { seed[i * 4] = (i * 0.6180339887498949) % 1; seed[i * 4 + 1] = chance(); seed[i * 4 + 2] = chance(); seed[i * 4 + 3] = chance(); } return seed;
+/** What stays the same about each crystal, `EACH` numbers to one: its place in the contrail, which engine, where it drifts to across and up, how far, whether it is dust (0) or a soft puff (1), and what its size and its shine hang on. The chances are the same at every visit as in particles.ts. */
+const EACH = 9;
+function crystals(who: number, count: number): Float32Array {
+  const out = new Float32Array(count * EACH); let s = 7 + who; const chance = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < count; i++) { const a = chance(), b = chance(), c = chance(); out.set([(i * 0.6180339887498949) % 1, a < 0.5 ? -0.02 : 0.02, ((a * 7.13) % 1) * 2 - 1, ((b * 5.71) % 1) * 2 - 1, Math.abs(((c * 9.37) % 1) * 2 - 1) * 1.5, smooth(0.68, 0.74, c), 0.0052 + 0.009 * b ** 8, 0.5 * b ** 6, 0.075 * (0.6 + 0.8 * a)], i * EACH); } return out;
 }
+/** Sines from a table: close enough for a crystal, and many times quicker. */
+const TURNS = 4096, PER = TURNS / TAU, SINE = Float32Array.from({ length: TURNS }, (_, i) => Math.sin(i / PER));
 // Look-ups by how high the sun stands (from -1 to 1) and by how far from a crystal's middle (squared).
 const UPS = 1024, AIR = new Float32Array((UPS + 1) * 3), DAY = new Float32Array(UPS + 1), BRIGHT = new Float32Array((UPS + 1) * 3), EVEN = new Float32Array(UPS + 1), LAMP = new Float32Array(UPS + 1), HALO = new Float32Array(UPS + 1), WET = new Float32Array(UPS + 1);
 for (let i = 0; i <= UPS; i++) {
@@ -43,7 +46,7 @@ for (let i = 0; i <= UPS; i++) {
 const DUST = Float32Array.from({ length: 257 }, (_, i) => 1 - smooth(0.35, 1, Math.sqrt(i / 256))), PUFF = Float32Array.from({ length: 257 }, (_, i) => Math.exp((-i / 256) * 3.4) * (1 - smooth(0.7, 1, Math.sqrt(i / 256))));
 
 /** Everything about the Earth that stays the same while it turns, for each point of the picture that it covers. */
-interface Disc { w: number; h: number; eye: Sight; far: number; at: Uint32Array; cover: Float32Array; n: Float32Array; lon: Float32Array; row: Float32Array; level: Uint8Array; edge: Float32Array; halo: Uint32Array; haloN: Float32Array; haloK: Float32Array; full: Uint8Array }
+interface Disc { w: number; h: number; eye: Sight; far: number; at: Uint32Array; cover: Float32Array; n: Float32Array; lon: Float32Array; row: Float32Array; level: Uint8Array; edge: Float32Array; halo: Uint32Array; haloN: Float32Array; haloK: Float32Array; /** Where the Earth covers the point, and where it does so for a dozen points around. */ full: Uint8Array; inside: Uint8Array }
 function disc(w: number, h: number, wide: number): Disc {
   const tall = Math.tan(11 * rad), far = standOff(w / h, tall), eye = sight([0, Math.sin(LEAN) * far, Math.cos(LEAN) * far], [0, 0, 0], 22, w / h, 1, 60, [Math.sin(TIP), Math.cos(TIP), 0]), { eye: o, ahead: F, right: R, up: U } = eye;
   const at: number[] = [], cover: number[] = [], n: number[] = [], lon: number[] = [], row: number[] = [], level: number[] = [], edge: number[] = [], halo: number[] = [], haloN: number[] = [], haloK: number[] = [], full = new Uint8Array(w * h), OUTER = 1.045;
@@ -59,7 +62,8 @@ function disc(w: number, h: number, wide: number): Disc {
     level.push(Math.max(0, Math.min(7, Math.round(Math.log2(((px * wide) / TAU) / Math.sqrt(z) / Math.max(0.3, Math.sqrt(lat))) - 0.15))));
     const rim = 1 - z; edge.push(rim ** 3.2 * 0.62, rim ** 4, smooth(0.05, 0.3, z));
   }
-  return { w, h, eye, far, at: new Uint32Array(at), cover: new Float32Array(cover), n: new Float32Array(n), lon: new Float32Array(lon), row: new Float32Array(row), level: new Uint8Array(level), edge: new Float32Array(edge), halo: new Uint32Array(halo), haloN: new Float32Array(haloN), haloK: new Float32Array(haloK), full };
+  const inside = new Uint8Array(w * h), q = Math.round(h / 25); for (let y = q; y < h - q; y++) for (let x = q; x < w - q; x++) { const i = y * w + x; inside[i] = full[i]! & full[i - q]! & full[i + q]! & full[i - q * w]! & full[i + q * w]!; }
+  return { w, h, eye, far, inside, at: new Uint32Array(at), cover: new Float32Array(cover), n: new Float32Array(n), lon: new Float32Array(lon), row: new Float32Array(row), level: new Uint8Array(level), edge: new Float32Array(edge), halo: new Uint32Array(halo), haloN: new Float32Array(haloN), haloK: new Float32Array(haloK), full };
 }
 /** A picture of the Earth there, 0 to 1: it goes round without a seam. */
 function pick(m: Mips, l: number, u: number, v: number, out: Float32Array): void {
@@ -75,7 +79,7 @@ export class Ball {
     this.scale = big / (to - from);
     const s = subsolarPoint(secs), f = s.lat * rad, l = s.lon * rad; this.fixed = [Math.cos(f) * Math.sin(l), Math.sin(f), Math.cos(f) * Math.cos(l)];
   }
-  fly(trails: Trail[]): void { this.trails = trails.map((t, who) => ({ ...t, seed: seeds(who, t.count) })); }
+  fly(trails: Trail[]): void { this.trails = trails.map((t, who) => ({ ...t, seed: crystals(who, t.count) })); }
   /** Where a plane is and how it lies, as Globe.ts has it: it leans into its turns. */
   private pose(who: 0 | 1, t: number): { at: V3; model: Float32Array } {
     const e = 0.06, spot = (s: number): V3 => { const p: V3 = [0, 0, 0]; placeAt(who, s, { set: (x, y, z) => { p[0] = x; p[1] = y; p[2] = z; } }); return p; }, p = spot(t), a = spot(t + e), b = spot(t - e), f = unit([a[0] - b[0], a[1] - b[1], a[2] - b[2]]), o = unit(p);
@@ -119,24 +123,26 @@ export class Ball {
   }
   /** One contrail: each crystal is let go behind the engines, stays, spreads and swirls, and sinks a little. See particles.ts. */
   private cloud(T: Trail & { seed: Float32Array }, who: number, D: Disc, out: Float32Array, which: Uint8Array, sun: V3, now: number, m: Moment, limb: number, planes: number[]): void {
-    const { w, h } = m, { eye, ahead: A, right: R, up: U } = D.eye, tall = Math.hypot(...U), across = Math.hypot(...R), rx = R[0] / (across * across), ry = R[1] / (across * across), rz = R[2] / (across * across), ux = U[0] / (tall * tall), uy = U[1] / (tall * tall), uz = U[2] / (tall * tall), px = h / (2 * tall), seed = T.seed, tint = raw(who ? BLUE : PINK), life = T.long / SPEED, wide = Math.max(0.012, T.sink * 0.24), count = Math.round(T.count * m.share), full = D.full, d1 = planes[0]!, d2 = planes[1]!;
-    for (let i = 0; i < count; i++) {
-      const s0 = seed[i * 4]!, s1 = seed[i * 4 + 1]!, s2 = seed[i * 4 + 2]!, s3 = seed[i * 4 + 3]!; let age = s0 + now / life; age = (age - Math.floor(age)) * life; const back = age * SPEED, share = back / T.long; if (share > m.grown || back < 0.02) continue;
-      const then = now - age, turn = ROLL * then + who * Math.PI, sway = 0.14 + 0.08 * Math.sin(0.31 * then), ct = Math.cos(turn), angle = SPEED * then + sway * Math.sin(turn), r = 1.66 + 0.075 * Math.cos(turn + 0.9) - (T.sink * back) / TAU, ax = Math.cos(angle), az = -Math.sin(angle); let x = r * ax, y = 0.14 * ct, z = r * az;
-      const engine = (s1 < 0.5 ? -0.02 : 0.02) * Math.exp(-back * 5), spread = Math.min(0.007 + 0.021 * Math.sqrt(back), wide), r0 = ((s1 * 7.13) % 1) * 2 - 1, r1 = ((s2 * 5.71) % 1) * 2 - 1, r2 = Math.abs(((s3 * 9.37) % 1) * 2 - 1), qx = x * 11, qy = y * 11 + age * 0.5, qz = z * 11, k = spread * 0.55, j = r2 * spread * 1.5, side = r0 * j + engine;
-      x += ax * side + Math.sin(qy + 1.7 * Math.sin(qz)) * k; y += r1 * j + Math.sin(qz + 1.7 * Math.sin(qx)) * k; z += az * side + Math.sin(qx + 1.7 * Math.sin(qy)) * k;
+    const { w, h } = m, { eye, ahead: A, right: R, up: U } = D.eye, tall = Math.hypot(...U), across = Math.hypot(...R), rx = R[0] / (across * across), ry = R[1] / (across * across), rz = R[2] / (across * across), ux = U[0] / (tall * tall), uy = U[1] / (tall * tall), uz = U[2] / (tall * tall), px = h / (2 * tall), seed = T.seed, tint = raw(who ? BLUE : PINK), life = T.long / SPEED, wide = Math.max(0.012, T.sink * 0.24), count = Math.round(T.count * m.share), { full, inside } = D, d1 = planes[0]!, d2 = planes[1]!;
+    // With fewer crystals each one counts for more, so that the contrail stays as full.
+    const more = m.share < 1 ? 1 / Math.sqrt(m.share) : 1, large = Math.min(1.35, m.share < 1 ? m.share ** -0.2 : 1), M = TURNS - 1, Q = TURNS / 4, phase = who * Math.PI;
+    for (let i = 0, e = 0; i < count; i++, e += EACH) {
+      let age = seed[e]! + now / life; age = (age - Math.floor(age)) * life; const back = age * SPEED, share = back / T.long; if (share > m.grown || back < 0.022) continue;
+      const then = now - age, turn = ROLL * then + phase, sway = 0.14 + 0.08 * SINE[(0.31 * then * PER) & M]!, st = (turn * PER) | 0, ct = SINE[(st + Q) & M]!, angle = ((SPEED * then + sway * SINE[st & M]!) * PER) | 0, r = 1.66 + 0.075 * SINE[((turn + 0.9) * PER + Q) & M]! - (T.sink * back) / TAU, ax = SINE[(angle + Q) & M]!, az = -SINE[angle & M]!; let x = r * ax, y = 0.14 * ct, z = r * az;
+      const puff = seed[e + 5]!, k0 = Math.min(0.007 + 0.021 * Math.sqrt(back), wide), qx = x * 11, qy = y * 11 + age * 0.5, qz = z * 11, k = k0 * 0.55, j = seed[e + 4]! * k0, side = seed[e + 2]! * j + (back < 1.6 ? seed[e + 1]! * Math.exp(-back * 5) : 0);
+      x += ax * side + SINE[((qy + 1.7 * SINE[(qz * PER) & M]!) * PER) & M]! * k; y += seed[e + 3]! * j + SINE[((qz + 1.7 * SINE[(qx * PER) & M]!) * PER) & M]! * k; z += az * side + SINE[((qx + 1.7 * SINE[(qy * PER) & M]!) * PER) & M]! * k;
       const vx = x - eye[0], vy = y - eye[1], vz = z - eye[2], away = vx * A[0] + vy * A[1] + vz * A[2], X = ((vx * rx + vy * ry + vz * rz) / away + 1) * 0.5 * w, Y = (1 - (vx * ux + vy * uy + vz * uz) / away) * 0.5 * h;
-      const behind = away > limb; if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
-      const puff = smooth(0.68, 0.74, s3), size = Math.max(1, Math.min(120, (px / away) * ((0.0052 + 0.009 * s2 ** 8) * (1 - puff) + (0.035 + 0.075 * Math.min(1, back * 0.5) * (0.6 + 0.8 * s1)) * puff))), fresh = 1 - smooth(0, 0.5, back), young = Math.min(1, back);
-      let a = smooth(0.02, 0.05, back) * (1 - smooth(0.94, 1, share)) * ((0.8 - 0.3 * share) * (1 - puff) + (0.17 - 0.085 * young) * puff) * Math.max(0.3, Math.min(1.35, 1 + ((0.14 + 0.08 * Math.sin(0.31 * then)) * ROLL * ct) / SPEED)); if (a < 0.004) continue;
-      const far = 1 / Math.sqrt(x * x + y * y + z * z), sunny = 0.62 + 0.46 * smooth(-0.35, 0.45, (x * sun[0] + y * sun[1] + z * sun[2]) * far), pale = Math.min(1, 0.06 + 0.62 * fresh + 0.5 * s2 ** 6 * (1 - puff) + 0.1 * puff), cr = (tint[0] + (1 - tint[0]) * pale) * sunny, cg = (tint[1] + (1 - tint[1]) * pale) * sunny, cb = (tint[2] + (1 - tint[2]) * pale) * sunny;
+      const behind = away > limb; if (X < 0 || Y < 0 || X >= w || Y >= h || (behind && inside[((Y | 0) * w + X) | 0])) continue;
+      const young = back < 1 ? back : 1, size = Math.max(1, Math.min(120, ((px * (puff < 1 ? 1 : large)) / away) * (seed[e + 6]! * (1 - puff) + (0.035 + seed[e + 8]! * Math.min(1, back * 0.5)) * puff))), fresh = back < 0.5 ? 1 - smooth(0, 0.5, back) : 0;
+      let a = (back < 0.05 ? smooth(0.02, 0.05, back) : 1) * (share > 0.94 ? 1 - smooth(0.94, 1, share) : 1) * ((0.8 - 0.3 * share) * (1 - puff) + (0.17 - 0.085 * young) * puff) * Math.max(0.3, Math.min(1.35, 1 + (sway * ROLL * ct) / SPEED)) * more; if (a < 0.004) continue;
+      const f = 1 / Math.sqrt(x * x + y * y + z * z), sunny = 0.62 + 0.46 * smooth(-0.35, 0.45, (x * sun[0] + y * sun[1] + z * sun[2]) * f), pale = Math.min(1, 0.06 + 0.62 * fresh + seed[e + 7]! * (1 - puff) + 0.1 * puff), cr = (tint[0] + (1 - tint[0]) * pale) * sunny, cg = (tint[1] + (1 - tint[1]) * pale) * sunny, cb = (tint[2] + (1 - tint[2]) * pale) * sunny;
       // A crystal smaller than a point of the picture is spread over the points round it, so that it doesn't flicker.
-      const half = Math.max(size / 2, 0.9); if (size < 1.8) a *= (size / 1.8) ** 2; const x0 = Math.max(0, Math.ceil(X - half - 0.5)), x1 = Math.min(w - 1, Math.floor(X + half - 0.5)), y0 = Math.max(0, Math.ceil(Y - half - 0.5)), y1 = Math.min(h - 1, Math.floor(Y + half - 0.5)), q = 256 / (half * half);
+      const half = Math.max(size / 2, 0.9); if (size < 1.8) a *= (size / 1.8) ** 2; const x0 = Math.max(0, Math.ceil(X - half - 0.5)), x1 = Math.min(w - 1, Math.floor(X + half - 0.5)), y0 = Math.max(0, Math.ceil(Y - half - 0.5)), y1 = Math.min(h - 1, Math.floor(Y + half - 0.5)), q = 256 / (half * half), shape = puff > 0.5 ? PUFF : DUST;
       for (let py = y0; py <= y1; py++) {
         const dy = py + 0.5 - Y, yy = dy * dy * q; let o = py * w + x0;
         for (let p = x0; p <= x1; p++, o++) {
           const dx = p + 0.5 - X, d = (dx * dx * q + yy) | 0; if (d >= 256 || (behind && full[o])) continue; const on = which[o]!; if (on && away > (on === 1 ? d1 : d2)) continue;
-          const v = a * (DUST[d]! * (1 - puff) + PUFF[d]! * puff); if (v < 0.004) continue; const keep = 1 - v * 0.55, t = o * 4;
+          const v = a * shape[d]!; if (v < 0.004) continue; const keep = 1 - v * 0.55, t = o * 4;
           out[t] = out[t]! * keep + cr * v; out[t + 1] = out[t + 1]! * keep + cg * v; out[t + 2] = out[t + 2]! * keep + cb * v; out[t + 3] = out[t + 3]! * keep + v * 0.55;
         }
       }
