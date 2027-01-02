@@ -21,7 +21,7 @@ export interface SoftLight {
   exposure: number;
   /** A weaker second sun, without a shadow. */ second?: { sun: V3; sunColour: V3 } | undefined;
   /** The plane's own shadow on itself, from `castShade`. */ shade?: Shade | undefined;
-  /** "neutral" as in the sky and on the map, "film" (ACES) as in the studio. */ tone?: "neutral" | "film" | undefined;
+  /** "neutral" as in the sky and on the map, "film" (ACES) as in the studio, "plain" for light left as it is, as the sky has it behind wet glass. */ tone?: "neutral" | "film" | "plain" | undefined;
   /** Mixed into the finished colour between these distances. `colour` is 0 to 255. */ fog?: { near: number; far: number; colour: V3 } | undefined;
 }
 /** How many points of each pixel are looked at: 4 is as good as the 3D chip's own edges, 8 for a still picture, 2 while it moves. */
@@ -210,7 +210,7 @@ export function drawModel(mesh: SoftMesh, model: Float32Array, camera: Float32Ar
   fill(sx, sy, sz, ix, W, H * K, K, deep, which);
 
   // The paints with their textures, and the light, unpacked once.
-  const groups = mesh.groups.map((g) => ({ ...g, c: g.name === "livery" && paint?.livery ? paint.livery : g.colour, mips: g.texture ? mipsOf(g.texture) : null })), sun = unit(light.sun), sun2 = light.second ? unit(light.second.sun) : null, sunC = light.sunColour, sunC2 = light.second?.sunColour, around = surroundings(light), gather = around.paint, film = light.tone === "film", fog = light.fog, shade = light.shade, push = shade ? 1.6 / shade.scale : 0;
+  const groups = mesh.groups.map((g) => ({ ...g, c: g.name === "livery" && paint?.livery ? paint.livery : g.colour, mips: g.texture ? mipsOf(g.texture) : null })), sun = unit(light.sun), sun2 = light.second ? unit(light.second.sun) : null, sunC = light.sunColour, sunC2 = light.second?.sunColour, around = surroundings(light), gather = around.paint, film = light.tone === "film", asIs = light.tone === "plain", fog = light.fog, shade = light.shade, push = shade ? 1.6 / shade.scale : 0;
   const d = (dfg ??= table()), got = new Float64Array(3), base = new Float64Array(3), hot = new Float64Array(3), G = new Int32Array(8), S = new Float64Array(8 * 11), ids = new Int32Array(8);
 
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -258,11 +258,11 @@ export function drawModel(mesh: SoftMesh, model: Float32Array, camera: Float32Ar
         let a = 0.59719 * lr + 0.35458 * lg + 0.04823 * lb, b = 0.076 * lr + 0.90834 * lg + 0.01566 * lb, f = 0.0284 * lr + 0.13383 * lg + 0.83777 * lb;
         a = (a * (a + 0.0245786) - 0.000090537) / (a * (0.983729 * a + 0.432951) + 0.238081); b = (b * (b + 0.0245786) - 0.000090537) / (b * (0.983729 * b + 0.432951) + 0.238081); f = (f * (f + 0.0245786) - 0.000090537) / (f * (0.983729 * f + 0.432951) + 0.238081);
         lr = 1.60475 * a - 0.53108 * b - 0.07367 * f; lg = -0.10208 * a + 1.10813 * b - 0.00605 * f; lb = -0.00327 * a - 0.07276 * b + 1.07602 * f;
-      } else {
+      } else if (!asIs) {
         lr *= light.exposure; lg *= light.exposure; lb *= light.exposure; const least = Math.min(lr, lg, lb), o = least < 0.08 ? least - 6.25 * least * least : 0.04; lr -= o; lg -= o; lb -= o; const peak = Math.max(lr, lg, lb);
         if (peak >= 0.76) { const np = 1 - 0.0576 / (peak - 0.52), t = np / peak, f = 1 / (0.15 * (peak - np) + 1); lr = lr * t * f + np * (1 - f); lg = lg * t * f + np * (1 - f); lb = lb * t * f + np * (1 - f); }
       }
-      lr = CODED[(clamp(lr) * 4096 + 0.5) | 0]!; lg = CODED[(clamp(lg) * 4096 + 0.5) | 0]!; lb = CODED[(clamp(lb) * 4096 + 0.5) | 0]!;
+      if (asIs) { lr = clamp(lr) * 255; lg = clamp(lg) * 255; lb = clamp(lb) * 255; } else { lr = CODED[(clamp(lr) * 4096 + 0.5) | 0]!; lg = CODED[(clamp(lg) * 4096 + 0.5) | 0]!; lb = CODED[(clamp(lb) * 4096 + 0.5) | 0]!; }
       if (fog) { const t = clamp((far - fog.near) / (fog.far - fog.near)), f = t * t * (3 - 2 * t); lr += (fog.colour[0] - lr) * f; lg += (fog.colour[1] - lg) * f; lb += (fog.colour[2] - lb) * f; }
       const o = many * g.opacity; R_ += lr * o; G_ += lg * o; B_ += lb * o; A_ += o;
     }

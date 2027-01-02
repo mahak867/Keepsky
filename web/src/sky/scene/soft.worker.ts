@@ -15,11 +15,11 @@ export type Ask =
   | { do: "give"; what: Given; file?: Blob; bytes?: Uint8ClampedArray<ArrayBuffer>; n?: number }
   | { do: "band"; job: number; eye: Eye; air: Air; w: number; from: number; to: number; quick: boolean }
   | { do: "mesh"; model: string; mesh: SoftMesh }
-  | { do: "planes"; job: number; eye: Eye; air: Air; list: PlaneJob[] };
+  | { do: "planes"; eye: Eye; air: Air; list: PlaneJob[] };
 export type Answer =
   | { got: Given } | { lacks: Given }
   | { job: number; from: number; to: number; bytes: Uint8ClampedArray<ArrayBuffer> }
-  | { plane: string; job: number; last: boolean; bytes: Uint8ClampedArray<ArrayBuffer>; hidden: boolean[]; shade: Uint8ClampedArray<ArrayBuffer> | null };
+  | { plane: string; last: boolean; w: number; h: number; bytes: Uint8ClampedArray<ArrayBuffer>; hidden: boolean[]; shade: Uint8ClampedArray<ArrayBuffer> | null };
 
 const post = (a: Answer, with_: Transferable[] = []) => (self as unknown as Worker).postMessage(a, with_);
 let painter: Painter | null = null; const meshes = new Map<string, { mesh: SoftMesh; shape: Uint8Array | null }>();
@@ -45,6 +45,6 @@ self.onmessage = async ({ data: m }: MessageEvent<Ask>) => {
     const has = meshes.get(p.model)!, { box } = p, bytes = drawModel(has.mesh, p.place, p.camera, p.eye, p.light, box.w, box.h, { livery: p.livery }, p.finish) as Uint8ClampedArray<ArrayBuffer>;
     if (p.away) { const veil = painter!.veil(m.eye, m.air, box, p.away); if (veil) over(bytes, veil); }
     const s = p.shade, k = s?.coarse ?? 1, e = m.eye, shade = s && painter!.shade({ ...e, right: e.right.map((x) => x * k) as V3, down: e.down.map((x) => x * k) as V3, fine: e.fine * k }, m.air, s.box, { ...s, shape: shapeOf(has) });
-    post({ plane: p.id, job: m.job, last: i === m.list.length - 1, bytes, hidden: hidden(has.mesh, p.place, p.eye, p.lamps), shade: shade || null }, shade ? [bytes.buffer, shade.buffer] : [bytes.buffer]);
+    post({ plane: p.id, last: i === m.list.length - 1, w: box.w, h: box.h, bytes, hidden: hidden(has.mesh, p.place, p.eye, p.lamps), shade: shade || null }, shade ? [bytes.buffer, shade.buffer] : [bytes.buffer]);
   });
 };
