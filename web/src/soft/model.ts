@@ -118,9 +118,9 @@ function surroundings(light: SoftLight): Around {
 }
 
 // Smaller copies of each texture, made the first time it is drawn.
-interface Mips { w: number[]; h: number[]; at: number[]; data: Uint8ClampedArray; last: number }
+export interface Mips { w: number[]; h: number[]; at: number[]; data: Uint8ClampedArray; last: number }
 const mips = new WeakMap<SoftTexture, Mips>();
-function mipsOf(t: SoftTexture): Mips {
+export function mipsOf(t: SoftTexture): Mips {
   let m = mips.get(t); if (m) return m;
   const w = [t.width], h = [t.height], at = [0]; let all = t.width * t.height * 4;
   while (w[w.length - 1]! > 1 || h[h.length - 1]! > 1) { const a = Math.max(1, w[w.length - 1]! >> 1), b = Math.max(1, h[h.length - 1]! >> 1); at.push(all); w.push(a); h.push(b); all += a * b * 4; }

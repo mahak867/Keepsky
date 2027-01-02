@@ -43,14 +43,13 @@ test("the 3D globe comes and stays, on a computer too", async ({ page }) => {
   expect(said.filter((x) => x.startsWith("globe lost") || x.startsWith("globe removed"))).toEqual([]);
 });
 
-test("without a graphics chip the drawn globe stays and no 3D is fetched", async ({ page }) => {
+test("without a graphics chip the 3D globe comes too, and three.js isn't fetched for it", async ({ page }) => {
   const asked: string[] = []; page.on("request", (r) => asked.push(r.url()));
   await page.addInitScript(() => {
     const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, how?: object) => RenderingContext | null;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, how?: { failIfMajorPerformanceCaveat?: boolean }) { return how?.failIfMajorPerformanceCaveat ? null : real.call(this, kind, how); } as typeof HTMLCanvasElement.prototype.getContext;
   });
   await stubFeed(page, true); await page.goto(`/friends/${PRIYA_ID}`);
-  await expect(page.locator(".fr-orbits")).toBeVisible(); await page.waitForTimeout(1500);
-  await expect(page.locator(".fr-stage")).toHaveCount(0);
-  expect(asked.filter((u) => u.includes("/planes/B789"))).toEqual([]);
+  await expect(page.locator(".fr-around.solid .fr-stage.shown")).toBeAttached({ timeout: 30_000 });
+  expect(asked.filter((u) => /GLTFLoader|\/Globe[-.]/.test(u))).toEqual([]);
 });
