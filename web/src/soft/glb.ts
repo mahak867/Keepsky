@@ -15,7 +15,7 @@ export async function loadGlb(url: string): Promise<SoftMesh> {
   const r = await fetch(url); if (!r.ok) throw new Error(`plane ${r.status}`);
   const { groups, images, ...rest } = readGlb(await r.arrayBuffer());
   // A plane without one of its pictures still has its colours.
-  const textures = await Promise.all(images.map((b) => createImageBitmap(new Blob([b as Uint8Array<ArrayBuffer>], { type: "image/webp" })).then(pixels).catch(() => null)));
+  const textures = await Promise.all(images.map((b) => createImageBitmap(new Blob([b as Uint8Array<ArrayBuffer>], { type: "image/webp" })).then((i) => pixels(i)).catch(() => null)));
   return { ...rest, groups: groups.map(({ image, ...g }) => ({ ...g, texture: image === null ? null : textures[image] ?? null })) };
 }
 export function readGlb(data: ArrayBuffer): Plain {
@@ -56,9 +56,9 @@ export function ball(p: Float32Array): { centre: [number, number, number]; radiu
 }
 /** Half of 2048 is plenty for a plane up to a thousand points long, and a quarter of the work. */
 const MOST = 1024;
-/** A picture's own bytes, for a page or a worker. */
-export async function pixels(image: CanvasImageSource & { width: number; height: number }): Promise<SoftTexture> {
-  const k = Math.min(1, MOST / Math.max(image.width, image.height)), width = Math.max(1, Math.round(image.width * k)), height = Math.max(1, Math.round(image.height * k));
+/** A picture's own bytes, for a page or a worker, at most `most` points wide. */
+export async function pixels(image: CanvasImageSource & { width: number; height: number }, most = MOST): Promise<SoftTexture> {
+  const k = Math.min(1, most / Math.max(image.width, image.height)), width = Math.max(1, Math.round(image.width * k)), height = Math.max(1, Math.round(image.height * k));
   // Made smaller off the page's own thread where the browser can.
   const small = k < 1 ? await createImageBitmap(image, { resizeWidth: width, resizeHeight: height, resizeQuality: "high" }).catch(() => image) : image;
   const c = typeof OffscreenCanvas === "undefined" ? Object.assign(document.createElement("canvas"), { width, height }) : new OffscreenCanvas(width, height), g = c.getContext("2d", { willReadFrequently: true }) as OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D | null; if (!g) throw new Error("canvas");

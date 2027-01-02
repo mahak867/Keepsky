@@ -4,27 +4,21 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { loadModel, paintedCopy } from "../../sky/scene/planes";
 import { Ground } from "./earth";
 import { contrail } from "./particles";
-import { lengths, placeAt, sinkFor } from "./path";
+import { BLUE, DRIFT, FROM, type GlobeLike, LACQUER, LEAN, lengths, LON, PINK, placeAt, sinkFor, standOff, STILL, TIP } from "./path";
 
-const PINK = 0xff3fae, BLUE = 0x35c8ff;
-/** The longitude that faces the viewer first, and how many degrees a second the Earth turns under the planes. */
-const LON = 78, DRIFT = 2.2, LEAN = (19 * Math.PI) / 180, TIP = (-10 * Math.PI) / 180, /** Where in their course they start: at the left edge, about to pass in front. */ FROM = 57.3;
-/** The moment shown when nothing may move, or can: both planes in front of the Earth. */
-export const STILL = 1.9;
 const WHITE = new Color(0xffffff), UP = new Vector3(0, 1, 0);
-/** The whole plane in its person's colour, as lacquered metal: at this size a coloured tail alone can't be told apart. */
+/** The whole plane in its person's colour. */
 function painted(o: Object3D, tint: number): Object3D {
-  const how: Record<string, [white: number, metal: number, rough: number]> = { paint: [0.1, 0.5, 0.3], belly: [0.03, 0.6, 0.34], wing: [0.3, 0.65, 0.32], stab: [0.06, 0.55, 0.3], livery: [0, 0.5, 0.26] };
   o.traverse((x) => {
     if (!(x instanceof Mesh)) return;
-    const mat = x.material as MeshPhysicalMaterial, h = how[mat.name];
+    const mat = x.material as MeshPhysicalMaterial, h = LACQUER[mat.name];
     if (!h) return;
     const own = mat.clone(); own.color.setHex(tint).lerp(WHITE, h[0]); own.metalness = h[1]; own.roughness = h[2]; if (own.isMeshPhysicalMaterial) { own.clearcoat = 0.8; own.clearcoatRoughness = 0.12; } x.material = own;
   });
   return o;
 }
 
-export class Globe {
+export class Globe implements GlobeLike {
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(22, 2, 1, 60);
   private ground: Ground; private planes: [Group, Group] = [new Group(), new Group()]; private trails: ReturnType<typeof contrail>[] = []; private small = Math.min(innerWidth, innerHeight) < 600;
   private sun = new DirectionalLight(0xfff0d8, 2.3); private env: WebGLRenderTarget; private at: [Vector3, Vector3] = [new Vector3(), new Vector3()];
@@ -64,8 +58,7 @@ export class Globe {
   size(w: number, h: number): void {
     this.tall = h;
     this.gl.setPixelRatio(Math.min(this.share < 1 ? 1.25 : 2, devicePixelRatio || 1)); this.gl.setSize(w, h, false);
-    // The planes' whole course fits: at the sides on a narrow card, above and below on a wide one.
-    const tall = Math.tan((this.cam.fov * Math.PI) / 360), wide = tall * (w / h), far = Math.max(2.05 / wide, 1.32 / tall);
+    const far = standOff(w / h, Math.tan((this.cam.fov * Math.PI) / 360));
     this.cam.aspect = w / h; this.cam.position.set(0, Math.sin(LEAN) * far, Math.cos(LEAN) * far); this.cam.up.set(Math.sin(TIP), Math.cos(TIP), 0); this.cam.lookAt(0, 0, 0); this.cam.updateProjectionMatrix();
     this.dots();
     if (!this.running) this.draw();
