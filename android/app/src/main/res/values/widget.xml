@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tokens of ui/theme/Theme.kt that widgets and the lock screen use. "w" follows the phone's own dark theme. -->
+<resources>
+    <color name="black_ink">#F7F7F9</color>
+    <color name="black_muted">#A9AEB8</color>
+    <color name="black_route">#8BB7F0</color>
+    <color name="black_ok">#66CF99</color>
+    <color name="black_warn">#F1B27A</color>
+    <color name="black_bad">#FF6B6B</color>
+    <color name="black_line">#35353B</color>
+    <color name="light_ink">#0B1220</color>
+    <color name="light_muted">#566070</color>
+    <color name="light_route">#1A4CA8</color>
+    <color name="light_ok">#17683F</color>
+    <color name="light_warn">#94480A</color>
+    <color name="light_bad">#B82A2A</color>
+    <color name="light_line">#D3D9E1</color>
+    <color name="w_ink">@color/light_ink</color>
+    <color name="w_muted">@color/light_muted</color>
+    <color name="w_route">@color/light_route</color>
+    <color name="w_ok">@color/light_ok</color>
+    <color name="w_warn">@color/light_warn</color>
+    <color name="w_bad">@color/light_bad</color>
+    <color name="w_line">@color/light_line</color>
+    <color name="gate_tile">#262A31</color>
+    <item name="widget_card_auto" type="drawable">@drawable/widget_card_light</item>
+    <item name="widget_line_auto" type="layout">@layout/widget_line_light</item>
+    <dimen name="widget_corner">22dp</dimen>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For the widget list: a print with its trail, without words. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="200dp"
+    android:viewportWidth="160"
+    android:viewportHeight="200">
+    <path android:fillColor="#FF141417" android:pathData="M18,0H142A18,18 0,0 1,160 18V182A18,18 0,0 1,142 200H18A18,18 0,0 1,0 182V18A18,18 0,0 1,18 0Z" />
+    <path android:fillColor="#FFF3EFE6" android:pathData="M12,10H148V190H12Z" />
+    <path android:fillColor="#FF14264A" android:pathData="M24,24H136V136H24Z" />
+    <path android:strokeColor="#FFF0A868" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M36,112C58,58 102,50 124,76" />
+    <path android:fillColor="#FF2A2D36" android:pathData="M24,150H92V158H24Z" />
+    <path android:fillColor="#FF9A958A" android:pathData="M24,166H70V171H24Z" />
+</vector>

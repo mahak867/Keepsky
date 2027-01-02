@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only to hand a time to the clock app, which shows it before anything is set. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lets the countdown be a Live Update on Android 16. The phone doesn't ask about it. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Asked only when someone taps "From your calendar". Events are read once, for flights, and not kept or sent. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- A wake-up alarm has to ring on the minute. Asked only when someone sets one. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Reminders have to be set again after a restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name="app.keepsky.KeepskyApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Keepsky"
+        android:usesCleartextTraffic="false">
+
+        <!-- Compose draws every size and mode itself. Without these changes restarting the activity, a photo being picked survives a turn of the phone. -->
+        <activity
+            android:name="app.keepsky.MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Keepsky.Starting"
+            android:windowSoftInputMode="adjustResize">
+            <!-- A mail's text, a boarding pass, a calendar invite or a logbook shared from another app. It is read, and added only on a tap. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="text/comma-separated-values" />
+                <data android:mimeType="text/calendar" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <!-- A flight a friend sends as a link. The second scheme is the app's old name, and its links still open. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="keepsky" />
+                <data android:scheme="contrail" />
+                <data android:host="flight" />
+            </intent-filter>
+        </activity>
+
+        <!-- One way in for each app icon to choose from in Settings. Exactly one is on at a time, so never rename them: a phone remembers which. -->
+        <activity-alias
+            android:name="app.keepsky.IconDay"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:targetActivity="app.keepsky.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="app.keepsky.IconNight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_night"
+            android:targetActivity="app.keepsky.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <activity-alias
+            android:name="app.keepsky.IconSunrise"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_sunrise"
+            android:targetActivity="app.keepsky.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <!-- Lets the app a picture is shared with read that one file. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.shared"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_paths" />
+        </provider>
+
+        <receiver
+            android:name="app.keepsky.platform.ReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="app.keepsky.platform.WakeReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <!-- After a restart at night an alarm has to ring before anybody unlocks the phone. -->
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Only the system sends these, and it reaches receivers that aren't exported. -->
+        <receiver
+            android:name="app.keepsky.platform.RescheduleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Redraws the countdown on the lock screen and the widgets. -->
+        <receiver
+            android:name="app.keepsky.platform.GlanceReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="app.keepsky.platform.NextFlightWidget"
+            android:exported="false"
+            android:label="@string/widget_next">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.NextFlightSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_next_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_small" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.TripWidget"
+            android:exported="false"
+            android:label="@string/widget_trip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_trip" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.CountdownWidget"
+            android:exported="false"
+            android:label="@string/widget_countdown">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown" />
+        </receiver>
+        <receiver
+            android:name="app.keepsky.platform.PrintWidget"
+            android:exported="false"
+            android:label="@string/widget_print">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_print" />
+        </receiver>
+
+        <!-- A tile for the quick settings: the next flight at a glance. Only the phone itself may bind to it. -->
+        <service
+            android:name="app.keepsky.platform.NextFlightTile"
+            android:exported="true"
+            android:icon="@drawable/plane_black"
+            android:label="@string/widget_next"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Some launchers open this themselves, so it is exported. It takes no widget but its own app's. -->
+        <activity
+            android:name="app.keepsky.platform.WidgetPickActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/widget_next"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Keepsky">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

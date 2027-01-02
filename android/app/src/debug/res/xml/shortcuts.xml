@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shortcuts behind a long press on the app's icon. The package has to be written out: this copy is the debug build's. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add"
+        android:enabled="true"
+        android:icon="@mipmap/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_add">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="app.keepsky.MainActivity"
+            android:targetPackage="xyz.mahakf.keepsky.debug">
+            <extra android:name="open" android:value="add" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="next"
+        android:enabled="true"
+        android:icon="@mipmap/ic_shortcut_next"
+        android:shortcutShortLabel="@string/shortcut_next">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="app.keepsky.MainActivity"
+            android:targetPackage="xyz.mahakf.keepsky.debug">
+            <extra android:name="open" android:value="flight/next" />
+        </intent>
+    </shortcut>
+</shortcuts>

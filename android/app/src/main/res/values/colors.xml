@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Black, as the app opens unless someone picks Light. For the moment before it draws. -->
+    <color name="ground">#050506</color>
+</resources>

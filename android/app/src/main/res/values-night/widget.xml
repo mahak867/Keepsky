@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_ink">@color/black_ink</color>
+    <color name="w_muted">@color/black_muted</color>
+    <color name="w_route">@color/black_route</color>
+    <color name="w_ok">@color/black_ok</color>
+    <color name="w_warn">@color/black_warn</color>
+    <color name="w_bad">@color/black_bad</color>
+    <color name="w_line">@color/black_line</color>
+    <item name="widget_card_auto" type="drawable">@drawable/widget_card_black</item>
+    <item name="widget_line_auto" type="layout">@layout/widget_line_black</item>
+</resources>

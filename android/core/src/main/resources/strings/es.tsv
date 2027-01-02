@@ -1,0 +1,1968 @@
+%@ ago	hace %@
+%@ aircraft swapped	%@: cambio de avión
+%@ airlines	%@ aerolíneas
+%@ airport	%@ aeropuerto
+%@ airports	%@ aeropuertos
+%@ and %@ liked your post.	A %@ y %@ les gustó tu publicación.
+%@ and %@ others liked your post.	A %@ y %@ personas más les gustó tu publicación.
+%@ and %@ others started following you.	%@ y %@ personas más empezaron a seguirte.
+%@ and %@ started following you.	%@ y %@ empezaron a seguirte.
+%@ arrives at a gate not published yet	%@ llega a una puerta aún no publicada
+%@ arrives at gate %@	%@ llega a la puerta %@
+%@ at %@	%@ en %@
+%@ at %@. Connection check: %@	%1$@ en %2$@. Control de conexión: %3$@
+%@ at the gate	%@ en la puerta
+%@ bags on belt %@	%@: maletas en la cinta %@
+%@ before yours	%@ antes que el tuyo
+%@ boarding now	%@ embarcando ahora
+%@ can mean busy roads and queues.	%@ puede implicar carreteras y colas concurridas.
+%@ cancelled	%@ cancelados
+%@ characters left	Quedan %@ caracteres
+%@ characters too many	Sobran %@ caracteres
+%@ check-in is open	%@: facturación abierta
+%@ comment	%@ comentario
+%@ commented on your post.	%@ comentó tu publicación.
+%@ comments	%@ comentarios
+%@ continents	%@ continentes
+%@ countries	%@ países
+%@ countries you've both flown to	%@ países a los que habéis volado los dos
+%@ country	%@ país
+%@ country you've both flown to	%@ país al que habéis volado los dos
+%@ dawn departures	%@ salidas al alba
+%@ day	%@ día
+%@ day ago	hace %@ día
+%@ days	%@ días
+%@ days ago	hace %@ días
+%@ delayed %@ min	%@ con %@ min de retraso
+%@ diverted	%@ se desvió
+%@ diverted to %@	%@ se desvió a %@
+%@ doesn't publish a forecast.	%@ no publica pronóstico.
+%@ early	%@ antes
+%@ flight	%@ vuelo
+%@ flight couldn't be found. Check the number and the day, or add it by hand.	No se encontró %@ vuelo. Comprueba el número y el día, o añádelo a mano.
+%@ flight shared	%@ vuelo compartido
+%@ flights	%@ vuelos
+%@ flights couldn't be found. Check the numbers and the days, or add them by hand.	No se encontraron %@ vuelos. Comprueba los números y los días, o añádelos a mano.
+%@ flights shared	%@ vuelos compartidos
+%@ flown	%@ volados
+%@ forecast around %@: %@.	Pronóstico de %1$@ hacia las %2$@: %3$@.
+%@ ft	%@ ft
+%@ gate now %@	%@: puerta ahora %@
+%@ h · %@	%@ h · %@
+%@ has new times	%@ tiene nuevos horarios
+%@ has to say yes too.	%@ también tiene que aceptar.
+%@ hasn't opened Keepsky in %@ yet, so there's nothing to compare for this year.	%@ aún no ha abierto Keepsky en %@, así que no hay nada que comparar de este año.
+%@ hour ago	hace %@ hora
+%@ hours	%@ horas
+%@ hours ago	hace %@ horas
+%@ in %@	%1$@ en %2$@
+%@ in 3D	%@ en 3D
+%@ in one flight	%@ en un solo vuelo
+%@ in review.	Resumen de %@.
+%@ in your collection	%@ en tu colección
+%@ is blocked.	Has bloqueado a %@.
+%@ is cancelled	%@ está cancelado
+%@ is one of your sample trips. It's made up, and it's in your list already.	%@ es uno de tus viajes de ejemplo. Es inventado y ya está en tu lista.
+%@ is unblocked.	Has desbloqueado a %@.
+%@ isn't told. It stays apart from your own flights and never counts as one of them.	No se avisa a %@. Queda aparte de tus propios vuelos y nunca cuenta como uno de ellos.
+%@ km	%@ km
+%@ km/h	%@ km/h
+%@ landed	%@ aterrizó
+%@ late	%@ de retraso
+%@ layover	Escala de %@
+%@ leaves from a gate not published yet	%@ sale de una puerta aún no publicada
+%@ leaves from gate %@	%@ sale de la puerta %@
+%@ leaving %@ min earlier	%@ sale %@ min antes
+%@ leaving %@ min later	%@ sale %@ min más tarde
+%@ left the gate	%@ salió de la puerta
+%@ like	%@ me gusta
+%@ liked your post.	A %@ le gustó tu publicación.
+%@ likes	%@ me gusta
+%@ long layovers	%@ escalas largas
+%@ makes %@ flights that day. Which one is yours?	%@ hace %@ vuelos ese día. ¿Cuál es el tuyo?
+%@ may be delayed	%@ podría retrasarse
+%@ mentioned you in a comment.	%@ te mencionó en un comentario.
+%@ mentioned you in a post.	%@ te mencionó en una publicación.
+%@ mi	%@ mi
+%@ min	%@ min
+%@ min earlier	%@ min antes
+%@ min short	faltan %@ min
+%@ min to spare	%@ min de margen
+%@ minute ago	hace %@ minuto
+%@ minutes	%@ minutos
+%@ minutes ago	hace %@ minutos
+%@ more leg in Keepsky	%@ tramo más en Keepsky
+%@ more legs in Keepsky	%@ tramos más en Keepsky
+%@ mph	%@ mph
+%@ new	%@ nueva
+%@ new airline	%@ aerolínea nueva
+%@ new airlines	%@ aerolíneas nuevas
+%@ new airport	%@ aeropuerto nuevo
+%@ new airports	%@ aeropuertos nuevos
+%@ new countries	%@ países nuevos
+%@ new country	%@ país nuevo
+%@ new like, comment or follower	%@ me gusta, comentario o seguidor nuevo
+%@ new likes, comments and followers	%@ me gusta, comentarios y seguidores nuevos
+%@ no longer sees that you asked. You stay connected.	%@ deja de ver tu solicitud. Seguís conectados.
+%@ of %@	%1$@ de %2$@
+%@ of %@ arrived within 15 minutes of schedule	%@ de %@ llegaron con menos de 15 minutos de diferencia respecto al horario
+%@ of %@ earned	%1$@ de %2$@ conseguidas
+%@ on time in a row	%@ a tiempo seguidos
+%@ pilot report	%@ informe de piloto
+%@ pilot reports	%@ reportes de pilotos
+%@ red-eyes	%@ vuelos nocturnos
+%@ removed	%@ se ha quitado
+%@ routes both ways	%@ rutas en ambos sentidos
+%@ sees	Lo que ve %@
+%@ sees this same page and nothing more. Either of you can stop at any time.	%@ ve esta misma página y nada más. Cualquiera de los dos puede parar cuando quiera.
+%@ shows cancelled for the airline that sells it, but the operating flight hasn't confirmed. Not treating it as cancelled yet.	%@ aparece cancelado en la aerolínea que lo vende, pero el vuelo operador aún no lo ha confirmado. Por ahora no se trata como cancelado.
+%@ spare	%@ de margen
+%@ started following you.	%@ empezó a seguirte.
+%@ terminal now %@	%@: terminal ahora %@
+%@ time	hora de %@
+%@ times around Earth	%@ vueltas a la Tierra
+%@ to %@	%@ a %@
+%@ to change planes in %@	%@ para cambiar de avión en %@
+%@ to get from %@ to %@	%@ para ir de %@ a %@
+%@ to get ready, then you leave at %@.	%@ para prepararte y sales a las %@.
+%@ to get there, as you typed it, then %@ at the airport before departure.	%@ para llegar, como indicaste, y %@ en el aeropuerto antes de la salida.
+%@ took off	%@ despegó
+%@ update	Novedades de %@
+%@ visit	%@ visita
+%@ visits	%@ visitas
+%@ weather: %@.	Tiempo en %@: %@.
+%@ year	%@ año
+%@ years	%@ años
+%@ · Checked %@	%@ · Comprobado %@
+%@ · Not checked yet	%@ · Aún sin comprobar
+%@ · Premium	%@ · Premium
+%@ → %@ won't land as planned. Times and gates will change.	%1$@ → %2$@ no aterrizará según lo previsto. Cambiarán horarios y puertas.
+%@% less than monthly	%@% menos que el mensual
+%@, %@ minutes less	%@, %@ minutos menos
+%@, %@ minutes more	%@, %@ minutos más
+%@, %@ to %@	%@, %@ a %@
+%@, %@% chance	%1$@, probabilidad del %2$@%
+%@, at times	%@, a ratos
+%@, departs %@	%1$@, sale a las %2$@
+%@, departs %@.	%@, sale a las %@.
+%@, for about %@	%1$@, durante unos %2$@
+%@, from its speed and distance	%@, según su velocidad y distancia
+%@, possible	%@, posible
+%@, sample	%@, ejemplo
+%@: %@	%@: %@
+%@: %@ %@, you %@	%@: %@ %@, tú %@
+%@: %@ hours in the air. %@.	%@: %@ horas en el aire. %@.
+%@: %@, %@	%1$@: %2$@, %3$@
+%@: %@, %@, %@% chance of rain	%1$@: %2$@, %3$@, %4$@ % de probabilidad de lluvia
+%@: was %@, now %@	%1$@: antes %2$@, ahora %3$@
+%@: you flew %@. %@.	%@: volaste %@. %@.
+%@: your longest flight was %@ to %@. %@.	%@: tu vuelo más largo fue de %@ a %@. %@.
+%@: your most delayed flight was %@ from %@ to %@, %@ late.	%1$@: tu vuelo más retrasado fue el %2$@ de %3$@ a %4$@, con %5$@ de retraso.
+%@: your most-flown route was %@ to %@, %@.	%@: tu ruta más volada fue de %@ a %@, %@.
+%@: your year in contrails, %@ flight paths drawn on one sky.	%1$@: tu año en estelas, %2$@ rutas dibujadas en un mismo cielo.
+%@d	%@ d
+%@d %@h	%@ d %@ h
+%@h	%@ h
+%@h %@m	%@ h %@ min
+%@m	%@ min
++%@ more	+%@ más
+1 hour	1 hora
+1 minute	1 minuto
+12-hour	12 horas
+15–29 min	15–29 min
+24-hour	24 horas
+30–59 min	30–59 min
+60+ min	60+ min
+8 letters and numbers	8 letras y números
+@Meera you would love this one.	@Meera, este te encantaría.
+A Keepsky Premium subscription from Google Play isn't part of this. It keeps renewing until you cancel it in Google Play, under Payments & subscriptions.	Una suscripción a Keepsky Premium de Google Play no forma parte de esto. Sigue renovándose hasta que la canceles en Google Play, en Pagos y suscripciones.
+A Premium mark beside your name, if you want it, and up to 100 posts a day instead of 30.	Una marca Premium junto a tu nombre, si la quieres, y hasta 100 publicaciones al día en vez de 30.
+A bio can be up to 160 characters on 4 lines.	La biografía puede tener hasta 160 caracteres en 4 líneas.
+A code your friend can scan with their camera	Un código que tu amigo puede escanear con su cámara
+A day before you leave	Un día antes de salir
+A departure brought forward by more than 1 hour counts as a cancellation under EU rules.	Según las normas de la UE, adelantar la salida más de 1 hora cuenta como cancelación.
+A feed account belongs to the device that made it and any devices you link to it; for those, the server also keeps the name each one gives itself, which only your own devices see. Delete the account in the app before you delete the app from all of them. If you can't, write to the address below with your display name and the posts, and they will be removed.	Una cuenta del feed pertenece al dispositivo que la creó y a los que vincules a ella; de estos, el servidor guarda también el nombre que cada uno se da, que solo ven tus propios dispositivos. Elimina la cuenta en la app antes de borrar la app de todos ellos. Si no puedes, escribe a la dirección de abajo con tu nombre visible y las publicaciones, y se eliminarán.
+A flight I pick	Un vuelo que elijo
+A flight leaves later or earlier than before.	Un vuelo sale más tarde o más temprano que antes.
+A friend	Un amigo
+A full refund if you choose not to fly, after 5 hours of delay.	Reembolso completo si decides no volar, tras 5 horas de retraso.
+A full refund if you decide not to travel, because the delay is 3 hours or more on a domestic flight.	Reembolso completo si decides no viajar, porque el retraso es de 3 horas o más en un vuelo nacional.
+A full refund if you decide not to travel, because the delay is 6 hours or more on an international flight.	Reembolso completo si decides no viajar, porque el retraso es de 6 horas o más en un vuelo internacional.
+A full refund to your original payment if you turn down the rebooking or travel credit, whatever the reason for the cancellation.	Reembolso completo a tu forma de pago original si rechazas el cambio de vuelo o el crédito de viaje, sea cual sea el motivo de la cancelación.
+A gate change or a delay will look and sound like this.	Un cambio de puerta o un retraso se verá y sonará así.
+A hotel with transfers if you need one.	Un hotel con traslados si lo necesitas.
+A keepsake from Keepsky. Not valid for travel.	Un recuerdo de Keepsky. No válido para viajar.
+A line about how you fly	Una frase sobre cómo vuelas
+A link to follow this flight in a browser, without the app	Un enlace para seguir este vuelo en un navegador, sin la app
+A new gate or terminal for one of your flights.	Una puerta o terminal nueva para uno de tus vuelos.
+A refund is up to the airline	El reembolso depende de la aerolínea
+A refund or a new flight, your choice.	Un reembolso o un vuelo nuevo, a tu elección.
+A small mark beside your name	Una pequeña marca junto a tu nombre
+A souvenir, not a boarding pass: an airport can't scan it. It never shows a booking code.	Es un recuerdo, no una tarjeta de embarque: el aeropuerto no puede escanearla. Nunca muestra un código de reserva.
+A souvenir, not a boarding pass: an airport can't scan it. The picture you share leaves out your seat.	Es un recuerdo, no una tarjeta de embarque: el aeropuerto no puede escanearla. La imagen que compartes no incluye tu asiento.
+AM	AM
+About	Acerca de
+About %@ after takeoff	Unos %@ después del despegue
+About %@ days aloft	Unos %@ días en el aire
+About %@ late	Unos %@ de retraso
+About %@ min from gate %@ to gate %@, changing terminals	Unos %1$@ min de la puerta %2$@ a la puerta %3$@, con cambio de terminal
+About %@ min from gate %@ to gate %@, likely by train or walkway	Unos %1$@ min de la puerta %2$@ a la puerta %3$@, seguramente en tren o pasillo rodante
+About %@ min from security to gate %@, likely by train or walkway	Unos %1$@ min del control de seguridad a la puerta %2$@, seguramente en tren o pasillo rodante
+About %@ min walk from gate %@ to gate %@	Unos %1$@ min a pie de la puerta %2$@ a la puerta %3$@
+About %@ min walk from security to gate %@	Unos %1$@ min a pie del control de seguridad a la puerta %2$@
+About Keepsky	Acerca de Keepsky
+Above %@ ft	Por encima de %@ ft
+Accept	Aceptar
+Accept %@	Aceptar a %@
+Activity	Actividad
+Actual	Real
+Add %@ flight	Añadir %@ vuelo
+Add %@ flights	Añadir %@ vuelos
+Add a comment	Añade un comentario
+Add a flight	Añadir un vuelo
+Add a flight and Keepsky follows it for you: the gate, delays, where the plane is and when it lands.	Añade un vuelo y Keepsky lo sigue por ti: la puerta, los retrasos, dónde está el avión y cuándo aterriza.
+Add a flight in Keepsky and every leg of the trip shows here.	Añade un vuelo en Keepsky y aquí verás todos los tramos del viaje.
+Add a flight in Keepsky first, then you can pick it here.	Añade primero un vuelo en Keepsky y luego podrás elegirlo aquí.
+Add a photo or a few words to post.	Añade una foto o unas palabras para publicar.
+Add another device	Añadir otro dispositivo
+Add flight	Añadir vuelo
+Add it by hand	Añadirlo a mano
+Add it by its number, or look around with a few made-up trips first.	Añádelo por su número o echa antes un vistazo con unos viajes inventados.
+Add one in Keepsky and it shows here.	Añade uno en Keepsky y aparecerá aquí.
+Add seat and booking code	Añadir asiento y código de reserva
+Add the address	Añadir la dirección
+Add the next one and it shows here with its gate and a countdown.	Añade el siguiente y aparecerá aquí con su puerta y una cuenta atrás.
+Add the next trip to this one	Añadir el siguiente viaje a este
+Add to Calendar	Añadir al calendario
+Add to my flights	Añadir a mis vuelos
+Add up the distance of every flight you take.	Suma la distancia de cada vuelo que haces.
+Added %@##date	Añadido el %@
+Added to your flights	Añadido a tus vuelos
+Adding this route to my list.	Añado esta ruta a mi lista.
+After each of your flights lands, Keepsky draws its print from the real path and the sky outside.	Cuando aterriza cada uno de tus vuelos, Keepsky dibuja su lámina con la ruta real y el cielo exterior.
+After landing, get bright light in the morning and avoid it after about 6 pm local time.	Tras aterrizar, busca luz intensa por la mañana y evítala después de las 18:00 hora local.
+After landing, get light in the late afternoon and stay up until local bedtime.	Tras aterrizar, busca la luz a última hora de la tarde y mantente despierto hasta la hora de dormir local.
+Against the scheduled %@. This is our own estimate, not the airline's.	Frente a la hora programada de %@. Es una estimación propia, no de la aerolínea.
+Age	Antigüedad
+Agree to the feed rules first.	Acepta antes las normas del feed.
+Ahead of Schedule	Antes de hora
+Ahead of schedule	Antes de hora
+Air time	Tiempo en el aire
+Aircraft	Aeronave
+Aircraft %@	Aeronave %@
+Aircraft %@ (%@) assigned	Aeronave %1$@ (%2$@) asignada
+Aircraft %@ assigned	Aeronave %@ asignada
+Aircraft %@, %@ posts in the last day	Avión %@, %@ publicaciones en el último día
+Aircraft not assigned yet. The incoming plane usually appears once the airline assigns a tail number.	Aeronave aún sin asignar. El avión entrante suele aparecer cuando la aerolínea asigna una matrícula.
+Aircraft swapped: %@	Cambio de aeronave: %@
+Aircraft swapped: %@ (%@)	Cambio de aeronave: %1$@ (%2$@)
+Airline (optional)	Aerolínea (opcional)
+Airline Sampler	Catador de aerolíneas
+Airline code and number, like BA 117	Código y número de la aerolínea, como BA 117
+Airlines	Aerolíneas
+Airlines don't owe compensation when the cause was outside their control, such as severe weather or an air traffic control restriction. This is a guide to the published rules, not legal advice.	Las aerolíneas no deben compensación cuando la causa estaba fuera de su control, como mal tiempo grave o una restricción del control aéreo. Es una guía de las normas publicadas, no asesoramiento legal.
+Airlines often publish a flight's details only a few days ahead. Try again closer to the day, or add it by hand.	Las aerolíneas suelen publicar los detalles de un vuelo solo unos días antes. Inténtalo más cerca de la fecha o añádelo a mano.
+Airlines usually offer another flight or your money back. Their app is often the fastest way to choose.	Las aerolíneas suelen ofrecer otro vuelo o la devolución del dinero. Su app suele ser la forma más rápida de elegir.
+Airport %@, %@ posts in the last day	Aeropuerto %@, %@ publicaciones en el último día
+Airport cities and time zones, Open Database License	Ciudades y zonas horarias de los aeropuertos, Open Database License
+Airport closure	Cierre del aeropuerto
+Airport conditions	Condiciones del aeropuerto
+Airport guide	Guía del aeropuerto
+Airport routine	Rutina en el aeropuerto
+Airports	Aeropuertos
+Airports missing: will look up by number	Faltan aeropuertos: se buscará por número
+Airports you and the flights shared with you pass through most, and who went there most.	Los aeropuertos por los que más pasáis tú y los vuelos compartidos contigo, y quién fue más veces.
+Airports, public domain	Aeropuertos, dominio público
+Alert level sets how much you hear about each person's flights.	El nivel de avisos decide cuánto te contamos de los vuelos de cada persona.
+Alerts	Alertas
+Alerts are off on this phone.	Las alertas están desactivadas en este teléfono.
+Alerts for %@'s flights	Avisos de los vuelos de %@
+Alerts for this flight	Alertas de este vuelo
+Alerts: %@	Avisos: %@
+All	Todas
+All alerts	Todas las alertas
+All flights	Todos los vuelos
+All levels earned	Todos los niveles conseguidos
+All the way to the Moon	Hasta la Luna
+All time	Todo el tiempo
+Allow alarms	Permitir alarmas
+Allow alerts	Permitir alertas
+Allow it in your phone's settings	Permítelo en los ajustes de tu teléfono
+Alps, always the Alps.	Los Alpes, siempre los Alpes.
+Already in your flights	Ya está en tus vuelos
+Altitude	Altitud
+Always free	Siempre gratis
+An airport is missing. Add this one by hand.	Falta un aeropuerto. Añade este a mano.
+An alternate flight or a full refund, your choice.	Un vuelo alternativo o el reembolso completo, a tu elección.
+An alternate flight within 6 hours or a full refund, unless the new time was announced more than 24 hours before departure.	Un vuelo alternativo en 6 horas o el reembolso completo, salvo que el nuevo horario se anunciara más de 24 horas antes de la salida.
+Another device saved at the same time. Try again.	Otro dispositivo guardó a la vez. Inténtalo de nuevo.
+Anyone who scans this can follow the flight, so show it only to people you'd send the link to.	Quien lo escanee puede seguir el vuelo, así que muéstralo solo a quien le enviarías el enlace.
+Anyone with the key can read and change them, so share it only between your own devices.	Cualquiera que tenga la clave puede leerlos y cambiarlos, así que compártela solo entre tus propios dispositivos.
+Anyone with the link can follow %@ in a web browser, without the app.	Cualquiera con el enlace puede seguir %@ en un navegador, sin la app.
+Anything on your device stays until you delete it or the app. Synced data is removed after 400 days without an update, or at once with Delete my data from the server in Settings. Live pages end 6 hours after landing, or when you stop sharing.	Lo que hay en tu dispositivo se queda ahí hasta que lo borras o borras la app. Los datos sincronizados se eliminan tras 400 días sin actualizarse, o al instante con Eliminar mis datos del servidor en Ajustes. Las páginas en vivo terminan 6 horas después del aterrizaje o cuando dejas de compartir.
+App icon	Icono de la app
+Appearance	Apariencia
+Approaching	Aproximándose
+Arrival	Llegada
+Arrival delays	Retrasos de llegada
+Arrival forecast	Previsión de llegada
+Arrival gate	Puerta de llegada
+Arrival is before departure	La llegada es antes de la salida
+Arrival must be after departure	La llegada debe ser posterior a la salida
+Arrival terminal	Terminal de llegada
+Arrival time	Hora de llegada
+Arrival/departure delays	Retrasos de llegada/salida
+Arrive 3 hours or more behind schedule. You made it anyway.	Llega con 3 horas o más de retraso. Y aun así lo lograste.
+Arrived	Llegó
+Arrived %@	Llegó %@
+Arrived 10 minutes or more early.	Llegó 10 minutos o más antes.
+Arrived at the gate	Llegó a la puerta
+Arrived at the gate %@	Llegó a la puerta %@
+Arrived early %@ times	Llegaste antes %@ veces
+Arrived early once	Llegaste antes una vez
+Arrives	Llega
+Arrives %@	Llega %@
+Arrives %@ %@	Llegada %@ %@
+Arrives %@ earlier than booked	Llega %@ antes de lo reservado
+Arrives %@ later than booked	Llega %@ más tarde de lo reservado
+Arrives %@ min early	Llega %@ min antes
+Arrives %@ min late	Llega con %@ min de retraso
+Arrives on time	Llega a tiempo
+Arriving at %@	Llegas a %@
+Arriving from %@	Llega desde %@
+As on the phone	Como en el teléfono
+Ask %@	Preguntar a %@
+Ask to connect	Pedir conexión
+Asked. %@ has to say yes, then you'll see them here.	Solicitud enviada. %@ tiene que aceptar y entonces aparecerá aquí.
+At %@ ft	A %@ ft
+At 7 on the day: times, gate and when to leave	A las 7 del mismo día: horarios, puerta y cuándo salir
+At the airport	En el aeropuerto
+At the gate	En la puerta
+At the gate in	En la puerta en
+Automatic	Automático
+Average delay	Retraso medio
+Back	Atrás
+Back to the feed	Volver al feed
+Badge earned	Insignia conseguida
+Badges	Insignias
+Badges come only from your own flights once they land. Past flights you import earn them too.	Las insignias salen solo de tus propios vuelos una vez que aterrizan. Los vuelos pasados que importes también las consiguen.
+Bag drop	Entrega de equipaje
+Bag drop, who to call	Entrega de equipaje, a quién llamar
+Baggage belt	Cinta de equipaje
+Bags	Equipaje
+Bags belt %@	Cinta de equipaje %@
+Bags on belt %@	Equipaje en la cinta %@
+Based at %@	Con base en %@
+Basics	Básico
+Be kind, and careful	Amabilidad y cuidado
+Be the first: post a photo from one of your flights.	Sé la primera persona: publica una foto de uno de tus vuelos.
+Because %@ is delayed.	Porque %@ va con retraso.
+Because %@ now leaves earlier.	Porque %@ ahora sale antes.
+Before security	Antes del control de seguridad
+Before that	Antes de eso
+Before the airline says so	Antes de que lo diga la aerolínea
+Before you fly	Antes de volar
+Before you join in	Antes de unirte
+Below the US significant-change line of %@ hours on this trip, so a refund is up to the airline.	Por debajo del umbral de cambio importante de EE. UU. de %@ horas para este viaje, así que el reembolso depende de la aerolínea.
+Belt	Cinta
+Belt %@	Cinta %@
+Between %@ and %@ ft	Entre %1$@ y %2$@ ft
+Bio	Biografía
+Black	Negro
+Block	Bloquear
+Block %@	Bloquear a %@
+Block %@?	¿Bloquear a %@?
+Block someone from their profile or from a post's menu. You won't see each other's posts or comments.	Bloquea a alguien desde su perfil o desde el menú de una publicación. Ninguno verá las publicaciones ni comentarios del otro.
+Blocked people	Personas bloqueadas
+Boarding	Embarque
+Boarding closes	Cierre de embarque
+Boarding in	Embarque en
+Boarding in %@	Embarque en %@
+Boarding pass	Tarjeta de embarque
+Boarding soon	Embarque pronto
+Boarding soon: %@	Embarque pronto: %@
+Boards about	Embarca hacia las
+Boards about %@	Embarca hacia las %@
+Boards in	Embarque en
+Booking code	Código de reserva
+Border Crosser	Cruzafronteras
+Buffers are the minutes you want at the airport before departure.	Los márgenes son los minutos que quieres pasar en el aeropuerto antes de la salida.
+Business	Business
+CO₂ per passenger	CO₂ por pasajero
+CSV import	Importación CSV
+CSV import works with exports from myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty and most spreadsheets.	La importación CSV funciona con exportaciones de myFlightradar24, OpenFlights, App in the Air, FlightMemory, Logmyflight, JetLovers, Flighty y la mayoría de las hojas de cálculo.
+Cabin	Cabina
+Cabin crew. Views from the jump seat.	Tripulante de cabina. Vistas desde el asiento plegable.
+Calendar	Calendario
+Cancel	Cancelar
+Cancelled	Cancelado
+Cancelled, diverted, taken off, landed, and where your bags arrive.	Cancelado, desviado, despegue, aterrizaje y dónde llega tu equipaje.
+Card %@ of %@	Tarjeta %@ de %@
+Card appearance	Aspecto de la tarjeta
+Card refunds are due within 7 business days.	Los reembolsos con tarjeta deben hacerse en 7 días hábiles.
+Care while you wait	Atención mientras esperas
+Cash refund if you don't fly	Reembolso en efectivo si no vuelas
+Change from Terminal %@ to Terminal %@	Cambio de la terminal %1$@ a la terminal %2$@
+Changes to this policy	Cambios en esta política
+Charging	Carga
+Chasing sunrises from 35,000 feet.\nLong-haul photos, mostly over clouds.	Persiguiendo amaneceres a 35.000 pies.\nFotos de largo radio, sobre todo por encima de las nubes.
+Chasing the sun	Persiguiendo el sol
+Check %@'s departures for the next %@ hours.	Consulta las salidas de %@ de las próximas %@ horas.
+Check and save	Comprobar y guardar
+Check for changes	Buscar cambios
+Check now	Comprobar ahora
+Check the number and the date on your ticket. The date is the one at the airport it leaves from.	Comprueba el número y la fecha en tu billete. La fecha es la del aeropuerto de salida.
+Check-in is open for %@	La facturación de %@ está abierta
+Check-in open	Facturación abierta
+Check-in opens	Abre la facturación
+Check-in opens, time to leave and boarding.	Apertura de la facturación, hora de salir y embarque.
+Checked %@	Comprobado a las %@
+Checking	Comprobando
+Checking forecasts and pilot reports along your route…	Revisando pronósticos y reportes de pilotos en tu ruta…
+Chennai based. Short hops, big views.	Desde Chennai. Vuelos cortos, grandes vistas.
+Children	Menores
+Choose a photo	Elegir una foto
+Choose another photo	Elegir otra foto
+Choose by kind	Elegir por tipo
+Choose two different airports	Elige dos aeropuertos distintos
+Chosen photo	Foto elegida
+Citizenship (country), for connection timing	Nacionalidad (país), para calcular las conexiones
+Citizenship helps estimate passport control on connections. It is never shared or posted.	La nacionalidad ayuda a calcular el control de pasaportes en las conexiones. Nunca se comparte ni se publica.
+City, airport or code	Ciudad, aeropuerto o código
+City, number or words	Ciudad, número o palabras
+Clear	Despejado
+Clear %@	Borrar %@
+Clear search	Borrar búsqueda
+Cliffs and surf from the window seat.	Acantilados y olas desde la ventanilla.
+Clock	Reloj
+Clockwork	Como un reloj
+Close	Cerrar
+Close the tip	Cerrar el consejo
+Closed##window blind	Cerrada
+Clouds building all the way to London.	Nubes creciendo durante todo el camino a Londres.
+Cloudy	Nublado
+Coast to coast, window seat.	De costa a costa, junto a la ventanilla.
+Coastlines on the globe, public domain	Costas del globo, dominio público
+Code from the other device	Código del otro dispositivo
+Code, city or name	Código, ciudad o nombre
+Collect bags, customs, and recheck	Recoger equipaje, aduana y volver a facturar
+Coming from %@	Viene de %@
+Comments	Comentarios
+Compare	Comparar
+Compare with %@	Compararte con %@
+Compare with %@?	¿Compararte con %@?
+Compare with friends	Compararte con amigos
+Compared with the schedule first saved for this flight. The airline may have told you sooner than Keepsky noticed. This is a guide to the published rules, not legal advice.	Comparado con el primer horario guardado para este vuelo. Puede que la aerolínea te avisara antes de que Keepsky lo detectara. Esto es una guía de las normas publicadas, no asesoría legal.
+Comparing	Comparando
+Comparing is part of Keepsky Premium	Compararse forma parte de Keepsky Premium
+Comparing never shares	Compararse nunca comparte
+Compensation of up to %@%@ for arriving %@ hours or more late.	Compensación de hasta %1$@%2$@ por llegar con %3$@ horas o más de retraso.
+Compensation of up to %@%@ unless you were told 14 or more days ahead. It can be lower if the new flight gets you there close to the original time.	Compensación de hasta %1$@%2$@, salvo que te avisaran con 14 días o más de antelación. Puede ser menor si el vuelo nuevo llega cerca de la hora original.
+Compensation of up to ₹%@ if you were told less than 24 hours ahead (capped at your one-way basic fare plus fuel charge).	Compensación de hasta ₹%@ si te avisaron con menos de 24 horas de antelación (con un tope de tu tarifa básica de ida más el recargo de combustible).
+Complete a flight and you can share a card of your year.	Completa un vuelo y podrás compartir una tarjeta de tu año.
+Complete a flight and you can share a sticker of your routes.	Completa un vuelo y podrás compartir una pegatina de tus rutas.
+Connect	Conectar
+Connect to see your friends.	Conéctate para ver a tus amigos.
+Connect with your friends	Conecta con tus amigos
+Connecting at %@	Conexión en %@
+Connection at %@	Conexión en %@
+Connections	Conexiones
+Connections are encrypted, and the app's own keys are kept in the phone's protected storage.	Las conexiones están cifradas y las claves de la app se guardan en el almacenamiento protegido del teléfono.
+Contact	Contacto
+Contact the airline	Contacta con la aerolínea
+Continental Drift	Deriva continental
+Continue	Continuar
+Copied	Copiado
+Copy booking code	Copiar código de reserva
+Copy code	Copiar código
+Copy key	Copiar clave
+Copy link	Copiar enlace
+Couldn't decrypt the synced data. Check that every device uses the same sync key.	No se pudieron descifrar los datos sincronizados. Comprueba que todos los dispositivos usan la misma clave.
+Couldn't load more activity.	No se pudo cargar más actividad.
+Couldn't load more comments.	No se pudieron cargar más comentarios.
+Couldn't load more people.	No se pudieron cargar más personas.
+Couldn't load more posts.	No se pudieron cargar más publicaciones.
+Couldn't load the comments.	No se pudieron cargar los comentarios.
+Couldn't load the departures board. Try again in a minute.	No se pudo cargar el panel de salidas. Inténtalo de nuevo en un minuto.
+Couldn't load the posts.	No se pudieron cargar las publicaciones.
+Couldn't load this	No se pudo cargar
+Couldn't load your devices.	No se pudieron cargar tus dispositivos.
+Couldn't post	No se pudo publicar
+Couldn't reach OpenStreetMap for %@. Keepsky tries again later.	No se pudo conectar con OpenStreetMap para %@. Keepsky lo volverá a intentar más tarde.
+Couldn't reach the server.	No se pudo contactar con el servidor.
+Couldn't read that file.	No se pudo leer ese archivo.
+Couldn't read the calendar on this phone.	No se pudo leer el calendario de este teléfono.
+Couldn't read the forecast for %@.	No se pudo leer el pronóstico de %@.
+Couldn't refresh. %@	No se pudo actualizar. %@
+Couldn't save the file.	No se pudo guardar el archivo.
+Couldn't send. %@	No se pudo enviar. %@
+Countdown	Cuenta atrás
+Countdown on your lock screen	Cuenta atrás en la pantalla bloqueada
+Counted from %@ you've landed, as saved on this phone.	Se cuenta a partir de %@ que ya aterrizaron, guardados en este teléfono.
+Countries	Países
+Create a sync key	Crear una clave de sincronización
+Create live page	Crear página en directo
+Crew	Tripulación
+Cross the international date line, at 180° longitude.	Cruza la línea internacional de cambio de fecha, a 180° de longitud.
+Crossed %@ times	Cruzado %@ veces
+Crossed once	Cruzado una vez
+Crossed the equator.	Cruzó el ecuador.
+Crossed the international date line.	Cruzó la línea internacional de cambio de fecha.
+Customs	Aduana
+Dark	Oscuro
+Date	Fecha
+Date line	Línea de cambio de fecha
+Dawn Patrol	Patrulla del alba
+Day it leaves	Día de salida
+Daylight	Luz diurna
+Default	Predeterminado
+Delay forecast	Previsión de retraso
+Delayed	Retrasado
+Delayed %@ min	Retraso de %@ min
+Delayed two hours but the sunset made up for it.	Dos horas de retraso, pero la puesta de sol lo compensó.
+Delays	Retrasos
+Delays alone carry no cash compensation in India.	En India, los retrasos por sí solos no dan derecho a compensación económica.
+Delays happen. Sunsets make up for them.	Los retrasos pasan. Los atardeceres lo compensan.
+Delays, aircraft and months	Retrasos, aeronaves y meses
+Delays, cancellations, takeoff and landing	Retrasos, cancelaciones, despegue y aterrizaje
+Delete	Eliminar
+Delete %@?	¿Eliminar %@?
+Delete comment	Eliminar comentario
+Delete everything on the server?	¿Eliminar todo lo del servidor?
+Delete feed account	Eliminar la cuenta del feed
+Delete flight	Eliminar vuelo
+Delete from server	Eliminar del servidor
+Delete my data from the server	Eliminar mis datos del servidor
+Delete my feed account	Eliminar mi cuenta del feed
+Delete post	Eliminar publicación
+Delete this comment?	¿Eliminar este comentario?
+Delete this post?	¿Eliminar esta publicación?
+Delete waiting post	Eliminar publicación pendiente
+Deleted from the server	Se elimina del servidor
+Dense fog	Niebla densa
+Departed	Salió
+Departs	Sale
+Departs %@	Sale %@
+Departs %@ %@	Sale %@ %@
+Departs %@ %@ %@	Sale %@ %@ %@
+Departs %@ at %@.	Sale de %1$@ a las %2$@.
+Departs %@ earlier than booked	Sale %@ antes de lo reservado
+Departs %@ later than booked	Sale %@ más tarde de lo reservado
+Departs in	Sale en
+Departure	Salida
+Departure %@	Salida %@
+Departure delays	Retrasos de salida
+Departure gate	Puerta de salida
+Departure gate assigned: %@	Puerta de salida asignada: %@
+Departure moved %@ min earlier, now %@	La salida se adelantó %1$@ min y ahora es a las %2$@
+Departure moved %@ min later, now %@	La salida se retrasó %1$@ min y ahora es a las %2$@
+Departure terminal	Terminal de salida
+Departure terminal changed to %@	Terminal de salida cambiada a %@
+Departure time	Hora de salida
+Departures	Salidas
+Departures appear here once flight lookups are on.	Las salidas aparecerán aquí cuando se active la búsqueda de vuelos.
+Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. Most of it is on your device and in your hands. For anything on a server, use the delete options in the app or write to the address below; you will get an answer within 30 days. You can also complain to your local data protection authority.	Según dónde vivas, puedes tener derecho a acceder a tus datos, corregirlos o eliminarlos, o a oponerte a cómo se usan. La mayoría están en tu dispositivo y en tus manos. Para lo que esté en un servidor, usa las opciones de eliminación de la app o escribe a la dirección de abajo; recibirás respuesta en 30 días. También puedes reclamar ante tu autoridad local de protección de datos.
+Desk %@	Mostrador %@
+Detailed statistics	Estadísticas detalladas
+Devices	Dispositivos
+Devices with the same key share your flights and settings. An iPhone finds this under Settings, Sync and email import.	Los dispositivos con la misma clave comparten tus vuelos y ajustes. En el iPhone está en Ajustes, Sincronización e importación de correos.
+DigiYatra for faster entry	DigiYatra para entrar más rápido
+Directions and events open in the map and calendar apps you have, under those apps' own policies.	Las indicaciones y los eventos se abren en tus apps de mapas y calendario, según las políticas de esas apps.
+Directions to %@	Cómo llegar a %@
+Discard	Descartar
+Discard this post?	¿Descartar esta publicación?
+Discard your changes?	¿Descartar los cambios?
+Display	Pantalla
+Display name	Nombre visible
+Distance	Distancia
+Distance and footprint	Distancia y huella
+Distance left	Distancia restante
+Diverted	Desviado
+Diverted to %@	Desviado a %@
+Domestic buffer	Margen nacional
+Don't miss a gate change	No te pierdas un cambio de puerta
+Door to door	De puerta a puerta
+Doors close	Cierre de puertas
+Doors close %@	Cierre de puertas %@
+Doors close in	Puertas cierran en
+Doors closing	Cerrando puertas
+Drag to turn	Arrastra para girar
+Drawn from each flight's real path and the sky along the way.	Dibujada con la ruta real de cada vuelo y el cielo del trayecto.
+Drizzle	Llovizna
+Drizzle in %@	Llovizna en %@
+Dust or sand	Polvo o arena
+EU rules (EU261)	Normas de la UE (EU261)
+Each flight you finish becomes a print.	Cada vuelo que terminas se convierte en un print.
+Each of these opens another app or site, and only when you tap it.	Cada uno abre otra app o sitio, y solo cuando lo tocas.
+Each one sees only what the request needs (airport codes or a map area) and your IP address, as with any website. Keepsky sends them no name, account, device ID or advertising ID. Each service has its own privacy policy.	Cada uno solo ve lo que necesita la solicitud (códigos de aeropuerto o una zona del mapa) y tu dirección IP, como cualquier sitio web. Keepsky no les envía ningún nombre, cuenta, identificador del dispositivo ni identificador publicitario. Cada servicio tiene su propia política de privacidad.
+Each server has its own accounts. Your flights stay on this phone when you change it.	Cada servidor tiene sus propias cuentas. Tus vuelos se quedan en este teléfono cuando lo cambias.
+Each value shows which source reported it and when it was last confirmed. A value can be confirmed again without changing.	Cada valor muestra qué fuente lo notificó y cuándo se confirmó por última vez. Un valor puede confirmarse de nuevo sin cambiar.
+Earlier	Anteriores
+Early delay warnings	Avisos de retraso anticipados
+Early delay warnings, full statistics and more	Avisos de retraso anticipados, estadísticas completas y más
+Early start, good coffee, better view.	Madrugón, buen café y mejor vista.
+Early warnings	Avisos tempranos
+Earned %@	Conseguida el %@
+Earned %@ on %@	Conseguida el %@ en %@
+East	Este
+Economy	Turista
+Edit	Editar
+Edit %@	Editar %@
+Edit how long you need to %@	Editar cuánto tardas en llegar a %@
+Edit profile	Editar perfil
+Edit seat, booking code and notes	Editar asiento, código de reserva y notas
+Edit times and gates	Editar horarios y puertas
+Either of you can stop at any time, and your totals are then deleted from the server.	Cualquiera de los dos puede parar cuando quiera, y entonces tus totales se eliminan del servidor.
+En route	En ruta
+Ends %@.	Termina el %@.
+Enter a three-letter airport code, like MAA.	Escribe un código de aeropuerto de tres letras, como MAA.
+Enter an airline code and number, like BA 117	Introduce el código y el número de la aerolínea, como BA 117
+Enter the whole address, starting with https.	Escribe la dirección completa, empezando por https.
+Equator	Ecuador
+Estimate for %@ using typical per-km factors; your airline's own figure may differ.	Estimación para %@ con factores típicos por km; la cifra de tu aerolínea puede diferir.
+Estimated	Estimado
+Estimated along the planned route, because the plane has no recent signal.	Estimado sobre la ruta prevista, porque el avión no tiene señal reciente.
+Estimated from the airline's times, our delay forecast and typical taxi times. It updates as the flight progresses.	Estimado a partir de las horas de la aerolínea, nuestra previsión de retraso y los tiempos típicos de rodaje. Se actualiza a medida que avanza el vuelo.
+Estimated · last signal %@	Estimado · última señal %@
+Estimated · no live signal	Estimado · sin señal en vivo
+Every airport this year was one you had been to before	Todos los aeropuertos de este año ya los conocías
+Every change and reminder you've switched on in Settings.	Cada cambio y recordatorio que activaste en Ajustes.
+Every change, including gates	Todos los cambios, incluidas las puertas
+Every flight you finish draws its route here and adds to your distance, airports and countries. Past flights count too: add one by hand.	Cada vuelo que terminas dibuja aquí su ruta y suma distancia, aeropuertos y países. Los vuelos pasados también cuentan: añade uno a mano.
+Every flight you followed live, from gate to gate, in Keepsky on iPhone.	Todos los vuelos que seguiste en vivo, de puerta a puerta, en Keepsky para iPhone.
+Every path you flew in %@, drawn on one sky.	Cada ruta que volaste en %@, dibujada en un mismo cielo.
+Every type you have flown on, most flown first.	Todos los modelos en los que has volado, del más volado al menos.
+Everyone	Todos
+Everyone on this Keepsky server's feed can see what you post.	Todas las personas del feed de este servidor de Keepsky pueden ver lo que publicas.
+Everyone on this Keepsky server's feed can see your post.	Todas las personas del feed de este servidor de Keepsky pueden ver tu publicación.
+Everything	Todo
+Everything is encrypted on the device first: the server stores only ciphertext and never sees the key.	Todo se cifra antes en el dispositivo: el servidor solo guarda datos cifrados y nunca ve la clave.
+Everything is read on this phone only. Works with airline and travel-agency emails, calendar invites and chats.	Todo se lee solo en este teléfono. Funciona con correos de aerolíneas y agencias, invitaciones de calendario y chats.
+Example	Ejemplo
+Expand	Expandir
+Expect about %@ day to adjust.	Calcula unos %@ día para adaptarte.
+Expect about %@ days to adjust.	Calcula unos %@ días para adaptarte.
+Expected	Previsto
+Export all flights (CSV)	Exportar todos los vuelos (CSV)
+Extras in the feed	Extras en el feed
+Feed	Feed
+Feed account	Cuenta del feed
+Feed activity	Actividad del feed
+Feed posts and comments stay until you delete them. Delete my feed account, in Settings, removes your account and everything it posted at once. Content removed by a moderator is deleted within 30 days, and photos uploaded but never posted within a day.	Las publicaciones y los comentarios se quedan hasta que los elimines. Eliminar mi cuenta del feed, en Ajustes, borra tu cuenta y todo lo que publicó de inmediato. El contenido retirado por un moderador se elimina en 30 días, y las fotos subidas pero nunca publicadas, en un día.
+Feed rules	Normas del feed
+Fifteen hours, and every one of them worth it.	Quince horas, y cada una valió la pena.
+Find %@ check-in	Buscar el check-in de %@
+Find a flight	Buscar un vuelo
+Find an airport	Buscar un aeropuerto
+Find flight	Buscar vuelo
+Find flights	Buscar vuelos
+Find other flights	Buscar otros vuelos
+Finds flights airlines and mail apps put there	Encuentra los vuelos que aerolíneas y apps de correo pusieron ahí
+First	Primera
+First light	Primera luz
+First snow on the peaks, right under the wing.	Primera nieve en las cumbres, justo bajo el ala.
+First time at this airport in your Passport.	Primera vez en este aeropuerto en tu Pasaporte.
+First time in this country in your Passport.	Primera vez en este país en tu Pasaporte.
+First time on the A321neo. Quiet cabin, great views of the coast.	Primera vez en el A321neo. Cabina silenciosa y vistas geniales de la costa.
+Flew above the Arctic or Antarctic Circle.	Voló por encima del círculo polar ártico o antártico.
+Flew west with the sun at nearly the same height most of the way.	Voló hacia el oeste con el sol casi a la misma altura casi todo el trayecto.
+Flies %@	Vuela %@
+Flies your routes	Vuela tus rutas
+Flight	Vuelo
+Flight %@ today	Vuelo %@ hoy
+Flight %@, %@ to %@, %@	Vuelo %1$@, de %2$@ a %3$@, %4$@
+Flight actions	Acciones del vuelo
+Flight alerts	Alertas de vuelos
+Flight data	Datos del vuelo
+Flight lookups are on	La búsqueda de vuelos está activada
+Flight lookups aren't on yet	La búsqueda de vuelos aún no está activada
+Flight lookups, the flight feed, friends, live pages and sync need a Keepsky server. The app comes set to the developer's server, %@. It contacts that server only when you look up or follow a flight or use the feed, friends, comparing, a live page or sync, and then to send a post that was waiting and to keep shared totals, live pages and synced flights up to date.	La búsqueda de vuelos, el feed, los amigos, las páginas en vivo y la sincronización necesitan un servidor de Keepsky. La app viene configurada con el servidor del desarrollador, %@. Solo contacta con él cuando buscas o sigues un vuelo o usas el feed, los amigos, la comparación, una página en vivo o la sincronización, y después para enviar una publicación pendiente y mantener al día los totales compartidos, las páginas en vivo y los vuelos sincronizados.
+Flight number	Número de vuelo
+Flight removed	Vuelo eliminado
+Flight status	Estado del vuelo
+Flight time of %@ h is implausibly long	Un tiempo de vuelo de %@ h es inverosímilmente largo
+Flight time of %@ min is implausibly short	Un tiempo de vuelo de %@ min es inverosímilmente corto
+Flight to show	Vuelo que mostrar
+Flight update	Novedad de un vuelo
+Flight updates	Novedades de vuelos
+Flights	Vuelos
+Flights by month	Vuelos por mes
+Flights by month, all years	Vuelos por mes, todos los años
+Flights less than two days apart go together	Los vuelos con menos de dos días entre sí van juntos
+Flights people share with you by link	Vuelos que otras personas comparten contigo por enlace
+Flights shared with you	Vuelos compartidos contigo
+Flights without a reason count as Personal. Set one on a flight's page.	Los vuelos sin motivo cuentan como personales. Ponlo en la página de un vuelo.
+Flights you add to Keepsky show here, so a post can say which one it was.	Aquí aparecen los vuelos que añades a Keepsky, para que la publicación diga cuál fue.
+Flights, distance and hours	Vuelos, distancia y horas
+Fly farther in a single flight.	Vuela más lejos en un solo vuelo.
+Fly from one side of the equator to the other.	Vuela de un lado del ecuador al otro.
+Fly from or to different airports.	Vuela desde o hacia aeropuertos distintos.
+Fly inside the Arctic or Antarctic Circle.	Vuela dentro del círculo polar ártico o antártico.
+Fly the same route in both directions.	Vuela la misma ruta en ambos sentidos.
+Fly to airports on different continents.	Vuela a aeropuertos de distintos continentes.
+Fly with different airlines.	Vuela con aerolíneas distintas.
+Fog	Niebla
+Fog in %@	Niebla en %@
+Fog or very low cloud	Niebla o nubes muy bajas
+Follow	Seguir
+Follow %@	Seguir a %@
+Follow %@ live	Sigue %@ en directo
+Follow back	Seguir también
+Follow every flight	Sigue cada vuelo
+Follow it live: 	Síguelo en directo: 
+Follow this flight	Seguir este vuelo
+Followers	Seguidores
+Following	Siguiendo
+Following your flights on the map, with gates, belts and connections. Alerts for every delay, gate change and cancellation the airline announces. Your Passport, and reading and posting in the feed.	Seguir tus vuelos en el mapa, con puertas, cintas y conexiones. Alertas de cada retraso, cambio de puerta y cancelación que anuncie la aerolínea. Tu Pasaporte, y leer y publicar en el feed.
+Follows you	Te sigue
+Food and drink	Comida y bebida
+For 3 days before, go to bed and wake up 1 hour earlier each day.	Durante 3 días antes, acuéstate y levántate 1 hora antes cada día.
+For 3 days before, go to bed and wake up 1 hour later each day.	Durante 3 días antes, acuéstate y levántate 1 hora más tarde cada día.
+For You	Para ti
+Forecast delay about %@ min.	Retraso previsto de unos %@ min.
+Forecasts and pilot reports can't be reached right now.	Ahora mismo no se puede acceder a las previsiones ni a los informes de pilotos.
+Forget your time to %@	Olvidar tu tiempo hasta %@
+Found %@	Encontrados: %@
+Free meals and refreshments, owed from %@ hours of delay on a flight of this length.	Comidas y refrigerios gratis, a partir de %@ horas de retraso en un vuelo de esta duración.
+Friend	Amigo
+Friends	Amigos
+Friends are people who follow each other. Your invite link works for 7 days and shows your name and picture to whoever opens it. When you ask a friend to compare, or say yes to one who asks, your device sends totals it worked out (flights, distance, hours, airports, countries and longest flight) and the names of the countries, never the flights themselves. Neither of you sees the other's until both have said yes. Those totals are deleted when you stop comparing with everyone.	Los amigos son personas que se siguen mutuamente. Tu enlace de invitación funciona 7 días y muestra tu nombre y tu foto a quien lo abra. Cuando pides a un amigo compararos, o le dices que sí, tu dispositivo envía los totales que ha calculado (vuelos, distancia, horas, aeropuertos, países y vuelo más largo) y los nombres de los países, nunca los vuelos en sí. Ninguno ve los del otro hasta que ambos hayáis dicho que sí. Esos totales se borran cuando dejas de compararte con todos.
+Friends need a Keepsky server. Add its address in Settings.	Los amigos necesitan un servidor de Keepsky. Añade su dirección en Ajustes.
+Friends' flights	Vuelos de amigos
+From	Desde
+From 4 hours before you leave until you have landed	Desde 4 horas antes de salir hasta que hayas aterrizado
+From another app or a spreadsheet	Desde otra app o una hoja de cálculo
+From each airport's official forecast (TAF). The mark on the bar is your time. A forecast can change, so check again closer to the day.	Del pronóstico oficial de cada aeropuerto (TAF). La marca en la barra es tu hora. Un pronóstico puede cambiar; vuelve a consultarlo más cerca del día.
+From the Aviation Weather Center (aviationweather.gov). Forecasts change, and many bumps are never reported, so your crew always has the latest.	Del Aviation Weather Center (aviationweather.gov). Los pronósticos cambian y muchas sacudidas nunca se reportan, así que tu tripulación siempre tiene lo más reciente.
+From your airport	De tu aeropuerto
+From your flights	De tus vuelos
+From your ticket	De tu billete
+Full flight replays	Repeticiones de vuelo completas
+Gate	Puerta
+Gate %@	Puerta %@
+Gate %@ assigned	Puerta %@ asignada
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the airport.	La puerta %@ no está en OpenStreetMap, así que los trayectos se miden desde el centro del aeropuerto.
+Gate %@ isn't on OpenStreetMap, so walks are measured from the middle of the terminal.	La puerta %@ no está en OpenStreetMap, así que los trayectos se miden desde el centro de la terminal.
+Gate %@ → %@	Puerta %@ → %@
+Gate %@. Departs %@.	Puerta %@. Sale %@.
+Gate Hopper	Saltapuertas
+Gate changed from %@ to %@	Puerta cambiada de %@ a %@
+Gate changes	Cambios de puerta
+Gate changes near departure, boarding, big delays, cancellations and diversions.	Cambios de puerta cerca de la salida, embarque, grandes retrasos, cancelaciones y desvíos.
+Gate changes, delays, cancellations and landings, for every flight in your list. You can turn down a single flight on its own page.	Cambios de puerta, retrasos, cancelaciones y aterrizajes de todos los vuelos de tu lista. Puedes reducir los de un vuelo en su propia página.
+Gate changes, delays, status and reminders each have their own sound and volume in the phone's settings, and can be turned off there one by one.	Los cambios de puerta, retrasos, estado y recordatorios tienen cada uno su sonido y volumen en los ajustes del teléfono, y ahí se pueden desactivar por separado.
+Gate closed	Puerta cerrada
+Gate not published yet	Puerta aún no publicada
+Gate, countdown and changes until you land.	Puerta, cuenta atrás y cambios hasta que aterrices.
+Gates	Puertas
+Gates and places inside airports, Open Database License	Puertas y lugares dentro de los aeropuertos, Open Database License
+Gates and times change while you're on the way to the airport. Keepsky keeps checking and tells you, even when the app is closed.	Las puertas y las horas cambian mientras vas de camino al aeropuerto. Keepsky sigue comprobando y te avisa, incluso con la app cerrada.
+Get ready to set off at %@ for %@.	Prepárate para salir a las %1$@ para el %2$@.
+Globe	Globo terráqueo
+Globe with %@ flight	Globo terráqueo con %@ vuelo
+Globe with %@ flights	Globo terráqueo con %@ vuelos
+Globe with the %@ route you have flown	Globo terráqueo con la %@ ruta que has volado
+Globe with the %@ routes you have flown	Globo terráqueo con las %@ rutas que has volado
+Go back	Volver
+Golden hour at the gate.	Hora dorada en la puerta de embarque.
+Good visibility	Buena visibilidad
+Google Play couldn't be reached. Try again in a moment.	No se pudo conectar con Google Play. Inténtalo de nuevo en un momento.
+Google Play couldn't start the purchase. You haven't been charged.	Google Play no pudo iniciar la compra. No se te ha cobrado nada.
+Google Play couldn't take your last payment and may still try again. Update how you pay in Google Play, or cancel the plan there.	Google Play no pudo cobrar tu último pago y puede que lo intente de nuevo. Actualiza tu forma de pago en Google Play o cancela el plan allí.
+Google Play hasn't received it yet. Premium turns on by itself as soon as it does, and you can close this page.	Google Play aún no lo ha recibido. Premium se activa solo en cuanto llegue, y puedes cerrar esta página.
+Ground delay program	Programa de demora en tierra
+Ground speed	Velocidad respecto al suelo
+Ground stop	Parada en tierra
+Gusts to %@ kt	Ráfagas de hasta %@ kt
+Haneda at night never gets old.	Haneda de noche nunca cansa.
+Have a code from another device?	¿Tienes un código de otro dispositivo?
+Have a friend's code?	¿Tienes el código de un amigo?
+Hazard forecasts only reach a few hours ahead. This card fills in from about 12 hours before takeoff.	Los pronósticos de riesgos solo cubren unas pocas horas. Esta tarjeta se completa unas 12 horas antes del despegue.
+Haze or mist	Calima o neblina
+Heading to %@ instead	Va a %@ en su lugar
+Heading to %@, not %@	Va a %@, no a %@
+Heavy rain	Lluvia intensa
+Heavy rain in %@	Lluvia intensa en %@
+Heavy snow in %@	Nevada intensa en %@
+Held for review	Retenido para revisión
+Hide	Ocultar
+Hide QR code	Ocultar código QR
+Hide exact dates	Ocultar fechas exactas
+Hide the original report	Ocultar el informe original
+High confidence	Confianza alta
+Holding pattern	Circuito de espera
+Holds on flights at airports in the United States	Retenciones de vuelos en aeropuertos de Estados Unidos
+Home airport	Aeropuerto de casa
+Home airport: %@	Aeropuerto de casa: %@
+Hotel or address for the taxi	Hotel o dirección para el taxi
+Hours	Horas
+Hours in the air	Horas en el aire
+How many countries and airports	Cuántos países y aeropuertos
+How much you hear about each person is on their page	Cuánto te avisamos de cada persona se elige en su página
+How often you landed on time, your average delay and the time you lost.	Con qué frecuencia aterrizaste a tiempo, tu retraso medio y el tiempo que perdiste.
+How they sound	Cómo suenan
+I agree	Acepto
+I have a connecting flight	Tengo un vuelo de conexión
+I understand that all of this is deleted	Entiendo que todo esto se elimina
+I was on the one after this. Same view!	Yo iba en el siguiente. ¡La misma vista!
+I'm tracking my flights with Keepsky. Send me yours and I'll follow along.	Sigo mis vuelos con Keepsky. Envíame los tuyos y te acompaño.
+If the flight moves by 15 minutes or more, the alarm moves with it.	Si el vuelo cambia 15 minutos o más, la alarma cambia con él.
+If this policy changes, the online copy is updated, and significant changes are mentioned in the app's release notes.	Si esta política cambia, se actualiza la copia en la web y los cambios importantes se mencionan en las notas de la versión de la app.
+If you buy Premium, Google Play handles the payment. Keepsky never sees your card. The server gets the purchase's number from Google Play, to check it and to open Premium on your linked devices.	Si compras Premium, Google Play gestiona el pago. Keepsky nunca ve tu tarjeta. El servidor recibe el número de compra de Google Play, para comprobarla y abrir Premium en tus dispositivos vinculados.
+Ignored an update that didn't add up: %@. Kept the previous times.	Se ignoró una actualización incoherente: %@. Se mantuvieron las horas anteriores.
+Import flights	Importar vuelos
+Import past flights (CSV)	Importar vuelos pasados (CSV)
+In Terminal %@	En la terminal %@
+In about %@	En unos %@
+In short	En resumen
+In the air	En el aire
+In the air now	En el aire ahora
+In the air, lands %@	En el aire, aterriza %@
+India (DGCA)	India (DGCA)
+Inside a polar circle	Dentro de un círculo polar
+International buffer	Margen internacional
+Invite a friend	Invitar a un amigo
+It can't ring yet: your phone has to allow alarms from Keepsky.	Aún no puede sonar: tu teléfono tiene que permitir las alarmas de Keepsky.
+It follows this flight, and gets a stamp when you land.	Sigue este vuelo y recibe un sello al aterrizar.
+It goes for everyone, and can't be brought back.	Desaparece para todos y no se puede recuperar.
+It goes in your list with its scheduled times. Live changes and alerts come once flight lookups are on.	Se añade a tu lista con sus horarios previstos. Los cambios en vivo y los avisos llegarán cuando la búsqueda de vuelos esté activada.
+It hasn't been posted. The photo stays in your phone's photos.	No se ha publicado. La foto sigue en las fotos de tu teléfono.
+It is signed out of this feed account. Its flights stay on it.	Se cierra la sesión de esta cuenta del feed en él. Sus vuelos se quedan ahí.
+It may have been cut short on the way. Ask for it again.	Puede que se cortara por el camino. Pídelo otra vez.
+It may have been deleted. Your other flights are where you left them.	Puede que se haya eliminado. Tus demás vuelos siguen donde los dejaste.
+It never counts as one of yours. Alerts and more about their flights	Nunca cuenta como uno de los tuyos. Avisos y más sobre sus vuelos
+It now arrives %@ hours or more later than booked.	Ahora llega %@ horas o más tarde de lo reservado.
+It now departs %@ hours or more earlier than booked.	Ahora sale %@ horas o más antes de lo reservado.
+It won't renew. Everything stays unlocked until then.	No se renovará. Todo sigue desbloqueado hasta entonces.
+It's here, in from %@	Ya está aquí, llegado de %@
+It's public	Es público
+Its author deleted it, or it was taken down.	Se eliminó: lo hizo su autor o se retiró.
+Its barcode has the flight, the day and your seat	Su código tiene el vuelo, el día y tu asiento
+Its live page ends too.	Su página en vivo también termina.
+Jet lag	Jet lag
+Join	Unirse
+Join the feed	Unirse al feed
+Join the feed first	Únete primero al feed
+Join with a key from another device	Unirse con la clave de otro dispositivo
+Journeys	Viajes
+Just for fun	Por diversión
+Just landed	Acaba de aterrizar
+Just now	Ahora mismo
+Keep caffeine to the local morning and drink water through the flight.	Limita la cafeína a la mañana local y bebe agua durante el vuelo.
+Keep editing	Seguir editando
+Keep writing	Seguir escribiendo
+Keep your booking code ready, and keep receipts for food and a hotel.	Ten a mano tu código de reserva y guarda los recibos de comida y hotel.
+Keeping and deleting data	Conservación y eliminación de datos
+Keeping data safe	Protección de los datos
+Keepsake pass	Tarjeta de recuerdo
+Keepsake pass for %@, %@ to %@. Leaves %@, arrives %@.	Tarjeta de recuerdo del %1$@, de %2$@ a %3$@. Sale a las %4$@, llega a las %5$@.
+Keepsky Premium	Keepsky Premium
+Keepsky Prints	Láminas Keepsky
+Keepsky can't look flights up right now. You can enter the times from your ticket.	Keepsky no puede buscar vuelos ahora mismo. Puedes escribir los horarios de tu billete.
+Keepsky can't see your calendar. You can allow it in the phone's settings, under Permissions.	Keepsky no puede ver tu calendario. Puedes permitirlo en los ajustes del teléfono, en Permisos.
+Keepsky can't warn you about delays, gate changes or boarding until you allow notifications.	Keepsky no puede avisarte de retrasos, cambios de puerta ni del embarque hasta que permitas las notificaciones.
+Keepsky couldn't reach the flight-data service. Check your connection and try again.	Keepsky no pudo conectar con el servicio de datos de vuelos. Revisa tu conexión e inténtalo de nuevo.
+Keepsky doesn't know this airport.	Keepsky no conoce este aeropuerto.
+Keepsky has no ads, no analytics, no tracking and no sign-in. Your flights stay on your device. The app talks to public weather services to show live data, and to a Keepsky server to look flights up and for sync, live pages and the flight feed.	Keepsky no tiene anuncios, análisis, rastreo ni inicio de sesión. Tus vuelos se quedan en tu dispositivo. La app se conecta a servicios públicos de meteorología para mostrar datos en vivo, y a un servidor de Keepsky para consultar vuelos y para la sincronización, las páginas en vivo y el feed de vuelos.
+Keepsky has used up this month's flight lookups. They come back on %@. Until then, enter the times from your ticket.	Keepsky ha agotado las búsquedas de vuelos de este mes. Vuelven el %@. Hasta entonces, escribe los horarios de tu billete.
+Keepsky is not made for children under 13, and the flight feed must not be used by anyone under 13. If you believe a child has posted to the feed, write to the address below and the account will be deleted.	Keepsky no está pensada para menores de 13 años, y nadie menor de 13 años debe usar el feed de vuelos. Si crees que un menor ha publicado en el feed, escribe a la dirección de abajo y se eliminará la cuenta.
+Keepsky isn't affiliated with any airline or data provider. For anything that matters, follow your airline.	Keepsky no está afiliado a ninguna aerolínea ni proveedor de datos. Para todo lo importante, sigue a tu aerolínea.
+Keepsky print	Lámina Keepsky
+Keepsky print number %@: %@, %@ to %@, %@.	Lámina Keepsky número %1$@: %2$@, de %3$@ a %4$@, %5$@.
+Keepsky privacy question	Pregunta sobre privacidad en Keepsky
+Keepsky reads text, pictures, PDFs, CSV and calendar files up to 10 MB. A PDF with a password has to be opened elsewhere; copy its text and paste it here.	Keepsky lee texto, imágenes, PDF, CSV y archivos de calendario de hasta 10 MB. Un PDF con contraseña hay que abrirlo en otra app; copia su texto y pégalo aquí.
+Keepsky sends a smaller copy without the photo's location or camera details.	Keepsky envía una copia más pequeña sin la ubicación ni los datos de la cámara.
+Keepsky sends the page the flight after each refresh in which it changed. Between updates the page moves the plane on at its last speed and marks it as estimated.	Keepsky envía el vuelo a la página tras cada actualización en la que cambió. Entre actualizaciones, la página avanza el avión a su última velocidad y lo marca como estimado.
+Keepsky's own estimate of a delay, and an alert when your plane is running late.	La estimación propia de Keepsky de un retraso y una alerta cuando tu avión va con retraso.
+Keepsky's own estimate, not the airline's.	Estimación propia de Keepsky, no de la aerolínea.
+Keepsky's own warning when your plane is running late, before the airline says so.	El aviso propio de Keepsky cuando tu avión va con retraso, antes de que lo diga la aerolínea.
+Land	Aterrizaje
+Land on time (15 minutes late at most) flight after flight. Your best run is kept, so a late flight never takes a badge away.	Aterriza a tiempo (como mucho 15 minutos tarde) vuelo tras vuelo. Se guarda tu mejor racha, así que un retraso nunca te quita una insignia.
+Landed	Aterrizó
+Landed %@	Aterrizó %@
+Landed at %@	Aterrizó a las %@
+Landed somewhere other than planned.	Aterrizó en otro lugar del previsto.
+Landing	Aterrizaje
+Landing %@	Aterrizaje %@
+Landing estimate	Aterrizaje estimado
+Lands	Aterriza
+Lands %@	Aterriza %@
+Lands %@. Gate to gate %@.	Aterriza el %@. De puerta a puerta, %@.
+Lands at %@	Aterriza a las %@
+Lands in	Aterriza en
+Last changed %@ (%@)	Último cambio %@ (%@)
+Last checked %@	Última comprobación %@
+Last confirmed %@ (%@)	Última confirmación %@ (%@)
+Last fix %@	Última posición %@
+Last sent	Último envío
+Last synced %@	Última sincronización: %@
+Last updated %@ ago, may be out of date	Actualizado hace %@; puede estar desactualizado
+Latest print	Último print
+Leave at %@	Sal a las %@
+Leave between 4 and 7 am local time.	Sal entre las 4:00 y las 7:00 hora local.
+Leave by %@	Sal antes de las %@
+Leave by %@.	Sal antes de las %@.
+Leave for %@	Salir hacia %@
+Leave now to make %@ with your usual buffer.	Sal ahora para llegar a %@ con tu margen habitual.
+Leave the aircraft	Salir del avión
+Leaves	Sale
+Leaves %@	Sale %@
+Leaves the gate	Sale de la puerta
+Leaving from %@	Sales de %@
+Left an hour or more late.	Salió con una hora o más de retraso.
+Left late at night and flew more than 4 hours.	Salió de noche y voló más de 4 horas.
+Left side, heading east.	Lado izquierdo, rumbo al este.
+Left the gate	Salió de la puerta
+Level %@	Planta %@
+Level %@ of %@	Nivel %1$@ de %2$@
+Levels	Niveles
+Light	Claro
+Light icing	Engelamiento ligero
+Light rain in %@	Lluvia ligera en %@
+Light snow in %@	Nevada ligera en %@
+Light turbulence	Turbulencia ligera
+Like	Me gusta
+Liked	Te gusta
+Likely delay of about %@ min before the airline says so	Probable retraso de unos %@ min antes de que lo indique la aerolínea
+Likely on time	Probablemente a tiempo
+Likely ~%@ min late	Probable retraso de ~%@ min
+Likes, comments and followers	Me gusta, comentarios y seguidores
+Line Crosser	Cruzador del ecuador
+Link this phone	Vincular este teléfono
+Link to the live page	Enlace a la página en directo
+Live changes come once flight lookups are on.	Los cambios en vivo llegarán cuando la búsqueda de vuelos esté activada.
+Live now	En directo
+Live page	Página en directo
+Live page on	Página en directo activa
+Live pages need a Keepsky server.	Las páginas en vivo necesitan un servidor de Keepsky.
+Live position on the route	Posición en directo en la ruta
+Live times and gates	Horarios y puertas en vivo
+Live · %@	En vivo · %@
+Loading	Cargando
+Loading activity	Cargando actividad
+Loading posts	Cargando publicaciones
+Loading the comparison	Cargando la comparación
+Loading the forecast…	Cargando el pronóstico…
+Loading weather…	Cargando el tiempo…
+Loading your friends	Cargando tus amigos
+Local time	Hora local
+Long Hauler	Largo recorrido
+Long Way Round	La vuelta larga
+Long haul	Largo radio
+Long layovers	Escalas largas
+Longest flight	Vuelo más largo
+Look at what %@ asks	Mira lo que pide %@
+Look in your calendar	Buscar en tu calendario
+Look it up instead	Mejor búscalo
+Look up the way to %@ in your map app and type how long it takes. Keepsky works out when to set off, with %@ at the airport before departure.	Busca el camino a %@ en tu app de mapas y escribe cuánto se tarda. Keepsky calcula cuándo salir, con %@ en el aeropuerto antes de la salida.
+Look##open	Ver
+Looking up %@ on OpenStreetMap…	Buscando %@ en OpenStreetMap…
+Looks up %@ flight for live times.	Busca las horas en vivo de %@ vuelo.
+Looks up %@ flights for live times.	Busca las horas en vivo de %@ vuelos.
+Lounge	Sala VIP
+Lounge or food	Sala VIP o comida
+Lounges	Salas VIP
+Low cloud	Nubes bajas
+Low cloud or poor visibility	Nubes bajas o poca visibilidad
+Low confidence	Confianza baja
+Low visibility	Baja visibilidad
+Made it through a 3-hour delay	Superaste un retraso de 3 horas
+Made on this phone from your own flights. No names, seats or booking codes on it.	Hecha en este teléfono con tus propios vuelos. Sin nombres, asientos ni códigos de reserva.
+Made-up flights to try things with. Always marked.	Vuelos inventados para probar. Siempre marcados.
+Made-up trips to try out.	Viajes inventados para probar.
+Major weather delays likely	Probables retrasos importantes por el tiempo
+Make a code here, then type it on the other device. It works once, for a few minutes.	Crea un código aquí y escríbelo en el otro dispositivo. Sirve una vez, durante unos minutos.
+Make a new code	Crear un código nuevo
+Make a new link to stop this one	Crear un enlace nuevo para anular este
+Making your link	Creando tu enlace
+Manage in Google Play	Gestionar en Google Play
+Map	Mapa
+Map of %@	Mapa de %@
+Map style	Estilo de mapa
+Meals and refreshments while you wait at the airport for the replacement flight.	Comidas y refrigerios mientras esperas el vuelo alternativo en el aeropuerto.
+Meals, refreshments and a way to contact people while you wait, and a hotel if you have to stay overnight.	Comidas, refrigerios y una forma de comunicarte mientras esperas, y un hotel si tienes que pasar la noche.
+Medium confidence	Confianza media
+Meet around %@ at %@	Quedamos sobre las %@ en %@
+Miles instead of kilometres	Millas en lugar de kilómetros
+Minimum %@ min	Mínimo %@ min
+Minor weather impact	Impacto leve del tiempo
+Mixed weather	Tiempo variable
+Moderate icing	Engelamiento moderado
+Moderate turbulence	Turbulencia moderada
+Monthly	Mensual
+Monthly plan.	Plan mensual.
+Months	Meses
+More	Más
+More about %@	Más sobre %@
+More about %@'s comment	Más sobre el comentario de %@
+More about %@'s post	Más sobre la publicación de %@
+More feeds	Más feeds
+More statistics	Más estadísticas
+More than 99 new	Más de 99 nuevas
+Morning-of summary	Resumen del día del vuelo
+Most delayed	Más retrasado
+Most-flown route	Ruta más volada
+Most: %@ (%@)	Más: %@ (%@)
+Mountains first, everything else after.	Primero las montañas, después todo lo demás.
+Moves on to the one after it by itself	Pasa solo al siguiente
+My bag didn't arrive	Mi maleta no ha llegado
+My flights	Mis vuelos
+My next flight	Mi próximo vuelo
+Name	Nombre
+Names can be up to %@ characters.	Los nombres pueden tener hasta %@ caracteres.
+Near %@	Cerca de %@
+Neither of you sees the other's totals any more. You stay connected.	Ninguno ve ya los totales del otro. Seguís conectados.
+Never shared	Nunca se comparte
+New	Nuevo
+New airport	Aeropuerto nuevo
+New country	País nuevo
+New in the feed	Novedades en el feed
+New likes, comments and followers.	Nuevos me gusta, comentarios y seguidores.
+New post	Nueva publicación
+New this year	Novedades de este año
+New times	Nuevos horarios
+Next card	Siguiente tarjeta
+Next month	Mes siguiente
+Next trip · %@	Próximo viaje · %@
+Nice!	¡Genial!
+Night	Noche
+Night Owl	Búho nocturno
+Night arrival into Haneda. The whole bay lit up.	Llegada nocturna a Haneda. Toda la bahía iluminada.
+Night arrivals and city lights.	Llegadas nocturnas y luces de ciudad.
+Night departure. One last look at the bay.	Salida nocturna. Una última mirada a la bahía.
+No activity yet	Aún no hay actividad
+No airport matches “%@”.	Ningún aeropuerto coincide con «%@».
+No airports yet	Aún no hay aeropuertos
+No alerts	Sin alertas
+No cash compensation, because the cancellation was announced at least 24 hours ahead.	Sin compensación económica, porque la cancelación se anunció con al menos 24 horas de antelación.
+No change	Sin cambios
+No comments yet	Aún no hay comentarios
+No compensation, because the cancellation was announced at least 14 days ahead.	Sin compensación, porque la cancelación se anunció con al menos 14 días de antelación.
+No date	Sin fecha
+No e-mail and no password: this phone gets its own feed account, and others see only this name.	Sin correo ni contraseña: este teléfono tiene su propia cuenta del feed y los demás solo ven este nombre.
+No event in your calendar from last month to a year ahead has a flight number and a date.	Ningún evento de tu calendario, desde el mes pasado hasta dentro de un año, tiene número de vuelo y fecha.
+No feed account yet	Aún no hay cuenta del feed
+No feed yet	Aún no hay feed
+No flight	Sin vuelo
+No flight found for that number and date.	No se encontró ningún vuelo para ese número y fecha.
+No flights found	No se encontraron vuelos
+No flights match.	Ningún vuelo coincide.
+No flights shared yet	Aún no hay vuelos compartidos
+No flights this year yet.	Aún no hay vuelos este año.
+No flights yet	Aún no hay vuelos
+No followers yet.	Aún no hay seguidores.
+No forecast for %@ right now.	No hay pronóstico para %@ en este momento.
+No forecast hazard areas or recent pilot reports cross your planned route. That isn't a promise of a smooth ride.	Ninguna zona de riesgo pronosticada ni reporte reciente de pilotos cruza tu ruta prevista. Eso no garantiza un vuelo tranquilo.
+No friend's code was found in the picture. Hold the phone closer, so that the code fills it, or type the letters.	No se encontró ningún código de amigo en la foto. Acerca el teléfono para que el código la llene, o escribe las letras.
+No friends' flights yet	Aún no hay vuelos de amigos
+No ground stops or delay programs right now	No hay paradas en tierra ni programas de demora ahora mismo
+No hate, harassment, threats, nudity, violence or spam, and no other people's personal details, boarding passes or booking codes.	Nada de odio, acoso, amenazas, desnudos, violencia ni spam, ni datos personales, tarjetas de embarque o códigos de reserva de otras personas.
+No map: an airport's location is unknown	Sin mapa: no se conoce la ubicación de un aeropuerto
+No nonstop flight from %@ to %@ leaves before yours now does.	Ningún vuelo directo de %1$@ a %2$@ sale antes que el tuyo ahora.
+No other nonstop flights from %@ to %@ in the next %@ hours.	No hay otros vuelos directos de %1$@ a %2$@ en las próximas %3$@ horas.
+No posts yet	Aún no hay publicaciones
+No posts yet.	Aún no hay publicaciones.
+No prints yet	Aún no hay láminas
+No report yet	Aún sin informe
+No source has reported on this airport yet. That is not the same as running normally.	Ninguna fuente ha informado aún sobre este aeropuerto. Eso no es lo mismo que funcionar con normalidad.
+No source has reported this yet.	Ninguna fuente lo ha notificado aún.
+No sync key was found in the picture. Hold the phone closer, so that the code fills it, or paste the key.	No se encontró ninguna clave de sincronización en la foto. Acerca el teléfono para que el código la llene, o pega la clave.
+No thanks	No, gracias
+No trip coming up	No hay viajes próximos
+No upcoming flights	No hay próximos vuelos
+No warning signs in what the airports report. We don't know yet where your plane is.	Sin señales de alerta en lo que informan los aeropuertos. Aún no sabemos dónde está tu avión.
+No warning signs: your plane is due in with time to spare.	Sin señales de alerta: tu avión llega con margen.
+No weather concerns around then	Sin problemas de tiempo a esa hora
+No weather delays expected	No se esperan retrasos por el tiempo
+Nobody followed yet	Aún no sigues a nadie
+Nobody posted about %@ lately.	Nadie ha publicado sobre %@ últimamente.
+None	Ninguno
+Normal	Normal
+Normal connection	Conexión normal
+Not a time	No es una hora
+Not available	No disponible
+Not available yet	Aún no disponible
+Not comparing yet	Aún sin comparar
+Not earned yet	Aún no conseguida
+Not following anyone yet.	Aún no sigue a nadie.
+Not going	No irá
+Not going to %@	No irá a %@
+Not liked	Sin me gusta
+Not now	Ahora no
+Not now, %@	Ahora no, %@
+Not synced yet	Aún sin sincronizar
+Notes	Notas
+Nothing for you yet	Aún no hay nada para ti
+Nothing in the forecast that usually slows flights.	Nada en el pronóstico que suela retrasar vuelos.
+Nothing leaves in the next %@ hours.	No sale nada en las próximas %@ horas.
+Nothing on your routes yet	Aún no hay nada en tus rutas
+Nothing shared yet.	Aún no hay nada compartido.
+Nothing to count yet	Aún no hay nada que contar
+Nothing to sign up for. Your list of flights is kept on this phone.	No hay que registrarse. Tu lista de vuelos se guarda en este teléfono.
+Noticed %@ day before departure	Detectado %@ día antes de la salida
+Noticed %@ days before departure	Detectado %@ días antes de la salida
+Now %@, was %@	Ahora %@, antes %@
+Now going to	Ahora va a
+Number %@: %@, %@, %@ visits, most by %@, %@ times	Número %@: %@, %@, %@ visitas, la mayoría de %@, %@ veces
+OK	OK
+Off	Desactivado
+Off. Turn it on to compare with %@.	Desactivado. Actívalo para compararte con %@.
+Offensive or hateful	Ofensivo o de odio
+On	Activado
+On arrival	Al llegar
+On the device that already has your feed account, open Settings, then Feed account, then Devices, and make a code. Type it here.	En el dispositivo que ya tiene tu cuenta del feed, abre Ajustes, Cuenta del feed y Dispositivos, y crea un código. Escríbelo aquí.
+On the other device: Settings, Feed account, Devices, then type it in.	En el otro dispositivo: Ajustes, Cuenta del feed, Dispositivos, y escríbelo.
+On this account	En esta cuenta
+On time	A tiempo
+On your device	En tu dispositivo
+On your lock screen	En la pantalla bloqueada
+On your route now	Ahora en tu ruta
+Once a flight %@ shared with you has landed, you can compare it with your own here.	Cuando un vuelo que %@ compartió contigo haya aterrizado, podrás compararlo aquí con el tuyo.
+Once around the Earth	Una vuelta a la Tierra
+Once flight lookups are on, Keepsky can look through %@'s departures for you.	Cuando la búsqueda de vuelos esté activada, Keepsky podrá buscar entre las salidas de %@ por ti.
+Once you've typed how long you need to the airport	Cuando indiques cuánto tardas en llegar al aeropuerto
+One long layover	Una escala larga
+One picture to keep or share	Una imagen para guardar o compartir
+One route both ways	Una ruta en ambos sentidos
+Only cancellations	Solo cancelaciones
+Only cancellations and diversions.	Solo cancelaciones y desvíos.
+Only people you follow see your followers, who you follow, your routes and your travel counts. Your posts stay in the public feed.	Solo las personas que sigues ven tus seguidores, a quién sigues, tus rutas y tus cifras de viaje. Tus publicaciones siguen en el feed público.
+Only the person who asks needs it. If a friend asks you, saying yes is free.	Solo lo necesita quien pregunta. Si un amigo te lo pide, aceptar es gratis.
+Only urgent changes	Solo cambios urgentes
+Only when they land	Solo cuando aterricen
+Only you can see this post until it's checked.	Solo tú puedes ver esta publicación hasta que se compruebe.
+Open	Abrir
+Open 24 hours	Abierto las 24 horas
+Open AeroDataBox	Abrir AeroDataBox
+Open Google Play	Abrir Google Play
+Open a file or picture	Abrir un archivo o imagen
+Open an airport and tap the star to keep it here.	Abre un aeropuerto y toca la estrella para guardarlo aquí.
+Open another file	Abrir otro archivo
+Open flight	Abrir vuelo
+Open in maps	Abrir en mapas
+Open terminal map	Abrir plano de la terminal
+Open the post	Abrir la publicación
+Open the profile	Abrir el perfil
+Open. Outside: %@	Abierta. Afuera: %@
+OpenStreetMap has no lounges, food or other places mapped near the gates at %@ yet.	OpenStreetMap aún no tiene salas VIP, comida ni otros lugares cerca de las puertas de %@.
+Opened your link	Abrió tu enlace
+Opens the next flight	Abre el siguiente vuelo
+Operated as %@	Operado como %@
+Or a calendar invite, a boarding pass's text or a CSV file	O una invitación de calendario, el texto de una tarjeta de embarque o un archivo CSV
+Original weather report	Parte meteorológico original
+Other nonstop flights	Otros vuelos directos
+Over 12,000 km.	Más de 12.000 km.
+Over 6,000 km.	Más de 6.000 km.
+PDF, screenshot, calendar file or CSV	PDF, captura de pantalla, archivo de calendario o CSV
+PM	PM
+Page %@ of %@	Página %@ de %@
+Parking	Aparcamiento
+Parking or drop-off	Aparcamiento o punto de recogida
+Partly cloudy	Parcialmente nublado
+Passport	Pasaporte
+Passport control	Control de pasaportes
+Passport control (citizen lanes / e-gates)	Control de pasaportes (carriles de ciudadanos / puertas electrónicas)
+Past flights	Vuelos pasados
+Paste	Pegar
+Paste a confirmation email, itinerary or message	Pega un correo de confirmación, un itinerario o un mensaje
+Paste confirmation email	Pegar correo de confirmación
+Paste text	Pegar texto
+Paste the whole email including the flight number, or add the flight by its number.	Pega el correo entero con el número de vuelo, o añade el vuelo por su número.
+Pasted text	Texto pegado
+Pause	Pausa
+People	Personas
+People this account follows show here.	Aquí aparecen las personas a las que sigue esta cuenta.
+People to follow	Personas que seguir
+People who follow this account show here.	Aquí aparecen las personas que siguen esta cuenta.
+People whose flights you follow	Personas cuyos vuelos sigues
+Personal	Personal
+Pharmacies	Farmacias
+Pharmacy	Farmacia
+Phone charging	Carga del móvil
+Photo	Foto
+Photo from %@	Foto de %@
+Photograph a boarding pass	Fotografiar una tarjeta de embarque
+Photos in your phone's gallery	Las fotos de la galería de tu teléfono
+Pick a display name	Elegir un nombre visible
+Pick a display name first.	Primero elige un nombre visible.
+Pick a display name to see who likes and comments on your posts.	Elige un nombre visible para ver quién da me gusta y comenta tus publicaciones.
+Pick a flight	Elige un vuelo
+Pick a flight to add	Elige un vuelo para añadir
+Pick another date	Elegir otra fecha
+Pick your name	Elige tu nombre
+Picking them up	Recogerlos
+Pictures of the Earth by day and its lights at night	Imágenes de la Tierra de día y de sus luces de noche
+Pilot forecast	Previsión para pilotos
+Pilot reports come mainly from the US and the North Atlantic, so this route has none to check.	Los reportes de pilotos vienen sobre todo de EE. UU. y el Atlántico Norte, así que esta ruta no tiene ninguno que revisar.
+Pilot warning	Aviso para pilotos
+Places	Lugares
+Places © OpenStreetMap contributors. Walks are Keepsky's own estimate.	Lugares © colaboradores de OpenStreetMap. Los tiempos a pie son una estimación de Keepsky.
+Plane %@ min late	El avión lleva %@ min de retraso
+Plane spotter at Changi on weekends.	Observadora de aviones en Changi los fines de semana.
+Planes by registration	Aviones por matrícula
+Play	Reproducir
+Please take me to this address by taxi.	Por favor, lléveme a esta dirección.
+Polar	Polar
+Polar Route	Ruta polar
+Popular on the feed	Popular en el feed
+Position	Posición
+Post	Publicar
+Post a photo	Publicar una foto
+Post deleted.	Publicación eliminada.
+Post photo	Publicar
+Post to feed	Publicar en el feed
+Post your own photos from your own flights.	Publica tus propias fotos de tus propios vuelos.
+Post##one post	Publicación
+Posting as %@. Everyone on the feed can see it.	Publicas como %@. Todo el feed puede verlo.
+Posting…	Publicando…
+Posts	Publicaciones
+Posts and comments that break these rules are removed, and the accounts that post them are banned, usually within 24 hours of a report.	Las publicaciones y comentarios que incumplen estas normas se eliminan y las cuentas que los publican se bloquean, normalmente en las 24 horas siguientes a una denuncia.
+Posts from %@	Publica desde %@
+Posts from people who flew the routes in your Passport show here.	Aquí aparecen publicaciones de gente que voló las rutas de tu Pasaporte.
+Posts from your airport	Publica desde tu aeropuerto
+Posts you've seen before show here once they've loaded. Connect to see what's new.	Las publicaciones que ya has visto aparecen aquí cuando se han cargado. Conéctate para ver lo nuevo.
+Prayer or quiet room	Sala de oración o de silencio
+Premium	Premium
+Premium economy	Turista premium
+Premium is on	Premium está activado
+Premium is on.	Premium está activado.
+Premium is paused	Premium está en pausa
+Premium is still on for now. Check your payment where you started this plan.	Premium sigue activado por ahora. Revisa tu pago donde empezaste este plan.
+Premium is still on for now. Update how you pay in Google Play to keep it.	Premium sigue activado por ahora. Actualiza tu forma de pago en Google Play para conservarlo.
+Premium mark in the feed	Marca Premium en el feed
+Premium until %@	Premium hasta el %@
+Preparing the photo…	Preparando la foto…
+Previous card	Tarjeta anterior
+Previous month	Mes anterior
+Privacy	Privacidad
+Privacy policy	Política de privacidad
+Privacy, data sources and version	Privacidad, fuentes de datos y versión
+Private profile	Perfil privado
+Private##profile	Privado
+Profile	Perfil
+Public holidays	Días festivos
+Public services the app contacts	Servicios públicos que usa la app
+Punctuality	Puntualidad
+Put it back as it was	Dejarlo como estaba
+QR code	Código QR
+QR code of the live page link	Código QR del enlace a la página en directo
+QR code of your sync key	Código QR de tu clave de sincronización
+Questions and deletion requests go to the developer at this address.	Envía tus preguntas y solicitudes de eliminación al desarrollador en esta dirección.
+Quiet rooms	Salas tranquilas
+Rain	Lluvia
+Rain in %@	Lluvia en %@
+Reach the gate 10 minutes or more ahead of schedule.	Llega a la puerta 10 minutos o más antes de lo previsto.
+Read on this phone only. Nothing is added until you tap Add.	Se lee solo en este teléfono. No se añade nada hasta que toques Añadir.
+Read the policy online	Leer la política en la web
+Read the privacy policy	Leer la política de privacidad
+Reading the text on this device	Leyendo el texto en este dispositivo
+Reason: %@	Motivo: %@
+Red-eye	Vuelo nocturno
+Ref %@	Ref. %@
+Refresh flights	Actualizar vuelos
+Refreshing flights	Actualizando vuelos
+Refund or a new flight	Reembolso o un vuelo nuevo
+Registration	Matrícula
+Relaxed	Holgada
+Relaxed connection	Conexión holgada
+Reminders	Recordatorios
+Remove	Quitar
+Remove %@	Quitar a %@
+Remove %@?	¿Quitar a %@?
+Remove and delete their flights	Quitar y eliminar sus vuelos
+Remove home airport	Quitar el aeropuerto de casa
+Remove photo	Quitar foto
+Remove this address	Quitar esta dirección
+Renews on %@.	Se renueva el %@.
+Report	Denunciar
+Report %@	Denunciar a %@
+Report a post or a comment from its menu. Block anyone you don't want to see: you won't see their posts or comments, and they won't see yours.	Denuncia una publicación o un comentario desde su menú. Bloquea a quien no quieras ver: no verás sus publicaciones ni comentarios, y esa persona no verá los tuyos.
+Report comment	Denunciar comentario
+Report post	Denunciar publicación
+Reported %@	Informado %@
+Reported by %@	Según %@
+Restore a purchase	Restaurar una compra
+Ride from %@	Viaje desde %@
+Ride to %@	Viaje a %@
+Right now	Ahora mismo
+Rings before an early flight, for the alarms you set.	Suena antes de un vuelo temprano, para las alarmas que pongas.
+Risky	Arriesgada
+Risky connection	Conexión arriesgada
+Routes	Rutas
+Running %@ min late.	Con %@ min de retraso.
+Runs out in less than a minute	Caduca en menos de un minuto
+Runway regulars	Habituales
+Rush hour. The way there can take longer; check a map before you go.	Hora punta. El trayecto puede tardar más; mira un mapa antes de salir.
+SAMPLE	EJEMPLO
+SAMPLE TRIPS	VIAJES DE EJEMPLO
+Same airline	Misma aerolínea
+Same time zone	Misma zona horaria
+Sample	Ejemplo
+Sample data	Datos de ejemplo
+Sample data. This trip is made up, so you can look around.	Datos de ejemplo. Este viaje es inventado, para que puedas echar un vistazo.
+Sample trips	Viajes de ejemplo
+Sample trips are made up, so they can't have a live page.	Los viajes de muestra son inventados, así que no pueden tener una página en vivo.
+Satellite	Satélite
+Save	Guardar
+Save to Photos	Guardar en Fotos
+Saved to Photos.	Guardado en Fotos.
+Saved. It holds your seats and notes too, so keep it to yourself.	Guardado. También contiene tus asientos y notas, así que no lo compartas.
+Say it in %@	Dilo en %@
+Say something about the flight	Cuenta algo sobre el vuelo
+Say something nice.	Di algo bonito.
+Scan QR code	Escanear código QR
+Scan it from Keepsky on your other device, or copy the key and paste it there.	Escanéalo desde Keepsky en tu otro dispositivo, o copia la clave y pégala allí.
+Scan with a phone camera, or type	Escanéalo con la cámara o escríbelo
+Scheduled	Programado
+Scheduled time moved by more than 36 h, likely a different day's flight	La hora programada se movió más de 36 h; probablemente sea el vuelo de otro día
+Schedules, gates and aircraft	Horarios, puertas y aeronaves
+Search again	Buscar de nuevo
+Search by code, city or name	Busca por código, ciudad o nombre
+Searching	Buscando
+Seat	Asiento
+Seat %@	Asiento %@
+Seat %@ is a window on the left, the shady side.	El asiento %@ es ventanilla a la izquierda, el lado de la sombra.
+Seat %@ is a window on the left, the sunny side. Keep the blind handy.	El asiento %@ es ventanilla a la izquierda, el lado del sol. Ten la persiana a mano.
+Seat %@ is a window on the left.	El asiento %@ es ventanilla a la izquierda.
+Seat %@ is a window on the right, the shady side.	El asiento %@ es ventanilla a la derecha, el lado de la sombra.
+Seat %@ is a window on the right, the sunny side. Keep the blind handy.	El asiento %@ es ventanilla a la derecha, el lado del sol. Ten la persiana a mano.
+Seat %@ is a window on the right.	El asiento %@ es ventanilla a la derecha.
+Seats	Asientos
+Security	Seguridad
+Security and passport control	Seguridad y control de pasaportes
+See %@'s profile	Ver el perfil de %@
+See Premium	Ver Premium
+See a delay coming	Anticípate a un retraso
+See everyone's posts	Ver las publicaciones de todos
+See everything near your gate	Ver todo cerca de tu puerta
+See your distance, flights, countries and airports beside a friend's. Your friend needs no Premium to say yes.	Mira tu distancia, vuelos, países y aeropuertos junto a los de un amigo. Tu amigo no necesita Premium para aceptar.
+Seen %@ days before departure. The new times are close enough to the booked ones that no compensation is due.	Visto %@ días antes de la salida. Los nuevos horarios están lo bastante cerca de los reservados como para que no haya compensación.
+Seen %@ days before departure. With 14 or more days' notice, no compensation is due.	Detectado %@ días antes de la salida. Con 14 días o más de aviso, no corresponde compensación.
+Seen %@ days before departure. You may be owed up to %@ unless the airline told you sooner or the cause was outside its control.	Detectado %1$@ días antes de la salida. Podrían deberte hasta %2$@, salvo que la aerolínea te avisara antes o la causa escapara a su control.
+Select all	Seleccionar todo
+Select none	No seleccionar ninguno
+Send	Enviar
+Send a link, and compare how far you've both flown. First, pick the name your friends will see.	Envía un enlace y comparad cuánto habéis volado. Primero, elige el nombre que verán tus amigos.
+Send a test alert	Enviar una alerta de prueba
+Send or discard your waiting posts first.	Envía o descarta primero tus publicaciones pendientes.
+Send the link again, or stop it	Envía el enlace otra vez o detenlo
+Send update now	Enviar actualización ahora
+Send your flight	Enviar tu vuelo
+Send your link	Envía tu enlace
+Send your link or show the code. Once you're connected, you can compare how far you've both flown.	Envía tu enlace o enseña el código. Una vez conectados, podéis comparar cuánto habéis volado.
+Sending…	Enviando…
+Sent by %@	Enviado por %@
+Server	Servidor
+Server address	Dirección del servidor
+Set an alarm	Poner una alarma
+Set up	Configurar
+Settings	Ajustes
+Severe icing	Engelamiento fuerte
+Severe turbulence	Turbulencia fuerte
+Share	Compartir
+Share a claim summary	Compartir resumen de reclamación
+Share a flight from its own page. Links include the flight and times only, never your seat or booking code. People without the app still get a readable status in the message.	Comparte un vuelo desde su propia página. Los enlaces solo incluyen el vuelo y los horarios, nunca tu asiento ni tu código de reserva. Quien no tenga la app recibe igualmente un estado legible en el mensaje.
+Share card	Compartir tarjeta
+Share flight	Compartir vuelo
+Share it, choose its alerts or delete it.	Compártelo, elige sus alertas o elimínalo.
+Share link	Compartir enlace
+Share live page	Compartir página en directo
+Share my totals	Compartir mis totales
+Share picture	Compartir imagen
+Share sticker	Compartir pegatina
+Share trip	Compartir viaje
+Share year card	Compartir tarjeta del año
+Share your flights	Comparte tus vuelos
+Shared air time	Tiempo en el aire compartido
+Shared by %@	Compartido por %@
+Shared link	Enlace compartido
+Sharing	Compartir
+Sharing and selling	Compartir y vender
+Sharing your flights between your own devices needs a Keepsky server, and none is set up in this app. Your flights are kept on this phone.	Compartir tus vuelos entre tus propios dispositivos necesita un servidor de Keepsky, y en esta app no hay ninguno configurado. Tus vuelos se guardan en este teléfono.
+Sheet	Panel
+Short hop, long sunset.	Vuelo corto, atardecer largo.
+Show a code	Mostrar un código
+Show all %@	Mostrar los %@
+Show departures	Mostrar salidas
+Show every post	Mostrar todas las publicaciones
+Show flight	Ver vuelo
+Show less	Mostrar menos
+Show map	Mostrar mapa
+Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	Muestra uno de estos a la aerolínea cuando pidas un cambio. No se muestran los asientos libres, así que confírmalo con ellos.
+Show the map	Mostrar el mapa
+Show the weather on the map	Mostrar el tiempo en el mapa
+Show the whole caption	Mostrar todo el texto
+Show the whole route	Mostrar toda la ruta
+Show the window	Mostrar la ventanilla
+Showing flights %@	Mostrando vuelos %@
+Shown on your profile, and helps people near you find you.	Aparece en tu perfil y ayuda a que te encuentre gente cercana.
+Shown round, cropped to the middle. It's public, like your posts.	Se muestra redonda, recortada por el centro. Es pública, como tus publicaciones.
+Shows how to earn it	Muestra cómo conseguirla
+Shows the phrase full screen	Muestra la frase a pantalla completa
+Side by side	Frente a frente
+Skip	Omitir
+Snooze 10 min	Posponer 10 min
+Snow	Nieve
+Snow in %@	Nieve en %@
+Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	Nieve en los Alpes hasta Londres. Salimos de Roma con lluvia, atravesamos las nubes unos minutos después del despegue y desde ahí fue una montaña tras otra: los Dolomitas a lo lejos a la derecha, el Mont Blanc casi debajo y luego los lagos con la última luz. El comandante lo anunció por megafonía, y eso me encanta. Si alguna vez haces esta ruta en invierno, siéntate a la derecha y ten la cámara a mano.
+Snow or freezing precipitation (de-icing likely)	Nieve o precipitación helada (probable antihielo)
+Snow or ice (de-icing)	Nieve o hielo (deshielo)
+Some low cloud	Algunas nubes bajas
+Some of the lists couldn't be loaded this time.	Esta vez no se pudieron cargar algunas de las listas.
+Someone	Alguien
+Something else	Otra cosa
+Something went wrong getting flight data. Try again in a few minutes.	Algo salió mal al obtener los datos del vuelo. Inténtalo de nuevo en unos minutos.
+Soon after takeoff	Poco después del despegue
+Source: %@	Fuente: %@
+Spam or a scam	Spam o estafa
+Speak up	Avisa
+Split here	Dividir aquí
+Stamped on arrival. Yours to keep or share.	Sellada al llegar. Para guardar o compartir.
+Standard	Estándar
+Star %@	Marcar %@ con estrella
+Starting a comparison is part of Keepsky Premium.	Iniciar una comparación forma parte de Keepsky Premium.
+Starts 4 hours before you leave and goes 15 minutes after you land. You can hide it for one flight on the countdown itself or on the flight's page.	Empieza 4 horas antes de salir y termina 15 minutos después de aterrizar. Puedes ocultarla para un vuelo en la propia cuenta atrás o en la página del vuelo.
+Statistics	Estadísticas
+Status	Estado
+Stay with the crew's instructions. The airline arranges how you get to %@.	Sigue las indicaciones de la tripulación. La aerolínea organiza cómo llegas a %@.
+Stays as it is	Se queda como está
+Stays on this phone. Never shared or posted.	Se queda en este teléfono. Nunca se comparte ni se publica.
+Stays on your own devices. Never shared or posted.	Se queda en tus propios dispositivos. Nunca se comparte ni se publica.
+Sticker	Pegatina
+Stop	Parar
+Stop comparing	Dejar de comparar
+Stop comparing with %@?	¿Dejar de compararte con %@?
+Stop sharing	Dejar de compartir
+Stop syncing	Dejar de sincronizar
+Stop syncing on this device	Dejar de sincronizar en este dispositivo
+Stop syncing on this device?	¿Dejar de sincronizar en este dispositivo?
+Stops the countdown and the reminders	Detiene la cuenta atrás y los avisos
+Strong wind	Viento fuerte
+Strong wind %@ kt	Viento fuerte %@ kt
+Subscribe	Suscribirse
+Sun mostly on the left side	Sol sobre todo en el lado izquierdo
+Sun mostly on the right side	Sol sobre todo en el lado derecho
+Sun on both sides	Sol en ambos lados
+Sun on the left (A seats)	Sol a la izquierda (asientos A)
+Sun on the right	Sol a la derecha
+Sunrise	Amanecer
+Sunrise about %@ after takeoff	Amanecer unos %@ después del despegue
+Sunrise about %@ after takeoff, on the left	Amanecer unos %@ después del despegue, a la izquierda
+Sunrise about %@ after takeoff, on the right	Amanecer unos %@ después del despegue, a la derecha
+Sunrise at %@: %@	Amanecer en %@: %@
+Sunrise flight	Vuelo al amanecer
+Sunrise from seat 12A. Worth the 5 a.m. alarm.	Amanecer desde el asiento 12A. Valió la pena madrugar a las 5.
+Sunset	Atardecer
+Sunset about %@ after takeoff	Atardecer unos %@ después del despegue
+Sunset about %@ after takeoff, on the left	Atardecer unos %@ después del despegue, a la izquierda
+Sunset about %@ after takeoff, on the right	Atardecer unos %@ después del despegue, a la derecha
+Sunset at %@: %@	Atardecer en %@: %@
+Sunset flight	Vuelo al atardecer
+Sync key	Clave de sincronización
+Sync now	Sincronizar ahora
+Syncing…	Sincronizando…
+Take a picture of the QR code on your other device, or copy its key and paste it here.	Haz una foto del código QR de tu otro dispositivo, o copia su clave y pégala aquí.
+Take an overnight flight: leave between 9 pm and 3 am local time and stay in the air for more than 4 hours.	Toma un vuelo nocturno: sal entre las 21:00 y las 3:00 hora local y vuela más de 4 horas.
+Take flights. Every landing counts.	Vuela. Cada aterrizaje cuenta.
+Take it back	Retirar
+Take it back?	¿Retirarla?
+Take off or land in different countries.	Despega o aterriza en países distintos.
+Take the star off %@	Quitar la estrella de %@
+Take the weather off the map	Quitar el tiempo del mapa
+Takeoff	Despegue
+Takeoff in	Despegue en
+Takes off	Despega
+Taking a short break	Una pausa breve
+Tap Follow on a post or a profile and their posts show here.	Toca Seguir en una publicación o un perfil y sus publicaciones aparecerán aquí.
+Taxi in	Rodaje de llegada
+Taxi out	Rodaje de salida
+Taxiing	Rodando
+Terminal	Terminal
+Terminal %@	Terminal %@
+Terminal %@ → %@	Terminal %@ → %@
+Terminal %@, gate %@	Terminal %@, puerta %@
+Terminal Tourist	Turista de terminal
+Test mode. Nothing here costs real money.	Modo de prueba. Aquí nada cuesta dinero real.
+Test purchases don't work with this server.	Las compras de prueba no funcionan con este servidor.
+Thank you	Gracias
+Thank you for keeping Keepsky going.	Gracias por ayudar a que Keepsky siga adelante.
+Thanks. Comments reported by several people are hidden until they're checked.	Gracias. Los comentarios denunciados por varias personas se ocultan hasta que se revisan.
+Thanks. Posts reported by several people are hidden until they're checked.	Gracias. Las publicaciones denunciadas por varias personas se ocultan hasta que se revisan.
+Thanks. We'll take a look.	Gracias. Lo revisaremos.
+That account is on as many devices as it can be. Remove one there first.	Esa cuenta ya está en el máximo de dispositivos. Quita uno allí primero.
+That allows time to reach the gate and collect bags from belt %@.	Eso da tiempo para llegar a la puerta y recoger el equipaje en la cinta %@.
+That allows time to reach the gate and collect bags.	Eso da tiempo para llegar a la puerta y recoger el equipaje.
+That allows time to reach the gate, clear passport control and collect bags from belt %@.	Eso da tiempo para llegar a la puerta, pasar el control de pasaportes y recoger el equipaje en la cinta %@.
+That allows time to reach the gate, clear passport control and collect bags.	Eso da tiempo para llegar a la puerta, pasar el control de pasaportes y recoger el equipaje.
+That code didn't work. Check it, or make a new one on your other device.	Ese código no ha funcionado. Compruébalo o crea uno nuevo en tu otro dispositivo.
+That code doesn't work any more. Ask your friend for a new one.	Ese código ya no funciona. Pide uno nuevo a tu amigo.
+That code has run out. Make a new one.	Ese código ha caducado. Crea uno nuevo.
+That coffee looks as good as the view.	Ese café tiene tan buena pinta como la vista.
+That didn't go through. Try again when you're connected.	No se ha enviado. Vuelve a intentarlo cuando tengas conexión.
+That doesn't look like a flight number. It's an airline code and a number, like BA 117.	Eso no parece un número de vuelo. Es un código de aerolínea y un número, como BA 117.
+That is more than 24 hours in the air. Check the dates and times.	Son más de 24 horas en el aire. Comprueba las fechas y las horas.
+That isn't a Keepsky sync key. Copy it again from the other device.	Eso no es una clave de sincronización de Keepsky. Cópiala de nuevo desde el otro dispositivo.
+That light! Which side of the plane?	¡Qué luz! ¿De qué lado del avión?
+That name can't be used. Try another.	Ese nombre no se puede usar. Prueba otro.
+That photo can't be used. Pick another.	No se puede usar esa foto. Elige otra.
+That photo couldn't be opened. Try another one.	No se pudo abrir esa foto. Prueba con otra.
+That photo couldn't be read.	No se pudo leer esa foto.
+That photo is too large to post.	Esa foto es demasiado grande para publicarla.
+That photo is too long and narrow for the feed. Crop it first, then try again.	Esa foto es demasiado larga y estrecha para el feed. Recórtala y vuelve a intentarlo.
+That post isn't there any more.	Esa publicación ya no está.
+That text can't be posted.	Ese texto no se puede publicar.
+That's %@ times around the Earth	Son %@ vueltas a la Tierra
+That's %@% of the way around the Earth	Es el %@% de la vuelta a la Tierra
+That's your own code. Send it to a friend.	Ese es tu propio código. Envíaselo a un amigo.
+The FAA didn't answer. That is not the same as no delays.	La FAA no respondió. Eso no significa que no haya retrasos.
+The Keepsky server	El servidor de Keepsky
+The address stays on this phone and is shown as you typed it. The phrases were translated by a computer.	La dirección se queda en este teléfono y se muestra como la escribiste. Las frases las tradujo un ordenador.
+The airline already shows %@ min late.	La aerolínea ya indica %@ min de retraso.
+The airports on your flights appear here, along with any you star. Search for one to start.	Aquí aparecen los aeropuertos de tus vuelos y los que marques con una estrella. Busca uno para empezar.
+The best posts from the last few days show here, with more from people and places you follow and fly.	Aquí aparecen las mejores publicaciones de los últimos días, con más de las personas que sigues y los lugares a los que vuelas.
+The card shows only the months and year of your flights.	La tarjeta solo muestra los meses y el año de tus vuelos.
+The card shows the first and last day you flew.	La tarjeta muestra el primer y el último día que volaste.
+The clouds opened just before we started down.	Las nubes se abrieron justo antes de empezar a descender.
+The data source lists %@ as the destination; kept the filed %@.	La fuente de datos indica %@ como destino; se mantuvo %@, el declarado.
+The date is missing. Add this one by hand.	Falta la fecha. Añade este a mano.
+The departure time is missing. Type it from your booking.	Falta la hora de salida. Escríbela a partir de tu reserva.
+The earlier flights of the plane coming for you, and whether it's losing time.	Los vuelos anteriores del avión que viene a por ti, y si está perdiendo tiempo.
+The feed is people's own flights. A few rules keep it that way.	El feed son vuelos reales de la gente. Unas pocas normas lo mantienen así.
+The feed is turned off	El feed está desactivado
+The feed needs a Keepsky server. Add its address in Settings.	El feed necesita un servidor de Keepsky. Añade su dirección en Ajustes.
+The feed's server is having trouble. Try again in a few minutes.	El servidor del feed tiene problemas. Vuelve a intentarlo en unos minutos.
+The feed, linked devices and Premium live on a Keepsky server. Leave this alone unless someone gave you an address for another one.	El feed, los dispositivos vinculados y Premium viven en un servidor de Keepsky. No toques esto a menos que alguien te haya dado la dirección de otro.
+The file needs From and To columns.	El archivo necesita columnas From y To.
+The flight feed is public to everyone on the same server. The server keeps your display name and a random account ID (no email, phone number or password), the bio, home airport and picture you add to your profile, your posts with their photo, caption and flight, and your comments, likes, follows, blocks and reports. Photos are re-encoded on your device first, which removes their camera details and where they were taken. Your seat, booking code and notes are never sent.	El feed de vuelos es público para todos en el mismo servidor. El servidor guarda tu nombre visible y un identificador de cuenta aleatorio (sin correo, teléfono ni contraseña), la biografía, el aeropuerto de casa y la foto que añadas a tu perfil, tus publicaciones con su foto, texto y vuelo, y tus comentarios, me gusta, seguimientos, bloqueos y denuncias. Las fotos se vuelven a codificar antes en tu dispositivo, lo que elimina los datos de la cámara y el lugar donde se hicieron. Tu asiento, código de reserva y notas nunca se envían.
+The flight feed isn't turned on.	El feed de vuelos no está activado.
+The flight is encrypted on this device. The server stores only ciphertext; the key is part of the link.	El vuelo se cifra en este dispositivo. El servidor solo guarda datos cifrados; la clave forma parte del enlace.
+The flight number is missing. Add this one by hand.	Falta el número de vuelo. Añade este a mano.
+The flight number, route, aircraft and day go with the post. Your seat, booking code and notes never do.	El número de vuelo, la ruta, el avión y el día van con la publicación. Tu asiento, el código de reserva y tus notas nunca.
+The flight-data service isn't answering right now. Keepsky will try again shortly.	El servicio de datos de vuelos no responde ahora mismo. Keepsky lo intentará de nuevo en breve.
+The flight-data service sent an answer Keepsky couldn't read. Try again in a few minutes.	El servicio de datos de vuelos envió una respuesta que Keepsky no pudo leer. Inténtalo de nuevo en unos minutos.
+The flight-data service took too long to answer. Try again in a moment.	El servicio de datos de vuelos tardó demasiado en responder. Inténtalo de nuevo en un momento.
+The flight-data service's rate limit was reached. Try again in a minute.	Se alcanzó el límite de solicitudes del servicio de datos de vuelos. Inténtalo de nuevo en un minuto.
+The forecast for %@ runs until %@ and doesn't reach your time yet. It's updated every few hours.	El pronóstico de %1$@ llega hasta las %2$@ y aún no cubre tu hora. Se actualiza cada pocas horas.
+The left side wins on this route.	En esta ruta gana el lado izquierdo.
+The link to every other device on this account	El vínculo con todos los demás dispositivos de esta cuenta
+The names of countries you've both flown to	Los nombres de los países a los que habéis volado los dos
+The new icon can take a moment to show. If Keepsky stood on your home screen, you may have to put it there again.	El nuevo icono puede tardar un momento en aparecer. Si Keepsky estaba en tu pantalla de inicio, quizá tengas que volver a ponerlo.
+The next 30 hours	Las próximas 30 horas
+The one this widget followed is gone from your list.	El que seguía este widget ya no está en tu lista.
+The one you're using	El que estás usando
+The ones you keep going back to.	Las que repites una y otra vez.
+The page shows the route on a map, the status, gates, delays and when it lands, and updates by itself. The plane is on it while its position is known.	La página muestra la ruta en un mapa, el estado, las puertas, los retrasos y cuándo aterriza, y se actualiza sola. El avión aparece mientras se conozca su posición.
+The page updates when Keepsky refreshes and ends 6 hours after landing. Seat, booking code and notes are never included.	La página se actualiza cuando Keepsky se actualiza y termina 6 horas después del aterrizaje. Nunca incluye asiento, código de reserva ni notas.
+The phone was off then.	El teléfono estaba apagado en ese momento.
+The photo and words here aren't saved.	La foto y el texto no se guardan.
+The photo, likes and comments go too.	También se eliminan la foto, los me gusta y los comentarios.
+The picture couldn't be made. Try again.	No se pudo crear la imagen. Inténtalo de nuevo.
+The picture couldn't be saved. Try again, or share it.	No se pudo guardar la imagen. Inténtalo de nuevo o compártela.
+The picture has no background, so it can lie on a photo or a story.	La imagen no tiene fondo, así que puedes ponerla sobre una foto o una historia.
+The planned route	La ruta prevista
+The same flights on your iPhone, tablet and this phone	Los mismos vuelos en tu iPhone, tu tableta y este teléfono
+The server answered %@ (%@).	El servidor respondió %1$@ (%2$@).
+The server asked for a pause after a lot of activity.	El servidor pidió una pausa tras mucha actividad.
+The server couldn't confirm this purchase with Google Play.	El servidor no pudo confirmar esta compra con Google Play.
+The server has too many live pages right now. Try again later.	El servidor tiene demasiadas páginas en vivo ahora mismo. Vuelve a intentarlo más tarde.
+The server is busy. Try again in a minute.	El servidor está ocupado. Inténtalo dentro de un minuto.
+The server is still working on the last try.	El servidor sigue con el último intento.
+The server took too long to answer. Check your connection and try again.	El servidor tardó demasiado en responder. Revisa tu conexión y vuelve a intentarlo.
+The server's answer couldn't be read. Is this a Keepsky server?	No se pudo leer la respuesta del servidor. ¿Es un servidor de Keepsky?
+The source now lists the arrival at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La fuente ahora indica la llegada en %@ en lugar de %@. Se mantuvo el horario original y la nueva hora se trató como una revisión.
+The source now lists the departure at %@ instead of the %@ we had. Kept the original schedule and treated the new time as a revision.	La fuente ahora indica la salida en %@ en lugar de %@. Se mantuvo el horario original y la nueva hora se trató como una revisión.
+The sun is down for the whole flight	El sol no sale en todo el vuelo
+The sun rose during the flight.	El sol salió durante el vuelo.
+The sun set during the flight.	El sol se puso durante el vuelo.
+The sun stays mostly ahead of or behind the plane	El sol queda sobre todo delante o detrás del avión
+The times you typed on a flight's page.	Los tiempos que escribiste en la página de un vuelo.
+The typeface for codes and times, SIL Open Font License	La tipografía de códigos y horas, SIL Open Font License
+The way to the airport is a guess of %@ until you type yours above.	El camino al aeropuerto es una estimación de %@ hasta que escribas el tuyo arriba.
+The weather where you land, CC BY 4.0	El tiempo donde aterrizas, CC BY 4.0
+The words are %@ characters too long.	El texto se pasa en %@ caracteres.
+Their followers, routes and travel counts show only to people they follow. Their posts are public.	Sus seguidores, rutas y cifras de viaje solo los ven las personas a las que sigue. Sus publicaciones son públicas.
+Their shared flights are deleted from this device too. They come back if they share them again.	Sus vuelos compartidos también se eliminan de este dispositivo. Vuelven si los comparten de nuevo.
+Then you carry on where you were.	Después sigues donde estabas.
+Then your posts, followers and routes show here.	Entonces verás aquí tus publicaciones, seguidores y rutas.
+There and Back	Ida y vuelta
+There is no Keepsky server at this address.	No hay ningún servidor de Keepsky en esta dirección.
+There is no Keepsky server set up in this app now, so nothing is being synced.	Ahora no hay ningún servidor de Keepsky configurado en esta app, así que no se sincroniza nada.
+There is no boarding pass barcode to read in it. Hold the phone flat over the whole code, in good light and without glare.	No hay ningún código de tarjeta de embarque que leer. Sostén el teléfono plano sobre todo el código, con buena luz y sin reflejos.
+There is no subscription to restore on this Google account.	No hay ninguna suscripción que restaurar en esta cuenta de Google.
+There is no text on the clipboard.	No hay texto en el portapapeles.
+They say yes, then you follow each other	Acepta y entonces os seguís mutuamente
+They see your name and picture. Once you accept, you follow each other in the feed.	Ve tu nombre y tu foto. Cuando aceptes, os seguiréis mutuamente en el feed.
+They took that back.	Lo ha retirado.
+This Google account already has a subscription. Tap Restore to use it here.	Esta cuenta de Google ya tiene una suscripción. Toca Restaurar para usarla aquí.
+This Keepsky server can't link devices yet.	Este servidor de Keepsky aún no puede vincular dispositivos.
+This account was deleted, or it isn't open to you.	Esta cuenta se eliminó o no está abierta para ti.
+This can't be undone, and nobody can bring it back for you.	No se puede deshacer, y nadie puede recuperártela.
+This code is made up. Turn off sample trips in Settings to invite a real friend.	Este código es inventado. Desactiva los viajes de ejemplo en Ajustes para invitar a un amigo de verdad.
+This connection is at risk. Ask the crew before landing about seating near the front, and check the airline app for later options.	Esta conexión está en riesgo. Antes de aterrizar, pregunta a la tripulación por un asiento cerca de la parte delantera y consulta la app de la aerolínea por opciones posteriores.
+This feed account is suspended.	Esta cuenta del feed está suspendida.
+This fills in once Keepsky has followed one of your flights live. Flights typed by hand have no real times to compare.	Se completa cuando Keepsky haya seguido en vivo uno de tus vuelos. Los vuelos escritos a mano no tienen horas reales con las que comparar.
+This flight	Este vuelo
+This flight is going to another airport	Este vuelo va a otro aeropuerto
+This flight isn't in your list	Este vuelo no está en tu lista
+This flight landed more than 6 hours ago, so its live page has ended.	Este vuelo aterrizó hace más de 6 horas, así que su página en directo ha terminado.
+This flight won't fly	Este vuelo no va a salir
+This is a test	Esto es una prueba
+This link doesn't hold a flight	Este enlace no contiene ningún vuelo
+This may be a significant change: you may get a full refund if you decide not to fly.	Puede ser un cambio importante: es posible que te reembolsen todo si decides no volar.
+This now lands after your next flight leaves %@	Ahora aterriza después de que salga tu siguiente vuelo de %@
+This only covers flights %@ shared with you, so their real totals are probably higher. Yours counts all of your completed flights.	Esto solo abarca los vuelos que %@ compartió contigo, así que sus totales reales probablemente sean mayores. Los tuyos cuentan todos tus vuelos completados.
+This phone	Este teléfono
+This phone already has a feed account. Delete it first under Feed account, then enter the code.	Este teléfono ya tiene una cuenta del feed. Elimínala primero en Cuenta del feed y luego introduce el código.
+This phone already has a feed account. To use the other device's account here, delete this one first under Feed account.	Este teléfono ya tiene una cuenta del feed. Para usar aquí la del otro dispositivo, elimina antes esta en Cuenta del feed.
+This phone can't open its saved keys right now. Try again in a moment.	Este teléfono no puede abrir sus claves guardadas ahora mismo. Vuelve a intentarlo en un momento.
+This phone has no clock app to set an alarm with.	Este teléfono no tiene una app de reloj para poner una alarma.
+This phone has no landed flights of yours, so your side starts at zero.	Este teléfono no tiene vuelos tuyos aterrizados, así que empiezas de cero.
+This phone is linked.	Este teléfono está vinculado.
+This phone is syncing	Este teléfono está sincronizando
+This phone then uses the other device's feed account.	Este teléfono usará entonces la cuenta del feed del otro dispositivo.
+This plan came with your Keepsky account from another device. Manage it where you started it.	Este plan vino con tu cuenta de Keepsky desde otro dispositivo. Gestiónalo donde lo empezaste.
+This plan wasn't bought through Google Play. You can manage it where you started it.	Este plan no se compró en Google Play. Puedes gestionarlo donde lo empezaste.
+This post is gone	Esta publicación ya no está
+This profile is private. Only people they follow see this list.	Este perfil es privado. Solo las personas que sigue ven esta lista.
+This profile isn't available.	Este perfil no está disponible.
+This removes the synced flights, checked flights and waiting emails for this key. Flights on your devices stay.	Se eliminan los vuelos sincronizados, los vuelos vigilados y los correos pendientes de esta clave. Los vuelos de tus dispositivos se conservan.
+This server can't make live pages yet. It needs an update.	Este servidor todavía no puede crear páginas en vivo. Necesita una actualización.
+This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	Esta suscripción pertenece a otra cuenta de Keepsky. Toca Restaurar para pasarla a esta.
+This week	Esta semana
+Thunderstorm in %@	Tormenta en %@
+Thunderstorms	Tormentas
+Tight	Ajustada
+Tight connection	Conexión ajustada
+Tight: %@ to change planes in %@	Ajustado: %@ para cambiar de avión en %@
+Time	Tiempo
+Time Traveller	Viajero del tiempo
+Time lost to delays	Tiempo perdido por retrasos
+Time to get up. Leave at %@.	Hora de levantarse. Sal a las %@.
+Time to leave	Hora de salir
+Time to leave for %@	Hora de salir hacia %@
+Timekeeping	Puntualidad
+Times	Horarios
+Times shown here may be out of date until the airline publishes new ones.	Las horas que ves aquí pueden no estar al día hasta que la aerolínea publique otras.
+Times, gates and delays come from AeroDataBox through Keepsky's server. Everyone who follows the same flight shares one answer, so it can be a little old. Each flight shows how old.	Los horarios, las puertas y los retrasos vienen de AeroDataBox a través del servidor de Keepsky. Todos los que siguen el mismo vuelo comparten una respuesta, así que puede tener algo de antigüedad. Cada vuelo muestra cuánta.
+Tip from the crew: if your connection is under an hour, tell us before landing. We can often let you off first, and the gate agent usually knows already.\n\nAlso, drink some water. More than you think.	Consejo de la tripulación: si tu conexión es de menos de una hora, dínoslo antes de aterrizar. Muchas veces podemos dejarte bajar primero, y el personal de la puerta suele saberlo ya.\n\nY bebe agua. Más de la que crees.
+To	Hasta
+To come	Por anunciar
+To keep the feed safe, new posts may be checked automatically for spam and offensive words, reported posts are reviewed by the developer, and an optional helper may make thumbnails of new photos on a rented cloud server. To stop abuse, the server counts requests per IP address and device key and keeps those counts for about 2 days. The server is hosted on Cloudflare.	Para mantener el feed seguro, las publicaciones nuevas pueden revisarse automáticamente en busca de spam y palabras ofensivas, el desarrollador revisa las publicaciones denunciadas y un asistente opcional puede crear miniaturas de las fotos nuevas en un servidor alquilado en la nube. Para evitar abusos, el servidor cuenta las solicitudes por dirección IP y clave del dispositivo y guarda esos recuentos unos 2 días. El servidor está alojado en Cloudflare.
+To look a flight up, Keepsky sends its number and date, an airport code or a plane's registration to its own server, with a random key made only for this. The server asks AeroDataBox, which doesn't learn who asked.	Para buscar un vuelo, Keepsky envía su número y fecha, un código de aeropuerto o la matrícula de un avión a su propio servidor, con una clave aleatoria creada solo para esto. El servidor pregunta a AeroDataBox, que no sabe quién ha preguntado.
+To look up or follow a flight, the app sends its number and date, an airport code or an aircraft registration to the Keepsky server, with a random key made for this only. The server asks AeroDataBox, which doesn't learn who asked. It keeps the answer for at most 7 days for others who ask the same, without noting who asked. It counts how much each key and IP address asks: the daily counts go after about 2 days, the monthly ones when the month is over.	Para buscar o seguir un vuelo, la app envía al servidor de Keepsky su número y fecha, un código de aeropuerto o la matrícula de un avión, con una clave aleatoria creada solo para esto. El servidor pregunta a AeroDataBox, que no sabe quién lo pide. Guarda la respuesta 7 días como máximo para otras personas que pregunten lo mismo, sin anotar quién preguntó. Cuenta cuánto pregunta cada clave y dirección IP: los recuentos diarios se borran a los 2 días aproximadamente y los mensuales al acabar el mes.
+To show live data, Keepsky calls these services directly from your device: NOAA and the FAA for weather and US delays; Open-Meteo for the weather when you land; OpenStreetMap servers for gates and airport places; and Nager.Date for public holidays.	Para mostrar datos en vivo, Keepsky llama a estos servicios directamente desde tu dispositivo: NOAA y la FAA para meteorología y retrasos en EE. UU.; Open-Meteo para el tiempo a tu llegada; servidores de OpenStreetMap para puertas y lugares del aeropuerto; y Nager.Date para los días festivos.
+To the Moon and back	A la Luna y de vuelta
+Today	Hoy
+Today's trip	Viaje de hoy
+Today: %@ to %@	Hoy: %@ a %@
+Tomorrow	Mañana
+Too many people are waiting for them right now. Try again later.	Ahora mismo hay demasiadas personas esperando su respuesta. Inténtalo más tarde.
+Took off	Despegó
+Took off from %@	Despegó de %@
+Top airlines	Aerolíneas principales
+Top airports	Aeropuertos principales
+Top route	Ruta principal
+Top routes	Rutas principales
+Total at the airport	Total en el aeropuerto
+Touch and hold a flight	Mantén pulsado un vuelo
+Track it in Keepsky: 	Síguelo en Keepsky: 
+Tracked with Keepsky	Seguido con Keepsky
+Train or walkway to gate %@	Tren o pasillo rodante a la puerta %@
+Transfer security screening	Control de seguridad en tránsito
+Travel reason	Motivo del viaje
+Travel to %@ (%@) and check in again	Viaja a %@ (%@) y vuelve a facturar
+Trending	Tendencias
+Trip	Viaje
+Trip helpers	Ayudas para el viaje
+Trip planning	Planificación del viaje
+Trip to %@	Viaje a %@
+Trips you have coming up	Tus próximos viajes
+Try a sample trip	Probar un viaje de ejemplo
+Try again	Reintentar
+Try again in %@ min	Reintenta en %@ min
+Try another photo	Probar con otra foto
+Try “longest flight this year” or “to Tokyo”	Prueba “longest flight this year” o “to Tokyo”
+Turbulence and hazards	Turbulencia y riesgos
+Turn left	Girar a la izquierda
+Turn off	Desactivar
+Turn off sample trips	Desactivar los viajes de ejemplo
+Turn on	Activar
+Turn on alerts	Activar alertas
+Turn right	Girar a la derecha
+Turn the alarm off	Quitar la alarma
+Twilight	Crepúsculo
+Type a number of minutes, such as 45.	Escribe un número de minutos, como 45.
+Type both times as printed. Each is local to its airport.	Escribe ambas horas como aparecen impresas. Cada una es la local de su aeropuerto.
+Type the flight from your ticket, and Keepsky counts down and reminds you by those times.	Escribe el vuelo de tu billete y Keepsky hará la cuenta atrás y te avisará según esos horarios.
+Typed your code	Escribió tu código
+UK rules (UK261)	Normas del Reino Unido (UK261)
+US air traffic control (FAA)	Control de tráfico aéreo de EE. UU. (FAA)
+US refund rules (DOT)	Normas de reembolso de EE. UU. (DOT)
+US rules don't require cash compensation for delays.	Las normas de EE. UU. no exigen compensación económica por retrasos.
+Ultra long haul	Ultralargo radio
+Unblock	Desbloquear
+Unblock %@	Desbloquear a %@
+Under 3 hours of change. Most people feel normal within a day.	Menos de 3 horas de cambio. La mayoría de la gente se siente normal en un día.
+Undo	Deshacer
+Unfollow %@	Dejar de seguir a %@
+Unknown	Desconocido
+Unknown airport	Aeropuerto desconocido
+Unlock your phone to see it.	Desbloquea el teléfono para verlo.
+Unnamed device	Dispositivo sin nombre
+Unsafe or private information	Peligroso o con datos privados
+Up to %@ ft	Hasta %@ ft
+Up to %@%@ compensation	Hasta %1$@%2$@ de compensación
+Up to ₹%@ compensation	Hasta ₹%@ de compensación
+Use %@ on another phone or tablet too. Your flights stay on each device; only the feed is shared.	Usa %@ también en otro teléfono o tableta. Tus vuelos se quedan en cada dispositivo; solo se comparte el feed.
+Use my airport routine	Usar mi rutina de aeropuerto
+Use the account from another device	Usar la cuenta de otro dispositivo
+Use this account on another phone or tablet	Usar esta cuenta en otro teléfono o tableta
+Use your other device's account	Usa la cuenta de tu otro dispositivo
+Usual time	Hora habitual
+Version %@	Versión %@
+Volcanic ash	Ceniza volcánica
+Wait 2 hours or more between two flights at the same airport.	Espera 2 horas o más entre dos vuelos en el mismo aeropuerto.
+Waiting for %@ to say yes	Esperando a que %@ acepte
+Waiting for your payment	Esperando tu pago
+Waiting to post	Pendiente de publicar
+Waiting to post · offline	Pendiente de publicar · sin conexión
+Wake me at %@	Despiértame a las %@
+Wake-up alarm	Alarma para despertar
+Wake-up moved to %@	Alarma movida a las %@
+Walk to gate	Camina hasta la puerta
+Walk to gate %@	Camina hasta la puerta %@
+Walk to the gate	Camina hasta la puerta
+Wallpaper	Fondo de pantalla
+Want to connect	Quieren conectar
+Wants to compare with you	Quiere compararse contigo
+Wants to connect	Quiere conectar
+Was %@ to %@	Era a las %@ a %@
+Weather around landing	El tiempo al aterrizar
+Weather data by %@	Datos del tiempo de %@
+Weather delays likely	Retrasos probables por el tiempo
+Weather is fine	Buen tiempo
+Weather outlook	Previsión del tiempo
+Weather reports and forecasts for airports, public domain	Informes y pronósticos del tiempo para aeropuertos, dominio público
+Weather, delays and departures	Tiempo, retrasos y salidas
+Web addresses can't be posted, to keep spam out.	No se pueden publicar direcciones web, para evitar el spam.
+Welcome to %@	Bienvenido a %@
+West	Oeste
+What changed	Qué ha cambiado
+What leaves %@ in the next %@ hours, with gates and delays.	Lo que sale de %@ en las próximas %@ horas, con puertas y retrasos.
+What the page shows now	Lo que muestra la página ahora
+What the page will show	Lo que mostrará la página
+What the server learns	Qué sabe el servidor
+What you call this trip	Cómo llamas a este viaje
+What's wrong with this account?	¿Qué pasa con esta cuenta?
+What's wrong with this comment?	¿Qué pasa con este comentario?
+What's wrong with this post?	¿Qué pasa con esta publicación?
+Wheels Up	Ruedas arriba
+When a check brings another gate or belt, that one takes the place of yours.	Si una comprobación trae otra puerta o cinta, sustituirá a la tuya.
+When in the year you fly most.	En qué época del año vuelas más.
+When on, the total below replaces the domestic and international buffers in When to Leave.	Si está activado, el total de abajo sustituye los márgenes nacional e internacional de Cuándo salir.
+When people like or comment on your posts, follow you or mention you, it shows here.	Cuando alguien dé me gusta o comente tus publicaciones, te siga o te mencione, aparecerá aquí.
+When someone shares a Keepsky flight link with you, open it and the flight lands here, with alerts and a pickup plan.	Cuando alguien comparta contigo un enlace de vuelo de Keepsky, ábrelo y el vuelo aparecerá aquí, con alertas y un plan de recogida.
+When the plane coming for you is running late. Keepsky's own estimate.	Cuando el avión que viene a por ti va con retraso. Estimación propia de Keepsky.
+When to leave	Cuándo salir
+When to leave, and time to change planes	Cuándo salir y el tiempo para cambiar de avión
+When you land, %@	Al aterrizar, %@
+Where is baggage claim?	¿Dónde está la recogida de equipaje?
+Where is the train to the city?	¿Dónde está el tren al centro?
+Where the data comes from	De dónde salen los datos
+Where the feed lives	Donde vive el feed
+Where this comes from	De dónde procede
+Where you are now	Dónde estás ahora
+Which flight is next?	¿Cuál es tu próximo vuelo?
+Who you follow, who follows you and who you blocked	A quién sigues, quién te sigue y a quién has bloqueado
+Why you fly	Por qué vuelas
+Window seat, always. Logging every flight since 2019.	Ventanilla, siempre. Registro cada vuelo desde 2019.
+Window seat, clouds all the way across.	Asiento de ventanilla y nubes durante todo el trayecto.
+Window shade	Persiana de la ventanilla
+Window side	Lado de la ventanilla
+With the gate, when boarding usually starts	Con la puerta, cuando suele empezar el embarque
+With your seats and notes	Con tus asientos y notas
+Work out my leave time	Calcular mi hora de salida
+Worked out from the great-circle route and the sun's position. The real route can differ a little.	Calculado con la ruta ortodrómica y la posición del sol. La ruta real puede variar un poco.
+Worked out from the times you typed.	Calculado a partir de las horas que escribiste.
+Works for %@	Válido durante %@
+Works for %@ more minutes	Válido durante %@ minutos más
+Works until %@	Funciona hasta el %@
+Worth staying awake for.	Vale la pena no dormirse.
+Worth the Wait	Valió la pena esperar
+Year card	Tarjeta del año
+Year in review	Resumen del año
+Yearly	Anual
+Yearly plan.	Plan anual.
+Yesterday	Ayer
+You	Tú
+You already have Premium.	Ya tienes Premium.
+You and %@	Tú y %@
+You and %@ are connected.	Tú y %@ ya estáis conectados.
+You blocked %@. You don't see each other's posts or comments.	Bloqueaste a %@. No veis las publicaciones ni los comentarios del otro.
+You both see	Lo que veis los dos
+You can look around without one. A display name is all it takes to post, comment and follow people.	Puedes mirar sin cuenta. Basta un nombre visible para publicar, comentar y seguir a gente.
+You can make a live page up to 30 days before the flight lands.	Puedes crear una página en directo hasta 30 días antes de que aterrice el vuelo.
+You can still add flights by hand. Keepsky counts down and reminds you by the times you type in.	Puedes seguir añadiendo vuelos a mano. Keepsky hace la cuenta atrás y te avisa según los horarios que escribas.
+You can't follow this person.	No puedes seguir a esta persona.
+You can't report your own posts.	No puedes denunciar tus propias publicaciones.
+You follow as many people as the feed allows.	Ya sigues a todas las personas que permite el feed.
+You follow them right after.	Empiezas a seguir a esa persona justo después.
+You have agreed to these rules.	Ya has aceptado estas normas.
+You have flown on %@ different planes.	Has volado en %@ aviones distintos.
+You have flown on %@ plane so far.	Hasta ahora has volado en %@ avión.
+You haven't blocked anyone.	No has bloqueado a nadie.
+You haven't opened Keepsky in %@ yet, so there's nothing to compare for this year.	Aún no has abierto Keepsky en %@, así que no hay nada que comparar de este año.
+You haven't posted yet	Aún no has publicado
+You land in daylight	Aterrizas de día
+You land in the dark	Aterrizas de noche
+You land in the evening. Stay awake for most of the flight so you can sleep on arrival.	Aterrizas por la tarde. Mantente despierto durante la mayor parte del vuelo para poder dormir al llegar.
+You land in the morning. Sleep in the second half of the flight and avoid a long nap on arrival.	Aterrizas por la mañana. Duerme en la segunda mitad del vuelo y evita una siesta larga al llegar.
+You may choose a refund or another flight.	Puedes elegir entre un reembolso u otro vuelo.
+You may get a full refund	Puede que recibas un reembolso completo
+You stop following them, and comparing ends for both of you. They may still follow you in the feed.	Dejas de seguir a esta persona y la comparación termina para los dos. Puede que siga siguiéndote en el feed.
+You two aren't comparing any more.	Ya no os estáis comparando.
+You two aren't connected any more.	Ya no estáis conectados.
+You typed this flight in, so its times don't update by themselves.	Has escrito este vuelo a mano, así que sus horas no se actualizan solas.
+You won't see their posts or comments, and they won't see yours. You can unblock them in Settings.	No verás sus publicaciones ni comentarios, y esa persona no verá los tuyos. Puedes desbloquearla en Ajustes.
+You##tab	Tú
+You'll get a reminder.	Recibirás un recordatorio.
+You'll hear when it's late, cancelled, off the ground or landed. You choose how much on %@'s page.	Te avisaremos cuando se retrase, se cancele, despegue o aterrice. Tú eliges cuánto en la página de %@.
+You're all caught up	Estás al día
+You're connected already	Ya estáis conectados
+You're offline	No tienes conexión
+You're offline.	No tienes conexión.
+You're offline. Keepsky will update your flights when you're back online.	No tienes conexión. Keepsky actualizará tus vuelos cuando vuelvas a estar en línea.
+You're offline. These are saved posts.	No tienes conexión. Estas publicaciones son guardadas.
+You're offline. This may be out of date.	No tienes conexión. Puede que esto no esté al día.
+You've blocked as many people as the feed allows.	Ya has bloqueado a todas las personas que permite el feed.
+You've both flown in %@ countries: %@	Los dos habéis volado en %@ países: %@
+You've both flown in %@ country: %@	Los dos habéis volado en %@ país: %@
+You've reached your share of flight lookups. You can look flights up again from %@. Until then, enter the times from your ticket.	Has llegado a tu cupo de búsquedas de vuelos. Podrás volver a buscar a partir del %@. Hasta entonces, escribe los horarios de tu billete.
+You: %@	Tú: %@
+You: %@. %@: %@.	Tú: %@. %@: %@.
+Your Keepsky server can't connect friends yet. Update it to the latest version.	Tu servidor de Keepsky aún no puede conectar amigos. Actualízalo a la última versión.
+Your Keepsky server is there, but its feed isn't turned on. Your flights work as usual.	Tu servidor de Keepsky está ahí, pero su feed no está activado. Tus vuelos funcionan como siempre.
+Your airports	Tus aeropuertos
+Your calendar, a boarding pass you photograph, files you open and text you share with Keepsky are read on the device only, to find flights. None of them is kept or sent. Keepsky never asks for your location.	Tu calendario, una tarjeta de embarque que fotografías, los archivos que abres y el texto que compartes con Keepsky se leen solo en el dispositivo, para encontrar vuelos. Nada de ello se guarda ni se envía. Keepsky nunca pide tu ubicación.
+Your comment goes out right after.	Tu comentario sale justo después.
+Your connection is at risk	Tu conexión está en riesgo
+Your data	Tus datos
+Your data is never sold, shared for advertising, or used to track you across apps or websites. It is shared only with the companies that run the server for the app (Cloudflare, and Oracle Cloud if the optional helper is on), with those that carry our email if you write to us, and when the law requires it.	Tus datos nunca se venden, no se comparten con fines publicitarios ni se usan para rastrearte entre apps o sitios web. Solo se comparten con las empresas que alojan el servidor de la app (Cloudflare, y Oracle Cloud si el asistente opcional está activo), con las que gestionan nuestro correo si nos escribes, y cuando la ley lo exige.
+Your delays, aircraft and busiest months show here after your first finished flight.	Tus retrasos, aeronaves y meses con más vuelos aparecen aquí tras tu primer vuelo terminado.
+Your delays, on-time share, aircraft and busiest months.	Tus retrasos, puntualidad, aeronaves y meses con más vuelos.
+Your details	Tus datos
+Your devices	Tus dispositivos
+Your feed account	Tu cuenta del feed
+Your feed account is deleted.	Tu cuenta del feed se ha eliminado.
+Your first dawn departure	Tu primera salida al alba
+Your first flight	Tu primer vuelo
+Your first red-eye	Tu primer vuelo nocturno
+Your flight changed	Tu vuelo cambió
+Your flight on the lock screen: gate, time left and progress. Makes no sound.	Tu vuelo en la pantalla bloqueada: puerta, tiempo restante y progreso. Sin sonido.
+Your flight, step by step	Tu vuelo, paso a paso
+Your flights are not synced until you turn sync on in Settings. Synced flights and live pages are encrypted on your device with keys the server never has, so it can't read them.	Tus vuelos no se sincronizan hasta que actives la sincronización en Ajustes. Los vuelos sincronizados y las páginas en vivo se cifran en tu dispositivo con claves que el servidor nunca tiene, así que no puede leerlos.
+Your flights show up here once you add them.	Tus vuelos aparecen aquí cuando los añades.
+Your flights stay on this device and your other devices keep syncing. To join again, scan or paste the key.	Tus vuelos se quedan en este dispositivo y los demás siguen sincronizando. Para volver a unirte, escanea o pega la clave.
+Your flights, dates or seats	Tus vuelos, fechas o asientos
+Your flights, passport and settings on this phone	Tus vuelos, tu pasaporte y tus ajustes en este teléfono
+Your flights, trips, notes, seat numbers, booking codes, hotel addresses, badges and prints stay on your device, with your settings. They leave it only for what you look up, share or sync, and the address never does. Deleting the app deletes them.	Tus vuelos, viajes, notas, asientos, códigos de reserva, direcciones de hotel, insignias y láminas se quedan en tu dispositivo, con tus ajustes. Solo salen de él para lo que buscas, compartes o sincronizas, y la dirección no sale nunca. Al eliminar la app se eliminan.
+Your friend sees your name and picture. You say yes before they're added, and then you follow each other in the feed.	Tu amigo ve tu nombre y tu foto. Tú aceptas antes de que se añada, y luego os seguís mutuamente en el feed.
+Your friend types this code	Tu amigo escribe este código
+Your friend's code	Código de tu amigo
+Your friends	Tus amigos
+Your last payment didn't go through	Tu último pago no se completó
+Your last payment didn't go through and may still be collected. Update how you pay, or cancel, where you started this plan.	Tu último pago no se completó y puede que aún se cobre. Actualiza tu forma de pago, o cancela, donde empezaste este plan.
+Your like counts right after.	Tu me gusta cuenta justo después.
+Your likes and comments on other people's posts	Tus me gusta y comentarios en publicaciones de otras personas
+Your longest flight's distance	La distancia de tu vuelo más largo
+Your map starts empty	Tu mapa empieza vacío
+Your name on shared flights	Tu nombre en los vuelos compartidos
+Your name on the feed	Tu nombre en el feed
+Your name, photo, bio and home airport	Tu nombre, foto, biografía y aeropuerto de casa
+Your name, picture, profile and posts in the feed	Tu nombre, tu foto, tu perfil y tus publicaciones en el feed
+Your own photos	Tus propias fotos
+Your phone couldn't open your feed key just now. Try again in a moment.	Tu teléfono no ha podido abrir tu clave del feed ahora mismo. Inténtalo de nuevo en un momento.
+Your phone is blocking alerts	Tu teléfono está bloqueando las alertas
+Your plane	Tu avión
+Your plane has been on time on its %@ flights so far.	Tu avión ha sido puntual en sus %@ vuelos hasta ahora.
+Your plane has been running late all day.	Tu avión lleva retraso todo el día.
+Your plane is coming from %@ %@ min late	Tu avión viene de %@ con %@ min de retraso
+Your plane is getting later with each flight. Delays like this often carry on to yours.	Tu avión se retrasa más en cada vuelo. Estos retrasos suelen pasar al tuyo.
+Your plane is making up time on each flight.	Tu avión recupera tiempo en cada vuelo.
+Your plane is running %@ min late, but the scheduled turnaround absorbs it.	Tu avión lleva %@ min de retraso, pero el margen de la escala programada lo absorbe.
+Your plane lands from %@ at %@ and needs about %@ min to turn around.	Tu avión aterriza procedente de %@ a las %@ y necesita unos %@ min para el giro.
+Your plane's day	El día de tu avión
+Your post goes out right after.	Tu publicación sale justo después.
+Your posts show here. Start with a photo from one of your flights.	Tus publicaciones aparecen aquí. Empieza con una foto de uno de tus vuelos.
+Your posts with their photos, likes and comments	Tus publicaciones con sus fotos, me gusta y comentarios
+Your print is ready	Tu lámina está lista
+Your profile	Tu perfil
+Your profile shows the totals and routes your posts add up to, and who follows whom. A private profile shows them only to the people you follow.	Tu perfil muestra los totales y las rutas que suman tus publicaciones, y quién sigue a quién. Un perfil privado solo los muestra a las personas que sigues.
+Your profile stays as it was.	Tu perfil se queda como estaba.
+Your purchase is safe with Google Play. Keepsky turns Premium on as soon as it reaches the server.	Tu compra está segura en Google Play. Keepsky activa Premium en cuanto llegue al servidor.
+Your report is anonymous.	Tu denuncia es anónima.
+Your rights	Tus derechos
+Your routes	Tus rutas
+Your routes, in the feed, sends the server up to 40 airport pairs you have flown, without dates or flight numbers, to find posts on them. The server doesn't store them. Once you have a feed account, the app also asks the server for news on your posts.	Tus rutas, en el feed, envía al servidor hasta 40 pares de aeropuertos en los que has volado, sin fechas ni números de vuelo, para encontrar publicaciones sobre ellos. El servidor no los guarda. Cuando tienes una cuenta del feed, la app también pregunta al servidor por novedades de tus publicaciones.
+Your routes, to put on a photo	Tus rutas, para poner sobre una foto
+Your time to %@, in minutes	Tu tiempo hasta %@, en minutos
+Your totals in Passport stay free. Premium adds the longer look:	Tus totales en Pasaporte siguen siendo gratis. Premium añade una mirada más amplia:
+Your wake-up alarm for %@ didn't ring	Tu alarma de las %@ no sonó
+Your way to the airport	Tu trayecto al aeropuerto
+Your year fills in as your flights land.	Tu año se completa a medida que aterrizan tus vuelos.
+Your year in contrails	Tu año en estelas
+Your year in the air	Tu año en el aire
+Yours	Tuyos
+Zero tolerance	Tolerancia cero
+Zoom in	Acercar
+Zoom out	Alejar
+a month	al mes
+a year	al año
+above the clouds	sobre las nubes
+airborne	en el aire
+and %@ more	y %@ más
+ask the airline about next steps	consulta a la aerolínea los siguientes pasos
+averaging %@	de media %@
+boarding %@	embarque %@
+cancelled	cancelado
+contact the airline to rebook	contacta con la aerolínea para reprogramar
+countries	países
+country	país
+day to go	día para salir
+days to go	días para salir
+delayed	con retraso
+delayed 15+ min	retrasado 15+ min
+departing in darkness	salida de noche
+departs %@	sale %@
+domestic	nacional
+done	hecho
+flown	volados
+flown %@ times	volada %@ veces
+from %@	desde %@
+gate %@	puerta %@
+in %@	en %@
+in %@ countries	en %@ países
+in %@ country	en %@ país
+in %@##year	en %@
+international	internacional
+just now	ahora mismo
+late into %@	de retraso al llegar a %@
+less than a tenth of the way round Earth	menos de una décima parte de la vuelta a la Tierra
+longest	más largo
+longest flight	vuelo más largo
+matching “%@”	que coinciden con “%@”
+more	más
+night	de noche
+not yet assigned	aún sin asignar
+now	ahora
+of %@ flight landed less than 15 minutes late	de %@ vuelo aterrizó con menos de 15 minutos de retraso
+of %@ flights landed less than 15 minutes late	de %@ vuelos aterrizaron con menos de 15 minutos de retraso
+of %@ levels earned	de %@ niveles conseguidos
+of your flights landed on time	de tus vuelos aterrizaron a tiempo
+past	pasados
+shortest	más corto
+this year	este año
+to %@	a %@
+under 1%	menos del 1 %
+upcoming	próximos
+was %@	antes %@
