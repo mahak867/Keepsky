@@ -587,6 +587,7 @@ Doors closing	即将关闭舱门
 Drag to turn	拖动旋转
 Drawn from each flight's real path and the sky along the way.	根据每趟航班的真实航线和沿途的天空绘制。
 Drizzle	毛毛雨
+Drizzle in %@	%@有毛毛雨
 Dust or sand	沙尘
 EU rules (EU261)	欧盟规则（EU261）
 Each flight you finish becomes a print.	每完成一次飞行就会生成一张印记。
@@ -699,6 +700,7 @@ Fly the same route in both directions.	同一条航线往返都飞一次。
 Fly to airports on different continents.	飞往不同大洲的机场。
 Fly with different airlines.	乘坐不同航空公司的航班。
 Fog	雾
+Fog in %@	%@有雾
 Fog or very low cloud	有雾或云层很低
 Follow	关注
 Follow %@	关注 %@
@@ -778,6 +780,8 @@ Haze or mist	霾或轻雾
 Heading to %@ instead	改飞%@
 Heading to %@, not %@	飞往 %@，不是 %@
 Heavy rain	大雨
+Heavy rain in %@	%@有大雨
+Heavy snow in %@	%@有大雪
 Held for review	等待审核
 Hide	隐藏
 Hide QR code	隐藏二维码
@@ -912,6 +916,8 @@ Level %@ of %@	等级 %1$@ / %2$@
 Levels	等级
 Light	浅色
 Light icing	轻度积冰
+Light rain in %@	%@有小雨
+Light snow in %@	%@有小雪
 Light turbulence	轻度颠簸
 Like	点赞
 Liked	已点赞
@@ -1242,6 +1248,7 @@ QR code of your sync key	你的同步密钥二维码
 Questions and deletion requests go to the developer at this address.	如有疑问或删除请求，请发送至开发者的这个地址。
 Quiet rooms	安静室
 Rain	雨
+Rain in %@	%@有雨
 Reach the gate 10 minutes or more ahead of schedule.	比计划提前10分钟或更多到达登机口。
 Read on this phone only. Nothing is added until you tap Add.	仅在这部手机上读取。点“添加”之前不会添加任何内容。
 Read the policy online	在线阅读本政策
@@ -1381,6 +1388,7 @@ Show less	显示更少
 Show map	显示地图
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	请求改签时，可以把其中一班给航空公司看。这里不显示余座，请向他们确认。
 Show the map	显示地图
+Show the weather on the map	在地图上显示天气
 Show the whole caption	显示全部文字
 Show the whole route	显示整条航线
 Show the window	显示舷窗
@@ -1393,6 +1401,7 @@ Side by side	并排对比
 Skip	跳过
 Snooze 10 min	10分钟后再响
 Snow	雪
+Snow in %@	%@有雪
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	一路到伦敦，阿尔卑斯山都覆着雪。我们冒雨离开罗马，起飞几分钟后穿出云层，接着便是一座又一座山：右侧远处是多洛米蒂，勃朗峰几乎就在脚下，然后是映着最后一抹光的湖泊。机长还专门广播提醒大家，我很喜欢这样。如果你冬天飞这条航线，请坐右侧，相机别放太远。
 Snow or freezing precipitation (de-icing likely)	降雪或冻结性降水（可能需要除冰）
 Snow or ice (de-icing)	降雪或结冰（除冰）
@@ -1457,6 +1466,7 @@ Take it back	撤回
 Take it back?	撤回？
 Take off or land in different countries.	在不同的国家起飞或降落。
 Take the star off %@	取消 %@ 的星标
+Take the weather off the map	从地图上移除天气
 Takeoff	起飞
 Takeoff in	距起飞
 Takes off	起飞
@@ -1615,6 +1625,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	此服务器还不能创建实时页面，需要更新。
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	此订阅属于另一个 Keepsky 账号。点“恢复”可将其转移到当前账号。
 This week	本周
+Thunderstorm in %@	%@有雷暴
 Thunderstorms	雷暴
 Tight	紧张
 Tight connection	紧张转机

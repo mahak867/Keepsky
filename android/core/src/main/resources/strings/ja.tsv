@@ -587,6 +587,7 @@ Doors closing	まもなくドア閉鎖
 Drag to turn	ドラッグして回す
 Drawn from each flight's real path and the sky along the way.	各フライトの実際の航路と道中の空から描いています。
 Drizzle	霧雨
+Drizzle in %@	%@で霧雨
 Dust or sand	砂塵
 EU rules (EU261)	EU規則（EU261）
 Each flight you finish becomes a print.	フライトを終えるたびにプリントになります。
@@ -699,6 +700,7 @@ Fly the same route in both directions.	同じルートを往復で飛びまし�
 Fly to airports on different continents.	いろいろな大陸の空港へ飛びましょう。
 Fly with different airlines.	いろいろな航空会社で飛びましょう。
 Fog	霧
+Fog in %@	%@で霧
 Fog or very low cloud	霧またはかなり低い雲
 Follow	フォロー
 Follow %@	%@をフォロー
@@ -778,6 +780,8 @@ Haze or mist	もや・かすみ
 Heading to %@ instead	代わりに%@へ向かっています
 Heading to %@, not %@	%@へ向かっています（%@ではありません）
 Heavy rain	大雨
+Heavy rain in %@	%@で大雨
+Heavy snow in %@	%@で大雪
 Held for review	審査待ち
 Hide	非表示
 Hide QR code	QRコードを隠す
@@ -912,6 +916,8 @@ Level %@ of %@	レベル %1$@ / %2$@
 Levels	レベル
 Light	ライト
 Light icing	弱い着氷
+Light rain in %@	%@で小雨
+Light snow in %@	%@で小雪
 Light turbulence	弱い揺れ
 Like	いいね
 Liked	いいね済み
@@ -1242,6 +1248,7 @@ QR code of your sync key	同期キーの QR コード
 Questions and deletion requests go to the developer at this address.	ご質問や削除のご依頼は、このアドレスで開発者にお送りください。
 Quiet rooms	静かな部屋
 Rain	雨
+Rain in %@	%@で雨
 Reach the gate 10 minutes or more ahead of schedule.	予定より10分以上早くゲートに到着しましょう。
 Read on this phone only. Nothing is added until you tap Add.	読み取りはこのスマートフォン上でのみ行われます。追加をタップするまで何も追加されません。
 Read the policy online	オンラインで読む
@@ -1381,6 +1388,7 @@ Show less	表示を減らす
 Show map	地図を表示
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	振替を頼むときに、このいずれかを航空会社に見せてください。空席は表示されないので確認してください。
 Show the map	地図を表示
+Show the weather on the map	地図に天気を表示
 Show the whole caption	キャプション全体を表示
 Show the whole route	路線全体を表示
 Show the window	窓を表示
@@ -1393,6 +1401,7 @@ Side by side	並べて比較
 Skip	スキップ
 Snooze 10 min	10分スヌーズ
 Snow	雪
+Snow in %@	%@で雪
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	ロンドンまでずっと、アルプスは雪景色。雨のローマを出発し、離陸の数分後に雲を抜けると、そこからは山また山。右のはるか遠くにドロミテ、ほぼ真下にモンブラン、そして最後の光を映す湖。機長がアナウンスで教えてくれたのも最高でした。冬にこの路線に乗るなら、右側に座って、カメラを手元に。
 Snow or freezing precipitation (de-icing likely)	雪または着氷性の降水（除氷の可能性あり）
 Snow or ice (de-icing)	雪や氷（除氷）
@@ -1457,6 +1466,7 @@ Take it back	取り消す
 Take it back?	取り消しますか？
 Take off or land in different countries.	いろいろな国で離陸または着陸しましょう。
 Take the star off %@	%@の星を外す
+Take the weather off the map	地図から天気を消す
 Takeoff	離陸
 Takeoff in	離陸まで
 Takes off	離陸
@@ -1615,6 +1625,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	このサーバではまだライブページを作れません。更新が必要です。
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	この定期購入は別のKeepskyアカウントのものです。「復元」をタップすると、このアカウントに移せます。
 This week	今週
+Thunderstorm in %@	%@で雷雨
 Thunderstorms	雷雨
 Tight	短い
 Tight connection	余裕のない乗り継ぎ

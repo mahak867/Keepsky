@@ -587,6 +587,7 @@ Doors closing	Türen schließen
 Drag to turn	Zum Drehen ziehen
 Drawn from each flight's real path and the sky along the way.	Gezeichnet aus der echten Route jedes Flugs und dem Himmel unterwegs.
 Drizzle	Nieselregen
+Drizzle in %@	Nieselregen in %@
 Dust or sand	Staub oder Sand
 EU rules (EU261)	EU-Regeln (EU261)
 Each flight you finish becomes a print.	Jeder Flug, den du beendest, wird zu einem Print.
@@ -699,6 +700,7 @@ Fly the same route in both directions.	Fliege dieselbe Strecke in beide Richtung
 Fly to airports on different continents.	Fliege zu Flughäfen auf verschiedenen Kontinenten.
 Fly with different airlines.	Fliege mit verschiedenen Airlines.
 Fog	Nebel
+Fog in %@	Nebel in %@
 Fog or very low cloud	Nebel oder sehr tiefe Wolken
 Follow	Folgen
 Follow %@	%@ folgen
@@ -778,6 +780,8 @@ Haze or mist	Dunst oder feuchter Dunst
 Heading to %@ instead	Fliegt stattdessen nach %@
 Heading to %@, not %@	Ziel jetzt %@ statt %@
 Heavy rain	Starkregen
+Heavy rain in %@	Starker Regen in %@
+Heavy snow in %@	Starker Schneefall in %@
 Held for review	Zur Prüfung zurückgehalten
 Hide	Ausblenden
 Hide QR code	QR-Code ausblenden
@@ -912,6 +916,8 @@ Level %@ of %@	Stufe %1$@ von %2$@
 Levels	Stufen
 Light	Hell
 Light icing	Leichte Vereisung
+Light rain in %@	Leichter Regen in %@
+Light snow in %@	Leichter Schneefall in %@
 Light turbulence	Leichte Turbulenzen
 Like	Gefällt mir
 Liked	Gefällt dir
@@ -1242,6 +1248,7 @@ QR code of your sync key	QR-Code deines Sync-Schlüssels
 Questions and deletion requests go to the developer at this address.	Fragen und Löschanfragen schickst du an diese Adresse des Entwicklers.
 Quiet rooms	Ruheräume
 Rain	Regen
+Rain in %@	Regen in %@
 Reach the gate 10 minutes or more ahead of schedule.	Erreiche das Gate 10 Minuten oder mehr vor Plan.
 Read on this phone only. Nothing is added until you tap Add.	Wird nur auf diesem Handy gelesen. Nichts wird hinzugefügt, bis du auf Hinzufügen tippst.
 Read the policy online	Datenschutzerklärung online lesen
@@ -1381,6 +1388,7 @@ Show less	Weniger anzeigen
 Show map	Karte anzeigen
 Show one of these to the airline when you ask to be moved. Seats aren't shown, so check with them.	Zeig der Airline einen davon, wenn du um eine Umbuchung bittest. Freie Plätze werden nicht angezeigt, frag also nach.
 Show the map	Karte zeigen
+Show the weather on the map	Wetter auf der Karte anzeigen
 Show the whole caption	Ganzen Text zeigen
 Show the whole route	Ganze Strecke zeigen
 Show the window	Fenster zeigen
@@ -1393,6 +1401,7 @@ Side by side	Nebeneinander
 Skip	Überspringen
 Snooze 10 min	10 Min. schlummern
 Snow	Schnee
+Snow in %@	Schnee in %@
 Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.	Schnee auf den Alpen, den ganzen Weg bis London. In Rom sind wir im Regen gestartet, ein paar Minuten später durch die Wolken, und dann kam ein Berg nach dem anderen: die Dolomiten weit rechts, der Mont Blanc fast unter uns und danach die Seen im letzten Licht. Der Kapitän hat es sogar durchgesagt, das liebe ich. Wenn du diese Strecke im Winter fliegst, setz dich nach rechts und halt die Kamera bereit.
 Snow or freezing precipitation (de-icing likely)	Schnee oder gefrierender Niederschlag (Enteisung wahrscheinlich)
 Snow or ice (de-icing)	Schnee oder Eis (Enteisung)
@@ -1457,6 +1466,7 @@ Take it back	Zurücknehmen
 Take it back?	Zurücknehmen?
 Take off or land in different countries.	Starte oder lande in verschiedenen Ländern.
 Take the star off %@	Stern von %@ entfernen
+Take the weather off the map	Wetter von der Karte nehmen
 Takeoff	Start
 Takeoff in	Start in
 Takes off	Startet
@@ -1615,6 +1625,7 @@ This removes the synced flights, checked flights and waiting emails for this key
 This server can't make live pages yet. It needs an update.	Dieser Server kann noch keine Live-Seiten erstellen. Er braucht ein Update.
 This subscription belongs to another Keepsky account. Tap Restore to move it to this one.	Dieses Abo gehört zu einem anderen Keepsky-Konto. Tippe auf Wiederherstellen, um es auf dieses zu übertragen.
 This week	Diese Woche
+Thunderstorm in %@	Gewitter in %@
 Thunderstorms	Gewitter
 Tight	Knapp
 Tight connection	Knapper Anschluss

@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AcUnit
-import androidx.compose.material.icons.rounded.Foggy
+import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.WaterDrop
@@ -29,6 +29,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -66,7 +67,7 @@ internal fun MapWeatherPane(w: MapWeather, modifier: Modifier = Modifier) {
         val start = withFrameNanos { it }
         while (true) withFrameNanos { seconds = ((it - start) / 1e9).toFloat() }
     }
-    Canvas(modifier.clearAndSetSemantics { }) {
+    Canvas(modifier.clipToBounds().clearAndSetSemantics { }) {
         when (w.kind) {
             MapWeather.Kind.Rain -> rain(w.amount.toFloat(), seconds)
             MapWeather.Kind.Snow -> snow(w.amount.toFloat(), seconds)
@@ -107,7 +108,7 @@ internal fun MapWeatherChip(w: MapWeather, now: Instant, hidden: Boolean, onTogg
         .semantics(mergeDescendants = true) {}.padding(horizontal = 14.dp, vertical = 8.dp),
     horizontalArrangement = Arrangement.spacedBy(Space.s), verticalAlignment = Alignment.CenterVertically,
 ) {
-    Icon(when (w.kind) { MapWeather.Kind.Rain -> Icons.Rounded.WaterDrop; MapWeather.Kind.Snow -> Icons.Rounded.AcUnit; MapWeather.Kind.Fog -> Icons.Rounded.Foggy }, null, Modifier.size(18.dp), tint = Color(0xFF8BB7F0))
+    Icon(when (w.kind) { MapWeather.Kind.Rain -> Icons.Rounded.WaterDrop; MapWeather.Kind.Snow -> Icons.Rounded.AcUnit; MapWeather.Kind.Fog -> Icons.Rounded.Cloud }, null, Modifier.size(18.dp), tint = Color(0xFF8BB7F0))
     Column(Modifier.weight(1f, fill = false)) {
         Text(w.words, style = MaterialTheme.typography.labelLarge, color = Color.White)
         w.observed?.let { Text(tr("Reported %@", Fmt.ago(it, now)), style = MaterialTheme.typography.labelSmall, color = Color(0xFFB9BEC8)) }

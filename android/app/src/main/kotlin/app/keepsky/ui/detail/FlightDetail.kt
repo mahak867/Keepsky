@@ -187,7 +187,7 @@ fun FlightPane(
                 if (feedAvailable && !f.isFriend) IconTap(Icons.Rounded.AddAPhoto, tr("Post to feed"), { nav.open(Screen.NewPost(f.id)) }, onMap = true)
                 IconTap(Icons.Rounded.Share, tr("Share flight"), { device.shareText(shareMessage(f, now, pages.page(f.id, now), state.settings.displayName)) }, onMap = true)
             }
-            if (weather != null && !window) MapWeatherChip(weather, now, noWeather, { noWeather = !noWeather; device.tap() }, Modifier.padding(start = Space.m, top = Space.touch + Space.m, end = Space.m))
+            if (weather != null && !window) MapWeatherChip(weather, now, noWeather, { noWeather = !noWeather; device.tap() }, Modifier.align(Alignment.BottomStart).padding(start = if (fits) Space.s + Space.touch + Space.xs else Space.m, end = Space.m, bottom = this@BoxWithConstraints.maxHeight * DETAILS_SHARE + Space.xs))
             if (fits) IconTap(
                 if (showsMap) Icons.Rounded.WbTwilight else Icons.Rounded.Map, tr(if (showsMap) "Show the window" else "Show the map"), { showsMap = !showsMap; device.tap() },
                 Modifier.align(Alignment.BottomStart).padding(start = Space.s, bottom = this@BoxWithConstraints.maxHeight * DETAILS_SHARE + Space.xs), onMap = true,

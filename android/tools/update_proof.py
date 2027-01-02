@@ -216,7 +216,15 @@ print("PROVEN: the next version came by itself, without a tap")
 start(); still_there("after-alone")
 print("PROVEN: the flight and the setting survived again")
 
-# Not part of the proof: a planned flight's own page, where this emulator has stopped before.
-tap("BA 117", must=False); time.sleep(6)
-if alive(): shot("flight-page"); print("The page of a planned flight opened")
-else: print("The emulator stopped on a planned flight's page"); last_words()
+# Not part of the proof: a planned flight's own page, where the emulator's own drawing program has stopped before.
+def host(): print(subprocess.run("sudo dmesg | tail -25; free -m", shell=True, capture_output=True, text=True).stdout)
+try:
+    subprocess.run(["adb", "logcat", "-G", "8M"])
+    tap("BA 117", must=False)
+    for i in range(4):
+        time.sleep(3)
+        if not alive() or not (shot(f"flight-page-{i}") or (shots / f"flight-page-{i}.png").stat().st_size):
+            print(f"The emulator stopped on a planned flight's page, {3 * (i + 1)} seconds after the tap"); host(); last_words(); break
+    else: print("The page of a planned flight opened"); host()
+except subprocess.TimeoutExpired:
+    print("The emulator stopped answering on a planned flight's page"); host()

@@ -1537,6 +1537,14 @@
    "hi": "हर उड़ान के असली रास्ते और राह के आसमान से बनाया गया।",
    "zh-Hans": "根据每趟航班的真实航线和沿途的天空绘制。"
   },
+  "Drizzle in %@": {
+   "es": "Llovizna en %@",
+   "fr": "Bruine à %@",
+   "de": "Nieselregen in %@",
+   "ja": "%@で霧雨",
+   "hi": "%@ में फुहार",
+   "zh-Hans": "%@有毛毛雨"
+  },
   "Each of these opens another app or site, and only when you tap it.": {
    "es": "Cada uno abre otra app o sitio, y solo cuando lo tocas.",
    "fr": "Chacun ouvre une autre app ou un autre site, et seulement quand vous le touchez.",
@@ -1873,6 +1881,14 @@
    "hi": "उड़ानें, दूरी और घंटे",
    "zh-Hans": "航班数、距离和小时数"
   },
+  "Fog in %@": {
+   "es": "Niebla en %@",
+   "fr": "Brouillard à %@",
+   "de": "Nebel in %@",
+   "ja": "%@で霧",
+   "hi": "%@ में कोहरा",
+   "zh-Hans": "%@有雾"
+  },
   "Follow every flight": {
    "es": "Sigue cada vuelo",
    "fr": "Suivez chaque vol",
@@ -2112,6 +2128,22 @@
    "ja": "代わりに%@へ向かっています",
    "hi": "इसके बजाय %@ जा रही है",
    "zh-Hans": "改飞%@"
+  },
+  "Heavy rain in %@": {
+   "es": "Lluvia intensa en %@",
+   "fr": "Forte pluie à %@",
+   "de": "Starker Regen in %@",
+   "ja": "%@で大雨",
+   "hi": "%@ में भारी बारिश",
+   "zh-Hans": "%@有大雨"
+  },
+  "Heavy snow in %@": {
+   "es": "Nevada intensa en %@",
+   "fr": "Forte neige à %@",
+   "de": "Starker Schneefall in %@",
+   "ja": "%@で大雪",
+   "hi": "%@ में भारी बर्फ़बारी",
+   "zh-Hans": "%@有大雪"
   },
   "Hide": {
    "es": "Ocultar",
@@ -2512,6 +2544,22 @@
    "ja": "出発",
    "hi": "प्रस्थान",
    "zh-Hans": "出发"
+  },
+  "Light rain in %@": {
+   "es": "Lluvia ligera en %@",
+   "fr": "Pluie légère à %@",
+   "de": "Leichter Regen in %@",
+   "ja": "%@で小雨",
+   "hi": "%@ में हल्की बारिश",
+   "zh-Hans": "%@有小雨"
+  },
+  "Light snow in %@": {
+   "es": "Nevada ligera en %@",
+   "fr": "Neige légère à %@",
+   "de": "Leichter Schneefall in %@",
+   "ja": "%@で小雪",
+   "hi": "%@ में हल्की बर्फ़बारी",
+   "zh-Hans": "%@有小雪"
   },
   "Liked": {
    "es": "Te gusta",
@@ -3537,6 +3585,14 @@
    "hi": "पहले जैसा करें",
    "zh-Hans": "恢复原样"
   },
+  "Rain in %@": {
+   "es": "Lluvia en %@",
+   "fr": "Pluie à %@",
+   "de": "Regen in %@",
+   "ja": "%@で雨",
+   "hi": "%@ में बारिश",
+   "zh-Hans": "%@有雨"
+  },
   "Read on this phone only. Nothing is added until you tap Add.": {
    "es": "Se lee solo en este teléfono. No se añade nada hasta que toques Añadir.",
    "fr": "Lu uniquement sur ce téléphone. Rien n'est ajouté tant que vous ne touchez pas Ajouter.",
@@ -4009,6 +4065,14 @@
    "hi": "सभी पोस्ट दिखाएँ",
    "zh-Hans": "显示所有帖子"
   },
+  "Show the weather on the map": {
+   "es": "Mostrar el tiempo en el mapa",
+   "fr": "Afficher la météo sur la carte",
+   "de": "Wetter auf der Karte anzeigen",
+   "ja": "地図に天気を表示",
+   "hi": "नक़्शे पर मौसम दिखाएँ",
+   "zh-Hans": "在地图上显示天气"
+  },
   "Show the whole caption": {
    "es": "Mostrar todo el texto",
    "fr": "Afficher toute la légende",
@@ -4040,6 +4104,14 @@
    "ja": "10分スヌーズ",
    "hi": "10 मिनट बाद",
    "zh-Hans": "10分钟后再响"
+  },
+  "Snow in %@": {
+   "es": "Nieve en %@",
+   "fr": "Neige à %@",
+   "de": "Schnee in %@",
+   "ja": "%@で雪",
+   "hi": "%@ में बर्फ़बारी",
+   "zh-Hans": "%@有雪"
   },
   "Snow on the Alps, all the way to London. We left Rome in rain, broke through the cloud a few minutes after takeoff, and from there it was one mountain after another: the Dolomites far off to the right, Mont Blanc almost underneath us, and then the lakes catching the last of the light. The captain came on to point it out, which I love. If you ever fly this route in winter, sit on the right and keep your camera within reach.": {
    "es": "Nieve en los Alpes hasta Londres. Salimos de Roma con lluvia, atravesamos las nubes unos minutos después del despegue y desde ahí fue una montaña tras otra: los Dolomitas a lo lejos a la derecha, el Mont Blanc casi debajo y luego los lagos con la última luz. El comandante lo anunció por megafonía, y eso me encanta. Si alguna vez haces esta ruta en invierno, siéntate a la derecha y ten la cámara a mano.",
@@ -4208,6 +4280,14 @@
    "ja": "%@の星を外す",
    "hi": "%@ से स्टार हटाएँ",
    "zh-Hans": "取消 %@ 的星标"
+  },
+  "Take the weather off the map": {
+   "es": "Quitar el tiempo del mapa",
+   "fr": "Retirer la météo de la carte",
+   "de": "Wetter von der Karte nehmen",
+   "ja": "地図から天気を消す",
+   "hi": "नक़्शे से मौसम हटाएँ",
+   "zh-Hans": "从地图上移除天气"
   },
   "Terminal %@, gate %@": {
    "es": "Terminal %@, puerta %@",
@@ -4904,6 +4984,14 @@
    "ja": "この定期購入は別のKeepskyアカウントのものです。「復元」をタップすると、このアカウントに移せます。",
    "hi": "यह सदस्यता किसी दूसरे Keepsky खाते की है। इसे इस खाते पर लाने के लिए बहाल करें पर टैप करें।",
    "zh-Hans": "此订阅属于另一个 Keepsky 账号。点“恢复”可将其转移到当前账号。"
+  },
+  "Thunderstorm in %@": {
+   "es": "Tormenta en %@",
+   "fr": "Orage à %@",
+   "de": "Gewitter in %@",
+   "ja": "%@で雷雨",
+   "hi": "%@ में आंधी-तूफ़ान",
+   "zh-Hans": "%@有雷暴"
   },
   "Tight: %@ to change planes in %@": {
    "es": "Ajustado: %@ para cambiar de avión en %@",
