@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { pointOf, turnOf } from "../src/map/earth";
 import { onGlobe, type Camera } from "../src/map/logic";
-import { bandsOf, rowsOf, sharpnessFor } from "../src/map/softEarth";
+import { bandsOf, rowsOf, sharpnessFor, slowly } from "../src/map/softEarth";
 import { ALL, angleOf, CLOSE, drawGlobe, groundFrom, lampsOf, LIGHTS, shrink, SMALLER, WHOLE, type Atlas, type Look } from "../src/map/softGlobe";
 
 /** A grey Earth, or one with a red square of land round a place. */
@@ -69,5 +69,10 @@ describe("sharing the work", () => {
     expect(sharpnessFor(5, 0.5)).toBe(1); expect(sharpnessFor(60, 1)).toBe(0.65); expect(sharpnessFor(5_000, 1)).toBe(0.3);
     // Just enough time isn't a reason to go back up.
     expect(sharpnessFor(60, 0.5)).toBe(0.5);
+  });
+  it("takes more time over a globe that only turns by itself, also across the date line", () => {
+    const cam = { lat: 16, lon: -179.98, k: 400 };
+    expect(slowly(cam, { ...cam, lon: 179.97 })).toBe(true); expect(slowly(cam, { ...cam, lon: 170 })).toBe(false); expect(slowly(cam, { ...cam, k: 500 })).toBe(false);
+    expect(sharpnessFor(60, 1, 60)).toBe(1);
   });
 });

@@ -14,13 +14,15 @@ interface Picture { view: View; scale: number; w: number; h: number; parts: Part
 interface Job { id: number; picture: Picture; look: Look; left: number; /** How long each band took. */ ms: number[]; /** Only these bands are drawn again. */ only: number[] | null }
 interface Hand { worker: Worker; coming: Set<number>; /** A square has come since it last drew. */ dirty: boolean; drew: number }
 
-/** Time for one picture while it moves, in milliseconds: with the rest of the work about 30 a second. */
-const IN_TIME = 26;
+/** Time for one picture while it moves, in milliseconds: with the rest of the work about 30 a second. The globe
+ *  that turns by itself takes a tenth of a second over each of the screen's points, so its pictures may take longer and be
+ *  sharper, and there needn't be more than one every `APART`: it turns for as long as the page is open. */
+const IN_TIME = 26, IN_TIME_SLOW = 60, APART = 40;
 const SHARPNESS = [1, 0.8, 0.65, 0.5, 0.4, 0.3] as const;
 /** How many points for each of the screen's, along one side: as many as can be drawn in time. It only goes back up with
  *  room to spare, or it would keep changing. `cost` is for every point of the screen, in milliseconds. */
-export function sharpnessFor(cost: number, last: number): number {
-  const best = Math.sqrt(IN_TIME / Math.max(cost, 0.01)), fits = (s: number) => s <= (s > last ? best / 1.2 : best);
+export function sharpnessFor(cost: number, last: number, time = IN_TIME): number {
+  const best = Math.sqrt(time / Math.max(cost, 0.01)), fits = (s: number) => s <= (s > last ? best / 1.2 : best);
   return SHARPNESS.find(fits) ?? SHARPNESS.at(-1)!;
 }
 /** How many points of a `w` by `h` picture the globe and its air cover in each row; all of them while the sun shows. */
@@ -49,6 +51,11 @@ export function bandsOf(rows: Float64Array, w: number, x: number, r: number, sta
 const sameCam = (a: Camera, b: Camera) => a === b || (a.lat === b.lat && a.lon === b.lon && a.k === b.k);
 /** The sun moves a point of the screen in about a minute, so half of one is the same moment. */
 const sameView = (a: View, b: View) => sameCam(a.cam, b.cam) && a.size.w === b.size.w && a.size.h === b.size.h && a.dpr === b.dpr && a.cx === b.cx && a.cy === b.cy && Math.abs(a.secs - b.secs) < 30;
+/** Whether the globe has hardly turned from one view to the next: less than a point and a half of the page. */
+export function slowly(a: Camera, b: Camera): boolean {
+  const d = Math.PI / 180, lon = ((b.lon - a.lon + 540) % 360) - 180;
+  return a.k === b.k && Math.hypot(lon * Math.cos(a.lat * d), b.lat - a.lat) * d * a.k < 1.5;
+}
 const nameOf = (id: number): string => {
   if (id < CLOSE) return `${Math.floor((id % SHARP_ACROSS) / 2)}-${Math.floor(id / SHARP_ACROSS / 2)}`;
   const n = id < BRIGHT ? id - CLOSE : id - BRIGHT;
@@ -62,6 +69,8 @@ export class SoftEarth implements Globe {
   private want: View | null = null;
   private job: Job | null = null;
   private jobs = 0;
+  private began = 0;
+  private soon: ReturnType<typeof setTimeout> | undefined;
   private picture: Picture | null = null;
   /** The newest picture isn't on the canvas yet. */
   private fresh = false;
@@ -195,10 +204,12 @@ export class SoftEarth implements Globe {
       this.begin(this.blank(v, 1, true), null);
       return;
     }
+    const slow = v.moving && Boolean(done) && slowly(done!.view.cam, v.cam), wait = this.began + APART - performance.now();
+    if (slow && wait > 0) { clearTimeout(this.soon); this.soon = setTimeout(() => this.pump(), wait); return; }
     const points = rowsOf(Math.round(v.size.w * v.dpr), Math.round(v.size.h * v.dpr), v.cx * v.dpr, v.cy * v.dpr, v.cam.k * v.dpr, starAt(v.cam, subsolarPoint(v.secs)).shows > 0).reduce((a, b) => a + b, 0) / 1e6;
     const cost = (kind: number) => (this.rate[kind]! * points) / this.hands.length;
     // A slow sharp one gets a rough one before it, but not when only the sun has moved on: that would be a step back.
-    if (v.moving || (cost(1) > 70 && !(done && sameCam(done.view.cam, v.cam)))) { this.sharpness = sharpnessFor(cost(0), this.sharpness); this.begin(this.blank(v, this.sharpness, false), null); }
+    if (v.moving || (cost(1) > 70 && !(done && sameCam(done.view.cam, v.cam)))) { this.sharpness = sharpnessFor(cost(0), this.sharpness, slow ? IN_TIME_SLOW : IN_TIME); this.begin(this.blank(v, this.sharpness, false), null); }
     else this.begin(this.blank(v, 1, true), null);
   }
   private blank(view: View, scale: number, still: boolean): Picture { return { view, scale, still, w: Math.max(1, Math.round(view.size.w * view.dpr * scale)), h: Math.max(1, Math.round(view.size.h * view.dpr * scale)), parts: [], bands: [], missing: [] }; }
@@ -207,6 +218,7 @@ export class SoftEarth implements Globe {
     const look: Look = { w: p.w, h: p.h, pw, ph, x: v.cx * v.dpr, y: v.cy * v.dpr, r, turn: turnOf(v.cam), sun: pointOf(sun), star: { x: star.x, y: star.y, shows: star.shows }, near, lit: this.lamps, moving: !p.still, worth: this.worthHaving(v, r, near, p.still, sun) };
     if (!only) p.parts = bandsOf(rowsOf(p.w, p.h, look.x * (p.w / pw), look.y * (p.h / ph), r * p.scale, star.shows > 0), p.w, look.x * (p.w / pw), r * p.scale, star.shows > 0, this.shares);
     const who = only ?? this.hands.map((_, i) => i), id = ++this.jobs;
+    this.began = performance.now();
     this.job = { id, picture: p, look, left: who.length, ms: this.hands.map(() => 0), only };
     for (const i of who) { this.hands[i]!.dirty = false; this.say(i, { kind: "draw", job: id, look, part: p.parts[i]!, patient: p.still }); }
   }
@@ -242,7 +254,7 @@ export class SoftEarth implements Globe {
     this.fresh = false;
   }
   end(): void {
-    this.gone = true;
+    this.gone = true; clearTimeout(this.soon);
     for (const h of this.hands) h.worker.terminate();
     for (const b of this.picture?.bands ?? []) b?.close();
     for (const b of this.job?.picture.bands ?? []) b?.close();
